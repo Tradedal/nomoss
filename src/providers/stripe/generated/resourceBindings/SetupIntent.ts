@@ -1,17 +1,4 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
-import type { StripeSetupIntentPropsEntity } from "../resourceInputs/StripeSetupIntentPropsEntitySchema.js";
-import type { StripeSetupIntentProps } from "../resourceInputs/StripeSetupIntentPropsSchema.js";
-import {
-  type StripeSetupIntentOutputs,
-  StripeSetupIntentOutputsSchema,
-} from "../resourceOutputs.js";
 import type {
   GetSetupIntentsIntentInput,
   GetSetupIntentsIntentOutput,
@@ -25,6 +12,19 @@ import {
   PostSetupIntentsOperation,
   type PostSetupIntentsOutput,
 } from "@nomoss/stripe-sdk/setupIntents";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { StripeSetupIntentPropsEntity } from "../resourceInputs/StripeSetupIntentPropsEntitySchema.js";
+import type { StripeSetupIntentProps } from "../resourceInputs/StripeSetupIntentPropsSchema.js";
+import {
+  type StripeSetupIntentOutputs,
+  StripeSetupIntentOutputsSchema,
+} from "../resourceOutputs.js";
 
 /**
  * The projectStripeSetupIntentOutputs function selects values to save

@@ -1,10 +1,3 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
 import type {
   GetV2MoneyManagementInboundTransfersIdInput,
@@ -16,6 +9,13 @@ import {
   PostV2MoneyManagementInboundTransfersOperation,
   type PostV2MoneyManagementInboundTransfersOutput,
 } from "@nomoss/stripe-sdk/moneyManagementInboundTransfers";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import type { StripeInboundTransferPropsEntity } from "../resourceInputs/StripeInboundTransferPropsEntitySchema.js";
 import type { StripeInboundTransferProps } from "../resourceInputs/StripeInboundTransferPropsSchema.js";
 import {

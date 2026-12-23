@@ -38,7 +38,13 @@ export const StripeTestHelpersTestClockPropsSchemaInputResourceInputProperties =
     frozen_time: Schema.Number.annotate({
       description: "The initial frozen time for this test clock.",
       format: "unix-time",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    })
+      .check(Schema.isInt().annotate({ expected: "an integer" }))
+      .check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     name: Schema.optionalKey(
       Schema.String.annotate({
         description: "The name for this test clock.",

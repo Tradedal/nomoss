@@ -1,3 +1,14 @@
+import { StripeClient } from "@nomoss/stripe-sdk";
+import type {
+  GetTaxIdsIdInput,
+  GetTaxIdsIdOutput,
+} from "@nomoss/stripe-sdk/taxIds";
+import {
+  GetTaxIdsIdOperation,
+  PostTaxIdsInput,
+  PostTaxIdsOperation,
+  type PostTaxIdsOutput,
+} from "@nomoss/stripe-sdk/taxIds";
 import { Context, Effect, Layer, Schema } from "effect";
 import {
   ResourceDeclaration,
@@ -5,20 +16,12 @@ import {
   type ResourceKey,
 } from "nomoss/core/resource/model";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-import { StripeClient } from "@nomoss/stripe-sdk";
 import type { StripeTaxIdPropsEntity } from "../resourceInputs/StripeTaxIdPropsEntitySchema.js";
 import type { StripeTaxIdProps } from "../resourceInputs/StripeTaxIdPropsSchema.js";
 import {
   type StripeTaxIdOutputs,
   StripeTaxIdOutputsSchema,
 } from "../resourceOutputs.js";
-import type { GetTaxIdsIdInput, GetTaxIdsIdOutput } from "@nomoss/stripe-sdk/taxIds";
-import {
-  GetTaxIdsIdOperation,
-  PostTaxIdsInput,
-  PostTaxIdsOperation,
-  type PostTaxIdsOutput,
-} from "@nomoss/stripe-sdk/taxIds";
 
 /**
  * The projectStripeTaxIdOutputs function selects values to save

@@ -75,12 +75,16 @@ export type StripeCheckoutSessionPropsSchemaInputResourceInputItems =
     | "upi"
     | "us_bank_account"
     | "wechat_pay"
+    | "wero"
     | "zip"
   >;
 export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives =
+  | "full"
+  | "minimal";
+export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_1 =
   | "account"
   | "self";
-export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_1 =
+export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_2 =
   | "auto"
   | "required";
 export type StripeCheckoutSessionPropsSchemaInputResourceInputProperties_2 = {
@@ -177,7 +181,7 @@ export type StripeCheckoutSessionPropsSchemaInputResourceInputProperties_4 = {
     | ({ readonly message: string } & { readonly [x: string]: Schema.Json })
     | "";
 } & { readonly [x: string]: Schema.Json };
-export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_2 =
+export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_3 =
   | "always"
   | "if_required";
 export type StripeCheckoutSessionPropsSchemaInputResourceInputProperties_5 = {
@@ -241,24 +245,25 @@ export type StripeCheckoutSessionPropsSchemaInputResourceInputItems_2 =
     | "upi"
     | "us_bank_account"
     | "wechat_pay"
+    | "wero"
     | "zip"
   >;
 export type StripeCheckoutSessionPropsSchemaInputResourceInputItems_3 =
   globalThis.ReadonlyArray<string>;
-export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_3 =
+export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_4 =
   | globalThis.ReadonlyArray<
       { readonly name: string; readonly value: string } & {
         readonly [x: string]: Schema.Json;
       }
     >
   | "";
-export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_4 =
+export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_5 =
   | "account"
   | "self";
 export type StripeCheckoutSessionPropsSchemaInputResourceInputProperties_6 = {
   readonly [x: string]: string;
 };
-export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_5 =
+export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_6 =
   | ({
       readonly amount_tax_display?:
         | ""
@@ -304,7 +309,8 @@ export type StripeCheckoutSessionPropsSchemaInputResourceInputItems_4 =
       readonly tax_rates?: globalThis.ReadonlyArray<string>;
     } & { readonly [x: string]: Schema.Json }
   >;
-export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_6 =
+export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_7 =
+  | "ar"
   | "auto"
   | "bg"
   | "cs"
@@ -320,6 +326,7 @@ export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_6 =
   | "fil"
   | "fr"
   | "fr-CA"
+  | "he"
   | "hi-IN"
   | "hr"
   | "hu"
@@ -353,7 +360,7 @@ export type StripeCheckoutSessionPropsSchemaInputResourceInputProperties_7 = {
 export type StripeCheckoutSessionPropsSchemaInputResourceInputProperties_8 = {
   readonly [x: string]: string;
 };
-export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_7 =
+export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_8 =
   | "payment"
   | "setup"
   | "subscription";
@@ -379,7 +386,7 @@ export type StripeCheckoutSessionPropsSchemaInputResourceInputItems_5 =
       readonly quantity: number;
     } & { readonly [x: string]: Schema.Json }
   >;
-export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_8 =
+export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_9 =
   | "mobile_app"
   | "web";
 export type StripeCheckoutSessionPropsSchemaInputResourceInputProperties_10 = {
@@ -412,7 +419,7 @@ export type StripeCheckoutSessionPropsSchemaInputResourceInputProperties_10 = {
   } & { readonly [x: string]: Schema.Json };
   readonly transfer_group?: string;
 } & { readonly [x: string]: Schema.Json };
-export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_9 =
+export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_10 =
   | "always"
   | "if_required";
 export type StripeCheckoutSessionPropsSchemaInputResourceInputProperties_11 = {
@@ -757,7 +764,7 @@ export type StripeCheckoutSessionPropsSchemaInputResourceInputProperties_13 = {
 export type StripeCheckoutSessionPropsSchemaInputResourceInputProperties_14 = {
   readonly enabled: boolean;
 } & { readonly [x: string]: Schema.Json };
-export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_10 =
+export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_11 =
   | "always"
   | "if_required"
   | "never";
@@ -1042,7 +1049,7 @@ export type StripeCheckoutSessionPropsSchemaInputResourceInputProperties_18 = {
   readonly tax_code?: string;
   readonly type?: "fixed_amount";
 } & { readonly [x: string]: Schema.Json };
-export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_11 =
+export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_12 =
   | "auto"
   | "book"
   | "donate"
@@ -1105,7 +1112,7 @@ export type StripeCheckoutSessionPropsSchemaInputResourceInputProperties_20 = {
   readonly enabled: boolean;
   readonly required?: "if_supported" | "never";
 } & { readonly [x: string]: Schema.Json };
-export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_12 =
+export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_13 =
   | "elements"
   | "embedded_page"
   | "form"
@@ -1115,33 +1122,33 @@ export type StripeCheckoutSessionPropsSchemaInputResourceInputProperties_21 = {
     readonly [x: string]: Schema.Json;
   };
 } & { readonly [x: string]: Schema.Json };
-export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_13 =
+export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_14 =
   ResourceEntity<{
     readonly provider: "stripe";
     readonly service: "billing";
     readonly resource: "v1-account";
   }>;
 export type StripeCheckoutSessionPropsSchemaInputResourceInputProperties_22 = {
-  readonly account?: StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_13;
-  readonly type: StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives;
+  readonly account?: StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_14;
+  readonly type: StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_1;
 } & {
   readonly [x: string]:
     | ResourceInputJson
-    | StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_13;
+    | StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_14;
 };
-export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_14 =
+export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_15 =
   ResourceEntity<{
     readonly provider: "stripe";
     readonly service: "billing";
     readonly resource: "coupon";
   }>;
-export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_15 =
+export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_16 =
   ResourceEntity<{
     readonly provider: "stripe";
     readonly service: "billing";
     readonly resource: "promotion-code";
   }>;
-export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_16 =
+export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_17 =
   | globalThis.ReadonlyArray<
       ResourceEntity<{
         readonly provider: "stripe";
@@ -1150,35 +1157,35 @@ export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_16 =
       }>
     >
   | "";
-export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_17 =
+export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_18 =
   ResourceEntity<{
     readonly provider: "stripe";
     readonly service: "billing";
     readonly resource: "v1-account";
   }>;
 export type StripeCheckoutSessionPropsSchemaInputResourceInputProperties_24 = {
-  readonly account?: StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_17;
-  readonly type: StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_4;
+  readonly account?: StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_18;
+  readonly type: StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_5;
 } & {
   readonly [x: string]:
     | ResourceInputJson
-    | StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_17;
+    | StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_18;
 };
 export type StripeCheckoutSessionPropsSchemaInputResourceInputProperties_23 = {
-  readonly account_tax_ids?: StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_16;
-  readonly custom_fields?: StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_3;
+  readonly account_tax_ids?: StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_17;
+  readonly custom_fields?: StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_4;
   readonly description?: string;
   readonly footer?: string;
   readonly issuer?: StripeCheckoutSessionPropsSchemaInputResourceInputProperties_24;
   readonly metadata?: StripeCheckoutSessionPropsSchemaInputResourceInputProperties_6;
-  readonly rendering_options?: StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_5;
+  readonly rendering_options?: StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_6;
 } & {
   readonly [x: string]:
     | ResourceInputJson
-    | StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_16
+    | StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_17
     | StripeCheckoutSessionPropsSchemaInputResourceInputProperties_24;
 };
-export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_18 =
+export type StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_19 =
   ResourceEntity<{
     readonly provider: "stripe";
     readonly service: "billing";
@@ -1195,7 +1202,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties =
       ),
     ],
   ).annotate({
-    title: "adaptive_pricing_params",
+    title: "adaptive_pricing_api_params",
     description:
       "Settings for price localization with [Adaptive Pricing](https://docs.stripe.com/payments/checkout/adaptive-pricing).",
   });
@@ -1224,7 +1231,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_1 =
       ),
     ],
   ).annotate({
-    title: "after_expiration_params",
+    title: "after_expiration_api_params",
     description:
       "Configure actions after a Checkout Session has expired. You can't set this parameter if `ui_mode` is `elements`.",
   });
@@ -1286,6 +1293,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputItems =
       "upi",
       "us_bank_account",
       "wechat_pay",
+      "wero",
       "zip",
     ]),
   ).annotate({
@@ -1293,8 +1301,10 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputItems =
       "A list of the types of payment methods (e.g., `card`) this Checkout Session can accept.\n\nUnlike `payment_method_types`, this acts as a filter on the dynamically computed set of\neligible payment methods rather than an explicit static list. Only payment methods that\nare both dynamically eligible and present in this list will be offered to the customer.",
   });
 export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives =
-  Schema.Literals(["account", "self"]);
+  Schema.Literals(["full", "minimal"]);
 export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_1 =
+  Schema.Literals(["account", "self"]);
+export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_2 =
   Schema.Literals(["auto", "required"]).annotate({
     description:
       "Specify whether Checkout should collect the customer's billing address. Defaults to `auto`.",
@@ -1368,7 +1378,17 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_2 =
           Schema.Struct({
             file: Schema.optionalKey(Schema.String),
             type: Schema.Literals(["file", "url"]),
-            url: Schema.optionalKey(Schema.String),
+            url: Schema.optionalKey(
+              Schema.String.check(
+                Schema.isMinLength(1).annotate({
+                  expected: "a value with a length of at least 1",
+                }),
+              ).check(
+                Schema.isMaxCodePoints(2048).annotate({
+                  expected: "a string with at most 2048 code points",
+                }),
+              ),
+            ),
           }),
           [
             Schema.Record(
@@ -1383,7 +1403,17 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_2 =
           Schema.Struct({
             file: Schema.optionalKey(Schema.String),
             type: Schema.Literals(["file", "url"]),
-            url: Schema.optionalKey(Schema.String),
+            url: Schema.optionalKey(
+              Schema.String.check(
+                Schema.isMinLength(1).annotate({
+                  expected: "a value with a length of at least 1",
+                }),
+              ).check(
+                Schema.isMaxCodePoints(2048).annotate({
+                  expected: "a string with at most 2048 code points",
+                }),
+              ),
+            ),
           }),
           [
             Schema.Record(
@@ -1401,7 +1431,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_2 =
       ),
     ],
   ).annotate({
-    title: "branding_settings_params",
+    title: "branding_settings_api_params",
     description:
       "The branding settings for the Checkout Session. This parameter is not allowed if ui_mode is `elements`.",
   });
@@ -1470,7 +1500,17 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputItems_1 =
                     ),
                   ],
                 ).annotate({ title: "custom_field_option_param" }),
-              ),
+              )
+                .check(
+                  Schema.isMinLength(1).annotate({
+                    expected: "a value with a length of at least 1",
+                  }),
+                )
+                .check(
+                  Schema.isMaxLength(200).annotate({
+                    expected: "a value with a length of at most 200",
+                  }),
+                ),
             }),
             [
               Schema.Record(
@@ -1511,8 +1551,28 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputItems_1 =
                   }),
                 ),
               ),
-              maximum_length: Schema.optionalKey(Schema.Int),
-              minimum_length: Schema.optionalKey(Schema.Int),
+              maximum_length: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(255).annotate({
+                    expected: "a value less than or equal to 255",
+                  }),
+                ),
+              ),
+              minimum_length: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(255).annotate({
+                    expected: "a value less than or equal to 255",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -1533,8 +1593,28 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputItems_1 =
                   }),
                 ),
               ),
-              maximum_length: Schema.optionalKey(Schema.Int),
-              minimum_length: Schema.optionalKey(Schema.Int),
+              maximum_length: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(255).annotate({
+                    expected: "a value less than or equal to 255",
+                  }),
+                ),
+              ),
+              minimum_length: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(255).annotate({
+                    expected: "a value less than or equal to 255",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -1553,10 +1633,21 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputItems_1 =
         ),
       ],
     ).annotate({ title: "custom_field_param" }),
-  ).annotate({
-    description:
-      "Collect additional information from your customer using custom fields. Up to 3 fields are supported. You can't set this parameter if `ui_mode` is `elements`.",
-  });
+  )
+    .annotate({
+      description:
+        "Collect additional information from your customer using custom fields. Up to 3 fields are supported. You can't set this parameter if `ui_mode` is `elements`.",
+    })
+    .check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    )
+    .check(
+      Schema.isMaxLength(3).annotate({
+        expected: "a value with a length of at most 3",
+      }),
+    );
 export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_4 =
   Schema.StructWithRest(
     Schema.Struct({
@@ -1652,7 +1743,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_4 =
     description:
       "Display additional text for your customers using custom text. You can't set this parameter if `ui_mode` is `elements`.",
   });
-export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_2 =
+export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_3 =
   Schema.Literals(["always", "if_required"]).annotate({
     description:
       "Configure whether a Checkout Session creates a [Customer](https://docs.stripe.com/api/customers) during Session confirmation.\n\nWhen a Customer is not created, you can still retrieve email, address, and other customer data entered in Checkout\nwith [customer_details](https://docs.stripe.com/api/checkout/sessions/object#checkout_session_object-customer_details).\n\nSessions that don't create Customers instead are grouped by [guest customers](https://docs.stripe.com/payments/checkout/guest-customers)\nin the Dashboard. Promotion codes limited to first time customers will return invalid for these Sessions.\n\nCan only be set in `payment` and `setup` mode.",
@@ -1732,6 +1823,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputItems_2 =
       "upi",
       "us_bank_account",
       "wechat_pay",
+      "wero",
       "zip",
     ]),
   ).annotate({
@@ -1748,7 +1840,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputItems_3 =
   ).annotate({
     description: "Specifies which fields in the response should be expanded.",
   });
-export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_3 =
+export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_4 =
   Schema.Union([
     Schema.Array(
       Schema.StructWithRest(
@@ -1771,14 +1863,25 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_3 =
           ),
         ],
       ).annotate({ title: "custom_field_params" }),
+    ).check(
+      Schema.isMaxLength(4).annotate({
+        expected: "a value with a length of at most 4",
+      }),
     ),
     Schema.Literal(""),
   ]);
-export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_4 =
+export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_5 =
   Schema.Literals(["account", "self"]);
 export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_6 =
-  Schema.Record(Schema.String, Schema.String);
-export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_5 =
+  Schema.Record(
+    Schema.String,
+    Schema.String.check(
+      Schema.isMaxCodePoints(500).annotate({
+        expected: "a string with at most 500 code points",
+      }),
+    ),
+  );
+export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_6 =
   Schema.Union([
     Schema.StructWithRest(
       Schema.Struct({
@@ -1810,8 +1913,24 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputItems_4 =
           Schema.StructWithRest(
             Schema.Struct({
               enabled: Schema.Boolean,
-              maximum: Schema.optionalKey(Schema.Int),
-              minimum: Schema.optionalKey(Schema.Int),
+              maximum: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(999999).annotate({
+                    expected: "a value less than or equal to 999999",
+                  }),
+                ),
+              ),
+              minimum: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                    expected: "a value greater than or equal to 0",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -1822,7 +1941,14 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputItems_4 =
           ).annotate({ title: "adjustable_quantity_params" }),
         ),
         metadata: Schema.optionalKey(
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(
+              Schema.isMaxCodePoints(500).annotate({
+                expected: "a string with at most 500 code points",
+              }),
+            ),
+          ),
         ),
         price: Schema.optionalKey(
           Schema.String.check(
@@ -1852,9 +1978,28 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputItems_4 =
                         }),
                       ),
                     ),
-                    images: Schema.optionalKey(Schema.Array(Schema.String)),
+                    images: Schema.optionalKey(
+                      Schema.Array(
+                        Schema.String.check(
+                          Schema.isMinLength(1).annotate({
+                            expected: "a value with a length of at least 1",
+                          }),
+                        ).check(
+                          Schema.isMaxCodePoints(2048).annotate({
+                            expected: "a string with at most 2048 code points",
+                          }),
+                        ),
+                      ),
+                    ),
                     metadata: Schema.optionalKey(
-                      Schema.Record(Schema.String, Schema.String),
+                      Schema.Record(
+                        Schema.String,
+                        Schema.String.check(
+                          Schema.isMaxCodePoints(500).annotate({
+                            expected: "a string with at most 500 code points",
+                          }),
+                        ),
+                      ),
                     ),
                     name: Schema.String.check(
                       Schema.isMaxCodePoints(5000).annotate({
@@ -1911,7 +2056,13 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputItems_4 =
                 Schema.StructWithRest(
                   Schema.Struct({
                     interval: Schema.Literals(["day", "month", "week", "year"]),
-                    interval_count: Schema.optionalKey(Schema.Int),
+                    interval_count: Schema.optionalKey(
+                      Schema.Int.check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
+                    ),
                   }),
                   [
                     Schema.Record(
@@ -1924,7 +2075,17 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputItems_4 =
               tax_behavior: Schema.optionalKey(
                 Schema.Literals(["exclusive", "inclusive", "unspecified"]),
               ),
-              unit_amount: Schema.optionalKey(Schema.Int),
+              unit_amount: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                    expected: "a value greater than or equal to 0",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                    expected: "a value less than or equal to 99999999999999",
+                  }),
+                ),
+              ),
               unit_amount_decimal: Schema.optionalKey(
                 Schema.String.annotate({ format: "decimal" }),
               ),
@@ -1937,7 +2098,17 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputItems_4 =
             ],
           ).annotate({ title: "price_data_with_product_data" }),
         ),
-        quantity: Schema.optionalKey(Schema.Int),
+        quantity: Schema.optionalKey(
+          Schema.Int.check(
+            Schema.isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+          ).check(
+            Schema.isLessThanOrEqualTo(10000000000).annotate({
+              expected: "a value less than or equal to 10000000000",
+            }),
+          ),
+        ),
         tax_rates: Schema.optionalKey(
           Schema.Array(
             Schema.String.check(
@@ -1954,13 +2125,14 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputItems_4 =
           Schema.Json.annotate({ expected: "JSON value" }),
         ),
       ],
-    ).annotate({ title: "line_item_params" }),
+    ).annotate({ title: "line_item_api_params" }),
   ).annotate({
     description:
       "A list of items the customer is purchasing. Use this parameter to pass one-time or recurring [Prices](https://docs.stripe.com/api/prices). The parameter is required for `payment` and `subscription` mode.\n\nFor `payment` mode, there is a maximum of 100 line items, however it is recommended to consolidate line items if there are more than a few dozen.\n\nFor `subscription` mode, there is a maximum of 20 line items with recurring Prices and 20 line items with one-time Prices. Line items with one-time Prices will be on the initial invoice only.",
   });
-export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_6 =
+export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_7 =
   Schema.Literals([
+    "ar",
     "auto",
     "bg",
     "cs",
@@ -1976,6 +2148,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_6 =
     "fil",
     "fr",
     "fr-CA",
+    "he",
     "hi-IN",
     "hr",
     "hu",
@@ -2022,11 +2195,18 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_7 =
       "Settings for Managed Payments for this Checkout Session and resulting [PaymentIntents](/api/payment_intents/object), [Invoices](/api/invoices/object), and [Subscriptions](/api/subscriptions/object).",
   });
 export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_8 =
-  Schema.Record(Schema.String, Schema.String).annotate({
+  Schema.Record(
+    Schema.String,
+    Schema.String.check(
+      Schema.isMaxCodePoints(500).annotate({
+        expected: "a string with at most 500 code points",
+      }),
+    ),
+  ).annotate({
     description:
       "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
   });
-export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_7 =
+export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_8 =
   Schema.Literals(["payment", "setup", "subscription"]).annotate({
     description:
       "The mode of the Checkout Session. Pass `subscription` if the Checkout Session includes at least one recurring item.",
@@ -2046,7 +2226,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_9 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "name_collection_business_params" }),
+        ).annotate({ title: "name_collection_business_api_params" }),
       ),
       individual: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2060,7 +2240,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_9 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "name_collection_individual_params" }),
+        ).annotate({ title: "name_collection_individual_api_params" }),
       ),
     }),
     [
@@ -2070,7 +2250,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_9 =
       ),
     ],
   ).annotate({
-    title: "name_collection_params",
+    title: "name_collection_api_params",
     description:
       "Controls name collection settings for the session.\n\nYou can configure Checkout to collect your customers' business names, individual names, or both. Each name field can be either required or optional.\n\nIf a [Customer](https://docs.stripe.com/api/customers) is created or provided, the names can be saved to the Customer object as well.",
   });
@@ -2082,8 +2262,28 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputItems_5 =
           Schema.StructWithRest(
             Schema.Struct({
               enabled: Schema.Boolean,
-              maximum: Schema.optionalKey(Schema.Int),
-              minimum: Schema.optionalKey(Schema.Int),
+              maximum: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(999999).annotate({
+                    expected: "a value less than or equal to 999999",
+                  }),
+                ),
+              ),
+              minimum: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                    expected: "a value greater than or equal to 0",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(999998).annotate({
+                    expected: "a value less than or equal to 999998",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -2091,14 +2291,22 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputItems_5 =
                 Schema.Json.annotate({ expected: "JSON value" }),
               ),
             ],
-          ).annotate({ title: "optional_item_adjustable_quantity_params" }),
+          ).annotate({ title: "optional_item_adjustable_quantity_api_params" }),
         ),
         price: Schema.String.check(
           Schema.isMaxCodePoints(5000).annotate({
             expected: "a string with at most 5000 code points",
           }),
         ),
-        quantity: Schema.Int,
+        quantity: Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ).check(
+          Schema.isLessThanOrEqualTo(10000000000).annotate({
+            expected: "a value less than or equal to 10000000000",
+          }),
+        ),
       }),
       [
         Schema.Record(
@@ -2106,12 +2314,18 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputItems_5 =
           Schema.Json.annotate({ expected: "JSON value" }),
         ),
       ],
-    ).annotate({ title: "optional_item_params" }),
-  ).annotate({
-    description:
-      "A list of optional items the customer can add to their order at checkout. Use this parameter to pass one-time or recurring [Prices](https://docs.stripe.com/api/prices).\n\nThere is a maximum of 10 optional items allowed on a Checkout Session, and the existing limits on the number of line items allowed on a Checkout Session apply to the combined number of line items and optional items.\n\nFor `payment` mode, there is a maximum of 100 combined line items and optional items, however it is recommended to consolidate items if there are more than a few dozen.\n\nFor `subscription` mode, there is a maximum of 20 line items and optional items with recurring Prices and 20 line items and optional items with one-time Prices.\n\nYou can't set this parameter if `ui_mode` is `elements` or `form`.",
-  });
-export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_8 =
+    ).annotate({ title: "optional_item_api_params" }),
+  )
+    .annotate({
+      description:
+        "A list of optional items the customer can add to their order at checkout. Use this parameter to pass one-time or recurring [Prices](https://docs.stripe.com/api/prices).\n\nThere is a maximum of 10 optional items allowed on a Checkout Session, and the existing limits on the number of line items allowed on a Checkout Session apply to the combined number of line items and optional items.\n\nFor `payment` mode, there is a maximum of 100 combined line items and optional items, however it is recommended to consolidate items if there are more than a few dozen.\n\nFor `subscription` mode, there is a maximum of 20 line items and optional items with recurring Prices and 20 line items and optional items with one-time Prices.\n\nYou can't set this parameter if `ui_mode` is `elements` or `form`.",
+    })
+    .check(
+      Schema.isMaxLength(10).annotate({
+        expected: "a value with a length of at most 10",
+      }),
+    );
+export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_9 =
   Schema.Literals(["mobile_app", "web"]).annotate({
     description:
       "Where the user is coming from. This informs the optimizations that are applied to the session. You can't set this parameter if `ui_mode` is `elements`.",
@@ -2119,7 +2333,13 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_8 =
 export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_10 =
   Schema.StructWithRest(
     Schema.Struct({
-      application_fee_amount: Schema.optionalKey(Schema.Int),
+      application_fee_amount: Schema.optionalKey(
+        Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
+      ),
       capture_method: Schema.optionalKey(
         Schema.Literals(["automatic", "automatic_async", "manual"]),
       ),
@@ -2130,10 +2350,23 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_10 =
           }),
         ),
       ),
-      metadata: Schema.optionalKey(Schema.Record(Schema.String, Schema.String)),
+      metadata: Schema.optionalKey(
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(
+            Schema.isMaxCodePoints(500).annotate({
+              expected: "a string with at most 500 code points",
+            }),
+          ),
+        ),
+      ),
       on_behalf_of: Schema.optionalKey(Schema.String),
       receipt_email: Schema.optionalKey(
         Schema.String.check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        ).check(
           Schema.isMaxCodePoints(5000).annotate({
             expected: "a string with at most 5000 code points",
           }),
@@ -2247,7 +2480,13 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_10 =
       transfer_data: Schema.optionalKey(
         Schema.StructWithRest(
           Schema.Struct({
-            amount: Schema.optionalKey(Schema.Int),
+            amount: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ),
+            ),
             destination: Schema.String,
           }),
           [
@@ -2267,11 +2506,11 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_10 =
       ),
     ],
   ).annotate({
-    title: "payment_intent_data_params",
+    title: "payment_intent_data_api_params",
     description:
       "A subset of parameters to be passed to PaymentIntent creation for Checkout Sessions in `payment` mode.",
   });
-export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_9 =
+export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_10 =
   Schema.Literals(["always", "if_required"]).annotate({
     description:
       "Specify whether Checkout should collect a payment method. When set to `if_required`, Checkout will not collect a payment method when the total due for the session is 0.\nThis may occur if the Checkout Session includes a free trial or a discount.\n\nCan only be set in `subscription` mode. Defaults to `always`.\n\nIf you'd like information on how to collect a payment method outside of Checkout, read the guide on configuring [subscriptions with a free trial](https://docs.stripe.com/payments/checkout/free-trials).",
@@ -2290,7 +2529,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_11 =
       ),
     ],
   ).annotate({
-    title: "payment_method_data_param",
+    title: "payment_method_data_param_api_params",
     description:
       "This parameter allows you to set some attributes on the payment method created during a Checkout session.",
   });
@@ -2305,7 +2544,18 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.StructWithRest(
                 Schema.Struct({
                   custom_mandate_url: Schema.optionalKey(
-                    Schema.Union([Schema.String, Schema.Literal("")]),
+                    Schema.Union([
+                      Schema.String.check(
+                        Schema.isMinLength(1).annotate({
+                          expected: "a value with a length of at least 1",
+                        }),
+                      ).check(
+                        Schema.isMaxCodePoints(2048).annotate({
+                          expected: "a string with at most 2048 code points",
+                        }),
+                      ),
+                      Schema.Literal(""),
+                    ]),
                   ),
                   default_for: Schema.optionalKey(
                     Schema.Array(Schema.Literals(["invoice", "subscription"])),
@@ -2352,7 +2602,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       affirm: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2366,7 +2616,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       afterpay_clearpay: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2380,7 +2630,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       alipay: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2393,7 +2643,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       alma: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2406,7 +2656,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       amazon_pay: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2422,7 +2672,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       au_becs_debit: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2442,7 +2692,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       bacs_debit: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2488,7 +2738,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       bancontact: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2503,7 +2753,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       billie: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2516,7 +2766,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       blik: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2525,9 +2775,15 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.StructWithRest(
                 Schema.Struct({
                   expires_at: Schema.optionalKey(
-                    Schema.Number.annotate({ format: "unix-time" }).check(
-                      Schema.isInt().annotate({ expected: "an integer" }),
-                    ),
+                    Schema.Number.annotate({ format: "unix-time" })
+                      .check(
+                        Schema.isInt().annotate({ expected: "an integer" }),
+                      )
+                      .check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
                   ),
                 }),
                 [
@@ -2551,12 +2807,22 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       boleto: Schema.optionalKey(
         Schema.StructWithRest(
           Schema.Struct({
-            expires_after_days: Schema.optionalKey(Schema.Int),
+            expires_after_days: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(60).annotate({
+                  expected: "a value less than or equal to 60",
+                }),
+              ),
+            ),
             setup_future_usage: Schema.optionalKey(
               Schema.Literals(["none", "off_session", "on_session"]),
             ),
@@ -2567,7 +2833,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       card: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2666,7 +2932,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       crypto: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2679,7 +2945,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       customer_balance: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2742,7 +3008,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       demo_pay: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2757,7 +3023,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       eps: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2770,7 +3036,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       fpx: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2783,7 +3049,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       giropay: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2796,7 +3062,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       grabpay: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2809,7 +3075,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       ideal: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2822,7 +3088,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       kakao_pay: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2838,7 +3104,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       klarna: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2856,7 +3122,13 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
                         "week",
                         "year",
                       ]),
-                      interval_count: Schema.optionalKey(Schema.Int),
+                      interval_count: Schema.optionalKey(
+                        Schema.Int.check(
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
+                      ),
                       name: Schema.optionalKey(
                         Schema.String.check(
                           Schema.isMaxCodePoints(255).annotate({
@@ -2866,7 +3138,11 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
                       ),
                       next_billing: Schema.StructWithRest(
                         Schema.Struct({
-                          amount: Schema.Int,
+                          amount: Schema.Int.check(
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
                           date: Schema.String.check(
                             Schema.isMaxCodePoints(5000).annotate({
                               expected:
@@ -2905,12 +3181,22 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       konbini: Schema.optionalKey(
         Schema.StructWithRest(
           Schema.Struct({
-            expires_after_days: Schema.optionalKey(Schema.Int),
+            expires_after_days: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(60).annotate({
+                  expected: "a value less than or equal to 60",
+                }),
+              ),
+            ),
             setup_future_usage: Schema.optionalKey(Schema.Literal("none")),
           }),
           [
@@ -2919,7 +3205,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       kr_card: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2935,7 +3221,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       link: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2951,7 +3237,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       mobilepay: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2965,7 +3251,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       multibanco: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2978,7 +3264,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       naver_pay: Schema.optionalKey(
         Schema.StructWithRest(
@@ -2994,12 +3280,22 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       oxxo: Schema.optionalKey(
         Schema.StructWithRest(
           Schema.Struct({
-            expires_after_days: Schema.optionalKey(Schema.Int),
+            expires_after_days: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(7).annotate({
+                  expected: "a value less than or equal to 7",
+                }),
+              ),
+            ),
             setup_future_usage: Schema.optionalKey(Schema.Literal("none")),
           }),
           [
@@ -3008,7 +3304,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       p24: Schema.optionalKey(
         Schema.StructWithRest(
@@ -3022,13 +3318,13 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       pay_by_bank: Schema.optionalKey(
         Schema.Record(
           Schema.String,
           Schema.Json.annotate({ expected: "JSON value" }),
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       payco: Schema.optionalKey(
         Schema.StructWithRest(
@@ -3042,7 +3338,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       paynow: Schema.optionalKey(
         Schema.StructWithRest(
@@ -3055,7 +3351,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       paypal: Schema.optionalKey(
         Schema.StructWithRest(
@@ -3110,7 +3406,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       payto: Schema.optionalKey(
         Schema.StructWithRest(
@@ -3119,7 +3415,14 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.StructWithRest(
                 Schema.Struct({
                   amount: Schema.optionalKey(
-                    Schema.Union([Schema.Int, Schema.Literal("")]),
+                    Schema.Union([
+                      Schema.Int.check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
+                      Schema.Literal(""),
+                    ]),
                   ),
                   amount_type: Schema.optionalKey(
                     Schema.Literals(["", "fixed", "maximum"]),
@@ -3148,7 +3451,14 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
                     ]),
                   ),
                   payments_per_period: Schema.optionalKey(
-                    Schema.Union([Schema.Int, Schema.Literal("")]),
+                    Schema.Union([
+                      Schema.Int.check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
+                      Schema.Literal(""),
+                    ]),
                   ),
                   purpose: Schema.optionalKey(
                     Schema.Literals([
@@ -3198,7 +3508,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       pix: Schema.optionalKey(
         Schema.StructWithRest(
@@ -3206,11 +3516,27 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
             amount_includes_iof: Schema.optionalKey(
               Schema.Literals(["always", "never"]),
             ),
-            expires_after_seconds: Schema.optionalKey(Schema.Int),
+            expires_after_seconds: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(60).annotate({
+                  expected: "a value greater than or equal to 60",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(1209600).annotate({
+                  expected: "a value less than or equal to 1209600",
+                }),
+              ),
+            ),
             mandate_options: Schema.optionalKey(
               Schema.StructWithRest(
                 Schema.Struct({
-                  amount: Schema.optionalKey(Schema.Int),
+                  amount: Schema.optionalKey(
+                    Schema.Int.check(
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
+                  ),
                   amount_includes_iof: Schema.optionalKey(
                     Schema.Literals(["always", "never"]),
                   ),
@@ -3271,7 +3597,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       revolut_pay: Schema.optionalKey(
         Schema.StructWithRest(
@@ -3287,7 +3613,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       samsung_pay: Schema.optionalKey(
         Schema.StructWithRest(
@@ -3301,7 +3627,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       satispay: Schema.optionalKey(
         Schema.StructWithRest(
@@ -3314,7 +3640,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       scalapay: Schema.optionalKey(
         Schema.StructWithRest(
@@ -3327,7 +3653,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       sepa_debit: Schema.optionalKey(
         Schema.StructWithRest(
@@ -3373,7 +3699,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       sequra: Schema.optionalKey(
         Schema.StructWithRest(
@@ -3386,7 +3712,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       sofort: Schema.optionalKey(
         Schema.StructWithRest(
@@ -3399,7 +3725,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       sunbit: Schema.optionalKey(
         Schema.StructWithRest(
@@ -3413,7 +3739,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       swish: Schema.optionalKey(
         Schema.StructWithRest(
@@ -3432,7 +3758,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       twint: Schema.optionalKey(
         Schema.StructWithRest(
@@ -3447,7 +3773,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       upi: Schema.optionalKey(
         Schema.StructWithRest(
@@ -3455,7 +3781,13 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
             mandate_options: Schema.optionalKey(
               Schema.StructWithRest(
                 Schema.Struct({
-                  amount: Schema.optionalKey(Schema.Int),
+                  amount: Schema.optionalKey(
+                    Schema.Int.check(
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
+                  ),
                   amount_type: Schema.optionalKey(
                     Schema.Literals(["fixed", "maximum"]),
                   ),
@@ -3467,9 +3799,15 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
                     ),
                   ),
                   end_date: Schema.optionalKey(
-                    Schema.Number.annotate({ format: "unix-time" }).check(
-                      Schema.isInt().annotate({ expected: "an integer" }),
-                    ),
+                    Schema.Number.annotate({ format: "unix-time" })
+                      .check(
+                        Schema.isInt().annotate({ expected: "an integer" }),
+                      )
+                      .check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
                   ),
                 }),
                 [
@@ -3492,7 +3830,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       us_bank_account: Schema.optionalKey(
         Schema.StructWithRest(
@@ -3526,7 +3864,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
                     Schema.Json.annotate({ expected: "JSON value" }),
                   ),
                 ],
-              ).annotate({ title: "linked_account_options_param" }),
+              ).annotate({ title: "linked_account_options_param_api_params" }),
             ),
             setup_future_usage: Schema.optionalKey(
               Schema.Literals(["none", "off_session", "on_session"]),
@@ -3548,7 +3886,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
       wechat_pay: Schema.optionalKey(
         Schema.StructWithRest(
@@ -3569,7 +3907,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "payment_method_options_param" }),
+        ).annotate({ title: "payment_method_options_param_api_params" }),
       ),
     }),
     [
@@ -3579,7 +3917,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_12 =
       ),
     ],
   ).annotate({
-    title: "payment_method_options_param",
+    title: "payment_method_options_param_api_params",
     description: "Payment-method-specific configuration.",
   });
 export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_13 =
@@ -3596,7 +3934,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_13 =
       ),
     ],
   ).annotate({
-    title: "permissions_param",
+    title: "permissions_param_api_params",
     description:
       "This property is used to set up permissions for various actions (for example, update) on the CheckoutSession object. Can only be set when creating `embedded_page` or `elements` sessions.\n\nFor specific permissions, please refer to their dedicated subsections, such as `permissions.update_shipping_details`.",
   });
@@ -3607,11 +3945,11 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_14 =
       Schema.Json.annotate({ expected: "JSON value" }),
     ),
   ]).annotate({
-    title: "phone_number_collection_params",
+    title: "phone_number_collection_api_params",
     description:
       "Controls phone number collection settings for the session.\n\nWe recommend that you review your privacy policy and check with your legal contacts\nbefore using this feature. Learn more about [collecting phone numbers with Checkout](https://docs.stripe.com/payments/checkout/phone-numbers).",
   });
-export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_10 =
+export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_11 =
   Schema.Literals(["always", "if_required", "never"]).annotate({
     description:
       "This parameter applies to `ui_mode: embedded_page`. Learn more about the [redirect behavior](https://docs.stripe.com/payments/checkout/custom-success-page?payment-ui=embedded-form) of embedded sessions. Defaults to `always`.",
@@ -3650,7 +3988,16 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_16 =
           }),
         ),
       ),
-      metadata: Schema.optionalKey(Schema.Record(Schema.String, Schema.String)),
+      metadata: Schema.optionalKey(
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(
+            Schema.isMaxCodePoints(500).annotate({
+              expected: "a string with at most 500 code points",
+            }),
+          ),
+        ),
+      ),
       on_behalf_of: Schema.optionalKey(Schema.String),
     }),
     [
@@ -3660,7 +4007,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_16 =
       ),
     ],
   ).annotate({
-    title: "setup_intent_data_param",
+    title: "setup_intent_data_param_api_params",
     description:
       "A subset of parameters to be passed to SetupIntent creation for Checkout Sessions in `setup` mode.",
   });
@@ -3937,7 +4284,15 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_18 =
                     "month",
                     "week",
                   ]),
-                  value: Schema.Int,
+                  value: Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(2400).annotate({
+                      expected: "a value less than or equal to 2400",
+                    }),
+                  ),
                 }),
                 [
                   Schema.Record(
@@ -3957,7 +4312,15 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_18 =
                     "month",
                     "week",
                   ]),
-                  value: Schema.Int,
+                  value: Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(2400).annotate({
+                      expected: "a value less than or equal to 2400",
+                    }),
+                  ),
                 }),
                 [
                   Schema.Record(
@@ -3984,14 +4347,22 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_18 =
       fixed_amount: Schema.optionalKey(
         Schema.StructWithRest(
           Schema.Struct({
-            amount: Schema.Int,
+            amount: Schema.Int.check(
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+            ),
             currency: Schema.String.annotate({ format: "currency" }),
             currency_options: Schema.optionalKey(
               Schema.Record(
                 Schema.String,
                 Schema.StructWithRest(
                   Schema.Struct({
-                    amount: Schema.Int,
+                    amount: Schema.Int.check(
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                    ),
                     tax_behavior: Schema.optionalKey(
                       Schema.Literals([
                         "exclusive",
@@ -4007,6 +4378,10 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_18 =
                     ),
                   ],
                 ).annotate({ title: "currency_option" }),
+              ).check(
+                Schema.isMinProperties(1).annotate({
+                  expected: "a value with at least 1 entry",
+                }),
               ),
             ),
           }),
@@ -4018,7 +4393,16 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_18 =
           ],
         ).annotate({ title: "fixed_amount" }),
       ),
-      metadata: Schema.optionalKey(Schema.Record(Schema.String, Schema.String)),
+      metadata: Schema.optionalKey(
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(
+            Schema.isMaxCodePoints(500).annotate({
+              expected: "a string with at most 500 code points",
+            }),
+          ),
+        ),
+      ),
       tax_behavior: Schema.optionalKey(
         Schema.Literals(["exclusive", "inclusive", "unspecified"]),
       ),
@@ -4032,28 +4416,90 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_18 =
       ),
     ],
   ).annotate({ title: "create_params" });
-export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_11 =
+export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_12 =
   Schema.Literals(["auto", "book", "donate", "pay", "subscribe"]).annotate({
     description:
-      "Describes the type of transaction being performed by Checkout in order\nto customize relevant text on the page, such as the submit button.\n `submit_type` can only be specified on Checkout Sessions in\n`payment` or `subscription` mode. If blank or `auto`, `pay` is used.\nYou can't set this parameter if `ui_mode` is `elements`.",
+      "Describes the type of transaction being performed by Checkout in order\nto customize relevant text on the page, such as the submit button.\n `submit_type` can only be specified on Checkout Sessions in\n`payment` or `subscription` mode. If blank or `auto`, `pay` is used for\n`payment` mode sessions and `subscribe` for `subscription` mode sessions.\nYou can't set this parameter if `ui_mode` is `elements`.",
   });
 export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_19 =
   Schema.StructWithRest(
     Schema.Struct({
-      application_fee_percent: Schema.optionalKey(Schema.Finite),
-      billing_cycle_anchor: Schema.optionalKey(
-        Schema.Number.annotate({ format: "unix-time" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
+      application_fee_percent: Schema.optionalKey(
+        Schema.Finite.check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ).check(
+          Schema.isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
         ),
+      ),
+      billing_cycle_anchor: Schema.optionalKey(
+        Schema.Number.annotate({ format: "unix-time" })
+          .check(Schema.isInt().annotate({ expected: "an integer" }))
+          .check(
+            Schema.isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+          ),
       ),
       billing_cycle_anchor_config: Schema.optionalKey(
         Schema.StructWithRest(
           Schema.Struct({
-            day_of_month: Schema.Int,
-            hour: Schema.optionalKey(Schema.Int),
-            minute: Schema.optionalKey(Schema.Int),
-            month: Schema.optionalKey(Schema.Int),
-            second: Schema.optionalKey(Schema.Int),
+            day_of_month: Schema.Int.check(
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+            ).check(
+              Schema.isLessThanOrEqualTo(31).annotate({
+                expected: "a value less than or equal to 31",
+              }),
+            ),
+            hour: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(23).annotate({
+                  expected: "a value less than or equal to 23",
+                }),
+              ),
+            ),
+            minute: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(59).annotate({
+                  expected: "a value less than or equal to 59",
+                }),
+              ),
+            ),
+            month: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(12).annotate({
+                  expected: "a value less than or equal to 12",
+                }),
+              ),
+            ),
+            second: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(59).annotate({
+                  expected: "a value less than or equal to 59",
+                }),
+              ),
+            ),
           }),
           [
             Schema.Record(
@@ -4118,6 +4564,10 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_19 =
                       expected: "a string with at most 5000 code points",
                     }),
                   ),
+                ).check(
+                  Schema.isMaxLength(100).annotate({
+                    expected: "a value with a length of at most 100",
+                  }),
                 ),
                 Schema.Literal(""),
               ]),
@@ -4145,6 +4595,10 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_19 =
                       ),
                     ],
                   ).annotate({ title: "custom_field_params" }),
+                ).check(
+                  Schema.isMaxLength(4).annotate({
+                    expected: "a value with a length of at most 4",
+                  }),
                 ),
                 Schema.Literal(""),
               ]),
@@ -4184,15 +4638,30 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_19 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "invoice_settings_params" }),
+        ).annotate({ title: "invoice_settings_api_params" }),
       ),
-      metadata: Schema.optionalKey(Schema.Record(Schema.String, Schema.String)),
+      metadata: Schema.optionalKey(
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(
+            Schema.isMaxCodePoints(500).annotate({
+              expected: "a string with at most 500 code points",
+            }),
+          ),
+        ),
+      ),
       on_behalf_of: Schema.optionalKey(Schema.String),
       pending_invoice_item_interval: Schema.optionalKey(
         Schema.StructWithRest(
           Schema.Struct({
             interval: Schema.Literals(["day", "month", "week", "year"]),
-            interval_count: Schema.optionalKey(Schema.Int),
+            interval_count: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ),
+            ),
           }),
           [
             Schema.Record(
@@ -4208,7 +4677,17 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_19 =
       transfer_data: Schema.optionalKey(
         Schema.StructWithRest(
           Schema.Struct({
-            amount_percent: Schema.optionalKey(Schema.Finite),
+            amount_percent: Schema.optionalKey(
+              Schema.Finite.check(
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(100).annotate({
+                  expected: "a value less than or equal to 100",
+                }),
+              ),
+            ),
             destination: Schema.String,
           }),
           [
@@ -4260,7 +4739,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_19 =
       ),
     ],
   ).annotate({
-    title: "subscription_data_params",
+    title: "subscription_data_api_params",
     description:
       "A subset of parameters to be passed to subscription creation for Checkout Sessions in `subscription` mode.",
   });
@@ -4280,7 +4759,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_20 =
     title: "tax_id_collection_params",
     description: "Controls tax ID collection during checkout.",
   });
-export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_12 =
+export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_13 =
   Schema.Literals([
     "elements",
     "embedded_page",
@@ -4303,7 +4782,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_21 =
               Schema.Json.annotate({ expected: "JSON value" }),
             ),
           ],
-        ).annotate({ title: "wallet_options_param" }),
+        ).annotate({ title: "wallet_options_param_api_params" }),
       ),
     }),
     [
@@ -4313,10 +4792,10 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_21 =
       ),
     ],
   ).annotate({
-    title: "wallet_options_param",
+    title: "wallet_options_param_api_params",
     description: "Wallet-specific configuration.",
   });
-export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_13 =
+export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_14 =
   Schema.Union([
     Schema.Union([
       ResourceReferenceSchema(
@@ -4341,21 +4820,21 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_22 =
   Schema.StructWithRest(
     Schema.Struct({
       account: Schema.optionalKey(
-        StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_13,
+        StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_14,
       ),
-      type: StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives,
+      type: StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_1,
     }),
     [
       Schema.Record(
         Schema.String,
         Schema.Union([
           ResourceInputJsonSchema,
-          StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_13,
+          StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_14,
         ]),
       ),
     ],
   ).annotate({ title: "param" });
-export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_14 =
+export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_15 =
   Schema.Union([
     Schema.Union([
       ResourceReferenceSchema(
@@ -4376,7 +4855,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_14 =
       ).annotate({ expected: "ResourceEntity" }),
     ]),
   ]);
-export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_15 =
+export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_16 =
   Schema.Union([
     Schema.Union([
       ResourceReferenceSchema(
@@ -4397,7 +4876,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_15 =
       ).annotate({ expected: "ResourceEntity" }),
     ]),
   ]);
-export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_16 =
+export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_17 =
   Schema.Union([
     Schema.Array(
       Schema.Union([
@@ -4420,10 +4899,14 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_16 =
           ).annotate({ expected: "ResourceEntity" }),
         ]),
       ]),
+    ).check(
+      Schema.isMaxLength(100).annotate({
+        expected: "a value with a length of at most 100",
+      }),
     ),
     Schema.Literal(""),
   ]);
-export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_17 =
+export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_18 =
   Schema.Union([
     Schema.Union([
       ResourceReferenceSchema(
@@ -4448,16 +4931,16 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_24 =
   Schema.StructWithRest(
     Schema.Struct({
       account: Schema.optionalKey(
-        StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_17,
+        StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_18,
       ),
-      type: StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_4,
+      type: StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_5,
     }),
     [
       Schema.Record(
         Schema.String,
         Schema.Union([
           ResourceInputJsonSchema,
-          StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_17,
+          StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_18,
         ]),
       ),
     ],
@@ -4466,10 +4949,10 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_23 =
   Schema.StructWithRest(
     Schema.Struct({
       account_tax_ids: Schema.optionalKey(
-        StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_16,
+        StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_17,
       ),
       custom_fields: Schema.optionalKey(
-        StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_3,
+        StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_4,
       ),
       description: Schema.optionalKey(
         Schema.String.check(
@@ -4492,7 +4975,7 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_23 =
         StripeCheckoutSessionPropsSchemaInputResourceInputProperties_6,
       ),
       rendering_options: Schema.optionalKey(
-        StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_5,
+        StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_6,
       ),
     }),
     [
@@ -4500,13 +4983,13 @@ export const StripeCheckoutSessionPropsSchemaInputResourceInputProperties_23 =
         Schema.String,
         Schema.Union([
           ResourceInputJsonSchema,
-          StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_16,
+          StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_17,
           StripeCheckoutSessionPropsSchemaInputResourceInputProperties_24,
         ]),
       ),
     ],
   ).annotate({ title: "invoice_data_params" });
-export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_18 =
+export const StripeCheckoutSessionPropsSchemaInputResourceInputAlternatives_19 =
   Schema.Union([
     Schema.Union([
       ResourceReferenceSchema(

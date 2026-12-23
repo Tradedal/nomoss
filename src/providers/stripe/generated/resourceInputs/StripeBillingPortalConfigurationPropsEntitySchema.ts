@@ -17,10 +17,11 @@ import {
   StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_2,
   StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_3,
   StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_4,
-  StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_7,
+  StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_5,
   StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_8,
   StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_9,
-  StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_11,
+  StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_10,
+  StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_12,
 } from "./StripeBillingPortalConfigurationPropsValidators.js";
 
 export type StripeBillingPortalConfigurationPropsEntity = {
@@ -28,20 +29,21 @@ export type StripeBillingPortalConfigurationPropsEntity = {
   readonly default_return_url?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives;
   readonly expand?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputItems;
   readonly features: {
-    readonly customer_update?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_1;
-    readonly invoice_history?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_2;
-    readonly payment_method_update?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_3;
-    readonly subscription_cancel?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_9;
-    readonly subscription_pause?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_4;
-    readonly subscription_update?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_11;
+    readonly browser_binding?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_1;
+    readonly customer_update?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_2;
+    readonly invoice_history?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_3;
+    readonly payment_method_update?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_4;
+    readonly subscription_cancel?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_10;
+    readonly subscription_pause?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_5;
+    readonly subscription_update?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_12;
   } & {
     readonly [x: string]:
       | ResourceInputJson
-      | StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_9
-      | StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_11;
+      | StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_10
+      | StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_12;
   };
-  readonly login_page?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_7;
-  readonly metadata?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_8;
+  readonly login_page?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_8;
+  readonly metadata?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_9;
   readonly name?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives_8;
 };
 
@@ -59,23 +61,26 @@ export const StripeBillingPortalConfigurationPropsEntitySchema =
       ),
       features: Schema.StructWithRest(
         Schema.Struct({
-          customer_update: Schema.optionalKey(
+          browser_binding: Schema.optionalKey(
             StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_1,
           ),
-          invoice_history: Schema.optionalKey(
+          customer_update: Schema.optionalKey(
             StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_2,
           ),
-          payment_method_update: Schema.optionalKey(
+          invoice_history: Schema.optionalKey(
             StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_3,
           ),
-          subscription_cancel: Schema.optionalKey(
-            StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_9,
-          ),
-          subscription_pause: Schema.optionalKey(
+          payment_method_update: Schema.optionalKey(
             StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_4,
           ),
+          subscription_cancel: Schema.optionalKey(
+            StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_10,
+          ),
+          subscription_pause: Schema.optionalKey(
+            StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_5,
+          ),
           subscription_update: Schema.optionalKey(
-            StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_11,
+            StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_12,
           ),
         }),
         [
@@ -83,8 +88,8 @@ export const StripeBillingPortalConfigurationPropsEntitySchema =
             Schema.String,
             Schema.Union([
               ResourceInputJsonSchema,
-              StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_9,
-              StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_11,
+              StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_10,
+              StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_12,
             ]),
           ),
         ],
@@ -93,10 +98,10 @@ export const StripeBillingPortalConfigurationPropsEntitySchema =
         description: "Information about the features available in the portal.",
       }),
       login_page: Schema.optionalKey(
-        StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_7,
+        StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_8,
       ),
       metadata: Schema.optionalKey(
-        StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_8,
+        StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_9,
       ),
       name: Schema.optionalKey(
         StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives_8,

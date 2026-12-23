@@ -61,13 +61,17 @@ export const StripeIssuingCardholderPropsSchema = annotateResourceSchema(
       StripeIssuingCardholderPropsSchemaInputResourceInputProperties_1,
     ),
     email: Schema.optionalKey(
-      Schema.String.annotate({
-        description: "The cardholder's email address.",
-      }).check(
-        Schema.isMaxCodePoints(800).annotate({
-          expected: "a string with at most 800 code points",
-        }),
-      ),
+      Schema.String.annotate({ description: "The cardholder's email address." })
+        .check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        )
+        .check(
+          Schema.isMaxCodePoints(800).annotate({
+            expected: "a string with at most 800 code points",
+          }),
+        ),
     ),
     expand: Schema.optionalKey(
       StripeIssuingCardholderPropsSchemaInputResourceInputItems,

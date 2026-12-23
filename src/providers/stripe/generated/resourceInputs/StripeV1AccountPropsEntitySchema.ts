@@ -333,11 +333,17 @@ export const StripeV1AccountPropsEntitySchema = annotateResourceSchema(
       Schema.String.annotate({
         description:
           "The email address of the account holder. This is only to make the account easier to identify to you. If [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection) is `application`, which includes Custom accounts, Stripe doesn't email the account without your consent.",
-      }).check(
-        Schema.isMaxCodePoints(800).annotate({
-          expected: "a string with at most 800 code points",
-        }),
-      ),
+      })
+        .check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        )
+        .check(
+          Schema.isMaxCodePoints(800).annotate({
+            expected: "a string with at most 800 code points",
+          }),
+        ),
     ),
     expand: Schema.optionalKey(
       StripeV1AccountPropsSchemaInputResourceInputItems,

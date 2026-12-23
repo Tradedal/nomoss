@@ -73,6 +73,7 @@ import {
   StripePaymentMethodPropsSchemaInputResourceInputProperties_57,
   StripePaymentMethodPropsSchemaInputResourceInputProperties_58,
   StripePaymentMethodPropsSchemaInputResourceInputProperties_59,
+  StripePaymentMethodPropsSchemaInputResourceInputProperties_60,
 } from "./StripePaymentMethodPropsValidators.js";
 
 export type StripePaymentMethodPropsEntity = {
@@ -145,7 +146,8 @@ export type StripePaymentMethodPropsEntity = {
   readonly upi?: StripePaymentMethodPropsSchemaInputResourceInputProperties_56;
   readonly us_bank_account?: StripePaymentMethodPropsSchemaInputResourceInputProperties_57;
   readonly wechat_pay?: StripePaymentMethodPropsSchemaInputResourceInputProperties_58;
-  readonly zip?: StripePaymentMethodPropsSchemaInputResourceInputProperties_59;
+  readonly wero?: StripePaymentMethodPropsSchemaInputResourceInputProperties_59;
+  readonly zip?: StripePaymentMethodPropsSchemaInputResourceInputProperties_60;
 };
 
 export const StripePaymentMethodPropsEntitySchema = annotateResourceSchema(
@@ -370,8 +372,11 @@ export const StripePaymentMethodPropsEntitySchema = annotateResourceSchema(
     wechat_pay: Schema.optionalKey(
       StripePaymentMethodPropsSchemaInputResourceInputProperties_58,
     ),
-    zip: Schema.optionalKey(
+    wero: Schema.optionalKey(
       StripePaymentMethodPropsSchemaInputResourceInputProperties_59,
+    ),
+    zip: Schema.optionalKey(
+      StripePaymentMethodPropsSchemaInputResourceInputProperties_60,
     ),
   }),
   StripePaymentMethodResourceSchema,

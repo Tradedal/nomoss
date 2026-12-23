@@ -1,17 +1,4 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
-import type { StripeTaxLocationPropsEntity } from "../resourceInputs/StripeTaxLocationPropsEntitySchema.js";
-import type { StripeTaxLocationProps } from "../resourceInputs/StripeTaxLocationPropsSchema.js";
-import {
-  type StripeTaxLocationOutputs,
-  StripeTaxLocationOutputsSchema,
-} from "../resourceOutputs.js";
 import type {
   GetTaxLocationsLocationInput,
   GetTaxLocationsLocationOutput,
@@ -22,6 +9,19 @@ import {
   PostTaxLocationsOperation,
   type PostTaxLocationsOutput,
 } from "@nomoss/stripe-sdk/taxLocations";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { StripeTaxLocationPropsEntity } from "../resourceInputs/StripeTaxLocationPropsEntitySchema.js";
+import type { StripeTaxLocationProps } from "../resourceInputs/StripeTaxLocationPropsSchema.js";
+import {
+  type StripeTaxLocationOutputs,
+  StripeTaxLocationOutputsSchema,
+} from "../resourceOutputs.js";
 
 /**
  * The projectStripeTaxLocationOutputs function selects values to save

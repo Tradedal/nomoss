@@ -1,17 +1,4 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
-import type { StripeSubscriptionSchedulePropsEntity } from "../resourceInputs/StripeSubscriptionSchedulePropsEntitySchema.js";
-import type { StripeSubscriptionScheduleProps } from "../resourceInputs/StripeSubscriptionSchedulePropsSchema.js";
-import {
-  type StripeSubscriptionScheduleOutputs,
-  StripeSubscriptionScheduleOutputsSchema,
-} from "../resourceOutputs.js";
 import type {
   GetSubscriptionSchedulesScheduleInput,
   GetSubscriptionSchedulesScheduleOutput,
@@ -25,6 +12,19 @@ import {
   PostSubscriptionSchedulesScheduleOperation,
   type PostSubscriptionSchedulesScheduleOutput,
 } from "@nomoss/stripe-sdk/subscriptionSchedules";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { StripeSubscriptionSchedulePropsEntity } from "../resourceInputs/StripeSubscriptionSchedulePropsEntitySchema.js";
+import type { StripeSubscriptionScheduleProps } from "../resourceInputs/StripeSubscriptionSchedulePropsSchema.js";
+import {
+  type StripeSubscriptionScheduleOutputs,
+  StripeSubscriptionScheduleOutputsSchema,
+} from "../resourceOutputs.js";
 
 /**
  * The projectStripeSubscriptionScheduleOutputs function selects values to save

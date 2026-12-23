@@ -1,17 +1,4 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
-import type { StripeTransferPropsEntity } from "../resourceInputs/StripeTransferPropsEntitySchema.js";
-import type { StripeTransferProps } from "../resourceInputs/StripeTransferPropsSchema.js";
-import {
-  type StripeTransferOutputs,
-  StripeTransferOutputsSchema,
-} from "../resourceOutputs.js";
 import type {
   GetTransfersTransferInput,
   GetTransfersTransferOutput,
@@ -25,6 +12,19 @@ import {
   PostTransfersTransferOperation,
   type PostTransfersTransferOutput,
 } from "@nomoss/stripe-sdk/transfers";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { StripeTransferPropsEntity } from "../resourceInputs/StripeTransferPropsEntitySchema.js";
+import type { StripeTransferProps } from "../resourceInputs/StripeTransferPropsSchema.js";
+import {
+  type StripeTransferOutputs,
+  StripeTransferOutputsSchema,
+} from "../resourceOutputs.js";
 
 /**
  * The projectStripeTransferOutputs function selects values to save

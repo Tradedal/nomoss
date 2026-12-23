@@ -50,6 +50,7 @@ export type StripeReportingReportRunPropsSchemaInputResourceInputProperties = {
       | "transfer"
       | "transfer_reversal"
       | "unreconciled_customer_funds";
+    readonly tax_invoice_month?: string;
     readonly timezone?:
       | "Africa/Abidjan"
       | "Africa/Accra"
@@ -685,14 +686,22 @@ export const StripeReportingReportRunPropsSchemaInputResourceInputProperties =
             Schema.String.annotate({ format: "currency" }),
           ),
           interval_end: Schema.optionalKey(
-            Schema.Number.annotate({ format: "unix-time" }).check(
-              Schema.isInt().annotate({ expected: "an integer" }),
-            ),
+            Schema.Number.annotate({ format: "unix-time" })
+              .check(Schema.isInt().annotate({ expected: "an integer" }))
+              .check(
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ),
           ),
           interval_start: Schema.optionalKey(
-            Schema.Number.annotate({ format: "unix-time" }).check(
-              Schema.isInt().annotate({ expected: "an integer" }),
-            ),
+            Schema.Number.annotate({ format: "unix-time" })
+              .check(Schema.isInt().annotate({ expected: "an integer" }))
+              .check(
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ),
           ),
           payout: Schema.optionalKey(Schema.String),
           reporting_category: Schema.optionalKey(
@@ -735,6 +744,13 @@ export const StripeReportingReportRunPropsSchemaInputResourceInputProperties =
               "transfer_reversal",
               "unreconciled_customer_funds",
             ]),
+          ),
+          tax_invoice_month: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isMaxCodePoints(5000).annotate({
+                expected: "a string with at most 5000 code points",
+              }),
+            ),
           ),
           timezone: Schema.optionalKey(
             Schema.Literals([

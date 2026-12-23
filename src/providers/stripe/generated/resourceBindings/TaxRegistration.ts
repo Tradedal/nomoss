@@ -1,17 +1,4 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
-import type { StripeTaxRegistrationPropsEntity } from "../resourceInputs/StripeTaxRegistrationPropsEntitySchema.js";
-import type { StripeTaxRegistrationProps } from "../resourceInputs/StripeTaxRegistrationPropsSchema.js";
-import {
-  type StripeTaxRegistrationOutputs,
-  StripeTaxRegistrationOutputsSchema,
-} from "../resourceOutputs.js";
 import type {
   GetTaxRegistrationsIdInput,
   GetTaxRegistrationsIdOutput,
@@ -25,6 +12,19 @@ import {
   PostTaxRegistrationsOperation,
   type PostTaxRegistrationsOutput,
 } from "@nomoss/stripe-sdk/taxRegistrations";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { StripeTaxRegistrationPropsEntity } from "../resourceInputs/StripeTaxRegistrationPropsEntitySchema.js";
+import type { StripeTaxRegistrationProps } from "../resourceInputs/StripeTaxRegistrationPropsSchema.js";
+import {
+  type StripeTaxRegistrationOutputs,
+  StripeTaxRegistrationOutputsSchema,
+} from "../resourceOutputs.js";
 
 /**
  * The projectStripeTaxRegistrationOutputs function selects values to save

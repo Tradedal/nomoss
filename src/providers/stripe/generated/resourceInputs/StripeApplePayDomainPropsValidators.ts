@@ -10,7 +10,15 @@ export type StripeApplePayDomainPropsSchemaInputResourceInputProperties = {
 
 export const StripeApplePayDomainPropsSchemaInputResourceInputProperties =
   Schema.Struct({
-    domain_name: Schema.String,
+    domain_name: Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(2048).annotate({
+        expected: "a string with at most 2048 code points",
+      }),
+    ),
     expand: Schema.optionalKey(
       Schema.Array(
         Schema.String.check(

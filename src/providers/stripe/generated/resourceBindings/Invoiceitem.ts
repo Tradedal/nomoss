@@ -1,10 +1,3 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
 import type {
   GetInvoiceitemsInvoiceitemInput,
@@ -19,6 +12,13 @@ import {
   PostInvoiceitemsOperation,
   type PostInvoiceitemsOutput,
 } from "@nomoss/stripe-sdk/invoiceitems";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import type { StripeInvoiceitemPropsEntity } from "../resourceInputs/StripeInvoiceitemPropsEntitySchema.js";
 import type { StripeInvoiceitemProps } from "../resourceInputs/StripeInvoiceitemPropsSchema.js";
 import {

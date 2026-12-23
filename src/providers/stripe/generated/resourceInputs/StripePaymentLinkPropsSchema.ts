@@ -143,7 +143,18 @@ export const StripePaymentLinkPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. There must be at least 1 line item with a recurring price to use this field.",
-      }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+      })
+        .check(Schema.isFinite().annotate({ expected: "a finite number" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        )
+        .check(
+          Schema.isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
     ),
     automatic_tax: Schema.optionalKey(
       Schema.StructWithRest(
@@ -225,6 +236,10 @@ export const StripePaymentLinkPropsSchema = annotateResourceSchema(
                           expected: "a string with at most 5000 code points",
                         }),
                       ),
+                    ).check(
+                      Schema.isMaxLength(100).annotate({
+                        expected: "a value with a length of at most 100",
+                      }),
                     ),
                     Schema.Literal(""),
                   ]),
@@ -345,10 +360,21 @@ export const StripePaymentLinkPropsSchema = annotateResourceSchema(
             ),
           ],
         ).annotate({ title: "shipping_option_params" }),
-      ).annotate({
-        description:
-          "The shipping rate options to apply to [checkout sessions](https://docs.stripe.com/api/checkout/sessions) created by this payment link.",
-      }),
+      )
+        .annotate({
+          description:
+            "The shipping rate options to apply to [checkout sessions](https://docs.stripe.com/api/checkout/sessions) created by this payment link.",
+        })
+        .check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        )
+        .check(
+          Schema.isMaxLength(5).annotate({
+            expected: "a value with a length of at most 5",
+          }),
+        ),
     ),
     submit_type: Schema.optionalKey(
       StripePaymentLinkPropsSchemaInputResourceInputAlternatives_8,
@@ -374,6 +400,10 @@ export const StripePaymentLinkPropsSchema = annotateResourceSchema(
                           expected: "a string with at most 5000 code points",
                         }),
                       ),
+                    ).check(
+                      Schema.isMaxLength(100).annotate({
+                        expected: "a value with a length of at most 100",
+                      }),
                     ),
                     Schema.Literal(""),
                   ]),
@@ -444,7 +474,13 @@ export const StripePaymentLinkPropsSchema = annotateResourceSchema(
     transfer_data: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
-          amount: Schema.optionalKey(Schema.Int),
+          amount: Schema.optionalKey(
+            Schema.Int.check(
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+            ),
+          ),
           destination: Schema.String,
         }),
         [

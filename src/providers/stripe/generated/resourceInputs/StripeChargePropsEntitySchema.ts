@@ -65,14 +65,36 @@ export const StripeChargePropsEntitySchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "Amount intended to be collected by this payment. A positive integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) (e.g., 100 cents to charge $1.00 or 100 to charge ¥100, a zero-decimal currency). The minimum amount is $0.50 US or [equivalent in charge currency](https://docs.stripe.com/currencies#minimum-and-maximum-charge-amounts). The amount value supports up to eight digits (e.g., a value of 99999999 for a USD charge of $999,999.99).",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ),
-    application_fee: Schema.optionalKey(Schema.Int),
+    application_fee: Schema.optionalKey(
+      Schema.Int.check(
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ).check(
+        Schema.isLessThanOrEqualTo(999999999999).annotate({
+          expected: "a value less than or equal to 999999999999",
+        }),
+      ),
+    ),
     application_fee_amount: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "A fee in cents (or local equivalent) that will be applied to the charge and transferred to the application owner's Stripe account. The request must be made with an OAuth key or the `Stripe-Account` header in order to take an application fee. For more information, see the application fees [documentation](https://docs.stripe.com/connect/direct-charges#collect-fees).",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
     ),
     capture: Schema.optionalKey(
       Schema.Boolean.annotate({
@@ -158,11 +180,17 @@ export const StripeChargePropsEntitySchema = annotateResourceSchema(
       Schema.String.annotate({
         description:
           "The email address to which this charge's [receipt](https://docs.stripe.com/dashboard/receipts) will be sent. The receipt will not be sent until the charge is paid, and receipts are only sent for payments in live mode. If this charge is for a [Customer](https://docs.stripe.com/api/customers/object), the email address specified here will override the customer's email address. If `receipt_email` is specified for a charge in live mode, a receipt will be sent regardless of your [email settings](https://dashboard.stripe.com/account/emails).",
-      }).check(
-        Schema.isMaxCodePoints(800).annotate({
-          expected: "a string with at most 800 code points",
-        }),
-      ),
+      })
+        .check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        )
+        .check(
+          Schema.isMaxCodePoints(800).annotate({
+            expected: "a string with at most 800 code points",
+          }),
+        ),
     ),
     shipping: Schema.optionalKey(
       StripeChargePropsSchemaInputResourceInputProperties_1,
@@ -200,7 +228,13 @@ export const StripeChargePropsEntitySchema = annotateResourceSchema(
     transfer_data: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
-          amount: Schema.optionalKey(Schema.Int),
+          amount: Schema.optionalKey(
+            Schema.Int.check(
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+            ),
+          ),
           description: Schema.optionalKey(
             Schema.String.check(
               Schema.isMaxCodePoints(5000).annotate({
