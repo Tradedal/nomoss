@@ -1,10 +1,3 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
 import type {
   GetCheckoutSessionsSessionInput,
@@ -19,6 +12,13 @@ import {
   PostCheckoutSessionsSessionOperation,
   type PostCheckoutSessionsSessionOutput,
 } from "@nomoss/stripe-sdk/checkoutSessions";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import type { StripeCheckoutSessionPropsEntity } from "../resourceInputs/StripeCheckoutSessionPropsEntitySchema.js";
 import type { StripeCheckoutSessionProps } from "../resourceInputs/StripeCheckoutSessionPropsSchema.js";
 import {

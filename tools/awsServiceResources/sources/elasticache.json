@@ -2,8 +2,8 @@
   "serviceName": "ElastiCache",
   "smithy": {
     "specification": "refs/aws-api-models/models/elasticache/service/2015-02-02/elasticache-2015-02-02.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "2e120ce40dcc5da9d30756f76121ac00b319dcc1def7ce06d903748f7cdbd099",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "fa04aa55e9a505492396fccbe2aac31abafbe03631a20e5db2260876728e95fb",
     "serviceId": "com.amazonaws.elasticache#AmazonElastiCacheV9"
   }
 }

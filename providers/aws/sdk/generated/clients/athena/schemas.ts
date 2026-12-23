@@ -1,53 +1,50 @@
 // Generated from Smithy's official OpenAPI transformation. Do not edit.
 // biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
+import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  isPropertyNames,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
-  type Codec as Schema_Codec,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isInt as Schema_isInt,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
-  Literal as Schema_Literal,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  suspend as Schema_suspend,
-  Union as Schema_Union,
+  Uint8Array as Schema_Uint8Array,
+  Struct,
+  suspend,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^\\S+$", "u")),
+  isPattern(new globalThis.RegExp("^\\S+$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^[a-zA-Z_][a-zA-Z0-9_@:]{1,256}$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^[a-zA-Z_][a-zA-Z0-9_@:]{1,256}$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9._-]{1,128}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9._-]{1,128}$", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9._-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9._-]+$", "u")),
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$",
       "u",
@@ -56,7 +53,7 @@ const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(?!.*[/:\\\\])[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]+$",
       "u",
@@ -65,7 +62,7 @@ const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
       "u",
@@ -74,13 +71,26 @@ const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^(https|s3|S3):\\/\\/([^/]+)\\/?(.*)$", "u"),
+  isPattern(
+    new globalThis.RegExp(
+      "^arn:aws[a-z\\-]*:kms:[a-z0-9\\-]+:\\d{12}:(key\\/(mrk-)?[0-9a-f\\-]+|alias\\/[a-zA-Z0-9/_\\-]+)$",
+      "u",
+    ),
   ),
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
+    new globalThis.RegExp("^(https|s3|S3):\\/\\/([^/]+)\\/?(.*)$", "u"),
+  ),
+);
+
+const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^bytes=[0-9]+-[0-9]*$", "u")),
+);
+
+const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[a-z\\-]*:iam::\\d{12}:role\\/?[a-zA-Z_0-9+=,.@\\-_/]+$",
       "u",
@@ -88,12 +98,12 @@ const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^\\w+\\/[-+.\\w]+$", "u")),
+const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^\\w+\\/[-+.\\w]+$", "u")),
 );
 
-const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):sso::\\d{12}:application\\/(sso)?ins-[a-zA-Z0-9-.]{16}\\/apl-[a-zA-Z0-9]{16}$",
       "u",
@@ -101,25 +111,25 @@ const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp(".*", "u")),
-);
-
-const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[0-9]+$", "u")),
-);
-
 const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(new globalThis.RegExp(".*", "u")),
+);
+
+const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[0-9]+$", "u")),
+);
+
+const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
-      "^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:key\\/?[a-zA-Z_0-9+=,.@\\-_/]+$|^arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:alias\\/?[a-zA-Z_0-9+=,.@\\-_/]+$|^alias\\/[a-zA-Z0-9/_-]+$|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",
+      "^(arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:key\\/?[a-zA-Z_0-9+=,.@\\-_/]+|arn:aws[a-z\\-]*:kms:([a-z0-9\\-]+):\\d{12}:alias\\/?[a-zA-Z_0-9+=,.@\\-_/]+|alias\\/[a-zA-Z0-9/_-]+|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$",
       "u",
     ),
   ),
 );
 
-const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):sso:::instance\\/(sso)?ins-[a-zA-Z0-9-.]{16}$",
       "u",
@@ -127,16 +137,16 @@ const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9._/-]+$", "u")),
-);
-
-const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[^:*]*$", "u")),
-);
-
 const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9._/-]+$", "u")),
+);
+
+const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[^:*]*$", "u")),
+);
+
+const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^s3:\\/\\/[a-z0-9][a-z0-9\\-]*[a-z0-9](\\/.*)?$",
       "u",
@@ -144,14 +154,449 @@ const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
+export const BatchGetNamedQueryInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    NamedQueryIds: Schema_Array(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(128), schemaPattern),
+    ).check(isMinLength(1), isMaxLength(50)),
+  }),
+);
+
+export type BatchGetNamedQueryInput = {
+  readonly NamedQueryIds: ReadonlyArray<typeof Schema_String.Type>;
+};
+
 export const InternalServerException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(Schema_String),
+  Struct({
+    Message: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type InternalServerException = {
   readonly Message?: typeof Schema_String.Type;
+};
+
+export const InvalidRequestException = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    AthenaErrorCode: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      ),
+    ),
+    Message: optionalKey(optionalRestJsonMember(Schema_String)),
+  }),
+);
+
+export type InvalidRequestException = {
+  readonly AthenaErrorCode?: typeof Schema_String.Type;
+  readonly Message?: typeof Schema_String.Type;
+};
+
+export const BatchGetPreparedStatementInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      PreparedStatementNames: Schema_Array(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(256),
+          schemaPattern_2,
+        ),
+      ),
+      WorkGroup: Schema_String.check(schemaPattern_3),
+    }),
+);
+
+export type BatchGetPreparedStatementInput = {
+  readonly PreparedStatementNames: ReadonlyArray<typeof Schema_String.Type>;
+  readonly WorkGroup: typeof Schema_String.Type;
+};
+
+export const BatchGetQueryExecutionInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      QueryExecutionIds: Schema_Array(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(128),
+          schemaPattern,
+        ),
+      ).check(isMinLength(1), isMaxLength(50)),
+    }),
+);
+
+export type BatchGetQueryExecutionInput = {
+  readonly QueryExecutionIds: ReadonlyArray<typeof Schema_String.Type>;
+};
+
+export const CancelCapacityReservationInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Name: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(128),
+        schemaPattern_4,
+      ),
+    }),
+);
+
+export type CancelCapacityReservationInput = {
+  readonly Name: typeof Schema_String.Type;
+};
+
+export const CreateNamedQueryInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    Description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ),
+    ),
+    Database: Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
+    QueryString: Schema_String.check(isMinLength(1), isMaxCodePoints(262144)),
+    ClientRequestToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(32), isMaxCodePoints(128)),
+      ),
+    ),
+    WorkGroup: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
+    ),
+  }),
+);
+
+export type CreateNamedQueryInput = {
+  readonly Name: typeof Schema_String.Type;
+  readonly Description?: typeof Schema_String.Type;
+  readonly Database: typeof Schema_String.Type;
+  readonly QueryString: typeof Schema_String.Type;
+  readonly ClientRequestToken?: typeof Schema_String.Type;
+  readonly WorkGroup?: typeof Schema_String.Type;
+};
+
+export const CreateNamedQueryResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      NamedQueryId: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(128),
+            schemaPattern,
+          ),
+        ),
+      ),
+    }),
+);
+
+export type CreateNamedQueryResponseContent = {
+  readonly NamedQueryId?: typeof Schema_String.Type;
+};
+
+export const CreateNotebookInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    WorkGroup: Schema_String.check(schemaPattern_3),
+    Name: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255),
+      schemaPattern_6,
+    ),
+    ClientRequestToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(36),
+          schemaPattern_7,
+        ),
+      ),
+    ),
+  }),
+);
+
+export type CreateNotebookInput = {
+  readonly WorkGroup: typeof Schema_String.Type;
+  readonly Name: typeof Schema_String.Type;
+  readonly ClientRequestToken?: typeof Schema_String.Type;
+};
+
+export const CreateNotebookResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      NotebookId: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(36),
+            schemaPattern_7,
+          ),
+        ),
+      ),
+    }),
+);
+
+export type CreateNotebookResponseContent = {
+  readonly NotebookId?: typeof Schema_String.Type;
+};
+
+export const CreatePreparedStatementInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      StatementName: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(256),
+        schemaPattern_2,
+      ),
+      WorkGroup: Schema_String.check(schemaPattern_3),
+      QueryStatement: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(262144),
+      ),
+      Description: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
+    }),
+);
+
+export type CreatePreparedStatementInput = {
+  readonly StatementName: typeof Schema_String.Type;
+  readonly WorkGroup: typeof Schema_String.Type;
+  readonly QueryStatement: typeof Schema_String.Type;
+  readonly Description?: typeof Schema_String.Type;
+};
+
+export const CreatePresignedNotebookUrlRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      SessionId: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+    }),
+  );
+
+export type CreatePresignedNotebookUrlRequest = {
+  readonly SessionId: typeof Schema_String.Type;
+};
+
+export const CreatePresignedNotebookUrlResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      NotebookUrl: Schema_String,
+      AuthToken: Schema_String.annotate({ format: "password" }).check(
+        isMinCodePoints(0),
+        isMaxCodePoints(2048),
+      ),
+      AuthTokenExpirationTime: Schema_Number.check(Schema_isFinite()),
+    }),
+  );
+
+export type CreatePresignedNotebookUrlResponseContent = {
+  readonly NotebookUrl: typeof Schema_String.Type;
+  readonly AuthToken: typeof Schema_String.Type;
+  readonly AuthTokenExpirationTime: typeof Schema_Number.Type;
+};
+
+export const ResourceNotFoundException = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Message: optionalKey(optionalRestJsonMember(Schema_String)),
+    ResourceName: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1011)),
+      ),
+    ),
+  }),
+);
+
+export type ResourceNotFoundException = {
+  readonly Message?: typeof Schema_String.Type;
+  readonly ResourceName?: typeof Schema_String.Type;
+};
+
+export const DeleteCapacityReservationInput = CancelCapacityReservationInput;
+
+export type DeleteCapacityReservationInput = {
+  readonly Name: typeof Schema_String.Type;
+};
+
+export const DeleteDataCatalogInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_5,
+    ),
+    DeleteCatalogOnly: optionalKey(
+      optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
+    ),
+  }),
+);
+
+export type DeleteDataCatalogInput = {
+  readonly Name: typeof Schema_String.Type;
+  readonly DeleteCatalogOnly?: typeof Schema_Boolean.Type;
+};
+
+export const DeleteNamedQueryInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    NamedQueryId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(128),
+      schemaPattern,
+    ),
+  }),
+);
+
+export type DeleteNamedQueryInput = {
+  readonly NamedQueryId: typeof Schema_String.Type;
+};
+
+export const DeleteNotebookInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    NotebookId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(36),
+      schemaPattern_7,
+    ),
+  }),
+);
+
+export type DeleteNotebookInput = {
+  readonly NotebookId: typeof Schema_String.Type;
+};
+
+export const DeletePreparedStatementInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      StatementName: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(256),
+        schemaPattern_2,
+      ),
+      WorkGroup: Schema_String.check(schemaPattern_3),
+    }),
+);
+
+export type DeletePreparedStatementInput = {
+  readonly StatementName: typeof Schema_String.Type;
+  readonly WorkGroup: typeof Schema_String.Type;
+};
+
+export const DeleteWorkGroupInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    WorkGroup: Schema_String.check(schemaPattern_3),
+    RecursiveDeleteOption: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+  }),
+);
+
+export type DeleteWorkGroupInput = {
+  readonly WorkGroup: typeof Schema_String.Type;
+  readonly RecursiveDeleteOption?: typeof Schema_Boolean.Type;
+};
+
+export const ExportNotebookInput = DeleteNotebookInput;
+
+export type ExportNotebookInput = {
+  readonly NotebookId: typeof Schema_String.Type;
+};
+
+export const GetCalculationExecutionRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      CalculationExecutionId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(36),
+      ),
+    }),
+);
+
+export type GetCalculationExecutionRequest = {
+  readonly CalculationExecutionId: typeof Schema_String.Type;
+};
+
+export const GetCalculationExecutionCodeRequest =
+  GetCalculationExecutionRequest;
+
+export type GetCalculationExecutionCodeRequest = {
+  readonly CalculationExecutionId: typeof Schema_String.Type;
+};
+
+export const GetCalculationExecutionCodeResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      CodeBlock: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(68000)),
+        ),
+      ),
+    }),
+  );
+
+export type GetCalculationExecutionCodeResponseContent = {
+  readonly CodeBlock?: typeof Schema_String.Type;
+};
+
+export const GetCalculationExecutionStatusRequest =
+  GetCalculationExecutionRequest;
+
+export type GetCalculationExecutionStatusRequest = {
+  readonly CalculationExecutionId: typeof Schema_String.Type;
+};
+
+export const GetCapacityAssignmentConfigurationInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      CapacityReservationName: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(128),
+        schemaPattern_4,
+      ),
+    }),
+  );
+
+export type GetCapacityAssignmentConfigurationInput = {
+  readonly CapacityReservationName: typeof Schema_String.Type;
+};
+
+export const GetCapacityReservationInput = CancelCapacityReservationInput;
+
+export type GetCapacityReservationInput = {
+  readonly Name: typeof Schema_String.Type;
+};
+
+export const GetDataCatalogInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_5,
+    ),
+    WorkGroup: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
+    ),
+  }),
+);
+
+export type GetDataCatalogInput = {
+  readonly Name: typeof Schema_String.Type;
+  readonly WorkGroup?: typeof Schema_String.Type;
+};
+
+export const GetDatabaseInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    CatalogName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_5,
+    ),
+    DatabaseName: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    WorkGroup: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
+    ),
+  }),
+);
+
+export type GetDatabaseInput = {
+  readonly CatalogName: typeof Schema_String.Type;
+  readonly DatabaseName: typeof Schema_String.Type;
+  readonly WorkGroup?: typeof Schema_String.Type;
 };
 
 export const MetadataException = InternalServerException;
@@ -160,31 +605,534 @@ export type MetadataException = {
   readonly Message?: typeof Schema_String.Type;
 };
 
-export const GetResourceDashboardResponse = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      Url: Schema_String,
-    }),
-);
+export const GetNamedQueryInput = DeleteNamedQueryInput;
 
-export type GetResourceDashboardResponse = {
-  readonly Url: typeof Schema_String.Type;
+export type GetNamedQueryInput = {
+  readonly NamedQueryId: typeof Schema_String.Type;
 };
 
-export const GetSessionEndpointResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EndpointUrl: Schema_String,
-    AuthToken: Schema_String,
-    AuthTokenExpirationTime: Schema_Number.annotate({ format: "double" }).check(
-      Schema_isFinite(),
+export const GetNotebookMetadataInput = DeleteNotebookInput;
+
+export type GetNotebookMetadataInput = {
+  readonly NotebookId: typeof Schema_String.Type;
+};
+
+export const GetPreparedStatementInput = DeletePreparedStatementInput;
+
+export type GetPreparedStatementInput = {
+  readonly StatementName: typeof Schema_String.Type;
+  readonly WorkGroup: typeof Schema_String.Type;
+};
+
+export const GetQueryExecutionInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    QueryExecutionId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(128),
+      schemaPattern,
     ),
   }),
 );
 
-export type GetSessionEndpointResponse = {
+export type GetQueryExecutionInput = {
+  readonly QueryExecutionId: typeof Schema_String.Type;
+};
+
+export const GetQueryResultStreamInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    QueryExecutionId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(128),
+      schemaPattern,
+    ),
+    Range: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(0),
+          isMaxCodePoints(256),
+          schemaPattern_10,
+        ),
+      ),
+    ),
+  }),
+);
+
+export type GetQueryResultStreamInput = {
+  readonly QueryExecutionId: typeof Schema_String.Type;
+  readonly Range?: typeof Schema_String.Type;
+};
+
+export const GetQueryResultStreamOutput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Body: Schema_Uint8Array.annotate({ expected: "Uint8Array" }),
+    ContentType: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      ),
+    ),
+    ContentRange: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      ),
+    ),
+    AcceptRanges: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      ),
+    ),
+  }),
+);
+
+export type GetQueryResultStreamOutput = {
+  readonly Body: typeof Schema_Uint8Array.Type;
+  readonly ContentType?: typeof Schema_String.Type;
+  readonly ContentRange?: typeof Schema_String.Type;
+  readonly AcceptRanges?: typeof Schema_String.Type;
+};
+
+export const RangeNotSatisfiableException = InternalServerException;
+
+export type RangeNotSatisfiableException = {
+  readonly Message?: typeof Schema_String.Type;
+};
+
+export const GetQueryRuntimeStatisticsInput = GetQueryExecutionInput;
+
+export type GetQueryRuntimeStatisticsInput = {
+  readonly QueryExecutionId: typeof Schema_String.Type;
+};
+
+export const GetResourceDashboardRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      ResourceARN: Schema_String.check(isMinLength(1), isMaxCodePoints(1011)),
+    }),
+);
+
+export type GetResourceDashboardRequest = {
+  readonly ResourceARN: typeof Schema_String.Type;
+};
+
+export const GetResourceDashboardResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Url: Schema_String,
+    }),
+  );
+
+export type GetResourceDashboardResponseContent = {
+  readonly Url: typeof Schema_String.Type;
+};
+
+export const GetSessionRequest = CreatePresignedNotebookUrlRequest;
+
+export type GetSessionRequest = {
+  readonly SessionId: typeof Schema_String.Type;
+};
+
+export const GetSessionEndpointRequest = CreatePresignedNotebookUrlRequest;
+
+export type GetSessionEndpointRequest = {
+  readonly SessionId: typeof Schema_String.Type;
+};
+
+export const GetSessionEndpointResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      EndpointUrl: Schema_String,
+      AuthToken: Schema_String.annotate({ format: "password" }),
+      AuthTokenExpirationTime: Schema_Number.annotate({
+        format: "double",
+      }).check(Schema_isFinite()),
+    }),
+  );
+
+export type GetSessionEndpointResponseContent = {
   readonly EndpointUrl: typeof Schema_String.Type;
   readonly AuthToken: typeof Schema_String.Type;
   readonly AuthTokenExpirationTime: typeof Schema_Number.Type;
+};
+
+export const GetSessionStatusRequest = CreatePresignedNotebookUrlRequest;
+
+export type GetSessionStatusRequest = {
+  readonly SessionId: typeof Schema_String.Type;
+};
+
+export const GetTableMetadataInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    CatalogName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_5,
+    ),
+    DatabaseName: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    TableName: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    WorkGroup: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
+    ),
+  }),
+);
+
+export type GetTableMetadataInput = {
+  readonly CatalogName: typeof Schema_String.Type;
+  readonly DatabaseName: typeof Schema_String.Type;
+  readonly TableName: typeof Schema_String.Type;
+  readonly WorkGroup?: typeof Schema_String.Type;
+};
+
+export const GetWorkGroupInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    WorkGroup: Schema_String.check(schemaPattern_3),
+  }),
+);
+
+export type GetWorkGroupInput = {
+  readonly WorkGroup: typeof Schema_String.Type;
+};
+
+export const ImportNotebookResponseContent = CreateNotebookResponseContent;
+
+export type ImportNotebookResponseContent = {
+  readonly NotebookId?: typeof Schema_String.Type;
+};
+
+export const ListApplicationDPUSizesInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      MaxResults: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+            isLessThanOrEqualTo(100).annotate({
+              expected: "a value less than or equal to 100",
+            }),
+          ),
+        ),
+      ),
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
+    }),
+);
+
+export type ListApplicationDPUSizesInput = {
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
+export const ListCapacityReservationsInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
+      MaxResults: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+            isLessThanOrEqualTo(50).annotate({
+              expected: "a value less than or equal to 50",
+            }),
+          ),
+        ),
+      ),
+    }),
+);
+
+export type ListCapacityReservationsInput = {
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
+};
+
+export const ListDataCatalogsInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    NextToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ),
+    ),
+    MaxResults: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(2).annotate({
+            expected: "a value greater than or equal to 2",
+          }),
+          isLessThanOrEqualTo(50).annotate({
+            expected: "a value less than or equal to 50",
+          }),
+        ),
+      ),
+    ),
+    WorkGroup: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
+    ),
+  }),
+);
+
+export type ListDataCatalogsInput = {
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly WorkGroup?: typeof Schema_String.Type;
+};
+
+export const ListEngineVersionsInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    NextToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ),
+    ),
+    MaxResults: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(10).annotate({
+            expected: "a value less than or equal to 10",
+          }),
+        ),
+      ),
+    ),
+  }),
+);
+
+export type ListEngineVersionsInput = {
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
+};
+
+export const ListNamedQueriesInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    NextToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ),
+    ),
+    MaxResults: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+          isLessThanOrEqualTo(50).annotate({
+            expected: "a value less than or equal to 50",
+          }),
+        ),
+      ),
+    ),
+    WorkGroup: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
+    ),
+  }),
+);
+
+export type ListNamedQueriesInput = {
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly WorkGroup?: typeof Schema_String.Type;
+};
+
+export const ListNamedQueriesResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      NamedQueryIds: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(
+            Schema_String.check(
+              isMinLength(1),
+              isMaxCodePoints(128),
+              schemaPattern,
+            ),
+          ).check(isMinLength(1), isMaxLength(50)),
+        ),
+      ),
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
+    }),
+);
+
+export type ListNamedQueriesResponseContent = {
+  readonly NamedQueryIds?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
+export const ListNotebookSessionsRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      NotebookId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(36),
+        schemaPattern_7,
+      ),
+      MaxResults: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+            isLessThanOrEqualTo(100).annotate({
+              expected: "a value less than or equal to 100",
+            }),
+          ),
+        ),
+      ),
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
+    }),
+);
+
+export type ListNotebookSessionsRequest = {
+  readonly NotebookId: typeof Schema_String.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
+export const ListPreparedStatementsInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      WorkGroup: Schema_String.check(schemaPattern_3),
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
+      MaxResults: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+            isLessThanOrEqualTo(50).annotate({
+              expected: "a value less than or equal to 50",
+            }),
+          ),
+        ),
+      ),
+    }),
+);
+
+export type ListPreparedStatementsInput = {
+  readonly WorkGroup: typeof Schema_String.Type;
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
+};
+
+export const ListQueryExecutionsInput = ListNamedQueriesInput;
+
+export type ListQueryExecutionsInput = {
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly WorkGroup?: typeof Schema_String.Type;
+};
+
+export const ListQueryExecutionsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      QueryExecutionIds: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(
+            Schema_String.check(
+              isMinLength(1),
+              isMaxCodePoints(128),
+              schemaPattern,
+            ),
+          ).check(isMinLength(1), isMaxLength(50)),
+        ),
+      ),
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
+    }),
+  );
+
+export type ListQueryExecutionsResponseContent = {
+  readonly QueryExecutionIds?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
+export const ListSystemTableStatusesInput = ListCapacityReservationsInput;
+
+export type ListSystemTableStatusesInput = {
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
+};
+
+export const ListTagsForResourceInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ResourceARN: Schema_String.check(isMinLength(1), isMaxCodePoints(1011)),
+    NextToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ),
+    ),
+    MaxResults: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(75).annotate({
+            expected: "a value greater than or equal to 75",
+          }),
+        ),
+      ),
+    ),
+  }),
+);
+
+export type ListTagsForResourceInput = {
+  readonly ResourceARN: typeof Schema_String.Type;
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
+};
+
+export const ListWorkGroupsInput = ListCapacityReservationsInput;
+
+export type ListWorkGroupsInput = {
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
+};
+
+export const StartQueryExecutionResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      QueryExecutionId: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(128),
+            schemaPattern,
+          ),
+        ),
+      ),
+    }),
+  );
+
+export type StartQueryExecutionResponseContent = {
+  readonly QueryExecutionId?: typeof Schema_String.Type;
 };
 
 export const SessionAlreadyExistsException = InternalServerException;
@@ -193,266 +1141,380 @@ export type SessionAlreadyExistsException = {
   readonly Message?: typeof Schema_String.Type;
 };
 
-export const NamedQueryId = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(128),
-    schemaPattern.annotate({ identifier: "NamedQueryId" }),
-  ),
-);
+export const StopCalculationExecutionRequest = GetCalculationExecutionRequest;
 
-export type NamedQueryId = typeof Schema_String.Type;
+export type StopCalculationExecutionRequest = {
+  readonly CalculationExecutionId: typeof Schema_String.Type;
+};
 
-export const ErrorCode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(256).annotate({ identifier: "ErrorCode" }),
-  ),
-);
+export const StopQueryExecutionInput = GetQueryExecutionInput;
 
-export type ErrorCode = typeof Schema_String.Type;
+export type StopQueryExecutionInput = {
+  readonly QueryExecutionId: typeof Schema_String.Type;
+};
 
-export const StatementName = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(256),
-    schemaPattern_2.annotate({ identifier: "StatementName" }),
-  ),
-);
+export const TerminateSessionRequest = CreatePresignedNotebookUrlRequest;
 
-export type StatementName = typeof Schema_String.Type;
+export type TerminateSessionRequest = {
+  readonly SessionId: typeof Schema_String.Type;
+};
 
-export const WorkGroupName = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    schemaPattern_3.annotate({ identifier: "WorkGroupName" }),
-  ),
-);
-
-export type WorkGroupName = typeof Schema_String.Type;
-
-export const QueryExecutionId = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(128),
-    schemaPattern.annotate({ identifier: "QueryExecutionId" }),
-  ),
-);
-
-export type QueryExecutionId = typeof Schema_String.Type;
-
-export const CapacityReservationName = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(128),
-    schemaPattern_4.annotate({ identifier: "CapacityReservationName" }),
-  ),
-);
-
-export type CapacityReservationName = typeof Schema_String.Type;
-
-export const CatalogNameString = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(256),
-    schemaPattern_5.annotate({ identifier: "CatalogNameString" }),
-  ),
-);
-
-export type CatalogNameString = typeof Schema_String.Type;
-
-export const DataCatalogType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("LAMBDA"),
-    Schema_Literal("GLUE"),
-    Schema_Literal("HIVE"),
-    Schema_Literal("FEDERATED"),
-  ]).annotate({ identifier: "DataCatalogType" }),
-);
-
-export type DataCatalogType = "LAMBDA" | "GLUE" | "HIVE" | "FEDERATED";
-
-export const DescriptionString = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(1024).annotate({ identifier: "DescriptionString" }),
-  ),
-);
-
-export type DescriptionString = typeof Schema_String.Type;
-
-export const NameString = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(128).annotate({ identifier: "NameString" }),
-  ),
-);
-
-export type NameString = typeof Schema_String.Type;
-
-export const DatabaseString = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(255).annotate({ identifier: "DatabaseString" }),
-  ),
-);
-
-export type DatabaseString = typeof Schema_String.Type;
-
-export const QueryString = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(262144).annotate({ identifier: "QueryString" }),
-  ),
-);
-
-export type QueryString = typeof Schema_String.Type;
-
-export const IdempotencyToken = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinCodePoints(32),
-    Schema_isMaxCodePoints(128).annotate({ identifier: "IdempotencyToken" }),
-  ),
-);
-
-export type IdempotencyToken = typeof Schema_String.Type;
-
-export const NotebookName = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(255),
-    schemaPattern_6.annotate({ identifier: "NotebookName" }),
-  ),
-);
-
-export type NotebookName = typeof Schema_String.Type;
-
-export const ClientRequestToken = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(36),
-    schemaPattern_7.annotate({ identifier: "ClientRequestToken" }),
-  ),
-);
-
-export type ClientRequestToken = typeof Schema_String.Type;
-
-export const NotebookId = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(36),
-    schemaPattern_7.annotate({ identifier: "NotebookId" }),
-  ),
-);
-
-export type NotebookId = typeof Schema_String.Type;
-
-export const ThrottleReason = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("CONCURRENT_QUERY_LIMIT_EXCEEDED").annotate({
-    identifier: "ThrottleReason",
+export const UntagResourceInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ResourceARN: Schema_String.check(isMinLength(1), isMaxCodePoints(1011)),
+    TagKeys: Schema_Array(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    ),
   }),
 );
 
-export type ThrottleReason = "CONCURRENT_QUERY_LIMIT_EXCEEDED";
+export type UntagResourceInput = {
+  readonly ResourceARN: typeof Schema_String.Type;
+  readonly TagKeys: ReadonlyArray<typeof Schema_String.Type>;
+};
 
-export const SessionId = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(256).annotate({ identifier: "SessionId" }),
-  ),
+export const UpdateCapacityReservationInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      TargetDpus: Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(4).annotate({
+          expected: "a value greater than or equal to 4",
+        }),
+      ),
+      Name: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(128),
+        schemaPattern_4,
+      ),
+    }),
 );
 
-export type SessionId = typeof Schema_String.Type;
+export type UpdateCapacityReservationInput = {
+  readonly TargetDpus: typeof Schema_Number.Type;
+  readonly Name: typeof Schema_String.Type;
+};
 
-export const AuthToken = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(2048).annotate({ identifier: "AuthToken" }),
-  ),
+export const UpdateNamedQueryInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    NamedQueryId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(128),
+      schemaPattern,
+    ),
+    Name: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    Description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
+      ),
+    ),
+    QueryString: Schema_String.check(isMinLength(1), isMaxCodePoints(262144)),
+  }),
 );
 
-export type AuthToken = typeof Schema_String.Type;
+export type UpdateNamedQueryInput = {
+  readonly NamedQueryId: typeof Schema_String.Type;
+  readonly Name: typeof Schema_String.Type;
+  readonly Description?: typeof Schema_String.Type;
+  readonly QueryString: typeof Schema_String.Type;
+};
 
-export const AmazonResourceName = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(1011).annotate({ identifier: "AmazonResourceName" }),
-  ),
+export const UpdateNotebookMetadataInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      NotebookId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(36),
+        schemaPattern_7,
+      ),
+      ClientRequestToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(36),
+            schemaPattern_7,
+          ),
+        ),
+      ),
+      Name: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(255),
+        schemaPattern_6,
+      ),
+    }),
 );
 
-export type AmazonResourceName = typeof Schema_String.Type;
+export type UpdateNotebookMetadataInput = {
+  readonly NotebookId: typeof Schema_String.Type;
+  readonly ClientRequestToken?: typeof Schema_String.Type;
+  readonly Name: typeof Schema_String.Type;
+};
 
-export const WorkGroupDescriptionString = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024).annotate({
-      identifier: "WorkGroupDescriptionString",
+export const UpdatePreparedStatementInput = CreatePreparedStatementInput;
+
+export type UpdatePreparedStatementInput = {
+  readonly StatementName: typeof Schema_String.Type;
+  readonly WorkGroup: typeof Schema_String.Type;
+  readonly QueryStatement: typeof Schema_String.Type;
+  readonly Description?: typeof Schema_String.Type;
+};
+
+export const UnprocessedNamedQueryId = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    NamedQueryId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(128),
+          schemaPattern,
+        ),
+      ),
+    ),
+    ErrorCode: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      ),
+    ),
+    ErrorMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+  }).annotate({ identifier: "UnprocessedNamedQueryId" }),
+);
+
+export type UnprocessedNamedQueryId = {
+  readonly NamedQueryId?: typeof Schema_String.Type;
+  readonly ErrorCode?: typeof Schema_String.Type;
+  readonly ErrorMessage?: typeof Schema_String.Type;
+};
+
+export const PreparedStatement = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    StatementName: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(256),
+          schemaPattern_2,
+        ),
+      ),
+    ),
+    QueryStatement: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(262144)),
+      ),
+    ),
+    WorkGroupName: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
+    ),
+    Description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ),
+    ),
+    LastModifiedTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+  }).annotate({ identifier: "PreparedStatement" }),
+);
+
+export type PreparedStatement = {
+  readonly StatementName?: typeof Schema_String.Type;
+  readonly QueryStatement?: typeof Schema_String.Type;
+  readonly WorkGroupName?: typeof Schema_String.Type;
+  readonly Description?: typeof Schema_String.Type;
+  readonly LastModifiedTime?: typeof Schema_Number.Type;
+};
+
+export const UnprocessedPreparedStatementName =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      StatementName: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(256),
+            schemaPattern_2,
+          ),
+        ),
+      ),
+      ErrorCode: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+        ),
+      ),
+      ErrorMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    }).annotate({ identifier: "UnprocessedPreparedStatementName" }),
+  );
+
+export type UnprocessedPreparedStatementName = {
+  readonly StatementName?: typeof Schema_String.Type;
+  readonly ErrorCode?: typeof Schema_String.Type;
+  readonly ErrorMessage?: typeof Schema_String.Type;
+};
+
+export const UnprocessedQueryExecutionId = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      QueryExecutionId: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(128),
+            schemaPattern,
+          ),
+        ),
+      ),
+      ErrorCode: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+        ),
+      ),
+      ErrorMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    }).annotate({ identifier: "UnprocessedQueryExecutionId" }),
+);
+
+export type UnprocessedQueryExecutionId = {
+  readonly QueryExecutionId?: typeof Schema_String.Type;
+  readonly ErrorCode?: typeof Schema_String.Type;
+  readonly ErrorMessage?: typeof Schema_String.Type;
+};
+
+export const Tag = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Key: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+      ),
+    ),
+    Value: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+      ),
+    ),
+  }).annotate({ identifier: "Tag" }),
+);
+
+export type Tag = {
+  readonly Key?: typeof Schema_String.Type;
+  readonly Value?: typeof Schema_String.Type;
+};
+
+export const DataCatalogType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "DataCatalogType" }),
+);
+
+export type DataCatalogType = typeof Schema_String.Type;
+
+export const ParametersMap = /* @__PURE__ */ initializeSchema(() =>
+  Schema_Record(
+    Schema_String,
+    Schema_String.check(isMinCodePoints(0), isMaxCodePoints(51200)),
+  ).check(
+    isPropertyNames(
+      Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(255),
+        schemaPattern_5,
+      ),
+    ).annotate({
+      identifier: "ParametersMap",
+      expected: "an object with property names matching the schema",
     }),
   ),
 );
 
-export type WorkGroupDescriptionString = typeof Schema_String.Type;
+export type ParametersMap = Readonly<
+  Record<typeof Schema_String.Type, typeof Schema_String.Type>
+>;
 
-export const Payload = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(10485760).annotate({ identifier: "Payload" }),
-  ),
+export const ThrottleReason = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "ThrottleReason" }),
 );
 
-export type Payload = typeof Schema_String.Type;
+export type ThrottleReason = typeof Schema_String.Type;
 
-export const CalculationExecutionId = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(36).annotate({
-      identifier: "CalculationExecutionId",
-    }),
-  ),
+export const SystemTableName = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "SystemTableName" }),
 );
 
-export type CalculationExecutionId = typeof Schema_String.Type;
+export type SystemTableName = typeof Schema_String.Type;
 
-export const S3Uri = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024),
-    schemaPattern_8.annotate({ identifier: "S3Uri" }),
-  ),
+export const CalculationStatistics = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    DpuExecutionInMillis: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    Progress: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ),
+    ),
+  }).annotate({ identifier: "CalculationStatistics" }),
 );
 
-export type S3Uri = typeof Schema_String.Type;
+export type CalculationStatistics = {
+  readonly DpuExecutionInMillis?: typeof Schema_Number.Type;
+  readonly Progress?: typeof Schema_String.Type;
+};
 
-export const CodeBlock = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(68000).annotate({ identifier: "CodeBlock" }),
-  ),
+export const CalculationResult = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    StdOutS3Uri: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(0),
+          isMaxCodePoints(1024),
+          schemaPattern_9,
+        ),
+      ),
+    ),
+    StdErrorS3Uri: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(0),
+          isMaxCodePoints(1024),
+          schemaPattern_9,
+        ),
+      ),
+    ),
+    ResultS3Uri: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(0),
+          isMaxCodePoints(1024),
+          schemaPattern_9,
+        ),
+      ),
+    ),
+    ResultType: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(256),
+          schemaPattern_12,
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "CalculationResult" }),
 );
 
-export type CodeBlock = typeof Schema_String.Type;
-
-export const Token = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(1024).annotate({ identifier: "Token" }),
-  ),
-);
-
-export type Token = typeof Schema_String.Type;
+export type CalculationResult = {
+  readonly StdOutS3Uri?: typeof Schema_String.Type;
+  readonly StdErrorS3Uri?: typeof Schema_String.Type;
+  readonly ResultS3Uri?: typeof Schema_String.Type;
+  readonly ResultType?: typeof Schema_String.Type;
+};
 
 export const QueryResultType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("DATA_MANIFEST"),
-    Schema_Literal("DATA_ROWS"),
-  ]).annotate({ identifier: "QueryResultType" }),
+  Schema_String.annotate({ identifier: "QueryResultType" }),
 );
 
-export type QueryResultType = "DATA_MANIFEST" | "DATA_ROWS";
+export type QueryResultType = typeof Schema_String.Type;
 
 export const SessionStatistics = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DpuExecutionInMillis: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+  Struct({
+    DpuExecutionInMillis: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "SessionStatistics" }),
 );
@@ -462,296 +1524,315 @@ export type SessionStatistics = {
 };
 
 export const NotebookType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("IPYNB").annotate({ identifier: "NotebookType" }),
+  Schema_String.annotate({ identifier: "NotebookType" }),
 );
 
-export type NotebookType = "IPYNB";
+export type NotebookType = typeof Schema_String.Type;
+
+export const ApplicationDPUSizes = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ApplicationRuntimeId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+      ),
+    ),
+    SupportedDPUSizes: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(
+          Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "ApplicationDPUSizes" }),
+);
+
+export type ApplicationDPUSizes = {
+  readonly ApplicationRuntimeId?: typeof Schema_String.Type;
+  readonly SupportedDPUSizes?: ReadonlyArray<typeof Schema_Number.Type>;
+};
 
 export const CalculationExecutionState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CREATING"),
-    Schema_Literal("CREATED"),
-    Schema_Literal("QUEUED"),
-    Schema_Literal("RUNNING"),
-    Schema_Literal("CANCELING"),
-    Schema_Literal("CANCELED"),
-    Schema_Literal("COMPLETED"),
-    Schema_Literal("FAILED"),
-  ]).annotate({ identifier: "CalculationExecutionState" }),
+  Schema_String.annotate({ identifier: "CalculationExecutionState" }),
 );
 
-export type CalculationExecutionState =
-  | "CREATING"
-  | "CREATED"
-  | "QUEUED"
-  | "RUNNING"
-  | "CANCELING"
-  | "CANCELED"
-  | "COMPLETED"
-  | "FAILED";
+export type CalculationExecutionState = typeof Schema_String.Type;
 
-export const SessionManagerToken = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(2048).annotate({
-      identifier: "SessionManagerToken",
-    }),
-  ),
+export const DatabaseAttributes = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "DatabaseAttributes" }),
 );
 
-export type SessionManagerToken = typeof Schema_String.Type;
+export type DatabaseAttributes = typeof Schema_String.Type;
+
+export const EngineVersion = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    SelectedEngineVersion: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+      ),
+    ),
+    EffectiveEngineVersion: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+      ),
+    ),
+  }).annotate({ identifier: "EngineVersion" }),
+);
+
+export type EngineVersion = {
+  readonly SelectedEngineVersion?: typeof Schema_String.Type;
+  readonly EffectiveEngineVersion?: typeof Schema_String.Type;
+};
 
 export const ExecutorState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CREATING"),
-    Schema_Literal("CREATED"),
-    Schema_Literal("REGISTERED"),
-    Schema_Literal("TERMINATING"),
-    Schema_Literal("TERMINATED"),
-    Schema_Literal("FAILED"),
-  ]).annotate({ identifier: "ExecutorState" }),
+  Schema_String.annotate({ identifier: "ExecutorState" }),
 );
 
-export type ExecutorState =
-  | "CREATING"
-  | "CREATED"
-  | "REGISTERED"
-  | "TERMINATING"
-  | "TERMINATED"
-  | "FAILED";
+export type ExecutorState = typeof Schema_String.Type;
+
+export const FilterDefinition = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(255),
+          schemaPattern_6,
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "FilterDefinition" }),
+);
+
+export type FilterDefinition = {
+  readonly Name?: typeof Schema_String.Type;
+};
+
+export const NotebookSessionSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    SessionId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      ),
+    ),
+    CreationTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+  }).annotate({ identifier: "NotebookSessionSummary" }),
+);
+
+export type NotebookSessionSummary = {
+  readonly SessionId?: typeof Schema_String.Type;
+  readonly CreationTime?: typeof Schema_Number.Type;
+};
+
+export const PreparedStatementSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    StatementName: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(256),
+          schemaPattern_2,
+        ),
+      ),
+    ),
+    LastModifiedTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+  }).annotate({ identifier: "PreparedStatementSummary" }),
+);
+
+export type PreparedStatementSummary = {
+  readonly StatementName?: typeof Schema_String.Type;
+  readonly LastModifiedTime?: typeof Schema_Number.Type;
+};
 
 export const SessionState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CREATING"),
-    Schema_Literal("CREATED"),
-    Schema_Literal("IDLE"),
-    Schema_Literal("BUSY"),
-    Schema_Literal("TERMINATING"),
-    Schema_Literal("TERMINATED"),
-    Schema_Literal("DEGRADED"),
-    Schema_Literal("FAILED"),
-  ]).annotate({ identifier: "SessionState" }),
+  Schema_String.annotate({ identifier: "SessionState" }),
 );
 
-export type SessionState =
-  | "CREATING"
-  | "CREATED"
-  | "IDLE"
-  | "BUSY"
-  | "TERMINATING"
-  | "TERMINATED"
-  | "DEGRADED"
-  | "FAILED";
+export type SessionState = typeof Schema_String.Type;
 
-export const ExpressionString = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256).annotate({ identifier: "ExpressionString" }),
-  ),
+export const TableAttributes = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "TableAttributes" }),
 );
 
-export type ExpressionString = typeof Schema_String.Type;
+export type TableAttributes = typeof Schema_String.Type;
 
-export const ExecutionParameter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(1024).annotate({ identifier: "ExecutionParameter" }),
-  ),
-);
-
-export type ExecutionParameter = typeof Schema_String.Type;
-
-export const RoleArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinCodePoints(20),
-    Schema_isMaxCodePoints(2048),
-    schemaPattern_9.annotate({ identifier: "RoleArn" }),
-  ),
-);
-
-export type RoleArn = typeof Schema_String.Type;
-
-export const TagKey = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(128).annotate({ identifier: "TagKey" }),
-  ),
-);
-
-export type TagKey = typeof Schema_String.Type;
-
-export const NamedQueryDescriptionString = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(1024).annotate({
-        identifier: "NamedQueryDescriptionString",
-      }),
+export const CapacityAssignment = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    WorkGroupNames: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(Schema_String.check(schemaPattern_3)),
+      ),
     ),
+  }).annotate({ identifier: "CapacityAssignment" }),
 );
 
-export type NamedQueryDescriptionString = typeof Schema_String.Type;
+export type CapacityAssignment = {
+  readonly WorkGroupNames?: ReadonlyArray<typeof Schema_String.Type>;
+};
+
+export const CalculationConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    CodeBlock: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(68000)),
+      ),
+    ),
+  }).annotate({ identifier: "CalculationConfiguration" }),
+);
+
+export type CalculationConfiguration = {
+  readonly CodeBlock?: typeof Schema_String.Type;
+};
+
+export const QueryExecutionContext = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Database: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
+      ),
+    ),
+    Catalog: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(256),
+          schemaPattern_5,
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "QueryExecutionContext" }),
+);
+
+export type QueryExecutionContext = {
+  readonly Database?: typeof Schema_String.Type;
+  readonly Catalog?: typeof Schema_String.Type;
+};
 
 export const WorkGroupState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ENABLED"),
-    Schema_Literal("DISABLED"),
-  ]).annotate({ identifier: "WorkGroupState" }),
+  Schema_String.annotate({ identifier: "WorkGroupState" }),
 );
 
-export type WorkGroupState = "ENABLED" | "DISABLED";
+export type WorkGroupState = typeof Schema_String.Type;
 
 export const StatementType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("DDL"),
-    Schema_Literal("DML"),
-    Schema_Literal("UTILITY"),
-  ]).annotate({ identifier: "StatementType" }),
+  Schema_String.annotate({ identifier: "StatementType" }),
 );
 
-export type StatementType = "DDL" | "DML" | "UTILITY";
+export type StatementType = typeof Schema_String.Type;
 
-export const TagValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256).annotate({ identifier: "TagValue" }),
-  ),
+export const CompatibilityContext = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Id: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(38),
+          isMaxCodePoints(38),
+          schemaPattern,
+        ),
+      ),
+    ),
+    SourceQueryExecutionId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(128),
+          schemaPattern,
+        ),
+      ),
+    ),
+    SourceWorkGroup: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
+    ),
+  }).annotate({ identifier: "CompatibilityContext" }),
 );
 
-export type TagValue = typeof Schema_String.Type;
-
-export const ParametersMapValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(51200).annotate({
-      identifier: "ParametersMapValue",
-    }),
-  ),
-);
-
-export type ParametersMapValue = typeof Schema_String.Type;
+export type CompatibilityContext = {
+  readonly Id?: typeof Schema_String.Type;
+  readonly SourceQueryExecutionId?: typeof Schema_String.Type;
+  readonly SourceWorkGroup?: typeof Schema_String.Type;
+};
 
 export const DataCatalogStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("CREATE_IN_PROGRESS"),
-    Schema_Literal("CREATE_COMPLETE"),
-    Schema_Literal("CREATE_FAILED"),
-    Schema_Literal("CREATE_FAILED_CLEANUP_IN_PROGRESS"),
-    Schema_Literal("CREATE_FAILED_CLEANUP_COMPLETE"),
-    Schema_Literal("CREATE_FAILED_CLEANUP_FAILED"),
-    Schema_Literal("DELETE_IN_PROGRESS"),
-    Schema_Literal("DELETE_COMPLETE"),
-    Schema_Literal("DELETE_FAILED"),
-  ]).annotate({ identifier: "DataCatalogStatus" }),
+  Schema_String.annotate({ identifier: "DataCatalogStatus" }),
 );
 
-export type DataCatalogStatus =
-  | "CREATE_IN_PROGRESS"
-  | "CREATE_COMPLETE"
-  | "CREATE_FAILED"
-  | "CREATE_FAILED_CLEANUP_IN_PROGRESS"
-  | "CREATE_FAILED_CLEANUP_COMPLETE"
-  | "CREATE_FAILED_CLEANUP_FAILED"
-  | "DELETE_IN_PROGRESS"
-  | "DELETE_COMPLETE"
-  | "DELETE_FAILED";
+export type DataCatalogStatus = typeof Schema_String.Type;
 
 export const ConnectionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("DYNAMODB"),
-    Schema_Literal("MYSQL"),
-    Schema_Literal("POSTGRESQL"),
-    Schema_Literal("REDSHIFT"),
-    Schema_Literal("ORACLE"),
-    Schema_Literal("SYNAPSE"),
-    Schema_Literal("SQLSERVER"),
-    Schema_Literal("DB2"),
-    Schema_Literal("OPENSEARCH"),
-    Schema_Literal("BIGQUERY"),
-    Schema_Literal("GOOGLECLOUDSTORAGE"),
-    Schema_Literal("HBASE"),
-    Schema_Literal("DOCUMENTDB"),
-    Schema_Literal("CMDB"),
-    Schema_Literal("TPCDS"),
-    Schema_Literal("TIMESTREAM"),
-    Schema_Literal("SAPHANA"),
-    Schema_Literal("SNOWFLAKE"),
-    Schema_Literal("DATALAKEGEN2"),
-    Schema_Literal("DB2AS400"),
-  ]).annotate({ identifier: "ConnectionType" }),
+  Schema_String.annotate({ identifier: "ConnectionType" }),
 );
 
-export type ConnectionType =
-  | "DYNAMODB"
-  | "MYSQL"
-  | "POSTGRESQL"
-  | "REDSHIFT"
-  | "ORACLE"
-  | "SYNAPSE"
-  | "SQLSERVER"
-  | "DB2"
-  | "OPENSEARCH"
-  | "BIGQUERY"
-  | "GOOGLECLOUDSTORAGE"
-  | "HBASE"
-  | "DOCUMENTDB"
-  | "CMDB"
-  | "TPCDS"
-  | "TIMESTREAM"
-  | "SAPHANA"
-  | "SNOWFLAKE"
-  | "DATALAKEGEN2"
-  | "DB2AS400";
+export type ConnectionType = typeof Schema_String.Type;
 
-export const CalculationResultType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(256),
-    schemaPattern_10.annotate({ identifier: "CalculationResultType" }),
-  ),
+export const CustomerContentEncryptionConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      KmsKey: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(2048),
+        schemaPattern_16,
+      ),
+    }).annotate({ identifier: "CustomerContentEncryptionConfiguration" }),
+  );
+
+export type CustomerContentEncryptionConfiguration = {
+  readonly KmsKey: typeof Schema_String.Type;
+};
+
+export const IdentityCenterConfiguration = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      EnableIdentityCenter: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      IdentityCenterInstanceArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(0),
+            isMaxCodePoints(255),
+            schemaPattern_17,
+          ),
+        ),
+      ),
+    }).annotate({ identifier: "IdentityCenterConfiguration" }),
 );
 
-export type CalculationResultType = typeof Schema_String.Type;
+export type IdentityCenterConfiguration = {
+  readonly EnableIdentityCenter?: typeof Schema_Boolean.Type;
+  readonly IdentityCenterInstanceArn?: typeof Schema_String.Type;
+};
 
 export const CapacityReservationStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("PENDING"),
-    Schema_Literal("ACTIVE"),
-    Schema_Literal("CANCELLING"),
-    Schema_Literal("CANCELLED"),
-    Schema_Literal("FAILED"),
-    Schema_Literal("UPDATE_PENDING"),
-  ]).annotate({ identifier: "CapacityReservationStatus" }),
+  Schema_String.annotate({ identifier: "CapacityReservationStatus" }),
 );
 
-export type CapacityReservationStatus =
-  | "PENDING"
-  | "ACTIVE"
-  | "CANCELLING"
-  | "CANCELLED"
-  | "FAILED"
-  | "UPDATE_PENDING";
+export type CapacityReservationStatus = typeof Schema_String.Type;
 
 export const QueryRuntimeStatisticsTimeline = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      QueryQueueTimeInMillis: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+    Struct({
+      QueryQueueTimeInMillis: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      ServicePreProcessingTimeInMillis: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+      ServicePreProcessingTimeInMillis: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      QueryPlanningTimeInMillis: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+      QueryPlanningTimeInMillis: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      EngineExecutionTimeInMillis: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+      EngineExecutionTimeInMillis: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      ServiceProcessingTimeInMillis: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+      ServiceProcessingTimeInMillis: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      TotalExecutionTimeInMillis: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+      TotalExecutionTimeInMillis: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "QueryRuntimeStatisticsTimeline" }),
 );
@@ -766,18 +1847,18 @@ export type QueryRuntimeStatisticsTimeline = {
 };
 
 export const QueryRuntimeStatisticsRows = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    InputRows: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+  Struct({
+    InputRows: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    InputBytes: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+    InputBytes: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    OutputBytes: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+    OutputBytes: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    OutputRows: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+    OutputRows: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "QueryRuntimeStatisticsRows" }),
 );
@@ -789,69 +1870,114 @@ export type QueryRuntimeStatisticsRows = {
   readonly OutputRows?: typeof Schema_Number.Type;
 };
 
-export const TableTypeString = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(255).annotate({ identifier: "TableTypeString" }),
-  ),
-);
-
-export type TableTypeString = typeof Schema_String.Type;
-
-export const IdentityCenterApplicationArn = /* @__PURE__ */ initializeSchema(
+export const ManagedLoggingConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(255),
-      schemaPattern_11.annotate({ identifier: "IdentityCenterApplicationArn" }),
+    Struct({
+      Enabled: Schema_Boolean,
+      KmsKey: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(2048),
+            schemaPattern_16,
+          ),
+        ),
+      ),
+    }).annotate({ identifier: "ManagedLoggingConfiguration" }),
+);
+
+export type ManagedLoggingConfiguration = {
+  readonly Enabled: typeof Schema_Boolean.Type;
+  readonly KmsKey?: typeof Schema_String.Type;
+};
+
+export const S3LoggingConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Enabled: Schema_Boolean,
+    KmsKey: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_16,
+        ),
+      ),
     ),
+    LogLocation: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(0),
+          isMaxCodePoints(1024),
+          schemaPattern_20,
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "S3LoggingConfiguration" }),
 );
 
-export type IdentityCenterApplicationArn = typeof Schema_String.Type;
+export type S3LoggingConfiguration = {
+  readonly Enabled: typeof Schema_Boolean.Type;
+  readonly KmsKey?: typeof Schema_String.Type;
+  readonly LogLocation?: typeof Schema_String.Type;
+};
 
-export const ExecutorId = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(100000),
-    schemaPattern_12.annotate({ identifier: "ExecutorId" }),
-  ),
+export const Column = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    Type: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(0),
+          isMaxCodePoints(4096),
+          schemaPattern_5,
+        ),
+      ),
+    ),
+    Comment: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(0),
+          isMaxCodePoints(255),
+          schemaPattern_5,
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "Column" }),
 );
 
-export type ExecutorId = typeof Schema_String.Type;
+export type Column = {
+  readonly Name: typeof Schema_String.Type;
+  readonly Type?: typeof Schema_String.Type;
+  readonly Comment?: typeof Schema_String.Type;
+};
 
 export const ExecutorType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("COORDINATOR"),
-    Schema_Literal("GATEWAY"),
-    Schema_Literal("WORKER"),
-  ]).annotate({ identifier: "ExecutorType" }),
+  Schema_String.annotate({ identifier: "ExecutorType" }),
 );
 
-export type ExecutorType = "COORDINATOR" | "GATEWAY" | "WORKER";
+export type ExecutorType = typeof Schema_String.Type;
 
-export const AwsAccountId = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinCodePoints(12),
-    Schema_isMaxCodePoints(12),
-    schemaPattern_13.annotate({ identifier: "AwsAccountId" }),
-  ),
+export const SystemTableType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "SystemTableType" }),
 );
 
-export type AwsAccountId = typeof Schema_String.Type;
+export type SystemTableType = typeof Schema_String.Type;
 
 export const ResultReuseByAgeConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Enabled: Schema_Boolean.annotate({ default: false }),
-      MaxAgeInMinutes: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
-            expected: "a value greater than or equal to 0",
-          }),
-          Schema_isLessThanOrEqualTo(10080).annotate({
-            expected: "a value less than or equal to 10080",
-          }),
+      MaxAgeInMinutes: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(0).annotate({
+              expected: "a value greater than or equal to 0",
+            }),
+            isLessThanOrEqualTo(10080).annotate({
+              expected: "a value less than or equal to 10080",
+            }),
+          ),
         ),
       ),
     }).annotate({ identifier: "ResultReuseByAgeConfiguration" }),
@@ -862,49 +1988,71 @@ export type ResultReuseByAgeConfiguration = {
   readonly MaxAgeInMinutes?: typeof Schema_Number.Type;
 };
 
-export const QueryExecutionState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("QUEUED"),
-    Schema_Literal("RUNNING"),
-    Schema_Literal("SUCCEEDED"),
-    Schema_Literal("FAILED"),
-    Schema_Literal("CANCELLED"),
-  ]).annotate({ identifier: "QueryExecutionState" }),
+export const CompatibilityStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "CompatibilityStatus" }),
 );
 
-export type QueryExecutionState =
-  | "QUEUED"
-  | "RUNNING"
-  | "SUCCEEDED"
-  | "FAILED"
-  | "CANCELLED";
+export type CompatibilityStatus = typeof Schema_String.Type;
+
+export const CompatibilityConfidence = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "CompatibilityConfidence" }),
+);
+
+export type CompatibilityConfidence = typeof Schema_String.Type;
+
+export const ManagedQueryResultsEncryptionConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      KmsKey: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(2048),
+        schemaPattern_16,
+      ),
+    }).annotate({ identifier: "ManagedQueryResultsEncryptionConfiguration" }),
+  );
+
+export type ManagedQueryResultsEncryptionConfiguration = {
+  readonly KmsKey: typeof Schema_String.Type;
+};
+
+export const QueryExecutionState = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "QueryExecutionState" }),
+);
+
+export type QueryExecutionState = typeof Schema_String.Type;
 
 export const AthenaError = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ErrorCategory: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-        Schema_isLessThanOrEqualTo(3).annotate({
-          expected: "a value less than or equal to 3",
-        }),
+  Struct({
+    ErrorCategory: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(3).annotate({
+            expected: "a value less than or equal to 3",
+          }),
+        ),
       ),
     ),
-    ErrorType: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-        Schema_isLessThanOrEqualTo(9999).annotate({
-          expected: "a value less than or equal to 9999",
-        }),
+    ErrorType: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+          isLessThanOrEqualTo(9999).annotate({
+            expected: "a value less than or equal to 9999",
+          }),
+        ),
       ),
     ),
-    Retryable: Schema_optionalKey(Schema_Boolean.annotate({ default: false })),
-    ErrorMessage: Schema_optionalKey(Schema_String),
+    Retryable: optionalKey(
+      optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
+    ),
+    ErrorMessage: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "AthenaError" }),
 );
 
@@ -916,7 +2064,7 @@ export type AthenaError = {
 };
 
 export const ResultReuseInformation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ReusedPreviousResult: Schema_Boolean.annotate({ default: false }),
   }).annotate({ identifier: "ResultReuseInformation" }),
 );
@@ -926,46 +2074,20 @@ export type ResultReuseInformation = {
 };
 
 export const AuthenticationType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("DIRECTORY_IDENTITY").annotate({
-    identifier: "AuthenticationType",
-  }),
+  Schema_String.annotate({ identifier: "AuthenticationType" }),
 );
 
-export type AuthenticationType = "DIRECTORY_IDENTITY";
-
-export const KmsKey = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(2048),
-    schemaPattern_14.annotate({ identifier: "KmsKey" }),
-  ),
-);
-
-export type KmsKey = typeof Schema_String.Type;
-
-export const IdentityCenterInstanceArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(255),
-    schemaPattern_15.annotate({ identifier: "IdentityCenterInstanceArn" }),
-  ),
-);
-
-export type IdentityCenterInstanceArn = typeof Schema_String.Type;
+export type AuthenticationType = typeof Schema_String.Type;
 
 export const CapacityAllocationStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("PENDING"),
-    Schema_Literal("SUCCEEDED"),
-    Schema_Literal("FAILED"),
-  ]).annotate({ identifier: "CapacityAllocationStatus" }),
+  Schema_String.annotate({ identifier: "CapacityAllocationStatus" }),
 );
 
-export type CapacityAllocationStatus = "PENDING" | "SUCCEEDED" | "FAILED";
+export type CapacityAllocationStatus = typeof Schema_String.Type;
 
 export const Datum = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    VarCharValue: Schema_optionalKey(Schema_String),
+  Struct({
+    VarCharValue: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "Datum" }),
 );
 
@@ -973,19 +2095,21 @@ export type Datum = {
   readonly VarCharValue?: typeof Schema_String.Type;
 };
 
-export const QueryStagePlanNode: Schema_Codec<QueryStagePlanNode> =
+export const QueryStagePlanNode: Codec<QueryStagePlanNode> =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Name: Schema_optionalKey(Schema_String),
-      Identifier: Schema_optionalKey(Schema_String),
-      Children: Schema_optionalKey(
-        Schema_Array(
-          Schema_suspend(
-            (): Schema_Codec<QueryStagePlanNode> => QueryStagePlanNode,
+    Struct({
+      Name: optionalKey(optionalRestJsonMember(Schema_String)),
+      Identifier: optionalKey(optionalRestJsonMember(Schema_String)),
+      Children: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(
+            suspend((): Codec<QueryStagePlanNode> => QueryStagePlanNode),
           ),
         ),
       ),
-      RemoteSources: Schema_optionalKey(Schema_Array(Schema_String)),
+      RemoteSources: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
+      ),
     }).annotate({ identifier: "QueryStagePlanNode" }),
   );
 
@@ -996,29 +2120,9 @@ export type QueryStagePlanNode = {
   readonly RemoteSources?: ReadonlyArray<typeof Schema_String.Type>;
 };
 
-export const LogGroupName = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(512),
-    schemaPattern_16.annotate({ identifier: "LogGroupName" }),
-  ),
-);
-
-export type LogGroupName = typeof Schema_String.Type;
-
-export const LogStreamNamePrefix = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(512),
-    schemaPattern_17.annotate({ identifier: "LogStreamNamePrefix" }),
-  ),
-);
-
-export type LogStreamNamePrefix = typeof Schema_String.Type;
-
 export const LogTypesMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_Array(Schema_String)).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "LogTypesMap",
       expected: "an object with property names matching the schema",
     }),
@@ -1029,615 +2133,193 @@ export type LogTypesMap = Readonly<
   Record<typeof Schema_String.Type, ReadonlyArray<typeof Schema_String.Type>>
 >;
 
-export const S3OutputLocation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(1024),
-    schemaPattern_18.annotate({ identifier: "S3OutputLocation" }),
-  ),
-);
-
-export type S3OutputLocation = typeof Schema_String.Type;
-
 export const EncryptionOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("SSE_S3"),
-    Schema_Literal("SSE_KMS"),
-    Schema_Literal("CSE_KMS"),
-  ]).annotate({ identifier: "EncryptionOption" }),
+  Schema_String.annotate({ identifier: "EncryptionOption" }),
 );
 
-export type EncryptionOption = "SSE_S3" | "SSE_KMS" | "CSE_KMS";
-
-export const TypeString = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(4096),
-    schemaPattern_5.annotate({ identifier: "TypeString" }),
-  ),
-);
-
-export type TypeString = typeof Schema_String.Type;
-
-export const CommentString = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(255),
-    schemaPattern_5.annotate({ identifier: "CommentString" }),
-  ),
-);
-
-export type CommentString = typeof Schema_String.Type;
+export type EncryptionOption = typeof Schema_String.Type;
 
 export const S3AclOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("BUCKET_OWNER_FULL_CONTROL").annotate({
-    identifier: "S3AclOption",
-  }),
+  Schema_String.annotate({ identifier: "S3AclOption" }),
 );
 
-export type S3AclOption = "BUCKET_OWNER_FULL_CONTROL";
+export type S3AclOption = typeof Schema_String.Type;
 
 export const ColumnNullable = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("NOT_NULL"),
-    Schema_Literal("NULLABLE"),
-    Schema_Literal("UNKNOWN"),
-  ]).annotate({ identifier: "ColumnNullable" }),
+  Schema_String.annotate({ identifier: "ColumnNullable" }),
 );
 
-export type ColumnNullable = "NOT_NULL" | "NULLABLE" | "UNKNOWN";
+export type ColumnNullable = typeof Schema_String.Type;
 
-export const BatchGetNamedQueryInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NamedQueryIds: Schema_Array(NamedQueryId).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(50),
-    ),
-  }),
-);
-
-export type BatchGetNamedQueryInput = {
-  readonly NamedQueryIds: ReadonlyArray<NamedQueryId>;
-};
-
-export const CreateNamedQueryOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NamedQueryId: Schema_optionalKey(NamedQueryId),
-  }),
-);
-
-export type CreateNamedQueryOutput = {
-  readonly NamedQueryId?: NamedQueryId;
-};
-
-export const DeleteNamedQueryInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NamedQueryId: NamedQueryId,
-  }),
-);
-
-export type DeleteNamedQueryInput = {
-  readonly NamedQueryId: NamedQueryId;
-};
-
-export const GetNamedQueryInput = DeleteNamedQueryInput;
-
-export type GetNamedQueryInput = {
-  readonly NamedQueryId: NamedQueryId;
-};
-
-export const InvalidRequestException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AthenaErrorCode: Schema_optionalKey(ErrorCode),
-    Message: Schema_optionalKey(Schema_String),
-  }),
-);
-
-export type InvalidRequestException = {
-  readonly AthenaErrorCode?: ErrorCode;
-  readonly Message?: typeof Schema_String.Type;
-};
-
-export const UnprocessedNamedQueryId = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NamedQueryId: Schema_optionalKey(NamedQueryId),
-    ErrorCode: Schema_optionalKey(ErrorCode),
-    ErrorMessage: Schema_optionalKey(Schema_String),
-  }).annotate({ identifier: "UnprocessedNamedQueryId" }),
-);
-
-export type UnprocessedNamedQueryId = {
-  readonly NamedQueryId?: NamedQueryId;
-  readonly ErrorCode?: ErrorCode;
-  readonly ErrorMessage?: typeof Schema_String.Type;
-};
-
-export const UnprocessedPreparedStatementName =
+export const GetPreparedStatementResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      StatementName: Schema_optionalKey(StatementName),
-      ErrorCode: Schema_optionalKey(ErrorCode),
-      ErrorMessage: Schema_optionalKey(Schema_String),
-    }).annotate({ identifier: "UnprocessedPreparedStatementName" }),
+    Struct({
+      PreparedStatement: optionalKey(optionalRestJsonMember(PreparedStatement)),
+    }),
   );
 
-export type UnprocessedPreparedStatementName = {
-  readonly StatementName?: StatementName;
-  readonly ErrorCode?: ErrorCode;
-  readonly ErrorMessage?: typeof Schema_String.Type;
+export type GetPreparedStatementResponseContent = {
+  readonly PreparedStatement?: PreparedStatement;
 };
 
-export const PreparedStatementSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    StatementName: Schema_optionalKey(StatementName),
-    LastModifiedTime: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-    ),
-  }).annotate({ identifier: "PreparedStatementSummary" }),
-);
-
-export type PreparedStatementSummary = {
-  readonly StatementName?: StatementName;
-  readonly LastModifiedTime?: typeof Schema_Number.Type;
-};
-
-export const BatchGetPreparedStatementInput = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      PreparedStatementNames: Schema_Array(StatementName),
-      WorkGroup: WorkGroupName,
-    }),
-);
-
-export type BatchGetPreparedStatementInput = {
-  readonly PreparedStatementNames: ReadonlyArray<StatementName>;
-  readonly WorkGroup: WorkGroupName;
-};
-
-export const DeletePreparedStatementInput = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      StatementName: StatementName,
-      WorkGroup: WorkGroupName,
-    }),
-);
-
-export type DeletePreparedStatementInput = {
-  readonly StatementName: StatementName;
-  readonly WorkGroup: WorkGroupName;
-};
-
-export const DeleteWorkGroupInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    WorkGroup: WorkGroupName,
-    RecursiveDeleteOption: Schema_optionalKey(Schema_Boolean),
-  }),
-);
-
-export type DeleteWorkGroupInput = {
-  readonly WorkGroup: WorkGroupName;
-  readonly RecursiveDeleteOption?: typeof Schema_Boolean.Type;
-};
-
-export const GetPreparedStatementInput = DeletePreparedStatementInput;
-
-export type GetPreparedStatementInput = {
-  readonly StatementName: StatementName;
-  readonly WorkGroup: WorkGroupName;
-};
-
-export const GetWorkGroupInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    WorkGroup: WorkGroupName,
-  }),
-);
-
-export type GetWorkGroupInput = {
-  readonly WorkGroup: WorkGroupName;
-};
-
-export const CapacityAssignment = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    WorkGroupNames: Schema_optionalKey(Schema_Array(WorkGroupName)),
-  }).annotate({ identifier: "CapacityAssignment" }),
-);
-
-export type CapacityAssignment = {
-  readonly WorkGroupNames?: ReadonlyArray<WorkGroupName>;
-};
-
-export const BatchGetQueryExecutionInput = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      QueryExecutionIds: Schema_Array(QueryExecutionId).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(50),
+export const BatchGetPreparedStatementResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      PreparedStatements: optionalKey(
+        optionalRestJsonMember(Schema_Array(PreparedStatement)),
+      ),
+      UnprocessedPreparedStatementNames: optionalKey(
+        optionalRestJsonMember(Schema_Array(UnprocessedPreparedStatementName)),
       ),
     }),
-);
-
-export type BatchGetQueryExecutionInput = {
-  readonly QueryExecutionIds: ReadonlyArray<QueryExecutionId>;
-};
-
-export const GetQueryExecutionInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    QueryExecutionId: QueryExecutionId,
-  }),
-);
-
-export type GetQueryExecutionInput = {
-  readonly QueryExecutionId: QueryExecutionId;
-};
-
-export const GetQueryRuntimeStatisticsInput = GetQueryExecutionInput;
-
-export type GetQueryRuntimeStatisticsInput = {
-  readonly QueryExecutionId: QueryExecutionId;
-};
-
-export const StartQueryExecutionOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    QueryExecutionId: Schema_optionalKey(QueryExecutionId),
-  }),
-);
-
-export type StartQueryExecutionOutput = {
-  readonly QueryExecutionId?: QueryExecutionId;
-};
-
-export const StopQueryExecutionInput = GetQueryExecutionInput;
-
-export type StopQueryExecutionInput = {
-  readonly QueryExecutionId: QueryExecutionId;
-};
-
-export const UnprocessedQueryExecutionId = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      QueryExecutionId: Schema_optionalKey(QueryExecutionId),
-      ErrorCode: Schema_optionalKey(ErrorCode),
-      ErrorMessage: Schema_optionalKey(Schema_String),
-    }).annotate({ identifier: "UnprocessedQueryExecutionId" }),
-);
-
-export type UnprocessedQueryExecutionId = {
-  readonly QueryExecutionId?: QueryExecutionId;
-  readonly ErrorCode?: ErrorCode;
-  readonly ErrorMessage?: typeof Schema_String.Type;
-};
-
-export const CancelCapacityReservationInput = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      Name: CapacityReservationName,
-    }),
-);
-
-export type CancelCapacityReservationInput = {
-  readonly Name: CapacityReservationName;
-};
-
-export const DeleteCapacityReservationInput = CancelCapacityReservationInput;
-
-export type DeleteCapacityReservationInput = {
-  readonly Name: CapacityReservationName;
-};
-
-export const GetCapacityAssignmentConfigurationInput =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CapacityReservationName: CapacityReservationName,
-    }),
   );
 
-export type GetCapacityAssignmentConfigurationInput = {
-  readonly CapacityReservationName: CapacityReservationName;
+export type BatchGetPreparedStatementResponseContent = {
+  readonly PreparedStatements?: ReadonlyArray<PreparedStatement>;
+  readonly UnprocessedPreparedStatementNames?: ReadonlyArray<UnprocessedPreparedStatementName>;
 };
 
-export const GetCapacityReservationInput = CancelCapacityReservationInput;
-
-export type GetCapacityReservationInput = {
-  readonly Name: CapacityReservationName;
-};
-
-export const UpdateCapacityReservationInput = /* @__PURE__ */ initializeSchema(
+export const CreateCapacityReservationInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      TargetDpus: Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(4).annotate({
+    Struct({
+      TargetDpus: Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(4).annotate({
           expected: "a value greater than or equal to 4",
         }),
       ),
-      Name: CapacityReservationName,
+      Name: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(128),
+        schemaPattern_4,
+      ),
+      Tags: optionalKey(optionalRestJsonMember(Schema_Array(Tag))),
     }),
 );
 
-export type UpdateCapacityReservationInput = {
+export type CreateCapacityReservationInput = {
   readonly TargetDpus: typeof Schema_Number.Type;
-  readonly Name: CapacityReservationName;
+  readonly Name: typeof Schema_String.Type;
+  readonly Tags?: ReadonlyArray<Tag>;
 };
 
-export const DeleteDataCatalogInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: CatalogNameString,
-    DeleteCatalogOnly: Schema_optionalKey(
-      Schema_Boolean.annotate({ default: false }),
-    ),
-  }),
-);
-
-export type DeleteDataCatalogInput = {
-  readonly Name: CatalogNameString;
-  readonly DeleteCatalogOnly?: typeof Schema_Boolean.Type;
-};
-
-export const GetDataCatalogInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: CatalogNameString,
-    WorkGroup: Schema_optionalKey(WorkGroupName),
-  }),
-);
-
-export type GetDataCatalogInput = {
-  readonly Name: CatalogNameString;
-  readonly WorkGroup?: WorkGroupName;
-};
-
-export const CalculationStatistics = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DpuExecutionInMillis: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
-    ),
-    Progress: Schema_optionalKey(DescriptionString),
-  }).annotate({ identifier: "CalculationStatistics" }),
-);
-
-export type CalculationStatistics = {
-  readonly DpuExecutionInMillis?: typeof Schema_Number.Type;
-  readonly Progress?: DescriptionString;
-};
-
-export const GetDatabaseInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CatalogName: CatalogNameString,
-    DatabaseName: NameString,
-    WorkGroup: Schema_optionalKey(WorkGroupName),
-  }),
-);
-
-export type GetDatabaseInput = {
-  readonly CatalogName: CatalogNameString;
-  readonly DatabaseName: NameString;
-  readonly WorkGroup?: WorkGroupName;
-};
-
-export const GetTableMetadataInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CatalogName: CatalogNameString,
-    DatabaseName: NameString,
-    TableName: NameString,
-    WorkGroup: Schema_optionalKey(WorkGroupName),
-  }),
-);
-
-export type GetTableMetadataInput = {
-  readonly CatalogName: CatalogNameString;
-  readonly DatabaseName: NameString;
-  readonly TableName: NameString;
-  readonly WorkGroup?: WorkGroupName;
-};
-
-export const ApplicationDPUSizes = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ApplicationRuntimeId: Schema_optionalKey(NameString),
-    SupportedDPUSizes: Schema_optionalKey(
-      Schema_Array(
-        Schema_Number.annotate({ format: "int32", default: 0 }).check(
-          Schema_isInt(),
+export const ListTagsForResourceResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Tags: optionalKey(optionalRestJsonMember(Schema_Array(Tag))),
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
         ),
       ),
-    ),
-  }).annotate({ identifier: "ApplicationDPUSizes" }),
-);
-
-export type ApplicationDPUSizes = {
-  readonly ApplicationRuntimeId?: NameString;
-  readonly SupportedDPUSizes?: ReadonlyArray<typeof Schema_Number.Type>;
-};
-
-export const EngineVersion = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SelectedEngineVersion: Schema_optionalKey(NameString),
-    EffectiveEngineVersion: Schema_optionalKey(NameString),
-  }).annotate({ identifier: "EngineVersion" }),
-);
-
-export type EngineVersion = {
-  readonly SelectedEngineVersion?: NameString;
-  readonly EffectiveEngineVersion?: NameString;
-};
-
-export const QueryExecutionContext = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Database: Schema_optionalKey(DatabaseString),
-    Catalog: Schema_optionalKey(CatalogNameString),
-  }).annotate({ identifier: "QueryExecutionContext" }),
-);
-
-export type QueryExecutionContext = {
-  readonly Database?: DatabaseString;
-  readonly Catalog?: CatalogNameString;
-};
-
-export const CreatePreparedStatementInput = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      StatementName: StatementName,
-      WorkGroup: WorkGroupName,
-      QueryStatement: QueryString,
-      Description: Schema_optionalKey(DescriptionString),
     }),
+  );
+
+export type ListTagsForResourceResponseContent = {
+  readonly Tags?: ReadonlyArray<Tag>;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
+export const TagResourceInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ResourceARN: Schema_String.check(isMinLength(1), isMaxCodePoints(1011)),
+    Tags: Schema_Array(Tag),
+  }),
 );
 
-export type CreatePreparedStatementInput = {
-  readonly StatementName: StatementName;
-  readonly WorkGroup: WorkGroupName;
-  readonly QueryStatement: QueryString;
-  readonly Description?: DescriptionString;
+export type TagResourceInput = {
+  readonly ResourceARN: typeof Schema_String.Type;
+  readonly Tags: ReadonlyArray<Tag>;
 };
 
-export const UpdatePreparedStatementInput = CreatePreparedStatementInput;
-
-export type UpdatePreparedStatementInput = {
-  readonly StatementName: StatementName;
-  readonly WorkGroup: WorkGroupName;
-  readonly QueryStatement: QueryString;
-  readonly Description?: DescriptionString;
-};
-
-export const NamedQuery = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: NameString,
-    Description: Schema_optionalKey(DescriptionString),
-    Database: DatabaseString,
-    QueryString: QueryString,
-    NamedQueryId: Schema_optionalKey(NamedQueryId),
-    WorkGroup: Schema_optionalKey(WorkGroupName),
-  }).annotate({ identifier: "NamedQuery" }),
-);
-
-export type NamedQuery = {
-  readonly Name: NameString;
-  readonly Description?: DescriptionString;
-  readonly Database: DatabaseString;
-  readonly QueryString: QueryString;
-  readonly NamedQueryId?: NamedQueryId;
-  readonly WorkGroup?: WorkGroupName;
-};
-
-export const PreparedStatement = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    StatementName: Schema_optionalKey(StatementName),
-    QueryStatement: Schema_optionalKey(QueryString),
-    WorkGroupName: Schema_optionalKey(WorkGroupName),
-    Description: Schema_optionalKey(DescriptionString),
-    LastModifiedTime: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+export const CreateDataCatalogInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_5,
     ),
-  }).annotate({ identifier: "PreparedStatement" }),
-);
-
-export type PreparedStatement = {
-  readonly StatementName?: StatementName;
-  readonly QueryStatement?: QueryString;
-  readonly WorkGroupName?: WorkGroupName;
-  readonly Description?: DescriptionString;
-  readonly LastModifiedTime?: typeof Schema_Number.Type;
-};
-
-export const CreateNamedQueryInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: NameString,
-    Description: Schema_optionalKey(DescriptionString),
-    Database: DatabaseString,
-    QueryString: QueryString,
-    ClientRequestToken: Schema_optionalKey(IdempotencyToken),
-    WorkGroup: Schema_optionalKey(WorkGroupName),
+    Type: DataCatalogType,
+    Description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ),
+    ),
+    Parameters: optionalKey(optionalRestJsonMember(ParametersMap)),
+    Tags: optionalKey(optionalRestJsonMember(Schema_Array(Tag))),
   }),
 );
 
-export type CreateNamedQueryInput = {
-  readonly Name: NameString;
-  readonly Description?: DescriptionString;
-  readonly Database: DatabaseString;
-  readonly QueryString: QueryString;
-  readonly ClientRequestToken?: IdempotencyToken;
-  readonly WorkGroup?: WorkGroupName;
+export type CreateDataCatalogInput = {
+  readonly Name: typeof Schema_String.Type;
+  readonly Type: DataCatalogType;
+  readonly Description?: typeof Schema_String.Type;
+  readonly Parameters?: ParametersMap;
+  readonly Tags?: ReadonlyArray<Tag>;
 };
 
-export const FilterDefinition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(NotebookName),
-  }).annotate({ identifier: "FilterDefinition" }),
-);
-
-export type FilterDefinition = {
-  readonly Name?: NotebookName;
-};
-
-export const CreateNotebookInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    WorkGroup: WorkGroupName,
-    Name: NotebookName,
-    ClientRequestToken: Schema_optionalKey(ClientRequestToken),
+export const UpdateDataCatalogInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_5,
+    ),
+    Type: DataCatalogType,
+    Description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ),
+    ),
+    Parameters: optionalKey(optionalRestJsonMember(ParametersMap)),
   }),
 );
 
-export type CreateNotebookInput = {
-  readonly WorkGroup: WorkGroupName;
-  readonly Name: NotebookName;
-  readonly ClientRequestToken?: ClientRequestToken;
+export type UpdateDataCatalogInput = {
+  readonly Name: typeof Schema_String.Type;
+  readonly Type: DataCatalogType;
+  readonly Description?: typeof Schema_String.Type;
+  readonly Parameters?: ParametersMap;
 };
 
-export const CreateNotebookOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NotebookId: Schema_optionalKey(NotebookId),
-  }),
+export const Database = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    Description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ),
+    ),
+    Parameters: optionalKey(optionalRestJsonMember(ParametersMap)),
+  }).annotate({ identifier: "Database" }),
 );
 
-export type CreateNotebookOutput = {
-  readonly NotebookId?: NotebookId;
+export type Database = {
+  readonly Name: typeof Schema_String.Type;
+  readonly Description?: typeof Schema_String.Type;
+  readonly Parameters?: ParametersMap;
 };
 
-export const DeleteNotebookInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NotebookId: NotebookId,
-  }),
+export const Classification = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+      ),
+    ),
+    Properties: optionalKey(optionalRestJsonMember(ParametersMap)),
+  }).annotate({ identifier: "Classification" }),
 );
 
-export type DeleteNotebookInput = {
-  readonly NotebookId: NotebookId;
-};
-
-export const ExportNotebookInput = DeleteNotebookInput;
-
-export type ExportNotebookInput = {
-  readonly NotebookId: NotebookId;
-};
-
-export const GetNotebookMetadataInput = DeleteNotebookInput;
-
-export type GetNotebookMetadataInput = {
-  readonly NotebookId: NotebookId;
-};
-
-export const ImportNotebookOutput = CreateNotebookOutput;
-
-export type ImportNotebookOutput = {
-  readonly NotebookId?: NotebookId;
-};
-
-export const UpdateNotebookMetadataInput = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      NotebookId: NotebookId,
-      ClientRequestToken: Schema_optionalKey(ClientRequestToken),
-      Name: NotebookName,
-    }),
-);
-
-export type UpdateNotebookMetadataInput = {
-  readonly NotebookId: NotebookId;
-  readonly ClientRequestToken?: ClientRequestToken;
-  readonly Name: NotebookName;
+export type Classification = {
+  readonly Name?: typeof Schema_String.Type;
+  readonly Properties?: ParametersMap;
 };
 
 export const TooManyRequestsException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(Schema_String),
-    Reason: Schema_optionalKey(ThrottleReason),
+  Struct({
+    Message: optionalKey(optionalRestJsonMember(Schema_String)),
+    Reason: optionalKey(optionalRestJsonMember(ThrottleReason)),
   }),
 );
 
@@ -1646,531 +2328,387 @@ export type TooManyRequestsException = {
   readonly Reason?: ThrottleReason;
 };
 
-export const CreatePresignedNotebookUrlRequest =
+export const CreateSystemTableConfigurationInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SessionId: SessionId,
+    Struct({
+      ClientRequestToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(32), isMaxCodePoints(128)),
+        ),
+      ),
+      TableName: SystemTableName,
+      KmsKeyArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
+            schemaPattern_8,
+          ),
+        ),
+      ),
+      Tags: optionalKey(optionalRestJsonMember(Schema_Array(Tag))),
     }),
   );
 
-export type CreatePresignedNotebookUrlRequest = {
-  readonly SessionId: SessionId;
+export type CreateSystemTableConfigurationInput = {
+  readonly ClientRequestToken?: typeof Schema_String.Type;
+  readonly TableName: SystemTableName;
+  readonly KmsKeyArn?: typeof Schema_String.Type;
+  readonly Tags?: ReadonlyArray<Tag>;
 };
 
-export const GetSessionRequest = CreatePresignedNotebookUrlRequest;
-
-export type GetSessionRequest = {
-  readonly SessionId: SessionId;
-};
-
-export const GetSessionEndpointRequest = CreatePresignedNotebookUrlRequest;
-
-export type GetSessionEndpointRequest = {
-  readonly SessionId: SessionId;
-};
-
-export const GetSessionStatusRequest = CreatePresignedNotebookUrlRequest;
-
-export type GetSessionStatusRequest = {
-  readonly SessionId: SessionId;
-};
-
-export const TerminateSessionRequest = CreatePresignedNotebookUrlRequest;
-
-export type TerminateSessionRequest = {
-  readonly SessionId: SessionId;
-};
-
-export const NotebookSessionSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SessionId: Schema_optionalKey(SessionId),
-    CreationTime: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-    ),
-  }).annotate({ identifier: "NotebookSessionSummary" }),
-);
-
-export type NotebookSessionSummary = {
-  readonly SessionId?: SessionId;
-  readonly CreationTime?: typeof Schema_Number.Type;
-};
-
-export const CreatePresignedNotebookUrlResponse =
+export const CreateSystemTableConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      NotebookUrl: Schema_String,
-      AuthToken: AuthToken,
-      AuthTokenExpirationTime: Schema_Number.annotate({
-        format: "int64",
-      }).check(Schema_isInt()),
+    Struct({
+      TableName: optionalKey(optionalRestJsonMember(SystemTableName)),
+      KmsKeyArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
+            schemaPattern_8,
+          ),
+        ),
+      ),
+      CreatedAt: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+        ),
+      ),
+      LastModifiedAt: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+        ),
+      ),
     }),
   );
 
-export type CreatePresignedNotebookUrlResponse = {
-  readonly NotebookUrl: typeof Schema_String.Type;
-  readonly AuthToken: AuthToken;
-  readonly AuthTokenExpirationTime: typeof Schema_Number.Type;
+export type CreateSystemTableConfigurationResponseContent = {
+  readonly TableName?: SystemTableName;
+  readonly KmsKeyArn?: typeof Schema_String.Type;
+  readonly CreatedAt?: typeof Schema_Number.Type;
+  readonly LastModifiedAt?: typeof Schema_Number.Type;
 };
 
-export const ResourceNotFoundException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(Schema_String),
-    ResourceName: Schema_optionalKey(AmazonResourceName),
-  }),
-);
-
-export type ResourceNotFoundException = {
-  readonly Message?: typeof Schema_String.Type;
-  readonly ResourceName?: AmazonResourceName;
-};
-
-export const GetResourceDashboardRequest = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      ResourceARN: AmazonResourceName,
-    }),
-);
-
-export type GetResourceDashboardRequest = {
-  readonly ResourceARN: AmazonResourceName;
-};
-
-export const GetCalculationExecutionRequest = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      CalculationExecutionId: CalculationExecutionId,
-    }),
-);
-
-export type GetCalculationExecutionRequest = {
-  readonly CalculationExecutionId: CalculationExecutionId;
-};
-
-export const GetCalculationExecutionCodeRequest =
-  GetCalculationExecutionRequest;
-
-export type GetCalculationExecutionCodeRequest = {
-  readonly CalculationExecutionId: CalculationExecutionId;
-};
-
-export const GetCalculationExecutionStatusRequest =
-  GetCalculationExecutionRequest;
-
-export type GetCalculationExecutionStatusRequest = {
-  readonly CalculationExecutionId: CalculationExecutionId;
-};
-
-export const StopCalculationExecutionRequest = GetCalculationExecutionRequest;
-
-export type StopCalculationExecutionRequest = {
-  readonly CalculationExecutionId: CalculationExecutionId;
-};
-
-export const GetCalculationExecutionCodeResponse =
+export const DeleteSystemTableConfigurationInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CodeBlock: Schema_optionalKey(CodeBlock),
+    Struct({
+      TableName: SystemTableName,
     }),
   );
 
-export type GetCalculationExecutionCodeResponse = {
-  readonly CodeBlock?: CodeBlock;
+export type DeleteSystemTableConfigurationInput = {
+  readonly TableName: SystemTableName;
 };
 
-export const CalculationConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CodeBlock: Schema_optionalKey(CodeBlock),
-  }).annotate({ identifier: "CalculationConfiguration" }),
-);
+export const GetSystemTableConfigurationInput =
+  DeleteSystemTableConfigurationInput;
 
-export type CalculationConfiguration = {
-  readonly CodeBlock?: CodeBlock;
+export type GetSystemTableConfigurationInput = {
+  readonly TableName: SystemTableName;
 };
 
-export const ListApplicationDPUSizesInput = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      MaxResults: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
-            expected: "a value greater than or equal to 1",
-          }),
-          Schema_isLessThanOrEqualTo(100).annotate({
-            expected: "a value less than or equal to 100",
-          }),
-        ),
-      ),
-      NextToken: Schema_optionalKey(Token),
-    }),
-);
+export const GetSystemTableConfigurationResponseContent =
+  CreateSystemTableConfigurationResponseContent;
 
-export type ListApplicationDPUSizesInput = {
-  readonly MaxResults?: typeof Schema_Number.Type;
-  readonly NextToken?: Token;
+export type GetSystemTableConfigurationResponseContent = {
+  readonly TableName?: SystemTableName;
+  readonly KmsKeyArn?: typeof Schema_String.Type;
+  readonly CreatedAt?: typeof Schema_Number.Type;
+  readonly LastModifiedAt?: typeof Schema_Number.Type;
 };
 
-export const ListCapacityReservationsInput = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(Token),
-      MaxResults: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
-            expected: "a value greater than or equal to 1",
-          }),
-          Schema_isLessThanOrEqualTo(50).annotate({
-            expected: "a value less than or equal to 50",
-          }),
+export const UpdateSystemTableConfigurationInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      TableName: SystemTableName,
+      KmsKeyArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
+            schemaPattern_8,
+          ),
         ),
       ),
     }),
-);
+  );
 
-export type ListCapacityReservationsInput = {
-  readonly NextToken?: Token;
-  readonly MaxResults?: typeof Schema_Number.Type;
+export type UpdateSystemTableConfigurationInput = {
+  readonly TableName: SystemTableName;
+  readonly KmsKeyArn?: typeof Schema_String.Type;
 };
 
-export const ListDataCatalogsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NextToken: Schema_optionalKey(Token),
-    MaxResults: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(2).annotate({
-          expected: "a value greater than or equal to 2",
-        }),
-        Schema_isLessThanOrEqualTo(50).annotate({
-          expected: "a value less than or equal to 50",
-        }),
-      ),
-    ),
-    WorkGroup: Schema_optionalKey(WorkGroupName),
-  }),
-);
+export const UpdateSystemTableConfigurationResponseContent =
+  CreateSystemTableConfigurationResponseContent;
 
-export type ListDataCatalogsInput = {
-  readonly NextToken?: Token;
-  readonly MaxResults?: typeof Schema_Number.Type;
-  readonly WorkGroup?: WorkGroupName;
-};
-
-export const ListDatabasesInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CatalogName: CatalogNameString,
-    NextToken: Schema_optionalKey(Token),
-    MaxResults: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-        Schema_isLessThanOrEqualTo(50).annotate({
-          expected: "a value less than or equal to 50",
-        }),
-      ),
-    ),
-    WorkGroup: Schema_optionalKey(WorkGroupName),
-  }),
-);
-
-export type ListDatabasesInput = {
-  readonly CatalogName: CatalogNameString;
-  readonly NextToken?: Token;
-  readonly MaxResults?: typeof Schema_Number.Type;
-  readonly WorkGroup?: WorkGroupName;
-};
-
-export const ListEngineVersionsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NextToken: Schema_optionalKey(Token),
-    MaxResults: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-        Schema_isLessThanOrEqualTo(10).annotate({
-          expected: "a value less than or equal to 10",
-        }),
-      ),
-    ),
-  }),
-);
-
-export type ListEngineVersionsInput = {
-  readonly NextToken?: Token;
-  readonly MaxResults?: typeof Schema_Number.Type;
-};
-
-export const ListNamedQueriesInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NextToken: Schema_optionalKey(Token),
-    MaxResults: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
-          expected: "a value greater than or equal to 0",
-        }),
-        Schema_isLessThanOrEqualTo(50).annotate({
-          expected: "a value less than or equal to 50",
-        }),
-      ),
-    ),
-    WorkGroup: Schema_optionalKey(WorkGroupName),
-  }),
-);
-
-export type ListNamedQueriesInput = {
-  readonly NextToken?: Token;
-  readonly MaxResults?: typeof Schema_Number.Type;
-  readonly WorkGroup?: WorkGroupName;
-};
-
-export const ListNamedQueriesOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NamedQueryIds: Schema_optionalKey(
-      Schema_Array(NamedQueryId).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(50),
-      ),
-    ),
-    NextToken: Schema_optionalKey(Token),
-  }),
-);
-
-export type ListNamedQueriesOutput = {
-  readonly NamedQueryIds?: ReadonlyArray<NamedQueryId>;
-  readonly NextToken?: Token;
-};
-
-export const ListNotebookSessionsRequest = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      NotebookId: NotebookId,
-      MaxResults: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
-            expected: "a value greater than or equal to 1",
-          }),
-          Schema_isLessThanOrEqualTo(100).annotate({
-            expected: "a value less than or equal to 100",
-          }),
-        ),
-      ),
-      NextToken: Schema_optionalKey(Token),
-    }),
-);
-
-export type ListNotebookSessionsRequest = {
-  readonly NotebookId: NotebookId;
-  readonly MaxResults?: typeof Schema_Number.Type;
-  readonly NextToken?: Token;
-};
-
-export const ListPreparedStatementsInput = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      WorkGroup: WorkGroupName,
-      NextToken: Schema_optionalKey(Token),
-      MaxResults: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
-            expected: "a value greater than or equal to 1",
-          }),
-          Schema_isLessThanOrEqualTo(50).annotate({
-            expected: "a value less than or equal to 50",
-          }),
-        ),
-      ),
-    }),
-);
-
-export type ListPreparedStatementsInput = {
-  readonly WorkGroup: WorkGroupName;
-  readonly NextToken?: Token;
-  readonly MaxResults?: typeof Schema_Number.Type;
-};
-
-export const ListQueryExecutionsInput = ListNamedQueriesInput;
-
-export type ListQueryExecutionsInput = {
-  readonly NextToken?: Token;
-  readonly MaxResults?: typeof Schema_Number.Type;
-  readonly WorkGroup?: WorkGroupName;
-};
-
-export const ListQueryExecutionsOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    QueryExecutionIds: Schema_optionalKey(
-      Schema_Array(QueryExecutionId).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(50),
-      ),
-    ),
-    NextToken: Schema_optionalKey(Token),
-  }),
-);
-
-export type ListQueryExecutionsOutput = {
-  readonly QueryExecutionIds?: ReadonlyArray<QueryExecutionId>;
-  readonly NextToken?: Token;
-};
-
-export const ListTagsForResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ResourceARN: AmazonResourceName,
-    NextToken: Schema_optionalKey(Token),
-    MaxResults: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(75).annotate({
-          expected: "a value greater than or equal to 75",
-        }),
-      ),
-    ),
-  }),
-);
-
-export type ListTagsForResourceInput = {
-  readonly ResourceARN: AmazonResourceName;
-  readonly NextToken?: Token;
-  readonly MaxResults?: typeof Schema_Number.Type;
-};
-
-export const ListWorkGroupsInput = ListCapacityReservationsInput;
-
-export type ListWorkGroupsInput = {
-  readonly NextToken?: Token;
-  readonly MaxResults?: typeof Schema_Number.Type;
+export type UpdateSystemTableConfigurationResponseContent = {
+  readonly TableName?: SystemTableName;
+  readonly KmsKeyArn?: typeof Schema_String.Type;
+  readonly CreatedAt?: typeof Schema_Number.Type;
+  readonly LastModifiedAt?: typeof Schema_Number.Type;
 };
 
 export const GetQueryResultsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    QueryExecutionId: QueryExecutionId,
-    NextToken: Schema_optionalKey(Token),
-    MaxResults: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-        Schema_isLessThanOrEqualTo(1000).annotate({
-          expected: "a value less than or equal to 1000",
-        }),
+  Struct({
+    QueryExecutionId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(128),
+      schemaPattern,
+    ),
+    NextToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
       ),
     ),
-    QueryResultType: Schema_optionalKey(QueryResultType),
+    MaxResults: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(1000).annotate({
+            expected: "a value less than or equal to 1000",
+          }),
+        ),
+      ),
+    ),
+    QueryResultType: optionalKey(optionalRestJsonMember(QueryResultType)),
   }),
 );
 
 export type GetQueryResultsInput = {
-  readonly QueryExecutionId: QueryExecutionId;
-  readonly NextToken?: Token;
+  readonly QueryExecutionId: typeof Schema_String.Type;
+  readonly NextToken?: typeof Schema_String.Type;
   readonly MaxResults?: typeof Schema_Number.Type;
   readonly QueryResultType?: QueryResultType;
 };
 
 export const ImportNotebookInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    WorkGroup: WorkGroupName,
-    Name: NotebookName,
-    Payload: Schema_optionalKey(Payload),
+  Struct({
+    WorkGroup: Schema_String.check(schemaPattern_3),
+    Name: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(255),
+      schemaPattern_6,
+    ),
+    Payload: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(10485760)),
+      ),
+    ),
     Type: NotebookType,
-    NotebookS3LocationUri: Schema_optionalKey(S3Uri),
-    ClientRequestToken: Schema_optionalKey(ClientRequestToken),
+    NotebookS3LocationUri: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(0),
+          isMaxCodePoints(1024),
+          schemaPattern_9,
+        ),
+      ),
+    ),
+    ClientRequestToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(36),
+          schemaPattern_7,
+        ),
+      ),
+    ),
   }),
 );
 
 export type ImportNotebookInput = {
-  readonly WorkGroup: WorkGroupName;
-  readonly Name: NotebookName;
-  readonly Payload?: Payload;
+  readonly WorkGroup: typeof Schema_String.Type;
+  readonly Name: typeof Schema_String.Type;
+  readonly Payload?: typeof Schema_String.Type;
   readonly Type: NotebookType;
-  readonly NotebookS3LocationUri?: S3Uri;
-  readonly ClientRequestToken?: ClientRequestToken;
+  readonly NotebookS3LocationUri?: typeof Schema_String.Type;
+  readonly ClientRequestToken?: typeof Schema_String.Type;
 };
 
 export const UpdateNotebookInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NotebookId: NotebookId,
-    Payload: Payload,
+  Struct({
+    NotebookId: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(36),
+      schemaPattern_7,
+    ),
+    Payload: Schema_String.check(isMinLength(1), isMaxCodePoints(10485760)),
     Type: NotebookType,
-    SessionId: Schema_optionalKey(SessionId),
-    ClientRequestToken: Schema_optionalKey(ClientRequestToken),
+    SessionId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      ),
+    ),
+    ClientRequestToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(36),
+          schemaPattern_7,
+        ),
+      ),
+    ),
   }),
 );
 
 export type UpdateNotebookInput = {
-  readonly NotebookId: NotebookId;
-  readonly Payload: Payload;
+  readonly NotebookId: typeof Schema_String.Type;
+  readonly Payload: typeof Schema_String.Type;
   readonly Type: NotebookType;
-  readonly SessionId?: SessionId;
-  readonly ClientRequestToken?: ClientRequestToken;
+  readonly SessionId?: typeof Schema_String.Type;
+  readonly ClientRequestToken?: typeof Schema_String.Type;
 };
 
 export const NotebookMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NotebookId: Schema_optionalKey(NotebookId),
-    Name: Schema_optionalKey(NotebookName),
-    WorkGroup: Schema_optionalKey(WorkGroupName),
-    CreationTime: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+  Struct({
+    NotebookId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(36),
+          schemaPattern_7,
+        ),
+      ),
     ),
-    Type: Schema_optionalKey(NotebookType),
-    LastModifiedTime: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    Name: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(255),
+          schemaPattern_6,
+        ),
+      ),
+    ),
+    WorkGroup: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
+    ),
+    CreationTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    Type: optionalKey(optionalRestJsonMember(NotebookType)),
+    LastModifiedTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
     ),
   }).annotate({ identifier: "NotebookMetadata" }),
 );
 
 export type NotebookMetadata = {
-  readonly NotebookId?: NotebookId;
-  readonly Name?: NotebookName;
-  readonly WorkGroup?: WorkGroupName;
+  readonly NotebookId?: typeof Schema_String.Type;
+  readonly Name?: typeof Schema_String.Type;
+  readonly WorkGroup?: typeof Schema_String.Type;
   readonly CreationTime?: typeof Schema_Number.Type;
   readonly Type?: NotebookType;
   readonly LastModifiedTime?: typeof Schema_Number.Type;
 };
 
-export const StartCalculationExecutionResponse =
+export const ListApplicationDPUSizesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CalculationExecutionId: Schema_optionalKey(CalculationExecutionId),
-      State: Schema_optionalKey(CalculationExecutionState),
+    Struct({
+      ApplicationDPUSizes: optionalKey(
+        optionalRestJsonMember(Schema_Array(ApplicationDPUSizes)),
+      ),
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
     }),
   );
 
-export type StartCalculationExecutionResponse = {
-  readonly CalculationExecutionId?: CalculationExecutionId;
+export type ListApplicationDPUSizesResponseContent = {
+  readonly ApplicationDPUSizes?: ReadonlyArray<ApplicationDPUSizes>;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
+export const ListCalculationExecutionsRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      SessionId: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      StateFilter: optionalKey(
+        optionalRestJsonMember(CalculationExecutionState),
+      ),
+      MaxResults: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+            isLessThanOrEqualTo(100).annotate({
+              expected: "a value less than or equal to 100",
+            }),
+          ),
+        ),
+      ),
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+        ),
+      ),
+    }),
+  );
+
+export type ListCalculationExecutionsRequest = {
+  readonly SessionId: typeof Schema_String.Type;
+  readonly StateFilter?: CalculationExecutionState;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
+export const StartCalculationExecutionResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      CalculationExecutionId: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(36)),
+        ),
+      ),
+      State: optionalKey(optionalRestJsonMember(CalculationExecutionState)),
+    }),
+  );
+
+export type StartCalculationExecutionResponseContent = {
+  readonly CalculationExecutionId?: typeof Schema_String.Type;
   readonly State?: CalculationExecutionState;
 };
 
-export const StopCalculationExecutionResponse =
+export const StopCalculationExecutionResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      State: Schema_optionalKey(CalculationExecutionState),
+    Struct({
+      State: optionalKey(optionalRestJsonMember(CalculationExecutionState)),
     }),
   );
 
-export type StopCalculationExecutionResponse = {
+export type StopCalculationExecutionResponseContent = {
   readonly State?: CalculationExecutionState;
 };
 
 export const CalculationStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SubmissionDateTime: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+  Struct({
+    SubmissionDateTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
     ),
-    CompletionDateTime: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    CompletionDateTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
     ),
-    State: Schema_optionalKey(CalculationExecutionState),
-    StateChangeReason: Schema_optionalKey(DescriptionString),
+    State: optionalKey(optionalRestJsonMember(CalculationExecutionState)),
+    StateChangeReason: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ),
+    ),
   }).annotate({ identifier: "CalculationStatus" }),
 );
 
@@ -2178,126 +2716,270 @@ export type CalculationStatus = {
   readonly SubmissionDateTime?: typeof Schema_Number.Type;
   readonly CompletionDateTime?: typeof Schema_Number.Type;
   readonly State?: CalculationExecutionState;
-  readonly StateChangeReason?: DescriptionString;
+  readonly StateChangeReason?: typeof Schema_String.Type;
 };
 
-export const ListCalculationExecutionsRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SessionId: SessionId,
-      StateFilter: Schema_optionalKey(CalculationExecutionState),
-      MaxResults: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+export const ListDatabasesInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    CatalogName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_5,
+    ),
+    NextToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ),
+    ),
+    MaxResults: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(50).annotate({
+            expected: "a value less than or equal to 50",
+          }),
+        ),
+      ),
+    ),
+    WorkGroup: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
+    ),
+    AttributesToGet: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(DatabaseAttributes).check(isMinLength(0), isMaxLength(1)),
+      ),
+    ),
+  }),
+);
+
+export type ListDatabasesInput = {
+  readonly CatalogName: typeof Schema_String.Type;
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly WorkGroup?: typeof Schema_String.Type;
+  readonly AttributesToGet?: ReadonlyArray<DatabaseAttributes>;
+};
+
+export const ListEngineVersionsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      EngineVersions: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(EngineVersion).check(isMinLength(0), isMaxLength(10)),
+        ),
+      ),
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
+    }),
+  );
+
+export type ListEngineVersionsResponseContent = {
+  readonly EngineVersions?: ReadonlyArray<EngineVersion>;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
+export const ListExecutorsRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    SessionId: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+    ExecutorStateFilter: optionalKey(optionalRestJsonMember(ExecutorState)),
+    MaxResults: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema_optionalKey(SessionManagerToken),
-    }),
-  );
-
-export type ListCalculationExecutionsRequest = {
-  readonly SessionId: SessionId;
-  readonly StateFilter?: CalculationExecutionState;
-  readonly MaxResults?: typeof Schema_Number.Type;
-  readonly NextToken?: SessionManagerToken;
-};
-
-export const ListExecutorsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SessionId: SessionId,
-    ExecutorStateFilter: Schema_optionalKey(ExecutorState),
-    MaxResults: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-        Schema_isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
+    ),
+    NextToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
       ),
     ),
-    NextToken: Schema_optionalKey(SessionManagerToken),
   }),
 );
 
 export type ListExecutorsRequest = {
-  readonly SessionId: SessionId;
+  readonly SessionId: typeof Schema_String.Type;
   readonly ExecutorStateFilter?: ExecutorState;
   readonly MaxResults?: typeof Schema_Number.Type;
-  readonly NextToken?: SessionManagerToken;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
+export const ListNotebookMetadataInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Filters: optionalKey(optionalRestJsonMember(FilterDefinition)),
+    NextToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ),
+    ),
+    MaxResults: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(50).annotate({
+            expected: "a value less than or equal to 50",
+          }),
+        ),
+      ),
+    ),
+    WorkGroup: Schema_String.check(schemaPattern_3),
+  }),
+);
+
+export type ListNotebookMetadataInput = {
+  readonly Filters?: FilterDefinition;
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly WorkGroup: typeof Schema_String.Type;
+};
+
+export const ListNotebookSessionsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      NotebookSessionsList: Schema_Array(NotebookSessionSummary).check(
+        isMinLength(0),
+        isMaxLength(10),
+      ),
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
+    }),
+  );
+
+export type ListNotebookSessionsResponseContent = {
+  readonly NotebookSessionsList: ReadonlyArray<NotebookSessionSummary>;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
+export const ListPreparedStatementsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      PreparedStatements: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(PreparedStatementSummary).check(
+            isMinLength(0),
+            isMaxLength(50),
+          ),
+        ),
+      ),
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
+    }),
+  );
+
+export type ListPreparedStatementsResponseContent = {
+  readonly PreparedStatements?: ReadonlyArray<PreparedStatementSummary>;
+  readonly NextToken?: typeof Schema_String.Type;
 };
 
 export const ListSessionsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    WorkGroup: WorkGroupName,
-    StateFilter: Schema_optionalKey(SessionState),
-    MaxResults: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-        Schema_isLessThanOrEqualTo(100).annotate({
-          expected: "a value less than or equal to 100",
-        }),
+  Struct({
+    WorkGroup: Schema_String.check(schemaPattern_3),
+    StateFilter: optionalKey(optionalRestJsonMember(SessionState)),
+    MaxResults: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
       ),
     ),
-    NextToken: Schema_optionalKey(SessionManagerToken),
+    NextToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+      ),
+    ),
   }),
 );
 
 export type ListSessionsRequest = {
-  readonly WorkGroup: WorkGroupName;
+  readonly WorkGroup: typeof Schema_String.Type;
   readonly StateFilter?: SessionState;
   readonly MaxResults?: typeof Schema_Number.Type;
-  readonly NextToken?: SessionManagerToken;
+  readonly NextToken?: typeof Schema_String.Type;
 };
 
-export const StartSessionResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SessionId: Schema_optionalKey(SessionId),
-    State: Schema_optionalKey(SessionState),
-  }),
+export const StartSessionResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      SessionId: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+        ),
+      ),
+      State: optionalKey(optionalRestJsonMember(SessionState)),
+    }),
 );
 
-export type StartSessionResponse = {
-  readonly SessionId?: SessionId;
+export type StartSessionResponseContent = {
+  readonly SessionId?: typeof Schema_String.Type;
   readonly State?: SessionState;
 };
 
-export const TerminateSessionResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    State: Schema_optionalKey(SessionState),
-  }),
+export const TerminateSessionResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      State: optionalKey(optionalRestJsonMember(SessionState)),
+    }),
 );
 
-export type TerminateSessionResponse = {
+export type TerminateSessionResponseContent = {
   readonly State?: SessionState;
 };
 
 export const SessionStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    StartDateTime: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+  Struct({
+    StartDateTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
     ),
-    LastModifiedDateTime: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    LastModifiedDateTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
     ),
-    EndDateTime: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    EndDateTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
     ),
-    IdleSinceDateTime: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    IdleSinceDateTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
     ),
-    State: Schema_optionalKey(SessionState),
-    StateChangeReason: Schema_optionalKey(DescriptionString),
+    State: optionalKey(optionalRestJsonMember(SessionState)),
+    StateChangeReason: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ),
+    ),
   }).annotate({ identifier: "SessionStatus" }),
 );
 
@@ -2307,151 +2989,285 @@ export type SessionStatus = {
   readonly EndDateTime?: typeof Schema_Number.Type;
   readonly IdleSinceDateTime?: typeof Schema_Number.Type;
   readonly State?: SessionState;
-  readonly StateChangeReason?: DescriptionString;
+  readonly StateChangeReason?: typeof Schema_String.Type;
 };
 
 export const ListTableMetadataInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CatalogName: CatalogNameString,
-    DatabaseName: NameString,
-    Expression: Schema_optionalKey(ExpressionString),
-    NextToken: Schema_optionalKey(Token),
-    MaxResults: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-        Schema_isLessThanOrEqualTo(50).annotate({
-          expected: "a value less than or equal to 50",
-        }),
+  Struct({
+    CatalogName: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_5,
+    ),
+    DatabaseName: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    Expression: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    WorkGroup: Schema_optionalKey(WorkGroupName),
+    NextToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ),
+    ),
+    MaxResults: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(50).annotate({
+            expected: "a value less than or equal to 50",
+          }),
+        ),
+      ),
+    ),
+    WorkGroup: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
+    ),
+    AttributesToGet: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(TableAttributes).check(isMinLength(1), isMaxLength(2)),
+      ),
+    ),
   }),
 );
 
 export type ListTableMetadataInput = {
-  readonly CatalogName: CatalogNameString;
-  readonly DatabaseName: NameString;
-  readonly Expression?: ExpressionString;
-  readonly NextToken?: Token;
+  readonly CatalogName: typeof Schema_String.Type;
+  readonly DatabaseName: typeof Schema_String.Type;
+  readonly Expression?: typeof Schema_String.Type;
+  readonly NextToken?: typeof Schema_String.Type;
   readonly MaxResults?: typeof Schema_Number.Type;
-  readonly WorkGroup?: WorkGroupName;
+  readonly WorkGroup?: typeof Schema_String.Type;
+  readonly AttributesToGet?: ReadonlyArray<TableAttributes>;
 };
 
-export const UntagResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ResourceARN: AmazonResourceName,
-    TagKeys: Schema_Array(TagKey),
-  }),
-);
-
-export type UntagResourceInput = {
-  readonly ResourceARN: AmazonResourceName;
-  readonly TagKeys: ReadonlyArray<TagKey>;
-};
-
-export const UpdateNamedQueryInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NamedQueryId: NamedQueryId,
-    Name: NameString,
-    Description: Schema_optionalKey(NamedQueryDescriptionString),
-    QueryString: QueryString,
-  }),
-);
-
-export type UpdateNamedQueryInput = {
-  readonly NamedQueryId: NamedQueryId;
-  readonly Name: NameString;
-  readonly Description?: NamedQueryDescriptionString;
-  readonly QueryString: QueryString;
-};
-
-export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Key: Schema_optionalKey(TagKey),
-    Value: Schema_optionalKey(TagValue),
-  }).annotate({ identifier: "Tag" }),
-);
-
-export type Tag = {
-  readonly Key?: TagKey;
-  readonly Value?: TagValue;
-};
-
-export const ParametersMap = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Record(Schema_String, ParametersMapValue).check(
-    Schema_isPropertyNames(
-      Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(255),
-        schemaPattern_5,
+export const PutCapacityAssignmentConfigurationInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      CapacityReservationName: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(128),
+        schemaPattern_4,
       ),
-    ).annotate({
-      identifier: "ParametersMap",
-      expected: "an object with property names matching the schema",
+      CapacityAssignments: Schema_Array(CapacityAssignment),
     }),
-  ),
+  );
+
+export type PutCapacityAssignmentConfigurationInput = {
+  readonly CapacityReservationName: typeof Schema_String.Type;
+  readonly CapacityAssignments: ReadonlyArray<CapacityAssignment>;
+};
+
+export const CapacityAssignmentConfiguration = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      CapacityReservationName: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(128),
+            schemaPattern_4,
+          ),
+        ),
+      ),
+      CapacityAssignments: optionalKey(
+        optionalRestJsonMember(Schema_Array(CapacityAssignment)),
+      ),
+    }).annotate({ identifier: "CapacityAssignmentConfiguration" }),
 );
 
-export type ParametersMap = Readonly<
-  Record<typeof Schema_String.Type, ParametersMapValue>
->;
+export type CapacityAssignmentConfiguration = {
+  readonly CapacityReservationName?: typeof Schema_String.Type;
+  readonly CapacityAssignments?: ReadonlyArray<CapacityAssignment>;
+};
+
+export const StartCalculationExecutionRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      SessionId: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      Description: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
+      CalculationConfiguration: optionalKey(
+        optionalRestJsonMember(CalculationConfiguration),
+      ),
+      CodeBlock: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(68000)),
+        ),
+      ),
+      ClientRequestToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(32), isMaxCodePoints(128)),
+        ),
+      ),
+    }),
+  );
+
+export type StartCalculationExecutionRequest = {
+  readonly SessionId: typeof Schema_String.Type;
+  readonly Description?: typeof Schema_String.Type;
+  readonly CalculationConfiguration?: CalculationConfiguration;
+  readonly CodeBlock?: typeof Schema_String.Type;
+  readonly ClientRequestToken?: typeof Schema_String.Type;
+};
+
+export const WorkGroupSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
+    ),
+    State: optionalKey(optionalRestJsonMember(WorkGroupState)),
+    Description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
+      ),
+    ),
+    CreationTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    EngineVersion: optionalKey(optionalRestJsonMember(EngineVersion)),
+    IdentityCenterApplicationArn: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(0),
+          isMaxCodePoints(255),
+          schemaPattern_13,
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "WorkGroupSummary" }),
+);
+
+export type WorkGroupSummary = {
+  readonly Name?: typeof Schema_String.Type;
+  readonly State?: WorkGroupState;
+  readonly Description?: typeof Schema_String.Type;
+  readonly CreationTime?: typeof Schema_Number.Type;
+  readonly EngineVersion?: EngineVersion;
+  readonly IdentityCenterApplicationArn?: typeof Schema_String.Type;
+};
+
+export const DataCatalog = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(256),
+      schemaPattern_5,
+    ),
+    Description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ),
+    ),
+    Type: DataCatalogType,
+    Parameters: optionalKey(optionalRestJsonMember(ParametersMap)),
+    Status: optionalKey(optionalRestJsonMember(DataCatalogStatus)),
+    ConnectionType: optionalKey(optionalRestJsonMember(ConnectionType)),
+    Error: optionalKey(optionalRestJsonMember(Schema_String)),
+  }).annotate({ identifier: "DataCatalog" }),
+);
+
+export type DataCatalog = {
+  readonly Name: typeof Schema_String.Type;
+  readonly Description?: typeof Schema_String.Type;
+  readonly Type: DataCatalogType;
+  readonly Parameters?: ParametersMap;
+  readonly Status?: DataCatalogStatus;
+  readonly ConnectionType?: ConnectionType;
+  readonly Error?: typeof Schema_String.Type;
+};
 
 export const DataCatalogSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CatalogName: Schema_optionalKey(CatalogNameString),
-    Type: Schema_optionalKey(DataCatalogType),
-    Status: Schema_optionalKey(DataCatalogStatus),
-    ConnectionType: Schema_optionalKey(ConnectionType),
-    Error: Schema_optionalKey(Schema_String),
+  Struct({
+    CatalogName: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(256),
+          schemaPattern_5,
+        ),
+      ),
+    ),
+    Type: optionalKey(optionalRestJsonMember(DataCatalogType)),
+    Status: optionalKey(optionalRestJsonMember(DataCatalogStatus)),
+    ConnectionType: optionalKey(optionalRestJsonMember(ConnectionType)),
+    Error: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "DataCatalogSummary" }),
 );
 
 export type DataCatalogSummary = {
-  readonly CatalogName?: CatalogNameString;
+  readonly CatalogName?: typeof Schema_String.Type;
   readonly Type?: DataCatalogType;
   readonly Status?: DataCatalogStatus;
   readonly ConnectionType?: ConnectionType;
   readonly Error?: typeof Schema_String.Type;
 };
 
-export const CalculationResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    StdOutS3Uri: Schema_optionalKey(S3Uri),
-    StdErrorS3Uri: Schema_optionalKey(S3Uri),
-    ResultS3Uri: Schema_optionalKey(S3Uri),
-    ResultType: Schema_optionalKey(CalculationResultType),
-  }).annotate({ identifier: "CalculationResult" }),
+export const TableMetadata = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    CreateTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    LastAccessTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    TableType: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(255)),
+      ),
+    ),
+    Columns: optionalKey(optionalRestJsonMember(Schema_Array(Column))),
+    PartitionKeys: optionalKey(optionalRestJsonMember(Schema_Array(Column))),
+    Parameters: optionalKey(optionalRestJsonMember(ParametersMap)),
+  }).annotate({ identifier: "TableMetadata" }),
 );
 
-export type CalculationResult = {
-  readonly StdOutS3Uri?: S3Uri;
-  readonly StdErrorS3Uri?: S3Uri;
-  readonly ResultS3Uri?: S3Uri;
-  readonly ResultType?: CalculationResultType;
+export type TableMetadata = {
+  readonly Name: typeof Schema_String.Type;
+  readonly CreateTime?: typeof Schema_Number.Type;
+  readonly LastAccessTime?: typeof Schema_Number.Type;
+  readonly TableType?: typeof Schema_String.Type;
+  readonly Columns?: ReadonlyArray<Column>;
+  readonly PartitionKeys?: ReadonlyArray<Column>;
+  readonly Parameters?: ParametersMap;
 };
 
 export const ExecutorsSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ExecutorId: ExecutorId,
-    ExecutorType: Schema_optionalKey(ExecutorType),
-    StartDateTime: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+  Struct({
+    ExecutorId: Schema_String.check(
+      isMinCodePoints(0),
+      isMaxCodePoints(100000),
+      schemaPattern_14,
     ),
-    TerminationDateTime: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+    ExecutorType: optionalKey(optionalRestJsonMember(ExecutorType)),
+    StartDateTime: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    ExecutorState: Schema_optionalKey(ExecutorState),
-    ExecutorSize: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+    TerminationDateTime: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    ExecutorState: optionalKey(optionalRestJsonMember(ExecutorState)),
+    ExecutorSize: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "ExecutorsSummary" }),
 );
 
 export type ExecutorsSummary = {
-  readonly ExecutorId: ExecutorId;
+  readonly ExecutorId: typeof Schema_String.Type;
   readonly ExecutorType?: ExecutorType;
   readonly StartDateTime?: typeof Schema_Number.Type;
   readonly TerminationDateTime?: typeof Schema_Number.Type;
@@ -2459,10 +3275,22 @@ export type ExecutorsSummary = {
   readonly ExecutorSize?: typeof Schema_Number.Type;
 };
 
+export const SystemTableStatus = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    TableName: SystemTableType,
+    Enabled: Schema_Boolean,
+  }).annotate({ identifier: "SystemTableStatus" }),
+);
+
+export type SystemTableStatus = {
+  readonly TableName: SystemTableType;
+  readonly Enabled: typeof Schema_Boolean.Type;
+};
+
 export const ResultReuseConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ResultReuseByAgeConfiguration: Schema_optionalKey(
-      ResultReuseByAgeConfiguration,
+  Struct({
+    ResultReuseByAgeConfiguration: optionalKey(
+      optionalRestJsonMember(ResultReuseByAgeConfiguration),
     ),
   }).annotate({ identifier: "ResultReuseConfiguration" }),
 );
@@ -2471,17 +3299,158 @@ export type ResultReuseConfiguration = {
   readonly ResultReuseByAgeConfiguration?: ResultReuseByAgeConfiguration;
 };
 
+export const NamedQueryCompatibilityResult = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Id: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(38),
+            isMaxCodePoints(38),
+            schemaPattern,
+          ),
+        ),
+      ),
+      TargetQuery: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(262144)),
+        ),
+      ),
+      Status: optionalKey(optionalRestJsonMember(CompatibilityStatus)),
+      Confidence: optionalKey(optionalRestJsonMember(CompatibilityConfidence)),
+      ResultSummary: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(8192)),
+        ),
+      ),
+    }).annotate({ identifier: "NamedQueryCompatibilityResult" }),
+);
+
+export type NamedQueryCompatibilityResult = {
+  readonly Id?: typeof Schema_String.Type;
+  readonly TargetQuery?: typeof Schema_String.Type;
+  readonly Status?: CompatibilityStatus;
+  readonly Confidence?: CompatibilityConfidence;
+  readonly ResultSummary?: typeof Schema_String.Type;
+};
+
+export const CompatibilityResult = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Id: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(38),
+          isMaxCodePoints(38),
+          schemaPattern,
+        ),
+      ),
+    ),
+    TargetQuery: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(262144)),
+      ),
+    ),
+    Status: optionalKey(optionalRestJsonMember(CompatibilityStatus)),
+    Confidence: optionalKey(optionalRestJsonMember(CompatibilityConfidence)),
+    SourceQueryExecutionId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(128),
+          schemaPattern,
+        ),
+      ),
+    ),
+    TargetQueryExecutionId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(128),
+          schemaPattern,
+        ),
+      ),
+    ),
+    TargetQueryExecutionAttempts: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(128),
+            schemaPattern,
+          ),
+        ).check(isMinLength(0), isMaxLength(10)),
+      ),
+    ),
+    ResultSummary: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(8192)),
+      ),
+    ),
+  }).annotate({ identifier: "CompatibilityResult" }),
+);
+
+export type CompatibilityResult = {
+  readonly Id?: typeof Schema_String.Type;
+  readonly TargetQuery?: typeof Schema_String.Type;
+  readonly Status?: CompatibilityStatus;
+  readonly Confidence?: CompatibilityConfidence;
+  readonly SourceQueryExecutionId?: typeof Schema_String.Type;
+  readonly TargetQueryExecutionId?: typeof Schema_String.Type;
+  readonly TargetQueryExecutionAttempts?: ReadonlyArray<
+    typeof Schema_String.Type
+  >;
+  readonly ResultSummary?: typeof Schema_String.Type;
+};
+
+export const ManagedQueryResultsConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Enabled: Schema_Boolean.annotate({ default: false }),
+      EncryptionConfiguration: optionalKey(
+        optionalRestJsonMember(ManagedQueryResultsEncryptionConfiguration),
+      ),
+    }).annotate({ identifier: "ManagedQueryResultsConfiguration" }),
+  );
+
+export type ManagedQueryResultsConfiguration = {
+  readonly Enabled: typeof Schema_Boolean.Type;
+  readonly EncryptionConfiguration?: ManagedQueryResultsEncryptionConfiguration;
+};
+
+export const ManagedQueryResultsConfigurationUpdates =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Enabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      EncryptionConfiguration: optionalKey(
+        optionalRestJsonMember(ManagedQueryResultsEncryptionConfiguration),
+      ),
+      RemoveEncryptionConfiguration: optionalKey(
+        optionalRestJsonMember(Schema_Boolean),
+      ),
+    }).annotate({ identifier: "ManagedQueryResultsConfigurationUpdates" }),
+  );
+
+export type ManagedQueryResultsConfigurationUpdates = {
+  readonly Enabled?: typeof Schema_Boolean.Type;
+  readonly EncryptionConfiguration?: ManagedQueryResultsEncryptionConfiguration;
+  readonly RemoveEncryptionConfiguration?: typeof Schema_Boolean.Type;
+};
+
 export const QueryExecutionStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    State: Schema_optionalKey(QueryExecutionState),
-    StateChangeReason: Schema_optionalKey(Schema_String),
-    SubmissionDateTime: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+  Struct({
+    State: optionalKey(optionalRestJsonMember(QueryExecutionState)),
+    StateChangeReason: optionalKey(optionalRestJsonMember(Schema_String)),
+    SubmissionDateTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
     ),
-    CompletionDateTime: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    CompletionDateTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
     ),
-    AthenaError: Schema_optionalKey(AthenaError),
+    AthenaError: optionalKey(optionalRestJsonMember(AthenaError)),
   }).annotate({ identifier: "QueryExecutionStatus" }),
 );
 
@@ -2494,32 +3463,39 @@ export type QueryExecutionStatus = {
 };
 
 export const QueryExecutionStatistics = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EngineExecutionTimeInMillis: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+  Struct({
+    EngineExecutionTimeInMillis: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    DataScannedInBytes: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+    DataScannedInBytes: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    DataManifestLocation: Schema_optionalKey(Schema_String),
-    TotalExecutionTimeInMillis: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+    DataManifestLocation: optionalKey(optionalRestJsonMember(Schema_String)),
+    TotalExecutionTimeInMillis: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    QueryQueueTimeInMillis: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+    QueryQueueTimeInMillis: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    ServicePreProcessingTimeInMillis: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+    ServicePreProcessingTimeInMillis: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    QueryPlanningTimeInMillis: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+    QueryPlanningTimeInMillis: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    ServiceProcessingTimeInMillis: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+    ServiceProcessingTimeInMillis: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    ResultReuseInformation: Schema_optionalKey(ResultReuseInformation),
-    DpuCount: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ResultReuseInformation: optionalKey(
+      optionalRestJsonMember(ResultReuseInformation),
+    ),
+    DpuCount: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    DpuConsumedInMillis: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "QueryExecutionStatistics" }),
 );
@@ -2535,13 +3511,16 @@ export type QueryExecutionStatistics = {
   readonly ServiceProcessingTimeInMillis?: typeof Schema_Number.Type;
   readonly ResultReuseInformation?: ResultReuseInformation;
   readonly DpuCount?: typeof Schema_Number.Type;
+  readonly DpuConsumedInMillis?: typeof Schema_Number.Type;
 };
 
 export const QueryResultsS3AccessGrantsConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       EnableS3AccessGrants: Schema_Boolean,
-      CreateUserLevelPrefix: Schema_optionalKey(Schema_Boolean),
+      CreateUserLevelPrefix: optionalKey(
+        optionalRestJsonMember(Schema_Boolean),
+      ),
       AuthenticationType: AuthenticationType,
     }).annotate({ identifier: "QueryResultsS3AccessGrantsConfiguration" }),
   );
@@ -2552,63 +3531,17 @@ export type QueryResultsS3AccessGrantsConfiguration = {
   readonly AuthenticationType: AuthenticationType;
 };
 
-export const CustomerContentEncryptionConfiguration =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      KmsKey: KmsKey,
-    }).annotate({ identifier: "CustomerContentEncryptionConfiguration" }),
-  );
-
-export type CustomerContentEncryptionConfiguration = {
-  readonly KmsKey: KmsKey;
-};
-
-export const ManagedLoggingConfiguration = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      Enabled: Schema_Boolean,
-      KmsKey: Schema_optionalKey(KmsKey),
-    }).annotate({ identifier: "ManagedLoggingConfiguration" }),
-);
-
-export type ManagedLoggingConfiguration = {
-  readonly Enabled: typeof Schema_Boolean.Type;
-  readonly KmsKey?: KmsKey;
-};
-
-export const ManagedQueryResultsEncryptionConfiguration =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      KmsKey: KmsKey,
-    }).annotate({ identifier: "ManagedQueryResultsEncryptionConfiguration" }),
-  );
-
-export type ManagedQueryResultsEncryptionConfiguration = {
-  readonly KmsKey: KmsKey;
-};
-
-export const IdentityCenterConfiguration = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      EnableIdentityCenter: Schema_optionalKey(Schema_Boolean),
-      IdentityCenterInstanceArn: Schema_optionalKey(IdentityCenterInstanceArn),
-    }).annotate({ identifier: "IdentityCenterConfiguration" }),
-);
-
-export type IdentityCenterConfiguration = {
-  readonly EnableIdentityCenter?: typeof Schema_Boolean.Type;
-  readonly IdentityCenterInstanceArn?: IdentityCenterInstanceArn;
-};
-
 export const CapacityAllocation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Status: CapacityAllocationStatus,
-    StatusMessage: Schema_optionalKey(Schema_String),
+    StatusMessage: optionalKey(optionalRestJsonMember(Schema_String)),
     RequestTime: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
-    RequestCompletionTime: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    RequestCompletionTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
     ),
   }).annotate({ identifier: "CapacityAllocation" }),
 );
@@ -2621,8 +3554,8 @@ export type CapacityAllocation = {
 };
 
 export const Row = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Data: Schema_optionalKey(Schema_Array(Datum)),
+  Struct({
+    Data: optionalKey(optionalRestJsonMember(Schema_Array(Datum))),
   }).annotate({ identifier: "Row" }),
 );
 
@@ -2630,36 +3563,36 @@ export type Row = {
   readonly Data?: ReadonlyArray<Datum>;
 };
 
-export const QueryStage: Schema_Codec<QueryStage> =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      StageId: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+export const QueryStage: Codec<QueryStage> = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      StageId: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      State: Schema_optionalKey(Schema_String),
-      OutputBytes: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+      State: optionalKey(optionalRestJsonMember(Schema_String)),
+      OutputBytes: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      OutputRows: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+      OutputRows: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      InputBytes: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+      InputBytes: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      InputRows: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+      InputRows: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      ExecutionTime: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
+      ExecutionTime: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      QueryStagePlan: Schema_optionalKey(QueryStagePlanNode),
-      SubStages: Schema_optionalKey(
-        Schema_Array(
-          Schema_suspend((): Schema_Codec<QueryStage> => QueryStage),
+      QueryStagePlan: optionalKey(optionalRestJsonMember(QueryStagePlanNode)),
+      SubStages: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(suspend((): Codec<QueryStage> => QueryStage)),
         ),
       ),
     }).annotate({ identifier: "QueryStage" }),
-  );
+);
 
 export type QueryStage = {
   readonly StageId?: typeof Schema_Number.Type;
@@ -2675,39 +3608,41 @@ export type QueryStage = {
 
 export const CloudWatchLoggingConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Enabled: Schema_Boolean,
-      LogGroup: Schema_optionalKey(LogGroupName),
-      LogStreamNamePrefix: Schema_optionalKey(LogStreamNamePrefix),
-      LogTypes: Schema_optionalKey(LogTypesMap),
+      LogGroup: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(512),
+            schemaPattern_18,
+          ),
+        ),
+      ),
+      LogStreamNamePrefix: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(512),
+            schemaPattern_19,
+          ),
+        ),
+      ),
+      LogTypes: optionalKey(optionalRestJsonMember(LogTypesMap)),
     }).annotate({ identifier: "CloudWatchLoggingConfiguration" }),
 );
 
 export type CloudWatchLoggingConfiguration = {
   readonly Enabled: typeof Schema_Boolean.Type;
-  readonly LogGroup?: LogGroupName;
-  readonly LogStreamNamePrefix?: LogStreamNamePrefix;
+  readonly LogGroup?: typeof Schema_String.Type;
+  readonly LogStreamNamePrefix?: typeof Schema_String.Type;
   readonly LogTypes?: LogTypesMap;
 };
 
-export const S3LoggingConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Enabled: Schema_Boolean,
-    KmsKey: Schema_optionalKey(KmsKey),
-    LogLocation: Schema_optionalKey(S3OutputLocation),
-  }).annotate({ identifier: "S3LoggingConfiguration" }),
-);
-
-export type S3LoggingConfiguration = {
-  readonly Enabled: typeof Schema_Boolean.Type;
-  readonly KmsKey?: KmsKey;
-  readonly LogLocation?: S3OutputLocation;
-};
-
 export const EncryptionConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     EncryptionOption: EncryptionOption,
-    KmsKey: Schema_optionalKey(Schema_String),
+    KmsKey: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "EncryptionConfiguration" }),
 );
 
@@ -2716,22 +3651,8 @@ export type EncryptionConfiguration = {
   readonly KmsKey?: typeof Schema_String.Type;
 };
 
-export const Column = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: NameString,
-    Type: Schema_optionalKey(TypeString),
-    Comment: Schema_optionalKey(CommentString),
-  }).annotate({ identifier: "Column" }),
-);
-
-export type Column = {
-  readonly Name: NameString;
-  readonly Type?: TypeString;
-  readonly Comment?: CommentString;
-};
-
 export const AclConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     S3AclOption: S3AclOption,
   }).annotate({ identifier: "AclConfiguration" }),
 );
@@ -2741,26 +3662,26 @@ export type AclConfiguration = {
 };
 
 export const ColumnInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CatalogName: Schema_optionalKey(Schema_String),
-    SchemaName: Schema_optionalKey(Schema_String),
-    TableName: Schema_optionalKey(Schema_String),
+  Struct({
+    CatalogName: optionalKey(optionalRestJsonMember(Schema_String)),
+    SchemaName: optionalKey(optionalRestJsonMember(Schema_String)),
+    TableName: optionalKey(optionalRestJsonMember(Schema_String)),
     Name: Schema_String,
-    Label: Schema_optionalKey(Schema_String),
+    Label: optionalKey(optionalRestJsonMember(Schema_String)),
     Type: Schema_String,
-    Precision: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32", default: 0 }).check(
-        Schema_isInt(),
+    Precision: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
     ),
-    Scale: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32", default: 0 }).check(
-        Schema_isInt(),
+    Scale: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
     ),
-    Nullable: Schema_optionalKey(ColumnNullable),
-    CaseSensitive: Schema_optionalKey(
-      Schema_Boolean.annotate({ default: false }),
+    Nullable: optionalKey(optionalRestJsonMember(ColumnNullable)),
+    CaseSensitive: optionalKey(
+      optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
   }).annotate({ identifier: "ColumnInfo" }),
 );
@@ -2778,833 +3699,79 @@ export type ColumnInfo = {
   readonly CaseSensitive?: typeof Schema_Boolean.Type;
 };
 
-export const ListPreparedStatementsOutput = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      PreparedStatements: Schema_optionalKey(
-        Schema_Array(PreparedStatementSummary).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(50),
-        ),
-      ),
-      NextToken: Schema_optionalKey(Token),
-    }),
-);
-
-export type ListPreparedStatementsOutput = {
-  readonly PreparedStatements?: ReadonlyArray<PreparedStatementSummary>;
-  readonly NextToken?: Token;
-};
-
-export const PutCapacityAssignmentConfigurationInput =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CapacityReservationName: CapacityReservationName,
-      CapacityAssignments: Schema_Array(CapacityAssignment),
-    }),
-  );
-
-export type PutCapacityAssignmentConfigurationInput = {
-  readonly CapacityReservationName: CapacityReservationName;
-  readonly CapacityAssignments: ReadonlyArray<CapacityAssignment>;
-};
-
-export const CapacityAssignmentConfiguration = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      CapacityReservationName: Schema_optionalKey(CapacityReservationName),
-      CapacityAssignments: Schema_optionalKey(Schema_Array(CapacityAssignment)),
-    }).annotate({ identifier: "CapacityAssignmentConfiguration" }),
-);
-
-export type CapacityAssignmentConfiguration = {
-  readonly CapacityReservationName?: CapacityReservationName;
-  readonly CapacityAssignments?: ReadonlyArray<CapacityAssignment>;
-};
-
-export const ListApplicationDPUSizesOutput = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      ApplicationDPUSizes: Schema_optionalKey(
-        Schema_Array(ApplicationDPUSizes),
-      ),
-      NextToken: Schema_optionalKey(Token),
-    }),
-);
-
-export type ListApplicationDPUSizesOutput = {
-  readonly ApplicationDPUSizes?: ReadonlyArray<ApplicationDPUSizes>;
-  readonly NextToken?: Token;
-};
-
-export const ListEngineVersionsOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EngineVersions: Schema_optionalKey(
-      Schema_Array(EngineVersion).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(10),
-      ),
-    ),
-    NextToken: Schema_optionalKey(Token),
+export const GetDatabaseResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Database: optionalKey(optionalRestJsonMember(Database)),
   }),
 );
 
-export type ListEngineVersionsOutput = {
-  readonly EngineVersions?: ReadonlyArray<EngineVersion>;
-  readonly NextToken?: Token;
-};
-
-export const WorkGroupSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(WorkGroupName),
-    State: Schema_optionalKey(WorkGroupState),
-    Description: Schema_optionalKey(WorkGroupDescriptionString),
-    CreationTime: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-    ),
-    EngineVersion: Schema_optionalKey(EngineVersion),
-    IdentityCenterApplicationArn: Schema_optionalKey(
-      IdentityCenterApplicationArn,
-    ),
-  }).annotate({ identifier: "WorkGroupSummary" }),
-);
-
-export type WorkGroupSummary = {
-  readonly Name?: WorkGroupName;
-  readonly State?: WorkGroupState;
-  readonly Description?: WorkGroupDescriptionString;
-  readonly CreationTime?: typeof Schema_Number.Type;
-  readonly EngineVersion?: EngineVersion;
-  readonly IdentityCenterApplicationArn?: IdentityCenterApplicationArn;
-};
-
-export const BatchGetNamedQueryOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NamedQueries: Schema_optionalKey(Schema_Array(NamedQuery)),
-    UnprocessedNamedQueryIds: Schema_optionalKey(
-      Schema_Array(UnprocessedNamedQueryId),
-    ),
-  }),
-);
-
-export type BatchGetNamedQueryOutput = {
-  readonly NamedQueries?: ReadonlyArray<NamedQuery>;
-  readonly UnprocessedNamedQueryIds?: ReadonlyArray<UnprocessedNamedQueryId>;
-};
-
-export const GetNamedQueryOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NamedQuery: Schema_optionalKey(NamedQuery),
-  }),
-);
-
-export type GetNamedQueryOutput = {
-  readonly NamedQuery?: NamedQuery;
-};
-
-export const BatchGetPreparedStatementOutput = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      PreparedStatements: Schema_optionalKey(Schema_Array(PreparedStatement)),
-      UnprocessedPreparedStatementNames: Schema_optionalKey(
-        Schema_Array(UnprocessedPreparedStatementName),
-      ),
-    }),
-);
-
-export type BatchGetPreparedStatementOutput = {
-  readonly PreparedStatements?: ReadonlyArray<PreparedStatement>;
-  readonly UnprocessedPreparedStatementNames?: ReadonlyArray<UnprocessedPreparedStatementName>;
-};
-
-export const GetPreparedStatementOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    PreparedStatement: Schema_optionalKey(PreparedStatement),
-  }),
-);
-
-export type GetPreparedStatementOutput = {
-  readonly PreparedStatement?: PreparedStatement;
-};
-
-export const ListNotebookMetadataInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Filters: Schema_optionalKey(FilterDefinition),
-    NextToken: Schema_optionalKey(Token),
-    MaxResults: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-        Schema_isLessThanOrEqualTo(50).annotate({
-          expected: "a value less than or equal to 50",
-        }),
-      ),
-    ),
-    WorkGroup: WorkGroupName,
-  }),
-);
-
-export type ListNotebookMetadataInput = {
-  readonly Filters?: FilterDefinition;
-  readonly NextToken?: Token;
-  readonly MaxResults?: typeof Schema_Number.Type;
-  readonly WorkGroup: WorkGroupName;
-};
-
-export const ListNotebookSessionsResponse = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      NotebookSessionsList: Schema_Array(NotebookSessionSummary).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(10),
-      ),
-      NextToken: Schema_optionalKey(Token),
-    }),
-);
-
-export type ListNotebookSessionsResponse = {
-  readonly NotebookSessionsList: ReadonlyArray<NotebookSessionSummary>;
-  readonly NextToken?: Token;
-};
-
-export const StartCalculationExecutionRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SessionId: SessionId,
-      Description: Schema_optionalKey(DescriptionString),
-      CalculationConfiguration: Schema_optionalKey(CalculationConfiguration),
-      CodeBlock: Schema_optionalKey(CodeBlock),
-      ClientRequestToken: Schema_optionalKey(IdempotencyToken),
-    }),
-  );
-
-export type StartCalculationExecutionRequest = {
-  readonly SessionId: SessionId;
-  readonly Description?: DescriptionString;
-  readonly CalculationConfiguration?: CalculationConfiguration;
-  readonly CodeBlock?: CodeBlock;
-  readonly ClientRequestToken?: IdempotencyToken;
-};
-
-export const ExportNotebookOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NotebookMetadata: Schema_optionalKey(NotebookMetadata),
-    Payload: Schema_optionalKey(Payload),
-  }),
-);
-
-export type ExportNotebookOutput = {
-  readonly NotebookMetadata?: NotebookMetadata;
-  readonly Payload?: Payload;
-};
-
-export const GetNotebookMetadataOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NotebookMetadata: Schema_optionalKey(NotebookMetadata),
-  }),
-);
-
-export type GetNotebookMetadataOutput = {
-  readonly NotebookMetadata?: NotebookMetadata;
-};
-
-export const ListNotebookMetadataOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NextToken: Schema_optionalKey(Token),
-    NotebookMetadataList: Schema_optionalKey(Schema_Array(NotebookMetadata)),
-  }),
-);
-
-export type ListNotebookMetadataOutput = {
-  readonly NextToken?: Token;
-  readonly NotebookMetadataList?: ReadonlyArray<NotebookMetadata>;
-};
-
-export const GetCalculationExecutionStatusResponse =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Status: Schema_optionalKey(CalculationStatus),
-      Statistics: Schema_optionalKey(CalculationStatistics),
-    }),
-  );
-
-export type GetCalculationExecutionStatusResponse = {
-  readonly Status?: CalculationStatus;
-  readonly Statistics?: CalculationStatistics;
-};
-
-export const CalculationSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CalculationExecutionId: Schema_optionalKey(CalculationExecutionId),
-    Description: Schema_optionalKey(DescriptionString),
-    Status: Schema_optionalKey(CalculationStatus),
-  }).annotate({ identifier: "CalculationSummary" }),
-);
-
-export type CalculationSummary = {
-  readonly CalculationExecutionId?: CalculationExecutionId;
-  readonly Description?: DescriptionString;
-  readonly Status?: CalculationStatus;
-};
-
-export const GetSessionStatusResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SessionId: Schema_optionalKey(SessionId),
-    Status: Schema_optionalKey(SessionStatus),
-  }),
-);
-
-export type GetSessionStatusResponse = {
-  readonly SessionId?: SessionId;
-  readonly Status?: SessionStatus;
-};
-
-export const SessionSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SessionId: Schema_optionalKey(SessionId),
-    Description: Schema_optionalKey(DescriptionString),
-    EngineVersion: Schema_optionalKey(EngineVersion),
-    NotebookVersion: Schema_optionalKey(NameString),
-    Status: Schema_optionalKey(SessionStatus),
-  }).annotate({ identifier: "SessionSummary" }),
-);
-
-export type SessionSummary = {
-  readonly SessionId?: SessionId;
-  readonly Description?: DescriptionString;
-  readonly EngineVersion?: EngineVersion;
-  readonly NotebookVersion?: NameString;
-  readonly Status?: SessionStatus;
-};
-
-export const CreateCapacityReservationInput = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      TargetDpus: Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(4).annotate({
-          expected: "a value greater than or equal to 4",
-        }),
-      ),
-      Name: CapacityReservationName,
-      Tags: Schema_optionalKey(Schema_Array(Tag)),
-    }),
-);
-
-export type CreateCapacityReservationInput = {
-  readonly TargetDpus: typeof Schema_Number.Type;
-  readonly Name: CapacityReservationName;
-  readonly Tags?: ReadonlyArray<Tag>;
-};
-
-export const ListTagsForResourceOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Tags: Schema_optionalKey(Schema_Array(Tag)),
-    NextToken: Schema_optionalKey(Token),
-  }),
-);
-
-export type ListTagsForResourceOutput = {
-  readonly Tags?: ReadonlyArray<Tag>;
-  readonly NextToken?: Token;
-};
-
-export const TagResourceInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ResourceARN: AmazonResourceName,
-    Tags: Schema_Array(Tag),
-  }),
-);
-
-export type TagResourceInput = {
-  readonly ResourceARN: AmazonResourceName;
-  readonly Tags: ReadonlyArray<Tag>;
-};
-
-export const CreateDataCatalogInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: CatalogNameString,
-    Type: DataCatalogType,
-    Description: Schema_optionalKey(DescriptionString),
-    Parameters: Schema_optionalKey(ParametersMap),
-    Tags: Schema_optionalKey(Schema_Array(Tag)),
-  }),
-);
-
-export type CreateDataCatalogInput = {
-  readonly Name: CatalogNameString;
-  readonly Type: DataCatalogType;
-  readonly Description?: DescriptionString;
-  readonly Parameters?: ParametersMap;
-  readonly Tags?: ReadonlyArray<Tag>;
-};
-
-export const UpdateDataCatalogInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: CatalogNameString,
-    Type: DataCatalogType,
-    Description: Schema_optionalKey(DescriptionString),
-    Parameters: Schema_optionalKey(ParametersMap),
-  }),
-);
-
-export type UpdateDataCatalogInput = {
-  readonly Name: CatalogNameString;
-  readonly Type: DataCatalogType;
-  readonly Description?: DescriptionString;
-  readonly Parameters?: ParametersMap;
-};
-
-export const DataCatalog = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: CatalogNameString,
-    Description: Schema_optionalKey(DescriptionString),
-    Type: DataCatalogType,
-    Parameters: Schema_optionalKey(ParametersMap),
-    Status: Schema_optionalKey(DataCatalogStatus),
-    ConnectionType: Schema_optionalKey(ConnectionType),
-    Error: Schema_optionalKey(Schema_String),
-  }).annotate({ identifier: "DataCatalog" }),
-);
-
-export type DataCatalog = {
-  readonly Name: CatalogNameString;
-  readonly Description?: DescriptionString;
-  readonly Type: DataCatalogType;
-  readonly Parameters?: ParametersMap;
-  readonly Status?: DataCatalogStatus;
-  readonly ConnectionType?: ConnectionType;
-  readonly Error?: typeof Schema_String.Type;
-};
-
-export const Database = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: NameString,
-    Description: Schema_optionalKey(DescriptionString),
-    Parameters: Schema_optionalKey(ParametersMap),
-  }).annotate({ identifier: "Database" }),
-);
-
-export type Database = {
-  readonly Name: NameString;
-  readonly Description?: DescriptionString;
-  readonly Parameters?: ParametersMap;
-};
-
-export const Classification = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(NameString),
-    Properties: Schema_optionalKey(ParametersMap),
-  }).annotate({ identifier: "Classification" }),
-);
-
-export type Classification = {
-  readonly Name?: NameString;
-  readonly Properties?: ParametersMap;
-};
-
-export const ListDataCatalogsOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DataCatalogsSummary: Schema_optionalKey(Schema_Array(DataCatalogSummary)),
-    NextToken: Schema_optionalKey(Token),
-  }),
-);
-
-export type ListDataCatalogsOutput = {
-  readonly DataCatalogsSummary?: ReadonlyArray<DataCatalogSummary>;
-  readonly NextToken?: Token;
-};
-
-export const GetCalculationExecutionResponse = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      CalculationExecutionId: Schema_optionalKey(CalculationExecutionId),
-      SessionId: Schema_optionalKey(SessionId),
-      Description: Schema_optionalKey(DescriptionString),
-      WorkingDirectory: Schema_optionalKey(S3Uri),
-      Status: Schema_optionalKey(CalculationStatus),
-      Statistics: Schema_optionalKey(CalculationStatistics),
-      Result: Schema_optionalKey(CalculationResult),
-    }),
-);
-
-export type GetCalculationExecutionResponse = {
-  readonly CalculationExecutionId?: CalculationExecutionId;
-  readonly SessionId?: SessionId;
-  readonly Description?: DescriptionString;
-  readonly WorkingDirectory?: S3Uri;
-  readonly Status?: CalculationStatus;
-  readonly Statistics?: CalculationStatistics;
-  readonly Result?: CalculationResult;
-};
-
-export const ListExecutorsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SessionId: SessionId,
-    NextToken: Schema_optionalKey(SessionManagerToken),
-    ExecutorsSummary: Schema_optionalKey(Schema_Array(ExecutorsSummary)),
-  }),
-);
-
-export type ListExecutorsResponse = {
-  readonly SessionId: SessionId;
-  readonly NextToken?: SessionManagerToken;
-  readonly ExecutorsSummary?: ReadonlyArray<ExecutorsSummary>;
-};
-
-export const ManagedQueryResultsConfiguration =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Enabled: Schema_Boolean.annotate({ default: false }),
-      EncryptionConfiguration: Schema_optionalKey(
-        ManagedQueryResultsEncryptionConfiguration,
-      ),
-    }).annotate({ identifier: "ManagedQueryResultsConfiguration" }),
-  );
-
-export type ManagedQueryResultsConfiguration = {
-  readonly Enabled: typeof Schema_Boolean.Type;
-  readonly EncryptionConfiguration?: ManagedQueryResultsEncryptionConfiguration;
-};
-
-export const ManagedQueryResultsConfigurationUpdates =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Enabled: Schema_optionalKey(Schema_Boolean),
-      EncryptionConfiguration: Schema_optionalKey(
-        ManagedQueryResultsEncryptionConfiguration,
-      ),
-      RemoveEncryptionConfiguration: Schema_optionalKey(Schema_Boolean),
-    }).annotate({ identifier: "ManagedQueryResultsConfigurationUpdates" }),
-  );
-
-export type ManagedQueryResultsConfigurationUpdates = {
-  readonly Enabled?: typeof Schema_Boolean.Type;
-  readonly EncryptionConfiguration?: ManagedQueryResultsEncryptionConfiguration;
-  readonly RemoveEncryptionConfiguration?: typeof Schema_Boolean.Type;
-};
-
-export const CapacityReservation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: CapacityReservationName,
-    Status: CapacityReservationStatus,
-    TargetDpus: Schema_Number.annotate({ format: "int32" }).check(
-      Schema_isInt(),
-      Schema_isGreaterThanOrEqualTo(4).annotate({
-        expected: "a value greater than or equal to 4",
-      }),
-    ),
-    AllocatedDpus: Schema_Number.annotate({ format: "int32" }).check(
-      Schema_isInt(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
-        expected: "a value greater than or equal to 0",
-      }),
-    ),
-    LastAllocation: Schema_optionalKey(CapacityAllocation),
-    LastSuccessfulAllocationTime: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-    ),
-    CreationTime: Schema_Number.annotate({ format: "double" }).check(
-      Schema_isFinite(),
-    ),
-  }).annotate({ identifier: "CapacityReservation" }),
-);
-
-export type CapacityReservation = {
-  readonly Name: CapacityReservationName;
-  readonly Status: CapacityReservationStatus;
-  readonly TargetDpus: typeof Schema_Number.Type;
-  readonly AllocatedDpus: typeof Schema_Number.Type;
-  readonly LastAllocation?: CapacityAllocation;
-  readonly LastSuccessfulAllocationTime?: typeof Schema_Number.Type;
-  readonly CreationTime: typeof Schema_Number.Type;
-};
-
-export const QueryRuntimeStatistics = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Timeline: Schema_optionalKey(QueryRuntimeStatisticsTimeline),
-    Rows: Schema_optionalKey(QueryRuntimeStatisticsRows),
-    OutputStage: Schema_optionalKey(QueryStage),
-  }).annotate({ identifier: "QueryRuntimeStatistics" }),
-);
-
-export type QueryRuntimeStatistics = {
-  readonly Timeline?: QueryRuntimeStatisticsTimeline;
-  readonly Rows?: QueryRuntimeStatisticsRows;
-  readonly OutputStage?: QueryStage;
-};
-
-export const MonitoringConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CloudWatchLoggingConfiguration: Schema_optionalKey(
-      CloudWatchLoggingConfiguration,
-    ),
-    ManagedLoggingConfiguration: Schema_optionalKey(
-      ManagedLoggingConfiguration,
-    ),
-    S3LoggingConfiguration: Schema_optionalKey(S3LoggingConfiguration),
-  }).annotate({ identifier: "MonitoringConfiguration" }),
-);
-
-export type MonitoringConfiguration = {
-  readonly CloudWatchLoggingConfiguration?: CloudWatchLoggingConfiguration;
-  readonly ManagedLoggingConfiguration?: ManagedLoggingConfiguration;
-  readonly S3LoggingConfiguration?: S3LoggingConfiguration;
-};
-
-export const SessionConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ExecutionRole: Schema_optionalKey(RoleArn),
-    WorkingDirectory: Schema_optionalKey(Schema_String),
-    IdleTimeoutSeconds: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
-    ),
-    SessionIdleTimeoutInMinutes: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-        Schema_isLessThanOrEqualTo(480).annotate({
-          expected: "a value less than or equal to 480",
-        }),
-      ),
-    ),
-    EncryptionConfiguration: Schema_optionalKey(EncryptionConfiguration),
-  }).annotate({ identifier: "SessionConfiguration" }),
-);
-
-export type SessionConfiguration = {
-  readonly ExecutionRole?: RoleArn;
-  readonly WorkingDirectory?: typeof Schema_String.Type;
-  readonly IdleTimeoutSeconds?: typeof Schema_Number.Type;
-  readonly SessionIdleTimeoutInMinutes?: typeof Schema_Number.Type;
-  readonly EncryptionConfiguration?: EncryptionConfiguration;
-};
-
-export const TableMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: NameString,
-    CreateTime: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-    ),
-    LastAccessTime: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-    ),
-    TableType: Schema_optionalKey(TableTypeString),
-    Columns: Schema_optionalKey(Schema_Array(Column)),
-    PartitionKeys: Schema_optionalKey(Schema_Array(Column)),
-    Parameters: Schema_optionalKey(ParametersMap),
-  }).annotate({ identifier: "TableMetadata" }),
-);
-
-export type TableMetadata = {
-  readonly Name: NameString;
-  readonly CreateTime?: typeof Schema_Number.Type;
-  readonly LastAccessTime?: typeof Schema_Number.Type;
-  readonly TableType?: TableTypeString;
-  readonly Columns?: ReadonlyArray<Column>;
-  readonly PartitionKeys?: ReadonlyArray<Column>;
-  readonly Parameters?: ParametersMap;
-};
-
-export const ResultConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    OutputLocation: Schema_optionalKey(Schema_String),
-    EncryptionConfiguration: Schema_optionalKey(EncryptionConfiguration),
-    ExpectedBucketOwner: Schema_optionalKey(AwsAccountId),
-    AclConfiguration: Schema_optionalKey(AclConfiguration),
-  }).annotate({ identifier: "ResultConfiguration" }),
-);
-
-export type ResultConfiguration = {
-  readonly OutputLocation?: typeof Schema_String.Type;
-  readonly EncryptionConfiguration?: EncryptionConfiguration;
-  readonly ExpectedBucketOwner?: AwsAccountId;
-  readonly AclConfiguration?: AclConfiguration;
-};
-
-export const ResultConfigurationUpdates = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    OutputLocation: Schema_optionalKey(Schema_String),
-    RemoveOutputLocation: Schema_optionalKey(Schema_Boolean),
-    EncryptionConfiguration: Schema_optionalKey(EncryptionConfiguration),
-    RemoveEncryptionConfiguration: Schema_optionalKey(Schema_Boolean),
-    ExpectedBucketOwner: Schema_optionalKey(AwsAccountId),
-    RemoveExpectedBucketOwner: Schema_optionalKey(Schema_Boolean),
-    AclConfiguration: Schema_optionalKey(AclConfiguration),
-    RemoveAclConfiguration: Schema_optionalKey(Schema_Boolean),
-  }).annotate({ identifier: "ResultConfigurationUpdates" }),
-);
-
-export type ResultConfigurationUpdates = {
-  readonly OutputLocation?: typeof Schema_String.Type;
-  readonly RemoveOutputLocation?: typeof Schema_Boolean.Type;
-  readonly EncryptionConfiguration?: EncryptionConfiguration;
-  readonly RemoveEncryptionConfiguration?: typeof Schema_Boolean.Type;
-  readonly ExpectedBucketOwner?: AwsAccountId;
-  readonly RemoveExpectedBucketOwner?: typeof Schema_Boolean.Type;
-  readonly AclConfiguration?: AclConfiguration;
-  readonly RemoveAclConfiguration?: typeof Schema_Boolean.Type;
-};
-
-export const ResultSetMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ColumnInfo: Schema_optionalKey(Schema_Array(ColumnInfo)),
-  }).annotate({ identifier: "ResultSetMetadata" }),
-);
-
-export type ResultSetMetadata = {
-  readonly ColumnInfo?: ReadonlyArray<ColumnInfo>;
-};
-
-export const GetCapacityAssignmentConfigurationOutput =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CapacityAssignmentConfiguration: CapacityAssignmentConfiguration,
-    }),
-  );
-
-export type GetCapacityAssignmentConfigurationOutput = {
-  readonly CapacityAssignmentConfiguration: CapacityAssignmentConfiguration;
-};
-
-export const ListWorkGroupsOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    WorkGroups: Schema_optionalKey(
-      Schema_Array(WorkGroupSummary).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(50),
-      ),
-    ),
-    NextToken: Schema_optionalKey(Token),
-  }),
-);
-
-export type ListWorkGroupsOutput = {
-  readonly WorkGroups?: ReadonlyArray<WorkGroupSummary>;
-  readonly NextToken?: Token;
-};
-
-export const ListCalculationExecutionsResponse =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(SessionManagerToken),
-      Calculations: Schema_optionalKey(
-        Schema_Array(CalculationSummary).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(100),
-        ),
-      ),
-    }),
-  );
-
-export type ListCalculationExecutionsResponse = {
-  readonly NextToken?: SessionManagerToken;
-  readonly Calculations?: ReadonlyArray<CalculationSummary>;
-};
-
-export const ListSessionsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NextToken: Schema_optionalKey(SessionManagerToken),
-    Sessions: Schema_optionalKey(
-      Schema_Array(SessionSummary).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(100),
-      ),
-    ),
-  }),
-);
-
-export type ListSessionsResponse = {
-  readonly NextToken?: SessionManagerToken;
-  readonly Sessions?: ReadonlyArray<SessionSummary>;
-};
-
-export const CreateDataCatalogOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DataCatalog: Schema_optionalKey(DataCatalog),
-  }),
-);
-
-export type CreateDataCatalogOutput = {
-  readonly DataCatalog?: DataCatalog;
-};
-
-export const DeleteDataCatalogOutput = CreateDataCatalogOutput;
-
-export type DeleteDataCatalogOutput = {
-  readonly DataCatalog?: DataCatalog;
-};
-
-export const GetDataCatalogOutput = CreateDataCatalogOutput;
-
-export type GetDataCatalogOutput = {
-  readonly DataCatalog?: DataCatalog;
-};
-
-export const GetDatabaseOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Database: Schema_optionalKey(Database),
-  }),
-);
-
-export type GetDatabaseOutput = {
+export type GetDatabaseResponseContent = {
   readonly Database?: Database;
 };
 
-export const ListDatabasesOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DatabaseList: Schema_optionalKey(Schema_Array(Database)),
-    NextToken: Schema_optionalKey(Token),
-  }),
+export const ListDatabasesResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      DatabaseList: optionalKey(optionalRestJsonMember(Schema_Array(Database))),
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
+    }),
 );
 
-export type ListDatabasesOutput = {
+export type ListDatabasesResponseContent = {
   readonly DatabaseList?: ReadonlyArray<Database>;
-  readonly NextToken?: Token;
+  readonly NextToken?: typeof Schema_String.Type;
 };
 
 export const EngineConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    CoordinatorDpuSize: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-        Schema_isLessThanOrEqualTo(1).annotate({
-          expected: "a value less than or equal to 1",
-        }),
+  Struct({
+    CoordinatorDpuSize: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(1).annotate({
+            expected: "a value less than or equal to 1",
+          }),
+        ),
       ),
     ),
-    MaxConcurrentDpus: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32", default: 20 }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(2).annotate({
-          expected: "a value greater than or equal to 2",
-        }),
-        Schema_isLessThanOrEqualTo(5000).annotate({
-          expected: "a value less than or equal to 5000",
-        }),
+    MaxConcurrentDpus: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ default: 20 }).check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(2).annotate({
+            expected: "a value greater than or equal to 2",
+          }),
+          isLessThanOrEqualTo(5000).annotate({
+            expected: "a value less than or equal to 5000",
+          }),
+        ),
       ),
     ),
-    DefaultExecutorDpuSize: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-        Schema_isLessThanOrEqualTo(1).annotate({
-          expected: "a value less than or equal to 1",
-        }),
+    DefaultExecutorDpuSize: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(1).annotate({
+            expected: "a value less than or equal to 1",
+          }),
+        ),
       ),
     ),
-    AdditionalConfigs: Schema_optionalKey(ParametersMap),
-    SparkProperties: Schema_optionalKey(ParametersMap),
-    Classifications: Schema_optionalKey(Schema_Array(Classification)),
+    AdditionalConfigs: optionalKey(optionalRestJsonMember(ParametersMap)),
+    SparkProperties: optionalKey(optionalRestJsonMember(ParametersMap)),
+    Classifications: optionalKey(
+      optionalRestJsonMember(Schema_Array(Classification)),
+    ),
   }).annotate({ identifier: "EngineConfiguration" }),
 );
 
@@ -3617,139 +3784,778 @@ export type EngineConfiguration = {
   readonly Classifications?: ReadonlyArray<Classification>;
 };
 
-export const GetCapacityReservationOutput = /* @__PURE__ */ initializeSchema(
+export const ExportNotebookResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      CapacityReservation: CapacityReservation,
+    Struct({
+      NotebookMetadata: optionalKey(optionalRestJsonMember(NotebookMetadata)),
+      Payload: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(10485760)),
+        ),
+      ),
     }),
 );
 
-export type GetCapacityReservationOutput = {
-  readonly CapacityReservation: CapacityReservation;
+export type ExportNotebookResponseContent = {
+  readonly NotebookMetadata?: NotebookMetadata;
+  readonly Payload?: typeof Schema_String.Type;
 };
 
-export const ListCapacityReservationsOutput = /* @__PURE__ */ initializeSchema(
+export const GetNotebookMetadataResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      NotebookMetadata: optionalKey(optionalRestJsonMember(NotebookMetadata)),
+    }),
+  );
+
+export type GetNotebookMetadataResponseContent = {
+  readonly NotebookMetadata?: NotebookMetadata;
+};
+
+export const ListNotebookMetadataResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
+      NotebookMetadataList: optionalKey(
+        optionalRestJsonMember(Schema_Array(NotebookMetadata)),
+      ),
+    }),
+  );
+
+export type ListNotebookMetadataResponseContent = {
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly NotebookMetadataList?: ReadonlyArray<NotebookMetadata>;
+};
+
+export const GetCalculationExecutionResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      CalculationExecutionId: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(36)),
+        ),
+      ),
+      SessionId: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+        ),
+      ),
+      Description: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
+      WorkingDirectory: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(0),
+            isMaxCodePoints(1024),
+            schemaPattern_9,
+          ),
+        ),
+      ),
+      Status: optionalKey(optionalRestJsonMember(CalculationStatus)),
+      Statistics: optionalKey(optionalRestJsonMember(CalculationStatistics)),
+      Result: optionalKey(optionalRestJsonMember(CalculationResult)),
+    }),
+  );
+
+export type GetCalculationExecutionResponseContent = {
+  readonly CalculationExecutionId?: typeof Schema_String.Type;
+  readonly SessionId?: typeof Schema_String.Type;
+  readonly Description?: typeof Schema_String.Type;
+  readonly WorkingDirectory?: typeof Schema_String.Type;
+  readonly Status?: CalculationStatus;
+  readonly Statistics?: CalculationStatistics;
+  readonly Result?: CalculationResult;
+};
+
+export const GetCalculationExecutionStatusResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Status: optionalKey(optionalRestJsonMember(CalculationStatus)),
+      Statistics: optionalKey(optionalRestJsonMember(CalculationStatistics)),
+    }),
+  );
+
+export type GetCalculationExecutionStatusResponseContent = {
+  readonly Status?: CalculationStatus;
+  readonly Statistics?: CalculationStatistics;
+};
+
+export const CalculationSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    CalculationExecutionId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(36)),
+      ),
+    ),
+    Description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ),
+    ),
+    Status: optionalKey(optionalRestJsonMember(CalculationStatus)),
+  }).annotate({ identifier: "CalculationSummary" }),
+);
+
+export type CalculationSummary = {
+  readonly CalculationExecutionId?: typeof Schema_String.Type;
+  readonly Description?: typeof Schema_String.Type;
+  readonly Status?: CalculationStatus;
+};
+
+export const GetSessionStatusResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(Token),
-      CapacityReservations: Schema_Array(CapacityReservation),
+    Struct({
+      SessionId: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+        ),
+      ),
+      Status: optionalKey(optionalRestJsonMember(SessionStatus)),
     }),
 );
 
-export type ListCapacityReservationsOutput = {
-  readonly NextToken?: Token;
-  readonly CapacityReservations: ReadonlyArray<CapacityReservation>;
+export type GetSessionStatusResponseContent = {
+  readonly SessionId?: typeof Schema_String.Type;
+  readonly Status?: SessionStatus;
 };
 
-export const GetQueryRuntimeStatisticsOutput = /* @__PURE__ */ initializeSchema(
+export const SessionSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    SessionId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      ),
+    ),
+    Description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ),
+    ),
+    EngineVersion: optionalKey(optionalRestJsonMember(EngineVersion)),
+    NotebookVersion: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+      ),
+    ),
+    Status: optionalKey(optionalRestJsonMember(SessionStatus)),
+  }).annotate({ identifier: "SessionSummary" }),
+);
+
+export type SessionSummary = {
+  readonly SessionId?: typeof Schema_String.Type;
+  readonly Description?: typeof Schema_String.Type;
+  readonly EngineVersion?: EngineVersion;
+  readonly NotebookVersion?: typeof Schema_String.Type;
+  readonly Status?: SessionStatus;
+};
+
+export const GetCapacityAssignmentConfigurationResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      CapacityAssignmentConfiguration: CapacityAssignmentConfiguration,
+    }),
+  );
+
+export type GetCapacityAssignmentConfigurationResponseContent = {
+  readonly CapacityAssignmentConfiguration: CapacityAssignmentConfiguration;
+};
+
+export const ListWorkGroupsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      QueryRuntimeStatistics: Schema_optionalKey(QueryRuntimeStatistics),
+    Struct({
+      WorkGroups: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(WorkGroupSummary).check(isMinLength(0), isMaxLength(50)),
+        ),
+      ),
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
     }),
 );
 
-export type GetQueryRuntimeStatisticsOutput = {
-  readonly QueryRuntimeStatistics?: QueryRuntimeStatistics;
+export type ListWorkGroupsResponseContent = {
+  readonly WorkGroups?: ReadonlyArray<WorkGroupSummary>;
+  readonly NextToken?: typeof Schema_String.Type;
 };
 
-export const GetTableMetadataOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    TableMetadata: Schema_optionalKey(TableMetadata),
-  }),
+export const CreateDataCatalogResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      DataCatalog: optionalKey(optionalRestJsonMember(DataCatalog)),
+    }),
+  );
+
+export type CreateDataCatalogResponseContent = {
+  readonly DataCatalog?: DataCatalog;
+};
+
+export const DeleteDataCatalogResponseContent =
+  CreateDataCatalogResponseContent;
+
+export type DeleteDataCatalogResponseContent = {
+  readonly DataCatalog?: DataCatalog;
+};
+
+export const GetDataCatalogResponseContent = CreateDataCatalogResponseContent;
+
+export type GetDataCatalogResponseContent = {
+  readonly DataCatalog?: DataCatalog;
+};
+
+export const ListDataCatalogsResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      DataCatalogsSummary: optionalKey(
+        optionalRestJsonMember(Schema_Array(DataCatalogSummary)),
+      ),
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
+    }),
 );
 
-export type GetTableMetadataOutput = {
+export type ListDataCatalogsResponseContent = {
+  readonly DataCatalogsSummary?: ReadonlyArray<DataCatalogSummary>;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
+export const GetTableMetadataResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      TableMetadata: optionalKey(optionalRestJsonMember(TableMetadata)),
+    }),
+);
+
+export type GetTableMetadataResponseContent = {
   readonly TableMetadata?: TableMetadata;
 };
 
-export const ListTableMetadataOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    TableMetadataList: Schema_optionalKey(Schema_Array(TableMetadata)),
-    NextToken: Schema_optionalKey(Token),
-  }),
-);
+export const ListTableMetadataResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      TableMetadataList: optionalKey(
+        optionalRestJsonMember(Schema_Array(TableMetadata)),
+      ),
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
+    }),
+  );
 
-export type ListTableMetadataOutput = {
+export type ListTableMetadataResponseContent = {
   readonly TableMetadataList?: ReadonlyArray<TableMetadata>;
-  readonly NextToken?: Token;
+  readonly NextToken?: typeof Schema_String.Type;
 };
 
-export const QueryExecution = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    QueryExecutionId: Schema_optionalKey(QueryExecutionId),
-    Query: Schema_optionalKey(QueryString),
-    StatementType: Schema_optionalKey(StatementType),
-    ManagedQueryResultsConfiguration: Schema_optionalKey(
-      ManagedQueryResultsConfiguration,
-    ),
-    ResultConfiguration: Schema_optionalKey(ResultConfiguration),
-    ResultReuseConfiguration: Schema_optionalKey(ResultReuseConfiguration),
-    QueryExecutionContext: Schema_optionalKey(QueryExecutionContext),
-    Status: Schema_optionalKey(QueryExecutionStatus),
-    Statistics: Schema_optionalKey(QueryExecutionStatistics),
-    WorkGroup: Schema_optionalKey(WorkGroupName),
-    EngineVersion: Schema_optionalKey(EngineVersion),
-    ExecutionParameters: Schema_optionalKey(
-      Schema_Array(ExecutionParameter).check(Schema_isMinLength(1)),
-    ),
-    SubstatementType: Schema_optionalKey(Schema_String),
-    QueryResultsS3AccessGrantsConfiguration: Schema_optionalKey(
-      QueryResultsS3AccessGrantsConfiguration,
-    ),
-  }).annotate({ identifier: "QueryExecution" }),
+export const ListExecutorsResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      SessionId: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+        ),
+      ),
+      ExecutorsSummary: optionalKey(
+        optionalRestJsonMember(Schema_Array(ExecutorsSummary)),
+      ),
+    }),
 );
 
-export type QueryExecution = {
-  readonly QueryExecutionId?: QueryExecutionId;
-  readonly Query?: QueryString;
-  readonly StatementType?: StatementType;
-  readonly ManagedQueryResultsConfiguration?: ManagedQueryResultsConfiguration;
-  readonly ResultConfiguration?: ResultConfiguration;
-  readonly ResultReuseConfiguration?: ResultReuseConfiguration;
-  readonly QueryExecutionContext?: QueryExecutionContext;
-  readonly Status?: QueryExecutionStatus;
-  readonly Statistics?: QueryExecutionStatistics;
-  readonly WorkGroup?: WorkGroupName;
-  readonly EngineVersion?: EngineVersion;
-  readonly ExecutionParameters?: ReadonlyArray<ExecutionParameter>;
-  readonly SubstatementType?: typeof Schema_String.Type;
-  readonly QueryResultsS3AccessGrantsConfiguration?: QueryResultsS3AccessGrantsConfiguration;
+export type ListExecutorsResponseContent = {
+  readonly SessionId: typeof Schema_String.Type;
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly ExecutorsSummary?: ReadonlyArray<ExecutorsSummary>;
 };
 
-export const ResultSet = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Rows: Schema_optionalKey(Schema_Array(Row)),
-    ResultSetMetadata: Schema_optionalKey(ResultSetMetadata),
-  }).annotate({ identifier: "ResultSet" }),
+export const ListSystemTableStatusesResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Items: Schema_Array(SystemTableStatus).check(
+        isMinLength(0),
+        isMaxLength(50),
+      ),
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
+    }),
+  );
+
+export type ListSystemTableStatusesResponseContent = {
+  readonly Items: ReadonlyArray<SystemTableStatus>;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
+export const NamedQuery = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    Description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ),
+    ),
+    Database: Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
+    QueryString: Schema_String.check(isMinLength(1), isMaxCodePoints(262144)),
+    NamedQueryId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(128),
+          schemaPattern,
+        ),
+      ),
+    ),
+    WorkGroup: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
+    ),
+    CompatibilityResult: optionalKey(
+      optionalRestJsonMember(NamedQueryCompatibilityResult),
+    ),
+  }).annotate({ identifier: "NamedQuery" }),
 );
 
-export type ResultSet = {
-  readonly Rows?: ReadonlyArray<Row>;
-  readonly ResultSetMetadata?: ResultSetMetadata;
+export type NamedQuery = {
+  readonly Name: typeof Schema_String.Type;
+  readonly Description?: typeof Schema_String.Type;
+  readonly Database: typeof Schema_String.Type;
+  readonly QueryString: typeof Schema_String.Type;
+  readonly NamedQueryId?: typeof Schema_String.Type;
+  readonly WorkGroup?: typeof Schema_String.Type;
+  readonly CompatibilityResult?: NamedQueryCompatibilityResult;
 };
 
-export const GetSessionResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SessionId: Schema_optionalKey(SessionId),
-    Description: Schema_optionalKey(DescriptionString),
-    WorkGroup: Schema_optionalKey(WorkGroupName),
-    EngineVersion: Schema_optionalKey(NameString),
-    EngineConfiguration: Schema_optionalKey(EngineConfiguration),
-    NotebookVersion: Schema_optionalKey(NameString),
-    MonitoringConfiguration: Schema_optionalKey(MonitoringConfiguration),
-    SessionConfiguration: Schema_optionalKey(SessionConfiguration),
-    Status: Schema_optionalKey(SessionStatus),
-    Statistics: Schema_optionalKey(SessionStatistics),
+export const CapacityReservation = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(128),
+      schemaPattern_4,
+    ),
+    Status: CapacityReservationStatus,
+    TargetDpus: Schema_Number.check(
+      Schema_isFinite(),
+      isGreaterThanOrEqualTo(4).annotate({
+        expected: "a value greater than or equal to 4",
+      }),
+    ),
+    AllocatedDpus: Schema_Number.check(
+      Schema_isFinite(),
+      isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ),
+    LastAllocation: optionalKey(optionalRestJsonMember(CapacityAllocation)),
+    LastSuccessfulAllocationTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    CreationTime: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
+    ),
+  }).annotate({ identifier: "CapacityReservation" }),
+);
+
+export type CapacityReservation = {
+  readonly Name: typeof Schema_String.Type;
+  readonly Status: CapacityReservationStatus;
+  readonly TargetDpus: typeof Schema_Number.Type;
+  readonly AllocatedDpus: typeof Schema_Number.Type;
+  readonly LastAllocation?: CapacityAllocation;
+  readonly LastSuccessfulAllocationTime?: typeof Schema_Number.Type;
+  readonly CreationTime: typeof Schema_Number.Type;
+};
+
+export const QueryRuntimeStatistics = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Timeline: optionalKey(
+      optionalRestJsonMember(QueryRuntimeStatisticsTimeline),
+    ),
+    Rows: optionalKey(optionalRestJsonMember(QueryRuntimeStatisticsRows)),
+    OutputStage: optionalKey(optionalRestJsonMember(QueryStage)),
+  }).annotate({ identifier: "QueryRuntimeStatistics" }),
+);
+
+export type QueryRuntimeStatistics = {
+  readonly Timeline?: QueryRuntimeStatisticsTimeline;
+  readonly Rows?: QueryRuntimeStatisticsRows;
+  readonly OutputStage?: QueryStage;
+};
+
+export const MonitoringConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    CloudWatchLoggingConfiguration: optionalKey(
+      optionalRestJsonMember(CloudWatchLoggingConfiguration),
+    ),
+    ManagedLoggingConfiguration: optionalKey(
+      optionalRestJsonMember(ManagedLoggingConfiguration),
+    ),
+    S3LoggingConfiguration: optionalKey(
+      optionalRestJsonMember(S3LoggingConfiguration),
+    ),
+  }).annotate({ identifier: "MonitoringConfiguration" }),
+);
+
+export type MonitoringConfiguration = {
+  readonly CloudWatchLoggingConfiguration?: CloudWatchLoggingConfiguration;
+  readonly ManagedLoggingConfiguration?: ManagedLoggingConfiguration;
+  readonly S3LoggingConfiguration?: S3LoggingConfiguration;
+};
+
+export const SessionConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ExecutionRole: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
+          schemaPattern_11,
+        ),
+      ),
+    ),
+    WorkingDirectory: optionalKey(optionalRestJsonMember(Schema_String)),
+    IdleTimeoutSeconds: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    SessionIdleTimeoutInMinutes: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(480).annotate({
+            expected: "a value less than or equal to 480",
+          }),
+        ),
+      ),
+    ),
+    EncryptionConfiguration: optionalKey(
+      optionalRestJsonMember(EncryptionConfiguration),
+    ),
+  }).annotate({ identifier: "SessionConfiguration" }),
+);
+
+export type SessionConfiguration = {
+  readonly ExecutionRole?: typeof Schema_String.Type;
+  readonly WorkingDirectory?: typeof Schema_String.Type;
+  readonly IdleTimeoutSeconds?: typeof Schema_Number.Type;
+  readonly SessionIdleTimeoutInMinutes?: typeof Schema_Number.Type;
+  readonly EncryptionConfiguration?: EncryptionConfiguration;
+};
+
+export const ResultConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    OutputLocation: optionalKey(optionalRestJsonMember(Schema_String)),
+    EncryptionConfiguration: optionalKey(
+      optionalRestJsonMember(EncryptionConfiguration),
+    ),
+    ExpectedBucketOwner: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(12),
+          isMaxCodePoints(12),
+          schemaPattern_15,
+        ),
+      ),
+    ),
+    AclConfiguration: optionalKey(optionalRestJsonMember(AclConfiguration)),
+  }).annotate({ identifier: "ResultConfiguration" }),
+);
+
+export type ResultConfiguration = {
+  readonly OutputLocation?: typeof Schema_String.Type;
+  readonly EncryptionConfiguration?: EncryptionConfiguration;
+  readonly ExpectedBucketOwner?: typeof Schema_String.Type;
+  readonly AclConfiguration?: AclConfiguration;
+};
+
+export const ResultConfigurationUpdates = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    OutputLocation: optionalKey(optionalRestJsonMember(Schema_String)),
+    RemoveOutputLocation: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    EncryptionConfiguration: optionalKey(
+      optionalRestJsonMember(EncryptionConfiguration),
+    ),
+    RemoveEncryptionConfiguration: optionalKey(
+      optionalRestJsonMember(Schema_Boolean),
+    ),
+    ExpectedBucketOwner: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(12),
+          isMaxCodePoints(12),
+          schemaPattern_15,
+        ),
+      ),
+    ),
+    RemoveExpectedBucketOwner: optionalKey(
+      optionalRestJsonMember(Schema_Boolean),
+    ),
+    AclConfiguration: optionalKey(optionalRestJsonMember(AclConfiguration)),
+    RemoveAclConfiguration: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+  }).annotate({ identifier: "ResultConfigurationUpdates" }),
+);
+
+export type ResultConfigurationUpdates = {
+  readonly OutputLocation?: typeof Schema_String.Type;
+  readonly RemoveOutputLocation?: typeof Schema_Boolean.Type;
+  readonly EncryptionConfiguration?: EncryptionConfiguration;
+  readonly RemoveEncryptionConfiguration?: typeof Schema_Boolean.Type;
+  readonly ExpectedBucketOwner?: typeof Schema_String.Type;
+  readonly RemoveExpectedBucketOwner?: typeof Schema_Boolean.Type;
+  readonly AclConfiguration?: AclConfiguration;
+  readonly RemoveAclConfiguration?: typeof Schema_Boolean.Type;
+};
+
+export const ResultSetMetadata = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ColumnInfo: optionalKey(optionalRestJsonMember(Schema_Array(ColumnInfo))),
+  }).annotate({ identifier: "ResultSetMetadata" }),
+);
+
+export type ResultSetMetadata = {
+  readonly ColumnInfo?: ReadonlyArray<ColumnInfo>;
+};
+
+export const ListCalculationExecutionsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+        ),
+      ),
+      Calculations: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(CalculationSummary).check(
+            isMinLength(0),
+            isMaxLength(100),
+          ),
+        ),
+      ),
+    }),
+  );
+
+export type ListCalculationExecutionsResponseContent = {
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly Calculations?: ReadonlyArray<CalculationSummary>;
+};
+
+export const ListSessionsResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+        ),
+      ),
+      Sessions: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(SessionSummary).check(isMinLength(0), isMaxLength(100)),
+        ),
+      ),
+    }),
+);
+
+export type ListSessionsResponseContent = {
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly Sessions?: ReadonlyArray<SessionSummary>;
+};
+
+export const BatchGetNamedQueryResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      NamedQueries: optionalKey(
+        optionalRestJsonMember(Schema_Array(NamedQuery)),
+      ),
+      UnprocessedNamedQueryIds: optionalKey(
+        optionalRestJsonMember(Schema_Array(UnprocessedNamedQueryId)),
+      ),
+    }),
+  );
+
+export type BatchGetNamedQueryResponseContent = {
+  readonly NamedQueries?: ReadonlyArray<NamedQuery>;
+  readonly UnprocessedNamedQueryIds?: ReadonlyArray<UnprocessedNamedQueryId>;
+};
+
+export const GetNamedQueryResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      NamedQuery: optionalKey(optionalRestJsonMember(NamedQuery)),
+    }),
+);
+
+export type GetNamedQueryResponseContent = {
+  readonly NamedQuery?: NamedQuery;
+};
+
+export const GetCapacityReservationResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      CapacityReservation: CapacityReservation,
+    }),
+  );
+
+export type GetCapacityReservationResponseContent = {
+  readonly CapacityReservation: CapacityReservation;
+};
+
+export const ListCapacityReservationsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
+      CapacityReservations: Schema_Array(CapacityReservation),
+    }),
+  );
+
+export type ListCapacityReservationsResponseContent = {
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly CapacityReservations: ReadonlyArray<CapacityReservation>;
+};
+
+export const GetQueryRuntimeStatisticsResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      QueryRuntimeStatistics: optionalKey(
+        optionalRestJsonMember(QueryRuntimeStatistics),
+      ),
+    }),
+  );
+
+export type GetQueryRuntimeStatisticsResponseContent = {
+  readonly QueryRuntimeStatistics?: QueryRuntimeStatistics;
+};
+
+export const StartSessionRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ),
+    ),
+    WorkGroup: Schema_String.check(schemaPattern_3),
+    EngineConfiguration: EngineConfiguration,
+    ExecutionRole: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
+          schemaPattern_11,
+        ),
+      ),
+    ),
+    MonitoringConfiguration: optionalKey(
+      optionalRestJsonMember(MonitoringConfiguration),
+    ),
+    NotebookVersion: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+      ),
+    ),
+    SessionIdleTimeoutInMinutes: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(480).annotate({
+            expected: "a value less than or equal to 480",
+          }),
+        ),
+      ),
+    ),
+    ClientRequestToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(32), isMaxCodePoints(128)),
+      ),
+    ),
+    Tags: optionalKey(optionalRestJsonMember(Schema_Array(Tag))),
+    CopyWorkGroupTags: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }),
 );
 
-export type GetSessionResponse = {
-  readonly SessionId?: SessionId;
-  readonly Description?: DescriptionString;
-  readonly WorkGroup?: WorkGroupName;
-  readonly EngineVersion?: NameString;
+export type StartSessionRequest = {
+  readonly Description?: typeof Schema_String.Type;
+  readonly WorkGroup: typeof Schema_String.Type;
+  readonly EngineConfiguration: EngineConfiguration;
+  readonly ExecutionRole?: typeof Schema_String.Type;
+  readonly MonitoringConfiguration?: MonitoringConfiguration;
+  readonly NotebookVersion?: typeof Schema_String.Type;
+  readonly SessionIdleTimeoutInMinutes?: typeof Schema_Number.Type;
+  readonly ClientRequestToken?: typeof Schema_String.Type;
+  readonly Tags?: ReadonlyArray<Tag>;
+  readonly CopyWorkGroupTags?: typeof Schema_Boolean.Type;
+};
+
+export const GetSessionResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    SessionId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      ),
+    ),
+    Description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+      ),
+    ),
+    WorkGroup: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
+    ),
+    EngineVersion: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+      ),
+    ),
+    EngineConfiguration: optionalKey(
+      optionalRestJsonMember(EngineConfiguration),
+    ),
+    NotebookVersion: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+      ),
+    ),
+    MonitoringConfiguration: optionalKey(
+      optionalRestJsonMember(MonitoringConfiguration),
+    ),
+    SessionConfiguration: optionalKey(
+      optionalRestJsonMember(SessionConfiguration),
+    ),
+    Status: optionalKey(optionalRestJsonMember(SessionStatus)),
+    Statistics: optionalKey(optionalRestJsonMember(SessionStatistics)),
+  }),
+);
+
+export type GetSessionResponseContent = {
+  readonly SessionId?: typeof Schema_String.Type;
+  readonly Description?: typeof Schema_String.Type;
+  readonly WorkGroup?: typeof Schema_String.Type;
+  readonly EngineVersion?: typeof Schema_String.Type;
   readonly EngineConfiguration?: EngineConfiguration;
-  readonly NotebookVersion?: NameString;
+  readonly NotebookVersion?: typeof Schema_String.Type;
   readonly MonitoringConfiguration?: MonitoringConfiguration;
   readonly SessionConfiguration?: SessionConfiguration;
   readonly Status?: SessionStatus;
@@ -3757,100 +4563,195 @@ export type GetSessionResponse = {
 };
 
 export const StartQueryExecutionInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    QueryString: QueryString,
-    ClientRequestToken: Schema_optionalKey(IdempotencyToken),
-    QueryExecutionContext: Schema_optionalKey(QueryExecutionContext),
-    ResultConfiguration: Schema_optionalKey(ResultConfiguration),
-    WorkGroup: Schema_optionalKey(WorkGroupName),
-    ExecutionParameters: Schema_optionalKey(
-      Schema_Array(ExecutionParameter).check(Schema_isMinLength(1)),
+  Struct({
+    QueryString: Schema_String.check(isMinLength(1), isMaxCodePoints(262144)),
+    ClientRequestToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(32), isMaxCodePoints(128)),
+      ),
     ),
-    ResultReuseConfiguration: Schema_optionalKey(ResultReuseConfiguration),
-    EngineConfiguration: Schema_optionalKey(EngineConfiguration),
+    QueryExecutionContext: optionalKey(
+      optionalRestJsonMember(QueryExecutionContext),
+    ),
+    ResultConfiguration: optionalKey(
+      optionalRestJsonMember(ResultConfiguration),
+    ),
+    WorkGroup: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
+    ),
+    ExecutionParameters: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ).check(isMinLength(1)),
+      ),
+    ),
+    ResultReuseConfiguration: optionalKey(
+      optionalRestJsonMember(ResultReuseConfiguration),
+    ),
+    EngineConfiguration: optionalKey(
+      optionalRestJsonMember(EngineConfiguration),
+    ),
+    EngineVersion: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+      ),
+    ),
   }),
 );
 
 export type StartQueryExecutionInput = {
-  readonly QueryString: QueryString;
-  readonly ClientRequestToken?: IdempotencyToken;
+  readonly QueryString: typeof Schema_String.Type;
+  readonly ClientRequestToken?: typeof Schema_String.Type;
   readonly QueryExecutionContext?: QueryExecutionContext;
   readonly ResultConfiguration?: ResultConfiguration;
-  readonly WorkGroup?: WorkGroupName;
-  readonly ExecutionParameters?: ReadonlyArray<ExecutionParameter>;
+  readonly WorkGroup?: typeof Schema_String.Type;
+  readonly ExecutionParameters?: ReadonlyArray<typeof Schema_String.Type>;
   readonly ResultReuseConfiguration?: ResultReuseConfiguration;
   readonly EngineConfiguration?: EngineConfiguration;
+  readonly EngineVersion?: typeof Schema_String.Type;
 };
 
-export const StartSessionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Description: Schema_optionalKey(DescriptionString),
-    WorkGroup: WorkGroupName,
-    EngineConfiguration: EngineConfiguration,
-    ExecutionRole: Schema_optionalKey(RoleArn),
-    MonitoringConfiguration: Schema_optionalKey(MonitoringConfiguration),
-    NotebookVersion: Schema_optionalKey(NameString),
-    SessionIdleTimeoutInMinutes: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-        Schema_isLessThanOrEqualTo(480).annotate({
-          expected: "a value less than or equal to 480",
-        }),
+export const QueryExecution = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    QueryExecutionId: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(128),
+          schemaPattern,
+        ),
       ),
     ),
-    ClientRequestToken: Schema_optionalKey(IdempotencyToken),
-    Tags: Schema_optionalKey(Schema_Array(Tag)),
-    CopyWorkGroupTags: Schema_optionalKey(Schema_Boolean),
-  }),
+    Query: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(262144)),
+      ),
+    ),
+    StatementType: optionalKey(optionalRestJsonMember(StatementType)),
+    ManagedQueryResultsConfiguration: optionalKey(
+      optionalRestJsonMember(ManagedQueryResultsConfiguration),
+    ),
+    ResultConfiguration: optionalKey(
+      optionalRestJsonMember(ResultConfiguration),
+    ),
+    ResultReuseConfiguration: optionalKey(
+      optionalRestJsonMember(ResultReuseConfiguration),
+    ),
+    QueryExecutionContext: optionalKey(
+      optionalRestJsonMember(QueryExecutionContext),
+    ),
+    Status: optionalKey(optionalRestJsonMember(QueryExecutionStatus)),
+    Statistics: optionalKey(optionalRestJsonMember(QueryExecutionStatistics)),
+    WorkGroup: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
+    ),
+    EngineVersion: optionalKey(optionalRestJsonMember(EngineVersion)),
+    ExecutionParameters: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ).check(isMinLength(1)),
+      ),
+    ),
+    SubstatementType: optionalKey(optionalRestJsonMember(Schema_String)),
+    QueryResultsS3AccessGrantsConfiguration: optionalKey(
+      optionalRestJsonMember(QueryResultsS3AccessGrantsConfiguration),
+    ),
+    EngineConfiguration: optionalKey(
+      optionalRestJsonMember(EngineConfiguration),
+    ),
+    CompatibilityResult: optionalKey(
+      optionalRestJsonMember(CompatibilityResult),
+    ),
+    CompatibilityContext: optionalKey(
+      optionalRestJsonMember(CompatibilityContext),
+    ),
+  }).annotate({ identifier: "QueryExecution" }),
 );
 
-export type StartSessionRequest = {
-  readonly Description?: DescriptionString;
-  readonly WorkGroup: WorkGroupName;
-  readonly EngineConfiguration: EngineConfiguration;
-  readonly ExecutionRole?: RoleArn;
-  readonly MonitoringConfiguration?: MonitoringConfiguration;
-  readonly NotebookVersion?: NameString;
-  readonly SessionIdleTimeoutInMinutes?: typeof Schema_Number.Type;
-  readonly ClientRequestToken?: IdempotencyToken;
-  readonly Tags?: ReadonlyArray<Tag>;
-  readonly CopyWorkGroupTags?: typeof Schema_Boolean.Type;
+export type QueryExecution = {
+  readonly QueryExecutionId?: typeof Schema_String.Type;
+  readonly Query?: typeof Schema_String.Type;
+  readonly StatementType?: StatementType;
+  readonly ManagedQueryResultsConfiguration?: ManagedQueryResultsConfiguration;
+  readonly ResultConfiguration?: ResultConfiguration;
+  readonly ResultReuseConfiguration?: ResultReuseConfiguration;
+  readonly QueryExecutionContext?: QueryExecutionContext;
+  readonly Status?: QueryExecutionStatus;
+  readonly Statistics?: QueryExecutionStatistics;
+  readonly WorkGroup?: typeof Schema_String.Type;
+  readonly EngineVersion?: EngineVersion;
+  readonly ExecutionParameters?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly SubstatementType?: typeof Schema_String.Type;
+  readonly QueryResultsS3AccessGrantsConfiguration?: QueryResultsS3AccessGrantsConfiguration;
+  readonly EngineConfiguration?: EngineConfiguration;
+  readonly CompatibilityResult?: CompatibilityResult;
+  readonly CompatibilityContext?: CompatibilityContext;
 };
 
 export const WorkGroupConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ResultConfiguration: Schema_optionalKey(ResultConfiguration),
-    ManagedQueryResultsConfiguration: Schema_optionalKey(
-      ManagedQueryResultsConfiguration,
+  Struct({
+    ResultConfiguration: optionalKey(
+      optionalRestJsonMember(ResultConfiguration),
     ),
-    EnforceWorkGroupConfiguration: Schema_optionalKey(Schema_Boolean),
-    PublishCloudWatchMetricsEnabled: Schema_optionalKey(Schema_Boolean),
-    BytesScannedCutoffPerQuery: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(10000000).annotate({
-          expected: "a value greater than or equal to 10000000",
-        }),
+    ManagedQueryResultsConfiguration: optionalKey(
+      optionalRestJsonMember(ManagedQueryResultsConfiguration),
+    ),
+    EnforceWorkGroupConfiguration: optionalKey(
+      optionalRestJsonMember(Schema_Boolean),
+    ),
+    PublishCloudWatchMetricsEnabled: optionalKey(
+      optionalRestJsonMember(Schema_Boolean),
+    ),
+    BytesScannedCutoffPerQuery: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(10000000).annotate({
+            expected: "a value greater than or equal to 10000000",
+          }),
+        ),
       ),
     ),
-    RequesterPaysEnabled: Schema_optionalKey(Schema_Boolean),
-    EngineVersion: Schema_optionalKey(EngineVersion),
-    AdditionalConfiguration: Schema_optionalKey(NameString),
-    ExecutionRole: Schema_optionalKey(RoleArn),
-    MonitoringConfiguration: Schema_optionalKey(MonitoringConfiguration),
-    EngineConfiguration: Schema_optionalKey(EngineConfiguration),
-    CustomerContentEncryptionConfiguration: Schema_optionalKey(
-      CustomerContentEncryptionConfiguration,
+    RequesterPaysEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    EngineVersion: optionalKey(optionalRestJsonMember(EngineVersion)),
+    AdditionalConfiguration: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+      ),
     ),
-    EnableMinimumEncryptionConfiguration: Schema_optionalKey(Schema_Boolean),
-    IdentityCenterConfiguration: Schema_optionalKey(
-      IdentityCenterConfiguration,
+    ExecutionRole: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(20),
+          isMaxCodePoints(2048),
+          schemaPattern_11,
+        ),
+      ),
     ),
-    QueryResultsS3AccessGrantsConfiguration: Schema_optionalKey(
-      QueryResultsS3AccessGrantsConfiguration,
+    MonitoringConfiguration: optionalKey(
+      optionalRestJsonMember(MonitoringConfiguration),
+    ),
+    EngineConfiguration: optionalKey(
+      optionalRestJsonMember(EngineConfiguration),
+    ),
+    CustomerContentEncryptionConfiguration: optionalKey(
+      optionalRestJsonMember(CustomerContentEncryptionConfiguration),
+    ),
+    EnableMinimumEncryptionConfiguration: optionalKey(
+      optionalRestJsonMember(Schema_Boolean),
+    ),
+    IdentityCenterConfiguration: optionalKey(
+      optionalRestJsonMember(IdentityCenterConfiguration),
+    ),
+    QueryResultsS3AccessGrantsConfiguration: optionalKey(
+      optionalRestJsonMember(QueryResultsS3AccessGrantsConfiguration),
+    ),
+    SystemTableStatuses: optionalKey(
+      optionalRestJsonMember(
+        Schema_Array(SystemTableStatus).check(isMinLength(0), isMaxLength(50)),
+      ),
     ),
   }).annotate({ identifier: "WorkGroupConfiguration" }),
 );
@@ -3863,51 +4764,79 @@ export type WorkGroupConfiguration = {
   readonly BytesScannedCutoffPerQuery?: typeof Schema_Number.Type;
   readonly RequesterPaysEnabled?: typeof Schema_Boolean.Type;
   readonly EngineVersion?: EngineVersion;
-  readonly AdditionalConfiguration?: NameString;
-  readonly ExecutionRole?: RoleArn;
+  readonly AdditionalConfiguration?: typeof Schema_String.Type;
+  readonly ExecutionRole?: typeof Schema_String.Type;
   readonly MonitoringConfiguration?: MonitoringConfiguration;
   readonly EngineConfiguration?: EngineConfiguration;
   readonly CustomerContentEncryptionConfiguration?: CustomerContentEncryptionConfiguration;
   readonly EnableMinimumEncryptionConfiguration?: typeof Schema_Boolean.Type;
   readonly IdentityCenterConfiguration?: IdentityCenterConfiguration;
   readonly QueryResultsS3AccessGrantsConfiguration?: QueryResultsS3AccessGrantsConfiguration;
+  readonly SystemTableStatuses?: ReadonlyArray<SystemTableStatus>;
 };
 
 export const WorkGroupConfigurationUpdates = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      EnforceWorkGroupConfiguration: Schema_optionalKey(Schema_Boolean),
-      ResultConfigurationUpdates: Schema_optionalKey(
-        ResultConfigurationUpdates,
+    Struct({
+      EnforceWorkGroupConfiguration: optionalKey(
+        optionalRestJsonMember(Schema_Boolean),
       ),
-      ManagedQueryResultsConfigurationUpdates: Schema_optionalKey(
-        ManagedQueryResultsConfigurationUpdates,
+      ResultConfigurationUpdates: optionalKey(
+        optionalRestJsonMember(ResultConfigurationUpdates),
       ),
-      PublishCloudWatchMetricsEnabled: Schema_optionalKey(Schema_Boolean),
-      BytesScannedCutoffPerQuery: Schema_optionalKey(
-        Schema_Number.annotate({ format: "int64" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(10000000).annotate({
-            expected: "a value greater than or equal to 10000000",
-          }),
+      ManagedQueryResultsConfigurationUpdates: optionalKey(
+        optionalRestJsonMember(ManagedQueryResultsConfigurationUpdates),
+      ),
+      PublishCloudWatchMetricsEnabled: optionalKey(
+        optionalRestJsonMember(Schema_Boolean),
+      ),
+      BytesScannedCutoffPerQuery: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(10000000).annotate({
+              expected: "a value greater than or equal to 10000000",
+            }),
+          ),
         ),
       ),
-      RemoveBytesScannedCutoffPerQuery: Schema_optionalKey(Schema_Boolean),
-      RequesterPaysEnabled: Schema_optionalKey(Schema_Boolean),
-      EngineVersion: Schema_optionalKey(EngineVersion),
-      RemoveCustomerContentEncryptionConfiguration:
-        Schema_optionalKey(Schema_Boolean),
-      AdditionalConfiguration: Schema_optionalKey(NameString),
-      ExecutionRole: Schema_optionalKey(RoleArn),
-      CustomerContentEncryptionConfiguration: Schema_optionalKey(
-        CustomerContentEncryptionConfiguration,
+      RemoveBytesScannedCutoffPerQuery: optionalKey(
+        optionalRestJsonMember(Schema_Boolean),
       ),
-      EnableMinimumEncryptionConfiguration: Schema_optionalKey(Schema_Boolean),
-      QueryResultsS3AccessGrantsConfiguration: Schema_optionalKey(
-        QueryResultsS3AccessGrantsConfiguration,
+      RequesterPaysEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      EngineVersion: optionalKey(optionalRestJsonMember(EngineVersion)),
+      RemoveCustomerContentEncryptionConfiguration: optionalKey(
+        optionalRestJsonMember(Schema_Boolean),
       ),
-      MonitoringConfiguration: Schema_optionalKey(MonitoringConfiguration),
-      EngineConfiguration: Schema_optionalKey(EngineConfiguration),
+      AdditionalConfiguration: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+        ),
+      ),
+      ExecutionRole: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(20),
+            isMaxCodePoints(2048),
+            schemaPattern_11,
+          ),
+        ),
+      ),
+      CustomerContentEncryptionConfiguration: optionalKey(
+        optionalRestJsonMember(CustomerContentEncryptionConfiguration),
+      ),
+      EnableMinimumEncryptionConfiguration: optionalKey(
+        optionalRestJsonMember(Schema_Boolean),
+      ),
+      QueryResultsS3AccessGrantsConfiguration: optionalKey(
+        optionalRestJsonMember(QueryResultsS3AccessGrantsConfiguration),
+      ),
+      MonitoringConfiguration: optionalKey(
+        optionalRestJsonMember(MonitoringConfiguration),
+      ),
+      EngineConfiguration: optionalKey(
+        optionalRestJsonMember(EngineConfiguration),
+      ),
     }).annotate({ identifier: "WorkGroupConfigurationUpdates" }),
 );
 
@@ -3921,8 +4850,8 @@ export type WorkGroupConfigurationUpdates = {
   readonly RequesterPaysEnabled?: typeof Schema_Boolean.Type;
   readonly EngineVersion?: EngineVersion;
   readonly RemoveCustomerContentEncryptionConfiguration?: typeof Schema_Boolean.Type;
-  readonly AdditionalConfiguration?: NameString;
-  readonly ExecutionRole?: RoleArn;
+  readonly AdditionalConfiguration?: typeof Schema_String.Type;
+  readonly ExecutionRole?: typeof Schema_String.Type;
   readonly CustomerContentEncryptionConfiguration?: CustomerContentEncryptionConfiguration;
   readonly EnableMinimumEncryptionConfiguration?: typeof Schema_Boolean.Type;
   readonly QueryResultsS3AccessGrantsConfiguration?: QueryResultsS3AccessGrantsConfiguration;
@@ -3930,109 +4859,152 @@ export type WorkGroupConfigurationUpdates = {
   readonly EngineConfiguration?: EngineConfiguration;
 };
 
-export const BatchGetQueryExecutionOutput = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      QueryExecutions: Schema_optionalKey(Schema_Array(QueryExecution)),
-      UnprocessedQueryExecutionIds: Schema_optionalKey(
-        Schema_Array(UnprocessedQueryExecutionId),
-      ),
-    }),
+export const ResultSet = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Rows: optionalKey(optionalRestJsonMember(Schema_Array(Row))),
+    ResultSetMetadata: optionalKey(optionalRestJsonMember(ResultSetMetadata)),
+  }).annotate({ identifier: "ResultSet" }),
 );
 
-export type BatchGetQueryExecutionOutput = {
+export type ResultSet = {
+  readonly Rows?: ReadonlyArray<Row>;
+  readonly ResultSetMetadata?: ResultSetMetadata;
+};
+
+export const BatchGetQueryExecutionResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      QueryExecutions: optionalKey(
+        optionalRestJsonMember(Schema_Array(QueryExecution)),
+      ),
+      UnprocessedQueryExecutionIds: optionalKey(
+        optionalRestJsonMember(Schema_Array(UnprocessedQueryExecutionId)),
+      ),
+    }),
+  );
+
+export type BatchGetQueryExecutionResponseContent = {
   readonly QueryExecutions?: ReadonlyArray<QueryExecution>;
   readonly UnprocessedQueryExecutionIds?: ReadonlyArray<UnprocessedQueryExecutionId>;
 };
 
-export const GetQueryExecutionOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    QueryExecution: Schema_optionalKey(QueryExecution),
-  }),
-);
+export const GetQueryExecutionResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      QueryExecution: optionalKey(optionalRestJsonMember(QueryExecution)),
+    }),
+  );
 
-export type GetQueryExecutionOutput = {
+export type GetQueryExecutionResponseContent = {
   readonly QueryExecution?: QueryExecution;
 };
 
-export const GetQueryResultsOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    UpdateCount: Schema_optionalKey(
-      Schema_Number.annotate({ format: "int64" }).check(Schema_isInt()),
-    ),
-    ResultSet: Schema_optionalKey(ResultSet),
-    NextToken: Schema_optionalKey(Token),
-  }),
-);
-
-export type GetQueryResultsOutput = {
-  readonly UpdateCount?: typeof Schema_Number.Type;
-  readonly ResultSet?: ResultSet;
-  readonly NextToken?: Token;
-};
-
 export const CreateWorkGroupInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: WorkGroupName,
-    Configuration: Schema_optionalKey(WorkGroupConfiguration),
-    Description: Schema_optionalKey(WorkGroupDescriptionString),
-    Tags: Schema_optionalKey(Schema_Array(Tag)),
+  Struct({
+    Name: Schema_String.check(schemaPattern_3),
+    Configuration: optionalKey(optionalRestJsonMember(WorkGroupConfiguration)),
+    Description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
+      ),
+    ),
+    Tags: optionalKey(optionalRestJsonMember(Schema_Array(Tag))),
   }),
 );
 
 export type CreateWorkGroupInput = {
-  readonly Name: WorkGroupName;
+  readonly Name: typeof Schema_String.Type;
   readonly Configuration?: WorkGroupConfiguration;
-  readonly Description?: WorkGroupDescriptionString;
+  readonly Description?: typeof Schema_String.Type;
   readonly Tags?: ReadonlyArray<Tag>;
 };
 
 export const WorkGroup = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: WorkGroupName,
-    State: Schema_optionalKey(WorkGroupState),
-    Configuration: Schema_optionalKey(WorkGroupConfiguration),
-    Description: Schema_optionalKey(WorkGroupDescriptionString),
-    CreationTime: Schema_optionalKey(
-      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+  Struct({
+    Name: Schema_String.check(schemaPattern_3),
+    State: optionalKey(optionalRestJsonMember(WorkGroupState)),
+    Configuration: optionalKey(optionalRestJsonMember(WorkGroupConfiguration)),
+    Description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
+      ),
     ),
-    IdentityCenterApplicationArn: Schema_optionalKey(
-      IdentityCenterApplicationArn,
+    CreationTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    IdentityCenterApplicationArn: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(0),
+          isMaxCodePoints(255),
+          schemaPattern_13,
+        ),
+      ),
     ),
   }).annotate({ identifier: "WorkGroup" }),
 );
 
 export type WorkGroup = {
-  readonly Name: WorkGroupName;
+  readonly Name: typeof Schema_String.Type;
   readonly State?: WorkGroupState;
   readonly Configuration?: WorkGroupConfiguration;
-  readonly Description?: WorkGroupDescriptionString;
+  readonly Description?: typeof Schema_String.Type;
   readonly CreationTime?: typeof Schema_Number.Type;
-  readonly IdentityCenterApplicationArn?: IdentityCenterApplicationArn;
+  readonly IdentityCenterApplicationArn?: typeof Schema_String.Type;
 };
 
 export const UpdateWorkGroupInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    WorkGroup: WorkGroupName,
-    Description: Schema_optionalKey(WorkGroupDescriptionString),
-    ConfigurationUpdates: Schema_optionalKey(WorkGroupConfigurationUpdates),
-    State: Schema_optionalKey(WorkGroupState),
+  Struct({
+    WorkGroup: Schema_String.check(schemaPattern_3),
+    Description: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
+      ),
+    ),
+    ConfigurationUpdates: optionalKey(
+      optionalRestJsonMember(WorkGroupConfigurationUpdates),
+    ),
+    State: optionalKey(optionalRestJsonMember(WorkGroupState)),
   }),
 );
 
 export type UpdateWorkGroupInput = {
-  readonly WorkGroup: WorkGroupName;
-  readonly Description?: WorkGroupDescriptionString;
+  readonly WorkGroup: typeof Schema_String.Type;
+  readonly Description?: typeof Schema_String.Type;
   readonly ConfigurationUpdates?: WorkGroupConfigurationUpdates;
   readonly State?: WorkGroupState;
 };
 
-export const GetWorkGroupOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    WorkGroup: Schema_optionalKey(WorkGroup),
-  }),
+export const GetQueryResultsResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      UpdateCount: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      ResultSet: optionalKey(optionalRestJsonMember(ResultSet)),
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
+    }),
 );
 
-export type GetWorkGroupOutput = {
+export type GetQueryResultsResponseContent = {
+  readonly UpdateCount?: typeof Schema_Number.Type;
+  readonly ResultSet?: ResultSet;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
+export const GetWorkGroupResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      WorkGroup: optionalKey(optionalRestJsonMember(WorkGroup)),
+    }),
+);
+
+export type GetWorkGroupResponseContent = {
   readonly WorkGroup?: WorkGroup;
 };

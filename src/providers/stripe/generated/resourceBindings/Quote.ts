@@ -1,12 +1,8 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
-import type { GetQuotesQuoteInput, GetQuotesQuoteOutput } from "@nomoss/stripe-sdk/quotes";
+import type {
+  GetQuotesQuoteInput,
+  GetQuotesQuoteOutput,
+} from "@nomoss/stripe-sdk/quotes";
 import {
   GetQuotesQuoteOperation,
   PostQuotesInput,
@@ -16,6 +12,13 @@ import {
   PostQuotesQuoteOperation,
   type PostQuotesQuoteOutput,
 } from "@nomoss/stripe-sdk/quotes";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import type { StripeQuotePropsEntity } from "../resourceInputs/StripeQuotePropsEntitySchema.js";
 import type { StripeQuoteProps } from "../resourceInputs/StripeQuotePropsSchema.js";
 import {

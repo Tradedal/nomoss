@@ -12,6 +12,33 @@ import {
 const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
 export const GetTerminalReadersInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
+    deployment_details: Schema.optionalKey(
+      Schema.StructWithRest(
+        Schema.Struct({
+          completion_statuses: Schema.Array(
+            Schema.Union([
+              Schema.Literal("deferred_battery_insufficient"),
+              Schema.Literal("deferred_user"),
+              Schema.Literal("failed_download"),
+              Schema.Literal("failed_install"),
+              Schema.Literal("failed_unknown"),
+              Schema.Literal("pending"),
+              Schema.Literal("served"),
+              Schema.Literal("success"),
+            ]),
+          ),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({ title: "deployment_details_filter_params" }),
+    ),
+    device_deploy_group: Schema.optionalKey(
+      Schema.String.check(Schema.isMaxCodePoints(5000)),
+    ),
     device_type: Schema.optionalKey(
       Schema.Union([
         Schema.Literal("bbpos_chipper2x"),
@@ -28,13 +55,18 @@ export const GetTerminalReadersInput = /* @__PURE__ */ initializeSchema(() =>
         Schema.Literal("simulated_wisepos_e"),
         Schema.Literal("stripe_m2"),
         Schema.Literal("stripe_s700"),
+        Schema.Literal("stripe_s700_devkit"),
         Schema.Literal("stripe_s710"),
+        Schema.Literal("stripe_s710_devkit"),
         Schema.Literal("stripe_t600"),
+        Schema.Literal("stripe_t600_devkit"),
         Schema.Literal("verifone_P400"),
         Schema.Literal("verifone_m425"),
         Schema.Literal("verifone_p630"),
         Schema.Literal("verifone_ux700"),
+        Schema.Literal("verifone_ux700_devkit"),
         Schema.Literal("verifone_v660p"),
+        Schema.Literal("verifone_v660p_devkit"),
       ]),
     ),
     ending_before: Schema.optionalKey(
@@ -80,7 +112,10 @@ export const PostTerminalReadersInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -124,7 +159,10 @@ export const PostTerminalReadersReaderInput = /* @__PURE__ */ initializeSchema(
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -217,7 +255,7 @@ export const PostTerminalReadersReaderCollectInputsInput =
                         ),
                       ],
                     ).annotate({ title: "choice_params" }),
-                  ),
+                  ).check(Schema.isMaxLength(4)),
                 }),
                 [
                   Schema.Record(
@@ -251,7 +289,7 @@ export const PostTerminalReadersReaderCollectInputsInput =
                     ),
                   ],
                 ).annotate({ title: "toggle_params" }),
-              ),
+              ).check(Schema.isMaxLength(4)),
             ),
             type: Schema.Union([
               Schema.Literal("email"),
@@ -269,12 +307,17 @@ export const PostTerminalReadersReaderCollectInputsInput =
             ),
           ],
         ).annotate({ title: "input_params" }),
-      ).annotate({
-        description:
-          "List of inputs to be collected from the customer using the Reader. Maximum 5 inputs.",
-      }),
+      )
+        .annotate({
+          description:
+            "List of inputs to be collected from the customer using the Reader. Maximum 5 inputs.",
+        })
+        .check(Schema.isMaxLength(5)),
       metadata: Schema.optionalKey(
-        Schema.Record(Schema.String, Schema.String).annotate({
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ).annotate({
           description:
             "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
         }),
@@ -303,7 +346,15 @@ export const PostTerminalReadersReaderCollectPaymentMethodInput =
               Schema.StructWithRest(
                 Schema.Struct({
                   amount_eligible: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                      Schema.isLessThanOrEqualTo(99999999).annotate({
+                        expected: "a value less than or equal to 99999999",
+                      }),
+                    ),
                   ),
                 }),
                 [
@@ -350,7 +401,12 @@ export const PostTerminalReadersReaderConfirmPaymentIntentInput =
       confirm_config: Schema.optionalKey(
         Schema.StructWithRest(
           Schema.Struct({
-            return_url: Schema.optionalKey(Schema.String),
+            return_url: Schema.optionalKey(
+              Schema.String.check(
+                Schema.isMinLength(1),
+                Schema.isMaxCodePoints(2048),
+              ),
+            ),
           }),
           [
             Schema.Record(
@@ -405,13 +461,26 @@ export const PostTerminalReadersReaderProcessPaymentIntentInput =
               ]),
             ),
             enable_customer_cancellation: Schema.optionalKey(Schema.Boolean),
-            return_url: Schema.optionalKey(Schema.String),
+            return_url: Schema.optionalKey(
+              Schema.String.check(
+                Schema.isMinLength(1),
+                Schema.isMaxCodePoints(2048),
+              ),
+            ),
             skip_tipping: Schema.optionalKey(Schema.Boolean),
             tipping: Schema.optionalKey(
               Schema.StructWithRest(
                 Schema.Struct({
                   amount_eligible: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                      Schema.isLessThanOrEqualTo(99999999).annotate({
+                        expected: "a value less than or equal to 99999999",
+                      }),
+                    ),
                   ),
                 }),
                 [
@@ -491,7 +560,15 @@ export const PostTerminalReadersReaderRefundPaymentInput =
         Schema.Number.annotate({
           description:
             "A positive integer in __cents__ representing how much of this charge to refund.",
-        }).check(Schema.isInt()),
+        }).check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          Schema.isLessThanOrEqualTo(99999999).annotate({
+            expected: "a value less than or equal to 99999999",
+          }),
+        ),
       ),
       charge: Schema.optionalKey(
         Schema.String.annotate({
@@ -507,7 +584,10 @@ export const PostTerminalReadersReaderRefundPaymentInput =
         }),
       ),
       metadata: Schema.optionalKey(
-        Schema.Record(Schema.String, Schema.String).annotate({
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ).annotate({
           description:
             "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
         }),
@@ -561,11 +641,24 @@ export const PostTerminalReadersReaderSetReaderDisplayInput =
             line_items: Schema.Array(
               Schema.StructWithRest(
                 Schema.Struct({
-                  amount: Schema.Number.check(Schema.isInt()),
+                  amount: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isLessThanOrEqualTo(99999999).annotate({
+                      expected: "a value less than or equal to 99999999",
+                    }),
+                  ),
                   description: Schema.String.check(
                     Schema.isMaxCodePoints(5000),
                   ),
-                  quantity: Schema.Number.check(Schema.isInt()),
+                  quantity: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                    Schema.isLessThanOrEqualTo(9999).annotate({
+                      expected: "a value less than or equal to 9999",
+                    }),
+                  ),
                 }),
                 [
                   Schema.Record(
@@ -575,8 +668,20 @@ export const PostTerminalReadersReaderSetReaderDisplayInput =
                 ],
               ).annotate({ title: "line_item" }),
             ),
-            tax: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-            total: Schema.Number.check(Schema.isInt()),
+            tax: Schema.optionalKey(
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isLessThanOrEqualTo(99999999).annotate({
+                  expected: "a value less than or equal to 99999999",
+                }),
+              ),
+            ),
+            total: Schema.Number.check(
+              Schema.isInt(),
+              Schema.isLessThanOrEqualTo(99999999).annotate({
+                expected: "a value less than or equal to 99999999",
+              }),
+            ),
           }),
           [
             Schema.Record(
@@ -702,31 +807,31 @@ export const PostTerminalReadersReaderCancelActionOutput =
 export type PostTerminalReadersReaderCancelActionOutput =
   typeof PostTerminalReadersReaderCancelActionOutput.Type;
 export const PostTerminalReadersReaderCollectInputsOutput =
-  PostTerminalReadersOutput;
+  GetTerminalReadersReaderOutput;
 export type PostTerminalReadersReaderCollectInputsOutput =
   typeof PostTerminalReadersReaderCollectInputsOutput.Type;
 export const PostTerminalReadersReaderCollectPaymentMethodOutput =
-  PostTerminalReadersOutput;
+  GetTerminalReadersReaderOutput;
 export type PostTerminalReadersReaderCollectPaymentMethodOutput =
   typeof PostTerminalReadersReaderCollectPaymentMethodOutput.Type;
 export const PostTerminalReadersReaderConfirmPaymentIntentOutput =
-  PostTerminalReadersOutput;
+  GetTerminalReadersReaderOutput;
 export type PostTerminalReadersReaderConfirmPaymentIntentOutput =
   typeof PostTerminalReadersReaderConfirmPaymentIntentOutput.Type;
 export const PostTerminalReadersReaderProcessPaymentIntentOutput =
-  PostTerminalReadersOutput;
+  GetTerminalReadersReaderOutput;
 export type PostTerminalReadersReaderProcessPaymentIntentOutput =
   typeof PostTerminalReadersReaderProcessPaymentIntentOutput.Type;
 export const PostTerminalReadersReaderProcessSetupIntentOutput =
-  PostTerminalReadersOutput;
+  GetTerminalReadersReaderOutput;
 export type PostTerminalReadersReaderProcessSetupIntentOutput =
   typeof PostTerminalReadersReaderProcessSetupIntentOutput.Type;
 export const PostTerminalReadersReaderRefundPaymentOutput =
-  PostTerminalReadersOutput;
+  GetTerminalReadersReaderOutput;
 export type PostTerminalReadersReaderRefundPaymentOutput =
   typeof PostTerminalReadersReaderRefundPaymentOutput.Type;
 export const PostTerminalReadersReaderSetReaderDisplayOutput =
-  PostTerminalReadersOutput;
+  GetTerminalReadersReaderOutput;
 export type PostTerminalReadersReaderSetReaderDisplayOutput =
   typeof PostTerminalReadersReaderSetReaderDisplayOutput.Type;
 
@@ -744,6 +849,8 @@ export const GetTerminalReadersOperation: StripeOperation & {
   path: "/v1/terminal/readers",
   pathParameters: [],
   queryParameters: [
+    "deployment_details",
+    "device_deploy_group",
     "device_type",
     "ending_before",
     "expand",

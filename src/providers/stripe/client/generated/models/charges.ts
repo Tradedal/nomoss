@@ -176,6 +176,11 @@ export const Stripedispute_payment_method_details_klarna =
               "Chargeback loss reason mapped by Stripe from Klarna's chargeback loss reason",
           }).check(Schema.isMaxCodePoints(5000)),
         ),
+        dispute_id: Schema.optionalKey(
+          Schema.String.annotate({
+            description: "The ID of the dispute in Klarna.",
+          }).check(Schema.isMaxCodePoints(5000)),
+        ),
         reason_code: Schema.optionalKey(
           Schema.Union([
             Schema.String.annotate({
@@ -270,6 +275,42 @@ export const Striperefund_destination_details_afterpay_clearpay =
   );
 export type Striperefund_destination_details_afterpay_clearpay =
   typeof Striperefund_destination_details_afterpay_clearpay.Type;
+export const Striperefund_destination_details_bizum =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        reference: Schema.optionalKey(
+          Schema.Union([
+            Schema.String.annotate({
+              description: "The reference assigned to the refund.",
+            }).check(Schema.isMaxCodePoints(5000)),
+            Schema.Null,
+          ]),
+        ),
+        reference_status: Schema.optionalKey(
+          Schema.Union([
+            Schema.String.annotate({
+              description:
+                "Status of the reference on the refund. This can be `pending`, `available` or `unavailable`.",
+            }).check(Schema.isMaxCodePoints(5000)),
+            Schema.Null,
+          ]),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Striperefund_destination_details_bizum",
+      title: "refund_destination_details_bizum",
+      description: "",
+    }),
+  );
+export type Striperefund_destination_details_bizum =
+  typeof Striperefund_destination_details_bizum.Type;
 export const Striperefund_destination_details_blik =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -836,6 +877,42 @@ export const Striperefund_destination_details_th_bank_transfer =
   );
 export type Striperefund_destination_details_th_bank_transfer =
   typeof Striperefund_destination_details_th_bank_transfer.Type;
+export const Striperefund_destination_details_upi =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        reference: Schema.optionalKey(
+          Schema.Union([
+            Schema.String.annotate({
+              description: "The reference assigned to the refund.",
+            }).check(Schema.isMaxCodePoints(5000)),
+            Schema.Null,
+          ]),
+        ),
+        reference_status: Schema.optionalKey(
+          Schema.Union([
+            Schema.String.annotate({
+              description:
+                "Status of the reference on the refund. This can be `pending`, `available` or `unavailable`.",
+            }).check(Schema.isMaxCodePoints(5000)),
+            Schema.Null,
+          ]),
+        ),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Striperefund_destination_details_upi",
+      title: "refund_destination_details_upi",
+      description: "",
+    }),
+  );
+export type Striperefund_destination_details_upi =
+  typeof Striperefund_destination_details_upi.Type;
 export const Striperefund_destination_details_us_bank_transfer =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -1283,6 +1360,7 @@ export const Striperefund_destination_details: Schema.Codec<Striperefund_destina
           au_bank_transfer: Schema.optionalKey(
             Stripedestination_details_unimplemented,
           ),
+          bizum: Schema.optionalKey(Striperefund_destination_details_bizum),
           blik: Schema.optionalKey(Striperefund_destination_details_blik),
           br_bank_transfer: Schema.optionalKey(
             Striperefund_destination_details_br_bank_transfer,
@@ -1332,6 +1410,7 @@ export const Striperefund_destination_details: Schema.Codec<Striperefund_destina
             description:
               "The type of transaction-specific details of the payment method used in the refund (e.g., `card`). An additional hash is included on `destination_details` with a name matching this value. It contains information specific to the refund transaction.",
           }).check(Schema.isMaxCodePoints(5000)),
+          upi: Schema.optionalKey(Striperefund_destination_details_upi),
           us_bank_transfer: Schema.optionalKey(
             Striperefund_destination_details_us_bank_transfer,
           ),
@@ -1359,6 +1438,7 @@ export type Striperefund_destination_details = {
   readonly alma?: Stripedestination_details_unimplemented;
   readonly amazon_pay?: Stripedestination_details_unimplemented;
   readonly au_bank_transfer?: Stripedestination_details_unimplemented;
+  readonly bizum?: Striperefund_destination_details_bizum;
   readonly blik?: Striperefund_destination_details_blik;
   readonly br_bank_transfer?: Striperefund_destination_details_br_bank_transfer;
   readonly card?: Striperefund_destination_details_card;
@@ -1387,6 +1467,7 @@ export type Striperefund_destination_details = {
   readonly th_bank_transfer?: Striperefund_destination_details_th_bank_transfer;
   readonly twint?: Stripedestination_details_unimplemented;
   readonly type: typeof Schema.String.Type;
+  readonly upi?: Striperefund_destination_details_upi;
   readonly us_bank_transfer?: Striperefund_destination_details_us_bank_transfer;
   readonly wechat_pay?: Stripedestination_details_unimplemented;
   readonly zip?: Stripedestination_details_unimplemented;
@@ -1709,6 +1790,17 @@ export const Stripedispute_evidence_details: Schema.Codec<Stripedispute_evidence
     (): Schema.Codec<Stripedispute_evidence_details> =>
       Schema.StructWithRest(
         Schema.Struct({
+          appeal_method: Schema.optionalKey(
+            Schema.Union([
+              Schema.Literal("manual"),
+              Schema.Literal("not_applicable"),
+              Schema.Literal("not_submitted"),
+              Schema.Literal("smart_disputes"),
+            ]).annotate({
+              description:
+                "If the dispute was eligible for appeal, whether the appeal was submitted manually, with Smart Disputes, or not submitted.",
+            }),
+          ),
           due_by: Schema.optionalKey(
             Schema.Union([
               Schema.Number.annotate({
@@ -1753,6 +1845,11 @@ export const Stripedispute_evidence_details: Schema.Codec<Stripedispute_evidence
       }),
   );
 export type Stripedispute_evidence_details = {
+  readonly appeal_method?:
+    | "manual"
+    | "not_applicable"
+    | "not_submitted"
+    | "smart_disputes";
   readonly due_by?: typeof Schema.Number.Type | typeof Schema.Null.Type;
   readonly enhanced_eligibility: Stripedispute_enhanced_eligibility;
   readonly has_evidence: typeof Schema.Boolean.Type;
@@ -1837,6 +1934,18 @@ export const Striperefund: Schema.Codec<Striperefund> =
           amount: Schema.Number.annotate({
             description: "Amount, in cents (or local equivalent).",
           }).check(Schema.isInt()),
+          application: Schema.optionalKey(
+            Schema.Union([
+              Schema.Union([
+                Schema.String.check(Schema.isMaxCodePoints(5000)),
+                Stripeapplication,
+              ]).annotate({
+                description:
+                  "ID of the Connect application that created the refund. This can differ from the application on the associated Charge or PaymentIntent. A null value does not necessarily mean the refund was created without a Connect application.",
+              }),
+              Schema.Null,
+            ]),
+          ),
           balance_transaction: Schema.optionalKey(
             Schema.Union([
               Schema.Union([
@@ -2060,6 +2169,9 @@ export const Striperefund: Schema.Codec<Striperefund> =
   );
 export type Striperefund = {
   readonly amount: typeof Schema.Number.Type;
+  readonly application?:
+    | (typeof Schema.String.Type | Stripeapplication)
+    | typeof Schema.Null.Type;
   readonly balance_transaction?:
     | (typeof Schema.String.Type | Stripebalance_transaction)
     | typeof Schema.Null.Type;
@@ -2536,7 +2648,7 @@ export const Stripedispute: Schema.Codec<Stripedispute> =
             ),
           ).annotate({
             description:
-              "List of zero, one, or two balance transactions that show funds withdrawn and reinstated to your Stripe account as a result of this dispute.",
+              "List of balance transactions that show funds withdrawn and reinstated to your Stripe account as a result of this dispute.",
           }),
           charge: Schema.Union([
             Schema.String.check(Schema.isMaxCodePoints(5000)),
@@ -2586,7 +2698,7 @@ export const Stripedispute: Schema.Codec<Stripedispute> =
           }),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.Record(
             Schema.String,
@@ -2843,7 +2955,7 @@ export const Stripecharge: Schema.Codec<Stripecharge> =
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.Record(
             Schema.String,

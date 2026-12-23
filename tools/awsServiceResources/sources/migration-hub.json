@@ -2,7 +2,7 @@
   "serviceName": "MigrationHub",
   "smithy": {
     "specification": "refs/aws-api-models/models/migration-hub/service/2017-05-31/migration-hub-2017-05-31.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
     "sha256": "a09f3b17f016ed5134dbc98d3007b511d1f17fbbb6205a8b1c012349a7dbb8ce",
     "serviceId": "com.amazonaws.migrationhub#AWSMigrationHub",
     "corrections": [

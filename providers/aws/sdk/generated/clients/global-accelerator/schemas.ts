@@ -3,51 +3,49 @@
 
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  Literal,
+  Never,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isInt as Schema_isInt,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  Literal as Schema_Literal,
-  Never as Schema_Never,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  Union as Schema_Union,
+  Struct,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\S\\s]+$", "u")),
+  isPattern(new globalThis.RegExp("^[\\S\\s]+$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^(^\\d{12}$|arn:.*)$", "u")),
+  isPattern(new globalThis.RegExp("^(^\\d{12}$|arn:.*)$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^\\/[-a-zA-Z0-9@:%_\\\\+.~#?&/=]*$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^\\/[-a-zA-Z0-9@:%_\\\\+.~#?&/=]*$", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^\\d{12}$", "u")),
+  isPattern(new globalThis.RegExp("^\\d{12}$", "u")),
 );
 
 export const EndpointAlreadyExistsException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Message: Schema_optionalKey(Schema_String),
+    Struct({
+      Message: optionalKey(Schema_String),
     }),
 );
 
@@ -139,9 +137,7 @@ export const InvalidNextTokenException = EndpointAlreadyExistsException;
 export type InvalidNextTokenException = typeof InvalidNextTokenException.Type;
 
 export const ListCrossAccountResourceAccountsRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Record(Schema_String, Schema_Never),
-  );
+  /* @__PURE__ */ initializeSchema(() => Schema_Record(Schema_String, Never));
 
 export type ListCrossAccountResourceAccountsRequest =
   typeof ListCrossAccountResourceAccountsRequest.Type;
@@ -152,8 +148,8 @@ export type EndpointNotFoundException = typeof EndpointNotFoundException.Type;
 
 export const GenericString = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(255).annotate({ identifier: "GenericString" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(255).annotate({ identifier: "GenericString" }),
   ),
 );
 
@@ -161,25 +157,25 @@ export type GenericString = typeof GenericString.Type;
 
 export const IpAddress = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(45).annotate({ identifier: "IpAddress" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(45).annotate({ identifier: "IpAddress" }),
   ),
 );
 
 export type IpAddress = typeof IpAddress.Type;
 
 export const IpAddressType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("IPV4"), Schema_Literal("DUAL_STACK")]).annotate(
-    { identifier: "IpAddressType" },
-  ),
+  Union([Literal("IPV4"), Literal("DUAL_STACK")]).annotate({
+    identifier: "IpAddressType",
+  }),
 );
 
 export type IpAddressType = typeof IpAddressType.Type;
 
 export const IdempotencyToken = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(255).annotate({ identifier: "IdempotencyToken" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(255).annotate({ identifier: "IdempotencyToken" }),
   ),
 );
 
@@ -187,8 +183,8 @@ export type IdempotencyToken = typeof IdempotencyToken.Type;
 
 export const AttachmentName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(64),
+    isMinCodePoints(0),
+    isMaxCodePoints(64),
     schemaPattern.annotate({ identifier: "AttachmentName" }),
   ),
 );
@@ -197,8 +193,8 @@ export type AttachmentName = typeof AttachmentName.Type;
 
 export const Principal = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256),
+    isMinCodePoints(0),
+    isMaxCodePoints(256),
     schemaPattern_2.annotate({ identifier: "Principal" }),
   ),
 );
@@ -206,25 +202,25 @@ export const Principal = /* @__PURE__ */ initializeSchema(() =>
 export type Principal = typeof Principal.Type;
 
 export const PortRange = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    FromPort: Schema_optionalKey(
+  Struct({
+    FromPort: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
     ),
-    ToPort: Schema_optionalKey(
+    ToPort: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
@@ -235,19 +231,17 @@ export const PortRange = /* @__PURE__ */ initializeSchema(() =>
 export type PortRange = typeof PortRange.Type;
 
 export const HealthCheckProtocol = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("TCP"),
-    Schema_Literal("HTTP"),
-    Schema_Literal("HTTPS"),
-  ]).annotate({ identifier: "HealthCheckProtocol" }),
+  Union([Literal("TCP"), Literal("HTTP"), Literal("HTTPS")]).annotate({
+    identifier: "HealthCheckProtocol",
+  }),
 );
 
 export type HealthCheckProtocol = typeof HealthCheckProtocol.Type;
 
 export const HealthCheckPath = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(255),
+    isMinCodePoints(0),
+    isMaxCodePoints(255),
     schemaPattern_3.annotate({ identifier: "HealthCheckPath" }),
   ),
 );
@@ -255,25 +249,25 @@ export const HealthCheckPath = /* @__PURE__ */ initializeSchema(() =>
 export type HealthCheckPath = typeof HealthCheckPath.Type;
 
 export const PortOverride = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ListenerPort: Schema_optionalKey(
+  Struct({
+    ListenerPort: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
     ),
-    EndpointPort: Schema_optionalKey(
+    EndpointPort: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
@@ -284,15 +278,13 @@ export const PortOverride = /* @__PURE__ */ initializeSchema(() =>
 export type PortOverride = typeof PortOverride.Type;
 
 export const Protocol = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("TCP"), Schema_Literal("UDP")]).annotate({
-    identifier: "Protocol",
-  }),
+  Union([Literal("TCP"), Literal("UDP")]).annotate({ identifier: "Protocol" }),
 );
 
 export type Protocol = typeof Protocol.Type;
 
 export const ClientAffinity = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("NONE"), Schema_Literal("SOURCE_IP")]).annotate({
+  Union([Literal("NONE"), Literal("SOURCE_IP")]).annotate({
     identifier: "ClientAffinity",
   }),
 );
@@ -301,8 +293,8 @@ export type ClientAffinity = typeof ClientAffinity.Type;
 
 export const AwsAccountId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(12),
-    Schema_isMaxCodePoints(12),
+    isMinCodePoints(12),
+    isMaxCodePoints(12),
     schemaPattern_4.annotate({ identifier: "AwsAccountId" }),
   ),
 );
@@ -311,8 +303,8 @@ export type AwsAccountId = typeof AwsAccountId.Type;
 
 export const ResourceArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(1011).annotate({ identifier: "ResourceArn" }),
+    isMinLength(1),
+    isMaxCodePoints(1011).annotate({ identifier: "ResourceArn" }),
   ),
 );
 
@@ -320,36 +312,36 @@ export type ResourceArn = typeof ResourceArn.Type;
 
 export const TagKey = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(128).annotate({ identifier: "TagKey" }),
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "TagKey" }),
   ),
 );
 
 export type TagKey = typeof TagKey.Type;
 
 export const HealthState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("INITIAL"),
-    Schema_Literal("HEALTHY"),
-    Schema_Literal("UNHEALTHY"),
+  Union([
+    Literal("INITIAL"),
+    Literal("HEALTHY"),
+    Literal("UNHEALTHY"),
   ]).annotate({ identifier: "HealthState" }),
 );
 
 export type HealthState = typeof HealthState.Type;
 
 export const ByoipCidrState = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("PENDING_PROVISIONING"),
-    Schema_Literal("READY"),
-    Schema_Literal("PENDING_ADVERTISING"),
-    Schema_Literal("ADVERTISING"),
-    Schema_Literal("PENDING_WITHDRAWING"),
-    Schema_Literal("PENDING_DEPROVISIONING"),
-    Schema_Literal("DEPROVISIONED"),
-    Schema_Literal("FAILED_PROVISION"),
-    Schema_Literal("FAILED_ADVERTISING"),
-    Schema_Literal("FAILED_WITHDRAW"),
-    Schema_Literal("FAILED_DEPROVISION"),
+  Union([
+    Literal("PENDING_PROVISIONING"),
+    Literal("READY"),
+    Literal("PENDING_ADVERTISING"),
+    Literal("ADVERTISING"),
+    Literal("PENDING_WITHDRAWING"),
+    Literal("PENDING_DEPROVISIONING"),
+    Literal("DEPROVISIONED"),
+    Literal("FAILED_PROVISION"),
+    Literal("FAILED_ADVERTISING"),
+    Literal("FAILED_WITHDRAW"),
+    Literal("FAILED_DEPROVISION"),
   ]).annotate({ identifier: "ByoipCidrState" }),
 );
 
@@ -357,35 +349,33 @@ export type ByoipCidrState = typeof ByoipCidrState.Type;
 
 export const TagValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256).annotate({ identifier: "TagValue" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(256).annotate({ identifier: "TagValue" }),
   ),
 );
 
 export type TagValue = typeof TagValue.Type;
 
 export const AcceleratorStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("DEPLOYED"),
-    Schema_Literal("IN_PROGRESS"),
-  ]).annotate({ identifier: "AcceleratorStatus" }),
+  Union([Literal("DEPLOYED"), Literal("IN_PROGRESS")]).annotate({
+    identifier: "AcceleratorStatus",
+  }),
 );
 
 export type AcceleratorStatus = typeof AcceleratorStatus.Type;
 
 export const CustomRoutingAcceleratorStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("DEPLOYED"),
-      Schema_Literal("IN_PROGRESS"),
-    ]).annotate({ identifier: "CustomRoutingAcceleratorStatus" }),
+    Union([Literal("DEPLOYED"), Literal("IN_PROGRESS")]).annotate({
+      identifier: "CustomRoutingAcceleratorStatus",
+    }),
 );
 
 export type CustomRoutingAcceleratorStatus =
   typeof CustomRoutingAcceleratorStatus.Type;
 
 export const CustomRoutingProtocol = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("TCP"), Schema_Literal("UDP")]).annotate({
+  Union([Literal("TCP"), Literal("UDP")]).annotate({
     identifier: "CustomRoutingProtocol",
   }),
 );
@@ -394,7 +384,7 @@ export type CustomRoutingProtocol = typeof CustomRoutingProtocol.Type;
 
 export const CustomRoutingDestinationTrafficState =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union([Schema_Literal("ALLOW"), Schema_Literal("DENY")]).annotate({
+    Union([Literal("ALLOW"), Literal("DENY")]).annotate({
       identifier: "CustomRoutingDestinationTrafficState",
     }),
   );
@@ -403,7 +393,7 @@ export type CustomRoutingDestinationTrafficState =
   typeof CustomRoutingDestinationTrafficState.Type;
 
 export const IpAddressFamily = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("IPv4"), Schema_Literal("IPv6")]).annotate({
+  Union([Literal("IPv4"), Literal("IPv6")]).annotate({
     identifier: "IpAddressFamily",
   }),
 );
@@ -412,15 +402,15 @@ export type IpAddressFamily = typeof IpAddressFamily.Type;
 
 export const NetworkZone = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(24).annotate({ identifier: "NetworkZone" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(24).annotate({ identifier: "NetworkZone" }),
   ),
 );
 
 export type NetworkZone = typeof NetworkZone.Type;
 
 export const AdvertiseByoipCidrRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Cidr: GenericString,
   }),
 );
@@ -428,7 +418,7 @@ export const AdvertiseByoipCidrRequest = /* @__PURE__ */ initializeSchema(() =>
 export type AdvertiseByoipCidrRequest = typeof AdvertiseByoipCidrRequest.Type;
 
 export const DeleteAcceleratorRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AcceleratorArn: GenericString,
   }),
 );
@@ -437,7 +427,7 @@ export type DeleteAcceleratorRequest = typeof DeleteAcceleratorRequest.Type;
 
 export const DeleteCrossAccountAttachmentRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AttachmentArn: GenericString,
     }),
   );
@@ -452,7 +442,7 @@ export type DeleteCustomRoutingAcceleratorRequest =
 
 export const DeleteCustomRoutingEndpointGroupRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       EndpointGroupArn: GenericString,
     }),
   );
@@ -462,7 +452,7 @@ export type DeleteCustomRoutingEndpointGroupRequest =
 
 export const DeleteCustomRoutingListenerRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ListenerArn: GenericString,
     }),
   );
@@ -533,19 +523,19 @@ export const DescribeListenerRequest = DeleteCustomRoutingListenerRequest;
 export type DescribeListenerRequest = typeof DescribeListenerRequest.Type;
 
 export const ListAcceleratorsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MaxResults: Schema_optionalKey(
+  Struct({
+    MaxResults: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
     ),
-    NextToken: Schema_optionalKey(GenericString),
+    NextToken: optionalKey(GenericString),
   }),
 );
 
@@ -567,20 +557,20 @@ export type ListCustomRoutingAcceleratorsRequest =
 
 export const ListCustomRoutingEndpointGroupsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ListenerArn: GenericString,
-      MaxResults: Schema_optionalKey(
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema_optionalKey(GenericString),
+      NextToken: optionalKey(GenericString),
     }),
   );
 
@@ -589,20 +579,20 @@ export type ListCustomRoutingEndpointGroupsRequest =
 
 export const ListCustomRoutingListenersRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AcceleratorArn: GenericString,
-      MaxResults: Schema_optionalKey(
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema_optionalKey(GenericString),
+      NextToken: optionalKey(GenericString),
     }),
   );
 
@@ -611,21 +601,21 @@ export type ListCustomRoutingListenersRequest =
 
 export const ListCustomRoutingPortMappingsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AcceleratorArn: GenericString,
-      EndpointGroupArn: Schema_optionalKey(GenericString),
-      MaxResults: Schema_optionalKey(
+      EndpointGroupArn: optionalKey(GenericString),
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(20000).annotate({
+          isLessThanOrEqualTo(20000).annotate({
             expected: "a value less than or equal to 20000",
           }),
         ),
       ),
-      NextToken: Schema_optionalKey(GenericString),
+      NextToken: optionalKey(GenericString),
     }),
   );
 
@@ -634,21 +624,21 @@ export type ListCustomRoutingPortMappingsRequest =
 
 export const ListCustomRoutingPortMappingsByDestinationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       EndpointId: GenericString,
       DestinationAddress: GenericString,
-      MaxResults: Schema_optionalKey(
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(20000).annotate({
+          isLessThanOrEqualTo(20000).annotate({
             expected: "a value less than or equal to 20000",
           }),
         ),
       ),
-      NextToken: Schema_optionalKey(GenericString),
+      NextToken: optionalKey(GenericString),
     }),
   );
 
@@ -665,7 +655,7 @@ export type ListListenersRequest = typeof ListListenersRequest.Type;
 
 export const RemoveCustomRoutingEndpointsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       EndpointIds: Schema_Array(GenericString),
       EndpointGroupArn: GenericString,
     }),
@@ -676,11 +666,11 @@ export type RemoveCustomRoutingEndpointsRequest =
 
 export const UpdateAcceleratorAttributesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AcceleratorArn: GenericString,
-      FlowLogsEnabled: Schema_optionalKey(Schema_Boolean),
-      FlowLogsS3Bucket: Schema_optionalKey(GenericString),
-      FlowLogsS3Prefix: Schema_optionalKey(GenericString),
+      FlowLogsEnabled: optionalKey(Schema_Boolean),
+      FlowLogsS3Bucket: optionalKey(GenericString),
+      FlowLogsS3Prefix: optionalKey(GenericString),
     }),
   );
 
@@ -699,9 +689,9 @@ export type WithdrawByoipCidrRequest = typeof WithdrawByoipCidrRequest.Type;
 
 export const CustomRoutingEndpointConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EndpointId: Schema_optionalKey(GenericString),
-      AttachmentArn: Schema_optionalKey(GenericString),
+    Struct({
+      EndpointId: optionalKey(GenericString),
+      AttachmentArn: optionalKey(GenericString),
     }).annotate({ identifier: "CustomRoutingEndpointConfiguration" }),
   );
 
@@ -710,8 +700,8 @@ export type CustomRoutingEndpointConfiguration =
 
 export const CustomRoutingEndpointDescription =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EndpointId: Schema_optionalKey(GenericString),
+    Struct({
+      EndpointId: optionalKey(GenericString),
     }).annotate({ identifier: "CustomRoutingEndpointDescription" }),
   );
 
@@ -719,46 +709,46 @@ export type CustomRoutingEndpointDescription =
   typeof CustomRoutingEndpointDescription.Type;
 
 export const EndpointConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EndpointId: Schema_optionalKey(GenericString),
-    Weight: Schema_optionalKey(
+  Struct({
+    EndpointId: optionalKey(GenericString),
+    Weight: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema_isLessThanOrEqualTo(255).annotate({
+        isLessThanOrEqualTo(255).annotate({
           expected: "a value less than or equal to 255",
         }),
       ),
     ),
-    ClientIPPreservationEnabled: Schema_optionalKey(Schema_Boolean),
-    AttachmentArn: Schema_optionalKey(GenericString),
+    ClientIPPreservationEnabled: optionalKey(Schema_Boolean),
+    AttachmentArn: optionalKey(GenericString),
   }).annotate({ identifier: "EndpointConfiguration" }),
 );
 
 export type EndpointConfiguration = typeof EndpointConfiguration.Type;
 
 export const Resource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EndpointId: Schema_optionalKey(
+  Struct({
+    EndpointId: optionalKey(
       Schema_String.annotate({ default: "" }).check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(255),
+        isMinCodePoints(0),
+        isMaxCodePoints(255),
       ),
     ),
-    Cidr: Schema_optionalKey(GenericString),
-    Region: Schema_optionalKey(GenericString),
+    Cidr: optionalKey(GenericString),
+    Region: optionalKey(GenericString),
   }).annotate({ identifier: "Resource" }),
 );
 
 export type Resource = typeof Resource.Type;
 
 export const AcceleratorAttributes = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    FlowLogsEnabled: Schema_optionalKey(Schema_Boolean),
-    FlowLogsS3Bucket: Schema_optionalKey(GenericString),
-    FlowLogsS3Prefix: Schema_optionalKey(GenericString),
+  Struct({
+    FlowLogsEnabled: optionalKey(Schema_Boolean),
+    FlowLogsS3Bucket: optionalKey(GenericString),
+    FlowLogsS3Prefix: optionalKey(GenericString),
   }).annotate({ identifier: "AcceleratorAttributes" }),
 );
 
@@ -766,10 +756,10 @@ export type AcceleratorAttributes = typeof AcceleratorAttributes.Type;
 
 export const CustomRoutingAcceleratorAttributes =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      FlowLogsEnabled: Schema_optionalKey(Schema_Boolean),
-      FlowLogsS3Bucket: Schema_optionalKey(GenericString),
-      FlowLogsS3Prefix: Schema_optionalKey(GenericString),
+    Struct({
+      FlowLogsEnabled: optionalKey(Schema_Boolean),
+      FlowLogsS3Bucket: optionalKey(GenericString),
+      FlowLogsS3Prefix: optionalKey(GenericString),
     }).annotate({ identifier: "CustomRoutingAcceleratorAttributes" }),
   );
 
@@ -777,17 +767,17 @@ export type CustomRoutingAcceleratorAttributes =
   typeof CustomRoutingAcceleratorAttributes.Type;
 
 export const CrossAccountResource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EndpointId: Schema_optionalKey(GenericString),
-    Cidr: Schema_optionalKey(GenericString),
-    AttachmentArn: Schema_optionalKey(GenericString),
+  Struct({
+    EndpointId: optionalKey(GenericString),
+    Cidr: optionalKey(GenericString),
+    AttachmentArn: optionalKey(GenericString),
   }).annotate({ identifier: "CrossAccountResource" }),
 );
 
 export type CrossAccountResource = typeof CrossAccountResource.Type;
 
 export const CidrAuthorizationContext = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Message: GenericString,
     Signature: GenericString,
   }).annotate({ identifier: "CidrAuthorizationContext" }),
@@ -796,18 +786,18 @@ export const CidrAuthorizationContext = /* @__PURE__ */ initializeSchema(() =>
 export type CidrAuthorizationContext = typeof CidrAuthorizationContext.Type;
 
 export const EndpointIdentifier = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     EndpointId: GenericString,
-    ClientIPPreservationEnabled: Schema_optionalKey(Schema_Boolean),
+    ClientIPPreservationEnabled: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "EndpointIdentifier" }),
 );
 
 export type EndpointIdentifier = typeof EndpointIdentifier.Type;
 
 export const ByoipCidrEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(GenericString),
-    Timestamp: Schema_optionalKey(
+  Struct({
+    Message: optionalKey(GenericString),
+    Timestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "ByoipCidrEvent" }),
@@ -816,9 +806,9 @@ export const ByoipCidrEvent = /* @__PURE__ */ initializeSchema(() =>
 export type ByoipCidrEvent = typeof ByoipCidrEvent.Type;
 
 export const AcceleratorEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(GenericString),
-    Timestamp: Schema_optionalKey(
+  Struct({
+    Message: optionalKey(GenericString),
+    Timestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "AcceleratorEvent" }),
@@ -827,15 +817,15 @@ export const AcceleratorEvent = /* @__PURE__ */ initializeSchema(() =>
 export type AcceleratorEvent = typeof AcceleratorEvent.Type;
 
 export const SocketAddress = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    IpAddress: Schema_optionalKey(GenericString),
-    Port: Schema_optionalKey(
+  Struct({
+    IpAddress: optionalKey(GenericString),
+    Port: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
@@ -847,29 +837,26 @@ export type SocketAddress = typeof SocketAddress.Type;
 
 export const AllowCustomRoutingTrafficRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       EndpointGroupArn: GenericString,
       EndpointId: GenericString,
-      DestinationAddresses: Schema_optionalKey(
-        Schema_Array(IpAddress).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(100),
-        ),
+      DestinationAddresses: optionalKey(
+        Schema_Array(IpAddress).check(isMinLength(0), isMaxLength(100)),
       ),
-      DestinationPorts: Schema_optionalKey(
+      DestinationPorts: optionalKey(
         Schema_Array(
           Schema_Number.annotate({ format: "int32" }).check(
-            Schema_isInt(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isInt(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(65535).annotate({
+            isLessThanOrEqualTo(65535).annotate({
               expected: "a value less than or equal to 65535",
             }),
           ),
-        ).check(Schema_isMinLength(0), Schema_isMaxLength(100)),
+        ).check(isMinLength(0), isMaxLength(100)),
       ),
-      AllowAllTrafficToEndpoint: Schema_optionalKey(Schema_Boolean),
+      AllowAllTrafficToEndpoint: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -878,29 +865,26 @@ export type AllowCustomRoutingTrafficRequest =
 
 export const DenyCustomRoutingTrafficRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       EndpointGroupArn: GenericString,
       EndpointId: GenericString,
-      DestinationAddresses: Schema_optionalKey(
-        Schema_Array(IpAddress).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(100),
-        ),
+      DestinationAddresses: optionalKey(
+        Schema_Array(IpAddress).check(isMinLength(0), isMaxLength(100)),
       ),
-      DestinationPorts: Schema_optionalKey(
+      DestinationPorts: optionalKey(
         Schema_Array(
           Schema_Number.annotate({ format: "int32" }).check(
-            Schema_isInt(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isInt(),
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(65535).annotate({
+            isLessThanOrEqualTo(65535).annotate({
               expected: "a value less than or equal to 65535",
             }),
           ),
-        ).check(Schema_isMinLength(0), Schema_isMaxLength(100)),
+        ).check(isMinLength(0), isMaxLength(100)),
       ),
-      DenyAllTrafficToEndpoint: Schema_optionalKey(Schema_Boolean),
+      DenyAllTrafficToEndpoint: optionalKey(Schema_Boolean),
     }),
 );
 
@@ -908,17 +892,14 @@ export type DenyCustomRoutingTrafficRequest =
   typeof DenyCustomRoutingTrafficRequest.Type;
 
 export const UpdateAcceleratorRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AcceleratorArn: GenericString,
-    Name: Schema_optionalKey(GenericString),
-    IpAddressType: Schema_optionalKey(IpAddressType),
-    IpAddresses: Schema_optionalKey(
-      Schema_Array(IpAddress).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(2),
-      ),
+    Name: optionalKey(GenericString),
+    IpAddressType: optionalKey(IpAddressType),
+    IpAddresses: optionalKey(
+      Schema_Array(IpAddress).check(isMinLength(0), isMaxLength(2)),
     ),
-    Enabled: Schema_optionalKey(Schema_Boolean),
+    Enabled: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -931,11 +912,11 @@ export type UpdateCustomRoutingAcceleratorRequest =
 
 export const CreateCustomRoutingListenerRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AcceleratorArn: GenericString,
       PortRanges: Schema_Array(PortRange).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
+        isMinLength(1),
+        isMaxLength(10),
       ),
       IdempotencyToken: IdempotencyToken,
     }),
@@ -946,11 +927,11 @@ export type CreateCustomRoutingListenerRequest =
 
 export const UpdateCustomRoutingListenerRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ListenerArn: GenericString,
       PortRanges: Schema_Array(PortRange).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
+        isMinLength(1),
+        isMaxLength(10),
       ),
     }),
   );
@@ -959,13 +940,10 @@ export type UpdateCustomRoutingListenerRequest =
   typeof UpdateCustomRoutingListenerRequest.Type;
 
 export const CustomRoutingListener = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ListenerArn: Schema_optionalKey(GenericString),
-    PortRanges: Schema_optionalKey(
-      Schema_Array(PortRange).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
-      ),
+  Struct({
+    ListenerArn: optionalKey(GenericString),
+    PortRanges: optionalKey(
+      Schema_Array(PortRange).check(isMinLength(1), isMaxLength(10)),
     ),
   }).annotate({ identifier: "CustomRoutingListener" }),
 );
@@ -974,30 +952,30 @@ export type CustomRoutingListener = typeof CustomRoutingListener.Type;
 
 export const CustomRoutingDestinationDescription =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      FromPort: Schema_optionalKey(
+    Struct({
+      FromPort: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
-      ToPort: Schema_optionalKey(
+      ToPort: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
-      Protocols: Schema_optionalKey(Schema_Array(Protocol)),
+      Protocols: optionalKey(Schema_Array(Protocol)),
     }).annotate({ identifier: "CustomRoutingDestinationDescription" }),
   );
 
@@ -1005,14 +983,11 @@ export type CustomRoutingDestinationDescription =
   typeof CustomRoutingDestinationDescription.Type;
 
 export const CreateListenerRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AcceleratorArn: GenericString,
-    PortRanges: Schema_Array(PortRange).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(10),
-    ),
+    PortRanges: Schema_Array(PortRange).check(isMinLength(1), isMaxLength(10)),
     Protocol: Protocol,
-    ClientAffinity: Schema_optionalKey(ClientAffinity),
+    ClientAffinity: optionalKey(ClientAffinity),
     IdempotencyToken: IdempotencyToken,
   }),
 );
@@ -1020,32 +995,26 @@ export const CreateListenerRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateListenerRequest = typeof CreateListenerRequest.Type;
 
 export const UpdateListenerRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ListenerArn: GenericString,
-    PortRanges: Schema_optionalKey(
-      Schema_Array(PortRange).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
-      ),
+    PortRanges: optionalKey(
+      Schema_Array(PortRange).check(isMinLength(1), isMaxLength(10)),
     ),
-    Protocol: Schema_optionalKey(Protocol),
-    ClientAffinity: Schema_optionalKey(ClientAffinity),
+    Protocol: optionalKey(Protocol),
+    ClientAffinity: optionalKey(ClientAffinity),
   }),
 );
 
 export type UpdateListenerRequest = typeof UpdateListenerRequest.Type;
 
 export const Listener = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ListenerArn: Schema_optionalKey(GenericString),
-    PortRanges: Schema_optionalKey(
-      Schema_Array(PortRange).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(10),
-      ),
+  Struct({
+    ListenerArn: optionalKey(GenericString),
+    PortRanges: optionalKey(
+      Schema_Array(PortRange).check(isMinLength(1), isMaxLength(10)),
     ),
-    Protocol: Schema_optionalKey(Protocol),
-    ClientAffinity: Schema_optionalKey(ClientAffinity),
+    Protocol: optionalKey(Protocol),
+    ClientAffinity: optionalKey(ClientAffinity),
   }).annotate({ identifier: "Listener" }),
 );
 
@@ -1053,10 +1022,8 @@ export type Listener = typeof Listener.Type;
 
 export const ListCrossAccountResourceAccountsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ResourceOwnerAwsAccountIds: Schema_optionalKey(
-        Schema_Array(AwsAccountId),
-      ),
+    Struct({
+      ResourceOwnerAwsAccountIds: optionalKey(Schema_Array(AwsAccountId)),
     }),
   );
 
@@ -1065,21 +1032,21 @@ export type ListCrossAccountResourceAccountsResponse =
 
 export const ListCrossAccountResourcesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AcceleratorArn: Schema_optionalKey(GenericString),
+    Struct({
+      AcceleratorArn: optionalKey(GenericString),
       ResourceOwnerAwsAccountId: AwsAccountId,
-      MaxResults: Schema_optionalKey(
+      MaxResults: optionalKey(
         Schema_Number.annotate({ format: "int32" }).check(
-          Schema_isInt(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
-      NextToken: Schema_optionalKey(GenericString),
+      NextToken: optionalKey(GenericString),
     }),
   );
 
@@ -1087,7 +1054,7 @@ export type ListCrossAccountResourcesRequest =
   typeof ListCrossAccountResourcesRequest.Type;
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: ResourceArn,
   }),
 );
@@ -1095,41 +1062,38 @@ export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListTagsForResourceRequest = typeof ListTagsForResourceRequest.Type;
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: ResourceArn,
-    TagKeys: Schema_Array(TagKey).check(
-      Schema_isMinLength(0),
-      Schema_isMaxLength(200),
-    ),
+    TagKeys: Schema_Array(TagKey).check(isMinLength(0), isMaxLength(200)),
   }),
 );
 
 export type UntagResourceRequest = typeof UntagResourceRequest.Type;
 
 export const EndpointDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EndpointId: Schema_optionalKey(GenericString),
-    Weight: Schema_optionalKey(
+  Struct({
+    EndpointId: optionalKey(GenericString),
+    Weight: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema_isLessThanOrEqualTo(255).annotate({
+        isLessThanOrEqualTo(255).annotate({
           expected: "a value less than or equal to 255",
         }),
       ),
     ),
-    HealthState: Schema_optionalKey(HealthState),
-    HealthReason: Schema_optionalKey(GenericString),
-    ClientIPPreservationEnabled: Schema_optionalKey(Schema_Boolean),
+    HealthState: optionalKey(HealthState),
+    HealthReason: optionalKey(GenericString),
+    ClientIPPreservationEnabled: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "EndpointDescription" }),
 );
 
 export type EndpointDescription = typeof EndpointDescription.Type;
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Key: TagKey,
     Value: TagValue,
   }).annotate({ identifier: "Tag" }),
@@ -1139,28 +1103,28 @@ export type Tag = typeof Tag.Type;
 
 export const CustomRoutingDestinationConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       FromPort: Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
       ToPort: Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
       Protocols: Schema_Array(CustomRoutingProtocol).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(2),
+        isMinLength(1),
+        isMaxLength(2),
       ),
     }).annotate({ identifier: "CustomRoutingDestinationConfiguration" }),
   );
@@ -1169,9 +1133,9 @@ export type CustomRoutingDestinationConfiguration =
   typeof CustomRoutingDestinationConfiguration.Type;
 
 export const IpAddressDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    IpAddress: Schema_optionalKey(IpAddress),
-    NetworkZone: Schema_optionalKey(NetworkZone),
+  Struct({
+    IpAddress: optionalKey(IpAddress),
+    NetworkZone: optionalKey(NetworkZone),
   }).annotate({ identifier: "IpAddressDetail" }),
 );
 
@@ -1179,10 +1143,10 @@ export type IpAddressDetail = typeof IpAddressDetail.Type;
 
 export const AddCustomRoutingEndpointsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       EndpointConfigurations: Schema_Array(
         CustomRoutingEndpointConfiguration,
-      ).check(Schema_isMinLength(1), Schema_isMaxLength(20)),
+      ).check(isMinLength(1), isMaxLength(20)),
       EndpointGroupArn: GenericString,
     }),
   );
@@ -1192,11 +1156,11 @@ export type AddCustomRoutingEndpointsRequest =
 
 export const AddCustomRoutingEndpointsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EndpointDescriptions: Schema_optionalKey(
+    Struct({
+      EndpointDescriptions: optionalKey(
         Schema_Array(CustomRoutingEndpointDescription),
       ),
-      EndpointGroupArn: Schema_optionalKey(GenericString),
+      EndpointGroupArn: optionalKey(GenericString),
     }),
   );
 
@@ -1204,10 +1168,10 @@ export type AddCustomRoutingEndpointsResponse =
   typeof AddCustomRoutingEndpointsResponse.Type;
 
 export const AddEndpointsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     EndpointConfigurations: Schema_Array(EndpointConfiguration).check(
-      Schema_isMinLength(0),
-      Schema_isMaxLength(10),
+      isMinLength(0),
+      isMaxLength(10),
     ),
     EndpointGroupArn: GenericString,
   }),
@@ -1216,67 +1180,64 @@ export const AddEndpointsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type AddEndpointsRequest = typeof AddEndpointsRequest.Type;
 
 export const CreateEndpointGroupRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ListenerArn: GenericString,
     EndpointGroupRegion: GenericString,
-    EndpointConfigurations: Schema_optionalKey(
+    EndpointConfigurations: optionalKey(
       Schema_Array(EndpointConfiguration).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(10),
+        isMinLength(0),
+        isMaxLength(10),
       ),
     ),
-    TrafficDialPercentage: Schema_optionalKey(
+    TrafficDialPercentage: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema_isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
     ),
-    HealthCheckPort: Schema_optionalKey(
+    HealthCheckPort: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
     ),
-    HealthCheckProtocol: Schema_optionalKey(HealthCheckProtocol),
-    HealthCheckPath: Schema_optionalKey(HealthCheckPath),
-    HealthCheckIntervalSeconds: Schema_optionalKey(
+    HealthCheckProtocol: optionalKey(HealthCheckProtocol),
+    HealthCheckPath: optionalKey(HealthCheckPath),
+    HealthCheckIntervalSeconds: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(10).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(10).annotate({
           expected: "a value greater than or equal to 10",
         }),
-        Schema_isLessThanOrEqualTo(30).annotate({
+        isLessThanOrEqualTo(30).annotate({
           expected: "a value less than or equal to 30",
         }),
       ),
     ),
-    ThresholdCount: Schema_optionalKey(
+    ThresholdCount: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(10).annotate({
+        isLessThanOrEqualTo(10).annotate({
           expected: "a value less than or equal to 10",
         }),
       ),
     ),
     IdempotencyToken: IdempotencyToken,
-    PortOverrides: Schema_optionalKey(
-      Schema_Array(PortOverride).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(10),
-      ),
+    PortOverrides: optionalKey(
+      Schema_Array(PortOverride).check(isMinLength(0), isMaxLength(10)),
     ),
   }),
 );
@@ -1284,65 +1245,62 @@ export const CreateEndpointGroupRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateEndpointGroupRequest = typeof CreateEndpointGroupRequest.Type;
 
 export const UpdateEndpointGroupRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     EndpointGroupArn: GenericString,
-    EndpointConfigurations: Schema_optionalKey(
+    EndpointConfigurations: optionalKey(
       Schema_Array(EndpointConfiguration).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(10),
+        isMinLength(0),
+        isMaxLength(10),
       ),
     ),
-    TrafficDialPercentage: Schema_optionalKey(
+    TrafficDialPercentage: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema_isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
     ),
-    HealthCheckPort: Schema_optionalKey(
+    HealthCheckPort: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
     ),
-    HealthCheckProtocol: Schema_optionalKey(HealthCheckProtocol),
-    HealthCheckPath: Schema_optionalKey(HealthCheckPath),
-    HealthCheckIntervalSeconds: Schema_optionalKey(
+    HealthCheckProtocol: optionalKey(HealthCheckProtocol),
+    HealthCheckPath: optionalKey(HealthCheckPath),
+    HealthCheckIntervalSeconds: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(10).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(10).annotate({
           expected: "a value greater than or equal to 10",
         }),
-        Schema_isLessThanOrEqualTo(30).annotate({
+        isLessThanOrEqualTo(30).annotate({
           expected: "a value less than or equal to 30",
         }),
       ),
     ),
-    ThresholdCount: Schema_optionalKey(
+    ThresholdCount: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(10).annotate({
+        isLessThanOrEqualTo(10).annotate({
           expected: "a value less than or equal to 10",
         }),
       ),
     ),
-    PortOverrides: Schema_optionalKey(
-      Schema_Array(PortOverride).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(10),
-      ),
+    PortOverrides: optionalKey(
+      Schema_Array(PortOverride).check(isMinLength(0), isMaxLength(10)),
     ),
   }),
 );
@@ -1351,13 +1309,13 @@ export type UpdateEndpointGroupRequest = typeof UpdateEndpointGroupRequest.Type;
 
 export const UpdateCrossAccountAttachmentRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AttachmentArn: GenericString,
-      Name: Schema_optionalKey(AttachmentName),
-      AddPrincipals: Schema_optionalKey(Schema_Array(Principal)),
-      RemovePrincipals: Schema_optionalKey(Schema_Array(Principal)),
-      AddResources: Schema_optionalKey(Schema_Array(Resource)),
-      RemoveResources: Schema_optionalKey(Schema_Array(Resource)),
+      Name: optionalKey(AttachmentName),
+      AddPrincipals: optionalKey(Schema_Array(Principal)),
+      RemovePrincipals: optionalKey(Schema_Array(Principal)),
+      AddResources: optionalKey(Schema_Array(Resource)),
+      RemoveResources: optionalKey(Schema_Array(Resource)),
     }),
   );
 
@@ -1365,15 +1323,15 @@ export type UpdateCrossAccountAttachmentRequest =
   typeof UpdateCrossAccountAttachmentRequest.Type;
 
 export const Attachment = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AttachmentArn: Schema_optionalKey(GenericString),
-    Name: Schema_optionalKey(AttachmentName),
-    Principals: Schema_optionalKey(Schema_Array(Principal)),
-    Resources: Schema_optionalKey(Schema_Array(Resource)),
-    LastModifiedTime: Schema_optionalKey(
+  Struct({
+    AttachmentArn: optionalKey(GenericString),
+    Name: optionalKey(AttachmentName),
+    Principals: optionalKey(Schema_Array(Principal)),
+    Resources: optionalKey(Schema_Array(Resource)),
+    LastModifiedTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    CreatedTime: Schema_optionalKey(
+    CreatedTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "Attachment" }),
@@ -1383,8 +1341,8 @@ export type Attachment = typeof Attachment.Type;
 
 export const DescribeAcceleratorAttributesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AcceleratorAttributes: Schema_optionalKey(AcceleratorAttributes),
+    Struct({
+      AcceleratorAttributes: optionalKey(AcceleratorAttributes),
     }),
   );
 
@@ -1399,10 +1357,8 @@ export type UpdateAcceleratorAttributesResponse =
 
 export const DescribeCustomRoutingAcceleratorAttributesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AcceleratorAttributes: Schema_optionalKey(
-        CustomRoutingAcceleratorAttributes,
-      ),
+    Struct({
+      AcceleratorAttributes: optionalKey(CustomRoutingAcceleratorAttributes),
     }),
   );
 
@@ -1417,11 +1373,9 @@ export type UpdateCustomRoutingAcceleratorAttributesResponse =
 
 export const ListCrossAccountResourcesResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CrossAccountResources: Schema_optionalKey(
-        Schema_Array(CrossAccountResource),
-      ),
-      NextToken: Schema_optionalKey(GenericString),
+    Struct({
+      CrossAccountResources: optionalKey(Schema_Array(CrossAccountResource)),
+      NextToken: optionalKey(GenericString),
     }),
   );
 
@@ -1429,7 +1383,7 @@ export type ListCrossAccountResourcesResponse =
   typeof ListCrossAccountResourcesResponse.Type;
 
 export const ProvisionByoipCidrRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Cidr: GenericString,
     CidrAuthorizationContext: CidrAuthorizationContext,
   }),
@@ -1438,10 +1392,10 @@ export const ProvisionByoipCidrRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ProvisionByoipCidrRequest = typeof ProvisionByoipCidrRequest.Type;
 
 export const RemoveEndpointsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     EndpointIdentifiers: Schema_Array(EndpointIdentifier).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(10),
+      isMinLength(1),
+      isMaxLength(10),
     ),
     EndpointGroupArn: GenericString,
   }),
@@ -1450,57 +1404,50 @@ export const RemoveEndpointsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type RemoveEndpointsRequest = typeof RemoveEndpointsRequest.Type;
 
 export const ByoipCidr = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Cidr: Schema_optionalKey(GenericString),
-    State: Schema_optionalKey(ByoipCidrState),
-    Events: Schema_optionalKey(Schema_Array(ByoipCidrEvent)),
+  Struct({
+    Cidr: optionalKey(GenericString),
+    State: optionalKey(ByoipCidrState),
+    Events: optionalKey(Schema_Array(ByoipCidrEvent)),
   }).annotate({ identifier: "ByoipCidr" }),
 );
 
 export type ByoipCidr = typeof ByoipCidr.Type;
 
 export const PortMapping = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AcceleratorPort: Schema_optionalKey(
+  Struct({
+    AcceleratorPort: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
     ),
-    EndpointGroupArn: Schema_optionalKey(GenericString),
-    EndpointId: Schema_optionalKey(GenericString),
-    DestinationSocketAddress: Schema_optionalKey(SocketAddress),
-    Protocols: Schema_optionalKey(
-      Schema_Array(CustomRoutingProtocol).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(2),
-      ),
+    EndpointGroupArn: optionalKey(GenericString),
+    EndpointId: optionalKey(GenericString),
+    DestinationSocketAddress: optionalKey(SocketAddress),
+    Protocols: optionalKey(
+      Schema_Array(CustomRoutingProtocol).check(isMinLength(1), isMaxLength(2)),
     ),
-    DestinationTrafficState: Schema_optionalKey(
-      CustomRoutingDestinationTrafficState,
-    ),
+    DestinationTrafficState: optionalKey(CustomRoutingDestinationTrafficState),
   }).annotate({ identifier: "PortMapping" }),
 );
 
 export type PortMapping = typeof PortMapping.Type;
 
 export const DestinationPortMapping = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AcceleratorArn: Schema_optionalKey(GenericString),
-    AcceleratorSocketAddresses: Schema_optionalKey(Schema_Array(SocketAddress)),
-    EndpointGroupArn: Schema_optionalKey(GenericString),
-    EndpointId: Schema_optionalKey(GenericString),
-    EndpointGroupRegion: Schema_optionalKey(GenericString),
-    DestinationSocketAddress: Schema_optionalKey(SocketAddress),
-    IpAddressType: Schema_optionalKey(IpAddressType),
-    DestinationTrafficState: Schema_optionalKey(
-      CustomRoutingDestinationTrafficState,
-    ),
+  Struct({
+    AcceleratorArn: optionalKey(GenericString),
+    AcceleratorSocketAddresses: optionalKey(Schema_Array(SocketAddress)),
+    EndpointGroupArn: optionalKey(GenericString),
+    EndpointId: optionalKey(GenericString),
+    EndpointGroupRegion: optionalKey(GenericString),
+    DestinationSocketAddress: optionalKey(SocketAddress),
+    IpAddressType: optionalKey(IpAddressType),
+    DestinationTrafficState: optionalKey(CustomRoutingDestinationTrafficState),
   }).annotate({ identifier: "DestinationPortMapping" }),
 );
 
@@ -1508,8 +1455,8 @@ export type DestinationPortMapping = typeof DestinationPortMapping.Type;
 
 export const CreateCustomRoutingListenerResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Listener: Schema_optionalKey(CustomRoutingListener),
+    Struct({
+      Listener: optionalKey(CustomRoutingListener),
     }),
   );
 
@@ -1524,9 +1471,9 @@ export type DescribeCustomRoutingListenerResponse =
 
 export const ListCustomRoutingListenersResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Listeners: Schema_optionalKey(Schema_Array(CustomRoutingListener)),
-      NextToken: Schema_optionalKey(GenericString),
+    Struct({
+      Listeners: optionalKey(Schema_Array(CustomRoutingListener)),
+      NextToken: optionalKey(GenericString),
     }),
   );
 
@@ -1540,13 +1487,13 @@ export type UpdateCustomRoutingListenerResponse =
   typeof UpdateCustomRoutingListenerResponse.Type;
 
 export const CustomRoutingEndpointGroup = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EndpointGroupArn: Schema_optionalKey(GenericString),
-    EndpointGroupRegion: Schema_optionalKey(GenericString),
-    DestinationDescriptions: Schema_optionalKey(
+  Struct({
+    EndpointGroupArn: optionalKey(GenericString),
+    EndpointGroupRegion: optionalKey(GenericString),
+    DestinationDescriptions: optionalKey(
       Schema_Array(CustomRoutingDestinationDescription),
     ),
-    EndpointDescriptions: Schema_optionalKey(
+    EndpointDescriptions: optionalKey(
       Schema_Array(CustomRoutingEndpointDescription),
     ),
   }).annotate({ identifier: "CustomRoutingEndpointGroup" }),
@@ -1555,8 +1502,8 @@ export const CustomRoutingEndpointGroup = /* @__PURE__ */ initializeSchema(() =>
 export type CustomRoutingEndpointGroup = typeof CustomRoutingEndpointGroup.Type;
 
 export const CreateListenerResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Listener: Schema_optionalKey(Listener),
+  Struct({
+    Listener: optionalKey(Listener),
   }),
 );
 
@@ -1567,9 +1514,9 @@ export const DescribeListenerResponse = CreateListenerResponse;
 export type DescribeListenerResponse = typeof DescribeListenerResponse.Type;
 
 export const ListListenersResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Listeners: Schema_optionalKey(Schema_Array(Listener)),
-    NextToken: Schema_optionalKey(GenericString),
+  Struct({
+    Listeners: optionalKey(Schema_Array(Listener)),
+    NextToken: optionalKey(GenericString),
   }),
 );
 
@@ -1580,70 +1527,67 @@ export const UpdateListenerResponse = CreateListenerResponse;
 export type UpdateListenerResponse = typeof UpdateListenerResponse.Type;
 
 export const AddEndpointsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EndpointDescriptions: Schema_optionalKey(Schema_Array(EndpointDescription)),
-    EndpointGroupArn: Schema_optionalKey(GenericString),
+  Struct({
+    EndpointDescriptions: optionalKey(Schema_Array(EndpointDescription)),
+    EndpointGroupArn: optionalKey(GenericString),
   }),
 );
 
 export type AddEndpointsResponse = typeof AddEndpointsResponse.Type;
 
 export const EndpointGroup = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EndpointGroupArn: Schema_optionalKey(GenericString),
-    EndpointGroupRegion: Schema_optionalKey(GenericString),
-    EndpointDescriptions: Schema_optionalKey(Schema_Array(EndpointDescription)),
-    TrafficDialPercentage: Schema_optionalKey(
+  Struct({
+    EndpointGroupArn: optionalKey(GenericString),
+    EndpointGroupRegion: optionalKey(GenericString),
+    EndpointDescriptions: optionalKey(Schema_Array(EndpointDescription)),
+    TrafficDialPercentage: optionalKey(
       Schema_Number.annotate({ format: "float" }).check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema_isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
     ),
-    HealthCheckPort: Schema_optionalKey(
+    HealthCheckPort: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
     ),
-    HealthCheckProtocol: Schema_optionalKey(HealthCheckProtocol),
-    HealthCheckPath: Schema_optionalKey(HealthCheckPath),
-    HealthCheckIntervalSeconds: Schema_optionalKey(
+    HealthCheckProtocol: optionalKey(HealthCheckProtocol),
+    HealthCheckPath: optionalKey(HealthCheckPath),
+    HealthCheckIntervalSeconds: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(10).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(10).annotate({
           expected: "a value greater than or equal to 10",
         }),
-        Schema_isLessThanOrEqualTo(30).annotate({
+        isLessThanOrEqualTo(30).annotate({
           expected: "a value less than or equal to 30",
         }),
       ),
     ),
-    ThresholdCount: Schema_optionalKey(
+    ThresholdCount: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema_isLessThanOrEqualTo(10).annotate({
+        isLessThanOrEqualTo(10).annotate({
           expected: "a value less than or equal to 10",
         }),
       ),
     ),
-    PortOverrides: Schema_optionalKey(
-      Schema_Array(PortOverride).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(10),
-      ),
+    PortOverrides: optionalKey(
+      Schema_Array(PortOverride).check(isMinLength(0), isMaxLength(10)),
     ),
   }).annotate({ identifier: "EndpointGroup" }),
 );
@@ -1651,18 +1595,15 @@ export const EndpointGroup = /* @__PURE__ */ initializeSchema(() =>
 export type EndpointGroup = typeof EndpointGroup.Type;
 
 export const CreateAcceleratorRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: GenericString,
-    IpAddressType: Schema_optionalKey(IpAddressType),
-    IpAddresses: Schema_optionalKey(
-      Schema_Array(IpAddress).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(2),
-      ),
+    IpAddressType: optionalKey(IpAddressType),
+    IpAddresses: optionalKey(
+      Schema_Array(IpAddress).check(isMinLength(0), isMaxLength(2)),
     ),
-    Enabled: Schema_optionalKey(Schema_Boolean),
+    Enabled: optionalKey(Schema_Boolean),
     IdempotencyToken: IdempotencyToken,
-    Tags: Schema_optionalKey(Schema_Array(Tag)),
+    Tags: optionalKey(Schema_Array(Tag)),
   }),
 );
 
@@ -1670,12 +1611,12 @@ export type CreateAcceleratorRequest = typeof CreateAcceleratorRequest.Type;
 
 export const CreateCrossAccountAttachmentRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Name: AttachmentName,
-      Principals: Schema_optionalKey(Schema_Array(Principal)),
-      Resources: Schema_optionalKey(Schema_Array(Resource)),
+      Principals: optionalKey(Schema_Array(Principal)),
+      Resources: optionalKey(Schema_Array(Resource)),
       IdempotencyToken: IdempotencyToken,
-      Tags: Schema_optionalKey(Schema_Array(Tag)),
+      Tags: optionalKey(Schema_Array(Tag)),
     }),
   );
 
@@ -1689,8 +1630,8 @@ export type CreateCustomRoutingAcceleratorRequest =
 
 export const ListTagsForResourceResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Tags: Schema_optionalKey(Schema_Array(Tag)),
+    Struct({
+      Tags: optionalKey(Schema_Array(Tag)),
     }),
 );
 
@@ -1698,7 +1639,7 @@ export type ListTagsForResourceResponse =
   typeof ListTagsForResourceResponse.Type;
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceArn: ResourceArn,
     Tags: Schema_Array(Tag),
   }),
@@ -1708,12 +1649,12 @@ export type TagResourceRequest = typeof TagResourceRequest.Type;
 
 export const CreateCustomRoutingEndpointGroupRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ListenerArn: GenericString,
       EndpointGroupRegion: GenericString,
       DestinationConfigurations: Schema_Array(
         CustomRoutingDestinationConfiguration,
-      ).check(Schema_isMinLength(1), Schema_isMaxLength(100)),
+      ).check(isMinLength(1), isMaxLength(100)),
       IdempotencyToken: IdempotencyToken,
     }),
   );
@@ -1722,25 +1663,16 @@ export type CreateCustomRoutingEndpointGroupRequest =
   typeof CreateCustomRoutingEndpointGroupRequest.Type;
 
 export const IpSet = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    IpFamily: Schema_optionalKey(
-      Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(255),
-      ),
+  Struct({
+    IpFamily: optionalKey(
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(255)),
     ),
-    IpAddresses: Schema_optionalKey(
-      Schema_Array(IpAddress).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(2),
-      ),
+    IpAddresses: optionalKey(
+      Schema_Array(IpAddress).check(isMinLength(0), isMaxLength(2)),
     ),
-    IpAddressFamily: Schema_optionalKey(IpAddressFamily),
-    IpAddressDetails: Schema_optionalKey(
-      Schema_Array(IpAddressDetail).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(2),
-      ),
+    IpAddressFamily: optionalKey(IpAddressFamily),
+    IpAddressDetails: optionalKey(
+      Schema_Array(IpAddressDetail).check(isMinLength(0), isMaxLength(2)),
     ),
   }).annotate({ identifier: "IpSet" }),
 );
@@ -1749,8 +1681,8 @@ export type IpSet = typeof IpSet.Type;
 
 export const CreateCrossAccountAttachmentResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CrossAccountAttachment: Schema_optionalKey(Attachment),
+    Struct({
+      CrossAccountAttachment: optionalKey(Attachment),
     }),
   );
 
@@ -1765,9 +1697,9 @@ export type DescribeCrossAccountAttachmentResponse =
 
 export const ListCrossAccountAttachmentsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CrossAccountAttachments: Schema_optionalKey(Schema_Array(Attachment)),
-      NextToken: Schema_optionalKey(GenericString),
+    Struct({
+      CrossAccountAttachments: optionalKey(Schema_Array(Attachment)),
+      NextToken: optionalKey(GenericString),
     }),
   );
 
@@ -1781,8 +1713,8 @@ export type UpdateCrossAccountAttachmentResponse =
   typeof UpdateCrossAccountAttachmentResponse.Type;
 
 export const AdvertiseByoipCidrResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ByoipCidr: Schema_optionalKey(ByoipCidr),
+  Struct({
+    ByoipCidr: optionalKey(ByoipCidr),
   }),
 );
 
@@ -1794,9 +1726,9 @@ export type DeprovisionByoipCidrResponse =
   typeof DeprovisionByoipCidrResponse.Type;
 
 export const ListByoipCidrsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ByoipCidrs: Schema_optionalKey(Schema_Array(ByoipCidr)),
-    NextToken: Schema_optionalKey(GenericString),
+  Struct({
+    ByoipCidrs: optionalKey(Schema_Array(ByoipCidr)),
+    NextToken: optionalKey(GenericString),
   }),
 );
 
@@ -1812,9 +1744,9 @@ export type WithdrawByoipCidrResponse = typeof WithdrawByoipCidrResponse.Type;
 
 export const ListCustomRoutingPortMappingsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      PortMappings: Schema_optionalKey(Schema_Array(PortMapping)),
-      NextToken: Schema_optionalKey(GenericString),
+    Struct({
+      PortMappings: optionalKey(Schema_Array(PortMapping)),
+      NextToken: optionalKey(GenericString),
     }),
   );
 
@@ -1823,11 +1755,11 @@ export type ListCustomRoutingPortMappingsResponse =
 
 export const ListCustomRoutingPortMappingsByDestinationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DestinationPortMappings: Schema_optionalKey(
+    Struct({
+      DestinationPortMappings: optionalKey(
         Schema_Array(DestinationPortMapping),
       ),
-      NextToken: Schema_optionalKey(GenericString),
+      NextToken: optionalKey(GenericString),
     }),
   );
 
@@ -1836,8 +1768,8 @@ export type ListCustomRoutingPortMappingsByDestinationResponse =
 
 export const CreateCustomRoutingEndpointGroupResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EndpointGroup: Schema_optionalKey(CustomRoutingEndpointGroup),
+    Struct({
+      EndpointGroup: optionalKey(CustomRoutingEndpointGroup),
     }),
   );
 
@@ -1852,11 +1784,9 @@ export type DescribeCustomRoutingEndpointGroupResponse =
 
 export const ListCustomRoutingEndpointGroupsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EndpointGroups: Schema_optionalKey(
-        Schema_Array(CustomRoutingEndpointGroup),
-      ),
-      NextToken: Schema_optionalKey(GenericString),
+    Struct({
+      EndpointGroups: optionalKey(Schema_Array(CustomRoutingEndpointGroup)),
+      NextToken: optionalKey(GenericString),
     }),
   );
 
@@ -1865,8 +1795,8 @@ export type ListCustomRoutingEndpointGroupsResponse =
 
 export const CreateEndpointGroupResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      EndpointGroup: Schema_optionalKey(EndpointGroup),
+    Struct({
+      EndpointGroup: optionalKey(EndpointGroup),
     }),
 );
 
@@ -1879,9 +1809,9 @@ export type DescribeEndpointGroupResponse =
   typeof DescribeEndpointGroupResponse.Type;
 
 export const ListEndpointGroupsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    EndpointGroups: Schema_optionalKey(Schema_Array(EndpointGroup)),
-    NextToken: Schema_optionalKey(GenericString),
+  Struct({
+    EndpointGroups: optionalKey(Schema_Array(EndpointGroup)),
+    NextToken: optionalKey(GenericString),
   }),
 );
 
@@ -1893,40 +1823,40 @@ export type UpdateEndpointGroupResponse =
   typeof UpdateEndpointGroupResponse.Type;
 
 export const Accelerator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AcceleratorArn: Schema_optionalKey(GenericString),
-    Name: Schema_optionalKey(GenericString),
-    IpAddressType: Schema_optionalKey(IpAddressType),
-    Enabled: Schema_optionalKey(Schema_Boolean),
-    IpSets: Schema_optionalKey(Schema_Array(IpSet)),
-    DnsName: Schema_optionalKey(GenericString),
-    Status: Schema_optionalKey(AcceleratorStatus),
-    CreatedTime: Schema_optionalKey(
+  Struct({
+    AcceleratorArn: optionalKey(GenericString),
+    Name: optionalKey(GenericString),
+    IpAddressType: optionalKey(IpAddressType),
+    Enabled: optionalKey(Schema_Boolean),
+    IpSets: optionalKey(Schema_Array(IpSet)),
+    DnsName: optionalKey(GenericString),
+    Status: optionalKey(AcceleratorStatus),
+    CreatedTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LastModifiedTime: Schema_optionalKey(
+    LastModifiedTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    DualStackDnsName: Schema_optionalKey(GenericString),
-    Events: Schema_optionalKey(Schema_Array(AcceleratorEvent)),
+    DualStackDnsName: optionalKey(GenericString),
+    Events: optionalKey(Schema_Array(AcceleratorEvent)),
   }).annotate({ identifier: "Accelerator" }),
 );
 
 export type Accelerator = typeof Accelerator.Type;
 
 export const CustomRoutingAccelerator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AcceleratorArn: Schema_optionalKey(GenericString),
-    Name: Schema_optionalKey(GenericString),
-    IpAddressType: Schema_optionalKey(IpAddressType),
-    Enabled: Schema_optionalKey(Schema_Boolean),
-    IpSets: Schema_optionalKey(Schema_Array(IpSet)),
-    DnsName: Schema_optionalKey(GenericString),
-    Status: Schema_optionalKey(CustomRoutingAcceleratorStatus),
-    CreatedTime: Schema_optionalKey(
+  Struct({
+    AcceleratorArn: optionalKey(GenericString),
+    Name: optionalKey(GenericString),
+    IpAddressType: optionalKey(IpAddressType),
+    Enabled: optionalKey(Schema_Boolean),
+    IpSets: optionalKey(Schema_Array(IpSet)),
+    DnsName: optionalKey(GenericString),
+    Status: optionalKey(CustomRoutingAcceleratorStatus),
+    CreatedTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LastModifiedTime: Schema_optionalKey(
+    LastModifiedTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "CustomRoutingAccelerator" }),
@@ -1935,8 +1865,8 @@ export const CustomRoutingAccelerator = /* @__PURE__ */ initializeSchema(() =>
 export type CustomRoutingAccelerator = typeof CustomRoutingAccelerator.Type;
 
 export const CreateAcceleratorResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Accelerator: Schema_optionalKey(Accelerator),
+  Struct({
+    Accelerator: optionalKey(Accelerator),
   }),
 );
 
@@ -1948,9 +1878,9 @@ export type DescribeAcceleratorResponse =
   typeof DescribeAcceleratorResponse.Type;
 
 export const ListAcceleratorsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Accelerators: Schema_optionalKey(Schema_Array(Accelerator)),
-    NextToken: Schema_optionalKey(GenericString),
+  Struct({
+    Accelerators: optionalKey(Schema_Array(Accelerator)),
+    NextToken: optionalKey(GenericString),
   }),
 );
 
@@ -1962,8 +1892,8 @@ export type UpdateAcceleratorResponse = typeof UpdateAcceleratorResponse.Type;
 
 export const CreateCustomRoutingAcceleratorResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Accelerator: Schema_optionalKey(CustomRoutingAccelerator),
+    Struct({
+      Accelerator: optionalKey(CustomRoutingAccelerator),
     }),
   );
 
@@ -1978,9 +1908,9 @@ export type DescribeCustomRoutingAcceleratorResponse =
 
 export const ListCustomRoutingAcceleratorsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Accelerators: Schema_optionalKey(Schema_Array(CustomRoutingAccelerator)),
-      NextToken: Schema_optionalKey(GenericString),
+    Struct({
+      Accelerators: optionalKey(Schema_Array(CustomRoutingAccelerator)),
+      NextToken: optionalKey(GenericString),
     }),
   );
 

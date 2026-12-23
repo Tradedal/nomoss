@@ -2,8 +2,8 @@
   "serviceName": "VPCLattice",
   "smithy": {
     "specification": "refs/aws-api-models/models/vpc-lattice/service/2022-11-30/vpc-lattice-2022-11-30.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "1d4a53307e88624cc84190e4f96948adae6b8d657e4dcf603828fb9a19f40afd",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "f52da4779ae847c3f1e4edb857b0a83af797c07ae265a163b462285ec8c51d98",
     "serviceId": "com.amazonaws.vpclattice#MercuryControlPlane",
     "corrections": [
       {

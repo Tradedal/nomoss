@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Transactions",
-    "version": "11.9.0",
+    "version": "11.9.1",
     "description": "tastytrade Transactions API.",
     "contact": {
       "name": "tastytrade API support",

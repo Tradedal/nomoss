@@ -4,79 +4,130 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AcceptConnectionInvitationRequest as Schemas_AcceptConnectionInvitationRequest,
-  AcceptConnectionInvitationResponse as Schemas_AcceptConnectionInvitationResponse,
-  AccessDeniedException as Schemas_AccessDeniedException,
-  AssociateAwsTrainingCertificationEmailDomainRequest as Schemas_AssociateAwsTrainingCertificationEmailDomainRequest,
-  CancelConnectionInvitationRequest as Schemas_CancelConnectionInvitationRequest,
-  CancelConnectionInvitationResponse as Schemas_CancelConnectionInvitationResponse,
-  CancelConnectionRequest as Schemas_CancelConnectionRequest,
-  CancelConnectionResponse as Schemas_CancelConnectionResponse,
-  CancelProfileUpdateTaskRequest as Schemas_CancelProfileUpdateTaskRequest,
-  CancelProfileUpdateTaskResponse as Schemas_CancelProfileUpdateTaskResponse,
-  ConflictException as Schemas_ConflictException,
-  CreateConnectionInvitationRequest as Schemas_CreateConnectionInvitationRequest,
-  CreateConnectionInvitationResponse as Schemas_CreateConnectionInvitationResponse,
-  CreatePartnerRequest as Schemas_CreatePartnerRequest,
-  CreatePartnerResponse as Schemas_CreatePartnerResponse,
-  DisassociateAwsTrainingCertificationEmailDomainRequest as Schemas_DisassociateAwsTrainingCertificationEmailDomainRequest,
-  GetAllianceLeadContactRequest as Schemas_GetAllianceLeadContactRequest,
-  GetAllianceLeadContactResponse as Schemas_GetAllianceLeadContactResponse,
-  GetConnectionInvitationRequest as Schemas_GetConnectionInvitationRequest,
-  GetConnectionInvitationResponse as Schemas_GetConnectionInvitationResponse,
-  GetConnectionPreferencesRequest as Schemas_GetConnectionPreferencesRequest,
-  GetConnectionPreferencesResponse as Schemas_GetConnectionPreferencesResponse,
-  GetConnectionRequest as Schemas_GetConnectionRequest,
-  GetConnectionResponse as Schemas_GetConnectionResponse,
-  GetPartnerRequest as Schemas_GetPartnerRequest,
-  GetPartnerResponse as Schemas_GetPartnerResponse,
-  GetProfileUpdateTaskRequest as Schemas_GetProfileUpdateTaskRequest,
-  GetProfileUpdateTaskResponse as Schemas_GetProfileUpdateTaskResponse,
-  GetProfileVisibilityRequest as Schemas_GetProfileVisibilityRequest,
-  GetProfileVisibilityResponse as Schemas_GetProfileVisibilityResponse,
-  GetQualificationsAssociationDetailsRequest as Schemas_GetQualificationsAssociationDetailsRequest,
-  GetQualificationsAssociationDetailsResponse as Schemas_GetQualificationsAssociationDetailsResponse,
-  GetQualificationsAssociationTaskRequest as Schemas_GetQualificationsAssociationTaskRequest,
-  GetQualificationsAssociationTaskResponse as Schemas_GetQualificationsAssociationTaskResponse,
-  GetQualificationsDisassociationTaskRequest as Schemas_GetQualificationsDisassociationTaskRequest,
-  GetQualificationsDisassociationTaskResponse as Schemas_GetQualificationsDisassociationTaskResponse,
-  GetVerificationRequest as Schemas_GetVerificationRequest,
-  GetVerificationResponse as Schemas_GetVerificationResponse,
-  InternalServerException as Schemas_InternalServerException,
-  ListConnectionInvitationsRequest as Schemas_ListConnectionInvitationsRequest,
-  ListConnectionInvitationsResponse as Schemas_ListConnectionInvitationsResponse,
-  ListConnectionsRequest as Schemas_ListConnectionsRequest,
-  ListConnectionsResponse as Schemas_ListConnectionsResponse,
-  ListPartnersRequest as Schemas_ListPartnersRequest,
-  ListPartnersResponse as Schemas_ListPartnersResponse,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  PutAllianceLeadContactRequest as Schemas_PutAllianceLeadContactRequest,
-  PutAllianceLeadContactResponse as Schemas_PutAllianceLeadContactResponse,
-  PutProfileVisibilityRequest as Schemas_PutProfileVisibilityRequest,
-  PutProfileVisibilityResponse as Schemas_PutProfileVisibilityResponse,
-  RejectConnectionInvitationRequest as Schemas_RejectConnectionInvitationRequest,
-  RejectConnectionInvitationResponse as Schemas_RejectConnectionInvitationResponse,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  SendEmailVerificationCodeRequest as Schemas_SendEmailVerificationCodeRequest,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  StartProfileUpdateTaskRequest as Schemas_StartProfileUpdateTaskRequest,
-  StartProfileUpdateTaskResponse as Schemas_StartProfileUpdateTaskResponse,
-  StartQualificationsAssociationTaskRequest as Schemas_StartQualificationsAssociationTaskRequest,
-  StartQualificationsAssociationTaskResponse as Schemas_StartQualificationsAssociationTaskResponse,
-  StartQualificationsDisassociationTaskRequest as Schemas_StartQualificationsDisassociationTaskRequest,
-  StartQualificationsDisassociationTaskResponse as Schemas_StartQualificationsDisassociationTaskResponse,
-  StartVerificationRequest as Schemas_StartVerificationRequest,
-  StartVerificationResponse as Schemas_StartVerificationResponse,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateConnectionPreferencesRequest as Schemas_UpdateConnectionPreferencesRequest,
-  UpdateConnectionPreferencesResponse as Schemas_UpdateConnectionPreferencesResponse,
-  ValidationException as Schemas_ValidationException,
+  AcceptConnectionInvitationRequest,
+  AcceptConnectionInvitationResponse,
+  AccessDeniedException,
+  AssociateAwsTrainingCertificationEmailDomainRequest,
+  AssociateBusinessPlanRequest,
+  CancelBusinessPlanRequest,
+  CancelBusinessPlanResponse,
+  CancelBusinessPlanSubmissionTaskRequest,
+  CancelBusinessPlanSubmissionTaskResponse,
+  CancelConnectionInvitationRequest,
+  CancelConnectionInvitationResponse,
+  CancelConnectionRequest,
+  CancelConnectionResponse,
+  CancelProfileUpdateTaskRequest,
+  CancelProfileUpdateTaskResponse,
+  ConflictException,
+  CreateBusinessPlanItemRequest,
+  CreateBusinessPlanItemResponse,
+  CreateBusinessPlanRequest,
+  CreateBusinessPlanResponse,
+  CreateConnectionInvitationRequest,
+  CreateConnectionInvitationResponse,
+  CreatePartnerRequest,
+  CreatePartnerResponse,
+  DeleteBusinessPlanAttachmentRequest,
+  DeleteBusinessPlanAttachmentResponse,
+  DeleteBusinessPlanItemRequest,
+  DisassociateAwsTrainingCertificationEmailDomainRequest,
+  DisassociateBusinessPlanRequest,
+  GetAllianceLeadContactRequest,
+  GetAllianceLeadContactResponse,
+  GetBusinessPlanAttachmentImportTaskRequest,
+  GetBusinessPlanAttachmentImportTaskResponse,
+  GetBusinessPlanAttachmentRequest,
+  GetBusinessPlanAttachmentResponse,
+  GetBusinessPlanItemRequest,
+  GetBusinessPlanItemResponse,
+  GetBusinessPlanItemSchemaRequest,
+  GetBusinessPlanItemSchemaResponse,
+  GetBusinessPlanRequest,
+  GetBusinessPlanResponse,
+  GetBusinessPlanSettingsRequest,
+  GetBusinessPlanSettingsResponse,
+  GetBusinessPlanSubmissionTaskRequest,
+  GetBusinessPlanSubmissionTaskResponse,
+  GetConnectionInvitationRequest,
+  GetConnectionInvitationResponse,
+  GetConnectionPreferencesRequest,
+  GetConnectionPreferencesResponse,
+  GetConnectionRequest,
+  GetConnectionResponse,
+  GetPartnerRequest,
+  GetPartnerResponse,
+  GetProfileUpdateTaskRequest,
+  GetProfileUpdateTaskResponse,
+  GetProfileVisibilityRequest,
+  GetProfileVisibilityResponse,
+  GetQualificationsAssociationDetailsRequest,
+  GetQualificationsAssociationDetailsResponse,
+  GetQualificationsAssociationTaskRequest,
+  GetQualificationsAssociationTaskResponse,
+  GetQualificationsDisassociationTaskRequest,
+  GetQualificationsDisassociationTaskResponse,
+  GetVerificationRequest,
+  GetVerificationResponse,
+  InternalServerException,
+  ListBusinessPlanAssociationsRequest,
+  ListBusinessPlanAssociationsResponse,
+  ListBusinessPlanAttachmentImportTasksRequest,
+  ListBusinessPlanAttachmentImportTasksResponse,
+  ListBusinessPlanAttachmentsRequest,
+  ListBusinessPlanAttachmentsResponse,
+  ListBusinessPlanHistoryRequest,
+  ListBusinessPlanHistoryResponse,
+  ListBusinessPlanItemsRequest,
+  ListBusinessPlanItemsResponse,
+  ListBusinessPlanSubmissionTasksRequest,
+  ListBusinessPlanSubmissionTasksResponse,
+  ListBusinessPlansRequest,
+  ListBusinessPlansResponse,
+  ListConnectionInvitationsRequest,
+  ListConnectionInvitationsResponse,
+  ListConnectionsRequest,
+  ListConnectionsResponse,
+  ListPartnersRequest,
+  ListPartnersResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  PutAllianceLeadContactRequest,
+  PutAllianceLeadContactResponse,
+  PutBusinessPlanSettingsRequest,
+  PutBusinessPlanSettingsResponse,
+  PutProfileVisibilityRequest,
+  PutProfileVisibilityResponse,
+  RejectConnectionInvitationRequest,
+  RejectConnectionInvitationResponse,
+  ResourceNotFoundException,
+  SendEmailVerificationCodeRequest,
+  ServiceQuotaExceededException,
+  StartBusinessPlanAttachmentImportTaskRequest,
+  StartBusinessPlanAttachmentImportTaskResponse,
+  StartBusinessPlanSubmissionTaskRequest,
+  StartBusinessPlanSubmissionTaskResponse,
+  StartProfileUpdateTaskRequest,
+  StartProfileUpdateTaskResponse,
+  StartQualificationsAssociationTaskRequest,
+  StartQualificationsAssociationTaskResponse,
+  StartQualificationsDisassociationTaskRequest,
+  StartQualificationsDisassociationTaskResponse,
+  StartVerificationRequest,
+  StartVerificationResponse,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateBusinessPlanItemRequest,
+  UpdateBusinessPlanItemResponse,
+  UpdateBusinessPlanRequest,
+  UpdateBusinessPlanResponse,
+  UpdateConnectionPreferencesRequest,
+  UpdateConnectionPreferencesResponse,
+  ValidationException,
 } from "./schemas.js";
 
 export const partnerCentralAccountService: AwsServiceDefinition = {
@@ -159,43 +210,43 @@ export const partnerCentralAccountService: AwsServiceDefinition = {
 const partnerCentralAccountErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const partnerCentralAccountErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const partnerCentralAccountErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const partnerCentralAccountErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const partnerCentralAccountErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const partnerCentralAccountErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: {},
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const partnerCentralAccountErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const acceptConnectionInvitationOperation = () =>
@@ -209,14 +260,14 @@ const acceptConnectionInvitationOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_AcceptConnectionInvitationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AcceptConnectionInvitationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_AcceptConnectionInvitationRequest,
-    output: Schemas_AcceptConnectionInvitationResponse,
+    input: AcceptConnectionInvitationRequest,
+    output: AcceptConnectionInvitationResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorServiceQuotaExceededException,
@@ -240,13 +291,13 @@ const associateAwsTrainingCertificationEmailDomainOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_AssociateAwsTrainingCertificationEmailDomainRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AssociateAwsTrainingCertificationEmailDomainRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_AssociateAwsTrainingCertificationEmailDomainRequest,
+    input: AssociateAwsTrainingCertificationEmailDomainRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       partnerCentralAccountErrorValidationException,
@@ -255,6 +306,91 @@ const associateAwsTrainingCertificationEmailDomainOperation = () =>
       partnerCentralAccountErrorResourceNotFoundException,
       partnerCentralAccountErrorConflictException,
       partnerCentralAccountErrorThrottlingException,
+    ],
+  }) as const;
+
+const associateBusinessPlanOperation = () =>
+  ({
+    name: "AssociateBusinessPlan",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.AssociateBusinessPlan",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: AssociateBusinessPlanRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: AssociateBusinessPlanRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const cancelBusinessPlanOperation = () =>
+  ({
+    name: "CancelBusinessPlan",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.CancelBusinessPlan",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: CancelBusinessPlanRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: CancelBusinessPlanRequest,
+    output: CancelBusinessPlanResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorConflictException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const cancelBusinessPlanSubmissionTaskOperation = () =>
+  ({
+    name: "CancelBusinessPlanSubmissionTask",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.CancelBusinessPlanSubmissionTask",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: CancelBusinessPlanSubmissionTaskRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: CancelBusinessPlanSubmissionTaskRequest,
+    output: CancelBusinessPlanSubmissionTaskResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorConflictException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
     ],
   }) as const;
 
@@ -269,14 +405,14 @@ const cancelConnectionOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_CancelConnectionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CancelConnectionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CancelConnectionRequest,
-    output: Schemas_CancelConnectionResponse,
+    input: CancelConnectionRequest,
+    output: CancelConnectionResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
@@ -298,14 +434,14 @@ const cancelConnectionInvitationOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_CancelConnectionInvitationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CancelConnectionInvitationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CancelConnectionInvitationRequest,
-    output: Schemas_CancelConnectionInvitationResponse,
+    input: CancelConnectionInvitationRequest,
+    output: CancelConnectionInvitationResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
@@ -327,16 +463,75 @@ const cancelProfileUpdateTaskOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_CancelProfileUpdateTaskRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CancelProfileUpdateTaskRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CancelProfileUpdateTaskRequest,
-    output: Schemas_CancelProfileUpdateTaskResponse,
+    input: CancelProfileUpdateTaskRequest,
+    output: CancelProfileUpdateTaskResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorConflictException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const createBusinessPlanOperation = () =>
+  ({
+    name: "CreateBusinessPlan",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.CreateBusinessPlan",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: CreateBusinessPlanRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: CreateBusinessPlanRequest,
+    output: CreateBusinessPlanResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorServiceQuotaExceededException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorConflictException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const createBusinessPlanItemOperation = () =>
+  ({
+    name: "CreateBusinessPlanItem",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.CreateBusinessPlanItem",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: CreateBusinessPlanItemRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: CreateBusinessPlanItemRequest,
+    output: CreateBusinessPlanItemResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorServiceQuotaExceededException,
       partnerCentralAccountErrorAccessDeniedException,
       partnerCentralAccountErrorResourceNotFoundException,
       partnerCentralAccountErrorConflictException,
@@ -356,14 +551,14 @@ const createConnectionInvitationOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_CreateConnectionInvitationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateConnectionInvitationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateConnectionInvitationRequest,
-    output: Schemas_CreateConnectionInvitationResponse,
+    input: CreateConnectionInvitationRequest,
+    output: CreateConnectionInvitationResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorServiceQuotaExceededException,
@@ -386,17 +581,74 @@ const createPartnerOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_CreatePartnerRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreatePartnerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreatePartnerRequest,
-    output: Schemas_CreatePartnerResponse,
+    input: CreatePartnerRequest,
+    output: CreatePartnerResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorConflictException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const deleteBusinessPlanAttachmentOperation = () =>
+  ({
+    name: "DeleteBusinessPlanAttachment",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.DeleteBusinessPlanAttachment",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: DeleteBusinessPlanAttachmentRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: DeleteBusinessPlanAttachmentRequest,
+    output: DeleteBusinessPlanAttachmentResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorConflictException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const deleteBusinessPlanItemOperation = () =>
+  ({
+    name: "DeleteBusinessPlanItem",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.DeleteBusinessPlanItem",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: DeleteBusinessPlanItemRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: DeleteBusinessPlanItemRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorResourceNotFoundException,
       partnerCentralAccountErrorConflictException,
       partnerCentralAccountErrorThrottlingException,
       partnerCentralAccountErrorInternalServerException,
@@ -415,14 +667,13 @@ const disassociateAwsTrainingCertificationEmailDomainOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload:
-        Schemas_DisassociateAwsTrainingCertificationEmailDomainRequest.pipe(
-          HttpApiSchema_asJson({
-            contentType: "application/x-amz-json-1.0",
-          }),
-        ),
+      payload: DisassociateAwsTrainingCertificationEmailDomainRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
     },
-    input: Schemas_DisassociateAwsTrainingCertificationEmailDomainRequest,
+    input: DisassociateAwsTrainingCertificationEmailDomainRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       partnerCentralAccountErrorValidationException,
@@ -430,6 +681,33 @@ const disassociateAwsTrainingCertificationEmailDomainOperation = () =>
       partnerCentralAccountErrorResourceNotFoundException,
       partnerCentralAccountErrorConflictException,
       partnerCentralAccountErrorThrottlingException,
+    ],
+  }) as const;
+
+const disassociateBusinessPlanOperation = () =>
+  ({
+    name: "DisassociateBusinessPlan",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.DisassociateBusinessPlan",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: DisassociateBusinessPlanRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: DisassociateBusinessPlanRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
     ],
   }) as const;
 
@@ -443,14 +721,203 @@ const getAllianceLeadContactOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetAllianceLeadContactRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAllianceLeadContactRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetAllianceLeadContactRequest,
-    output: Schemas_GetAllianceLeadContactResponse,
+    input: GetAllianceLeadContactRequest,
+    output: GetAllianceLeadContactResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const getBusinessPlanOperation = () =>
+  ({
+    name: "GetBusinessPlan",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.GetBusinessPlan",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: GetBusinessPlanRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: GetBusinessPlanRequest,
+    output: GetBusinessPlanResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const getBusinessPlanAttachmentOperation = () =>
+  ({
+    name: "GetBusinessPlanAttachment",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.GetBusinessPlanAttachment",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: GetBusinessPlanAttachmentRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: GetBusinessPlanAttachmentRequest,
+    output: GetBusinessPlanAttachmentResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const getBusinessPlanAttachmentImportTaskOperation = () =>
+  ({
+    name: "GetBusinessPlanAttachmentImportTask",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "PartnerCentralAccount.GetBusinessPlanAttachmentImportTask",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: GetBusinessPlanAttachmentImportTaskRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: GetBusinessPlanAttachmentImportTaskRequest,
+    output: GetBusinessPlanAttachmentImportTaskResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const getBusinessPlanItemOperation = () =>
+  ({
+    name: "GetBusinessPlanItem",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.GetBusinessPlanItem",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: GetBusinessPlanItemRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: GetBusinessPlanItemRequest,
+    output: GetBusinessPlanItemResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const getBusinessPlanItemSchemaOperation = () =>
+  ({
+    name: "GetBusinessPlanItemSchema",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.GetBusinessPlanItemSchema",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: GetBusinessPlanItemSchemaRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: GetBusinessPlanItemSchemaRequest,
+    output: GetBusinessPlanItemSchemaResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const getBusinessPlanSettingsOperation = () =>
+  ({
+    name: "GetBusinessPlanSettings",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.GetBusinessPlanSettings",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: GetBusinessPlanSettingsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: GetBusinessPlanSettingsRequest,
+    output: GetBusinessPlanSettingsResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const getBusinessPlanSubmissionTaskOperation = () =>
+  ({
+    name: "GetBusinessPlanSubmissionTask",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.GetBusinessPlanSubmissionTask",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: GetBusinessPlanSubmissionTaskRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: GetBusinessPlanSubmissionTaskRequest,
+    output: GetBusinessPlanSubmissionTaskResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
@@ -470,14 +937,14 @@ const getConnectionOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetConnectionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetConnectionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetConnectionRequest,
-    output: Schemas_GetConnectionResponse,
+    input: GetConnectionRequest,
+    output: GetConnectionResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
@@ -497,14 +964,14 @@ const getConnectionInvitationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetConnectionInvitationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetConnectionInvitationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetConnectionInvitationRequest,
-    output: Schemas_GetConnectionInvitationResponse,
+    input: GetConnectionInvitationRequest,
+    output: GetConnectionInvitationResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
@@ -524,14 +991,14 @@ const getConnectionPreferencesOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetConnectionPreferencesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetConnectionPreferencesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetConnectionPreferencesRequest,
-    output: Schemas_GetConnectionPreferencesResponse,
+    input: GetConnectionPreferencesRequest,
+    output: GetConnectionPreferencesResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
@@ -550,14 +1017,14 @@ const getPartnerOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetPartnerRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetPartnerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetPartnerRequest,
-    output: Schemas_GetPartnerResponse,
+    input: GetPartnerRequest,
+    output: GetPartnerResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
@@ -577,14 +1044,14 @@ const getProfileUpdateTaskOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetProfileUpdateTaskRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetProfileUpdateTaskRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetProfileUpdateTaskRequest,
-    output: Schemas_GetProfileUpdateTaskResponse,
+    input: GetProfileUpdateTaskRequest,
+    output: GetProfileUpdateTaskResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
@@ -604,14 +1071,14 @@ const getProfileVisibilityOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetProfileVisibilityRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetProfileVisibilityRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetProfileVisibilityRequest,
-    output: Schemas_GetProfileVisibilityResponse,
+    input: GetProfileVisibilityRequest,
+    output: GetProfileVisibilityResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
@@ -632,14 +1099,14 @@ const getQualificationsAssociationDetailsOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetQualificationsAssociationDetailsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetQualificationsAssociationDetailsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetQualificationsAssociationDetailsRequest,
-    output: Schemas_GetQualificationsAssociationDetailsResponse,
+    input: GetQualificationsAssociationDetailsRequest,
+    output: GetQualificationsAssociationDetailsResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
@@ -659,14 +1126,14 @@ const getQualificationsAssociationTaskOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetQualificationsAssociationTaskRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetQualificationsAssociationTaskRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetQualificationsAssociationTaskRequest,
-    output: Schemas_GetQualificationsAssociationTaskResponse,
+    input: GetQualificationsAssociationTaskRequest,
+    output: GetQualificationsAssociationTaskResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
@@ -687,14 +1154,14 @@ const getQualificationsDisassociationTaskOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetQualificationsDisassociationTaskRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetQualificationsDisassociationTaskRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetQualificationsDisassociationTaskRequest,
-    output: Schemas_GetQualificationsDisassociationTaskResponse,
+    input: GetQualificationsDisassociationTaskRequest,
+    output: GetQualificationsDisassociationTaskResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
@@ -714,18 +1181,233 @@ const getVerificationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetVerificationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetVerificationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetVerificationRequest,
-    output: Schemas_GetVerificationResponse,
+    input: GetVerificationRequest,
+    output: GetVerificationResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
       partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const listBusinessPlanAssociationsOperation = () =>
+  ({
+    name: "ListBusinessPlanAssociations",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.ListBusinessPlanAssociations",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListBusinessPlanAssociationsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: ListBusinessPlanAssociationsRequest,
+    output: ListBusinessPlanAssociationsResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const listBusinessPlanAttachmentImportTasksOperation = () =>
+  ({
+    name: "ListBusinessPlanAttachmentImportTasks",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "PartnerCentralAccount.ListBusinessPlanAttachmentImportTasks",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListBusinessPlanAttachmentImportTasksRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: ListBusinessPlanAttachmentImportTasksRequest,
+    output: ListBusinessPlanAttachmentImportTasksResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const listBusinessPlanAttachmentsOperation = () =>
+  ({
+    name: "ListBusinessPlanAttachments",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.ListBusinessPlanAttachments",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListBusinessPlanAttachmentsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: ListBusinessPlanAttachmentsRequest,
+    output: ListBusinessPlanAttachmentsResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const listBusinessPlanHistoryOperation = () =>
+  ({
+    name: "ListBusinessPlanHistory",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.ListBusinessPlanHistory",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListBusinessPlanHistoryRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: ListBusinessPlanHistoryRequest,
+    output: ListBusinessPlanHistoryResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const listBusinessPlanItemsOperation = () =>
+  ({
+    name: "ListBusinessPlanItems",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.ListBusinessPlanItems",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListBusinessPlanItemsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: ListBusinessPlanItemsRequest,
+    output: ListBusinessPlanItemsResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const listBusinessPlanSubmissionTasksOperation = () =>
+  ({
+    name: "ListBusinessPlanSubmissionTasks",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.ListBusinessPlanSubmissionTasks",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListBusinessPlanSubmissionTasksRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: ListBusinessPlanSubmissionTasksRequest,
+    output: ListBusinessPlanSubmissionTasksResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const listBusinessPlansOperation = () =>
+  ({
+    name: "ListBusinessPlans",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.ListBusinessPlans",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListBusinessPlansRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: ListBusinessPlansRequest,
+    output: ListBusinessPlansResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
       partnerCentralAccountErrorThrottlingException,
       partnerCentralAccountErrorInternalServerException,
     ],
@@ -745,14 +1427,14 @@ const listConnectionInvitationsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListConnectionInvitationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListConnectionInvitationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListConnectionInvitationsRequest,
-    output: Schemas_ListConnectionInvitationsResponse,
+    input: ListConnectionInvitationsRequest,
+    output: ListConnectionInvitationsResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
@@ -775,14 +1457,14 @@ const listConnectionsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListConnectionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListConnectionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListConnectionsRequest,
-    output: Schemas_ListConnectionsResponse,
+    input: ListConnectionsRequest,
+    output: ListConnectionsResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
@@ -805,14 +1487,14 @@ const listPartnersOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListPartnersRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListPartnersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListPartnersRequest,
-    output: Schemas_ListPartnersResponse,
+    input: ListPartnersRequest,
+    output: ListPartnersResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
@@ -831,14 +1513,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
@@ -858,18 +1540,46 @@ const putAllianceLeadContactOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_PutAllianceLeadContactRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: PutAllianceLeadContactRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_PutAllianceLeadContactRequest,
-    output: Schemas_PutAllianceLeadContactResponse,
+    input: PutAllianceLeadContactRequest,
+    output: PutAllianceLeadContactResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
       partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const putBusinessPlanSettingsOperation = () =>
+  ({
+    name: "PutBusinessPlanSettings",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.PutBusinessPlanSettings",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: PutBusinessPlanSettingsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: PutBusinessPlanSettingsRequest,
+    output: PutBusinessPlanSettingsResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorConflictException,
       partnerCentralAccountErrorThrottlingException,
       partnerCentralAccountErrorInternalServerException,
     ],
@@ -885,14 +1595,14 @@ const putProfileVisibilityOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_PutProfileVisibilityRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: PutProfileVisibilityRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_PutProfileVisibilityRequest,
-    output: Schemas_PutProfileVisibilityResponse,
+    input: PutProfileVisibilityRequest,
+    output: PutProfileVisibilityResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorServiceQuotaExceededException,
@@ -914,14 +1624,14 @@ const rejectConnectionInvitationOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_RejectConnectionInvitationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RejectConnectionInvitationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_RejectConnectionInvitationRequest,
-    output: Schemas_RejectConnectionInvitationResponse,
+    input: RejectConnectionInvitationRequest,
+    output: RejectConnectionInvitationResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
@@ -942,18 +1652,78 @@ const sendEmailVerificationCodeOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_SendEmailVerificationCodeRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: SendEmailVerificationCodeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_SendEmailVerificationCodeRequest,
+    input: SendEmailVerificationCodeRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorServiceQuotaExceededException,
       partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const startBusinessPlanAttachmentImportTaskOperation = () =>
+  ({
+    name: "StartBusinessPlanAttachmentImportTask",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "PartnerCentralAccount.StartBusinessPlanAttachmentImportTask",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: StartBusinessPlanAttachmentImportTaskRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: StartBusinessPlanAttachmentImportTaskRequest,
+    output: StartBusinessPlanAttachmentImportTaskResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorServiceQuotaExceededException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorConflictException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const startBusinessPlanSubmissionTaskOperation = () =>
+  ({
+    name: "StartBusinessPlanSubmissionTask",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.StartBusinessPlanSubmissionTask",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    idempotencyTokens: ["ClientToken"],
+    requestFields: {
+      payload: StartBusinessPlanSubmissionTaskRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: StartBusinessPlanSubmissionTaskRequest,
+    output: StartBusinessPlanSubmissionTaskResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorConflictException,
       partnerCentralAccountErrorThrottlingException,
       partnerCentralAccountErrorInternalServerException,
     ],
@@ -970,14 +1740,14 @@ const startProfileUpdateTaskOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_StartProfileUpdateTaskRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartProfileUpdateTaskRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_StartProfileUpdateTaskRequest,
-    output: Schemas_StartProfileUpdateTaskResponse,
+    input: StartProfileUpdateTaskRequest,
+    output: StartProfileUpdateTaskResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorServiceQuotaExceededException,
@@ -1001,14 +1771,14 @@ const startQualificationsAssociationTaskOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_StartQualificationsAssociationTaskRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartQualificationsAssociationTaskRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_StartQualificationsAssociationTaskRequest,
-    output: Schemas_StartQualificationsAssociationTaskResponse,
+    input: StartQualificationsAssociationTaskRequest,
+    output: StartQualificationsAssociationTaskResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
@@ -1031,14 +1801,14 @@ const startQualificationsDisassociationTaskOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_StartQualificationsDisassociationTaskRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartQualificationsDisassociationTaskRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_StartQualificationsDisassociationTaskRequest,
-    output: Schemas_StartQualificationsDisassociationTaskResponse,
+    input: StartQualificationsDisassociationTaskRequest,
+    output: StartQualificationsDisassociationTaskResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
@@ -1060,14 +1830,14 @@ const startVerificationOperation = () =>
     },
     idempotencyTokens: ["ClientToken"],
     requestFields: {
-      payload: Schemas_StartVerificationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartVerificationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_StartVerificationRequest,
-    output: Schemas_StartVerificationResponse,
+    input: StartVerificationRequest,
+    output: StartVerificationResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorServiceQuotaExceededException,
@@ -1088,13 +1858,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       partnerCentralAccountErrorValidationException,
@@ -1116,14 +1886,70 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorConflictException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const updateBusinessPlanOperation = () =>
+  ({
+    name: "UpdateBusinessPlan",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.UpdateBusinessPlan",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: UpdateBusinessPlanRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: UpdateBusinessPlanRequest,
+    output: UpdateBusinessPlanResponse,
+    errors: [
+      partnerCentralAccountErrorValidationException,
+      partnerCentralAccountErrorAccessDeniedException,
+      partnerCentralAccountErrorResourceNotFoundException,
+      partnerCentralAccountErrorConflictException,
+      partnerCentralAccountErrorThrottlingException,
+      partnerCentralAccountErrorInternalServerException,
+    ],
+  }) as const;
+
+const updateBusinessPlanItemOperation = () =>
+  ({
+    name: "UpdateBusinessPlanItem",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "PartnerCentralAccount.UpdateBusinessPlanItem",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: UpdateBusinessPlanItemRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: UpdateBusinessPlanItemRequest,
+    output: UpdateBusinessPlanItemResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
@@ -1144,14 +1970,14 @@ const updateConnectionPreferencesOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateConnectionPreferencesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateConnectionPreferencesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateConnectionPreferencesRequest,
-    output: Schemas_UpdateConnectionPreferencesResponse,
+    input: UpdateConnectionPreferencesRequest,
+    output: UpdateConnectionPreferencesResponse,
     errors: [
       partnerCentralAccountErrorValidationException,
       partnerCentralAccountErrorAccessDeniedException,
@@ -1163,7 +1989,7 @@ const updateConnectionPreferencesOperation = () =>
 
 /** Accepts a connection invitation from another partner, establishing a formal partnership connection between the two parties. */
 export const makeAcceptConnectionInvitation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       acceptConnectionInvitationOperation(),
     ),
@@ -1171,15 +1997,39 @@ export const makeAcceptConnectionInvitation = () =>
 
 /** Associates an email domain with AWS training and certification for the partner account, enabling automatic verification of employee certifications. Success means AWS accepted the request. */
 export const makeAssociateAwsTrainingCertificationEmailDomain = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       associateAwsTrainingCertificationEmailDomainOperation(),
     ),
   );
 
+/** Links an item in a business plan to an opportunity or a campaign in AWS Partner Central. If the link already exists, the request succeeds without changing anything. You can link items in a plan of any status, and each item can have up to 20 associations. Success means AWS accepted the request. */
+export const makeAssociateBusinessPlan = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      associateBusinessPlanOperation(),
+    ),
+  );
+
+/** Cancels a business plan in DRAFT, IN_REVIEW, or ACTIVE status and returns the canceled plan. You can't undo this action. Canceling an IN_REVIEW plan also cancels its open submission task. */
+export const makeCancelBusinessPlan = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      cancelBusinessPlanOperation(),
+    ),
+  );
+
+/** Cancels the open submission task of a business plan, which withdraws the plan from review. The task status changes to CANCELED, and the plan returns from IN_REVIEW to DRAFT status. You can cancel only the plan's most recent submission task, and only while its status is IN_PROGRESS. */
+export const makeCancelBusinessPlanSubmissionTask = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      cancelBusinessPlanSubmissionTaskOperation(),
+    ),
+  );
+
 /** Cancels an existing connection between partners, terminating the partnership relationship. */
 export const makeCancelConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       cancelConnectionOperation(),
     ),
@@ -1187,7 +2037,7 @@ export const makeCancelConnection = () =>
 
 /** Cancels a pending connection invitation before it has been accepted or rejected. */
 export const makeCancelConnectionInvitation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       cancelConnectionInvitationOperation(),
     ),
@@ -1195,15 +2045,31 @@ export const makeCancelConnectionInvitation = () =>
 
 /** Cancels an in-progress profile update task, stopping any pending changes to the partner profile. */
 export const makeCancelProfileUpdateTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       cancelProfileUpdateTaskOperation(),
     ),
   );
 
+/** Creates a business plan in DRAFT status. The UTC calendar year of EndedAt is the plan year, and it must be the current year or the next year. Plan names must be unique in your account for each catalog. If you don't provide an AnalysisDocument, the plan starts with a narrative template. */
+export const makeCreateBusinessPlan = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      createBusinessPlanOperation(),
+    ),
+  );
+
+/** Creates an item in a business plan. An item is a goal, key performance indicator (KPI), initiative, or activity. The plan must be in DRAFT or ACTIVE status. */
+export const makeCreateBusinessPlanItem = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      createBusinessPlanItemOperation(),
+    ),
+  );
+
 /** Creates a new connection invitation to establish a partnership with another organization. */
 export const makeCreateConnectionInvitation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       createConnectionInvitationOperation(),
     ),
@@ -1211,35 +2077,113 @@ export const makeCreateConnectionInvitation = () =>
 
 /** Creates a new partner account in the AWS Partner Network with the specified details and configuration. */
 export const makeCreatePartner = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(createPartnerOperation()),
+  );
+
+/** Deletes an attachment from a business plan and returns the details of the deleted attachment. The plan must be in DRAFT or ACTIVE status. You can't delete an attachment while an attachment import task for it is in progress. */
+export const makeDeleteBusinessPlanAttachment = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      deleteBusinessPlanAttachmentOperation(),
+    ),
+  );
+
+/** Permanently deletes an item from a business plan. The plan must be in DRAFT status. Success means AWS accepted the request. */
+export const makeDeleteBusinessPlanItem = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      deleteBusinessPlanItemOperation(),
+    ),
   );
 
 /** Removes the association between an email domain and AWS training and certification for the partner account. Success means AWS accepted the request. */
 export const makeDisassociateAwsTrainingCertificationEmailDomain = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       disassociateAwsTrainingCertificationEmailDomainOperation(),
     ),
   );
 
+/** Removes the link between an item in a business plan and an opportunity or a campaign. If the link doesn't exist, the request succeeds without changing anything. Success means AWS accepted the request. */
+export const makeDisassociateBusinessPlan = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      disassociateBusinessPlanOperation(),
+    ),
+  );
+
 /** Retrieves the alliance lead contact information for a partner account. */
 export const makeGetAllianceLeadContact = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       getAllianceLeadContactOperation(),
     ),
   );
 
+/** Returns the details of a business plan. To get the plan's items, attachments, and change history, call ListBusinessPlanItems, ListBusinessPlanAttachments, and ListBusinessPlanHistory. */
+export const makeGetBusinessPlan = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(getBusinessPlanOperation()),
+  );
+
+/** Returns the details of an attachment in a business plan and a presigned URL that you can use to download the file. You can get an attachment only after its attachment import task succeeds. */
+export const makeGetBusinessPlanAttachment = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      getBusinessPlanAttachmentOperation(),
+    ),
+  );
+
+/** Returns the details of an attachment import task. If the task status is FAILED, ErrorDetailList describes why the file wasn't attached. */
+export const makeGetBusinessPlanAttachmentImportTask = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      getBusinessPlanAttachmentImportTaskOperation(),
+    ),
+  );
+
+/** Returns the details of an item in a business plan, including its Detail. You can get the items of a plan in any status. */
+export const makeGetBusinessPlanItem = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      getBusinessPlanItemOperation(),
+    ),
+  );
+
+/** Returns the JSON Schema (draft-07) that the items of a business plan must follow. Use the schema to build the Detail of each item. A plan keeps the schema that it was created with. */
+export const makeGetBusinessPlanItemSchema = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      getBusinessPlanItemSchemaOperation(),
+    ),
+  );
+
+/** Returns your business plan settings for a catalog, including whether you allow AWS to make changes to your business plans. If you have never turned on AWS engagement in the catalog, AllowAwsEngagement is DISABLED. */
+export const makeGetBusinessPlanSettings = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      getBusinessPlanSettingsOperation(),
+    ),
+  );
+
+/** Returns the details of a submission task. When AWS approves the plan, the task status is SUCCEEDED and the plan status is ACTIVE. When AWS asks for changes, the task status is FAILED, ErrorDetailList contains the reason REWORK_NEEDED, and the plan returns to DRAFT status. */
+export const makeGetBusinessPlanSubmissionTask = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      getBusinessPlanSubmissionTaskOperation(),
+    ),
+  );
+
 /** Retrieves detailed information about a specific connection between partners. */
 export const makeGetConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(getConnectionOperation()),
   );
 
 /** Retrieves detailed information about a specific connection invitation. */
 export const makeGetConnectionInvitation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       getConnectionInvitationOperation(),
     ),
@@ -1247,7 +2191,7 @@ export const makeGetConnectionInvitation = () =>
 
 /** Retrieves the connection preferences for a partner account, including access settings and exclusions. */
 export const makeGetConnectionPreferences = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       getConnectionPreferencesOperation(),
     ),
@@ -1255,13 +2199,13 @@ export const makeGetConnectionPreferences = () =>
 
 /** Retrieves detailed information about a specific partner account. */
 export const makeGetPartner = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(getPartnerOperation()),
   );
 
 /** Retrieves information about a specific profile update task. */
 export const makeGetProfileUpdateTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       getProfileUpdateTaskOperation(),
     ),
@@ -1269,7 +2213,7 @@ export const makeGetProfileUpdateTask = () =>
 
 /** Retrieves the visibility settings for a partner profile, determining who can see the profile information. */
 export const makeGetProfileVisibility = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       getProfileVisibilityOperation(),
     ),
@@ -1277,7 +2221,7 @@ export const makeGetProfileVisibility = () =>
 
 /** Returns your current qualifications association status, the primary partner, and the full list of partners associated under the primary partner. */
 export const makeGetQualificationsAssociationDetails = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       getQualificationsAssociationDetailsOperation(),
     ),
@@ -1285,7 +2229,7 @@ export const makeGetQualificationsAssociationDetails = () =>
 
 /** Retrieves the status and details of the most recent qualifications association task for your partner account. Use this operation to poll the progress of an association task initiated by StartQualificationsAssociationTask. */
 export const makeGetQualificationsAssociationTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       getQualificationsAssociationTaskOperation(),
     ),
@@ -1293,7 +2237,7 @@ export const makeGetQualificationsAssociationTask = () =>
 
 /** Retrieves the status and details of the most recent qualifications disassociation task for your partner account. Use this operation to poll the progress of a disassociation task initiated by StartQualificationsDisassociationTask. */
 export const makeGetQualificationsDisassociationTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       getQualificationsDisassociationTaskOperation(),
     ),
@@ -1301,13 +2245,69 @@ export const makeGetQualificationsDisassociationTask = () =>
 
 /** Retrieves the current status and details of a verification process for a partner account. This operation allows partners to check the progress and results of business or registrant verification processes. */
 export const makeGetVerification = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(getVerificationOperation()),
+  );
+
+/** Lists the associations between your business plan items and opportunities or campaigns, newest first. To narrow the results, filter by plan, by associated resource, or by both. Without filters, the operation lists the associations of all your plans in the catalog. If the response includes NextToken, call the operation again with that token to get the next page. This call returns one page. Use listBusinessPlanAssociationsPages to read subsequent pages. */
+export const makeListBusinessPlanAssociations = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      listBusinessPlanAssociationsOperation(),
+    ),
+  );
+
+/** Lists the attachment import tasks of a business plan, newest first. If the response includes NextToken, call the operation again with that token to get the next page. This call returns one page. Use listBusinessPlanAttachmentImportTasksPages to read subsequent pages. */
+export const makeListBusinessPlanAttachmentImportTasks = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      listBusinessPlanAttachmentImportTasksOperation(),
+    ),
+  );
+
+/** Lists the attachments of a business plan in file name order. The list includes only attachments whose import task succeeded. This call returns one page. Use listBusinessPlanAttachmentsPages to read subsequent pages. */
+export const makeListBusinessPlanAttachments = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      listBusinessPlanAttachmentsOperation(),
+    ),
+  );
+
+/** Lists the change history of a business plan and its items, newest first. Each entry lists the attributes that one change modified, and whether you or AWS made the change. If the response includes NextToken, call the operation again with that token to get the next page. This call returns one page. Use listBusinessPlanHistoryPages to read subsequent pages. */
+export const makeListBusinessPlanHistory = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      listBusinessPlanHistoryOperation(),
+    ),
+  );
+
+/** Lists business plan items, most recently updated first. To list the items of one plan, provide PlanIdentifier. If you don't, the operation lists the items of all your plans in the catalog. If the response includes NextToken, call the operation again with that token to get the next page. This call returns one page. Use listBusinessPlanItemsPages to read subsequent pages. */
+export const makeListBusinessPlanItems = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      listBusinessPlanItemsOperation(),
+    ),
+  );
+
+/** Lists the submission tasks of a business plan, newest first. The list includes every time that the plan was submitted for review. If the response includes NextToken, call the operation again with that token to get the next page. This call returns one page. Use listBusinessPlanSubmissionTasksPages to read subsequent pages. */
+export const makeListBusinessPlanSubmissionTasks = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      listBusinessPlanSubmissionTasksOperation(),
+    ),
+  );
+
+/** Lists your business plans in a catalog, most recently updated first. You can filter the results by status, name, location, and end date. If the response includes NextToken, call the operation again with that token to get the next page. This call returns one page. Use listBusinessPlansPages to read subsequent pages. */
+export const makeListBusinessPlans = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      listBusinessPlansOperation(),
+    ),
   );
 
 /** Lists connection invitations for the partner account, with optional filtering by status, type, and other criteria. This call returns one page. Use listConnectionInvitationsPages to read subsequent pages. */
 export const makeListConnectionInvitations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       listConnectionInvitationsOperation(),
     ),
@@ -1315,19 +2315,19 @@ export const makeListConnectionInvitations = () =>
 
 /** Lists active connections for the partner account, with optional filtering by connection type and participant. This call returns one page. Use listConnectionsPages to read subsequent pages. */
 export const makeListConnections = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(listConnectionsOperation()),
   );
 
 /** Lists partner accounts in the catalog, providing a summary view of all partners. This call returns one page. Use listPartnersPages to read subsequent pages. */
 export const makeListPartners = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(listPartnersOperation()),
   );
 
 /** Lists all tags associated with a specific AWS Partner Central Account resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       listTagsForResourceOperation(),
     ),
@@ -1335,15 +2335,23 @@ export const makeListTagsForResource = () =>
 
 /** Creates or updates the alliance lead contact information for a partner account. */
 export const makePutAllianceLeadContact = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       putAllianceLeadContactOperation(),
     ),
   );
 
+/** Updates your business plan settings for a catalog. To allow AWS to make changes to your business plans in the catalog, set AllowAwsEngagement to ENABLED. To stop allowing changes, set it to DISABLED. The setting doesn't affect AWS access to view your plans. */
+export const makePutBusinessPlanSettings = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      putBusinessPlanSettingsOperation(),
+    ),
+  );
+
 /** Sets the visibility level for a partner profile, controlling who can view the profile information. */
 export const makePutProfileVisibility = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       putProfileVisibilityOperation(),
     ),
@@ -1351,7 +2359,7 @@ export const makePutProfileVisibility = () =>
 
 /** Rejects a connection invitation from another partner, declining the partnership request. */
 export const makeRejectConnectionInvitation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       rejectConnectionInvitationOperation(),
     ),
@@ -1359,15 +2367,31 @@ export const makeRejectConnectionInvitation = () =>
 
 /** Sends an email verification code to the specified email address for account verification purposes. Success means AWS accepted the request. */
 export const makeSendEmailVerificationCode = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       sendEmailVerificationCodeOperation(),
     ),
   );
 
+/** Starts a task that attaches a file to a business plan. In FileUrl, provide an HTTPS URL for the file. The plan must be in DRAFT or ACTIVE status. */
+export const makeStartBusinessPlanAttachmentImportTask = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      startBusinessPlanAttachmentImportTaskOperation(),
+    ),
+  );
+
+/** Submits a business plan in DRAFT status for AWS review. The plan status changes to IN_REVIEW, and the task status is IN_PROGRESS. To get the result of the review, call GetBusinessPlanSubmissionTask. */
+export const makeStartBusinessPlanSubmissionTask = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      startBusinessPlanSubmissionTaskOperation(),
+    ),
+  );
+
 /** Initiates a profile update task to modify partner profile information asynchronously. */
 export const makeStartProfileUpdateTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       startProfileUpdateTaskOperation(),
     ),
@@ -1375,7 +2399,7 @@ export const makeStartProfileUpdateTask = () =>
 
 /** Initiates an asynchronous task to associate your partner qualifications with a primary account. You must be a subsidiary of the primary account with an active subsidiary connection. Use GetQualificationsAssociationTask to monitor task progress. */
 export const makeStartQualificationsAssociationTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       startQualificationsAssociationTaskOperation(),
     ),
@@ -1383,7 +2407,7 @@ export const makeStartQualificationsAssociationTask = () =>
 
 /** Initiates an asynchronous task to disassociate your partner qualifications from a primary account. You must currently be associated and cannot disassociate if you are the primary partner. Use GetQualificationsDisassociationTask to monitor task progress. */
 export const makeStartQualificationsDisassociationTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       startQualificationsDisassociationTaskOperation(),
     ),
@@ -1391,7 +2415,7 @@ export const makeStartQualificationsDisassociationTask = () =>
 
 /** Initiates a new verification process for a partner account. This operation begins the verification workflow for either business registration or individual registrant identity verification as required by AWS Partner Central. */
 export const makeStartVerification = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       startVerificationOperation(),
     ),
@@ -1399,32 +2423,61 @@ export const makeStartVerification = () =>
 
 /** Adds or updates tags for a specified AWS Partner Central Account resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(tagResourceOperation()),
   );
 
 /** Removes specified tags from an AWS Partner Central Account resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(untagResourceOperation()),
+  );
+
+/** Updates a business plan and returns the updated plan. Only the fields that you provide change. The plan must be in DRAFT or ACTIVE status. If you change EndedAt, the new end date must be in the same UTC calendar year as the current one. */
+export const makeUpdateBusinessPlan = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      updateBusinessPlanOperation(),
+    ),
+  );
+
+/** Updates an item in a business plan and returns the updated item. Only the fields that you provide change. ContributesToItemIds and Keywords are exceptions: a list that you provide replaces the current list. The plan must be in DRAFT or ACTIVE status, and you can't change the item's Type. */
+export const makeUpdateBusinessPlanItem = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(partnerCentralAccountService)(
+      updateBusinessPlanItemOperation(),
+    ),
   );
 
 /** Updates the connection preferences for a partner account, modifying access settings and exclusions. */
 export const makeUpdateConnectionPreferences = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(partnerCentralAccountService)(
       updateConnectionPreferencesOperation(),
     ),
   );
 
 /** The makePartnerCentralAccountClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makePartnerCentralAccountClient = /* @__PURE__ */ FxEffect_map(
+export const makePartnerCentralAccountClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(partnerCentralAccountService);
     const bindOperationPages = aws.bindOperationPages(
       partnerCentralAccountService,
     );
+    const listBusinessPlanAssociationsOperationDefinition =
+      listBusinessPlanAssociationsOperation();
+    const listBusinessPlanAttachmentImportTasksOperationDefinition =
+      listBusinessPlanAttachmentImportTasksOperation();
+    const listBusinessPlanAttachmentsOperationDefinition =
+      listBusinessPlanAttachmentsOperation();
+    const listBusinessPlanHistoryOperationDefinition =
+      listBusinessPlanHistoryOperation();
+    const listBusinessPlanItemsOperationDefinition =
+      listBusinessPlanItemsOperation();
+    const listBusinessPlanSubmissionTasksOperationDefinition =
+      listBusinessPlanSubmissionTasksOperation();
+    const listBusinessPlansOperationDefinition = listBusinessPlansOperation();
     const listConnectionInvitationsOperationDefinition =
       listConnectionInvitationsOperation();
     const listConnectionsOperationDefinition = listConnectionsOperation();
@@ -1438,6 +2491,14 @@ export const makePartnerCentralAccountClient = /* @__PURE__ */ FxEffect_map(
       associateAwsTrainingCertificationEmailDomain: bindOperation(
         associateAwsTrainingCertificationEmailDomainOperation(),
       ),
+      /** Links an item in a business plan to an opportunity or a campaign in AWS Partner Central. If the link already exists, the request succeeds without changing anything. You can link items in a plan of any status, and each item can have up to 20 associations. Success means AWS accepted the request. */
+      associateBusinessPlan: bindOperation(associateBusinessPlanOperation()),
+      /** Cancels a business plan in DRAFT, IN_REVIEW, or ACTIVE status and returns the canceled plan. You can't undo this action. Canceling an IN_REVIEW plan also cancels its open submission task. */
+      cancelBusinessPlan: bindOperation(cancelBusinessPlanOperation()),
+      /** Cancels the open submission task of a business plan, which withdraws the plan from review. The task status changes to CANCELED, and the plan returns from IN_REVIEW to DRAFT status. You can cancel only the plan's most recent submission task, and only while its status is IN_PROGRESS. */
+      cancelBusinessPlanSubmissionTask: bindOperation(
+        cancelBusinessPlanSubmissionTaskOperation(),
+      ),
       /** Cancels an existing connection between partners, terminating the partnership relationship. */
       cancelConnection: bindOperation(cancelConnectionOperation()),
       /** Cancels a pending connection invitation before it has been accepted or rejected. */
@@ -1448,18 +2509,56 @@ export const makePartnerCentralAccountClient = /* @__PURE__ */ FxEffect_map(
       cancelProfileUpdateTask: bindOperation(
         cancelProfileUpdateTaskOperation(),
       ),
+      /** Creates a business plan in DRAFT status. The UTC calendar year of EndedAt is the plan year, and it must be the current year or the next year. Plan names must be unique in your account for each catalog. If you don't provide an AnalysisDocument, the plan starts with a narrative template. */
+      createBusinessPlan: bindOperation(createBusinessPlanOperation()),
+      /** Creates an item in a business plan. An item is a goal, key performance indicator (KPI), initiative, or activity. The plan must be in DRAFT or ACTIVE status. */
+      createBusinessPlanItem: bindOperation(createBusinessPlanItemOperation()),
       /** Creates a new connection invitation to establish a partnership with another organization. */
       createConnectionInvitation: bindOperation(
         createConnectionInvitationOperation(),
       ),
       /** Creates a new partner account in the AWS Partner Network with the specified details and configuration. */
       createPartner: bindOperation(createPartnerOperation()),
+      /** Deletes an attachment from a business plan and returns the details of the deleted attachment. The plan must be in DRAFT or ACTIVE status. You can't delete an attachment while an attachment import task for it is in progress. */
+      deleteBusinessPlanAttachment: bindOperation(
+        deleteBusinessPlanAttachmentOperation(),
+      ),
+      /** Permanently deletes an item from a business plan. The plan must be in DRAFT status. Success means AWS accepted the request. */
+      deleteBusinessPlanItem: bindOperation(deleteBusinessPlanItemOperation()),
       /** Removes the association between an email domain and AWS training and certification for the partner account. Success means AWS accepted the request. */
       disassociateAwsTrainingCertificationEmailDomain: bindOperation(
         disassociateAwsTrainingCertificationEmailDomainOperation(),
       ),
+      /** Removes the link between an item in a business plan and an opportunity or a campaign. If the link doesn't exist, the request succeeds without changing anything. Success means AWS accepted the request. */
+      disassociateBusinessPlan: bindOperation(
+        disassociateBusinessPlanOperation(),
+      ),
       /** Retrieves the alliance lead contact information for a partner account. */
       getAllianceLeadContact: bindOperation(getAllianceLeadContactOperation()),
+      /** Returns the details of a business plan. To get the plan's items, attachments, and change history, call ListBusinessPlanItems, ListBusinessPlanAttachments, and ListBusinessPlanHistory. */
+      getBusinessPlan: bindOperation(getBusinessPlanOperation()),
+      /** Returns the details of an attachment in a business plan and a presigned URL that you can use to download the file. You can get an attachment only after its attachment import task succeeds. */
+      getBusinessPlanAttachment: bindOperation(
+        getBusinessPlanAttachmentOperation(),
+      ),
+      /** Returns the details of an attachment import task. If the task status is FAILED, ErrorDetailList describes why the file wasn't attached. */
+      getBusinessPlanAttachmentImportTask: bindOperation(
+        getBusinessPlanAttachmentImportTaskOperation(),
+      ),
+      /** Returns the details of an item in a business plan, including its Detail. You can get the items of a plan in any status. */
+      getBusinessPlanItem: bindOperation(getBusinessPlanItemOperation()),
+      /** Returns the JSON Schema (draft-07) that the items of a business plan must follow. Use the schema to build the Detail of each item. A plan keeps the schema that it was created with. */
+      getBusinessPlanItemSchema: bindOperation(
+        getBusinessPlanItemSchemaOperation(),
+      ),
+      /** Returns your business plan settings for a catalog, including whether you allow AWS to make changes to your business plans. If you have never turned on AWS engagement in the catalog, AllowAwsEngagement is DISABLED. */
+      getBusinessPlanSettings: bindOperation(
+        getBusinessPlanSettingsOperation(),
+      ),
+      /** Returns the details of a submission task. When AWS approves the plan, the task status is SUCCEEDED and the plan status is ACTIVE. When AWS asks for changes, the task status is FAILED, ErrorDetailList contains the reason REWORK_NEEDED, and the plan returns to DRAFT status. */
+      getBusinessPlanSubmissionTask: bindOperation(
+        getBusinessPlanSubmissionTaskOperation(),
+      ),
       /** Retrieves detailed information about a specific connection between partners. */
       getConnection: bindOperation(getConnectionOperation()),
       /** Retrieves detailed information about a specific connection invitation. */
@@ -1490,6 +2589,32 @@ export const makePartnerCentralAccountClient = /* @__PURE__ */ FxEffect_map(
       ),
       /** Retrieves the current status and details of a verification process for a partner account. This operation allows partners to check the progress and results of business or registrant verification processes. */
       getVerification: bindOperation(getVerificationOperation()),
+      /** Lists the associations between your business plan items and opportunities or campaigns, newest first. To narrow the results, filter by plan, by associated resource, or by both. Without filters, the operation lists the associations of all your plans in the catalog. If the response includes NextToken, call the operation again with that token to get the next page. This call returns one page. Use listBusinessPlanAssociationsPages to read subsequent pages. */
+      listBusinessPlanAssociations: bindOperation(
+        listBusinessPlanAssociationsOperationDefinition,
+      ),
+      /** Lists the attachment import tasks of a business plan, newest first. If the response includes NextToken, call the operation again with that token to get the next page. This call returns one page. Use listBusinessPlanAttachmentImportTasksPages to read subsequent pages. */
+      listBusinessPlanAttachmentImportTasks: bindOperation(
+        listBusinessPlanAttachmentImportTasksOperationDefinition,
+      ),
+      /** Lists the attachments of a business plan in file name order. The list includes only attachments whose import task succeeded. This call returns one page. Use listBusinessPlanAttachmentsPages to read subsequent pages. */
+      listBusinessPlanAttachments: bindOperation(
+        listBusinessPlanAttachmentsOperationDefinition,
+      ),
+      /** Lists the change history of a business plan and its items, newest first. Each entry lists the attributes that one change modified, and whether you or AWS made the change. If the response includes NextToken, call the operation again with that token to get the next page. This call returns one page. Use listBusinessPlanHistoryPages to read subsequent pages. */
+      listBusinessPlanHistory: bindOperation(
+        listBusinessPlanHistoryOperationDefinition,
+      ),
+      /** Lists business plan items, most recently updated first. To list the items of one plan, provide PlanIdentifier. If you don't, the operation lists the items of all your plans in the catalog. If the response includes NextToken, call the operation again with that token to get the next page. This call returns one page. Use listBusinessPlanItemsPages to read subsequent pages. */
+      listBusinessPlanItems: bindOperation(
+        listBusinessPlanItemsOperationDefinition,
+      ),
+      /** Lists the submission tasks of a business plan, newest first. The list includes every time that the plan was submitted for review. If the response includes NextToken, call the operation again with that token to get the next page. This call returns one page. Use listBusinessPlanSubmissionTasksPages to read subsequent pages. */
+      listBusinessPlanSubmissionTasks: bindOperation(
+        listBusinessPlanSubmissionTasksOperationDefinition,
+      ),
+      /** Lists your business plans in a catalog, most recently updated first. You can filter the results by status, name, location, and end date. If the response includes NextToken, call the operation again with that token to get the next page. This call returns one page. Use listBusinessPlansPages to read subsequent pages. */
+      listBusinessPlans: bindOperation(listBusinessPlansOperationDefinition),
       /** Lists connection invitations for the partner account, with optional filtering by status, type, and other criteria. This call returns one page. Use listConnectionInvitationsPages to read subsequent pages. */
       listConnectionInvitations: bindOperation(
         listConnectionInvitationsOperationDefinition,
@@ -1502,6 +2627,10 @@ export const makePartnerCentralAccountClient = /* @__PURE__ */ FxEffect_map(
       listTagsForResource: bindOperation(listTagsForResourceOperation()),
       /** Creates or updates the alliance lead contact information for a partner account. */
       putAllianceLeadContact: bindOperation(putAllianceLeadContactOperation()),
+      /** Updates your business plan settings for a catalog. To allow AWS to make changes to your business plans in the catalog, set AllowAwsEngagement to ENABLED. To stop allowing changes, set it to DISABLED. The setting doesn't affect AWS access to view your plans. */
+      putBusinessPlanSettings: bindOperation(
+        putBusinessPlanSettingsOperation(),
+      ),
       /** Sets the visibility level for a partner profile, controlling who can view the profile information. */
       putProfileVisibility: bindOperation(putProfileVisibilityOperation()),
       /** Rejects a connection invitation from another partner, declining the partnership request. */
@@ -1511,6 +2640,14 @@ export const makePartnerCentralAccountClient = /* @__PURE__ */ FxEffect_map(
       /** Sends an email verification code to the specified email address for account verification purposes. Success means AWS accepted the request. */
       sendEmailVerificationCode: bindOperation(
         sendEmailVerificationCodeOperation(),
+      ),
+      /** Starts a task that attaches a file to a business plan. In FileUrl, provide an HTTPS URL for the file. The plan must be in DRAFT or ACTIVE status. */
+      startBusinessPlanAttachmentImportTask: bindOperation(
+        startBusinessPlanAttachmentImportTaskOperation(),
+      ),
+      /** Submits a business plan in DRAFT status for AWS review. The plan status changes to IN_REVIEW, and the task status is IN_PROGRESS. To get the result of the review, call GetBusinessPlanSubmissionTask. */
+      startBusinessPlanSubmissionTask: bindOperation(
+        startBusinessPlanSubmissionTaskOperation(),
       ),
       /** Initiates a profile update task to modify partner profile information asynchronously. */
       startProfileUpdateTask: bindOperation(startProfileUpdateTaskOperation()),
@@ -1528,9 +2665,41 @@ export const makePartnerCentralAccountClient = /* @__PURE__ */ FxEffect_map(
       tagResource: bindOperation(tagResourceOperation()),
       /** Removes specified tags from an AWS Partner Central Account resource. Success means AWS accepted the request. */
       untagResource: bindOperation(untagResourceOperation()),
+      /** Updates a business plan and returns the updated plan. Only the fields that you provide change. The plan must be in DRAFT or ACTIVE status. If you change EndedAt, the new end date must be in the same UTC calendar year as the current one. */
+      updateBusinessPlan: bindOperation(updateBusinessPlanOperation()),
+      /** Updates an item in a business plan and returns the updated item. Only the fields that you provide change. ContributesToItemIds and Keywords are exceptions: a list that you provide replaces the current list. The plan must be in DRAFT or ACTIVE status, and you can't change the item's Type. */
+      updateBusinessPlanItem: bindOperation(updateBusinessPlanItemOperation()),
       /** Updates the connection preferences for a partner account, modifying access settings and exclusions. */
       updateConnectionPreferences: bindOperation(
         updateConnectionPreferencesOperation(),
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listBusinessPlanAssociationsPages: bindOperationPages(
+        listBusinessPlanAssociationsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listBusinessPlanAttachmentImportTasksPages: bindOperationPages(
+        listBusinessPlanAttachmentImportTasksOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listBusinessPlanAttachmentsPages: bindOperationPages(
+        listBusinessPlanAttachmentsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listBusinessPlanHistoryPages: bindOperationPages(
+        listBusinessPlanHistoryOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listBusinessPlanItemsPages: bindOperationPages(
+        listBusinessPlanItemsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listBusinessPlanSubmissionTasksPages: bindOperationPages(
+        listBusinessPlanSubmissionTasksOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listBusinessPlansPages: bindOperationPages(
+        listBusinessPlansOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listConnectionInvitationsPages: bindOperationPages(

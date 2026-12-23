@@ -33,7 +33,7 @@ export type StripePayoutIntentPropsSchemaInputResourceInputProperties = {
           } & { readonly [x: string]: Schema.Json };
         } & { readonly [x: string]: Schema.Json };
         readonly preferred_networks?: globalThis.ReadonlyArray<
-          "ach" | "fedwire" | "fps" | "rtp" | "sepa" | "swift"
+          "ach" | "fedwire" | "fps" | "rtp" | "sepa" | "sepa_instant" | "swift"
         >;
       } & { readonly [x: string]: Schema.Json };
     } & { readonly [x: string]: Schema.Json };
@@ -52,7 +52,7 @@ export const StripePayoutIntentPropsSchemaInputResourceInputProperties =
           }),
           value: Schema.Number.annotate({
             description:
-              "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+              "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
           }).check(Schema.isInt().annotate({ expected: "an integer" })),
         }),
         [
@@ -216,6 +216,7 @@ export const StripePayoutIntentPropsSchemaInputResourceInputProperties =
                             "fps",
                             "rtp",
                             "sepa",
+                            "sepa_instant",
                             "swift",
                           ]),
                         ).annotate({

@@ -1,0 +1,9 @@
+{
+  "serviceName": "AccountAccessRuntime",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/account-access-runtime/service/2018-05-10/account-access-runtime-2018-05-10.json",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "abd654c262abc5447ceb6cd8d093f78fb7d90c406cf572d5a29120f736022f84",
+    "serviceId": "com.amazonaws.accountaccessruntime#AWSAccountAccessRuntime"
+  }
+}

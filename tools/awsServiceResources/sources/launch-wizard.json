@@ -2,7 +2,7 @@
   "serviceName": "LaunchWizard",
   "smithy": {
     "specification": "refs/aws-api-models/models/launch-wizard/service/2018-05-10/launch-wizard-2018-05-10.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
     "sha256": "2a7ae490e793b64bda257d59969f61e99d11f9d4703140465a185b78f47287cd",
     "serviceId": "com.amazonaws.launchwizard#LaunchWizard",
     "corrections": [

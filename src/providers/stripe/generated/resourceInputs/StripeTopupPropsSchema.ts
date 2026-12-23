@@ -37,7 +37,13 @@ export const StripeTopupPropsSchema = annotateResourceSchema(
   Schema.Struct({
     amount: Schema.Number.annotate({
       description: "A positive integer representing how much to transfer.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    })
+      .check(Schema.isInt().annotate({ expected: "an integer" }))
+      .check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     currency: Schema.String.annotate({
       description:
         "Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).",

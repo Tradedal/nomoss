@@ -1,139 +1,139 @@
 import { awsHttpOperationClient as AwsClient } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AcceptGrantRequest as Schemas_AcceptGrantRequest,
-  AcceptGrantResponse as Schemas_AcceptGrantResponse,
-  AccessDeniedException as Schemas_AccessDeniedException,
-  AuthorizationException as Schemas_AuthorizationException,
-  CheckInLicenseRequest as Schemas_CheckInLicenseRequest,
-  CheckoutBorrowLicenseRequest as Schemas_CheckoutBorrowLicenseRequest,
-  CheckoutBorrowLicenseResponse as Schemas_CheckoutBorrowLicenseResponse,
-  CheckoutLicenseRequest as Schemas_CheckoutLicenseRequest,
-  CheckoutLicenseResponse as Schemas_CheckoutLicenseResponse,
-  ConflictException as Schemas_ConflictException,
-  CreateGrantRequest as Schemas_CreateGrantRequest,
-  CreateGrantResponse as Schemas_CreateGrantResponse,
-  CreateGrantVersionRequest as Schemas_CreateGrantVersionRequest,
-  CreateGrantVersionResponse as Schemas_CreateGrantVersionResponse,
-  CreateLicenseAssetGroupRequest as Schemas_CreateLicenseAssetGroupRequest,
-  CreateLicenseAssetGroupResponse as Schemas_CreateLicenseAssetGroupResponse,
-  CreateLicenseAssetRulesetRequest as Schemas_CreateLicenseAssetRulesetRequest,
-  CreateLicenseAssetRulesetResponse as Schemas_CreateLicenseAssetRulesetResponse,
-  CreateLicenseConfigurationRequest as Schemas_CreateLicenseConfigurationRequest,
-  CreateLicenseConfigurationResponse as Schemas_CreateLicenseConfigurationResponse,
-  CreateLicenseConversionTaskForResourceRequest as Schemas_CreateLicenseConversionTaskForResourceRequest,
-  CreateLicenseConversionTaskForResourceResponse as Schemas_CreateLicenseConversionTaskForResourceResponse,
-  CreateLicenseManagerReportGeneratorRequest as Schemas_CreateLicenseManagerReportGeneratorRequest,
-  CreateLicenseManagerReportGeneratorResponse as Schemas_CreateLicenseManagerReportGeneratorResponse,
-  CreateLicenseRequest as Schemas_CreateLicenseRequest,
-  CreateLicenseResponse as Schemas_CreateLicenseResponse,
-  CreateLicenseVersionRequest as Schemas_CreateLicenseVersionRequest,
-  CreateLicenseVersionResponse as Schemas_CreateLicenseVersionResponse,
-  CreateTokenRequest as Schemas_CreateTokenRequest,
-  CreateTokenResponse as Schemas_CreateTokenResponse,
-  DeleteGrantRequest as Schemas_DeleteGrantRequest,
-  DeleteGrantResponse as Schemas_DeleteGrantResponse,
-  DeleteLicenseAssetGroupRequest as Schemas_DeleteLicenseAssetGroupRequest,
-  DeleteLicenseAssetGroupResponse as Schemas_DeleteLicenseAssetGroupResponse,
-  DeleteLicenseAssetRulesetRequest as Schemas_DeleteLicenseAssetRulesetRequest,
-  DeleteLicenseConfigurationRequest as Schemas_DeleteLicenseConfigurationRequest,
-  DeleteLicenseManagerReportGeneratorRequest as Schemas_DeleteLicenseManagerReportGeneratorRequest,
-  DeleteLicenseRequest as Schemas_DeleteLicenseRequest,
-  DeleteLicenseResponse as Schemas_DeleteLicenseResponse,
-  DeleteTokenRequest as Schemas_DeleteTokenRequest,
-  EntitlementNotAllowedException as Schemas_EntitlementNotAllowedException,
-  ExtendLicenseConsumptionRequest as Schemas_ExtendLicenseConsumptionRequest,
-  ExtendLicenseConsumptionResponse as Schemas_ExtendLicenseConsumptionResponse,
-  FailedDependencyException as Schemas_FailedDependencyException,
-  FilterLimitExceededException as Schemas_FilterLimitExceededException,
-  GetAccessTokenRequest as Schemas_GetAccessTokenRequest,
-  GetAccessTokenResponse as Schemas_GetAccessTokenResponse,
-  GetGrantRequest as Schemas_GetGrantRequest,
-  GetGrantResponse as Schemas_GetGrantResponse,
-  GetLicenseAssetGroupRequest as Schemas_GetLicenseAssetGroupRequest,
-  GetLicenseAssetGroupResponse as Schemas_GetLicenseAssetGroupResponse,
-  GetLicenseAssetRulesetRequest as Schemas_GetLicenseAssetRulesetRequest,
-  GetLicenseAssetRulesetResponse as Schemas_GetLicenseAssetRulesetResponse,
-  GetLicenseConfigurationRequest as Schemas_GetLicenseConfigurationRequest,
-  GetLicenseConfigurationResponse as Schemas_GetLicenseConfigurationResponse,
-  GetLicenseConversionTaskRequest as Schemas_GetLicenseConversionTaskRequest,
-  GetLicenseConversionTaskResponse as Schemas_GetLicenseConversionTaskResponse,
-  GetLicenseManagerReportGeneratorRequest as Schemas_GetLicenseManagerReportGeneratorRequest,
-  GetLicenseManagerReportGeneratorResponse as Schemas_GetLicenseManagerReportGeneratorResponse,
-  GetLicenseRequest as Schemas_GetLicenseRequest,
-  GetLicenseResponse as Schemas_GetLicenseResponse,
-  GetLicenseUsageRequest as Schemas_GetLicenseUsageRequest,
-  GetLicenseUsageResponse as Schemas_GetLicenseUsageResponse,
-  GetServiceSettingsRequest as Schemas_GetServiceSettingsRequest,
-  GetServiceSettingsResponse as Schemas_GetServiceSettingsResponse,
-  InvalidParameterValueException as Schemas_InvalidParameterValueException,
-  InvalidResourceStateException as Schemas_InvalidResourceStateException,
-  LicenseUsageException as Schemas_LicenseUsageException,
-  ListAssetsForLicenseAssetGroupRequest as Schemas_ListAssetsForLicenseAssetGroupRequest,
-  ListAssetsForLicenseAssetGroupResponse as Schemas_ListAssetsForLicenseAssetGroupResponse,
-  ListAssociationsForLicenseConfigurationRequest as Schemas_ListAssociationsForLicenseConfigurationRequest,
-  ListAssociationsForLicenseConfigurationResponse as Schemas_ListAssociationsForLicenseConfigurationResponse,
-  ListDistributedGrantsRequest as Schemas_ListDistributedGrantsRequest,
-  ListDistributedGrantsResponse as Schemas_ListDistributedGrantsResponse,
-  ListFailuresForLicenseConfigurationOperationsRequest as Schemas_ListFailuresForLicenseConfigurationOperationsRequest,
-  ListFailuresForLicenseConfigurationOperationsResponse as Schemas_ListFailuresForLicenseConfigurationOperationsResponse,
-  ListLicenseAssetGroupsRequest as Schemas_ListLicenseAssetGroupsRequest,
-  ListLicenseAssetGroupsResponse as Schemas_ListLicenseAssetGroupsResponse,
-  ListLicenseAssetRulesetsRequest as Schemas_ListLicenseAssetRulesetsRequest,
-  ListLicenseAssetRulesetsResponse as Schemas_ListLicenseAssetRulesetsResponse,
-  ListLicenseConfigurationsForOrganizationRequest as Schemas_ListLicenseConfigurationsForOrganizationRequest,
-  ListLicenseConfigurationsForOrganizationResponse as Schemas_ListLicenseConfigurationsForOrganizationResponse,
-  ListLicenseConfigurationsRequest as Schemas_ListLicenseConfigurationsRequest,
-  ListLicenseConfigurationsResponse as Schemas_ListLicenseConfigurationsResponse,
-  ListLicenseConversionTasksRequest as Schemas_ListLicenseConversionTasksRequest,
-  ListLicenseConversionTasksResponse as Schemas_ListLicenseConversionTasksResponse,
-  ListLicenseManagerReportGeneratorsRequest as Schemas_ListLicenseManagerReportGeneratorsRequest,
-  ListLicenseManagerReportGeneratorsResponse as Schemas_ListLicenseManagerReportGeneratorsResponse,
-  ListLicenseSpecificationsForResourceRequest as Schemas_ListLicenseSpecificationsForResourceRequest,
-  ListLicenseSpecificationsForResourceResponse as Schemas_ListLicenseSpecificationsForResourceResponse,
-  ListLicensesRequest as Schemas_ListLicensesRequest,
-  ListLicensesResponse as Schemas_ListLicensesResponse,
-  ListLicenseVersionsRequest as Schemas_ListLicenseVersionsRequest,
-  ListLicenseVersionsResponse as Schemas_ListLicenseVersionsResponse,
-  ListReceivedGrantsForOrganizationRequest as Schemas_ListReceivedGrantsForOrganizationRequest,
-  ListReceivedGrantsForOrganizationResponse as Schemas_ListReceivedGrantsForOrganizationResponse,
-  ListReceivedGrantsRequest as Schemas_ListReceivedGrantsRequest,
-  ListReceivedGrantsResponse as Schemas_ListReceivedGrantsResponse,
-  ListReceivedLicensesForOrganizationRequest as Schemas_ListReceivedLicensesForOrganizationRequest,
-  ListReceivedLicensesForOrganizationResponse as Schemas_ListReceivedLicensesForOrganizationResponse,
-  ListReceivedLicensesRequest as Schemas_ListReceivedLicensesRequest,
-  ListReceivedLicensesResponse as Schemas_ListReceivedLicensesResponse,
-  ListResourceInventoryRequest as Schemas_ListResourceInventoryRequest,
-  ListResourceInventoryResponse as Schemas_ListResourceInventoryResponse,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  ListTokensRequest as Schemas_ListTokensRequest,
-  ListTokensResponse as Schemas_ListTokensResponse,
-  ListUsageForLicenseConfigurationRequest as Schemas_ListUsageForLicenseConfigurationRequest,
-  ListUsageForLicenseConfigurationResponse as Schemas_ListUsageForLicenseConfigurationResponse,
-  NoEntitlementsAllowedException as Schemas_NoEntitlementsAllowedException,
-  RateLimitExceededException as Schemas_RateLimitExceededException,
-  RedirectException as Schemas_RedirectException,
-  RejectGrantRequest as Schemas_RejectGrantRequest,
-  RejectGrantResponse as Schemas_RejectGrantResponse,
-  ResourceLimitExceededException as Schemas_ResourceLimitExceededException,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServerInternalException as Schemas_ServerInternalException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  UnsupportedDigitalSignatureMethodException as Schemas_UnsupportedDigitalSignatureMethodException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateLicenseAssetGroupRequest as Schemas_UpdateLicenseAssetGroupRequest,
-  UpdateLicenseAssetGroupResponse as Schemas_UpdateLicenseAssetGroupResponse,
-  UpdateLicenseAssetRulesetRequest as Schemas_UpdateLicenseAssetRulesetRequest,
-  UpdateLicenseAssetRulesetResponse as Schemas_UpdateLicenseAssetRulesetResponse,
-  UpdateLicenseConfigurationRequest as Schemas_UpdateLicenseConfigurationRequest,
-  UpdateLicenseManagerReportGeneratorRequest as Schemas_UpdateLicenseManagerReportGeneratorRequest,
-  UpdateLicenseSpecificationsForResourceRequest as Schemas_UpdateLicenseSpecificationsForResourceRequest,
-  UpdateServiceSettingsRequest as Schemas_UpdateServiceSettingsRequest,
-  ValidationException as Schemas_ValidationException,
+  AcceptGrantRequest,
+  AcceptGrantResponse,
+  AccessDeniedException,
+  AuthorizationException,
+  CheckInLicenseRequest,
+  CheckoutBorrowLicenseRequest,
+  CheckoutBorrowLicenseResponse,
+  CheckoutLicenseRequest,
+  CheckoutLicenseResponse,
+  ConflictException,
+  CreateGrantRequest,
+  CreateGrantResponse,
+  CreateGrantVersionRequest,
+  CreateGrantVersionResponse,
+  CreateLicenseAssetGroupRequest,
+  CreateLicenseAssetGroupResponse,
+  CreateLicenseAssetRulesetRequest,
+  CreateLicenseAssetRulesetResponse,
+  CreateLicenseConfigurationRequest,
+  CreateLicenseConfigurationResponse,
+  CreateLicenseConversionTaskForResourceRequest,
+  CreateLicenseConversionTaskForResourceResponse,
+  CreateLicenseManagerReportGeneratorRequest,
+  CreateLicenseManagerReportGeneratorResponse,
+  CreateLicenseRequest,
+  CreateLicenseResponse,
+  CreateLicenseVersionRequest,
+  CreateLicenseVersionResponse,
+  CreateTokenRequest,
+  CreateTokenResponse,
+  DeleteGrantRequest,
+  DeleteGrantResponse,
+  DeleteLicenseAssetGroupRequest,
+  DeleteLicenseAssetGroupResponse,
+  DeleteLicenseAssetRulesetRequest,
+  DeleteLicenseConfigurationRequest,
+  DeleteLicenseManagerReportGeneratorRequest,
+  DeleteLicenseRequest,
+  DeleteLicenseResponse,
+  DeleteTokenRequest,
+  EntitlementNotAllowedException,
+  ExtendLicenseConsumptionRequest,
+  ExtendLicenseConsumptionResponse,
+  FailedDependencyException,
+  FilterLimitExceededException,
+  GetAccessTokenRequest,
+  GetAccessTokenResponse,
+  GetGrantRequest,
+  GetGrantResponse,
+  GetLicenseAssetGroupRequest,
+  GetLicenseAssetGroupResponse,
+  GetLicenseAssetRulesetRequest,
+  GetLicenseAssetRulesetResponse,
+  GetLicenseConfigurationRequest,
+  GetLicenseConfigurationResponse,
+  GetLicenseConversionTaskRequest,
+  GetLicenseConversionTaskResponse,
+  GetLicenseManagerReportGeneratorRequest,
+  GetLicenseManagerReportGeneratorResponse,
+  GetLicenseRequest,
+  GetLicenseResponse,
+  GetLicenseUsageRequest,
+  GetLicenseUsageResponse,
+  GetServiceSettingsRequest,
+  GetServiceSettingsResponse,
+  InvalidParameterValueException,
+  InvalidResourceStateException,
+  LicenseUsageException,
+  ListAssetsForLicenseAssetGroupRequest,
+  ListAssetsForLicenseAssetGroupResponse,
+  ListAssociationsForLicenseConfigurationRequest,
+  ListAssociationsForLicenseConfigurationResponse,
+  ListDistributedGrantsRequest,
+  ListDistributedGrantsResponse,
+  ListFailuresForLicenseConfigurationOperationsRequest,
+  ListFailuresForLicenseConfigurationOperationsResponse,
+  ListLicenseAssetGroupsRequest,
+  ListLicenseAssetGroupsResponse,
+  ListLicenseAssetRulesetsRequest,
+  ListLicenseAssetRulesetsResponse,
+  ListLicenseConfigurationsForOrganizationRequest,
+  ListLicenseConfigurationsForOrganizationResponse,
+  ListLicenseConfigurationsRequest,
+  ListLicenseConfigurationsResponse,
+  ListLicenseConversionTasksRequest,
+  ListLicenseConversionTasksResponse,
+  ListLicenseManagerReportGeneratorsRequest,
+  ListLicenseManagerReportGeneratorsResponse,
+  ListLicenseSpecificationsForResourceRequest,
+  ListLicenseSpecificationsForResourceResponse,
+  ListLicensesRequest,
+  ListLicensesResponse,
+  ListLicenseVersionsRequest,
+  ListLicenseVersionsResponse,
+  ListReceivedGrantsForOrganizationRequest,
+  ListReceivedGrantsForOrganizationResponse,
+  ListReceivedGrantsRequest,
+  ListReceivedGrantsResponse,
+  ListReceivedLicensesForOrganizationRequest,
+  ListReceivedLicensesForOrganizationResponse,
+  ListReceivedLicensesRequest,
+  ListReceivedLicensesResponse,
+  ListResourceInventoryRequest,
+  ListResourceInventoryResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  ListTokensRequest,
+  ListTokensResponse,
+  ListUsageForLicenseConfigurationRequest,
+  ListUsageForLicenseConfigurationResponse,
+  NoEntitlementsAllowedException,
+  RateLimitExceededException,
+  RedirectException,
+  RejectGrantRequest,
+  RejectGrantResponse,
+  ResourceLimitExceededException,
+  ResourceNotFoundException,
+  ServerInternalException,
+  TagResourceRequest,
+  UnsupportedDigitalSignatureMethodException,
+  UntagResourceRequest,
+  UpdateLicenseAssetGroupRequest,
+  UpdateLicenseAssetGroupResponse,
+  UpdateLicenseAssetRulesetRequest,
+  UpdateLicenseAssetRulesetResponse,
+  UpdateLicenseConfigurationRequest,
+  UpdateLicenseManagerReportGeneratorRequest,
+  UpdateLicenseSpecificationsForResourceRequest,
+  UpdateServiceSettingsRequest,
+  ValidationException,
 } from "./schemas.js";
 
 export const licenseManagerService: AwsServiceDefinition = {
@@ -267,114 +267,114 @@ const licenseManagerErrorInvalidParameterValueException = {
   name: "InvalidParameterValueException",
   code: "InvalidParameterValueProvided",
   retryable: null,
-  schema: Schemas_InvalidParameterValueException,
+  schema: InvalidParameterValueException,
 };
 
 const licenseManagerErrorResourceLimitExceededException = {
   name: "ResourceLimitExceededException",
   code: "ResourceLimitExceeded",
   retryable: null,
-  schema: Schemas_ResourceLimitExceededException,
+  schema: ResourceLimitExceededException,
 };
 
 const licenseManagerErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const licenseManagerErrorAccessDeniedException = {
   name: "AccessDeniedException",
   code: "ServiceAccessDenied",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const licenseManagerErrorAuthorizationException = {
   name: "AuthorizationException",
   code: "AuthorizationFailure",
   retryable: null,
-  schema: Schemas_AuthorizationException,
+  schema: AuthorizationException,
 };
 
 const licenseManagerErrorRateLimitExceededException = {
   name: "RateLimitExceededException",
   code: "RateLimitExceeded",
   retryable: null,
-  schema: Schemas_RateLimitExceededException,
+  schema: RateLimitExceededException,
 };
 
 const licenseManagerErrorServerInternalException = {
   name: "ServerInternalException",
   code: "InternalError",
   retryable: null,
-  schema: Schemas_ServerInternalException,
+  schema: ServerInternalException,
 };
 
 const licenseManagerErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   code: "InvalidResource.NotFound",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const licenseManagerErrorConflictException = {
   name: "ConflictException",
   code: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const licenseManagerErrorRedirectException = {
   name: "RedirectException",
   retryable: null,
-  schema: Schemas_RedirectException,
+  schema: RedirectException,
 };
 
 const licenseManagerErrorEntitlementNotAllowedException = {
   name: "EntitlementNotAllowedException",
   retryable: null,
-  schema: Schemas_EntitlementNotAllowedException,
+  schema: EntitlementNotAllowedException,
 };
 
 const licenseManagerErrorNoEntitlementsAllowedException = {
   name: "NoEntitlementsAllowedException",
   retryable: null,
-  schema: Schemas_NoEntitlementsAllowedException,
+  schema: NoEntitlementsAllowedException,
 };
 
 const licenseManagerErrorUnsupportedDigitalSignatureMethodException = {
   name: "UnsupportedDigitalSignatureMethodException",
   retryable: null,
-  schema: Schemas_UnsupportedDigitalSignatureMethodException,
+  schema: UnsupportedDigitalSignatureMethodException,
 };
 
 const licenseManagerErrorFilterLimitExceededException = {
   name: "FilterLimitExceededException",
   code: "FilterLimitExceeded",
   retryable: null,
-  schema: Schemas_FilterLimitExceededException,
+  schema: FilterLimitExceededException,
 };
 
 const licenseManagerErrorFailedDependencyException = {
   name: "FailedDependencyException",
   code: "FailedDependency",
   retryable: null,
-  schema: Schemas_FailedDependencyException,
+  schema: FailedDependencyException,
 };
 
 const licenseManagerErrorInvalidResourceStateException = {
   name: "InvalidResourceStateException",
   code: "InvalidResourceState",
   retryable: null,
-  schema: Schemas_InvalidResourceStateException,
+  schema: InvalidResourceStateException,
 };
 
 const licenseManagerErrorLicenseUsageException = {
   name: "LicenseUsageException",
   code: "LicenseUsageFailure",
   retryable: null,
-  schema: Schemas_LicenseUsageException,
+  schema: LicenseUsageException,
 };
 
 const acceptGrantOperation = () =>
@@ -387,14 +387,14 @@ const acceptGrantOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AcceptGrantRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AcceptGrantRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AcceptGrantRequest,
-    output: Schemas_AcceptGrantResponse,
+    input: AcceptGrantRequest,
+    output: AcceptGrantResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorResourceLimitExceededException,
@@ -416,13 +416,13 @@ const checkInLicenseOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CheckInLicenseRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CheckInLicenseRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CheckInLicenseRequest,
+    input: CheckInLicenseRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       licenseManagerErrorInvalidParameterValueException,
@@ -446,14 +446,14 @@ const checkoutBorrowLicenseOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CheckoutBorrowLicenseRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CheckoutBorrowLicenseRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CheckoutBorrowLicenseRequest,
-    output: Schemas_CheckoutBorrowLicenseResponse,
+    input: CheckoutBorrowLicenseRequest,
+    output: CheckoutBorrowLicenseResponse,
     errors: [
       licenseManagerErrorRedirectException,
       licenseManagerErrorEntitlementNotAllowedException,
@@ -479,14 +479,14 @@ const checkoutLicenseOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CheckoutLicenseRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CheckoutLicenseRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CheckoutLicenseRequest,
-    output: Schemas_CheckoutLicenseResponse,
+    input: CheckoutLicenseRequest,
+    output: CheckoutLicenseResponse,
     errors: [
       licenseManagerErrorRedirectException,
       licenseManagerErrorInvalidParameterValueException,
@@ -511,14 +511,14 @@ const createGrantOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateGrantRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateGrantRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateGrantRequest,
-    output: Schemas_CreateGrantResponse,
+    input: CreateGrantRequest,
+    output: CreateGrantResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorResourceLimitExceededException,
@@ -540,14 +540,14 @@ const createGrantVersionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateGrantVersionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateGrantVersionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateGrantVersionRequest,
-    output: Schemas_CreateGrantVersionResponse,
+    input: CreateGrantVersionRequest,
+    output: CreateGrantVersionResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorResourceLimitExceededException,
@@ -569,14 +569,14 @@ const createLicenseOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateLicenseRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateLicenseRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateLicenseRequest,
-    output: Schemas_CreateLicenseResponse,
+    input: CreateLicenseRequest,
+    output: CreateLicenseResponse,
     errors: [
       licenseManagerErrorRedirectException,
       licenseManagerErrorInvalidParameterValueException,
@@ -598,14 +598,14 @@ const createLicenseAssetGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateLicenseAssetGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateLicenseAssetGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateLicenseAssetGroupRequest,
-    output: Schemas_CreateLicenseAssetGroupResponse,
+    input: CreateLicenseAssetGroupRequest,
+    output: CreateLicenseAssetGroupResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorValidationException,
@@ -626,14 +626,14 @@ const createLicenseAssetRulesetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateLicenseAssetRulesetRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateLicenseAssetRulesetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateLicenseAssetRulesetRequest,
-    output: Schemas_CreateLicenseAssetRulesetResponse,
+    input: CreateLicenseAssetRulesetRequest,
+    output: CreateLicenseAssetRulesetResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorValidationException,
@@ -654,14 +654,14 @@ const createLicenseConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateLicenseConfigurationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateLicenseConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateLicenseConfigurationRequest,
-    output: Schemas_CreateLicenseConfigurationResponse,
+    input: CreateLicenseConfigurationRequest,
+    output: CreateLicenseConfigurationResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorResourceLimitExceededException,
@@ -683,14 +683,14 @@ const createLicenseConversionTaskForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateLicenseConversionTaskForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateLicenseConversionTaskForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateLicenseConversionTaskForResourceRequest,
-    output: Schemas_CreateLicenseConversionTaskForResourceResponse,
+    input: CreateLicenseConversionTaskForResourceRequest,
+    output: CreateLicenseConversionTaskForResourceResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorValidationException,
@@ -711,14 +711,14 @@ const createLicenseManagerReportGeneratorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateLicenseManagerReportGeneratorRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateLicenseManagerReportGeneratorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateLicenseManagerReportGeneratorRequest,
-    output: Schemas_CreateLicenseManagerReportGeneratorResponse,
+    input: CreateLicenseManagerReportGeneratorRequest,
+    output: CreateLicenseManagerReportGeneratorResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorResourceLimitExceededException,
@@ -741,14 +741,14 @@ const createLicenseVersionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateLicenseVersionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateLicenseVersionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateLicenseVersionRequest,
-    output: Schemas_CreateLicenseVersionResponse,
+    input: CreateLicenseVersionRequest,
+    output: CreateLicenseVersionResponse,
     errors: [
       licenseManagerErrorRedirectException,
       licenseManagerErrorResourceNotFoundException,
@@ -771,14 +771,14 @@ const createTokenOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateTokenRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateTokenRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateTokenRequest,
-    output: Schemas_CreateTokenResponse,
+    input: CreateTokenRequest,
+    output: CreateTokenResponse,
     errors: [
       licenseManagerErrorRedirectException,
       licenseManagerErrorResourceLimitExceededException,
@@ -801,14 +801,14 @@ const deleteGrantOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteGrantRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteGrantRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteGrantRequest,
-    output: Schemas_DeleteGrantResponse,
+    input: DeleteGrantRequest,
+    output: DeleteGrantResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorResourceLimitExceededException,
@@ -830,14 +830,14 @@ const deleteLicenseOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteLicenseRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteLicenseRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteLicenseRequest,
-    output: Schemas_DeleteLicenseResponse,
+    input: DeleteLicenseRequest,
+    output: DeleteLicenseResponse,
     errors: [
       licenseManagerErrorRedirectException,
       licenseManagerErrorInvalidParameterValueException,
@@ -860,14 +860,14 @@ const deleteLicenseAssetGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteLicenseAssetGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteLicenseAssetGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteLicenseAssetGroupRequest,
-    output: Schemas_DeleteLicenseAssetGroupResponse,
+    input: DeleteLicenseAssetGroupRequest,
+    output: DeleteLicenseAssetGroupResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorValidationException,
@@ -888,13 +888,13 @@ const deleteLicenseAssetRulesetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteLicenseAssetRulesetRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteLicenseAssetRulesetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteLicenseAssetRulesetRequest,
+    input: DeleteLicenseAssetRulesetRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       licenseManagerErrorInvalidParameterValueException,
@@ -916,13 +916,13 @@ const deleteLicenseConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteLicenseConfigurationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteLicenseConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteLicenseConfigurationRequest,
+    input: DeleteLicenseConfigurationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       licenseManagerErrorInvalidParameterValueException,
@@ -943,13 +943,13 @@ const deleteLicenseManagerReportGeneratorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteLicenseManagerReportGeneratorRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteLicenseManagerReportGeneratorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteLicenseManagerReportGeneratorRequest,
+    input: DeleteLicenseManagerReportGeneratorRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       licenseManagerErrorInvalidParameterValueException,
@@ -973,13 +973,13 @@ const deleteTokenOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteTokenRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteTokenRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteTokenRequest,
+    input: DeleteTokenRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       licenseManagerErrorRedirectException,
@@ -1002,14 +1002,14 @@ const extendLicenseConsumptionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ExtendLicenseConsumptionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ExtendLicenseConsumptionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ExtendLicenseConsumptionRequest,
-    output: Schemas_ExtendLicenseConsumptionResponse,
+    input: ExtendLicenseConsumptionRequest,
+    output: ExtendLicenseConsumptionResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorResourceNotFoundException,
@@ -1031,14 +1031,14 @@ const getAccessTokenOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetAccessTokenRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetAccessTokenRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetAccessTokenRequest,
-    output: Schemas_GetAccessTokenResponse,
+    input: GetAccessTokenRequest,
+    output: GetAccessTokenResponse,
     errors: [
       licenseManagerErrorValidationException,
       licenseManagerErrorAccessDeniedException,
@@ -1058,14 +1058,14 @@ const getGrantOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetGrantRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetGrantRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetGrantRequest,
-    output: Schemas_GetGrantResponse,
+    input: GetGrantRequest,
+    output: GetGrantResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorResourceLimitExceededException,
@@ -1087,14 +1087,14 @@ const getLicenseOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetLicenseRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetLicenseRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetLicenseRequest,
-    output: Schemas_GetLicenseResponse,
+    input: GetLicenseRequest,
+    output: GetLicenseResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorValidationException,
@@ -1115,14 +1115,14 @@ const getLicenseAssetGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetLicenseAssetGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetLicenseAssetGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetLicenseAssetGroupRequest,
-    output: Schemas_GetLicenseAssetGroupResponse,
+    input: GetLicenseAssetGroupRequest,
+    output: GetLicenseAssetGroupResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorValidationException,
@@ -1143,14 +1143,14 @@ const getLicenseAssetRulesetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetLicenseAssetRulesetRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetLicenseAssetRulesetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetLicenseAssetRulesetRequest,
-    output: Schemas_GetLicenseAssetRulesetResponse,
+    input: GetLicenseAssetRulesetRequest,
+    output: GetLicenseAssetRulesetResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorValidationException,
@@ -1171,14 +1171,14 @@ const getLicenseConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetLicenseConfigurationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetLicenseConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetLicenseConfigurationRequest,
-    output: Schemas_GetLicenseConfigurationResponse,
+    input: GetLicenseConfigurationRequest,
+    output: GetLicenseConfigurationResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorAccessDeniedException,
@@ -1198,14 +1198,14 @@ const getLicenseConversionTaskOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetLicenseConversionTaskRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetLicenseConversionTaskRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetLicenseConversionTaskRequest,
-    output: Schemas_GetLicenseConversionTaskResponse,
+    input: GetLicenseConversionTaskRequest,
+    output: GetLicenseConversionTaskResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorAccessDeniedException,
@@ -1225,14 +1225,14 @@ const getLicenseManagerReportGeneratorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetLicenseManagerReportGeneratorRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetLicenseManagerReportGeneratorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetLicenseManagerReportGeneratorRequest,
-    output: Schemas_GetLicenseManagerReportGeneratorResponse,
+    input: GetLicenseManagerReportGeneratorRequest,
+    output: GetLicenseManagerReportGeneratorResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorResourceLimitExceededException,
@@ -1255,14 +1255,14 @@ const getLicenseUsageOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetLicenseUsageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetLicenseUsageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetLicenseUsageRequest,
-    output: Schemas_GetLicenseUsageResponse,
+    input: GetLicenseUsageRequest,
+    output: GetLicenseUsageResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorValidationException,
@@ -1283,14 +1283,14 @@ const getServiceSettingsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetServiceSettingsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetServiceSettingsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetServiceSettingsRequest,
-    output: Schemas_GetServiceSettingsResponse,
+    input: GetServiceSettingsRequest,
+    output: GetServiceSettingsResponse,
     errors: [
       licenseManagerErrorAccessDeniedException,
       licenseManagerErrorAuthorizationException,
@@ -1309,14 +1309,14 @@ const listAssetsForLicenseAssetGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListAssetsForLicenseAssetGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAssetsForLicenseAssetGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListAssetsForLicenseAssetGroupRequest,
-    output: Schemas_ListAssetsForLicenseAssetGroupResponse,
+    input: ListAssetsForLicenseAssetGroupRequest,
+    output: ListAssetsForLicenseAssetGroupResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorValidationException,
@@ -1338,14 +1338,14 @@ const listAssociationsForLicenseConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListAssociationsForLicenseConfigurationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAssociationsForLicenseConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListAssociationsForLicenseConfigurationRequest,
-    output: Schemas_ListAssociationsForLicenseConfigurationResponse,
+    input: ListAssociationsForLicenseConfigurationRequest,
+    output: ListAssociationsForLicenseConfigurationResponse,
     errors: [
       licenseManagerErrorFilterLimitExceededException,
       licenseManagerErrorInvalidParameterValueException,
@@ -1366,14 +1366,14 @@ const listDistributedGrantsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListDistributedGrantsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListDistributedGrantsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListDistributedGrantsRequest,
-    output: Schemas_ListDistributedGrantsResponse,
+    input: ListDistributedGrantsRequest,
+    output: ListDistributedGrantsResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorResourceLimitExceededException,
@@ -1396,15 +1396,14 @@ const listFailuresForLicenseConfigurationOperationsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload:
-        Schemas_ListFailuresForLicenseConfigurationOperationsRequest.pipe(
-          HttpApiSchema_asJson({
-            contentType: "application/x-amz-json-1.1",
-          }),
-        ),
+      payload: ListFailuresForLicenseConfigurationOperationsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
     },
-    input: Schemas_ListFailuresForLicenseConfigurationOperationsRequest,
-    output: Schemas_ListFailuresForLicenseConfigurationOperationsResponse,
+    input: ListFailuresForLicenseConfigurationOperationsRequest,
+    output: ListFailuresForLicenseConfigurationOperationsResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorAccessDeniedException,
@@ -1424,14 +1423,14 @@ const listLicenseAssetGroupsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListLicenseAssetGroupsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListLicenseAssetGroupsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListLicenseAssetGroupsRequest,
-    output: Schemas_ListLicenseAssetGroupsResponse,
+    input: ListLicenseAssetGroupsRequest,
+    output: ListLicenseAssetGroupsResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorValidationException,
@@ -1452,14 +1451,14 @@ const listLicenseAssetRulesetsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListLicenseAssetRulesetsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListLicenseAssetRulesetsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListLicenseAssetRulesetsRequest,
-    output: Schemas_ListLicenseAssetRulesetsResponse,
+    input: ListLicenseAssetRulesetsRequest,
+    output: ListLicenseAssetRulesetsResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorValidationException,
@@ -1480,14 +1479,14 @@ const listLicenseConfigurationsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListLicenseConfigurationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListLicenseConfigurationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListLicenseConfigurationsRequest,
-    output: Schemas_ListLicenseConfigurationsResponse,
+    input: ListLicenseConfigurationsRequest,
+    output: ListLicenseConfigurationsResponse,
     errors: [
       licenseManagerErrorFilterLimitExceededException,
       licenseManagerErrorInvalidParameterValueException,
@@ -1509,14 +1508,14 @@ const listLicenseConfigurationsForOrganizationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListLicenseConfigurationsForOrganizationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListLicenseConfigurationsForOrganizationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListLicenseConfigurationsForOrganizationRequest,
-    output: Schemas_ListLicenseConfigurationsForOrganizationResponse,
+    input: ListLicenseConfigurationsForOrganizationRequest,
+    output: ListLicenseConfigurationsForOrganizationResponse,
     errors: [
       licenseManagerErrorFilterLimitExceededException,
       licenseManagerErrorInvalidParameterValueException,
@@ -1537,14 +1536,14 @@ const listLicenseConversionTasksOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListLicenseConversionTasksRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListLicenseConversionTasksRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListLicenseConversionTasksRequest,
-    output: Schemas_ListLicenseConversionTasksResponse,
+    input: ListLicenseConversionTasksRequest,
+    output: ListLicenseConversionTasksResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorAccessDeniedException,
@@ -1564,14 +1563,14 @@ const listLicenseManagerReportGeneratorsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListLicenseManagerReportGeneratorsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListLicenseManagerReportGeneratorsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListLicenseManagerReportGeneratorsRequest,
-    output: Schemas_ListLicenseManagerReportGeneratorsResponse,
+    input: ListLicenseManagerReportGeneratorsRequest,
+    output: ListLicenseManagerReportGeneratorsResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorResourceLimitExceededException,
@@ -1594,14 +1593,14 @@ const listLicenseSpecificationsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListLicenseSpecificationsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListLicenseSpecificationsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListLicenseSpecificationsForResourceRequest,
-    output: Schemas_ListLicenseSpecificationsForResourceResponse,
+    input: ListLicenseSpecificationsForResourceRequest,
+    output: ListLicenseSpecificationsForResourceResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorAccessDeniedException,
@@ -1621,14 +1620,14 @@ const listLicenseVersionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListLicenseVersionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListLicenseVersionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListLicenseVersionsRequest,
-    output: Schemas_ListLicenseVersionsResponse,
+    input: ListLicenseVersionsRequest,
+    output: ListLicenseVersionsResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorAccessDeniedException,
@@ -1648,14 +1647,14 @@ const listLicensesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListLicensesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListLicensesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListLicensesRequest,
-    output: Schemas_ListLicensesResponse,
+    input: ListLicensesRequest,
+    output: ListLicensesResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorValidationException,
@@ -1676,14 +1675,14 @@ const listReceivedGrantsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListReceivedGrantsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListReceivedGrantsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListReceivedGrantsRequest,
-    output: Schemas_ListReceivedGrantsResponse,
+    input: ListReceivedGrantsRequest,
+    output: ListReceivedGrantsResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorResourceLimitExceededException,
@@ -1705,14 +1704,14 @@ const listReceivedGrantsForOrganizationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListReceivedGrantsForOrganizationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListReceivedGrantsForOrganizationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListReceivedGrantsForOrganizationRequest,
-    output: Schemas_ListReceivedGrantsForOrganizationResponse,
+    input: ListReceivedGrantsForOrganizationRequest,
+    output: ListReceivedGrantsForOrganizationResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorResourceLimitExceededException,
@@ -1734,14 +1733,14 @@ const listReceivedLicensesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListReceivedLicensesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListReceivedLicensesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListReceivedLicensesRequest,
-    output: Schemas_ListReceivedLicensesResponse,
+    input: ListReceivedLicensesRequest,
+    output: ListReceivedLicensesResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorResourceLimitExceededException,
@@ -1763,14 +1762,14 @@ const listReceivedLicensesForOrganizationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListReceivedLicensesForOrganizationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListReceivedLicensesForOrganizationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListReceivedLicensesForOrganizationRequest,
-    output: Schemas_ListReceivedLicensesForOrganizationResponse,
+    input: ListReceivedLicensesForOrganizationRequest,
+    output: ListReceivedLicensesForOrganizationResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorResourceLimitExceededException,
@@ -1792,14 +1791,14 @@ const listResourceInventoryOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListResourceInventoryRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListResourceInventoryRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListResourceInventoryRequest,
-    output: Schemas_ListResourceInventoryResponse,
+    input: ListResourceInventoryRequest,
+    output: ListResourceInventoryResponse,
     errors: [
       licenseManagerErrorFilterLimitExceededException,
       licenseManagerErrorInvalidParameterValueException,
@@ -1821,14 +1820,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorValidationException,
@@ -1849,14 +1848,14 @@ const listTokensOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListTokensRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTokensRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListTokensRequest,
-    output: Schemas_ListTokensResponse,
+    input: ListTokensRequest,
+    output: ListTokensResponse,
     errors: [
       licenseManagerErrorValidationException,
       licenseManagerErrorAccessDeniedException,
@@ -1876,14 +1875,14 @@ const listUsageForLicenseConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListUsageForLicenseConfigurationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListUsageForLicenseConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListUsageForLicenseConfigurationRequest,
-    output: Schemas_ListUsageForLicenseConfigurationResponse,
+    input: ListUsageForLicenseConfigurationRequest,
+    output: ListUsageForLicenseConfigurationResponse,
     errors: [
       licenseManagerErrorFilterLimitExceededException,
       licenseManagerErrorInvalidParameterValueException,
@@ -1904,14 +1903,14 @@ const rejectGrantOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RejectGrantRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: RejectGrantRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RejectGrantRequest,
-    output: Schemas_RejectGrantResponse,
+    input: RejectGrantRequest,
+    output: RejectGrantResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorResourceLimitExceededException,
@@ -1933,13 +1932,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       licenseManagerErrorInvalidParameterValueException,
@@ -1961,13 +1960,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       licenseManagerErrorInvalidParameterValueException,
@@ -1989,14 +1988,14 @@ const updateLicenseAssetGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateLicenseAssetGroupRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateLicenseAssetGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateLicenseAssetGroupRequest,
-    output: Schemas_UpdateLicenseAssetGroupResponse,
+    input: UpdateLicenseAssetGroupRequest,
+    output: UpdateLicenseAssetGroupResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorValidationException,
@@ -2017,14 +2016,14 @@ const updateLicenseAssetRulesetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateLicenseAssetRulesetRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateLicenseAssetRulesetRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateLicenseAssetRulesetRequest,
-    output: Schemas_UpdateLicenseAssetRulesetResponse,
+    input: UpdateLicenseAssetRulesetRequest,
+    output: UpdateLicenseAssetRulesetResponse,
     errors: [
       licenseManagerErrorInvalidParameterValueException,
       licenseManagerErrorValidationException,
@@ -2045,13 +2044,13 @@ const updateLicenseConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateLicenseConfigurationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateLicenseConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateLicenseConfigurationRequest,
+    input: UpdateLicenseConfigurationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       licenseManagerErrorInvalidParameterValueException,
@@ -2074,13 +2073,13 @@ const updateLicenseManagerReportGeneratorOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateLicenseManagerReportGeneratorRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateLicenseManagerReportGeneratorRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateLicenseManagerReportGeneratorRequest,
+    input: UpdateLicenseManagerReportGeneratorRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       licenseManagerErrorInvalidParameterValueException,
@@ -2105,13 +2104,13 @@ const updateLicenseSpecificationsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateLicenseSpecificationsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateLicenseSpecificationsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateLicenseSpecificationsForResourceRequest,
+    input: UpdateLicenseSpecificationsForResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       licenseManagerErrorInvalidParameterValueException,
@@ -2135,13 +2134,13 @@ const updateServiceSettingsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateServiceSettingsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateServiceSettingsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateServiceSettingsRequest,
+    input: UpdateServiceSettingsRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       licenseManagerErrorInvalidParameterValueException,
@@ -2156,49 +2155,49 @@ const updateServiceSettingsOperation = () =>
 
 /** Accepts the specified grant. */
 export const makeAcceptGrant = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(acceptGrantOperation()),
   );
 
 /** Checks in the specified license. Check in a license when it is no longer in use. Success means AWS accepted the request. */
 export const makeCheckInLicense = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(checkInLicenseOperation()),
   );
 
 /** Checks out the specified license for offline use. */
 export const makeCheckoutBorrowLicense = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(checkoutBorrowLicenseOperation()),
   );
 
 /** Checks out the specified license. */
 export const makeCheckoutLicense = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(checkoutLicenseOperation()),
   );
 
 /** Creates a grant for the specified license. A grant shares the use of license entitlements with a specific Amazon Web Services account, an organization, or an organizational unit (OU). For more information, see Granted licenses in License Manager in the License Manager User Guide. */
 export const makeCreateGrant = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(createGrantOperation()),
   );
 
 /** Creates a new version of the specified grant. For more information, see Granted licenses in License Manager in the License Manager User Guide. */
 export const makeCreateGrantVersion = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(createGrantVersionOperation()),
   );
 
 /** Creates a license. */
 export const makeCreateLicense = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(createLicenseOperation()),
   );
 
 /** Creates a license asset group. */
 export const makeCreateLicenseAssetGroup = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       createLicenseAssetGroupOperation(),
     ),
@@ -2206,7 +2205,7 @@ export const makeCreateLicenseAssetGroup = () =>
 
 /** Creates a license asset ruleset. */
 export const makeCreateLicenseAssetRuleset = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       createLicenseAssetRulesetOperation(),
     ),
@@ -2214,7 +2213,7 @@ export const makeCreateLicenseAssetRuleset = () =>
 
 /** Creates a license configuration. */
 export const makeCreateLicenseConfiguration = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       createLicenseConfigurationOperation(),
     ),
@@ -2222,7 +2221,7 @@ export const makeCreateLicenseConfiguration = () =>
 
 /** Creates a new license conversion task. */
 export const makeCreateLicenseConversionTaskForResource = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       createLicenseConversionTaskForResourceOperation(),
     ),
@@ -2230,7 +2229,7 @@ export const makeCreateLicenseConversionTaskForResource = () =>
 
 /** Creates a report generator. */
 export const makeCreateLicenseManagerReportGenerator = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       createLicenseManagerReportGeneratorOperation(),
     ),
@@ -2238,31 +2237,31 @@ export const makeCreateLicenseManagerReportGenerator = () =>
 
 /** Creates a new version of the specified license. */
 export const makeCreateLicenseVersion = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(createLicenseVersionOperation()),
   );
 
 /** Creates a long-lived token. */
 export const makeCreateToken = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(createTokenOperation()),
   );
 
 /** Deletes the specified grant. */
 export const makeDeleteGrant = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(deleteGrantOperation()),
   );
 
 /** Deletes the specified license. */
 export const makeDeleteLicense = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(deleteLicenseOperation()),
   );
 
 /** Deletes a license asset group. */
 export const makeDeleteLicenseAssetGroup = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       deleteLicenseAssetGroupOperation(),
     ),
@@ -2270,7 +2269,7 @@ export const makeDeleteLicenseAssetGroup = () =>
 
 /** Deletes a license asset ruleset. Success means AWS accepted the request. */
 export const makeDeleteLicenseAssetRuleset = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       deleteLicenseAssetRulesetOperation(),
     ),
@@ -2278,7 +2277,7 @@ export const makeDeleteLicenseAssetRuleset = () =>
 
 /** Deletes the specified license configuration. Success means AWS accepted the request. */
 export const makeDeleteLicenseConfiguration = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       deleteLicenseConfigurationOperation(),
     ),
@@ -2286,7 +2285,7 @@ export const makeDeleteLicenseConfiguration = () =>
 
 /** Deletes the specified report generator. Success means AWS accepted the request. */
 export const makeDeleteLicenseManagerReportGenerator = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       deleteLicenseManagerReportGeneratorOperation(),
     ),
@@ -2294,13 +2293,13 @@ export const makeDeleteLicenseManagerReportGenerator = () =>
 
 /** Deletes the specified token. Must be called in the license home Region. Success means AWS accepted the request. */
 export const makeDeleteToken = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(deleteTokenOperation()),
   );
 
 /** Extends the expiration date for license consumption. */
 export const makeExtendLicenseConsumption = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       extendLicenseConsumptionOperation(),
     ),
@@ -2308,37 +2307,37 @@ export const makeExtendLicenseConsumption = () =>
 
 /** Gets a temporary access token to use with AssumeRoleWithWebIdentity. Access tokens are valid for one hour. */
 export const makeGetAccessToken = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(getAccessTokenOperation()),
   );
 
 /** Gets detailed information about the specified grant. */
 export const makeGetGrant = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(getGrantOperation()),
   );
 
 /** Gets detailed information about the specified license. */
 export const makeGetLicense = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(getLicenseOperation()),
   );
 
 /** Gets a license asset group. */
 export const makeGetLicenseAssetGroup = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(getLicenseAssetGroupOperation()),
   );
 
 /** Gets a license asset ruleset. */
 export const makeGetLicenseAssetRuleset = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(getLicenseAssetRulesetOperation()),
   );
 
 /** Gets detailed information about the specified license configuration. */
 export const makeGetLicenseConfiguration = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       getLicenseConfigurationOperation(),
     ),
@@ -2346,7 +2345,7 @@ export const makeGetLicenseConfiguration = () =>
 
 /** Gets information about the specified license type conversion task. */
 export const makeGetLicenseConversionTask = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       getLicenseConversionTaskOperation(),
     ),
@@ -2354,7 +2353,7 @@ export const makeGetLicenseConversionTask = () =>
 
 /** Gets information about the specified report generator. */
 export const makeGetLicenseManagerReportGenerator = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       getLicenseManagerReportGeneratorOperation(),
     ),
@@ -2362,19 +2361,19 @@ export const makeGetLicenseManagerReportGenerator = () =>
 
 /** Gets detailed information about the usage of the specified license. */
 export const makeGetLicenseUsage = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(getLicenseUsageOperation()),
   );
 
 /** Gets the License Manager settings for the current Region. */
 export const makeGetServiceSettings = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(getServiceSettingsOperation()),
   );
 
 /** Lists assets for a license asset group. */
 export const makeListAssetsForLicenseAssetGroup = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       listAssetsForLicenseAssetGroupOperation(),
     ),
@@ -2382,7 +2381,7 @@ export const makeListAssetsForLicenseAssetGroup = () =>
 
 /** Lists the resource associations for the specified license configuration. */
 export const makeListAssociationsForLicenseConfiguration = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       listAssociationsForLicenseConfigurationOperation(),
     ),
@@ -2390,13 +2389,13 @@ export const makeListAssociationsForLicenseConfiguration = () =>
 
 /** Lists the grants distributed for the specified license. */
 export const makeListDistributedGrants = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(listDistributedGrantsOperation()),
   );
 
 /** Lists the license configuration operations that failed. */
 export const makeListFailuresForLicenseConfigurationOperations = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       listFailuresForLicenseConfigurationOperationsOperation(),
     ),
@@ -2404,13 +2403,13 @@ export const makeListFailuresForLicenseConfigurationOperations = () =>
 
 /** Lists license asset groups. */
 export const makeListLicenseAssetGroups = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(listLicenseAssetGroupsOperation()),
   );
 
 /** Lists license asset rulesets. */
 export const makeListLicenseAssetRulesets = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       listLicenseAssetRulesetsOperation(),
     ),
@@ -2418,7 +2417,7 @@ export const makeListLicenseAssetRulesets = () =>
 
 /** Lists the license configurations for your account. */
 export const makeListLicenseConfigurations = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       listLicenseConfigurationsOperation(),
     ),
@@ -2426,7 +2425,7 @@ export const makeListLicenseConfigurations = () =>
 
 /** Lists license configurations for an organization. */
 export const makeListLicenseConfigurationsForOrganization = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       listLicenseConfigurationsForOrganizationOperation(),
     ),
@@ -2434,7 +2433,7 @@ export const makeListLicenseConfigurationsForOrganization = () =>
 
 /** Lists the license type conversion tasks for your account. */
 export const makeListLicenseConversionTasks = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       listLicenseConversionTasksOperation(),
     ),
@@ -2442,7 +2441,7 @@ export const makeListLicenseConversionTasks = () =>
 
 /** Lists the report generators for your account. */
 export const makeListLicenseManagerReportGenerators = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       listLicenseManagerReportGeneratorsOperation(),
     ),
@@ -2450,7 +2449,7 @@ export const makeListLicenseManagerReportGenerators = () =>
 
 /** Describes the license configurations for the specified resource. */
 export const makeListLicenseSpecificationsForResource = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       listLicenseSpecificationsForResourceOperation(),
     ),
@@ -2458,25 +2457,25 @@ export const makeListLicenseSpecificationsForResource = () =>
 
 /** Lists all versions of the specified license. */
 export const makeListLicenseVersions = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(listLicenseVersionsOperation()),
   );
 
 /** Lists the licenses for your account. */
 export const makeListLicenses = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(listLicensesOperation()),
   );
 
 /** Lists grants that are received. Received grants are grants created while specifying the recipient as this Amazon Web Services account, your organization, or an organizational unit (OU) to which this member account belongs. */
 export const makeListReceivedGrants = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(listReceivedGrantsOperation()),
   );
 
 /** Lists the grants received for all accounts in the organization. */
 export const makeListReceivedGrantsForOrganization = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       listReceivedGrantsForOrganizationOperation(),
     ),
@@ -2484,13 +2483,13 @@ export const makeListReceivedGrantsForOrganization = () =>
 
 /** Lists received licenses. */
 export const makeListReceivedLicenses = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(listReceivedLicensesOperation()),
   );
 
 /** Lists the licenses received for all accounts in the organization. */
 export const makeListReceivedLicensesForOrganization = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       listReceivedLicensesForOrganizationOperation(),
     ),
@@ -2498,25 +2497,25 @@ export const makeListReceivedLicensesForOrganization = () =>
 
 /** Lists resources managed using Systems Manager inventory. */
 export const makeListResourceInventory = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(listResourceInventoryOperation()),
   );
 
 /** Lists the tags for the specified resource. For more information about tagging support in License Manager, see the TagResource operation. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(listTagsForResourceOperation()),
   );
 
 /** Lists your tokens. */
 export const makeListTokens = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(listTokensOperation()),
   );
 
 /** Lists all license usage records for a license configuration, displaying license consumption details by resource at a selected point in time. Use this action to audit the current license consumption for any license inventory and configuration. */
 export const makeListUsageForLicenseConfiguration = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       listUsageForLicenseConfigurationOperation(),
     ),
@@ -2524,25 +2523,25 @@ export const makeListUsageForLicenseConfiguration = () =>
 
 /** Rejects the specified grant. */
 export const makeRejectGrant = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(rejectGrantOperation()),
   );
 
 /** Adds the specified tags to the specified resource. The following resources support tagging in License Manager: Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(tagResourceOperation()),
   );
 
 /** Removes the specified tags from the specified resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(untagResourceOperation()),
   );
 
 /** Updates a license asset group. */
 export const makeUpdateLicenseAssetGroup = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       updateLicenseAssetGroupOperation(),
     ),
@@ -2550,7 +2549,7 @@ export const makeUpdateLicenseAssetGroup = () =>
 
 /** Updates a license asset ruleset. */
 export const makeUpdateLicenseAssetRuleset = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       updateLicenseAssetRulesetOperation(),
     ),
@@ -2558,7 +2557,7 @@ export const makeUpdateLicenseAssetRuleset = () =>
 
 /** Modifies the attributes of an existing license configuration. Success means AWS accepted the request. */
 export const makeUpdateLicenseConfiguration = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       updateLicenseConfigurationOperation(),
     ),
@@ -2566,7 +2565,7 @@ export const makeUpdateLicenseConfiguration = () =>
 
 /** Updates a report generator. Success means AWS accepted the request. */
 export const makeUpdateLicenseManagerReportGenerator = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       updateLicenseManagerReportGeneratorOperation(),
     ),
@@ -2574,7 +2573,7 @@ export const makeUpdateLicenseManagerReportGenerator = () =>
 
 /** Adds or removes the specified license configurations for the specified Amazon Web Services resource. Success means AWS accepted the request. */
 export const makeUpdateLicenseSpecificationsForResource = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(
       updateLicenseSpecificationsForResourceOperation(),
     ),
@@ -2582,12 +2581,12 @@ export const makeUpdateLicenseSpecificationsForResource = () =>
 
 /** Updates License Manager settings for the current Region. Success means AWS accepted the request. */
 export const makeUpdateServiceSettings = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(licenseManagerService)(updateServiceSettingsOperation()),
   );
 
 /** The makeLicenseManagerClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeLicenseManagerClient = /* @__PURE__ */ FxEffect_map(
+export const makeLicenseManagerClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(licenseManagerService);

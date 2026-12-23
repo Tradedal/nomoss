@@ -698,6 +698,16 @@ export const Stripeaccount_capabilities = /* @__PURE__ */ initializeSchema(() =>
             "The status of the US customer_balance payments (USD currency) capability of the account, or whether the account can directly process US customer_balance charges.",
         }),
       ),
+      vipps_payments: Schema.optionalKey(
+        Schema.Union([
+          Schema.Literal("active"),
+          Schema.Literal("inactive"),
+          Schema.Literal("pending"),
+        ]).annotate({
+          description:
+            "The status of the Vipps capability of the account, or whether the account can directly process Vipps payments.",
+        }),
+      ),
       wero_payments: Schema.optionalKey(
         Schema.Union([
           Schema.Literal("active"),
@@ -2751,7 +2761,7 @@ export const Stripeaccount: Schema.Codec<Stripeaccount> =
         identifier: "Stripeaccount",
         title: "Account",
         description:
-          "For new integrations, we recommend using the [Accounts v2 API](/api/v2/core/accounts), in place of /v1/accounts and /v1/customers to represent a user.\n\nThis is an object representing a Stripe account. You can retrieve it to see\nproperties on the account like its current requirements or if the account is\nenabled to make live charges or receive payouts.\n\nFor accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection)\nis `application`, which includes Custom accounts, the properties below are always\nreturned.\n\nFor accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection)\nis `stripe`, which includes Standard and Express accounts, some properties are only returned\nuntil you create an [Account Link](/api/account_links) or [Account Session](/api/account_sessions)\nto start Connect Onboarding. Learn about the [differences between accounts](/connect/accounts).",
+          "For new integrations, we recommend using the [Accounts v2 API](/api/v2/core/accounts), in place of /v1/accounts and /v1/customers to represent a user.\n\nThis is an object representing a Stripe account. You can retrieve it to see\nproperties on the account like whether the account is enabled to make live charges\nor receive payouts. Connect platforms can also retrieve a connected account to see\nits current requirements.\n\nFor accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection)\nis `application`, which includes Custom accounts, the properties below are always\nreturned.\n\nFor accounts where [controller.requirement_collection](/api/accounts/object#account_object-controller-requirement_collection)\nis `stripe`, which includes Standard and Express accounts, some properties are only returned\nuntil you create an [Account Link](/api/account_links) or [Account Session](/api/account_sessions)\nto start Connect Onboarding. Learn about the [differences between accounts](/connect/accounts).",
       }),
   );
 export type Stripeaccount = {

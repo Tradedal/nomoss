@@ -1,6 +1,8 @@
 # AWS SDK service coverage
 
-[`@nomoss/aws-sdk`](../../providers/aws/sdk/README.md#installation) provides an Effect-native client for every service in the [AWS API catalog at revision `1b9ff13`](https://github.com/aws/api-models-aws/tree/1b9ff13fe6c28ea9774a527e53cda6a3b91369dc/models). Each client exposes the operations in its service model as Effects with typed results and errors.
+[`@nomoss/aws-sdk`](../../providers/aws/sdk/README.md#installation) provides Effect-native clients for 455 of the 457 services in the [AWS API catalog at revision `2db7585`](https://github.com/aws/api-models-aws/tree/2db75858fb106a3570a7f936172e785c7b2f12c1/models). Each client exposes the operations in its service model as Effects with typed results and errors.
+
+Assurance and Context require support for CBOR event streams before Nomoss can generate their clients. See [wire protocols](aws-sdk-feature-support.md#wire-protocols).
 
 ## Find a service operation
 

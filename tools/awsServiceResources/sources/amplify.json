@@ -2,7 +2,7 @@
   "serviceName": "Amplify",
   "smithy": {
     "specification": "refs/aws-api-models/models/amplify/service/2017-07-25/amplify-2017-07-25.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
     "sha256": "9033c233888c2fb8bd4bdf91d86a14933c5b046e89daf13680c126b5ea73a77d",
     "serviceId": "com.amazonaws.amplify#Amplify",
     "corrections": [

@@ -203,13 +203,21 @@ export type StripeTaxRegistrationPropsSchemaInputResourceInputProperties = {
       readonly [x: string]: Schema.Json;
     };
     readonly es?: {
+      readonly igic?: {
+        readonly place_of_supply_scheme: "inbound_goods" | "standard";
+      } & { readonly [x: string]: Schema.Json };
       readonly standard?: {
         readonly place_of_supply_scheme:
           | "inbound_goods"
           | "small_seller"
           | "standard";
       } & { readonly [x: string]: Schema.Json };
-      readonly type: "ioss" | "oss_non_union" | "oss_union" | "standard";
+      readonly type:
+        | "igic"
+        | "ioss"
+        | "oss_non_union"
+        | "oss_union"
+        | "standard";
     } & { readonly [x: string]: Schema.Json };
     readonly et?: {
       readonly standard?: {
@@ -654,9 +662,13 @@ export const StripeTaxRegistrationPropsSchemaInputResourceInputProperties =
   Schema.Struct({
     active_from: Schema.Union([
       Schema.Literal("now"),
-      Schema.Number.annotate({ format: "unix-time" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-      ),
+      Schema.Number.annotate({ format: "unix-time" })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ]).annotate({
       description:
         "Time at which the Tax Registration becomes active. It can be either `now` to indicate the current time, or a future timestamp measured in seconds since the Unix epoch.",
@@ -1495,6 +1507,22 @@ export const StripeTaxRegistrationPropsSchemaInputResourceInputProperties =
         es: Schema.optionalKey(
           Schema.StructWithRest(
             Schema.Struct({
+              igic: Schema.optionalKey(
+                Schema.StructWithRest(
+                  Schema.Struct({
+                    place_of_supply_scheme: Schema.Literals([
+                      "inbound_goods",
+                      "standard",
+                    ]),
+                  }),
+                  [
+                    Schema.Record(
+                      Schema.String,
+                      Schema.Json.annotate({ expected: "JSON value" }),
+                    ),
+                  ],
+                ).annotate({ title: "igic" }),
+              ),
               standard: Schema.optionalKey(
                 Schema.StructWithRest(
                   Schema.Struct({
@@ -1513,6 +1541,7 @@ export const StripeTaxRegistrationPropsSchemaInputResourceInputProperties =
                 ).annotate({ title: "standard" }),
               ),
               type: Schema.Literals([
+                "igic",
                 "ioss",
                 "oss_non_union",
                 "oss_union",
@@ -3319,6 +3348,12 @@ export const StripeTaxRegistrationPropsSchemaInputResourceInputProperties =
         description:
           "If set, the Tax Registration stops being active at this time. If not set, the Tax Registration will be active indefinitely. Timestamp measured in seconds since the Unix epoch.",
         format: "unix-time",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ),
   });

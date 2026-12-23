@@ -4,27 +4,36 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  isPropertyNames,
+  Never,
+  optionalKey,
   Array as Schema_Array,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
-  Never as Schema_Never,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
+  Struct,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
+    new globalThis.RegExp(
+      "^arn:aws:elemental-inference:.*:feed\\/[a-z0-9]{19}$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^((s3:\\/\\/(.*?)\\.(bmp|BMP|png|PNG))|(https?:\\/\\/(.*?)\\.(bmp|BMP|png|PNG)(\\?([^&=]+=[^&]+&)*[^&=]+=[^&]+)?))$",
       "u",
@@ -32,8 +41,8 @@ const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^((s3:\\/\\/(.*?)\\.(cube|CUBE))|(https?:\\/\\/(.*?)\\.(cube|CUBE)(\\?([^&=]+=[^&]+&)*[^&=]+=[^&]+)?))$",
       "u",
@@ -41,8 +50,8 @@ const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^((s3:\\/\\/(.*?)\\.(xml|XML))|(https?:\\/\\/(.*?)\\.(xml|XML)(\\?([^&=]+=[^&]+&)*[^&=]+=[^&]+)?))$",
       "u",
@@ -50,8 +59,8 @@ const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^s3:\\/\\/([^\\/]+\\/+)+((([^\\/]*)))|^https?:\\/\\/[^\\/].*[^&]$",
       "u",
@@ -59,14 +68,12 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^s3:\\/\\/.*\\/(ASSETMAP.xml)?$", "u"),
-  ),
+const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^s3:\\/\\/.*\\/(ASSETMAP.xml)?$", "u")),
 );
 
-const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^((([0-1]\\d)|(2[0-3]))(:[0-5]\\d){2}([:;][0-5]\\d))$",
       "u",
@@ -74,12 +81,12 @@ const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9_\\/_+=.@-]*$", "u")),
+const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_\\/_+=.@-]*$", "u")),
 );
 
-const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^(arn:[a-z-]+:secretsmanager:[\\w-]+:\\d{12}:secret:)?[a-zA-Z0-9_\\/_+=.@-]*$",
       "u",
@@ -87,18 +94,18 @@ const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp("^https:\\/\\/.*.(kantarmedia|55-prod).*$", "u"),
   ),
 );
 
-const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^s3:\\/\\/.*$", "u")),
+const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^s3:\\/\\/.*$", "u")),
 );
 
-const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^((s3:\\/\\/(.*)(\\.mov|[0-9]+\\.png))|(https?:\\/\\/(.*)(\\.mov|[0-9]+\\.png)(\\?([^&=]+=[^&]+&)*[^&=]+=[^&]+)?))$",
       "u",
@@ -106,18 +113,18 @@ const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp("^(^0x[A-Fa-f0-9]{0,8}$|^[1-9][0-9]{0,8}$)$", "u"),
   ),
 );
 
-const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^https:\\/\\/.*$", "u")),
+const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^https:\\/\\/.*$", "u")),
 );
 
-const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^([01][0-9]|2[0-4]):[0-5][0-9]:[0-5][0-9][:;][0-9]{2}$",
       "u",
@@ -125,8 +132,8 @@ const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^([0-9]{4})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
       "u",
@@ -134,22 +141,20 @@ const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^[A-Za-z]{2,3}(-[A-Za-z0-9-]+)?$", "u"),
-  ),
-);
-
 const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\w\\s]*$", "u")),
+  isPattern(new globalThis.RegExp("^[A-Za-z]{2,3}(-[A-Za-z0-9-]+)?$", "u")),
 );
 
 const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[A-Za-z]{2,3}(-[A-Za-z-]+)?$", "u")),
+  isPattern(new globalThis.RegExp("^[\\w\\s]*$", "u")),
 );
 
 const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(new globalThis.RegExp("^[A-Za-z]{2,3}(-[A-Za-z-]+)?$", "u")),
+);
+
+const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^\\s*<(.|\\n)*ManifestConfirmConditionNotification(.|\\n)*>\\s*$",
       "u",
@@ -157,8 +162,8 @@ const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_21 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^\\s*<(.|\\n)*SignalProcessingNotification(.|\\n)*>\\s*$",
       "u",
@@ -166,18 +171,18 @@ const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_21 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[A-Za-z0-9+\\/]+={0,2}$", "u")),
+const schemaPattern_22 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[A-Za-z0-9+\\/]+={0,2}$", "u")),
 );
 
-const schemaPattern_22 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_23 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp("^[A-Za-z0-9+\\/]{22}==$|^[A-Za-z0-9+\\/]{16}$", "u"),
   ),
 );
 
-const schemaPattern_23 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_24 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^[a-z-]{2,6}-(east|west|central|((north|south)(east|west)?))-[1-9]{1,2}$",
       "u",
@@ -185,8 +190,8 @@ const schemaPattern_23 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_24 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_25 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^([01][0-9]|2[0-4]):[0-5][0-9]:[0-5][0-9][:;][0-9]{2}(@[0-9]+(\\.[0-9]+)?(:[0-9]+)?)?$",
       "u",
@@ -194,8 +199,8 @@ const schemaPattern_24 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_25 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_26 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[a-z0-9-]*:events:[a-z0-9-]+:[0-9]{12}:connection\\/[a-zA-Z0-9-]+\\/[a-f0-9-]{36}$",
       "u",
@@ -203,8 +208,8 @@ const schemaPattern_25 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_26 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_27 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^(\\[|\\()?(-?(0|[1-9][0-9]*):(0|[1-9][0-9]{0,8}))?(_(-?(0|[1-9][0-9]*):(0|[1-9][0-9]{0,8}))?)?(\\]|\\))?$",
       "u",
@@ -212,8 +217,8 @@ const schemaPattern_26 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_27 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_28 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^((s3:\\/\\/(.*?)\\.(bmp|BMP|png|PNG|tga|TGA))|(https?:\\/\\/(.*?)\\.(bmp|BMP|png|PNG|tga|TGA)(\\?([^&=]+=[^&]+&)*[^&=]+=[^&]+)?))$",
       "u",
@@ -221,8 +226,8 @@ const schemaPattern_27 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_28 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_29 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^(arn:aws(-us-gov|-cn)?:kms:[a-z-]{2,6}-(east|west|central|((north|south)(east|west)?))-[1-9]{1,2}:\\d{12}:key\\/)?[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}|mrk-[a-fA-F0-9]{32}$",
       "u",
@@ -230,12 +235,12 @@ const schemaPattern_28 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_29 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[A-Za-z]{3}$", "u")),
+const schemaPattern_30 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[A-Za-z]{3}$", "u")),
 );
 
-const schemaPattern_30 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_31 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^((s3:\\/\\/(.*?)\\.(ttf))|(https?:\\/\\/(.*?)\\.(ttf)(\\?([^&=]+=[^&]+&)*[^&=]+=[^&]+)?))$",
       "u",
@@ -243,26 +248,24 @@ const schemaPattern_30 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_31 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$", "u"),
-  ),
-);
-
 const schemaPattern_32 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[1-8][0-9a-fA-F][0-9a-eA-E]$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$", "u")),
 );
 
 const schemaPattern_33 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[ -~]+$", "u")),
+  isPattern(new globalThis.RegExp("^[1-8][0-9a-fA-F][0-9a-eA-E]$", "u")),
 );
 
 const schemaPattern_34 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[0-9a-fA-F]{32}$", "u")),
+  isPattern(new globalThis.RegExp("^[ -~]+$", "u")),
 );
 
 const schemaPattern_35 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(new globalThis.RegExp("^[0-9a-fA-F]{32}$", "u")),
+);
+
+const schemaPattern_36 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^((s3:\\/\\/(.*?)\\.(scc|SCC|ttml|TTML|dfxp|DFXP|stl|STL|srt|SRT|xml|XML|smi|SMI|vtt|VTT|webvtt|WEBVTT))|(https?:\\/\\/(.*?)\\.(scc|SCC|ttml|TTML|dfxp|DFXP|stl|STL|srt|SRT|xml|XML|smi|SMI|vtt|VTT|webvtt|WEBVTT)(\\?([^&=]+=[^&]+&)*[^&=]+=[^&]+)?))$",
       "u",
@@ -270,12 +273,12 @@ const schemaPattern_35 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_36 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^arn:aws(-us-gov)?:acm:.*$", "u")),
+const schemaPattern_37 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^arn:aws(-us-gov)?:acm:.*$", "u")),
 );
 
-const schemaPattern_37 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_38 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
       "u",
@@ -283,18 +286,18 @@ const schemaPattern_37 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_38 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\w-]+$", "u")),
+const schemaPattern_39 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[\\w-]+$", "u")),
 );
 
-const schemaPattern_39 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_40 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp("^https:\\/\\/[^:@\\/]*(:\\d*)?(\\/.*)?$", "u"),
   ),
 );
 
-const schemaPattern_40 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_41 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^(identity|[A-Za-z]{2,6}(\\.[A-Za-z0-9-]{1,63})+)$",
       "u",
@@ -302,16 +305,16 @@ const schemaPattern_40 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_41 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^(\\d+(\\/\\d+)*)$", "u")),
-);
-
 const schemaPattern_42 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[A-Za-z0-9]{32}$", "u")),
+  isPattern(new globalThis.RegExp("^(\\d+(\\/\\d+)*)$", "u")),
 );
 
 const schemaPattern_43 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(new globalThis.RegExp("^[A-Za-z0-9]{32}$", "u")),
+);
+
+const schemaPattern_44 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-us-gov|-cn)?:kms:[a-z-]{2,6}-(east|west|central|((north|south)(east|west)?))-[1-9]{1,2}:\\d{12}:key\\/([a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}|mrk-[a-fA-F0-9]{32})$",
       "u",
@@ -321,7 +324,7 @@ const schemaPattern_43 = /* @__PURE__ */ initializeSchema(() =>
 
 export const AssociateCertificateRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String,
     }),
 );
@@ -330,8 +333,8 @@ export type AssociateCertificateRequest =
   typeof AssociateCertificateRequest.Type;
 
 export const BadRequestException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -364,7 +367,7 @@ export const TooManyRequestsException = BadRequestException;
 export type TooManyRequestsException = typeof TooManyRequestsException.Type;
 
 export const CancelJobRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Id: Schema_String,
   }),
 );
@@ -372,7 +375,7 @@ export const CancelJobRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CancelJobRequest = typeof CancelJobRequest.Type;
 
 export const CreateResourceShareRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     jobId: Schema_String,
     supportCaseId: Schema_String,
   }),
@@ -381,7 +384,7 @@ export const CreateResourceShareRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateResourceShareRequest = typeof CreateResourceShareRequest.Type;
 
 export const DeleteJobTemplateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: Schema_String,
   }),
 );
@@ -389,7 +392,7 @@ export const DeleteJobTemplateRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DeleteJobTemplateRequest = typeof DeleteJobTemplateRequest.Type;
 
 export const DeletePolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Record(Schema_String, Schema_Never),
+  Schema_Record(Schema_String, Never),
 );
 
 export type DeletePolicyRequest = typeof DeletePolicyRequest.Type;
@@ -404,7 +407,7 @@ export type DeleteQueueRequest = typeof DeleteQueueRequest.Type;
 
 export const DisassociateCertificateRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Arn: Schema_String,
     }),
 );
@@ -441,21 +444,21 @@ export const ListTagsForResourceRequest = DisassociateCertificateRequest;
 export type ListTagsForResourceRequest = typeof ListTagsForResourceRequest.Type;
 
 export const ListVersionsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MaxResults: Schema_optionalKey(
+  Struct({
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -468,8 +471,8 @@ export type UnprocessableEntityException =
 
 export const StartJobsQueryResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      id: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -477,11 +480,9 @@ export type StartJobsQueryResponseContent =
   typeof StartJobsQueryResponseContent.Type;
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Arn: Schema_String,
-    tagKeys: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
+    tagKeys: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
   }),
 );
 
@@ -494,22 +495,22 @@ export const BillingTagsSource = /* @__PURE__ */ initializeSchema(() =>
 export type BillingTagsSource = typeof BillingTagsSource.Type;
 
 export const HopDestination = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    priority: Schema_optionalKey(
+  Struct({
+    priority: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-50).annotate({
+          isGreaterThanOrEqualTo(-50).annotate({
             expected: "a value greater than or equal to -50",
           }),
-          Schema_isLessThanOrEqualTo(50).annotate({
+          isLessThanOrEqualTo(50).annotate({
             expected: "a value less than or equal to 50",
           }),
         ),
       ),
     ),
-    queue: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    waitMinutes: Schema_optionalKey(
+    queue: optionalKey(optionalRestJsonMember(Schema_String)),
+    waitMinutes: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "HopDestination" }),
@@ -531,7 +532,7 @@ export type StatusUpdateInterval = typeof StatusUpdateInterval.Type;
 
 export const __mapOf__string = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_String).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "__mapOf__string",
       expected: "an object with property names matching the schema",
     }),
@@ -559,8 +560,8 @@ export const DescribeEndpointsMode = /* @__PURE__ */ initializeSchema(() =>
 export type DescribeEndpointsMode = typeof DescribeEndpointsMode.Type;
 
 export const Endpoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    url: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    url: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "Endpoint" }),
 );
 
@@ -603,21 +604,21 @@ export const QueueListBy = /* @__PURE__ */ initializeSchema(() =>
 export type QueueListBy = typeof QueueListBy.Type;
 
 export const JobEngineVersion = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    expirationDate: Schema_optionalKey(
+  Struct({
+    expirationDate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    version: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    version: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "JobEngineVersion" }),
 );
 
 export type JobEngineVersion = typeof JobEngineVersion.Type;
 
 export const ProbeInputFile = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fileUrl: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    fileUrl: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ProbeInputFile" }),
 );
 
@@ -629,11 +630,23 @@ export const AccelerationMode = /* @__PURE__ */ initializeSchema(() =>
 
 export type AccelerationMode = typeof AccelerationMode.Type;
 
+export const ElementalInferenceFeedConfigurationSource =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      feedArn: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern)),
+      ),
+    }).annotate({ identifier: "ElementalInferenceFeedConfigurationSource" }),
+  );
+
+export type ElementalInferenceFeedConfigurationSource =
+  typeof ElementalInferenceFeedConfigurationSource.Type;
+
 export const AvailBlanking = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    availBlankingImage: Schema_optionalKey(
+  Struct({
+    availBlankingImage: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinCodePoints(14), schemaPattern),
+        Schema_String.check(isMinCodePoints(14), schemaPattern_2),
       ),
     ),
   }).annotate({ identifier: "AvailBlanking" }),
@@ -642,82 +655,82 @@ export const AvailBlanking = /* @__PURE__ */ initializeSchema(() =>
 export type AvailBlanking = typeof AvailBlanking.Type;
 
 export const KantarWatermarkSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    channelName: Schema_optionalKey(
+  Struct({
+    channelName: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(20)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(20)),
       ),
     ),
-    contentReference: Schema_optionalKey(
+    contentReference: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(50),
-          schemaPattern_7,
-        ),
-      ),
-    ),
-    credentialsSecretName: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
+          isMinLength(1),
+          isMaxCodePoints(50),
           schemaPattern_8,
         ),
       ),
     ),
-    fileOffset: Schema_optionalKey(
+    credentialsSecretName: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_9,
+        ),
+      ),
+    ),
+    fileOffset: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    kantarLicenseId: Schema_optionalKey(
+    kantarLicenseId: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    kantarServerUrl: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_9)),
-    ),
-    logDestination: Schema_optionalKey(
+    kantarServerUrl: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    metadata3: Schema_optionalKey(
+    logDestination: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_11)),
+    ),
+    metadata3: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(50)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(50)),
       ),
     ),
-    metadata4: Schema_optionalKey(
+    metadata4: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(50)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(50)),
       ),
     ),
-    metadata5: Schema_optionalKey(
+    metadata5: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(50)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(50)),
       ),
     ),
-    metadata6: Schema_optionalKey(
+    metadata6: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(50)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(50)),
       ),
     ),
-    metadata7: Schema_optionalKey(
+    metadata7: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(50)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(50)),
       ),
     ),
-    metadata8: Schema_optionalKey(
+    metadata8: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(50)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(50)),
       ),
     ),
   }).annotate({ identifier: "KantarWatermarkSettings" }),
@@ -726,21 +739,21 @@ export const KantarWatermarkSettings = /* @__PURE__ */ initializeSchema(() =>
 export type KantarWatermarkSettings = typeof KantarWatermarkSettings.Type;
 
 export const NielsenConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    breakoutCode: Schema_optionalKey(
+  Struct({
+    breakoutCode: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(0).annotate({
+          isLessThanOrEqualTo(0).annotate({
             expected: "a value less than or equal to 0",
           }),
         ),
       ),
     ),
-    distributorId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    distributorId: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "NielsenConfiguration" }),
 );
 
@@ -759,23 +772,19 @@ export const JobPhase = /* @__PURE__ */ initializeSchema(() =>
 export type JobPhase = typeof JobPhase.Type;
 
 export const JobMessages = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    info: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    warning: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
+  Struct({
+    info: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    warning: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
   }).annotate({ identifier: "JobMessages" }),
 );
 
 export type JobMessages = typeof JobMessages.Type;
 
 export const QueueTransition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    destinationQueue: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    sourceQueue: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    timestamp: Schema_optionalKey(
+  Struct({
+    destinationQueue: optionalKey(optionalRestJsonMember(Schema_String)),
+    sourceQueue: optionalKey(optionalRestJsonMember(Schema_String)),
+    timestamp: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -792,18 +801,18 @@ export const ShareStatus = /* @__PURE__ */ initializeSchema(() =>
 export type ShareStatus = typeof ShareStatus.Type;
 
 export const Timing = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    finishTime: Schema_optionalKey(
+  Struct({
+    finishTime: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    startTime: Schema_optionalKey(
+    startTime: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    submitTime: Schema_optionalKey(
+    submitTime: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -814,7 +823,7 @@ export const Timing = /* @__PURE__ */ initializeSchema(() =>
 export type Timing = typeof Timing.Type;
 
 export const WarningGroup = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     code: Schema_Number.check(Schema_isFinite()),
     count: Schema_Number.check(Schema_isFinite()),
   }).annotate({ identifier: "WarningGroup" }),
@@ -841,11 +850,11 @@ export const RenewalType = /* @__PURE__ */ initializeSchema(() =>
 export type RenewalType = typeof RenewalType.Type;
 
 export const ServiceOverride = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    overrideValue: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    value: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    overrideValue: optionalKey(optionalRestJsonMember(Schema_String)),
+    value: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ServiceOverride" }),
 );
 
@@ -858,35 +867,35 @@ export const InputPolicy = /* @__PURE__ */ initializeSchema(() =>
 export type InputPolicy = typeof InputPolicy.Type;
 
 export const Metadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    eTag: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    fileSize: Schema_optionalKey(
+  Struct({
+    eTag: optionalKey(optionalRestJsonMember(Schema_String)),
+    fileSize: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    lastModified: Schema_optionalKey(
+    lastModified: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    mimeType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    mimeType: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "Metadata" }),
 );
 
 export type Metadata = typeof Metadata.Type;
 
 export const TrackMapping = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioTrackIndexes: Schema_optionalKey(
+  Struct({
+    audioTrackIndexes: optionalKey(
       optionalRestJsonMember(
         Schema_Array(Schema_Number.check(Schema_isFinite())),
       ),
     ),
-    dataTrackIndexes: Schema_optionalKey(
+    dataTrackIndexes: optionalKey(
       optionalRestJsonMember(
         Schema_Array(Schema_Number.check(Schema_isFinite())),
       ),
     ),
-    videoTrackIndexes: Schema_optionalKey(
+    videoTrackIndexes: optionalKey(
       optionalRestJsonMember(
         Schema_Array(Schema_Number.check(Schema_isFinite())),
       ),
@@ -910,9 +919,9 @@ export type ColorSpace = typeof ColorSpace.Type;
 
 export const EsamManifestConfirmConditionNotification =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      mccXml: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String.check(schemaPattern_19)),
+    Struct({
+      mccXml: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_20)),
       ),
     }).annotate({ identifier: "EsamManifestConfirmConditionNotification" }),
   );
@@ -922,9 +931,9 @@ export type EsamManifestConfirmConditionNotification =
 
 export const EsamSignalProcessingNotification =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      sccXml: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String.check(schemaPattern_20)),
+    Struct({
+      sccXml: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_21)),
       ),
     }).annotate({ identifier: "EsamSignalProcessingNotification" }),
   );
@@ -951,54 +960,54 @@ export const AdvancedInputFilter = /* @__PURE__ */ initializeSchema(() =>
 export type AdvancedInputFilter = typeof AdvancedInputFilter.Type;
 
 export const Rectangle = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    height: Schema_optionalKey(
+  Struct({
+    height: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(2).annotate({
+          isGreaterThanOrEqualTo(2).annotate({
             expected: "a value greater than or equal to 2",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    width: Schema_optionalKey(
+    width: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(2).annotate({
+          isGreaterThanOrEqualTo(2).annotate({
             expected: "a value greater than or equal to 2",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    x: Schema_optionalKey(
+    x: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    y: Schema_optionalKey(
+    y: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
@@ -1028,12 +1037,12 @@ export const InputFilterEnable = /* @__PURE__ */ initializeSchema(() =>
 export type InputFilterEnable = typeof InputFilterEnable.Type;
 
 export const InputClipping = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    endTimecode: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_24)),
+  Struct({
+    endTimecode: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_25)),
     ),
-    startTimecode: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_24)),
+    startTimecode: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_25)),
     ),
   }).annotate({ identifier: "InputClipping" }),
 );
@@ -1059,98 +1068,98 @@ export const InputTimecodeSource = /* @__PURE__ */ initializeSchema(() =>
 export type InputTimecodeSource = typeof InputTimecodeSource.Type;
 
 export const InputVideoGenerator = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    channels: Schema_optionalKey(
+  Struct({
+    channels: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(32).annotate({
+          isLessThanOrEqualTo(32).annotate({
             expected: "a value less than or equal to 32",
           }),
         ),
       ),
     ),
-    duration: Schema_optionalKey(
+    duration: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(86400000).annotate({
+          isLessThanOrEqualTo(86400000).annotate({
             expected: "a value less than or equal to 86400000",
           }),
         ),
       ),
     ),
-    framerateDenominator: Schema_optionalKey(
+    framerateDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(1001).annotate({
+          isLessThanOrEqualTo(1001).annotate({
             expected: "a value less than or equal to 1001",
           }),
         ),
       ),
     ),
-    framerateNumerator: Schema_optionalKey(
+    framerateNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(60000).annotate({
+          isLessThanOrEqualTo(60000).annotate({
             expected: "a value less than or equal to 60000",
           }),
         ),
       ),
     ),
-    height: Schema_optionalKey(
+    height: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8192).annotate({
+          isLessThanOrEqualTo(8192).annotate({
             expected: "a value less than or equal to 8192",
           }),
         ),
       ),
     ),
-    imageInput: Schema_optionalKey(
+    imageInput: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinCodePoints(14), schemaPattern_27),
+        Schema_String.check(isMinCodePoints(14), schemaPattern_28),
       ),
     ),
-    sampleRate: Schema_optionalKey(
+    sampleRate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32000).annotate({
+          isGreaterThanOrEqualTo(32000).annotate({
             expected: "a value greater than or equal to 32000",
           }),
-          Schema_isLessThanOrEqualTo(48000).annotate({
+          isLessThanOrEqualTo(48000).annotate({
             expected: "a value less than or equal to 48000",
           }),
         ),
       ),
     ),
-    width: Schema_optionalKey(
+    width: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8192).annotate({
+          isLessThanOrEqualTo(8192).annotate({
             expected: "a value less than or equal to 8192",
           }),
         ),
@@ -1163,28 +1172,28 @@ export type InputVideoGenerator = typeof InputVideoGenerator.Type;
 
 export const MotionImageInsertionFramerate = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      framerateDenominator: Schema_optionalKey(
+    Struct({
+      framerateDenominator: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(17895697).annotate({
+            isLessThanOrEqualTo(17895697).annotate({
               expected: "a value less than or equal to 17895697",
             }),
           ),
         ),
       ),
-      framerateNumerator: Schema_optionalKey(
+      framerateNumerator: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(2147483640).annotate({
+            isLessThanOrEqualTo(2147483640).annotate({
               expected: "a value less than or equal to 2147483640",
             }),
           ),
@@ -1203,28 +1212,28 @@ export const MotionImageInsertionMode = /* @__PURE__ */ initializeSchema(() =>
 export type MotionImageInsertionMode = typeof MotionImageInsertionMode.Type;
 
 export const MotionImageInsertionOffset = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    imageX: Schema_optionalKey(
+  Struct({
+    imageX: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    imageY: Schema_optionalKey(
+    imageY: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
@@ -1272,12 +1281,12 @@ export const TimecodeSource = /* @__PURE__ */ initializeSchema(() =>
 export type TimecodeSource = typeof TimecodeSource.Type;
 
 export const Id3Insertion = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id3: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_21)),
+  Struct({
+    id3: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_22)),
     ),
-    timecode: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_14)),
+    timecode: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_15)),
     ),
   }).annotate({ identifier: "Id3Insertion" }),
 );
@@ -1394,11 +1403,9 @@ export const AdvancedInputFilterSharpen = /* @__PURE__ */ initializeSchema(() =>
 export type AdvancedInputFilterSharpen = typeof AdvancedInputFilterSharpen.Type;
 
 export const AudioSelectorGroup = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioSelectorNames: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Array(Schema_String.check(Schema_isMinLength(1))),
-      ),
+  Struct({
+    audioSelectorNames: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String.check(isMinLength(1)))),
     ),
   }).annotate({ identifier: "AudioSelectorGroup" }),
 );
@@ -1412,127 +1419,127 @@ export const DecryptionMode = /* @__PURE__ */ initializeSchema(() =>
 export type DecryptionMode = typeof DecryptionMode.Type;
 
 export const InsertableImage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    duration: Schema_optionalKey(
+  Struct({
+    duration: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    fadeIn: Schema_optionalKey(
+    fadeIn: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    fadeOut: Schema_optionalKey(
+    fadeOut: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    height: Schema_optionalKey(
+    height: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    imageInserterInput: Schema_optionalKey(
+    imageInserterInput: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinCodePoints(14), schemaPattern_27),
+        Schema_String.check(isMinCodePoints(14), schemaPattern_28),
       ),
     ),
-    imageX: Schema_optionalKey(
+    imageX: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    imageY: Schema_optionalKey(
+    imageY: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    layer: Schema_optionalKey(
+    layer: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(99).annotate({
+          isLessThanOrEqualTo(99).annotate({
             expected: "a value less than or equal to 99",
           }),
         ),
       ),
     ),
-    opacity: Schema_optionalKey(
+    opacity: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    startTime: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_6)),
+    startTime: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_7)),
     ),
-    width: Schema_optionalKey(
+    width: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
@@ -1544,9 +1551,9 @@ export const InsertableImage = /* @__PURE__ */ initializeSchema(() =>
 export type InsertableImage = typeof InsertableImage.Type;
 
 export const MultiViewInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fileInput: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_4)),
+  Struct({
+    fileInput: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_5)),
     ),
   }).annotate({ identifier: "MultiViewInput" }),
 );
@@ -1584,158 +1591,158 @@ export const EmbeddedTimecodeOverride = /* @__PURE__ */ initializeSchema(() =>
 export type EmbeddedTimecodeOverride = typeof EmbeddedTimecodeOverride.Type;
 
 export const Hdr10Metadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bluePrimaryX: Schema_optionalKey(
+  Struct({
+    bluePrimaryX: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(50000).annotate({
+          isLessThanOrEqualTo(50000).annotate({
             expected: "a value less than or equal to 50000",
           }),
         ),
       ),
     ),
-    bluePrimaryY: Schema_optionalKey(
+    bluePrimaryY: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(50000).annotate({
+          isLessThanOrEqualTo(50000).annotate({
             expected: "a value less than or equal to 50000",
           }),
         ),
       ),
     ),
-    greenPrimaryX: Schema_optionalKey(
+    greenPrimaryX: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(50000).annotate({
+          isLessThanOrEqualTo(50000).annotate({
             expected: "a value less than or equal to 50000",
           }),
         ),
       ),
     ),
-    greenPrimaryY: Schema_optionalKey(
+    greenPrimaryY: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(50000).annotate({
+          isLessThanOrEqualTo(50000).annotate({
             expected: "a value less than or equal to 50000",
           }),
         ),
       ),
     ),
-    maxContentLightLevel: Schema_optionalKey(
+    maxContentLightLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
     ),
-    maxFrameAverageLightLevel: Schema_optionalKey(
+    maxFrameAverageLightLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
     ),
-    maxLuminance: Schema_optionalKey(
+    maxLuminance: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    minLuminance: Schema_optionalKey(
+    minLuminance: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    redPrimaryX: Schema_optionalKey(
+    redPrimaryX: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(50000).annotate({
+          isLessThanOrEqualTo(50000).annotate({
             expected: "a value less than or equal to 50000",
           }),
         ),
       ),
     ),
-    redPrimaryY: Schema_optionalKey(
+    redPrimaryY: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(50000).annotate({
+          isLessThanOrEqualTo(50000).annotate({
             expected: "a value less than or equal to 50000",
           }),
         ),
       ),
     ),
-    whitePointX: Schema_optionalKey(
+    whitePointX: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(50000).annotate({
+          isLessThanOrEqualTo(50000).annotate({
             expected: "a value less than or equal to 50000",
           }),
         ),
       ),
     ),
-    whitePointY: Schema_optionalKey(
+    whitePointY: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(50000).annotate({
+          isLessThanOrEqualTo(50000).annotate({
             expected: "a value less than or equal to 50000",
           }),
         ),
@@ -1793,11 +1800,11 @@ export type ElementalInferenceFeedManagementState =
   typeof ElementalInferenceFeedManagementState.Type;
 
 export const VideoDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    heightInPx: Schema_optionalKey(
+  Struct({
+    heightInPx: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    widthInPx: Schema_optionalKey(
+    widthInPx: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "VideoDetail" }),
@@ -1851,41 +1858,41 @@ export const SlowPalPitchCorrection = /* @__PURE__ */ initializeSchema(() =>
 export type SlowPalPitchCorrection = typeof SlowPalPitchCorrection.Type;
 
 export const AiffSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bitDepth: Schema_optionalKey(
+  Struct({
+    bitDepth: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(16).annotate({
+          isGreaterThanOrEqualTo(16).annotate({
             expected: "a value greater than or equal to 16",
           }),
-          Schema_isLessThanOrEqualTo(24).annotate({
+          isLessThanOrEqualTo(24).annotate({
             expected: "a value less than or equal to 24",
           }),
         ),
       ),
     ),
-    channels: Schema_optionalKey(
+    channels: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(64).annotate({
+          isLessThanOrEqualTo(64).annotate({
             expected: "a value less than or equal to 64",
           }),
         ),
       ),
     ),
-    sampleRate: Schema_optionalKey(
+    sampleRate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(8000).annotate({
+          isGreaterThanOrEqualTo(8000).annotate({
             expected: "a value greater than or equal to 8000",
           }),
-          Schema_isLessThanOrEqualTo(192000).annotate({
+          isLessThanOrEqualTo(192000).annotate({
             expected: "a value less than or equal to 192000",
           }),
         ),
@@ -1902,42 +1909,75 @@ export const AudioCodec = /* @__PURE__ */ initializeSchema(() =>
 
 export type AudioCodec = typeof AudioCodec.Type;
 
-export const FlacSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bitDepth: Schema_optionalKey(
+export const DtscSettings = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(16).annotate({
+          isGreaterThanOrEqualTo(768000).annotate({
+            expected: "a value greater than or equal to 768000",
+          }),
+          isLessThanOrEqualTo(768000).annotate({
+            expected: "a value less than or equal to 768000",
+          }),
+        ),
+      ),
+    ),
+    sampleRate: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(48000).annotate({
+            expected: "a value greater than or equal to 48000",
+          }),
+          isLessThanOrEqualTo(48000).annotate({
+            expected: "a value less than or equal to 48000",
+          }),
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "DtscSettings" }),
+);
+
+export type DtscSettings = typeof DtscSettings.Type;
+
+export const FlacSettings = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    bitDepth: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(16).annotate({
             expected: "a value greater than or equal to 16",
           }),
-          Schema_isLessThanOrEqualTo(24).annotate({
+          isLessThanOrEqualTo(24).annotate({
             expected: "a value less than or equal to 24",
           }),
         ),
       ),
     ),
-    channels: Schema_optionalKey(
+    channels: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(8).annotate({
+          isLessThanOrEqualTo(8).annotate({
             expected: "a value less than or equal to 8",
           }),
         ),
       ),
     ),
-    sampleRate: Schema_optionalKey(
+    sampleRate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(22050).annotate({
+          isGreaterThanOrEqualTo(22050).annotate({
             expected: "a value greater than or equal to 22050",
           }),
-          Schema_isLessThanOrEqualTo(192000).annotate({
+          isLessThanOrEqualTo(192000).annotate({
             expected: "a value less than or equal to 192000",
           }),
         ),
@@ -1949,41 +1989,41 @@ export const FlacSettings = /* @__PURE__ */ initializeSchema(() =>
 export type FlacSettings = typeof FlacSettings.Type;
 
 export const OpusSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bitrate: Schema_optionalKey(
+  Struct({
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32000).annotate({
+          isGreaterThanOrEqualTo(32000).annotate({
             expected: "a value greater than or equal to 32000",
           }),
-          Schema_isLessThanOrEqualTo(192000).annotate({
+          isLessThanOrEqualTo(192000).annotate({
             expected: "a value less than or equal to 192000",
           }),
         ),
       ),
     ),
-    channels: Schema_optionalKey(
+    channels: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2).annotate({
+          isLessThanOrEqualTo(2).annotate({
             expected: "a value less than or equal to 2",
           }),
         ),
       ),
     ),
-    sampleRate: Schema_optionalKey(
+    sampleRate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(16000).annotate({
+          isGreaterThanOrEqualTo(16000).annotate({
             expected: "a value greater than or equal to 16000",
           }),
-          Schema_isLessThanOrEqualTo(48000).annotate({
+          isLessThanOrEqualTo(48000).annotate({
             expected: "a value less than or equal to 48000",
           }),
         ),
@@ -1995,41 +2035,41 @@ export const OpusSettings = /* @__PURE__ */ initializeSchema(() =>
 export type OpusSettings = typeof OpusSettings.Type;
 
 export const VorbisSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    channels: Schema_optionalKey(
+  Struct({
+    channels: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2).annotate({
+          isLessThanOrEqualTo(2).annotate({
             expected: "a value less than or equal to 2",
           }),
         ),
       ),
     ),
-    sampleRate: Schema_optionalKey(
+    sampleRate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(22050).annotate({
+          isGreaterThanOrEqualTo(22050).annotate({
             expected: "a value greater than or equal to 22050",
           }),
-          Schema_isLessThanOrEqualTo(48000).annotate({
+          isLessThanOrEqualTo(48000).annotate({
             expected: "a value less than or equal to 48000",
           }),
         ),
       ),
     ),
-    vbrQuality: Schema_optionalKey(
+    vbrQuality: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-1).annotate({
+          isGreaterThanOrEqualTo(-1).annotate({
             expected: "a value greater than or equal to -1",
           }),
-          Schema_isLessThanOrEqualTo(10).annotate({
+          isLessThanOrEqualTo(10).annotate({
             expected: "a value less than or equal to 10",
           }),
         ),
@@ -2048,28 +2088,28 @@ export type CaptionDestinationType = typeof CaptionDestinationType.Type;
 
 export const EmbeddedDestinationSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      destination608ChannelNumber: Schema_optionalKey(
+    Struct({
+      destination608ChannelNumber: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(4).annotate({
+            isLessThanOrEqualTo(4).annotate({
               expected: "a value less than or equal to 4",
             }),
           ),
         ),
       ),
-      destination708ServiceNumber: Schema_optionalKey(
+      destination708ServiceNumber: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(6).annotate({
+            isLessThanOrEqualTo(6).annotate({
               expected: "a value less than or equal to 6",
             }),
           ),
@@ -2182,33 +2222,33 @@ export const M2tsDataPtsControl = /* @__PURE__ */ initializeSchema(() =>
 export type M2tsDataPtsControl = typeof M2tsDataPtsControl.Type;
 
 export const DvbNitSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    networkId: Schema_optionalKey(
+  Struct({
+    networkId: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
     ),
-    networkName: Schema_optionalKey(
+    networkName: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
-    nitInterval: Schema_optionalKey(
+    nitInterval: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(25).annotate({
+          isGreaterThanOrEqualTo(25).annotate({
             expected: "a value greater than or equal to 25",
           }),
-          Schema_isLessThanOrEqualTo(10000).annotate({
+          isLessThanOrEqualTo(10000).annotate({
             expected: "a value less than or equal to 10000",
           }),
         ),
@@ -2220,15 +2260,15 @@ export const DvbNitSettings = /* @__PURE__ */ initializeSchema(() =>
 export type DvbNitSettings = typeof DvbNitSettings.Type;
 
 export const DvbTdtSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    tdtInterval: Schema_optionalKey(
+  Struct({
+    tdtInterval: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(30000).annotate({
+          isLessThanOrEqualTo(30000).annotate({
             expected: "a value less than or equal to 30000",
           }),
         ),
@@ -2300,15 +2340,15 @@ export const M2tsRateMode = /* @__PURE__ */ initializeSchema(() =>
 export type M2tsRateMode = typeof M2tsRateMode.Type;
 
 export const M2tsScte35Esam = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    scte35EsamPid: Schema_optionalKey(
+  Struct({
+    scte35EsamPid: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8182).annotate({
+          isLessThanOrEqualTo(8182).annotate({
             expected: "a value less than or equal to 8182",
           }),
         ),
@@ -2515,54 +2555,54 @@ export const VideoCodec = /* @__PURE__ */ initializeSchema(() =>
 export type VideoCodec = typeof VideoCodec.Type;
 
 export const FrameCaptureSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    framerateDenominator: Schema_optionalKey(
+  Struct({
+    framerateDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    framerateNumerator: Schema_optionalKey(
+    framerateNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    maxCaptures: Schema_optionalKey(
+    maxCaptures: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(10000000).annotate({
+          isLessThanOrEqualTo(10000000).annotate({
             expected: "a value less than or equal to 10000000",
           }),
         ),
       ),
     ),
-    quality: Schema_optionalKey(
+    quality: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -2573,42 +2613,50 @@ export const FrameCaptureSettings = /* @__PURE__ */ initializeSchema(() =>
 
 export type FrameCaptureSettings = typeof FrameCaptureSettings.Type;
 
+export const DynamicMultiviewSettingsEnabled = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_String.annotate({ identifier: "DynamicMultiviewSettingsEnabled" }),
+);
+
+export type DynamicMultiviewSettingsEnabled =
+  typeof DynamicMultiviewSettingsEnabled.Type;
+
 export const DurationControl = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    integerDurationMaximumCompressionDenominator: Schema_optionalKey(
+  Struct({
+    integerDurationMaximumCompressionDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    integerDurationMaximumCompressionNumerator: Schema_optionalKey(
+    integerDurationMaximumCompressionNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    integerDurationTrimThresholdMilliseconds: Schema_optionalKey(
+    integerDurationTrimThresholdMilliseconds: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
@@ -2620,28 +2668,28 @@ export const DurationControl = /* @__PURE__ */ initializeSchema(() =>
 export type DurationControl = typeof DurationControl.Type;
 
 export const Hdr10Plus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    masteringMonitorNits: Schema_optionalKey(
+  Struct({
+    masteringMonitorNits: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(4000).annotate({
+          isLessThanOrEqualTo(4000).annotate({
             expected: "a value less than or equal to 4000",
           }),
         ),
       ),
     ),
-    targetMonitorNits: Schema_optionalKey(
+    targetMonitorNits: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(4000).annotate({
+          isLessThanOrEqualTo(4000).annotate({
             expected: "a value less than or equal to 4000",
           }),
         ),
@@ -2659,8 +2707,8 @@ export const Codec = /* @__PURE__ */ initializeSchema(() =>
 export type Codec = typeof Codec.Type;
 
 export const DataProperties = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    languageCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    languageCode: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "DataProperties" }),
 );
 
@@ -2709,12 +2757,12 @@ export const VideoOverlayUnit = /* @__PURE__ */ initializeSchema(() =>
 export type VideoOverlayUnit = typeof VideoOverlayUnit.Type;
 
 export const VideoOverlayInputClipping = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    endTimecode: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_24)),
+  Struct({
+    endTimecode: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_25)),
     ),
-    startTimecode: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_24)),
+    startTimecode: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_25)),
     ),
   }).annotate({ identifier: "VideoOverlayInputClipping" }),
 );
@@ -2722,14 +2770,12 @@ export const VideoOverlayInputClipping = /* @__PURE__ */ initializeSchema(() =>
 export type VideoOverlayInputClipping = typeof VideoOverlayInputClipping.Type;
 
 export const CmafAdditionalManifest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    manifestNameModifier: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMinLength(1))),
+  Struct({
+    manifestNameModifier: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMinLength(1))),
     ),
-    selectedOutputs: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Array(Schema_String.check(Schema_isMinLength(1))),
-      ),
+    selectedOutputs: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String.check(isMinLength(1)))),
     ),
   }).annotate({ identifier: "CmafAdditionalManifest" }),
 );
@@ -2857,14 +2903,12 @@ export type CmafWriteSegmentTimelineInRepresentation =
   typeof CmafWriteSegmentTimelineInRepresentation.Type;
 
 export const DashAdditionalManifest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    manifestNameModifier: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMinLength(1))),
+  Struct({
+    manifestNameModifier: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMinLength(1))),
     ),
-    selectedOutputs: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Array(Schema_String.check(Schema_isMinLength(1))),
-      ),
+    selectedOutputs: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String.check(isMinLength(1)))),
     ),
   }).annotate({ identifier: "DashAdditionalManifest" }),
 );
@@ -2955,14 +2999,12 @@ export const HlsAdMarkers = /* @__PURE__ */ initializeSchema(() =>
 export type HlsAdMarkers = typeof HlsAdMarkers.Type;
 
 export const HlsAdditionalManifest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    manifestNameModifier: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMinLength(1))),
+  Struct({
+    manifestNameModifier: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMinLength(1))),
     ),
-    selectedOutputs: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Array(Schema_String.check(Schema_isMinLength(1))),
-      ),
+    selectedOutputs: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String.check(isMinLength(1)))),
     ),
   }).annotate({ identifier: "HlsAdditionalManifest" }),
 );
@@ -3080,14 +3122,12 @@ export const HlsTimedMetadataId3Frame = /* @__PURE__ */ initializeSchema(() =>
 export type HlsTimedMetadataId3Frame = typeof HlsTimedMetadataId3Frame.Type;
 
 export const MsSmoothAdditionalManifest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    manifestNameModifier: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMinLength(1))),
+  Struct({
+    manifestNameModifier: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMinLength(1))),
     ),
-    selectedOutputs: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Array(Schema_String.check(Schema_isMinLength(1))),
-      ),
+    selectedOutputs: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String.check(isMinLength(1)))),
     ),
   }).annotate({ identifier: "MsSmoothAdditionalManifest" }),
 );
@@ -3112,6 +3152,12 @@ export const MsSmoothManifestEncoding = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type MsSmoothManifestEncoding = typeof MsSmoothManifestEncoding.Type;
+
+export const CaptionSource = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "CaptionSource" }),
+);
+
+export type CaptionSource = typeof CaptionSource.Type;
 
 export const AacAudioDescriptionBroadcasterMix =
   /* @__PURE__ */ initializeSchema(() =>
@@ -3243,6 +3289,12 @@ export const Ac4StereoDownmix = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type Ac4StereoDownmix = typeof Ac4StereoDownmix.Type;
+
+export const DtsxCodingMode = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "DtsxCodingMode" }),
+);
+
+export type DtsxCodingMode = typeof DtsxCodingMode.Type;
 
 export const Eac3AtmosBitstreamMode = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "Eac3AtmosBitstreamMode" }),
@@ -3420,23 +3472,23 @@ export const WavFormat = /* @__PURE__ */ initializeSchema(() =>
 export type WavFormat = typeof WavFormat.Type;
 
 export const OutputChannelMapping = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    inputChannels: Schema_optionalKey(
+  Struct({
+    inputChannels: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(-60).annotate({
+            isGreaterThanOrEqualTo(-60).annotate({
               expected: "a value greater than or equal to -60",
             }),
-            Schema_isLessThanOrEqualTo(6).annotate({
+            isLessThanOrEqualTo(6).annotate({
               expected: "a value less than or equal to 6",
             }),
           ),
         ),
       ),
     ),
-    inputChannelsFineTune: Schema_optionalKey(
+    inputChannelsFineTune: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
@@ -3689,6 +3741,12 @@ export const Av1BitDepth = /* @__PURE__ */ initializeSchema(() =>
 
 export type Av1BitDepth = typeof Av1BitDepth.Type;
 
+export const Av1FastDecode = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "Av1FastDecode" }),
+);
+
+export type Av1FastDecode = typeof Av1FastDecode.Type;
+
 export const Av1FilmGrainSynthesis = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "Av1FilmGrainSynthesis" }),
 );
@@ -3709,22 +3767,28 @@ export const Av1FramerateConversionAlgorithm = /* @__PURE__ */ initializeSchema(
 export type Av1FramerateConversionAlgorithm =
   typeof Av1FramerateConversionAlgorithm.Type;
 
+export const Av1GopSizeUnits = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "Av1GopSizeUnits" }),
+);
+
+export type Av1GopSizeUnits = typeof Av1GopSizeUnits.Type;
+
 export const Av1QvbrSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    qvbrQualityLevel: Schema_optionalKey(
+  Struct({
+    qvbrQualityLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(10).annotate({
+          isLessThanOrEqualTo(10).annotate({
             expected: "a value less than or equal to 10",
           }),
         ),
       ),
     ),
-    qvbrQualityLevelFineTune: Schema_optionalKey(
+    qvbrQualityLevelFineTune: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -3753,6 +3817,14 @@ export const Av1SpatialAdaptiveQuantization = /* @__PURE__ */ initializeSchema(
 
 export type Av1SpatialAdaptiveQuantization =
   typeof Av1SpatialAdaptiveQuantization.Type;
+
+export const Av1TemporalAdaptiveQuantization = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_String.annotate({ identifier: "Av1TemporalAdaptiveQuantization" }),
+);
+
+export type Av1TemporalAdaptiveQuantization =
+  typeof Av1TemporalAdaptiveQuantization.Type;
 
 export const AvcIntraClass = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "AvcIntraClass" }),
@@ -3919,34 +3991,34 @@ export const H264QualityTuningLevel = /* @__PURE__ */ initializeSchema(() =>
 export type H264QualityTuningLevel = typeof H264QualityTuningLevel.Type;
 
 export const H264QvbrSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maxAverageBitrate: Schema_optionalKey(
+  Struct({
+    maxAverageBitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(1152000000).annotate({
+          isLessThanOrEqualTo(1152000000).annotate({
             expected: "a value less than or equal to 1152000000",
           }),
         ),
       ),
     ),
-    qvbrQualityLevel: Schema_optionalKey(
+    qvbrQualityLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(10).annotate({
+          isLessThanOrEqualTo(10).annotate({
             expected: "a value less than or equal to 10",
           }),
         ),
       ),
     ),
-    qvbrQualityLevelFineTune: Schema_optionalKey(
+    qvbrQualityLevelFineTune: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -4143,34 +4215,34 @@ export const H265QualityTuningLevel = /* @__PURE__ */ initializeSchema(() =>
 export type H265QualityTuningLevel = typeof H265QualityTuningLevel.Type;
 
 export const H265QvbrSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maxAverageBitrate: Schema_optionalKey(
+  Struct({
+    maxAverageBitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(1466400000).annotate({
+          isLessThanOrEqualTo(1466400000).annotate({
             expected: "a value less than or equal to 1466400000",
           }),
         ),
       ),
     ),
-    qvbrQualityLevel: Schema_optionalKey(
+    qvbrQualityLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(10).annotate({
+          isLessThanOrEqualTo(10).annotate({
             expected: "a value less than or equal to 10",
           }),
         ),
       ),
     ),
-    qvbrQualityLevelFineTune: Schema_optionalKey(
+    qvbrQualityLevelFineTune: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -4686,54 +4758,54 @@ export type XavcTemporalAdaptiveQuantization =
   typeof XavcTemporalAdaptiveQuantization.Type;
 
 export const ClipLimits = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maximumRGBTolerance: Schema_optionalKey(
+  Struct({
+    maximumRGBTolerance: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(90).annotate({
+          isGreaterThanOrEqualTo(90).annotate({
             expected: "a value greater than or equal to 90",
           }),
-          Schema_isLessThanOrEqualTo(105).annotate({
+          isLessThanOrEqualTo(105).annotate({
             expected: "a value less than or equal to 105",
           }),
         ),
       ),
     ),
-    maximumYUV: Schema_optionalKey(
+    maximumYUV: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(920).annotate({
+          isGreaterThanOrEqualTo(920).annotate({
             expected: "a value greater than or equal to 920",
           }),
-          Schema_isLessThanOrEqualTo(1023).annotate({
+          isLessThanOrEqualTo(1023).annotate({
             expected: "a value less than or equal to 1023",
           }),
         ),
       ),
     ),
-    minimumRGBTolerance: Schema_optionalKey(
+    minimumRGBTolerance: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-5).annotate({
+          isGreaterThanOrEqualTo(-5).annotate({
             expected: "a value greater than or equal to -5",
           }),
-          Schema_isLessThanOrEqualTo(10).annotate({
+          isLessThanOrEqualTo(10).annotate({
             expected: "a value less than or equal to 10",
           }),
         ),
       ),
     ),
-    minimumYUV: Schema_optionalKey(
+    minimumYUV: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(128).annotate({
+          isLessThanOrEqualTo(128).annotate({
             expected: "a value less than or equal to 128",
           }),
         ),
@@ -4787,28 +4859,28 @@ export const DolbyVisionCompatibility = /* @__PURE__ */ initializeSchema(() =>
 export type DolbyVisionCompatibility = typeof DolbyVisionCompatibility.Type;
 
 export const DolbyVisionLevel6Metadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maxCll: Schema_optionalKey(
+  Struct({
+    maxCll: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
     ),
-    maxFall: Schema_optionalKey(
+    maxFall: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
@@ -4844,15 +4916,15 @@ export const NoiseReducerFilter = /* @__PURE__ */ initializeSchema(() =>
 export type NoiseReducerFilter = typeof NoiseReducerFilter.Type;
 
 export const NoiseReducerFilterSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    strength: Schema_optionalKey(
+  Struct({
+    strength: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(3).annotate({
+          isLessThanOrEqualTo(3).annotate({
             expected: "a value less than or equal to 3",
           }),
         ),
@@ -4865,41 +4937,41 @@ export type NoiseReducerFilterSettings = typeof NoiseReducerFilterSettings.Type;
 
 export const NoiseReducerSpatialFilterSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      postFilterSharpenStrength: Schema_optionalKey(
+    Struct({
+      postFilterSharpenStrength: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(3).annotate({
+            isLessThanOrEqualTo(3).annotate({
               expected: "a value less than or equal to 3",
             }),
           ),
         ),
       ),
-      speed: Schema_optionalKey(
+      speed: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(-2).annotate({
+            isGreaterThanOrEqualTo(-2).annotate({
               expected: "a value greater than or equal to -2",
             }),
-            Schema_isLessThanOrEqualTo(3).annotate({
+            isLessThanOrEqualTo(3).annotate({
               expected: "a value less than or equal to 3",
             }),
           ),
         ),
       ),
-      strength: Schema_optionalKey(
+      strength: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(16).annotate({
+            isLessThanOrEqualTo(16).annotate({
               expected: "a value less than or equal to 16",
             }),
           ),
@@ -4918,11 +4990,11 @@ export const TimecodeBurninPosition = /* @__PURE__ */ initializeSchema(() =>
 export type TimecodeBurninPosition = typeof TimecodeBurninPosition.Type;
 
 export const FrameRate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    denominator: Schema_optionalKey(
+  Struct({
+    denominator: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    numerator: Schema_optionalKey(
+    numerator: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "FrameRate" }),
@@ -4937,11 +5009,11 @@ export const ColorPrimaries = /* @__PURE__ */ initializeSchema(() =>
 export type ColorPrimaries = typeof ColorPrimaries.Type;
 
 export const AspectRatio = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    denominator: Schema_optionalKey(
+  Struct({
+    denominator: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    numerator: Schema_optionalKey(
+    numerator: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "AspectRatio" }),
@@ -4962,15 +5034,15 @@ export const TransferCharacteristics = /* @__PURE__ */ initializeSchema(() =>
 export type TransferCharacteristics = typeof TransferCharacteristics.Type;
 
 export const DvbSubSourceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    pid: Schema_optionalKey(
+  Struct({
+    pid: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
@@ -4988,13 +5060,13 @@ export const CaptionSourceType = /* @__PURE__ */ initializeSchema(() =>
 export type CaptionSourceType = typeof CaptionSourceType.Type;
 
 export const TeletextSourceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    pageNumber: Schema_optionalKey(
+  Struct({
+    pageNumber: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(3),
-          Schema_isMaxCodePoints(3),
-          schemaPattern_32,
+          isMinCodePoints(3),
+          isMaxCodePoints(3),
+          schemaPattern_33,
         ),
       ),
     ),
@@ -5004,28 +5076,28 @@ export const TeletextSourceSettings = /* @__PURE__ */ initializeSchema(() =>
 export type TeletextSourceSettings = typeof TeletextSourceSettings.Type;
 
 export const TrackSourceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    streamNumber: Schema_optionalKey(
+  Struct({
+    streamNumber: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    trackNumber: Schema_optionalKey(
+    trackNumber: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
@@ -5037,28 +5109,28 @@ export const TrackSourceSettings = /* @__PURE__ */ initializeSchema(() =>
 export type TrackSourceSettings = typeof TrackSourceSettings.Type;
 
 export const ForceIncludeRenditionSize = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    height: Schema_optionalKey(
+  Struct({
+    height: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8192).annotate({
+          isLessThanOrEqualTo(8192).annotate({
             expected: "a value less than or equal to 8192",
           }),
         ),
       ),
     ),
-    width: Schema_optionalKey(
+    width: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8192).annotate({
+          isLessThanOrEqualTo(8192).annotate({
             expected: "a value less than or equal to 8192",
           }),
         ),
@@ -5070,28 +5142,28 @@ export const ForceIncludeRenditionSize = /* @__PURE__ */ initializeSchema(() =>
 export type ForceIncludeRenditionSize = typeof ForceIncludeRenditionSize.Type;
 
 export const MinBottomRenditionSize = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    height: Schema_optionalKey(
+  Struct({
+    height: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8192).annotate({
+          isLessThanOrEqualTo(8192).annotate({
             expected: "a value less than or equal to 8192",
           }),
         ),
       ),
     ),
-    width: Schema_optionalKey(
+    width: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8192).annotate({
+          isLessThanOrEqualTo(8192).annotate({
             expected: "a value less than or equal to 8192",
           }),
         ),
@@ -5103,28 +5175,28 @@ export const MinBottomRenditionSize = /* @__PURE__ */ initializeSchema(() =>
 export type MinBottomRenditionSize = typeof MinBottomRenditionSize.Type;
 
 export const MinTopRenditionSize = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    height: Schema_optionalKey(
+  Struct({
+    height: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8192).annotate({
+          isLessThanOrEqualTo(8192).annotate({
             expected: "a value less than or equal to 8192",
           }),
         ),
       ),
     ),
-    width: Schema_optionalKey(
+    width: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8192).annotate({
+          isLessThanOrEqualTo(8192).annotate({
             expected: "a value less than or equal to 8192",
           }),
         ),
@@ -5158,17 +5230,17 @@ export type CmafInitializationVectorInManifest =
   typeof CmafInitializationVectorInManifest.Type;
 
 export const StaticKeyProvider = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    keyFormat: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_40)),
-    ),
-    keyFormatVersions: Schema_optionalKey(
+  Struct({
+    keyFormat: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_41)),
     ),
-    staticKeyValue: Schema_optionalKey(
+    keyFormatVersions: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_42)),
     ),
-    url: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    staticKeyValue: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_43)),
+    ),
+    url: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "StaticKeyProvider" }),
 );
 
@@ -5388,11 +5460,11 @@ export const WatermarkingStrength = /* @__PURE__ */ initializeSchema(() =>
 export type WatermarkingStrength = typeof WatermarkingStrength.Type;
 
 export const ContentLightLevel = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maxContentLightLevel: Schema_optionalKey(
+  Struct({
+    maxContentLightLevel: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    maxFrameAverageLightLevel: Schema_optionalKey(
+    maxFrameAverageLightLevel: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "ContentLightLevel" }),
@@ -5408,35 +5480,35 @@ export type Hdr10PlusPresence = typeof Hdr10PlusPresence.Type;
 
 export const MasteringDisplayColorVolume = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      bluePrimaryX: Schema_optionalKey(
+    Struct({
+      bluePrimaryX: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      bluePrimaryY: Schema_optionalKey(
+      bluePrimaryY: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      greenPrimaryX: Schema_optionalKey(
+      greenPrimaryX: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      greenPrimaryY: Schema_optionalKey(
+      greenPrimaryY: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      maxLuminance: Schema_optionalKey(
+      maxLuminance: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      minLuminance: Schema_optionalKey(
+      minLuminance: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      redPrimaryX: Schema_optionalKey(
+      redPrimaryX: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      redPrimaryY: Schema_optionalKey(
+      redPrimaryY: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      whitePointX: Schema_optionalKey(
+      whitePointX: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      whitePointY: Schema_optionalKey(
+      whitePointY: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "MasteringDisplayColorVolume" }),
@@ -5492,28 +5564,28 @@ export type CaptionSourceConvertPaintOnToPopOn =
   typeof CaptionSourceConvertPaintOnToPopOn.Type;
 
 export const CaptionSourceFramerate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    framerateDenominator: Schema_optionalKey(
+  Struct({
+    framerateDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(1001).annotate({
+          isLessThanOrEqualTo(1001).annotate({
             expected: "a value less than or equal to 1001",
           }),
         ),
       ),
     ),
-    framerateNumerator: Schema_optionalKey(
+    framerateNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(60000).annotate({
+          isLessThanOrEqualTo(60000).annotate({
             expected: "a value less than or equal to 60000",
           }),
         ),
@@ -5583,7 +5655,7 @@ export const PresetSpeke20Video = /* @__PURE__ */ initializeSchema(() =>
 export type PresetSpeke20Video = typeof PresetSpeke20Video.Type;
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     arn: Schema_String,
     tags: __mapOf__string,
   }),
@@ -5592,21 +5664,21 @@ export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
 export type TagResourceRequest = typeof TagResourceRequest.Type;
 
 export const ResourceTags = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    tags: Schema_optionalKey(optionalRestJsonMember(__mapOf__string)),
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    tags: optionalKey(optionalRestJsonMember(__mapOf__string)),
   }).annotate({ identifier: "ResourceTags" }),
 );
 
 export type ResourceTags = typeof ResourceTags.Type;
 
 export const DescribeEndpointsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maxResults: Schema_optionalKey(
+  Struct({
+    maxResults: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    mode: Schema_optionalKey(optionalRestJsonMember(DescribeEndpointsMode)),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    mode: optionalKey(optionalRestJsonMember(DescribeEndpointsMode)),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -5614,11 +5686,9 @@ export type DescribeEndpointsRequest = typeof DescribeEndpointsRequest.Type;
 
 export const DescribeEndpointsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      endpoints: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(Endpoint)),
-      ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      endpoints: optionalKey(optionalRestJsonMember(Schema_Array(Endpoint))),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -5626,120 +5696,120 @@ export type DescribeEndpointsResponseContent =
   typeof DescribeEndpointsResponseContent.Type;
 
 export const ListJobTemplatesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Category: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ListBy: Schema_optionalKey(optionalRestJsonMember(JobTemplateListBy)),
-    MaxResults: Schema_optionalKey(
+  Struct({
+    Category: optionalKey(optionalRestJsonMember(Schema_String)),
+    ListBy: optionalKey(optionalRestJsonMember(JobTemplateListBy)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Order: Schema_optionalKey(optionalRestJsonMember(Order)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    Order: optionalKey(optionalRestJsonMember(Order)),
   }),
 );
 
 export type ListJobTemplatesRequest = typeof ListJobTemplatesRequest.Type;
 
 export const ListJobsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MaxResults: Schema_optionalKey(
+  Struct({
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Order: Schema_optionalKey(optionalRestJsonMember(Order)),
-    Queue: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Status: Schema_optionalKey(optionalRestJsonMember(JobStatus)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    Order: optionalKey(optionalRestJsonMember(Order)),
+    Queue: optionalKey(optionalRestJsonMember(Schema_String)),
+    Status: optionalKey(optionalRestJsonMember(JobStatus)),
   }),
 );
 
 export type ListJobsRequest = typeof ListJobsRequest.Type;
 
 export const SearchJobsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    InputFile: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    MaxResults: Schema_optionalKey(
+  Struct({
+    InputFile: optionalKey(optionalRestJsonMember(Schema_String)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Order: Schema_optionalKey(optionalRestJsonMember(Order)),
-    Queue: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Status: Schema_optionalKey(optionalRestJsonMember(JobStatus)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    Order: optionalKey(optionalRestJsonMember(Order)),
+    Queue: optionalKey(optionalRestJsonMember(Schema_String)),
+    Status: optionalKey(optionalRestJsonMember(JobStatus)),
   }),
 );
 
 export type SearchJobsRequest = typeof SearchJobsRequest.Type;
 
 export const ListPresetsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Category: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ListBy: Schema_optionalKey(optionalRestJsonMember(PresetListBy)),
-    MaxResults: Schema_optionalKey(
+  Struct({
+    Category: optionalKey(optionalRestJsonMember(Schema_String)),
+    ListBy: optionalKey(optionalRestJsonMember(PresetListBy)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Order: Schema_optionalKey(optionalRestJsonMember(Order)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    Order: optionalKey(optionalRestJsonMember(Order)),
   }),
 );
 
 export type ListPresetsRequest = typeof ListPresetsRequest.Type;
 
 export const ListQueuesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ListBy: Schema_optionalKey(optionalRestJsonMember(QueueListBy)),
-    MaxResults: Schema_optionalKey(
+  Struct({
+    ListBy: optionalKey(optionalRestJsonMember(QueueListBy)),
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Order: Schema_optionalKey(optionalRestJsonMember(Order)),
+    NextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    Order: optionalKey(optionalRestJsonMember(Order)),
   }),
 );
 
@@ -5747,9 +5817,9 @@ export type ListQueuesRequest = typeof ListQueuesRequest.Type;
 
 export const ListVersionsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      versions: Schema_optionalKey(
+    Struct({
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      versions: optionalKey(
         optionalRestJsonMember(Schema_Array(JobEngineVersion)),
       ),
     }),
@@ -5759,8 +5829,8 @@ export type ListVersionsResponseContent =
   typeof ListVersionsResponseContent.Type;
 
 export const ProbeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    inputFiles: Schema_optionalKey(
+  Struct({
+    inputFiles: optionalKey(
       optionalRestJsonMember(Schema_Array(ProbeInputFile)),
     ),
   }),
@@ -5769,15 +5839,25 @@ export const ProbeRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ProbeRequest = typeof ProbeRequest.Type;
 
 export const AccelerationSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     mode: AccelerationMode,
   }).annotate({ identifier: "AccelerationSettings" }),
 );
 
 export type AccelerationSettings = typeof AccelerationSettings.Type;
 
+export const ElementalInferenceSettings = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    feedConfigurationSource: optionalKey(
+      optionalRestJsonMember(ElementalInferenceFeedConfigurationSource),
+    ),
+  }).annotate({ identifier: "ElementalInferenceSettings" }),
+);
+
+export type ElementalInferenceSettings = typeof ElementalInferenceSettings.Type;
+
 export const ReservationPlanSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     commitment: Commitment,
     renewalType: RenewalType,
     reservedSlots: Schema_Number.check(Schema_isFinite()),
@@ -5787,25 +5867,22 @@ export const ReservationPlanSettings = /* @__PURE__ */ initializeSchema(() =>
 export type ReservationPlanSettings = typeof ReservationPlanSettings.Type;
 
 export const Policy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    httpInputs: Schema_optionalKey(optionalRestJsonMember(InputPolicy)),
-    httpsInputs: Schema_optionalKey(optionalRestJsonMember(InputPolicy)),
-    s3Inputs: Schema_optionalKey(optionalRestJsonMember(InputPolicy)),
+  Struct({
+    httpInputs: optionalKey(optionalRestJsonMember(InputPolicy)),
+    httpsInputs: optionalKey(optionalRestJsonMember(InputPolicy)),
+    s3Inputs: optionalKey(optionalRestJsonMember(InputPolicy)),
   }).annotate({ identifier: "Policy" }),
 );
 
 export type Policy = typeof Policy.Type;
 
 export const JobsQueryFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    key: Schema_optionalKey(optionalRestJsonMember(JobsQueryFilterKey)),
-    values: Schema_optionalKey(
+  Struct({
+    key: optionalKey(optionalRestJsonMember(JobsQueryFilterKey)),
+    values: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(100),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(100)),
         ),
       ),
     ),
@@ -5816,35 +5893,35 @@ export type JobsQueryFilter = typeof JobsQueryFilter.Type;
 
 export const ColorConversion3DLUTSetting = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      fileInput: Schema_optionalKey(
+    Struct({
+      fileInput: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(Schema_isMinCodePoints(14), schemaPattern_2),
+          Schema_String.check(isMinCodePoints(14), schemaPattern_3),
         ),
       ),
-      inputColorSpace: Schema_optionalKey(optionalRestJsonMember(ColorSpace)),
-      inputMasteringLuminance: Schema_optionalKey(
+      inputColorSpace: optionalKey(optionalRestJsonMember(ColorSpace)),
+      inputMasteringLuminance: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(2147483647).annotate({
+            isLessThanOrEqualTo(2147483647).annotate({
               expected: "a value less than or equal to 2147483647",
             }),
           ),
         ),
       ),
-      outputColorSpace: Schema_optionalKey(optionalRestJsonMember(ColorSpace)),
-      outputMasteringLuminance: Schema_optionalKey(
+      outputColorSpace: optionalKey(optionalRestJsonMember(ColorSpace)),
+      outputMasteringLuminance: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(2147483647).annotate({
+            isLessThanOrEqualTo(2147483647).annotate({
               expected: "a value less than or equal to 2147483647",
             }),
           ),
@@ -5857,24 +5934,24 @@ export type ColorConversion3DLUTSetting =
   typeof ColorConversion3DLUTSetting.Type;
 
 export const EsamSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    manifestConfirmConditionNotification: Schema_optionalKey(
+  Struct({
+    manifestConfirmConditionNotification: optionalKey(
       optionalRestJsonMember(EsamManifestConfirmConditionNotification),
     ),
-    responseSignalPreroll: Schema_optionalKey(
+    responseSignalPreroll: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(30000).annotate({
+          isLessThanOrEqualTo(30000).annotate({
             expected: "a value less than or equal to 30000",
           }),
         ),
       ),
     ),
-    signalProcessingNotification: Schema_optionalKey(
+    signalProcessingNotification: optionalKey(
       optionalRestJsonMember(EsamSignalProcessingNotification),
     ),
   }).annotate({ identifier: "EsamSettings" }),
@@ -5883,39 +5960,37 @@ export const EsamSettings = /* @__PURE__ */ initializeSchema(() =>
 export type EsamSettings = typeof EsamSettings.Type;
 
 export const ExtendedDataServices = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    copyProtectionAction: Schema_optionalKey(
+  Struct({
+    copyProtectionAction: optionalKey(
       optionalRestJsonMember(CopyProtectionAction),
     ),
-    vchipAction: Schema_optionalKey(optionalRestJsonMember(VchipAction)),
+    vchipAction: optionalKey(optionalRestJsonMember(VchipAction)),
   }).annotate({ identifier: "ExtendedDataServices" }),
 );
 
 export type ExtendedDataServices = typeof ExtendedDataServices.Type;
 
 export const MotionImageInserter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    framerate: Schema_optionalKey(
+  Struct({
+    framerate: optionalKey(
       optionalRestJsonMember(MotionImageInsertionFramerate),
     ),
-    input: Schema_optionalKey(
+    input: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinCodePoints(14), schemaPattern_11),
+        Schema_String.check(isMinCodePoints(14), schemaPattern_12),
       ),
     ),
-    insertionMode: Schema_optionalKey(
+    insertionMode: optionalKey(
       optionalRestJsonMember(MotionImageInsertionMode),
     ),
-    offset: Schema_optionalKey(
-      optionalRestJsonMember(MotionImageInsertionOffset),
-    ),
-    playback: Schema_optionalKey(optionalRestJsonMember(MotionImagePlayback)),
-    startTime: Schema_optionalKey(
+    offset: optionalKey(optionalRestJsonMember(MotionImageInsertionOffset)),
+    playback: optionalKey(optionalRestJsonMember(MotionImagePlayback)),
+    startTime: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(11),
-          Schema_isMaxCodePoints(11),
-          schemaPattern_6,
+          isMinCodePoints(11),
+          isMaxCodePoints(11),
+          schemaPattern_7,
         ),
       ),
     ),
@@ -5926,63 +6001,54 @@ export type MotionImageInserter = typeof MotionImageInserter.Type;
 
 export const NielsenNonLinearWatermarkSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      activeWatermarkProcess: Schema_optionalKey(
+    Struct({
+      activeWatermarkProcess: optionalKey(
         optionalRestJsonMember(NielsenActiveWatermarkProcessType),
       ),
-      adiFilename: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
+      adiFilename: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_11)),
       ),
-      assetId: Schema_optionalKey(
+      assetId: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(20),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(20)),
         ),
       ),
-      assetName: Schema_optionalKey(
+      assetName: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(50),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(50)),
         ),
       ),
-      cbetSourceId: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String.check(schemaPattern_12)),
+      cbetSourceId: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_13)),
       ),
-      episodeId: Schema_optionalKey(
+      episodeId: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(20),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(20)),
         ),
       ),
-      metadataDestination: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
+      metadataDestination: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_11)),
       ),
-      sourceId: Schema_optionalKey(
+      sourceId: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(65534).annotate({
+            isLessThanOrEqualTo(65534).annotate({
               expected: "a value less than or equal to 65534",
             }),
           ),
         ),
       ),
-      sourceWatermarkStatus: Schema_optionalKey(
+      sourceWatermarkStatus: optionalKey(
         optionalRestJsonMember(NielsenSourceWatermarkStatusType),
       ),
-      ticServerUrl: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String.check(schemaPattern_13)),
+      ticServerUrl: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_14)),
       ),
-      uniqueTicPerAudioTrack: Schema_optionalKey(
+      uniqueTicPerAudioTrack: optionalKey(
         optionalRestJsonMember(NielsenUniqueTicPerAudioTrackType),
       ),
     }).annotate({ identifier: "NielsenNonLinearWatermarkSettings" }),
@@ -5992,16 +6058,16 @@ export type NielsenNonLinearWatermarkSettings =
   typeof NielsenNonLinearWatermarkSettings.Type;
 
 export const TimecodeConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    anchor: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_14)),
-    ),
-    source: Schema_optionalKey(optionalRestJsonMember(TimecodeSource)),
-    start: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_14)),
-    ),
-    timestampOffset: Schema_optionalKey(
+  Struct({
+    anchor: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_15)),
+    ),
+    source: optionalKey(optionalRestJsonMember(TimecodeSource)),
+    start: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_15)),
+    ),
+    timestampOffset: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_16)),
     ),
   }).annotate({ identifier: "TimecodeConfig" }),
 );
@@ -6009,8 +6075,8 @@ export const TimecodeConfig = /* @__PURE__ */ initializeSchema(() =>
 export type TimecodeConfig = typeof TimecodeConfig.Type;
 
 export const TimedMetadataInsertion = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    id3Insertions: Schema_optionalKey(
+  Struct({
+    id3Insertions: optionalKey(
       optionalRestJsonMember(Schema_Array(Id3Insertion)),
     ),
   }).annotate({ identifier: "TimedMetadataInsertion" }),
@@ -6019,80 +6085,74 @@ export const TimedMetadataInsertion = /* @__PURE__ */ initializeSchema(() =>
 export type TimedMetadataInsertion = typeof TimedMetadataInsertion.Type;
 
 export const HlsRenditionGroupSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    renditionGroupId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    renditionLanguageCode: Schema_optionalKey(
-      optionalRestJsonMember(LanguageCode),
-    ),
-    renditionName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    renditionGroupId: optionalKey(optionalRestJsonMember(Schema_String)),
+    renditionLanguageCode: optionalKey(optionalRestJsonMember(LanguageCode)),
+    renditionName: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "HlsRenditionGroupSettings" }),
 );
 
 export type HlsRenditionGroupSettings = typeof HlsRenditionGroupSettings.Type;
 
 export const HlsCaptionLanguageMapping = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    captionChannel: Schema_optionalKey(
+  Struct({
+    captionChannel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-2147483648).annotate({
+          isGreaterThanOrEqualTo(-2147483648).annotate({
             expected: "a value greater than or equal to -2147483648",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    customLanguageCode: Schema_optionalKey(
+    customLanguageCode: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(3),
-          Schema_isMaxCodePoints(3),
-          schemaPattern_29,
+          isMinCodePoints(3),
+          isMaxCodePoints(3),
+          schemaPattern_30,
         ),
       ),
     ),
-    languageCode: Schema_optionalKey(optionalRestJsonMember(LanguageCode)),
-    languageDescription: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    languageCode: optionalKey(optionalRestJsonMember(LanguageCode)),
+    languageDescription: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "HlsCaptionLanguageMapping" }),
 );
 
 export type HlsCaptionLanguageMapping = typeof HlsCaptionLanguageMapping.Type;
 
 export const WebvttHlsSourceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    renditionGroupId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    renditionLanguageCode: Schema_optionalKey(
-      optionalRestJsonMember(LanguageCode),
-    ),
-    renditionName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    renditionGroupId: optionalKey(optionalRestJsonMember(Schema_String)),
+    renditionLanguageCode: optionalKey(optionalRestJsonMember(LanguageCode)),
+    renditionName: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "WebvttHlsSourceSettings" }),
 );
 
 export type WebvttHlsSourceSettings = typeof WebvttHlsSourceSettings.Type;
 
 export const ReservationPlan = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    commitment: Schema_optionalKey(optionalRestJsonMember(Commitment)),
-    expiresAt: Schema_optionalKey(
+  Struct({
+    commitment: optionalKey(optionalRestJsonMember(Commitment)),
+    expiresAt: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    purchasedAt: Schema_optionalKey(
+    purchasedAt: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    renewalType: Schema_optionalKey(optionalRestJsonMember(RenewalType)),
-    reservedSlots: Schema_optionalKey(
+    renewalType: optionalKey(optionalRestJsonMember(RenewalType)),
+    reservedSlots: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    status: Schema_optionalKey(optionalRestJsonMember(ReservationPlanStatus)),
+    status: optionalKey(optionalRestJsonMember(ReservationPlanStatus)),
   }).annotate({ identifier: "ReservationPlan" }),
 );
 
@@ -6100,11 +6160,11 @@ export type ReservationPlan = typeof ReservationPlan.Type;
 
 export const AdvancedInputFilterSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      addTexture: Schema_optionalKey(
+    Struct({
+      addTexture: optionalKey(
         optionalRestJsonMember(AdvancedInputFilterAddTexture),
       ),
-      sharpening: Schema_optionalKey(
+      sharpening: optionalKey(
         optionalRestJsonMember(AdvancedInputFilterSharpen),
       ),
     }).annotate({ identifier: "AdvancedInputFilterSettings" }),
@@ -6115,7 +6175,7 @@ export type AdvancedInputFilterSettings =
 
 export const __mapOfAudioSelectorGroup = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, AudioSelectorGroup).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "__mapOfAudioSelectorGroup",
       expected: "an object with property names matching the schema",
     }),
@@ -6125,32 +6185,32 @@ export const __mapOfAudioSelectorGroup = /* @__PURE__ */ initializeSchema(() =>
 export type __mapOfAudioSelectorGroup = typeof __mapOfAudioSelectorGroup.Type;
 
 export const InputDecryptionSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    decryptionMode: Schema_optionalKey(optionalRestJsonMember(DecryptionMode)),
-    encryptedDecryptionKey: Schema_optionalKey(
+  Struct({
+    decryptionMode: optionalKey(optionalRestJsonMember(DecryptionMode)),
+    encryptedDecryptionKey: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(24),
-          Schema_isMaxCodePoints(512),
-          schemaPattern_21,
-        ),
-      ),
-    ),
-    initializationVector: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(16),
-          Schema_isMaxCodePoints(24),
+          isMinCodePoints(24),
+          isMaxCodePoints(512),
           schemaPattern_22,
         ),
       ),
     ),
-    kmsKeyRegion: Schema_optionalKey(
+    initializationVector: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(9),
-          Schema_isMaxCodePoints(19),
+          isMinCodePoints(16),
+          isMaxCodePoints(24),
           schemaPattern_23,
+        ),
+      ),
+    ),
+    kmsKeyRegion: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(9),
+          isMaxCodePoints(19),
+          schemaPattern_24,
         ),
       ),
     ),
@@ -6160,18 +6220,18 @@ export const InputDecryptionSettings = /* @__PURE__ */ initializeSchema(() =>
 export type InputDecryptionSettings = typeof InputDecryptionSettings.Type;
 
 export const ImageInserter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    insertableImages: Schema_optionalKey(
+  Struct({
+    insertableImages: optionalKey(
       optionalRestJsonMember(Schema_Array(InsertableImage)),
     ),
-    sdrReferenceWhiteLevel: Schema_optionalKey(
+    sdrReferenceWhiteLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(100).annotate({
+          isGreaterThanOrEqualTo(100).annotate({
             expected: "a value greater than or equal to 100",
           }),
-          Schema_isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -6183,22 +6243,22 @@ export const ImageInserter = /* @__PURE__ */ initializeSchema(() =>
 export type ImageInserter = typeof ImageInserter.Type;
 
 export const MultiViewSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    input: Schema_optionalKey(optionalRestJsonMember(MultiViewInput)),
+  Struct({
+    input: optionalKey(optionalRestJsonMember(MultiViewInput)),
   }).annotate({ identifier: "MultiViewSettings" }),
 );
 
 export type MultiViewSettings = typeof MultiViewSettings.Type;
 
 export const InputTamsSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    authConnectionArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_25)),
-    ),
-    gapHandling: Schema_optionalKey(optionalRestJsonMember(TamsGapHandling)),
-    sourceId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    timerange: Schema_optionalKey(
+  Struct({
+    authConnectionArn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_26)),
+    ),
+    gapHandling: optionalKey(optionalRestJsonMember(TamsGapHandling)),
+    sourceId: optionalKey(optionalRestJsonMember(Schema_String)),
+    timerange: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_27)),
     ),
   }).annotate({ identifier: "InputTamsSettings" }),
 );
@@ -6206,68 +6266,66 @@ export const InputTamsSettings = /* @__PURE__ */ initializeSchema(() =>
 export type InputTamsSettings = typeof InputTamsSettings.Type;
 
 export const VideoSelector = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    alphaBehavior: Schema_optionalKey(optionalRestJsonMember(AlphaBehavior)),
-    colorSpace: Schema_optionalKey(optionalRestJsonMember(ColorSpace)),
-    colorSpaceUsage: Schema_optionalKey(
-      optionalRestJsonMember(ColorSpaceUsage),
-    ),
-    embeddedTimecodeOverride: Schema_optionalKey(
+  Struct({
+    alphaBehavior: optionalKey(optionalRestJsonMember(AlphaBehavior)),
+    colorSpace: optionalKey(optionalRestJsonMember(ColorSpace)),
+    colorSpaceUsage: optionalKey(optionalRestJsonMember(ColorSpaceUsage)),
+    embeddedTimecodeOverride: optionalKey(
       optionalRestJsonMember(EmbeddedTimecodeOverride),
     ),
-    hdr10Metadata: Schema_optionalKey(optionalRestJsonMember(Hdr10Metadata)),
-    maxLuminance: Schema_optionalKey(
+    hdr10Metadata: optionalKey(optionalRestJsonMember(Hdr10Metadata)),
+    maxLuminance: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    padVideo: Schema_optionalKey(optionalRestJsonMember(PadVideo)),
-    pid: Schema_optionalKey(
+    padVideo: optionalKey(optionalRestJsonMember(PadVideo)),
+    pid: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    programNumber: Schema_optionalKey(
+    programNumber: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-2147483648).annotate({
+          isGreaterThanOrEqualTo(-2147483648).annotate({
             expected: "a value greater than or equal to -2147483648",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    rotate: Schema_optionalKey(optionalRestJsonMember(InputRotate)),
-    sampleRange: Schema_optionalKey(optionalRestJsonMember(InputSampleRange)),
-    selectorType: Schema_optionalKey(optionalRestJsonMember(VideoSelectorType)),
-    streams: Schema_optionalKey(
+    rotate: optionalKey(optionalRestJsonMember(InputRotate)),
+    sampleRange: optionalKey(optionalRestJsonMember(InputSampleRange)),
+    selectorType: optionalKey(optionalRestJsonMember(VideoSelectorType)),
+    streams: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(2147483647).annotate({
+            isLessThanOrEqualTo(2147483647).annotate({
               expected: "a value less than or equal to 2147483647",
             }),
           ),
@@ -6280,9 +6338,9 @@ export const VideoSelector = /* @__PURE__ */ initializeSchema(() =>
 export type VideoSelector = typeof VideoSelector.Type;
 
 export const ElementalInferenceFeed = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    feedManagementState: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    feedManagementState: optionalKey(
       optionalRestJsonMember(ElementalInferenceFeedManagementState),
     ),
   }).annotate({ identifier: "ElementalInferenceFeed" }),
@@ -6291,11 +6349,11 @@ export const ElementalInferenceFeed = /* @__PURE__ */ initializeSchema(() =>
 export type ElementalInferenceFeed = typeof ElementalInferenceFeed.Type;
 
 export const OutputDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    durationInMs: Schema_optionalKey(
+  Struct({
+    durationInMs: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    videoDetails: Schema_optionalKey(optionalRestJsonMember(VideoDetail)),
+    videoDetails: optionalKey(optionalRestJsonMember(VideoDetail)),
   }).annotate({ identifier: "OutputDetail" }),
 );
 
@@ -6303,9 +6361,9 @@ export type OutputDetail = typeof OutputDetail.Type;
 
 export const AudioChannelTaggingSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      channelTag: Schema_optionalKey(optionalRestJsonMember(AudioChannelTag)),
-      channelTags: Schema_optionalKey(
+    Struct({
+      channelTag: optionalKey(optionalRestJsonMember(AudioChannelTag)),
+      channelTags: optionalKey(
         optionalRestJsonMember(Schema_Array(AudioChannelTag)),
       ),
     }).annotate({ identifier: "AudioChannelTaggingSettings" }),
@@ -6315,38 +6373,36 @@ export type AudioChannelTaggingSettings =
   typeof AudioChannelTaggingSettings.Type;
 
 export const AudioNormalizationSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    algorithm: Schema_optionalKey(
-      optionalRestJsonMember(AudioNormalizationAlgorithm),
-    ),
-    algorithmControl: Schema_optionalKey(
+  Struct({
+    algorithm: optionalKey(optionalRestJsonMember(AudioNormalizationAlgorithm)),
+    algorithmControl: optionalKey(
       optionalRestJsonMember(AudioNormalizationAlgorithmControl),
     ),
-    correctionGateLevel: Schema_optionalKey(
+    correctionGateLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-70).annotate({
+          isGreaterThanOrEqualTo(-70).annotate({
             expected: "a value greater than or equal to -70",
           }),
-          Schema_isLessThanOrEqualTo(0).annotate({
+          isLessThanOrEqualTo(0).annotate({
             expected: "a value less than or equal to 0",
           }),
         ),
       ),
     ),
-    loudnessLogging: Schema_optionalKey(
+    loudnessLogging: optionalKey(
       optionalRestJsonMember(AudioNormalizationLoudnessLogging),
     ),
-    peakCalculation: Schema_optionalKey(
+    peakCalculation: optionalKey(
       optionalRestJsonMember(AudioNormalizationPeakCalculation),
     ),
-    targetLkfs: Schema_optionalKey(
+    targetLkfs: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    truePeakLimiterThreshold: Schema_optionalKey(
+    truePeakLimiterThreshold: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -6358,8 +6414,8 @@ export type AudioNormalizationSettings = typeof AudioNormalizationSettings.Type;
 
 export const AudioPitchCorrectionSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      slowPalPitchCorrection: Schema_optionalKey(
+    Struct({
+      slowPalPitchCorrection: optionalKey(
         optionalRestJsonMember(SlowPalPitchCorrection),
       ),
     }).annotate({ identifier: "AudioPitchCorrectionSettings" }),
@@ -6369,64 +6425,50 @@ export type AudioPitchCorrectionSettings =
   typeof AudioPitchCorrectionSettings.Type;
 
 export const CmfcSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioDuration: Schema_optionalKey(
-      optionalRestJsonMember(CmfcAudioDuration),
-    ),
-    audioGroupId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    audioRenditionSets: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    audioTrackType: Schema_optionalKey(
-      optionalRestJsonMember(CmfcAudioTrackType),
-    ),
-    c2paManifest: Schema_optionalKey(optionalRestJsonMember(CmfcC2paManifest)),
-    certificateSecret: Schema_optionalKey(
+  Struct({
+    audioDuration: optionalKey(optionalRestJsonMember(CmfcAudioDuration)),
+    audioGroupId: optionalKey(optionalRestJsonMember(Schema_String)),
+    audioRenditionSets: optionalKey(optionalRestJsonMember(Schema_String)),
+    audioTrackType: optionalKey(optionalRestJsonMember(CmfcAudioTrackType)),
+    c2paManifest: optionalKey(optionalRestJsonMember(CmfcC2paManifest)),
+    certificateSecret: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-          schemaPattern_8,
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_9,
         ),
       ),
     ),
-    descriptiveVideoServiceFlag: Schema_optionalKey(
+    descriptiveVideoServiceFlag: optionalKey(
       optionalRestJsonMember(CmfcDescriptiveVideoServiceFlag),
     ),
-    iFrameOnlyManifest: Schema_optionalKey(
+    iFrameOnlyManifest: optionalKey(
       optionalRestJsonMember(CmfcIFrameOnlyManifest),
     ),
-    klvMetadata: Schema_optionalKey(optionalRestJsonMember(CmfcKlvMetadata)),
-    manifestMetadataSignaling: Schema_optionalKey(
+    klvMetadata: optionalKey(optionalRestJsonMember(CmfcKlvMetadata)),
+    manifestMetadataSignaling: optionalKey(
       optionalRestJsonMember(CmfcManifestMetadataSignaling),
     ),
-    scte35Esam: Schema_optionalKey(optionalRestJsonMember(CmfcScte35Esam)),
-    scte35Source: Schema_optionalKey(optionalRestJsonMember(CmfcScte35Source)),
-    signingKmsKey: Schema_optionalKey(
+    scte35Esam: optionalKey(optionalRestJsonMember(CmfcScte35Esam)),
+    scte35Source: optionalKey(optionalRestJsonMember(CmfcScte35Source)),
+    signingKmsKey: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), schemaPattern_28),
+        Schema_String.check(isMinLength(1), schemaPattern_29),
       ),
     ),
-    timedMetadata: Schema_optionalKey(
-      optionalRestJsonMember(CmfcTimedMetadata),
-    ),
-    timedMetadataBoxVersion: Schema_optionalKey(
+    timedMetadata: optionalKey(optionalRestJsonMember(CmfcTimedMetadata)),
+    timedMetadataBoxVersion: optionalKey(
       optionalRestJsonMember(CmfcTimedMetadataBoxVersion),
     ),
-    timedMetadataSchemeIdUri: Schema_optionalKey(
+    timedMetadataSchemeIdUri: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(1000),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1000)),
       ),
     ),
-    timedMetadataValue: Schema_optionalKey(
+    timedMetadataValue: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(1000),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1000)),
       ),
     ),
   }).annotate({ identifier: "CmfcSettings" }),
@@ -6435,218 +6477,214 @@ export const CmfcSettings = /* @__PURE__ */ initializeSchema(() =>
 export type CmfcSettings = typeof CmfcSettings.Type;
 
 export const F4vSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    moovPlacement: Schema_optionalKey(optionalRestJsonMember(F4vMoovPlacement)),
+  Struct({
+    moovPlacement: optionalKey(optionalRestJsonMember(F4vMoovPlacement)),
   }).annotate({ identifier: "F4vSettings" }),
 );
 
 export type F4vSettings = typeof F4vSettings.Type;
 
 export const M3u8Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioDuration: Schema_optionalKey(
-      optionalRestJsonMember(M3u8AudioDuration),
-    ),
-    audioFramesPerPes: Schema_optionalKey(
+  Struct({
+    audioDuration: optionalKey(optionalRestJsonMember(M3u8AudioDuration)),
+    audioFramesPerPes: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    audioPids: Schema_optionalKey(
+    audioPids: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(32).annotate({
+            isGreaterThanOrEqualTo(32).annotate({
               expected: "a value greater than or equal to 32",
             }),
-            Schema_isLessThanOrEqualTo(8182).annotate({
+            isLessThanOrEqualTo(8182).annotate({
               expected: "a value less than or equal to 8182",
             }),
           ),
         ),
       ),
     ),
-    audioPtsOffsetDelta: Schema_optionalKey(
+    audioPtsOffsetDelta: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-10000).annotate({
+          isGreaterThanOrEqualTo(-10000).annotate({
             expected: "a value greater than or equal to -10000",
           }),
-          Schema_isLessThanOrEqualTo(10000).annotate({
+          isLessThanOrEqualTo(10000).annotate({
             expected: "a value less than or equal to 10000",
           }),
         ),
       ),
     ),
-    dataPTSControl: Schema_optionalKey(
-      optionalRestJsonMember(M3u8DataPtsControl),
-    ),
-    maxPcrInterval: Schema_optionalKey(
+    dataPTSControl: optionalKey(optionalRestJsonMember(M3u8DataPtsControl)),
+    maxPcrInterval: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
       ),
     ),
-    nielsenId3: Schema_optionalKey(optionalRestJsonMember(M3u8NielsenId3)),
-    patInterval: Schema_optionalKey(
+    nielsenId3: optionalKey(optionalRestJsonMember(M3u8NielsenId3)),
+    patInterval: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
     ),
-    pcrControl: Schema_optionalKey(optionalRestJsonMember(M3u8PcrControl)),
-    pcrPid: Schema_optionalKey(
+    pcrControl: optionalKey(optionalRestJsonMember(M3u8PcrControl)),
+    pcrPid: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8182).annotate({
+          isLessThanOrEqualTo(8182).annotate({
             expected: "a value less than or equal to 8182",
           }),
         ),
       ),
     ),
-    pmtInterval: Schema_optionalKey(
+    pmtInterval: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
     ),
-    pmtPid: Schema_optionalKey(
+    pmtPid: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8182).annotate({
+          isLessThanOrEqualTo(8182).annotate({
             expected: "a value less than or equal to 8182",
           }),
         ),
       ),
     ),
-    privateMetadataPid: Schema_optionalKey(
+    privateMetadataPid: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8182).annotate({
+          isLessThanOrEqualTo(8182).annotate({
             expected: "a value less than or equal to 8182",
           }),
         ),
       ),
     ),
-    programNumber: Schema_optionalKey(
+    programNumber: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
     ),
-    ptsOffset: Schema_optionalKey(
+    ptsOffset: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(3600).annotate({
+          isLessThanOrEqualTo(3600).annotate({
             expected: "a value less than or equal to 3600",
           }),
         ),
       ),
     ),
-    ptsOffsetMode: Schema_optionalKey(optionalRestJsonMember(TsPtsOffset)),
-    scte35Pid: Schema_optionalKey(
+    ptsOffsetMode: optionalKey(optionalRestJsonMember(TsPtsOffset)),
+    scte35Pid: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8182).annotate({
+          isLessThanOrEqualTo(8182).annotate({
             expected: "a value less than or equal to 8182",
           }),
         ),
       ),
     ),
-    scte35Source: Schema_optionalKey(optionalRestJsonMember(M3u8Scte35Source)),
-    timedMetadata: Schema_optionalKey(optionalRestJsonMember(TimedMetadata)),
-    timedMetadataPid: Schema_optionalKey(
+    scte35Source: optionalKey(optionalRestJsonMember(M3u8Scte35Source)),
+    timedMetadata: optionalKey(optionalRestJsonMember(TimedMetadata)),
+    timedMetadataPid: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8182).annotate({
+          isLessThanOrEqualTo(8182).annotate({
             expected: "a value less than or equal to 8182",
           }),
         ),
       ),
     ),
-    transportStreamId: Schema_optionalKey(
+    transportStreamId: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
     ),
-    videoPid: Schema_optionalKey(
+    videoPid: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8182).annotate({
+          isLessThanOrEqualTo(8182).annotate({
             expected: "a value less than or equal to 8182",
           }),
         ),
@@ -6658,59 +6696,53 @@ export const M3u8Settings = /* @__PURE__ */ initializeSchema(() =>
 export type M3u8Settings = typeof M3u8Settings.Type;
 
 export const MovSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioDuration: Schema_optionalKey(
-      optionalRestJsonMember(CmfcAudioDuration),
-    ),
-    clapAtom: Schema_optionalKey(optionalRestJsonMember(MovClapAtom)),
-    cslgAtom: Schema_optionalKey(optionalRestJsonMember(MovCslgAtom)),
-    mpeg2FourCCControl: Schema_optionalKey(
+  Struct({
+    audioDuration: optionalKey(optionalRestJsonMember(CmfcAudioDuration)),
+    clapAtom: optionalKey(optionalRestJsonMember(MovClapAtom)),
+    cslgAtom: optionalKey(optionalRestJsonMember(MovCslgAtom)),
+    mpeg2FourCCControl: optionalKey(
       optionalRestJsonMember(MovMpeg2FourCCControl),
     ),
-    paddingControl: Schema_optionalKey(
-      optionalRestJsonMember(MovPaddingControl),
-    ),
-    reference: Schema_optionalKey(optionalRestJsonMember(MovReference)),
+    paddingControl: optionalKey(optionalRestJsonMember(MovPaddingControl)),
+    reference: optionalKey(optionalRestJsonMember(MovReference)),
   }).annotate({ identifier: "MovSettings" }),
 );
 
 export type MovSettings = typeof MovSettings.Type;
 
 export const Mp4Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioDuration: Schema_optionalKey(
-      optionalRestJsonMember(CmfcAudioDuration),
-    ),
-    c2paManifest: Schema_optionalKey(optionalRestJsonMember(Mp4C2paManifest)),
-    certificateSecret: Schema_optionalKey(
+  Struct({
+    audioDuration: optionalKey(optionalRestJsonMember(CmfcAudioDuration)),
+    c2paManifest: optionalKey(optionalRestJsonMember(Mp4C2paManifest)),
+    certificateSecret: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-          schemaPattern_8,
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_9,
         ),
       ),
     ),
-    cslgAtom: Schema_optionalKey(optionalRestJsonMember(Mp4CslgAtom)),
-    cttsVersion: Schema_optionalKey(
+    cslgAtom: optionalKey(optionalRestJsonMember(Mp4CslgAtom)),
+    cttsVersion: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(1).annotate({
+          isLessThanOrEqualTo(1).annotate({
             expected: "a value less than or equal to 1",
           }),
         ),
       ),
     ),
-    freeSpaceBox: Schema_optionalKey(optionalRestJsonMember(Mp4FreeSpaceBox)),
-    moovPlacement: Schema_optionalKey(optionalRestJsonMember(Mp4MoovPlacement)),
-    mp4MajorBrand: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    signingKmsKey: Schema_optionalKey(
+    freeSpaceBox: optionalKey(optionalRestJsonMember(Mp4FreeSpaceBox)),
+    moovPlacement: optionalKey(optionalRestJsonMember(Mp4MoovPlacement)),
+    mp4MajorBrand: optionalKey(optionalRestJsonMember(Schema_String)),
+    signingKmsKey: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), schemaPattern_28),
+        Schema_String.check(isMinLength(1), schemaPattern_29),
       ),
     ),
   }).annotate({ identifier: "Mp4Settings" }),
@@ -6719,53 +6751,47 @@ export const Mp4Settings = /* @__PURE__ */ initializeSchema(() =>
 export type Mp4Settings = typeof Mp4Settings.Type;
 
 export const MpdSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    accessibilityCaptionHints: Schema_optionalKey(
+  Struct({
+    accessibilityCaptionHints: optionalKey(
       optionalRestJsonMember(MpdAccessibilityCaptionHints),
     ),
-    audioDuration: Schema_optionalKey(optionalRestJsonMember(MpdAudioDuration)),
-    c2paManifest: Schema_optionalKey(optionalRestJsonMember(MpdC2paManifest)),
-    captionContainerType: Schema_optionalKey(
+    audioDuration: optionalKey(optionalRestJsonMember(MpdAudioDuration)),
+    c2paManifest: optionalKey(optionalRestJsonMember(MpdC2paManifest)),
+    captionContainerType: optionalKey(
       optionalRestJsonMember(MpdCaptionContainerType),
     ),
-    certificateSecret: Schema_optionalKey(
+    certificateSecret: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-          schemaPattern_8,
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_9,
         ),
       ),
     ),
-    klvMetadata: Schema_optionalKey(optionalRestJsonMember(MpdKlvMetadata)),
-    manifestMetadataSignaling: Schema_optionalKey(
+    klvMetadata: optionalKey(optionalRestJsonMember(MpdKlvMetadata)),
+    manifestMetadataSignaling: optionalKey(
       optionalRestJsonMember(MpdManifestMetadataSignaling),
     ),
-    scte35Esam: Schema_optionalKey(optionalRestJsonMember(MpdScte35Esam)),
-    scte35Source: Schema_optionalKey(optionalRestJsonMember(MpdScte35Source)),
-    signingKmsKey: Schema_optionalKey(
+    scte35Esam: optionalKey(optionalRestJsonMember(MpdScte35Esam)),
+    scte35Source: optionalKey(optionalRestJsonMember(MpdScte35Source)),
+    signingKmsKey: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), schemaPattern_28),
+        Schema_String.check(isMinLength(1), schemaPattern_29),
       ),
     ),
-    timedMetadata: Schema_optionalKey(optionalRestJsonMember(MpdTimedMetadata)),
-    timedMetadataBoxVersion: Schema_optionalKey(
+    timedMetadata: optionalKey(optionalRestJsonMember(MpdTimedMetadata)),
+    timedMetadataBoxVersion: optionalKey(
       optionalRestJsonMember(MpdTimedMetadataBoxVersion),
     ),
-    timedMetadataSchemeIdUri: Schema_optionalKey(
+    timedMetadataSchemeIdUri: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(1000),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1000)),
       ),
     ),
-    timedMetadataValue: Schema_optionalKey(
+    timedMetadataValue: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(1000),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1000)),
       ),
     ),
   }).annotate({ identifier: "MpdSettings" }),
@@ -6773,86 +6799,95 @@ export const MpdSettings = /* @__PURE__ */ initializeSchema(() =>
 
 export type MpdSettings = typeof MpdSettings.Type;
 
+export const DynamicMultiviewSettings = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    enabled: optionalKey(
+      optionalRestJsonMember(DynamicMultiviewSettingsEnabled),
+    ),
+    regions: optionalKey(optionalRestJsonMember(Schema_Array(Rectangle))),
+  }).annotate({ identifier: "DynamicMultiviewSettings" }),
+);
+
+export type DynamicMultiviewSettings = typeof DynamicMultiviewSettings.Type;
+
 export const DynamicAudioSelector = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioDurationCorrection: Schema_optionalKey(
+  Struct({
+    audioDurationCorrection: optionalKey(
       optionalRestJsonMember(AudioDurationCorrection),
     ),
-    externalAudioFileInput: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_4)),
+    externalAudioFileInput: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_5)),
     ),
-    languageCode: Schema_optionalKey(optionalRestJsonMember(LanguageCode)),
-    offset: Schema_optionalKey(
+    languageCode: optionalKey(optionalRestJsonMember(LanguageCode)),
+    offset: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-2147483648).annotate({
+          isGreaterThanOrEqualTo(-2147483648).annotate({
             expected: "a value greater than or equal to -2147483648",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    selectorType: Schema_optionalKey(
-      optionalRestJsonMember(DynamicAudioSelectorType),
-    ),
+    selectorType: optionalKey(optionalRestJsonMember(DynamicAudioSelectorType)),
   }).annotate({ identifier: "DynamicAudioSelector" }),
 );
 
 export type DynamicAudioSelector = typeof DynamicAudioSelector.Type;
 
 export const VideoOverlayCrop = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    height: Schema_optionalKey(
+  Struct({
+    height: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    unit: Schema_optionalKey(optionalRestJsonMember(VideoOverlayUnit)),
-    width: Schema_optionalKey(
+    unit: optionalKey(optionalRestJsonMember(VideoOverlayUnit)),
+    width: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    x: Schema_optionalKey(
+    x: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    y: Schema_optionalKey(
+    y: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
@@ -6864,68 +6899,68 @@ export const VideoOverlayCrop = /* @__PURE__ */ initializeSchema(() =>
 export type VideoOverlayCrop = typeof VideoOverlayCrop.Type;
 
 export const VideoOverlayPosition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    height: Schema_optionalKey(
+  Struct({
+    height: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-1).annotate({
+          isGreaterThanOrEqualTo(-1).annotate({
             expected: "a value greater than or equal to -1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    opacity: Schema_optionalKey(
+    opacity: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    unit: Schema_optionalKey(optionalRestJsonMember(VideoOverlayUnit)),
-    width: Schema_optionalKey(
+    unit: optionalKey(optionalRestJsonMember(VideoOverlayUnit)),
+    width: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-1).annotate({
+          isGreaterThanOrEqualTo(-1).annotate({
             expected: "a value greater than or equal to -1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    xPosition: Schema_optionalKey(
+    xPosition: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-2147483648).annotate({
+          isGreaterThanOrEqualTo(-2147483648).annotate({
             expected: "a value greater than or equal to -2147483648",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    yPosition: Schema_optionalKey(
+    yPosition: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-2147483648).annotate({
+          isGreaterThanOrEqualTo(-2147483648).annotate({
             expected: "a value greater than or equal to -2147483648",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
@@ -6937,132 +6972,128 @@ export const VideoOverlayPosition = /* @__PURE__ */ initializeSchema(() =>
 export type VideoOverlayPosition = typeof VideoOverlayPosition.Type;
 
 export const AacSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioDescriptionBroadcasterMix: Schema_optionalKey(
+  Struct({
+    audioDescriptionBroadcasterMix: optionalKey(
       optionalRestJsonMember(AacAudioDescriptionBroadcasterMix),
     ),
-    bitrate: Schema_optionalKey(
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(6000).annotate({
+          isGreaterThanOrEqualTo(6000).annotate({
             expected: "a value greater than or equal to 6000",
           }),
-          Schema_isLessThanOrEqualTo(1024000).annotate({
+          isLessThanOrEqualTo(1024000).annotate({
             expected: "a value less than or equal to 1024000",
           }),
         ),
       ),
     ),
-    codecProfile: Schema_optionalKey(optionalRestJsonMember(AacCodecProfile)),
-    codingMode: Schema_optionalKey(optionalRestJsonMember(AacCodingMode)),
-    loudnessMeasurementMode: Schema_optionalKey(
+    codecProfile: optionalKey(optionalRestJsonMember(AacCodecProfile)),
+    codingMode: optionalKey(optionalRestJsonMember(AacCodingMode)),
+    loudnessMeasurementMode: optionalKey(
       optionalRestJsonMember(AacLoudnessMeasurementMode),
     ),
-    passthroughControl: Schema_optionalKey(
+    passthroughControl: optionalKey(
       optionalRestJsonMember(AacPassthroughControl),
     ),
-    rapInterval: Schema_optionalKey(
+    rapInterval: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(2000).annotate({
+          isGreaterThanOrEqualTo(2000).annotate({
             expected: "a value greater than or equal to 2000",
           }),
-          Schema_isLessThanOrEqualTo(30000).annotate({
+          isLessThanOrEqualTo(30000).annotate({
             expected: "a value less than or equal to 30000",
           }),
         ),
       ),
     ),
-    rateControlMode: Schema_optionalKey(
-      optionalRestJsonMember(AacRateControlMode),
-    ),
-    rawFormat: Schema_optionalKey(optionalRestJsonMember(AacRawFormat)),
-    sampleRate: Schema_optionalKey(
+    rateControlMode: optionalKey(optionalRestJsonMember(AacRateControlMode)),
+    rawFormat: optionalKey(optionalRestJsonMember(AacRawFormat)),
+    sampleRate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(8000).annotate({
+          isGreaterThanOrEqualTo(8000).annotate({
             expected: "a value greater than or equal to 8000",
           }),
-          Schema_isLessThanOrEqualTo(96000).annotate({
+          isLessThanOrEqualTo(96000).annotate({
             expected: "a value less than or equal to 96000",
           }),
         ),
       ),
     ),
-    specification: Schema_optionalKey(optionalRestJsonMember(AacSpecification)),
-    targetLoudnessRange: Schema_optionalKey(
+    specification: optionalKey(optionalRestJsonMember(AacSpecification)),
+    targetLoudnessRange: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(6).annotate({
+          isGreaterThanOrEqualTo(6).annotate({
             expected: "a value greater than or equal to 6",
           }),
-          Schema_isLessThanOrEqualTo(16).annotate({
+          isLessThanOrEqualTo(16).annotate({
             expected: "a value less than or equal to 16",
           }),
         ),
       ),
     ),
-    vbrQuality: Schema_optionalKey(optionalRestJsonMember(AacVbrQuality)),
+    vbrQuality: optionalKey(optionalRestJsonMember(AacVbrQuality)),
   }).annotate({ identifier: "AacSettings" }),
 );
 
 export type AacSettings = typeof AacSettings.Type;
 
 export const Ac3Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bitrate: Schema_optionalKey(
+  Struct({
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(64000).annotate({
+          isGreaterThanOrEqualTo(64000).annotate({
             expected: "a value greater than or equal to 64000",
           }),
-          Schema_isLessThanOrEqualTo(640000).annotate({
+          isLessThanOrEqualTo(640000).annotate({
             expected: "a value less than or equal to 640000",
           }),
         ),
       ),
     ),
-    bitstreamMode: Schema_optionalKey(optionalRestJsonMember(Ac3BitstreamMode)),
-    codingMode: Schema_optionalKey(optionalRestJsonMember(Ac3CodingMode)),
-    dialnorm: Schema_optionalKey(
+    bitstreamMode: optionalKey(optionalRestJsonMember(Ac3BitstreamMode)),
+    codingMode: optionalKey(optionalRestJsonMember(Ac3CodingMode)),
+    dialnorm: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(31).annotate({
+          isLessThanOrEqualTo(31).annotate({
             expected: "a value less than or equal to 31",
           }),
         ),
       ),
     ),
-    dynamicRangeCompressionLine: Schema_optionalKey(
+    dynamicRangeCompressionLine: optionalKey(
       optionalRestJsonMember(Ac3DynamicRangeCompressionLine),
     ),
-    dynamicRangeCompressionProfile: Schema_optionalKey(
+    dynamicRangeCompressionProfile: optionalKey(
       optionalRestJsonMember(Ac3DynamicRangeCompressionProfile),
     ),
-    dynamicRangeCompressionRf: Schema_optionalKey(
+    dynamicRangeCompressionRf: optionalKey(
       optionalRestJsonMember(Ac3DynamicRangeCompressionRf),
     ),
-    lfeFilter: Schema_optionalKey(optionalRestJsonMember(Ac3LfeFilter)),
-    metadataControl: Schema_optionalKey(
-      optionalRestJsonMember(Ac3MetadataControl),
-    ),
-    sampleRate: Schema_optionalKey(
+    lfeFilter: optionalKey(optionalRestJsonMember(Ac3LfeFilter)),
+    metadataControl: optionalKey(optionalRestJsonMember(Ac3MetadataControl)),
+    sampleRate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(48000).annotate({
+          isGreaterThanOrEqualTo(48000).annotate({
             expected: "a value greater than or equal to 48000",
           }),
-          Schema_isLessThanOrEqualTo(48000).annotate({
+          isLessThanOrEqualTo(48000).annotate({
             expected: "a value less than or equal to 48000",
           }),
         ),
@@ -7074,160 +7105,188 @@ export const Ac3Settings = /* @__PURE__ */ initializeSchema(() =>
 export type Ac3Settings = typeof Ac3Settings.Type;
 
 export const Ac4Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bitrate: Schema_optionalKey(
+  Struct({
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(48000).annotate({
+          isGreaterThanOrEqualTo(48000).annotate({
             expected: "a value greater than or equal to 48000",
           }),
-          Schema_isLessThanOrEqualTo(768000).annotate({
+          isLessThanOrEqualTo(768000).annotate({
             expected: "a value less than or equal to 768000",
           }),
         ),
       ),
     ),
-    bitstreamMode: Schema_optionalKey(optionalRestJsonMember(Ac4BitstreamMode)),
-    codingMode: Schema_optionalKey(optionalRestJsonMember(Ac4CodingMode)),
-    dynamicRangeCompressionFlatPanelTv: Schema_optionalKey(
+    bitstreamMode: optionalKey(optionalRestJsonMember(Ac4BitstreamMode)),
+    codingMode: optionalKey(optionalRestJsonMember(Ac4CodingMode)),
+    dynamicRangeCompressionFlatPanelTv: optionalKey(
       optionalRestJsonMember(Ac4DynamicRangeCompressionDrcProfile),
     ),
-    dynamicRangeCompressionHomeTheater: Schema_optionalKey(
+    dynamicRangeCompressionHomeTheater: optionalKey(
       optionalRestJsonMember(Ac4DynamicRangeCompressionDrcProfile),
     ),
-    dynamicRangeCompressionPortableHeadphones: Schema_optionalKey(
+    dynamicRangeCompressionPortableHeadphones: optionalKey(
       optionalRestJsonMember(Ac4DynamicRangeCompressionDrcProfile),
     ),
-    dynamicRangeCompressionPortableSpeakers: Schema_optionalKey(
+    dynamicRangeCompressionPortableSpeakers: optionalKey(
       optionalRestJsonMember(Ac4DynamicRangeCompressionDrcProfile),
     ),
-    loRoCenterMixLevel: Schema_optionalKey(
+    loRoCenterMixLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    loRoSurroundMixLevel: Schema_optionalKey(
+    loRoSurroundMixLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ltRtCenterMixLevel: Schema_optionalKey(
+    ltRtCenterMixLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ltRtSurroundMixLevel: Schema_optionalKey(
+    ltRtSurroundMixLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    sampleRate: Schema_optionalKey(
+    sampleRate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(48000).annotate({
+          isGreaterThanOrEqualTo(48000).annotate({
             expected: "a value greater than or equal to 48000",
           }),
-          Schema_isLessThanOrEqualTo(48000).annotate({
+          isLessThanOrEqualTo(48000).annotate({
             expected: "a value less than or equal to 48000",
           }),
         ),
       ),
     ),
-    stereoDownmix: Schema_optionalKey(optionalRestJsonMember(Ac4StereoDownmix)),
+    stereoDownmix: optionalKey(optionalRestJsonMember(Ac4StereoDownmix)),
   }).annotate({ identifier: "Ac4Settings" }),
 );
 
 export type Ac4Settings = typeof Ac4Settings.Type;
 
-export const Eac3AtmosSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bitrate: Schema_optionalKey(
+export const DtsxSettings = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(384000).annotate({
-            expected: "a value greater than or equal to 384000",
+          isGreaterThanOrEqualTo(160000).annotate({
+            expected: "a value greater than or equal to 160000",
           }),
-          Schema_isLessThanOrEqualTo(1024000).annotate({
-            expected: "a value less than or equal to 1024000",
+          isLessThanOrEqualTo(448000).annotate({
+            expected: "a value less than or equal to 448000",
           }),
         ),
       ),
     ),
-    bitstreamMode: Schema_optionalKey(
-      optionalRestJsonMember(Eac3AtmosBitstreamMode),
-    ),
-    codingMode: Schema_optionalKey(optionalRestJsonMember(Eac3AtmosCodingMode)),
-    dialogueIntelligence: Schema_optionalKey(
-      optionalRestJsonMember(Eac3AtmosDialogueIntelligence),
-    ),
-    downmixControl: Schema_optionalKey(
-      optionalRestJsonMember(Eac3AtmosDownmixControl),
-    ),
-    dynamicRangeCompressionLine: Schema_optionalKey(
-      optionalRestJsonMember(Eac3AtmosDynamicRangeCompressionLine),
-    ),
-    dynamicRangeCompressionRf: Schema_optionalKey(
-      optionalRestJsonMember(Eac3AtmosDynamicRangeCompressionRf),
-    ),
-    dynamicRangeControl: Schema_optionalKey(
-      optionalRestJsonMember(Eac3AtmosDynamicRangeControl),
-    ),
-    loRoCenterMixLevel: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-      ),
-    ),
-    loRoSurroundMixLevel: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-      ),
-    ),
-    ltRtCenterMixLevel: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-      ),
-    ),
-    ltRtSurroundMixLevel: Schema_optionalKey(
-      optionalRestJsonMember(
-        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-      ),
-    ),
-    meteringMode: Schema_optionalKey(
-      optionalRestJsonMember(Eac3AtmosMeteringMode),
-    ),
-    sampleRate: Schema_optionalKey(
+    codingMode: optionalKey(optionalRestJsonMember(DtsxCodingMode)),
+    sampleRate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(48000).annotate({
+          isGreaterThanOrEqualTo(48000).annotate({
             expected: "a value greater than or equal to 48000",
           }),
-          Schema_isLessThanOrEqualTo(48000).annotate({
+          isLessThanOrEqualTo(48000).annotate({
             expected: "a value less than or equal to 48000",
           }),
         ),
       ),
     ),
-    speechThreshold: Schema_optionalKey(
+  }).annotate({ identifier: "DtsxSettings" }),
+);
+
+export type DtsxSettings = typeof DtsxSettings.Type;
+
+export const Eac3AtmosSettings = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(384000).annotate({
+            expected: "a value greater than or equal to 384000",
+          }),
+          isLessThanOrEqualTo(1024000).annotate({
+            expected: "a value less than or equal to 1024000",
+          }),
+        ),
+      ),
+    ),
+    bitstreamMode: optionalKey(optionalRestJsonMember(Eac3AtmosBitstreamMode)),
+    codingMode: optionalKey(optionalRestJsonMember(Eac3AtmosCodingMode)),
+    dialogueIntelligence: optionalKey(
+      optionalRestJsonMember(Eac3AtmosDialogueIntelligence),
+    ),
+    downmixControl: optionalKey(
+      optionalRestJsonMember(Eac3AtmosDownmixControl),
+    ),
+    dynamicRangeCompressionLine: optionalKey(
+      optionalRestJsonMember(Eac3AtmosDynamicRangeCompressionLine),
+    ),
+    dynamicRangeCompressionRf: optionalKey(
+      optionalRestJsonMember(Eac3AtmosDynamicRangeCompressionRf),
+    ),
+    dynamicRangeControl: optionalKey(
+      optionalRestJsonMember(Eac3AtmosDynamicRangeControl),
+    ),
+    loRoCenterMixLevel: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    loRoSurroundMixLevel: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    ltRtCenterMixLevel: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    ltRtSurroundMixLevel: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+    meteringMode: optionalKey(optionalRestJsonMember(Eac3AtmosMeteringMode)),
+    sampleRate: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(48000).annotate({
+            expected: "a value greater than or equal to 48000",
+          }),
+          isLessThanOrEqualTo(48000).annotate({
+            expected: "a value less than or equal to 48000",
+          }),
+        ),
+      ),
+    ),
+    speechThreshold: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    stereoDownmix: Schema_optionalKey(
-      optionalRestJsonMember(Eac3AtmosStereoDownmix),
-    ),
-    surroundExMode: Schema_optionalKey(
+    stereoDownmix: optionalKey(optionalRestJsonMember(Eac3AtmosStereoDownmix)),
+    surroundExMode: optionalKey(
       optionalRestJsonMember(Eac3AtmosSurroundExMode),
     ),
   }).annotate({ identifier: "Eac3AtmosSettings" }),
@@ -7236,140 +7295,132 @@ export const Eac3AtmosSettings = /* @__PURE__ */ initializeSchema(() =>
 export type Eac3AtmosSettings = typeof Eac3AtmosSettings.Type;
 
 export const Eac3Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    attenuationControl: Schema_optionalKey(
+  Struct({
+    attenuationControl: optionalKey(
       optionalRestJsonMember(Eac3AttenuationControl),
     ),
-    bitrate: Schema_optionalKey(
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32000).annotate({
+          isGreaterThanOrEqualTo(32000).annotate({
             expected: "a value greater than or equal to 32000",
           }),
-          Schema_isLessThanOrEqualTo(3024000).annotate({
+          isLessThanOrEqualTo(3024000).annotate({
             expected: "a value less than or equal to 3024000",
           }),
         ),
       ),
     ),
-    bitstreamMode: Schema_optionalKey(
-      optionalRestJsonMember(Eac3BitstreamMode),
-    ),
-    codingMode: Schema_optionalKey(optionalRestJsonMember(Eac3CodingMode)),
-    dcFilter: Schema_optionalKey(optionalRestJsonMember(Eac3DcFilter)),
-    dialnorm: Schema_optionalKey(
+    bitstreamMode: optionalKey(optionalRestJsonMember(Eac3BitstreamMode)),
+    codingMode: optionalKey(optionalRestJsonMember(Eac3CodingMode)),
+    dcFilter: optionalKey(optionalRestJsonMember(Eac3DcFilter)),
+    dialnorm: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(31).annotate({
+          isLessThanOrEqualTo(31).annotate({
             expected: "a value less than or equal to 31",
           }),
         ),
       ),
     ),
-    dynamicRangeCompressionLine: Schema_optionalKey(
+    dynamicRangeCompressionLine: optionalKey(
       optionalRestJsonMember(Eac3DynamicRangeCompressionLine),
     ),
-    dynamicRangeCompressionRf: Schema_optionalKey(
+    dynamicRangeCompressionRf: optionalKey(
       optionalRestJsonMember(Eac3DynamicRangeCompressionRf),
     ),
-    lfeControl: Schema_optionalKey(optionalRestJsonMember(Eac3LfeControl)),
-    lfeFilter: Schema_optionalKey(optionalRestJsonMember(Eac3LfeFilter)),
-    loRoCenterMixLevel: Schema_optionalKey(
+    lfeControl: optionalKey(optionalRestJsonMember(Eac3LfeControl)),
+    lfeFilter: optionalKey(optionalRestJsonMember(Eac3LfeFilter)),
+    loRoCenterMixLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    loRoSurroundMixLevel: Schema_optionalKey(
+    loRoSurroundMixLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ltRtCenterMixLevel: Schema_optionalKey(
+    ltRtCenterMixLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    ltRtSurroundMixLevel: Schema_optionalKey(
+    ltRtSurroundMixLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    metadataControl: Schema_optionalKey(
-      optionalRestJsonMember(Eac3MetadataControl),
-    ),
-    passthroughControl: Schema_optionalKey(
+    metadataControl: optionalKey(optionalRestJsonMember(Eac3MetadataControl)),
+    passthroughControl: optionalKey(
       optionalRestJsonMember(Eac3PassthroughControl),
     ),
-    phaseControl: Schema_optionalKey(optionalRestJsonMember(Eac3PhaseControl)),
-    sampleRate: Schema_optionalKey(
+    phaseControl: optionalKey(optionalRestJsonMember(Eac3PhaseControl)),
+    sampleRate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(48000).annotate({
+          isGreaterThanOrEqualTo(48000).annotate({
             expected: "a value greater than or equal to 48000",
           }),
-          Schema_isLessThanOrEqualTo(48000).annotate({
+          isLessThanOrEqualTo(48000).annotate({
             expected: "a value less than or equal to 48000",
           }),
         ),
       ),
     ),
-    stereoDownmix: Schema_optionalKey(
-      optionalRestJsonMember(Eac3StereoDownmix),
-    ),
-    surroundExMode: Schema_optionalKey(
-      optionalRestJsonMember(Eac3SurroundExMode),
-    ),
-    surroundMode: Schema_optionalKey(optionalRestJsonMember(Eac3SurroundMode)),
+    stereoDownmix: optionalKey(optionalRestJsonMember(Eac3StereoDownmix)),
+    surroundExMode: optionalKey(optionalRestJsonMember(Eac3SurroundExMode)),
+    surroundMode: optionalKey(optionalRestJsonMember(Eac3SurroundMode)),
   }).annotate({ identifier: "Eac3Settings" }),
 );
 
 export type Eac3Settings = typeof Eac3Settings.Type;
 
 export const Mp2Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioDescriptionMix: Schema_optionalKey(
+  Struct({
+    audioDescriptionMix: optionalKey(
       optionalRestJsonMember(Mp2AudioDescriptionMix),
     ),
-    bitrate: Schema_optionalKey(
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32000).annotate({
+          isGreaterThanOrEqualTo(32000).annotate({
             expected: "a value greater than or equal to 32000",
           }),
-          Schema_isLessThanOrEqualTo(384000).annotate({
+          isLessThanOrEqualTo(384000).annotate({
             expected: "a value less than or equal to 384000",
           }),
         ),
       ),
     ),
-    channels: Schema_optionalKey(
+    channels: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2).annotate({
+          isLessThanOrEqualTo(2).annotate({
             expected: "a value less than or equal to 2",
           }),
         ),
       ),
     ),
-    sampleRate: Schema_optionalKey(
+    sampleRate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32000).annotate({
+          isGreaterThanOrEqualTo(32000).annotate({
             expected: "a value greater than or equal to 32000",
           }),
-          Schema_isLessThanOrEqualTo(48000).annotate({
+          isLessThanOrEqualTo(48000).annotate({
             expected: "a value less than or equal to 48000",
           }),
         ),
@@ -7381,57 +7432,55 @@ export const Mp2Settings = /* @__PURE__ */ initializeSchema(() =>
 export type Mp2Settings = typeof Mp2Settings.Type;
 
 export const Mp3Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bitrate: Schema_optionalKey(
+  Struct({
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(16000).annotate({
+          isGreaterThanOrEqualTo(16000).annotate({
             expected: "a value greater than or equal to 16000",
           }),
-          Schema_isLessThanOrEqualTo(320000).annotate({
+          isLessThanOrEqualTo(320000).annotate({
             expected: "a value less than or equal to 320000",
           }),
         ),
       ),
     ),
-    channels: Schema_optionalKey(
+    channels: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2).annotate({
+          isLessThanOrEqualTo(2).annotate({
             expected: "a value less than or equal to 2",
           }),
         ),
       ),
     ),
-    rateControlMode: Schema_optionalKey(
-      optionalRestJsonMember(Mp3RateControlMode),
-    ),
-    sampleRate: Schema_optionalKey(
+    rateControlMode: optionalKey(optionalRestJsonMember(Mp3RateControlMode)),
+    sampleRate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(22050).annotate({
+          isGreaterThanOrEqualTo(22050).annotate({
             expected: "a value greater than or equal to 22050",
           }),
-          Schema_isLessThanOrEqualTo(48000).annotate({
+          isLessThanOrEqualTo(48000).annotate({
             expected: "a value less than or equal to 48000",
           }),
         ),
       ),
     ),
-    vbrQuality: Schema_optionalKey(
+    vbrQuality: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(9).annotate({
+          isLessThanOrEqualTo(9).annotate({
             expected: "a value less than or equal to 9",
           }),
         ),
@@ -7443,42 +7492,42 @@ export const Mp3Settings = /* @__PURE__ */ initializeSchema(() =>
 export type Mp3Settings = typeof Mp3Settings.Type;
 
 export const WavSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bitDepth: Schema_optionalKey(
+  Struct({
+    bitDepth: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(16).annotate({
+          isGreaterThanOrEqualTo(16).annotate({
             expected: "a value greater than or equal to 16",
           }),
-          Schema_isLessThanOrEqualTo(24).annotate({
+          isLessThanOrEqualTo(24).annotate({
             expected: "a value less than or equal to 24",
           }),
         ),
       ),
     ),
-    channels: Schema_optionalKey(
+    channels: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(64).annotate({
+          isLessThanOrEqualTo(64).annotate({
             expected: "a value less than or equal to 64",
           }),
         ),
       ),
     ),
-    format: Schema_optionalKey(optionalRestJsonMember(WavFormat)),
-    sampleRate: Schema_optionalKey(
+    format: optionalKey(optionalRestJsonMember(WavFormat)),
+    sampleRate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(8000).annotate({
+          isGreaterThanOrEqualTo(8000).annotate({
             expected: "a value greater than or equal to 8000",
           }),
-          Schema_isLessThanOrEqualTo(192000).annotate({
+          isLessThanOrEqualTo(192000).annotate({
             expected: "a value less than or equal to 192000",
           }),
         ),
@@ -7490,8 +7539,8 @@ export const WavSettings = /* @__PURE__ */ initializeSchema(() =>
 export type WavSettings = typeof WavSettings.Type;
 
 export const ChannelMapping = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    outputChannels: Schema_optionalKey(
+  Struct({
+    outputChannels: optionalKey(
       optionalRestJsonMember(Schema_Array(OutputChannelMapping)),
     ),
   }).annotate({ identifier: "ChannelMapping" }),
@@ -7500,184 +7549,176 @@ export const ChannelMapping = /* @__PURE__ */ initializeSchema(() =>
 export type ChannelMapping = typeof ChannelMapping.Type;
 
 export const BurninDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    alignment: Schema_optionalKey(
-      optionalRestJsonMember(BurninSubtitleAlignment),
-    ),
-    applyFontColor: Schema_optionalKey(
+  Struct({
+    alignment: optionalKey(optionalRestJsonMember(BurninSubtitleAlignment)),
+    applyFontColor: optionalKey(
       optionalRestJsonMember(BurninSubtitleApplyFontColor),
     ),
-    backgroundColor: Schema_optionalKey(
+    backgroundColor: optionalKey(
       optionalRestJsonMember(BurninSubtitleBackgroundColor),
     ),
-    backgroundOpacity: Schema_optionalKey(
+    backgroundOpacity: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(255).annotate({
+          isLessThanOrEqualTo(255).annotate({
             expected: "a value less than or equal to 255",
           }),
         ),
       ),
     ),
-    fallbackFont: Schema_optionalKey(
+    fallbackFont: optionalKey(
       optionalRestJsonMember(BurninSubtitleFallbackFont),
     ),
-    fontColor: Schema_optionalKey(
-      optionalRestJsonMember(BurninSubtitleFontColor),
+    fontColor: optionalKey(optionalRestJsonMember(BurninSubtitleFontColor)),
+    fontFileBold: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_31)),
     ),
-    fontFileBold: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_30)),
+    fontFileBoldItalic: optionalKey(optionalRestJsonMember(Schema_String)),
+    fontFileItalic: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_31)),
     ),
-    fontFileBoldItalic: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
+    fontFileRegular: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_31)),
     ),
-    fontFileItalic: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_30)),
-    ),
-    fontFileRegular: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_30)),
-    ),
-    fontOpacity: Schema_optionalKey(
+    fontOpacity: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(255).annotate({
+          isLessThanOrEqualTo(255).annotate({
             expected: "a value less than or equal to 255",
           }),
         ),
       ),
     ),
-    fontResolution: Schema_optionalKey(
+    fontResolution: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(96).annotate({
+          isGreaterThanOrEqualTo(96).annotate({
             expected: "a value greater than or equal to 96",
           }),
-          Schema_isLessThanOrEqualTo(600).annotate({
+          isLessThanOrEqualTo(600).annotate({
             expected: "a value less than or equal to 600",
           }),
         ),
       ),
     ),
-    fontScript: Schema_optionalKey(optionalRestJsonMember(FontScript)),
-    fontSize: Schema_optionalKey(
+    fontScript: optionalKey(optionalRestJsonMember(FontScript)),
+    fontSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(96).annotate({
+          isLessThanOrEqualTo(96).annotate({
             expected: "a value less than or equal to 96",
           }),
         ),
       ),
     ),
-    hexFontColor: Schema_optionalKey(
+    hexFontColor: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(6),
-          Schema_isMaxCodePoints(8),
-          schemaPattern_31,
+          isMinCodePoints(6),
+          isMaxCodePoints(8),
+          schemaPattern_32,
         ),
       ),
     ),
-    outlineColor: Schema_optionalKey(
+    outlineColor: optionalKey(
       optionalRestJsonMember(BurninSubtitleOutlineColor),
     ),
-    outlineSize: Schema_optionalKey(
+    outlineSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(10).annotate({
+          isLessThanOrEqualTo(10).annotate({
             expected: "a value less than or equal to 10",
           }),
         ),
       ),
     ),
-    removeRubyReserveAttributes: Schema_optionalKey(
+    removeRubyReserveAttributes: optionalKey(
       optionalRestJsonMember(RemoveRubyReserveAttributes),
     ),
-    shadowColor: Schema_optionalKey(
-      optionalRestJsonMember(BurninSubtitleShadowColor),
-    ),
-    shadowOpacity: Schema_optionalKey(
+    shadowColor: optionalKey(optionalRestJsonMember(BurninSubtitleShadowColor)),
+    shadowOpacity: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(255).annotate({
+          isLessThanOrEqualTo(255).annotate({
             expected: "a value less than or equal to 255",
           }),
         ),
       ),
     ),
-    shadowXOffset: Schema_optionalKey(
+    shadowXOffset: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-2147483648).annotate({
+          isGreaterThanOrEqualTo(-2147483648).annotate({
             expected: "a value greater than or equal to -2147483648",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    shadowYOffset: Schema_optionalKey(
+    shadowYOffset: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-2147483648).annotate({
+          isGreaterThanOrEqualTo(-2147483648).annotate({
             expected: "a value greater than or equal to -2147483648",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    stylePassthrough: Schema_optionalKey(
+    stylePassthrough: optionalKey(
       optionalRestJsonMember(BurnInSubtitleStylePassthrough),
     ),
-    teletextSpacing: Schema_optionalKey(
+    teletextSpacing: optionalKey(
       optionalRestJsonMember(BurninSubtitleTeletextSpacing),
     ),
-    xPosition: Schema_optionalKey(
+    xPosition: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    yPosition: Schema_optionalKey(
+    yPosition: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
@@ -7689,233 +7730,227 @@ export const BurninDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
 export type BurninDestinationSettings = typeof BurninDestinationSettings.Type;
 
 export const DvbSubDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    alignment: Schema_optionalKey(optionalRestJsonMember(DvbSubtitleAlignment)),
-    applyFontColor: Schema_optionalKey(
+  Struct({
+    alignment: optionalKey(optionalRestJsonMember(DvbSubtitleAlignment)),
+    applyFontColor: optionalKey(
       optionalRestJsonMember(DvbSubtitleApplyFontColor),
     ),
-    backgroundColor: Schema_optionalKey(
+    backgroundColor: optionalKey(
       optionalRestJsonMember(DvbSubtitleBackgroundColor),
     ),
-    backgroundOpacity: Schema_optionalKey(
+    backgroundOpacity: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(255).annotate({
+          isLessThanOrEqualTo(255).annotate({
             expected: "a value less than or equal to 255",
           }),
         ),
       ),
     ),
-    ddsHandling: Schema_optionalKey(optionalRestJsonMember(DvbddsHandling)),
-    ddsXCoordinate: Schema_optionalKey(
+    ddsHandling: optionalKey(optionalRestJsonMember(DvbddsHandling)),
+    ddsXCoordinate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    ddsYCoordinate: Schema_optionalKey(
+    ddsYCoordinate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    fallbackFont: Schema_optionalKey(
+    fallbackFont: optionalKey(
       optionalRestJsonMember(DvbSubSubtitleFallbackFont),
     ),
-    fontColor: Schema_optionalKey(optionalRestJsonMember(DvbSubtitleFontColor)),
-    fontFileBold: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_30)),
+    fontColor: optionalKey(optionalRestJsonMember(DvbSubtitleFontColor)),
+    fontFileBold: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_31)),
     ),
-    fontFileBoldItalic: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_30)),
+    fontFileBoldItalic: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_31)),
     ),
-    fontFileItalic: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_30)),
+    fontFileItalic: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_31)),
     ),
-    fontFileRegular: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_30)),
+    fontFileRegular: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_31)),
     ),
-    fontOpacity: Schema_optionalKey(
+    fontOpacity: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(255).annotate({
+          isLessThanOrEqualTo(255).annotate({
             expected: "a value less than or equal to 255",
           }),
         ),
       ),
     ),
-    fontResolution: Schema_optionalKey(
+    fontResolution: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(96).annotate({
+          isGreaterThanOrEqualTo(96).annotate({
             expected: "a value greater than or equal to 96",
           }),
-          Schema_isLessThanOrEqualTo(600).annotate({
+          isLessThanOrEqualTo(600).annotate({
             expected: "a value less than or equal to 600",
           }),
         ),
       ),
     ),
-    fontScript: Schema_optionalKey(optionalRestJsonMember(FontScript)),
-    fontSize: Schema_optionalKey(
+    fontScript: optionalKey(optionalRestJsonMember(FontScript)),
+    fontSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(96).annotate({
+          isLessThanOrEqualTo(96).annotate({
             expected: "a value less than or equal to 96",
           }),
         ),
       ),
     ),
-    height: Schema_optionalKey(
+    height: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    hexFontColor: Schema_optionalKey(
+    hexFontColor: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(6),
-          Schema_isMaxCodePoints(8),
-          schemaPattern_31,
+          isMinCodePoints(6),
+          isMaxCodePoints(8),
+          schemaPattern_32,
         ),
       ),
     ),
-    outlineColor: Schema_optionalKey(
-      optionalRestJsonMember(DvbSubtitleOutlineColor),
-    ),
-    outlineSize: Schema_optionalKey(
+    outlineColor: optionalKey(optionalRestJsonMember(DvbSubtitleOutlineColor)),
+    outlineSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(10).annotate({
+          isLessThanOrEqualTo(10).annotate({
             expected: "a value less than or equal to 10",
           }),
         ),
       ),
     ),
-    shadowColor: Schema_optionalKey(
-      optionalRestJsonMember(DvbSubtitleShadowColor),
-    ),
-    shadowOpacity: Schema_optionalKey(
+    shadowColor: optionalKey(optionalRestJsonMember(DvbSubtitleShadowColor)),
+    shadowOpacity: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(255).annotate({
+          isLessThanOrEqualTo(255).annotate({
             expected: "a value less than or equal to 255",
           }),
         ),
       ),
     ),
-    shadowXOffset: Schema_optionalKey(
+    shadowXOffset: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-2147483648).annotate({
+          isGreaterThanOrEqualTo(-2147483648).annotate({
             expected: "a value greater than or equal to -2147483648",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    shadowYOffset: Schema_optionalKey(
+    shadowYOffset: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-2147483648).annotate({
+          isGreaterThanOrEqualTo(-2147483648).annotate({
             expected: "a value greater than or equal to -2147483648",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    stylePassthrough: Schema_optionalKey(
+    stylePassthrough: optionalKey(
       optionalRestJsonMember(DvbSubtitleStylePassthrough),
     ),
-    subtitlingType: Schema_optionalKey(
-      optionalRestJsonMember(DvbSubtitlingType),
-    ),
-    teletextSpacing: Schema_optionalKey(
+    subtitlingType: optionalKey(optionalRestJsonMember(DvbSubtitlingType)),
+    teletextSpacing: optionalKey(
       optionalRestJsonMember(DvbSubtitleTeletextSpacing),
     ),
-    width: Schema_optionalKey(
+    width: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    xPosition: Schema_optionalKey(
+    xPosition: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    yPosition: Schema_optionalKey(
+    yPosition: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
@@ -7927,33 +7962,25 @@ export const DvbSubDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
 export type DvbSubDestinationSettings = typeof DvbSubDestinationSettings.Type;
 
 export const ImscDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    accessibility: Schema_optionalKey(
-      optionalRestJsonMember(ImscAccessibilitySubs),
-    ),
-    stylePassthrough: Schema_optionalKey(
-      optionalRestJsonMember(ImscStylePassthrough),
-    ),
+  Struct({
+    accessibility: optionalKey(optionalRestJsonMember(ImscAccessibilitySubs)),
+    stylePassthrough: optionalKey(optionalRestJsonMember(ImscStylePassthrough)),
   }).annotate({ identifier: "ImscDestinationSettings" }),
 );
 
 export type ImscDestinationSettings = typeof ImscDestinationSettings.Type;
 
 export const SccDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    framerate: Schema_optionalKey(
-      optionalRestJsonMember(SccDestinationFramerate),
-    ),
+  Struct({
+    framerate: optionalKey(optionalRestJsonMember(SccDestinationFramerate)),
   }).annotate({ identifier: "SccDestinationSettings" }),
 );
 
 export type SccDestinationSettings = typeof SccDestinationSettings.Type;
 
 export const SrtDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    stylePassthrough: Schema_optionalKey(
-      optionalRestJsonMember(SrtStylePassthrough),
-    ),
+  Struct({
+    stylePassthrough: optionalKey(optionalRestJsonMember(SrtStylePassthrough)),
   }).annotate({ identifier: "SrtDestinationSettings" }),
 );
 
@@ -7961,17 +7988,17 @@ export type SrtDestinationSettings = typeof SrtDestinationSettings.Type;
 
 export const TeletextDestinationSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      pageNumber: Schema_optionalKey(
+    Struct({
+      pageNumber: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(3),
-            Schema_isMaxCodePoints(3),
-            schemaPattern_32,
+            isMinCodePoints(3),
+            isMaxCodePoints(3),
+            schemaPattern_33,
           ),
         ),
       ),
-      pageTypes: Schema_optionalKey(
+      pageTypes: optionalKey(
         optionalRestJsonMember(Schema_Array(TeletextPageType)),
       ),
     }).annotate({ identifier: "TeletextDestinationSettings" }),
@@ -7981,69 +8008,61 @@ export type TeletextDestinationSettings =
   typeof TeletextDestinationSettings.Type;
 
 export const TtmlDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    backgroundColor: Schema_optionalKey(
-      optionalRestJsonMember(TtmlBackgroundColor),
-    ),
-    backgroundOpacity: Schema_optionalKey(
+  Struct({
+    backgroundColor: optionalKey(optionalRestJsonMember(TtmlBackgroundColor)),
+    backgroundOpacity: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(255).annotate({
+          isLessThanOrEqualTo(255).annotate({
             expected: "a value less than or equal to 255",
           }),
         ),
       ),
     ),
-    fontColor: Schema_optionalKey(optionalRestJsonMember(TtmlFontColor)),
-    fontOpacity: Schema_optionalKey(
+    fontColor: optionalKey(optionalRestJsonMember(TtmlFontColor)),
+    fontOpacity: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(255).annotate({
+          isLessThanOrEqualTo(255).annotate({
             expected: "a value less than or equal to 255",
           }),
         ),
       ),
     ),
-    fontSize: Schema_optionalKey(
+    fontSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(96).annotate({
+          isLessThanOrEqualTo(96).annotate({
             expected: "a value less than or equal to 96",
           }),
         ),
       ),
     ),
-    fontStyle: Schema_optionalKey(optionalRestJsonMember(TtmlFontStyle)),
-    fontWeight: Schema_optionalKey(optionalRestJsonMember(TtmlFontWeight)),
-    stylePassthrough: Schema_optionalKey(
-      optionalRestJsonMember(TtmlStylePassthrough),
-    ),
-    textDecoration: Schema_optionalKey(
-      optionalRestJsonMember(TtmlTextDecoration),
-    ),
+    fontStyle: optionalKey(optionalRestJsonMember(TtmlFontStyle)),
+    fontWeight: optionalKey(optionalRestJsonMember(TtmlFontWeight)),
+    stylePassthrough: optionalKey(optionalRestJsonMember(TtmlStylePassthrough)),
+    textDecoration: optionalKey(optionalRestJsonMember(TtmlTextDecoration)),
   }).annotate({ identifier: "TtmlDestinationSettings" }),
 );
 
 export type TtmlDestinationSettings = typeof TtmlDestinationSettings.Type;
 
 export const WebvttDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    accessibility: Schema_optionalKey(
-      optionalRestJsonMember(WebvttAccessibilitySubs),
-    ),
-    stylePassthrough: Schema_optionalKey(
+  Struct({
+    accessibility: optionalKey(optionalRestJsonMember(WebvttAccessibilitySubs)),
+    stylePassthrough: optionalKey(
       optionalRestJsonMember(WebvttStylePassthrough),
     ),
   }).annotate({ identifier: "WebvttDestinationSettings" }),
@@ -8052,29 +8071,29 @@ export const WebvttDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
 export type WebvttDestinationSettings = typeof WebvttDestinationSettings.Type;
 
 export const DvbSdtSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    outputSdt: Schema_optionalKey(optionalRestJsonMember(OutputSdt)),
-    sdtInterval: Schema_optionalKey(
+  Struct({
+    outputSdt: optionalKey(optionalRestJsonMember(OutputSdt)),
+    sdtInterval: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(25).annotate({
+          isGreaterThanOrEqualTo(25).annotate({
             expected: "a value greater than or equal to 25",
           }),
-          Schema_isLessThanOrEqualTo(2000).annotate({
+          isLessThanOrEqualTo(2000).annotate({
             expected: "a value less than or equal to 2000",
           }),
         ),
       ),
     ),
-    serviceName: Schema_optionalKey(
+    serviceName: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
-    serviceProviderName: Schema_optionalKey(
+    serviceProviderName: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
   }).annotate({ identifier: "DvbSdtSettings" }),
@@ -8083,18 +8102,16 @@ export const DvbSdtSettings = /* @__PURE__ */ initializeSchema(() =>
 export type DvbSdtSettings = typeof DvbSdtSettings.Type;
 
 export const MxfXavcProfileSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    durationMode: Schema_optionalKey(
-      optionalRestJsonMember(MxfXavcDurationMode),
-    ),
-    maxAncDataSize: Schema_optionalKey(
+  Struct({
+    durationMode: optionalKey(optionalRestJsonMember(MxfXavcDurationMode)),
+    maxAncDataSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
@@ -8106,141 +8123,142 @@ export const MxfXavcProfileSettings = /* @__PURE__ */ initializeSchema(() =>
 export type MxfXavcProfileSettings = typeof MxfXavcProfileSettings.Type;
 
 export const Av1Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    adaptiveQuantization: Schema_optionalKey(
+  Struct({
+    adaptiveQuantization: optionalKey(
       optionalRestJsonMember(Av1AdaptiveQuantization),
     ),
-    bitDepth: Schema_optionalKey(optionalRestJsonMember(Av1BitDepth)),
-    bitrate: Schema_optionalKey(
+    bitDepth: optionalKey(optionalRestJsonMember(Av1BitDepth)),
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(1152000000).annotate({
+          isLessThanOrEqualTo(1152000000).annotate({
             expected: "a value less than or equal to 1152000000",
           }),
         ),
       ),
     ),
-    filmGrainSynthesis: Schema_optionalKey(
+    fastDecode: optionalKey(optionalRestJsonMember(Av1FastDecode)),
+    filmGrainSynthesis: optionalKey(
       optionalRestJsonMember(Av1FilmGrainSynthesis),
     ),
-    framerateControl: Schema_optionalKey(
-      optionalRestJsonMember(Av1FramerateControl),
-    ),
-    framerateConversionAlgorithm: Schema_optionalKey(
+    framerateControl: optionalKey(optionalRestJsonMember(Av1FramerateControl)),
+    framerateConversionAlgorithm: optionalKey(
       optionalRestJsonMember(Av1FramerateConversionAlgorithm),
     ),
-    framerateDenominator: Schema_optionalKey(
+    framerateDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    framerateNumerator: Schema_optionalKey(
+    framerateNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    gopSize: Schema_optionalKey(
+    gopSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    maxBitrate: Schema_optionalKey(
+    gopSizeUnits: optionalKey(optionalRestJsonMember(Av1GopSizeUnits)),
+    maxBitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(1152000000).annotate({
+          isLessThanOrEqualTo(1152000000).annotate({
             expected: "a value less than or equal to 1152000000",
           }),
         ),
       ),
     ),
-    numberBFramesBetweenReferenceFrames: Schema_optionalKey(
+    numberBFramesBetweenReferenceFrames: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(15).annotate({
+          isLessThanOrEqualTo(15).annotate({
             expected: "a value less than or equal to 15",
           }),
         ),
       ),
     ),
-    perFrameMetrics: Schema_optionalKey(
+    perFrameMetrics: optionalKey(
       optionalRestJsonMember(Schema_Array(FrameMetricType)),
     ),
-    qvbrSettings: Schema_optionalKey(optionalRestJsonMember(Av1QvbrSettings)),
-    rateControlMode: Schema_optionalKey(
-      optionalRestJsonMember(Av1RateControlMode),
-    ),
-    sceneChangeDetect: Schema_optionalKey(
+    qvbrSettings: optionalKey(optionalRestJsonMember(Av1QvbrSettings)),
+    rateControlMode: optionalKey(optionalRestJsonMember(Av1RateControlMode)),
+    sceneChangeDetect: optionalKey(
       optionalRestJsonMember(Av1SceneChangeDetect),
     ),
-    slices: Schema_optionalKey(
+    slices: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(32).annotate({
+          isLessThanOrEqualTo(32).annotate({
             expected: "a value less than or equal to 32",
           }),
         ),
       ),
     ),
-    slidingWindowMs: Schema_optionalKey(
+    slidingWindowMs: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(3000).annotate({
+          isLessThanOrEqualTo(3000).annotate({
             expected: "a value less than or equal to 3000",
           }),
         ),
       ),
     ),
-    slidingWindowPeakBitrate: Schema_optionalKey(
+    slidingWindowPeakBitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(1152000000).annotate({
+          isLessThanOrEqualTo(1152000000).annotate({
             expected: "a value less than or equal to 1152000000",
           }),
         ),
       ),
     ),
-    spatialAdaptiveQuantization: Schema_optionalKey(
+    spatialAdaptiveQuantization: optionalKey(
       optionalRestJsonMember(Av1SpatialAdaptiveQuantization),
+    ),
+    temporalAdaptiveQuantization: optionalKey(
+      optionalRestJsonMember(Av1TemporalAdaptiveQuantization),
     ),
   }).annotate({ identifier: "Av1Settings" }),
 );
@@ -8248,34 +8266,32 @@ export const Av1Settings = /* @__PURE__ */ initializeSchema(() =>
 export type Av1Settings = typeof Av1Settings.Type;
 
 export const GifSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    framerateControl: Schema_optionalKey(
-      optionalRestJsonMember(GifFramerateControl),
-    ),
-    framerateConversionAlgorithm: Schema_optionalKey(
+  Struct({
+    framerateControl: optionalKey(optionalRestJsonMember(GifFramerateControl)),
+    framerateConversionAlgorithm: optionalKey(
       optionalRestJsonMember(GifFramerateConversionAlgorithm),
     ),
-    framerateDenominator: Schema_optionalKey(
+    framerateDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    framerateNumerator: Schema_optionalKey(
+    framerateNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
@@ -8287,251 +8303,245 @@ export const GifSettings = /* @__PURE__ */ initializeSchema(() =>
 export type GifSettings = typeof GifSettings.Type;
 
 export const Mpeg2Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    adaptiveQuantization: Schema_optionalKey(
+  Struct({
+    adaptiveQuantization: optionalKey(
       optionalRestJsonMember(Mpeg2AdaptiveQuantization),
     ),
-    bitrate: Schema_optionalKey(
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(288000000).annotate({
+          isLessThanOrEqualTo(288000000).annotate({
             expected: "a value less than or equal to 288000000",
           }),
         ),
       ),
     ),
-    codecLevel: Schema_optionalKey(optionalRestJsonMember(Mpeg2CodecLevel)),
-    codecProfile: Schema_optionalKey(optionalRestJsonMember(Mpeg2CodecProfile)),
-    dynamicSubGop: Schema_optionalKey(
-      optionalRestJsonMember(Mpeg2DynamicSubGop),
-    ),
-    framerateControl: Schema_optionalKey(
+    codecLevel: optionalKey(optionalRestJsonMember(Mpeg2CodecLevel)),
+    codecProfile: optionalKey(optionalRestJsonMember(Mpeg2CodecProfile)),
+    dynamicSubGop: optionalKey(optionalRestJsonMember(Mpeg2DynamicSubGop)),
+    framerateControl: optionalKey(
       optionalRestJsonMember(Mpeg2FramerateControl),
     ),
-    framerateConversionAlgorithm: Schema_optionalKey(
+    framerateConversionAlgorithm: optionalKey(
       optionalRestJsonMember(Mpeg2FramerateConversionAlgorithm),
     ),
-    framerateDenominator: Schema_optionalKey(
+    framerateDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(1001).annotate({
+          isLessThanOrEqualTo(1001).annotate({
             expected: "a value less than or equal to 1001",
           }),
         ),
       ),
     ),
-    framerateNumerator: Schema_optionalKey(
+    framerateNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(24).annotate({
+          isGreaterThanOrEqualTo(24).annotate({
             expected: "a value greater than or equal to 24",
           }),
-          Schema_isLessThanOrEqualTo(60000).annotate({
+          isLessThanOrEqualTo(60000).annotate({
             expected: "a value less than or equal to 60000",
           }),
         ),
       ),
     ),
-    gopClosedCadence: Schema_optionalKey(
+    gopClosedCadence: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    gopSize: Schema_optionalKey(
+    gopSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    gopSizeUnits: Schema_optionalKey(optionalRestJsonMember(Mpeg2GopSizeUnits)),
-    hrdBufferFinalFillPercentage: Schema_optionalKey(
+    gopSizeUnits: optionalKey(optionalRestJsonMember(Mpeg2GopSizeUnits)),
+    hrdBufferFinalFillPercentage: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    hrdBufferInitialFillPercentage: Schema_optionalKey(
+    hrdBufferInitialFillPercentage: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    hrdBufferSize: Schema_optionalKey(
+    hrdBufferSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(47185920).annotate({
+          isLessThanOrEqualTo(47185920).annotate({
             expected: "a value less than or equal to 47185920",
           }),
         ),
       ),
     ),
-    interlaceMode: Schema_optionalKey(
-      optionalRestJsonMember(Mpeg2InterlaceMode),
-    ),
-    intraDcPrecision: Schema_optionalKey(
+    interlaceMode: optionalKey(optionalRestJsonMember(Mpeg2InterlaceMode)),
+    intraDcPrecision: optionalKey(
       optionalRestJsonMember(Mpeg2IntraDcPrecision),
     ),
-    maxBitrate: Schema_optionalKey(
+    maxBitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(300000000).annotate({
+          isLessThanOrEqualTo(300000000).annotate({
             expected: "a value less than or equal to 300000000",
           }),
         ),
       ),
     ),
-    minIInterval: Schema_optionalKey(
+    minIInterval: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(30).annotate({
+          isLessThanOrEqualTo(30).annotate({
             expected: "a value less than or equal to 30",
           }),
         ),
       ),
     ),
-    numberBFramesBetweenReferenceFrames: Schema_optionalKey(
+    numberBFramesBetweenReferenceFrames: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(7).annotate({
+          isLessThanOrEqualTo(7).annotate({
             expected: "a value less than or equal to 7",
           }),
         ),
       ),
     ),
-    parControl: Schema_optionalKey(optionalRestJsonMember(Mpeg2ParControl)),
-    parDenominator: Schema_optionalKey(
+    parControl: optionalKey(optionalRestJsonMember(Mpeg2ParControl)),
+    parDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    parNumerator: Schema_optionalKey(
+    parNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    perFrameMetrics: Schema_optionalKey(
+    perFrameMetrics: optionalKey(
       optionalRestJsonMember(Schema_Array(FrameMetricType)),
     ),
-    qualityTuningLevel: Schema_optionalKey(
+    qualityTuningLevel: optionalKey(
       optionalRestJsonMember(Mpeg2QualityTuningLevel),
     ),
-    rateControlMode: Schema_optionalKey(
-      optionalRestJsonMember(Mpeg2RateControlMode),
-    ),
-    scanTypeConversionMode: Schema_optionalKey(
+    rateControlMode: optionalKey(optionalRestJsonMember(Mpeg2RateControlMode)),
+    scanTypeConversionMode: optionalKey(
       optionalRestJsonMember(Mpeg2ScanTypeConversionMode),
     ),
-    sceneChangeDetect: Schema_optionalKey(
+    sceneChangeDetect: optionalKey(
       optionalRestJsonMember(Mpeg2SceneChangeDetect),
     ),
-    slidingWindowMs: Schema_optionalKey(
+    slidingWindowMs: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(3000).annotate({
+          isLessThanOrEqualTo(3000).annotate({
             expected: "a value less than or equal to 3000",
           }),
         ),
       ),
     ),
-    slidingWindowPeakBitrate: Schema_optionalKey(
+    slidingWindowPeakBitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(300000000).annotate({
+          isLessThanOrEqualTo(300000000).annotate({
             expected: "a value less than or equal to 300000000",
           }),
         ),
       ),
     ),
-    slowPal: Schema_optionalKey(optionalRestJsonMember(Mpeg2SlowPal)),
-    softness: Schema_optionalKey(
+    slowPal: optionalKey(optionalRestJsonMember(Mpeg2SlowPal)),
+    softness: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(128).annotate({
+          isLessThanOrEqualTo(128).annotate({
             expected: "a value less than or equal to 128",
           }),
         ),
       ),
     ),
-    spatialAdaptiveQuantization: Schema_optionalKey(
+    spatialAdaptiveQuantization: optionalKey(
       optionalRestJsonMember(Mpeg2SpatialAdaptiveQuantization),
     ),
-    syntax: Schema_optionalKey(optionalRestJsonMember(Mpeg2Syntax)),
-    telecine: Schema_optionalKey(optionalRestJsonMember(Mpeg2Telecine)),
-    temporalAdaptiveQuantization: Schema_optionalKey(
+    syntax: optionalKey(optionalRestJsonMember(Mpeg2Syntax)),
+    telecine: optionalKey(optionalRestJsonMember(Mpeg2Telecine)),
+    temporalAdaptiveQuantization: optionalKey(
       optionalRestJsonMember(Mpeg2TemporalAdaptiveQuantization),
     ),
   }).annotate({ identifier: "Mpeg2Settings" }),
@@ -8540,527 +8550,507 @@ export const Mpeg2Settings = /* @__PURE__ */ initializeSchema(() =>
 export type Mpeg2Settings = typeof Mpeg2Settings.Type;
 
 export const PassthroughSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    frameControl: Schema_optionalKey(optionalRestJsonMember(FrameControl)),
-    gopsPerSegment: Schema_optionalKey(
+  Struct({
+    frameControl: optionalKey(optionalRestJsonMember(FrameControl)),
+    gopsPerSegment: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    segmentationMode: Schema_optionalKey(
+    segmentationMode: optionalKey(
       optionalRestJsonMember(PassthroughSegmentationMode),
     ),
-    videoSelectorMode: Schema_optionalKey(
-      optionalRestJsonMember(VideoSelectorMode),
-    ),
+    videoSelectorMode: optionalKey(optionalRestJsonMember(VideoSelectorMode)),
   }).annotate({ identifier: "PassthroughSettings" }),
 );
 
 export type PassthroughSettings = typeof PassthroughSettings.Type;
 
 export const ProresSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    chromaSampling: Schema_optionalKey(
-      optionalRestJsonMember(ProresChromaSampling),
-    ),
-    codecProfile: Schema_optionalKey(
-      optionalRestJsonMember(ProresCodecProfile),
-    ),
-    framerateControl: Schema_optionalKey(
+  Struct({
+    chromaSampling: optionalKey(optionalRestJsonMember(ProresChromaSampling)),
+    codecProfile: optionalKey(optionalRestJsonMember(ProresCodecProfile)),
+    framerateControl: optionalKey(
       optionalRestJsonMember(ProresFramerateControl),
     ),
-    framerateConversionAlgorithm: Schema_optionalKey(
+    framerateConversionAlgorithm: optionalKey(
       optionalRestJsonMember(ProresFramerateConversionAlgorithm),
     ),
-    framerateDenominator: Schema_optionalKey(
+    framerateDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    framerateNumerator: Schema_optionalKey(
+    framerateNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    interlaceMode: Schema_optionalKey(
-      optionalRestJsonMember(ProresInterlaceMode),
-    ),
-    parControl: Schema_optionalKey(optionalRestJsonMember(ProresParControl)),
-    parDenominator: Schema_optionalKey(
+    interlaceMode: optionalKey(optionalRestJsonMember(ProresInterlaceMode)),
+    parControl: optionalKey(optionalRestJsonMember(ProresParControl)),
+    parDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    parNumerator: Schema_optionalKey(
+    parNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    perFrameMetrics: Schema_optionalKey(
+    perFrameMetrics: optionalKey(
       optionalRestJsonMember(Schema_Array(FrameMetricType)),
     ),
-    scanTypeConversionMode: Schema_optionalKey(
+    scanTypeConversionMode: optionalKey(
       optionalRestJsonMember(ProresScanTypeConversionMode),
     ),
-    slowPal: Schema_optionalKey(optionalRestJsonMember(ProresSlowPal)),
-    telecine: Schema_optionalKey(optionalRestJsonMember(ProresTelecine)),
+    slowPal: optionalKey(optionalRestJsonMember(ProresSlowPal)),
+    telecine: optionalKey(optionalRestJsonMember(ProresTelecine)),
   }).annotate({ identifier: "ProresSettings" }),
 );
 
 export type ProresSettings = typeof ProresSettings.Type;
 
 export const UncompressedSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fourcc: Schema_optionalKey(optionalRestJsonMember(UncompressedFourcc)),
-    framerateControl: Schema_optionalKey(
+  Struct({
+    fourcc: optionalKey(optionalRestJsonMember(UncompressedFourcc)),
+    framerateControl: optionalKey(
       optionalRestJsonMember(UncompressedFramerateControl),
     ),
-    framerateConversionAlgorithm: Schema_optionalKey(
+    framerateConversionAlgorithm: optionalKey(
       optionalRestJsonMember(UncompressedFramerateConversionAlgorithm),
     ),
-    framerateDenominator: Schema_optionalKey(
+    framerateDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    framerateNumerator: Schema_optionalKey(
+    framerateNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    interlaceMode: Schema_optionalKey(
+    interlaceMode: optionalKey(
       optionalRestJsonMember(UncompressedInterlaceMode),
     ),
-    scanTypeConversionMode: Schema_optionalKey(
+    scanTypeConversionMode: optionalKey(
       optionalRestJsonMember(UncompressedScanTypeConversionMode),
     ),
-    slowPal: Schema_optionalKey(optionalRestJsonMember(UncompressedSlowPal)),
-    telecine: Schema_optionalKey(optionalRestJsonMember(UncompressedTelecine)),
+    slowPal: optionalKey(optionalRestJsonMember(UncompressedSlowPal)),
+    telecine: optionalKey(optionalRestJsonMember(UncompressedTelecine)),
   }).annotate({ identifier: "UncompressedSettings" }),
 );
 
 export type UncompressedSettings = typeof UncompressedSettings.Type;
 
 export const Vc3Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    framerateControl: Schema_optionalKey(
-      optionalRestJsonMember(Vc3FramerateControl),
-    ),
-    framerateConversionAlgorithm: Schema_optionalKey(
+  Struct({
+    framerateControl: optionalKey(optionalRestJsonMember(Vc3FramerateControl)),
+    framerateConversionAlgorithm: optionalKey(
       optionalRestJsonMember(Vc3FramerateConversionAlgorithm),
     ),
-    framerateDenominator: Schema_optionalKey(
+    framerateDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(1001).annotate({
+          isLessThanOrEqualTo(1001).annotate({
             expected: "a value less than or equal to 1001",
           }),
         ),
       ),
     ),
-    framerateNumerator: Schema_optionalKey(
+    framerateNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(24).annotate({
+          isGreaterThanOrEqualTo(24).annotate({
             expected: "a value greater than or equal to 24",
           }),
-          Schema_isLessThanOrEqualTo(60000).annotate({
+          isLessThanOrEqualTo(60000).annotate({
             expected: "a value less than or equal to 60000",
           }),
         ),
       ),
     ),
-    interlaceMode: Schema_optionalKey(optionalRestJsonMember(Vc3InterlaceMode)),
-    scanTypeConversionMode: Schema_optionalKey(
+    interlaceMode: optionalKey(optionalRestJsonMember(Vc3InterlaceMode)),
+    scanTypeConversionMode: optionalKey(
       optionalRestJsonMember(Vc3ScanTypeConversionMode),
     ),
-    slowPal: Schema_optionalKey(optionalRestJsonMember(Vc3SlowPal)),
-    telecine: Schema_optionalKey(optionalRestJsonMember(Vc3Telecine)),
-    vc3Class: Schema_optionalKey(optionalRestJsonMember(Vc3Class)),
+    slowPal: optionalKey(optionalRestJsonMember(Vc3SlowPal)),
+    telecine: optionalKey(optionalRestJsonMember(Vc3Telecine)),
+    vc3Class: optionalKey(optionalRestJsonMember(Vc3Class)),
   }).annotate({ identifier: "Vc3Settings" }),
 );
 
 export type Vc3Settings = typeof Vc3Settings.Type;
 
 export const Vp8Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bitrate: Schema_optionalKey(
+  Struct({
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(1152000000).annotate({
+          isLessThanOrEqualTo(1152000000).annotate({
             expected: "a value less than or equal to 1152000000",
           }),
         ),
       ),
     ),
-    framerateControl: Schema_optionalKey(
-      optionalRestJsonMember(Vp8FramerateControl),
-    ),
-    framerateConversionAlgorithm: Schema_optionalKey(
+    framerateControl: optionalKey(optionalRestJsonMember(Vp8FramerateControl)),
+    framerateConversionAlgorithm: optionalKey(
       optionalRestJsonMember(Vp8FramerateConversionAlgorithm),
     ),
-    framerateDenominator: Schema_optionalKey(
+    framerateDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    framerateNumerator: Schema_optionalKey(
+    framerateNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    gopSize: Schema_optionalKey(
+    gopSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    hrdBufferSize: Schema_optionalKey(
+    hrdBufferSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(47185920).annotate({
+          isLessThanOrEqualTo(47185920).annotate({
             expected: "a value less than or equal to 47185920",
           }),
         ),
       ),
     ),
-    maxBitrate: Schema_optionalKey(
+    maxBitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(1152000000).annotate({
+          isLessThanOrEqualTo(1152000000).annotate({
             expected: "a value less than or equal to 1152000000",
           }),
         ),
       ),
     ),
-    parControl: Schema_optionalKey(optionalRestJsonMember(Vp8ParControl)),
-    parDenominator: Schema_optionalKey(
+    parControl: optionalKey(optionalRestJsonMember(Vp8ParControl)),
+    parDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    parNumerator: Schema_optionalKey(
+    parNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    qualityTuningLevel: Schema_optionalKey(
+    qualityTuningLevel: optionalKey(
       optionalRestJsonMember(Vp8QualityTuningLevel),
     ),
-    rateControlMode: Schema_optionalKey(
-      optionalRestJsonMember(Vp8RateControlMode),
-    ),
+    rateControlMode: optionalKey(optionalRestJsonMember(Vp8RateControlMode)),
   }).annotate({ identifier: "Vp8Settings" }),
 );
 
 export type Vp8Settings = typeof Vp8Settings.Type;
 
 export const Vp9Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bitrate: Schema_optionalKey(
+  Struct({
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(480000000).annotate({
+          isLessThanOrEqualTo(480000000).annotate({
             expected: "a value less than or equal to 480000000",
           }),
         ),
       ),
     ),
-    framerateControl: Schema_optionalKey(
-      optionalRestJsonMember(Vp9FramerateControl),
-    ),
-    framerateConversionAlgorithm: Schema_optionalKey(
+    framerateControl: optionalKey(optionalRestJsonMember(Vp9FramerateControl)),
+    framerateConversionAlgorithm: optionalKey(
       optionalRestJsonMember(Vp9FramerateConversionAlgorithm),
     ),
-    framerateDenominator: Schema_optionalKey(
+    framerateDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    framerateNumerator: Schema_optionalKey(
+    framerateNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    gopSize: Schema_optionalKey(
+    gopSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    hrdBufferSize: Schema_optionalKey(
+    hrdBufferSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(47185920).annotate({
+          isLessThanOrEqualTo(47185920).annotate({
             expected: "a value less than or equal to 47185920",
           }),
         ),
       ),
     ),
-    maxBitrate: Schema_optionalKey(
+    maxBitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(480000000).annotate({
+          isLessThanOrEqualTo(480000000).annotate({
             expected: "a value less than or equal to 480000000",
           }),
         ),
       ),
     ),
-    parControl: Schema_optionalKey(optionalRestJsonMember(Vp9ParControl)),
-    parDenominator: Schema_optionalKey(
+    parControl: optionalKey(optionalRestJsonMember(Vp9ParControl)),
+    parDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    parNumerator: Schema_optionalKey(
+    parNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    qualityTuningLevel: Schema_optionalKey(
+    qualityTuningLevel: optionalKey(
       optionalRestJsonMember(Vp9QualityTuningLevel),
     ),
-    rateControlMode: Schema_optionalKey(
-      optionalRestJsonMember(Vp9RateControlMode),
-    ),
+    rateControlMode: optionalKey(optionalRestJsonMember(Vp9RateControlMode)),
   }).annotate({ identifier: "Vp9Settings" }),
 );
 
 export type Vp9Settings = typeof Vp9Settings.Type;
 
 export const ColorCorrector = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    brightness: Schema_optionalKey(
+  Struct({
+    brightness: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    clipLimits: Schema_optionalKey(optionalRestJsonMember(ClipLimits)),
-    colorSpaceConversion: Schema_optionalKey(
+    clipLimits: optionalKey(optionalRestJsonMember(ClipLimits)),
+    colorSpaceConversion: optionalKey(
       optionalRestJsonMember(ColorSpaceConversion),
     ),
-    contrast: Schema_optionalKey(
+    contrast: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    hdr10Metadata: Schema_optionalKey(optionalRestJsonMember(Hdr10Metadata)),
-    hdrToSdrToneMapper: Schema_optionalKey(
-      optionalRestJsonMember(HDRToSDRToneMapper),
-    ),
-    hue: Schema_optionalKey(
+    hdr10Metadata: optionalKey(optionalRestJsonMember(Hdr10Metadata)),
+    hdrToSdrToneMapper: optionalKey(optionalRestJsonMember(HDRToSDRToneMapper)),
+    hue: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-180).annotate({
+          isGreaterThanOrEqualTo(-180).annotate({
             expected: "a value greater than or equal to -180",
           }),
-          Schema_isLessThanOrEqualTo(180).annotate({
+          isLessThanOrEqualTo(180).annotate({
             expected: "a value less than or equal to 180",
           }),
         ),
       ),
     ),
-    maxLuminance: Schema_optionalKey(
+    maxLuminance: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    sampleRangeConversion: Schema_optionalKey(
+    sampleRangeConversion: optionalKey(
       optionalRestJsonMember(SampleRangeConversion),
     ),
-    saturation: Schema_optionalKey(
+    saturation: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    sdrReferenceWhiteLevel: Schema_optionalKey(
+    sdrReferenceWhiteLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(100).annotate({
+          isGreaterThanOrEqualTo(100).annotate({
             expected: "a value greater than or equal to 100",
           }),
-          Schema_isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -9072,51 +9062,47 @@ export const ColorCorrector = /* @__PURE__ */ initializeSchema(() =>
 export type ColorCorrector = typeof ColorCorrector.Type;
 
 export const Deinterlacer = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    algorithm: Schema_optionalKey(optionalRestJsonMember(DeinterlaceAlgorithm)),
-    control: Schema_optionalKey(optionalRestJsonMember(DeinterlacerControl)),
-    mode: Schema_optionalKey(optionalRestJsonMember(DeinterlacerMode)),
+  Struct({
+    algorithm: optionalKey(optionalRestJsonMember(DeinterlaceAlgorithm)),
+    control: optionalKey(optionalRestJsonMember(DeinterlacerControl)),
+    mode: optionalKey(optionalRestJsonMember(DeinterlacerMode)),
   }).annotate({ identifier: "Deinterlacer" }),
 );
 
 export type Deinterlacer = typeof Deinterlacer.Type;
 
 export const DolbyVision = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    compatibility: Schema_optionalKey(
+  Struct({
+    compatibility: optionalKey(
       optionalRestJsonMember(DolbyVisionCompatibility),
     ),
-    l6Metadata: Schema_optionalKey(
-      optionalRestJsonMember(DolbyVisionLevel6Metadata),
-    ),
-    l6Mode: Schema_optionalKey(optionalRestJsonMember(DolbyVisionLevel6Mode)),
-    mapping: Schema_optionalKey(optionalRestJsonMember(DolbyVisionMapping)),
-    profile: Schema_optionalKey(optionalRestJsonMember(DolbyVisionProfile)),
+    l6Metadata: optionalKey(optionalRestJsonMember(DolbyVisionLevel6Metadata)),
+    l6Mode: optionalKey(optionalRestJsonMember(DolbyVisionLevel6Mode)),
+    mapping: optionalKey(optionalRestJsonMember(DolbyVisionMapping)),
+    profile: optionalKey(optionalRestJsonMember(DolbyVisionProfile)),
   }).annotate({ identifier: "DolbyVision" }),
 );
 
 export type DolbyVision = typeof DolbyVision.Type;
 
 export const TimecodeBurnin = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    fontSize: Schema_optionalKey(
+  Struct({
+    fontSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(10).annotate({
+          isGreaterThanOrEqualTo(10).annotate({
             expected: "a value greater than or equal to 10",
           }),
-          Schema_isLessThanOrEqualTo(48).annotate({
+          isLessThanOrEqualTo(48).annotate({
             expected: "a value less than or equal to 48",
           }),
         ),
       ),
     ),
-    position: Schema_optionalKey(
-      optionalRestJsonMember(TimecodeBurninPosition),
-    ),
-    prefix: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_33)),
+    position: optionalKey(optionalRestJsonMember(TimecodeBurninPosition)),
+    prefix: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_34)),
     ),
   }).annotate({ identifier: "TimecodeBurnin" }),
 );
@@ -9124,23 +9110,23 @@ export const TimecodeBurnin = /* @__PURE__ */ initializeSchema(() =>
 export type TimecodeBurnin = typeof TimecodeBurnin.Type;
 
 export const AudioProperties = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bitDepth: Schema_optionalKey(
+  Struct({
+    bitDepth: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    bitRate: Schema_optionalKey(
+    bitRate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    channelLayout: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    channels: Schema_optionalKey(
+    channelLayout: optionalKey(optionalRestJsonMember(Schema_String)),
+    channels: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    frameRate: Schema_optionalKey(optionalRestJsonMember(FrameRate)),
-    languageCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    objectCount: Schema_optionalKey(
+    frameRate: optionalKey(optionalRestJsonMember(FrameRate)),
+    languageCode: optionalKey(optionalRestJsonMember(Schema_String)),
+    objectCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    sampleRate: Schema_optionalKey(
+    sampleRate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "AudioProperties" }),
@@ -9150,62 +9136,60 @@ export type AudioProperties = typeof AudioProperties.Type;
 
 export const CmafImageBasedTrickPlaySettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      intervalCadence: Schema_optionalKey(
-        optionalRestJsonMember(CmafIntervalCadence),
-      ),
-      thumbnailHeight: Schema_optionalKey(
+    Struct({
+      intervalCadence: optionalKey(optionalRestJsonMember(CmafIntervalCadence)),
+      thumbnailHeight: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(2).annotate({
+            isGreaterThanOrEqualTo(2).annotate({
               expected: "a value greater than or equal to 2",
             }),
-            Schema_isLessThanOrEqualTo(4096).annotate({
+            isLessThanOrEqualTo(4096).annotate({
               expected: "a value less than or equal to 4096",
             }),
           ),
         ),
       ),
-      thumbnailInterval: Schema_optionalKey(
+      thumbnailInterval: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      thumbnailWidth: Schema_optionalKey(
+      thumbnailWidth: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(8).annotate({
+            isGreaterThanOrEqualTo(8).annotate({
               expected: "a value greater than or equal to 8",
             }),
-            Schema_isLessThanOrEqualTo(4096).annotate({
+            isLessThanOrEqualTo(4096).annotate({
               expected: "a value less than or equal to 4096",
             }),
           ),
         ),
       ),
-      tileHeight: Schema_optionalKey(
+      tileHeight: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(2048).annotate({
+            isLessThanOrEqualTo(2048).annotate({
               expected: "a value less than or equal to 2048",
             }),
           ),
         ),
       ),
-      tileWidth: Schema_optionalKey(
+      tileWidth: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(512).annotate({
+            isLessThanOrEqualTo(512).annotate({
               expected: "a value less than or equal to 512",
             }),
           ),
@@ -9219,62 +9203,60 @@ export type CmafImageBasedTrickPlaySettings =
 
 export const CmafImageBasedTrickPlayVariant = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      intervalCadence: Schema_optionalKey(
-        optionalRestJsonMember(CmafIntervalCadence),
-      ),
-      thumbnailHeight: Schema_optionalKey(
+    Struct({
+      intervalCadence: optionalKey(optionalRestJsonMember(CmafIntervalCadence)),
+      thumbnailHeight: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(2).annotate({
+            isGreaterThanOrEqualTo(2).annotate({
               expected: "a value greater than or equal to 2",
             }),
-            Schema_isLessThanOrEqualTo(4096).annotate({
+            isLessThanOrEqualTo(4096).annotate({
               expected: "a value less than or equal to 4096",
             }),
           ),
         ),
       ),
-      thumbnailInterval: Schema_optionalKey(
+      thumbnailInterval: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      thumbnailWidth: Schema_optionalKey(
+      thumbnailWidth: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(8).annotate({
+            isGreaterThanOrEqualTo(8).annotate({
               expected: "a value greater than or equal to 8",
             }),
-            Schema_isLessThanOrEqualTo(4096).annotate({
+            isLessThanOrEqualTo(4096).annotate({
               expected: "a value less than or equal to 4096",
             }),
           ),
         ),
       ),
-      tileHeight: Schema_optionalKey(
+      tileHeight: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(2048).annotate({
+            isLessThanOrEqualTo(2048).annotate({
               expected: "a value less than or equal to 2048",
             }),
           ),
         ),
       ),
-      tileWidth: Schema_optionalKey(
+      tileWidth: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(512).annotate({
+            isLessThanOrEqualTo(512).annotate({
               expected: "a value less than or equal to 512",
             }),
           ),
@@ -9288,62 +9270,62 @@ export type CmafImageBasedTrickPlayVariant =
 
 export const DashIsoImageBasedTrickPlaySettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      intervalCadence: Schema_optionalKey(
+    Struct({
+      intervalCadence: optionalKey(
         optionalRestJsonMember(DashIsoIntervalCadence),
       ),
-      thumbnailHeight: Schema_optionalKey(
+      thumbnailHeight: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(4096).annotate({
+            isLessThanOrEqualTo(4096).annotate({
               expected: "a value less than or equal to 4096",
             }),
           ),
         ),
       ),
-      thumbnailInterval: Schema_optionalKey(
+      thumbnailInterval: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      thumbnailWidth: Schema_optionalKey(
+      thumbnailWidth: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(8).annotate({
+            isGreaterThanOrEqualTo(8).annotate({
               expected: "a value greater than or equal to 8",
             }),
-            Schema_isLessThanOrEqualTo(4096).annotate({
+            isLessThanOrEqualTo(4096).annotate({
               expected: "a value less than or equal to 4096",
             }),
           ),
         ),
       ),
-      tileHeight: Schema_optionalKey(
+      tileHeight: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(2048).annotate({
+            isLessThanOrEqualTo(2048).annotate({
               expected: "a value less than or equal to 2048",
             }),
           ),
         ),
       ),
-      tileWidth: Schema_optionalKey(
+      tileWidth: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(512).annotate({
+            isLessThanOrEqualTo(512).annotate({
               expected: "a value less than or equal to 512",
             }),
           ),
@@ -9357,62 +9339,62 @@ export type DashIsoImageBasedTrickPlaySettings =
 
 export const DashIsoImageBasedTrickPlayVariant =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      intervalCadence: Schema_optionalKey(
+    Struct({
+      intervalCadence: optionalKey(
         optionalRestJsonMember(DashIsoIntervalCadence),
       ),
-      thumbnailHeight: Schema_optionalKey(
+      thumbnailHeight: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(2).annotate({
+            isGreaterThanOrEqualTo(2).annotate({
               expected: "a value greater than or equal to 2",
             }),
-            Schema_isLessThanOrEqualTo(4096).annotate({
+            isLessThanOrEqualTo(4096).annotate({
               expected: "a value less than or equal to 4096",
             }),
           ),
         ),
       ),
-      thumbnailInterval: Schema_optionalKey(
+      thumbnailInterval: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      thumbnailWidth: Schema_optionalKey(
+      thumbnailWidth: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(8).annotate({
+            isGreaterThanOrEqualTo(8).annotate({
               expected: "a value greater than or equal to 8",
             }),
-            Schema_isLessThanOrEqualTo(4096).annotate({
+            isLessThanOrEqualTo(4096).annotate({
               expected: "a value less than or equal to 4096",
             }),
           ),
         ),
       ),
-      tileHeight: Schema_optionalKey(
+      tileHeight: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(2048).annotate({
+            isLessThanOrEqualTo(2048).annotate({
               expected: "a value less than or equal to 2048",
             }),
           ),
         ),
       ),
-      tileWidth: Schema_optionalKey(
+      tileWidth: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(512).annotate({
+            isLessThanOrEqualTo(512).annotate({
               expected: "a value less than or equal to 512",
             }),
           ),
@@ -9426,62 +9408,60 @@ export type DashIsoImageBasedTrickPlayVariant =
 
 export const HlsImageBasedTrickPlaySettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      intervalCadence: Schema_optionalKey(
-        optionalRestJsonMember(HlsIntervalCadence),
-      ),
-      thumbnailHeight: Schema_optionalKey(
+    Struct({
+      intervalCadence: optionalKey(optionalRestJsonMember(HlsIntervalCadence)),
+      thumbnailHeight: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(2).annotate({
+            isGreaterThanOrEqualTo(2).annotate({
               expected: "a value greater than or equal to 2",
             }),
-            Schema_isLessThanOrEqualTo(4096).annotate({
+            isLessThanOrEqualTo(4096).annotate({
               expected: "a value less than or equal to 4096",
             }),
           ),
         ),
       ),
-      thumbnailInterval: Schema_optionalKey(
+      thumbnailInterval: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      thumbnailWidth: Schema_optionalKey(
+      thumbnailWidth: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(8).annotate({
+            isGreaterThanOrEqualTo(8).annotate({
               expected: "a value greater than or equal to 8",
             }),
-            Schema_isLessThanOrEqualTo(4096).annotate({
+            isLessThanOrEqualTo(4096).annotate({
               expected: "a value less than or equal to 4096",
             }),
           ),
         ),
       ),
-      tileHeight: Schema_optionalKey(
+      tileHeight: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(2048).annotate({
+            isLessThanOrEqualTo(2048).annotate({
               expected: "a value less than or equal to 2048",
             }),
           ),
         ),
       ),
-      tileWidth: Schema_optionalKey(
+      tileWidth: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(512).annotate({
+            isLessThanOrEqualTo(512).annotate({
               expected: "a value less than or equal to 512",
             }),
           ),
@@ -9495,62 +9475,60 @@ export type HlsImageBasedTrickPlaySettings =
 
 export const HlsImageBasedTrickPlayVariant = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      intervalCadence: Schema_optionalKey(
-        optionalRestJsonMember(HlsIntervalCadence),
-      ),
-      thumbnailHeight: Schema_optionalKey(
+    Struct({
+      intervalCadence: optionalKey(optionalRestJsonMember(HlsIntervalCadence)),
+      thumbnailHeight: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(2).annotate({
+            isGreaterThanOrEqualTo(2).annotate({
               expected: "a value greater than or equal to 2",
             }),
-            Schema_isLessThanOrEqualTo(4096).annotate({
+            isLessThanOrEqualTo(4096).annotate({
               expected: "a value less than or equal to 4096",
             }),
           ),
         ),
       ),
-      thumbnailInterval: Schema_optionalKey(
+      thumbnailInterval: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      thumbnailWidth: Schema_optionalKey(
+      thumbnailWidth: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(8).annotate({
+            isGreaterThanOrEqualTo(8).annotate({
               expected: "a value greater than or equal to 8",
             }),
-            Schema_isLessThanOrEqualTo(4096).annotate({
+            isLessThanOrEqualTo(4096).annotate({
               expected: "a value less than or equal to 4096",
             }),
           ),
         ),
       ),
-      tileHeight: Schema_optionalKey(
+      tileHeight: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(2048).annotate({
+            isLessThanOrEqualTo(2048).annotate({
               expected: "a value less than or equal to 2048",
             }),
           ),
         ),
       ),
-      tileWidth: Schema_optionalKey(
+      tileWidth: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(512).annotate({
+            isLessThanOrEqualTo(512).annotate({
               expected: "a value less than or equal to 512",
             }),
           ),
@@ -9563,32 +9541,28 @@ export type HlsImageBasedTrickPlayVariant =
   typeof HlsImageBasedTrickPlayVariant.Type;
 
 export const HlsSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioGroupId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    audioOnlyContainer: Schema_optionalKey(
+  Struct({
+    audioGroupId: optionalKey(optionalRestJsonMember(Schema_String)),
+    audioOnlyContainer: optionalKey(
       optionalRestJsonMember(HlsAudioOnlyContainer),
     ),
-    audioRenditionSets: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    audioTrackType: Schema_optionalKey(
-      optionalRestJsonMember(HlsAudioTrackType),
-    ),
-    descriptiveVideoServiceFlag: Schema_optionalKey(
+    audioRenditionSets: optionalKey(optionalRestJsonMember(Schema_String)),
+    audioTrackType: optionalKey(optionalRestJsonMember(HlsAudioTrackType)),
+    descriptiveVideoServiceFlag: optionalKey(
       optionalRestJsonMember(HlsDescriptiveVideoServiceFlag),
     ),
-    iFrameOnlyManifest: Schema_optionalKey(
+    iFrameOnlyManifest: optionalKey(
       optionalRestJsonMember(HlsIFrameOnlyManifest),
     ),
-    segmentModifier: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    segmentModifier: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "HlsSettings" }),
 );
 
 export type HlsSettings = typeof HlsSettings.Type;
 
 export const AvcIntraUhdSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    qualityTuningLevel: Schema_optionalKey(
+  Struct({
+    qualityTuningLevel: optionalKey(
       optionalRestJsonMember(AvcIntraUhdQualityTuningLevel),
     ),
   }).annotate({ identifier: "AvcIntraUhdSettings" }),
@@ -9597,11 +9571,11 @@ export const AvcIntraUhdSettings = /* @__PURE__ */ initializeSchema(() =>
 export type AvcIntraUhdSettings = typeof AvcIntraUhdSettings.Type;
 
 export const BandwidthReductionFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sharpening: Schema_optionalKey(
+  Struct({
+    sharpening: optionalKey(
       optionalRestJsonMember(BandwidthReductionFilterSharpening),
     ),
-    strength: Schema_optionalKey(
+    strength: optionalKey(
       optionalRestJsonMember(BandwidthReductionFilterStrength),
     ),
   }).annotate({ identifier: "BandwidthReductionFilter" }),
@@ -9611,8 +9585,8 @@ export type BandwidthReductionFilter = typeof BandwidthReductionFilter.Type;
 
 export const Xavc4kIntraCbgProfileSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      xavcClass: Schema_optionalKey(
+    Struct({
+      xavcClass: optionalKey(
         optionalRestJsonMember(Xavc4kIntraCbgProfileClass),
       ),
     }).annotate({ identifier: "Xavc4kIntraCbgProfileSettings" }),
@@ -9623,8 +9597,8 @@ export type Xavc4kIntraCbgProfileSettings =
 
 export const Xavc4kIntraVbrProfileSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      xavcClass: Schema_optionalKey(
+    Struct({
+      xavcClass: optionalKey(
         optionalRestJsonMember(Xavc4kIntraVbrProfileClass),
       ),
     }).annotate({ identifier: "Xavc4kIntraVbrProfileSettings" }),
@@ -9634,56 +9608,54 @@ export type Xavc4kIntraVbrProfileSettings =
   typeof Xavc4kIntraVbrProfileSettings.Type;
 
 export const Xavc4kProfileSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bitrateClass: Schema_optionalKey(
+  Struct({
+    bitrateClass: optionalKey(
       optionalRestJsonMember(Xavc4kProfileBitrateClass),
     ),
-    codecProfile: Schema_optionalKey(
+    codecProfile: optionalKey(
       optionalRestJsonMember(Xavc4kProfileCodecProfile),
     ),
-    flickerAdaptiveQuantization: Schema_optionalKey(
+    flickerAdaptiveQuantization: optionalKey(
       optionalRestJsonMember(XavcFlickerAdaptiveQuantization),
     ),
-    gopBReference: Schema_optionalKey(
-      optionalRestJsonMember(XavcGopBReference),
-    ),
-    gopClosedCadence: Schema_optionalKey(
+    gopBReference: optionalKey(optionalRestJsonMember(XavcGopBReference)),
+    gopClosedCadence: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    hrdBufferSize: Schema_optionalKey(
+    hrdBufferSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(1152000000).annotate({
+          isLessThanOrEqualTo(1152000000).annotate({
             expected: "a value less than or equal to 1152000000",
           }),
         ),
       ),
     ),
-    qualityTuningLevel: Schema_optionalKey(
+    qualityTuningLevel: optionalKey(
       optionalRestJsonMember(Xavc4kProfileQualityTuningLevel),
     ),
-    slices: Schema_optionalKey(
+    slices: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(8).annotate({
+          isGreaterThanOrEqualTo(8).annotate({
             expected: "a value greater than or equal to 8",
           }),
-          Schema_isLessThanOrEqualTo(12).annotate({
+          isLessThanOrEqualTo(12).annotate({
             expected: "a value less than or equal to 12",
           }),
         ),
@@ -9696,11 +9668,9 @@ export type Xavc4kProfileSettings = typeof Xavc4kProfileSettings.Type;
 
 export const XavcHdIntraCbgProfileSettings = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      interlaceMode: Schema_optionalKey(
-        optionalRestJsonMember(XavcInterlaceMode),
-      ),
-      xavcClass: Schema_optionalKey(
+    Struct({
+      interlaceMode: optionalKey(optionalRestJsonMember(XavcInterlaceMode)),
+      xavcClass: optionalKey(
         optionalRestJsonMember(XavcHdIntraCbgProfileClass),
       ),
     }).annotate({ identifier: "XavcHdIntraCbgProfileSettings" }),
@@ -9710,62 +9680,58 @@ export type XavcHdIntraCbgProfileSettings =
   typeof XavcHdIntraCbgProfileSettings.Type;
 
 export const XavcHdProfileSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bitrateClass: Schema_optionalKey(
+  Struct({
+    bitrateClass: optionalKey(
       optionalRestJsonMember(XavcHdProfileBitrateClass),
     ),
-    flickerAdaptiveQuantization: Schema_optionalKey(
+    flickerAdaptiveQuantization: optionalKey(
       optionalRestJsonMember(XavcFlickerAdaptiveQuantization),
     ),
-    gopBReference: Schema_optionalKey(
-      optionalRestJsonMember(XavcGopBReference),
-    ),
-    gopClosedCadence: Schema_optionalKey(
+    gopBReference: optionalKey(optionalRestJsonMember(XavcGopBReference)),
+    gopClosedCadence: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    hrdBufferSize: Schema_optionalKey(
+    hrdBufferSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(1152000000).annotate({
+          isLessThanOrEqualTo(1152000000).annotate({
             expected: "a value less than or equal to 1152000000",
           }),
         ),
       ),
     ),
-    interlaceMode: Schema_optionalKey(
-      optionalRestJsonMember(XavcInterlaceMode),
-    ),
-    qualityTuningLevel: Schema_optionalKey(
+    interlaceMode: optionalKey(optionalRestJsonMember(XavcInterlaceMode)),
+    qualityTuningLevel: optionalKey(
       optionalRestJsonMember(XavcHdProfileQualityTuningLevel),
     ),
-    slices: Schema_optionalKey(
+    slices: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(4).annotate({
+          isGreaterThanOrEqualTo(4).annotate({
             expected: "a value greater than or equal to 4",
           }),
-          Schema_isLessThanOrEqualTo(12).annotate({
+          isLessThanOrEqualTo(12).annotate({
             expected: "a value less than or equal to 12",
           }),
         ),
       ),
     ),
-    telecine: Schema_optionalKey(optionalRestJsonMember(XavcHdProfileTelecine)),
+    telecine: optionalKey(optionalRestJsonMember(XavcHdProfileTelecine)),
   }).annotate({ identifier: "XavcHdProfileSettings" }),
 );
 
@@ -9773,47 +9739,47 @@ export type XavcHdProfileSettings = typeof XavcHdProfileSettings.Type;
 
 export const NoiseReducerTemporalFilterSettings =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      aggressiveMode: Schema_optionalKey(
+    Struct({
+      aggressiveMode: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(4).annotate({
+            isLessThanOrEqualTo(4).annotate({
               expected: "a value less than or equal to 4",
             }),
           ),
         ),
       ),
-      postTemporalSharpening: Schema_optionalKey(
+      postTemporalSharpening: optionalKey(
         optionalRestJsonMember(NoiseFilterPostTemporalSharpening),
       ),
-      postTemporalSharpeningStrength: Schema_optionalKey(
+      postTemporalSharpeningStrength: optionalKey(
         optionalRestJsonMember(NoiseFilterPostTemporalSharpeningStrength),
       ),
-      speed: Schema_optionalKey(
+      speed: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(-1).annotate({
+            isGreaterThanOrEqualTo(-1).annotate({
               expected: "a value greater than or equal to -1",
             }),
-            Schema_isLessThanOrEqualTo(3).annotate({
+            isLessThanOrEqualTo(3).annotate({
               expected: "a value less than or equal to 3",
             }),
           ),
         ),
       ),
-      strength: Schema_optionalKey(
+      strength: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(16).annotate({
+            isLessThanOrEqualTo(16).annotate({
               expected: "a value less than or equal to 16",
             }),
           ),
@@ -9826,45 +9792,40 @@ export type NoiseReducerTemporalFilterSettings =
   typeof NoiseReducerTemporalFilterSettings.Type;
 
 export const NexGuardFileMarkerSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    license: Schema_optionalKey(
+  Struct({
+    license: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(100000),
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(100000)),
       ),
     ),
-    payload: Schema_optionalKey(
+    payload: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(4194303).annotate({
+          isLessThanOrEqualTo(4194303).annotate({
             expected: "a value less than or equal to 4194303",
           }),
         ),
       ),
     ),
-    preset: Schema_optionalKey(
+    preset: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
-    strength: Schema_optionalKey(optionalRestJsonMember(WatermarkingStrength)),
+    strength: optionalKey(optionalRestJsonMember(WatermarkingStrength)),
   }).annotate({ identifier: "NexGuardFileMarkerSettings" }),
 );
 
 export type NexGuardFileMarkerSettings = typeof NexGuardFileMarkerSettings.Type;
 
 export const HdrMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    contentLightLevel: Schema_optionalKey(
-      optionalRestJsonMember(ContentLightLevel),
-    ),
-    masteringDisplayColorVolume: Schema_optionalKey(
+  Struct({
+    contentLightLevel: optionalKey(optionalRestJsonMember(ContentLightLevel)),
+    masteringDisplayColorVolume: optionalKey(
       optionalRestJsonMember(MasteringDisplayColorVolume),
     ),
   }).annotate({ identifier: "HdrMetadata" }),
@@ -9873,24 +9834,24 @@ export const HdrMetadata = /* @__PURE__ */ initializeSchema(() =>
 export type HdrMetadata = typeof HdrMetadata.Type;
 
 export const AncillarySourceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    convert608To708: Schema_optionalKey(
+  Struct({
+    convert608To708: optionalKey(
       optionalRestJsonMember(AncillaryConvert608To708),
     ),
-    sourceAncillaryChannelNumber: Schema_optionalKey(
+    sourceAncillaryChannelNumber: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(4).annotate({
+          isLessThanOrEqualTo(4).annotate({
             expected: "a value less than or equal to 4",
           }),
         ),
       ),
     ),
-    terminateCaptions: Schema_optionalKey(
+    terminateCaptions: optionalKey(
       optionalRestJsonMember(AncillaryTerminateCaptions),
     ),
   }).annotate({ identifier: "AncillarySourceSettings" }),
@@ -9899,37 +9860,37 @@ export const AncillarySourceSettings = /* @__PURE__ */ initializeSchema(() =>
 export type AncillarySourceSettings = typeof AncillarySourceSettings.Type;
 
 export const EmbeddedSourceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    convert608To708: Schema_optionalKey(
+  Struct({
+    convert608To708: optionalKey(
       optionalRestJsonMember(EmbeddedConvert608To708),
     ),
-    source608ChannelNumber: Schema_optionalKey(
+    source608ChannelNumber: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(4).annotate({
+          isLessThanOrEqualTo(4).annotate({
             expected: "a value less than or equal to 4",
           }),
         ),
       ),
     ),
-    source608TrackNumber: Schema_optionalKey(
+    source608TrackNumber: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(1).annotate({
+          isLessThanOrEqualTo(1).annotate({
             expected: "a value less than or equal to 1",
           }),
         ),
       ),
     ),
-    terminateCaptions: Schema_optionalKey(
+    terminateCaptions: optionalKey(
       optionalRestJsonMember(EmbeddedTerminateCaptions),
     ),
   }).annotate({ identifier: "EmbeddedSourceSettings" }),
@@ -9938,41 +9899,39 @@ export const EmbeddedSourceSettings = /* @__PURE__ */ initializeSchema(() =>
 export type EmbeddedSourceSettings = typeof EmbeddedSourceSettings.Type;
 
 export const FileSourceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    byteRateLimit: Schema_optionalKey(
+  Struct({
+    byteRateLimit: optionalKey(
       optionalRestJsonMember(CaptionSourceByteRateLimit),
     ),
-    convert608To708: Schema_optionalKey(
+    convert608To708: optionalKey(
       optionalRestJsonMember(FileSourceConvert608To708),
     ),
-    convertPaintToPop: Schema_optionalKey(
+    convertPaintToPop: optionalKey(
       optionalRestJsonMember(CaptionSourceConvertPaintOnToPopOn),
     ),
-    framerate: Schema_optionalKey(
-      optionalRestJsonMember(CaptionSourceFramerate),
-    ),
-    sourceFile: Schema_optionalKey(
+    framerate: optionalKey(optionalRestJsonMember(CaptionSourceFramerate)),
+    sourceFile: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinCodePoints(14), schemaPattern_35),
+        Schema_String.check(isMinCodePoints(14), schemaPattern_36),
       ),
     ),
-    timeDelta: Schema_optionalKey(
+    timeDelta: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-2147483648).annotate({
+          isGreaterThanOrEqualTo(-2147483648).annotate({
             expected: "a value greater than or equal to -2147483648",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    timeDeltaUnits: Schema_optionalKey(
+    timeDeltaUnits: optionalKey(
       optionalRestJsonMember(FileSourceTimeDeltaUnits),
     ),
-    upconvertSTLToTeletext: Schema_optionalKey(
+    upconvertSTLToTeletext: optionalKey(
       optionalRestJsonMember(CaptionSourceUpconvertSTLToTeletext),
     ),
   }).annotate({ identifier: "FileSourceSettings" }),
@@ -9981,29 +9940,29 @@ export const FileSourceSettings = /* @__PURE__ */ initializeSchema(() =>
 export type FileSourceSettings = typeof FileSourceSettings.Type;
 
 export const AllowedRenditionSize = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    height: Schema_optionalKey(
+  Struct({
+    height: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8192).annotate({
+          isLessThanOrEqualTo(8192).annotate({
             expected: "a value less than or equal to 8192",
           }),
         ),
       ),
     ),
-    required: Schema_optionalKey(optionalRestJsonMember(RequiredFlag)),
-    width: Schema_optionalKey(
+    required: optionalKey(optionalRestJsonMember(RequiredFlag)),
+    width: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8192).annotate({
+          isLessThanOrEqualTo(8192).annotate({
             expected: "a value less than or equal to 8192",
           }),
         ),
@@ -10015,41 +9974,39 @@ export const AllowedRenditionSize = /* @__PURE__ */ initializeSchema(() =>
 export type AllowedRenditionSize = typeof AllowedRenditionSize.Type;
 
 export const DolbyVisionMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    baseLayer: Schema_optionalKey(optionalRestJsonMember(DolbyVisionPresence)),
-    enhancementLayer: Schema_optionalKey(
-      optionalRestJsonMember(DolbyVisionPresence),
-    ),
-    level: Schema_optionalKey(
+  Struct({
+    baseLayer: optionalKey(optionalRestJsonMember(DolbyVisionPresence)),
+    enhancementLayer: optionalKey(optionalRestJsonMember(DolbyVisionPresence)),
+    level: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    profile: Schema_optionalKey(
+    profile: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    rpu: Schema_optionalKey(optionalRestJsonMember(DolbyVisionPresence)),
+    rpu: optionalKey(optionalRestJsonMember(DolbyVisionPresence)),
   }).annotate({ identifier: "DolbyVisionMetadata" }),
 );
 
 export type DolbyVisionMetadata = typeof DolbyVisionMetadata.Type;
 
 export const S3DestinationAccessControl = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cannedAcl: Schema_optionalKey(optionalRestJsonMember(S3ObjectCannedAcl)),
+  Struct({
+    cannedAcl: optionalKey(optionalRestJsonMember(S3ObjectCannedAcl)),
   }).annotate({ identifier: "S3DestinationAccessControl" }),
 );
 
 export type S3DestinationAccessControl = typeof S3DestinationAccessControl.Type;
 
 export const S3EncryptionSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    encryptionType: Schema_optionalKey(
+  Struct({
+    encryptionType: optionalKey(
       optionalRestJsonMember(S3ServerSideEncryptionType),
     ),
-    kmsEncryptionContext: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_21)),
+    kmsEncryptionContext: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_22)),
     ),
-    kmsKeyArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_43)),
+    kmsKeyArn: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_44)),
     ),
   }).annotate({ identifier: "S3EncryptionSettings" }),
 );
@@ -10058,13 +10015,9 @@ export type S3EncryptionSettings = typeof S3EncryptionSettings.Type;
 
 export const EncryptionContractConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      spekeAudioPreset: Schema_optionalKey(
-        optionalRestJsonMember(PresetSpeke20Audio),
-      ),
-      spekeVideoPreset: Schema_optionalKey(
-        optionalRestJsonMember(PresetSpeke20Video),
-      ),
+    Struct({
+      spekeAudioPreset: optionalKey(optionalRestJsonMember(PresetSpeke20Audio)),
+      spekeVideoPreset: optionalKey(optionalRestJsonMember(PresetSpeke20Video)),
     }).annotate({ identifier: "EncryptionContractConfiguration" }),
 );
 
@@ -10073,8 +10026,8 @@ export type EncryptionContractConfiguration =
 
 export const ListTagsForResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      resourceTags: Schema_optionalKey(optionalRestJsonMember(ResourceTags)),
+    Struct({
+      resourceTags: optionalKey(optionalRestJsonMember(ResourceTags)),
     }),
   );
 
@@ -10082,69 +10035,69 @@ export type ListTagsForResourceResponseContent =
   typeof ListTagsForResourceResponseContent.Type;
 
 export const CreateQueueRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    concurrentJobs: Schema_optionalKey(
+  Struct({
+    concurrentJobs: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    maximumConcurrentFeeds: Schema_optionalKey(
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
+    maximumConcurrentFeeds: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
     ),
     name: Schema_String,
-    pricingPlan: Schema_optionalKey(optionalRestJsonMember(PricingPlan)),
-    reservationPlanSettings: Schema_optionalKey(
+    pricingPlan: optionalKey(optionalRestJsonMember(PricingPlan)),
+    reservationPlanSettings: optionalKey(
       optionalRestJsonMember(ReservationPlanSettings),
     ),
-    status: Schema_optionalKey(optionalRestJsonMember(QueueStatus)),
-    tags: Schema_optionalKey(optionalRestJsonMember(__mapOf__string)),
+    status: optionalKey(optionalRestJsonMember(QueueStatus)),
+    tags: optionalKey(optionalRestJsonMember(__mapOf__string)),
   }),
 );
 
 export type CreateQueueRequest = typeof CreateQueueRequest.Type;
 
 export const UpdateQueueRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    concurrentJobs: Schema_optionalKey(
+  Struct({
+    concurrentJobs: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    maximumConcurrentFeeds: Schema_optionalKey(
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
+    maximumConcurrentFeeds: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
     ),
     Name: Schema_String,
-    reservationPlanSettings: Schema_optionalKey(
+    reservationPlanSettings: optionalKey(
       optionalRestJsonMember(ReservationPlanSettings),
     ),
-    status: Schema_optionalKey(optionalRestJsonMember(QueueStatus)),
+    status: optionalKey(optionalRestJsonMember(QueueStatus)),
   }),
 );
 
 export type UpdateQueueRequest = typeof UpdateQueueRequest.Type;
 
 export const GetPolicyResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    policy: Schema_optionalKey(optionalRestJsonMember(Policy)),
+  Struct({
+    policy: optionalKey(optionalRestJsonMember(Policy)),
   }),
 );
 
 export type GetPolicyResponseContent = typeof GetPolicyResponseContent.Type;
 
 export const PutPolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     policy: Policy,
   }),
 );
@@ -10156,73 +10109,71 @@ export const PutPolicyResponseContent = GetPolicyResponseContent;
 export type PutPolicyResponseContent = typeof PutPolicyResponseContent.Type;
 
 export const StartJobsQueryRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    filterList: Schema_optionalKey(
+  Struct({
+    filterList: optionalKey(
       optionalRestJsonMember(Schema_Array(JobsQueryFilter)),
     ),
-    maxResults: Schema_optionalKey(
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(20).annotate({
+          isLessThanOrEqualTo(20).annotate({
             expected: "a value less than or equal to 20",
           }),
         ),
       ),
     ),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    order: Schema_optionalKey(optionalRestJsonMember(Order)),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    order: optionalKey(optionalRestJsonMember(Order)),
   }),
 );
 
 export type StartJobsQueryRequest = typeof StartJobsQueryRequest.Type;
 
 export const Queue = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    concurrentJobs: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    concurrentJobs: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    createdAt: Schema_optionalKey(
+    createdAt: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    lastUpdated: Schema_optionalKey(
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
+    lastUpdated: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    maximumConcurrentFeeds: Schema_optionalKey(
+    maximumConcurrentFeeds: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
     ),
     name: Schema_String,
-    pricingPlan: Schema_optionalKey(optionalRestJsonMember(PricingPlan)),
-    progressingJobsCount: Schema_optionalKey(
+    pricingPlan: optionalKey(optionalRestJsonMember(PricingPlan)),
+    progressingJobsCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    reservationPlan: Schema_optionalKey(
-      optionalRestJsonMember(ReservationPlan),
-    ),
-    serviceOverrides: Schema_optionalKey(
+    reservationPlan: optionalKey(optionalRestJsonMember(ReservationPlan)),
+    serviceOverrides: optionalKey(
       optionalRestJsonMember(Schema_Array(ServiceOverride)),
     ),
-    status: Schema_optionalKey(optionalRestJsonMember(QueueStatus)),
-    submittedJobsCount: Schema_optionalKey(
+    status: optionalKey(optionalRestJsonMember(QueueStatus)),
+    submittedJobsCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    type: Schema_optionalKey(optionalRestJsonMember(Type)),
+    type: optionalKey(optionalRestJsonMember(Type)),
   }).annotate({ identifier: "Queue" }),
 );
 
@@ -10230,11 +10181,11 @@ export type Queue = typeof Queue.Type;
 
 export const ElementalInferenceConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      features: Schema_optionalKey(
+    Struct({
+      features: optionalKey(
         optionalRestJsonMember(Schema_Array(ElementalInferenceFeature)),
       ),
-      feeds: Schema_optionalKey(
+      feeds: optionalKey(
         optionalRestJsonMember(Schema_Array(ElementalInferenceFeed)),
       ),
     }).annotate({ identifier: "ElementalInferenceConfiguration" }),
@@ -10244,8 +10195,8 @@ export type ElementalInferenceConfiguration =
   typeof ElementalInferenceConfiguration.Type;
 
 export const OutputGroupDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    outputDetails: Schema_optionalKey(
+  Struct({
+    outputDetails: optionalKey(
       optionalRestJsonMember(Schema_Array(OutputDetail)),
     ),
   }).annotate({ identifier: "OutputGroupDetail" }),
@@ -10256,7 +10207,7 @@ export type OutputGroupDetail = typeof OutputGroupDetail.Type;
 export const __mapOfDynamicAudioSelector = /* @__PURE__ */ initializeSchema(
   () =>
     Schema_Record(Schema_String, DynamicAudioSelector).check(
-      Schema_isPropertyNames(Schema_String).annotate({
+      isPropertyNames(Schema_String).annotate({
         identifier: "__mapOfDynamicAudioSelector",
         expected: "an object with property names matching the schema",
       }),
@@ -10267,15 +10218,13 @@ export type __mapOfDynamicAudioSelector =
   typeof __mapOfDynamicAudioSelector.Type;
 
 export const VideoOverlayTransition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    endPosition: Schema_optionalKey(
-      optionalRestJsonMember(VideoOverlayPosition),
+  Struct({
+    endPosition: optionalKey(optionalRestJsonMember(VideoOverlayPosition)),
+    endTimecode: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_15)),
     ),
-    endTimecode: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_14)),
-    ),
-    startTimecode: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_14)),
+    startTimecode: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_15)),
     ),
   }).annotate({ identifier: "VideoOverlayTransition" }),
 );
@@ -10283,77 +10232,77 @@ export const VideoOverlayTransition = /* @__PURE__ */ initializeSchema(() =>
 export type VideoOverlayTransition = typeof VideoOverlayTransition.Type;
 
 export const AudioCodecSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    aacSettings: Schema_optionalKey(optionalRestJsonMember(AacSettings)),
-    ac3Settings: Schema_optionalKey(optionalRestJsonMember(Ac3Settings)),
-    ac4Settings: Schema_optionalKey(optionalRestJsonMember(Ac4Settings)),
-    aiffSettings: Schema_optionalKey(optionalRestJsonMember(AiffSettings)),
-    codec: Schema_optionalKey(optionalRestJsonMember(AudioCodec)),
-    eac3AtmosSettings: Schema_optionalKey(
-      optionalRestJsonMember(Eac3AtmosSettings),
-    ),
-    eac3Settings: Schema_optionalKey(optionalRestJsonMember(Eac3Settings)),
-    flacSettings: Schema_optionalKey(optionalRestJsonMember(FlacSettings)),
-    mp2Settings: Schema_optionalKey(optionalRestJsonMember(Mp2Settings)),
-    mp3Settings: Schema_optionalKey(optionalRestJsonMember(Mp3Settings)),
-    opusSettings: Schema_optionalKey(optionalRestJsonMember(OpusSettings)),
-    vorbisSettings: Schema_optionalKey(optionalRestJsonMember(VorbisSettings)),
-    wavSettings: Schema_optionalKey(optionalRestJsonMember(WavSettings)),
+  Struct({
+    aacSettings: optionalKey(optionalRestJsonMember(AacSettings)),
+    ac3Settings: optionalKey(optionalRestJsonMember(Ac3Settings)),
+    ac4Settings: optionalKey(optionalRestJsonMember(Ac4Settings)),
+    aiffSettings: optionalKey(optionalRestJsonMember(AiffSettings)),
+    codec: optionalKey(optionalRestJsonMember(AudioCodec)),
+    dtscSettings: optionalKey(optionalRestJsonMember(DtscSettings)),
+    dtsxSettings: optionalKey(optionalRestJsonMember(DtsxSettings)),
+    eac3AtmosSettings: optionalKey(optionalRestJsonMember(Eac3AtmosSettings)),
+    eac3Settings: optionalKey(optionalRestJsonMember(Eac3Settings)),
+    flacSettings: optionalKey(optionalRestJsonMember(FlacSettings)),
+    mp2Settings: optionalKey(optionalRestJsonMember(Mp2Settings)),
+    mp3Settings: optionalKey(optionalRestJsonMember(Mp3Settings)),
+    opusSettings: optionalKey(optionalRestJsonMember(OpusSettings)),
+    vorbisSettings: optionalKey(optionalRestJsonMember(VorbisSettings)),
+    wavSettings: optionalKey(optionalRestJsonMember(WavSettings)),
   }).annotate({ identifier: "AudioCodecSettings" }),
 );
 
 export type AudioCodecSettings = typeof AudioCodecSettings.Type;
 
 export const RemixSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioDescriptionAudioChannel: Schema_optionalKey(
+  Struct({
+    audioDescriptionAudioChannel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(64).annotate({
+          isLessThanOrEqualTo(64).annotate({
             expected: "a value less than or equal to 64",
           }),
         ),
       ),
     ),
-    audioDescriptionDataChannel: Schema_optionalKey(
+    audioDescriptionDataChannel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(64).annotate({
+          isLessThanOrEqualTo(64).annotate({
             expected: "a value less than or equal to 64",
           }),
         ),
       ),
     ),
-    channelMapping: Schema_optionalKey(optionalRestJsonMember(ChannelMapping)),
-    channelsIn: Schema_optionalKey(
+    channelMapping: optionalKey(optionalRestJsonMember(ChannelMapping)),
+    channelsIn: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(64).annotate({
+          isLessThanOrEqualTo(64).annotate({
             expected: "a value less than or equal to 64",
           }),
         ),
       ),
     ),
-    channelsOut: Schema_optionalKey(
+    channelsOut: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(64).annotate({
+          isLessThanOrEqualTo(64).annotate({
             expected: "a value less than or equal to 64",
           }),
         ),
@@ -10365,35 +10314,35 @@ export const RemixSettings = /* @__PURE__ */ initializeSchema(() =>
 export type RemixSettings = typeof RemixSettings.Type;
 
 export const CaptionDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    burninDestinationSettings: Schema_optionalKey(
+  Struct({
+    burninDestinationSettings: optionalKey(
       optionalRestJsonMember(BurninDestinationSettings),
     ),
-    destinationType: Schema_optionalKey(
+    destinationType: optionalKey(
       optionalRestJsonMember(CaptionDestinationType),
     ),
-    dvbSubDestinationSettings: Schema_optionalKey(
+    dvbSubDestinationSettings: optionalKey(
       optionalRestJsonMember(DvbSubDestinationSettings),
     ),
-    embeddedDestinationSettings: Schema_optionalKey(
+    embeddedDestinationSettings: optionalKey(
       optionalRestJsonMember(EmbeddedDestinationSettings),
     ),
-    imscDestinationSettings: Schema_optionalKey(
+    imscDestinationSettings: optionalKey(
       optionalRestJsonMember(ImscDestinationSettings),
     ),
-    sccDestinationSettings: Schema_optionalKey(
+    sccDestinationSettings: optionalKey(
       optionalRestJsonMember(SccDestinationSettings),
     ),
-    srtDestinationSettings: Schema_optionalKey(
+    srtDestinationSettings: optionalKey(
       optionalRestJsonMember(SrtDestinationSettings),
     ),
-    teletextDestinationSettings: Schema_optionalKey(
+    teletextDestinationSettings: optionalKey(
       optionalRestJsonMember(TeletextDestinationSettings),
     ),
-    ttmlDestinationSettings: Schema_optionalKey(
+    ttmlDestinationSettings: optionalKey(
       optionalRestJsonMember(TtmlDestinationSettings),
     ),
-    webvttDestinationSettings: Schema_optionalKey(
+    webvttDestinationSettings: optionalKey(
       optionalRestJsonMember(WebvttDestinationSettings),
     ),
   }).annotate({ identifier: "CaptionDestinationSettings" }),
@@ -10402,305 +10351,297 @@ export const CaptionDestinationSettings = /* @__PURE__ */ initializeSchema(() =>
 export type CaptionDestinationSettings = typeof CaptionDestinationSettings.Type;
 
 export const M2tsSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioBufferModel: Schema_optionalKey(
-      optionalRestJsonMember(M2tsAudioBufferModel),
-    ),
-    audioDuration: Schema_optionalKey(
-      optionalRestJsonMember(M2tsAudioDuration),
-    ),
-    audioFramesPerPes: Schema_optionalKey(
+  Struct({
+    audioBufferModel: optionalKey(optionalRestJsonMember(M2tsAudioBufferModel)),
+    audioDuration: optionalKey(optionalRestJsonMember(M2tsAudioDuration)),
+    audioFramesPerPes: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    audioPids: Schema_optionalKey(
+    audioPids: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(32).annotate({
+            isGreaterThanOrEqualTo(32).annotate({
               expected: "a value greater than or equal to 32",
             }),
-            Schema_isLessThanOrEqualTo(8182).annotate({
+            isLessThanOrEqualTo(8182).annotate({
               expected: "a value less than or equal to 8182",
             }),
           ),
         ),
       ),
     ),
-    audioPtsOffsetDelta: Schema_optionalKey(
+    audioPtsOffsetDelta: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-10000).annotate({
+          isGreaterThanOrEqualTo(-10000).annotate({
             expected: "a value greater than or equal to -10000",
           }),
-          Schema_isLessThanOrEqualTo(10000).annotate({
+          isLessThanOrEqualTo(10000).annotate({
             expected: "a value less than or equal to 10000",
           }),
         ),
       ),
     ),
-    bitrate: Schema_optionalKey(
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    bufferModel: Schema_optionalKey(optionalRestJsonMember(M2tsBufferModel)),
-    dataPTSControl: Schema_optionalKey(
-      optionalRestJsonMember(M2tsDataPtsControl),
-    ),
-    dvbNitSettings: Schema_optionalKey(optionalRestJsonMember(DvbNitSettings)),
-    dvbSdtSettings: Schema_optionalKey(optionalRestJsonMember(DvbSdtSettings)),
-    dvbSubPids: Schema_optionalKey(
+    bufferModel: optionalKey(optionalRestJsonMember(M2tsBufferModel)),
+    dataPTSControl: optionalKey(optionalRestJsonMember(M2tsDataPtsControl)),
+    dvbNitSettings: optionalKey(optionalRestJsonMember(DvbNitSettings)),
+    dvbSdtSettings: optionalKey(optionalRestJsonMember(DvbSdtSettings)),
+    dvbSubPids: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(32).annotate({
+            isGreaterThanOrEqualTo(32).annotate({
               expected: "a value greater than or equal to 32",
             }),
-            Schema_isLessThanOrEqualTo(8182).annotate({
+            isLessThanOrEqualTo(8182).annotate({
               expected: "a value less than or equal to 8182",
             }),
           ),
         ),
       ),
     ),
-    dvbTdtSettings: Schema_optionalKey(optionalRestJsonMember(DvbTdtSettings)),
-    dvbTeletextPid: Schema_optionalKey(
+    dvbTdtSettings: optionalKey(optionalRestJsonMember(DvbTdtSettings)),
+    dvbTeletextPid: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8182).annotate({
+          isLessThanOrEqualTo(8182).annotate({
             expected: "a value less than or equal to 8182",
           }),
         ),
       ),
     ),
-    ebpAudioInterval: Schema_optionalKey(
-      optionalRestJsonMember(M2tsEbpAudioInterval),
-    ),
-    ebpPlacement: Schema_optionalKey(optionalRestJsonMember(M2tsEbpPlacement)),
-    esRateInPes: Schema_optionalKey(optionalRestJsonMember(M2tsEsRateInPes)),
-    forceTsVideoEbpOrder: Schema_optionalKey(
+    ebpAudioInterval: optionalKey(optionalRestJsonMember(M2tsEbpAudioInterval)),
+    ebpPlacement: optionalKey(optionalRestJsonMember(M2tsEbpPlacement)),
+    esRateInPes: optionalKey(optionalRestJsonMember(M2tsEsRateInPes)),
+    forceTsVideoEbpOrder: optionalKey(
       optionalRestJsonMember(M2tsForceTsVideoEbpOrder),
     ),
-    fragmentTime: Schema_optionalKey(
+    fragmentTime: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    klvMetadata: Schema_optionalKey(optionalRestJsonMember(M2tsKlvMetadata)),
-    maxPcrInterval: Schema_optionalKey(
+    klvMetadata: optionalKey(optionalRestJsonMember(M2tsKlvMetadata)),
+    maxPcrInterval: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
       ),
     ),
-    minEbpInterval: Schema_optionalKey(
+    minEbpInterval: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(10000).annotate({
+          isLessThanOrEqualTo(10000).annotate({
             expected: "a value less than or equal to 10000",
           }),
         ),
       ),
     ),
-    nielsenId3: Schema_optionalKey(optionalRestJsonMember(M2tsNielsenId3)),
-    nullPacketBitrate: Schema_optionalKey(
+    nielsenId3: optionalKey(optionalRestJsonMember(M2tsNielsenId3)),
+    nullPacketBitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    patInterval: Schema_optionalKey(
+    patInterval: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
     ),
-    pcrControl: Schema_optionalKey(optionalRestJsonMember(M2tsPcrControl)),
-    pcrPid: Schema_optionalKey(
+    pcrControl: optionalKey(optionalRestJsonMember(M2tsPcrControl)),
+    pcrPid: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8182).annotate({
+          isLessThanOrEqualTo(8182).annotate({
             expected: "a value less than or equal to 8182",
           }),
         ),
       ),
     ),
-    pmtInterval: Schema_optionalKey(
+    pmtInterval: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
     ),
-    pmtPid: Schema_optionalKey(
+    pmtPid: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8182).annotate({
+          isLessThanOrEqualTo(8182).annotate({
             expected: "a value less than or equal to 8182",
           }),
         ),
       ),
     ),
-    preventBufferUnderflow: Schema_optionalKey(
+    preventBufferUnderflow: optionalKey(
       optionalRestJsonMember(M2tsPreventBufferUnderflow),
     ),
-    privateMetadataPid: Schema_optionalKey(
+    privateMetadataPid: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8182).annotate({
+          isLessThanOrEqualTo(8182).annotate({
             expected: "a value less than or equal to 8182",
           }),
         ),
       ),
     ),
-    programNumber: Schema_optionalKey(
+    programNumber: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
     ),
-    ptsOffset: Schema_optionalKey(
+    ptsOffset: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(3600).annotate({
+          isLessThanOrEqualTo(3600).annotate({
             expected: "a value less than or equal to 3600",
           }),
         ),
       ),
     ),
-    ptsOffsetMode: Schema_optionalKey(optionalRestJsonMember(TsPtsOffset)),
-    rateMode: Schema_optionalKey(optionalRestJsonMember(M2tsRateMode)),
-    scte35Esam: Schema_optionalKey(optionalRestJsonMember(M2tsScte35Esam)),
-    scte35Pid: Schema_optionalKey(
+    ptsOffsetMode: optionalKey(optionalRestJsonMember(TsPtsOffset)),
+    rateMode: optionalKey(optionalRestJsonMember(M2tsRateMode)),
+    scte35Esam: optionalKey(optionalRestJsonMember(M2tsScte35Esam)),
+    scte35Pid: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8182).annotate({
+          isLessThanOrEqualTo(8182).annotate({
             expected: "a value less than or equal to 8182",
           }),
         ),
       ),
     ),
-    scte35Source: Schema_optionalKey(optionalRestJsonMember(M2tsScte35Source)),
-    segmentationMarkers: Schema_optionalKey(
+    scte35Source: optionalKey(optionalRestJsonMember(M2tsScte35Source)),
+    segmentationMarkers: optionalKey(
       optionalRestJsonMember(M2tsSegmentationMarkers),
     ),
-    segmentationStyle: Schema_optionalKey(
+    segmentationStyle: optionalKey(
       optionalRestJsonMember(M2tsSegmentationStyle),
     ),
-    segmentationTime: Schema_optionalKey(
+    segmentationTime: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    timedMetadataPid: Schema_optionalKey(
+    timedMetadataPid: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8182).annotate({
+          isLessThanOrEqualTo(8182).annotate({
             expected: "a value less than or equal to 8182",
           }),
         ),
       ),
     ),
-    transportStreamId: Schema_optionalKey(
+    transportStreamId: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
     ),
-    videoPid: Schema_optionalKey(
+    videoPid: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8182).annotate({
+          isLessThanOrEqualTo(8182).annotate({
             expected: "a value less than or equal to 8182",
           }),
         ),
@@ -10712,13 +10653,13 @@ export const M2tsSettings = /* @__PURE__ */ initializeSchema(() =>
 export type M2tsSettings = typeof M2tsSettings.Type;
 
 export const MxfSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    afdSignaling: Schema_optionalKey(optionalRestJsonMember(MxfAfdSignaling)),
-    profile: Schema_optionalKey(optionalRestJsonMember(MxfProfile)),
-    uncompressedAudioWrapping: Schema_optionalKey(
+  Struct({
+    afdSignaling: optionalKey(optionalRestJsonMember(MxfAfdSignaling)),
+    profile: optionalKey(optionalRestJsonMember(MxfProfile)),
+    uncompressedAudioWrapping: optionalKey(
       optionalRestJsonMember(MxfUncompressedAudioWrapping),
     ),
-    xavcProfileSettings: Schema_optionalKey(
+    xavcProfileSettings: optionalKey(
       optionalRestJsonMember(MxfXavcProfileSettings),
     ),
   }).annotate({ identifier: "MxfSettings" }),
@@ -10727,368 +10668,352 @@ export const MxfSettings = /* @__PURE__ */ initializeSchema(() =>
 export type MxfSettings = typeof MxfSettings.Type;
 
 export const OutputSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    hlsSettings: Schema_optionalKey(optionalRestJsonMember(HlsSettings)),
+  Struct({
+    hlsSettings: optionalKey(optionalRestJsonMember(HlsSettings)),
   }).annotate({ identifier: "OutputSettings" }),
 );
 
 export type OutputSettings = typeof OutputSettings.Type;
 
 export const AvcIntraSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    avcIntraClass: Schema_optionalKey(optionalRestJsonMember(AvcIntraClass)),
-    avcIntraUhdSettings: Schema_optionalKey(
+  Struct({
+    avcIntraClass: optionalKey(optionalRestJsonMember(AvcIntraClass)),
+    avcIntraUhdSettings: optionalKey(
       optionalRestJsonMember(AvcIntraUhdSettings),
     ),
-    framerateControl: Schema_optionalKey(
+    framerateControl: optionalKey(
       optionalRestJsonMember(AvcIntraFramerateControl),
     ),
-    framerateConversionAlgorithm: Schema_optionalKey(
+    framerateConversionAlgorithm: optionalKey(
       optionalRestJsonMember(AvcIntraFramerateConversionAlgorithm),
     ),
-    framerateDenominator: Schema_optionalKey(
+    framerateDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(1001).annotate({
+          isLessThanOrEqualTo(1001).annotate({
             expected: "a value less than or equal to 1001",
           }),
         ),
       ),
     ),
-    framerateNumerator: Schema_optionalKey(
+    framerateNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(24).annotate({
+          isGreaterThanOrEqualTo(24).annotate({
             expected: "a value greater than or equal to 24",
           }),
-          Schema_isLessThanOrEqualTo(60000).annotate({
+          isLessThanOrEqualTo(60000).annotate({
             expected: "a value less than or equal to 60000",
           }),
         ),
       ),
     ),
-    interlaceMode: Schema_optionalKey(
-      optionalRestJsonMember(AvcIntraInterlaceMode),
-    ),
-    perFrameMetrics: Schema_optionalKey(
+    interlaceMode: optionalKey(optionalRestJsonMember(AvcIntraInterlaceMode)),
+    perFrameMetrics: optionalKey(
       optionalRestJsonMember(Schema_Array(FrameMetricType)),
     ),
-    scanTypeConversionMode: Schema_optionalKey(
+    scanTypeConversionMode: optionalKey(
       optionalRestJsonMember(AvcIntraScanTypeConversionMode),
     ),
-    slowPal: Schema_optionalKey(optionalRestJsonMember(AvcIntraSlowPal)),
-    telecine: Schema_optionalKey(optionalRestJsonMember(AvcIntraTelecine)),
+    slowPal: optionalKey(optionalRestJsonMember(AvcIntraSlowPal)),
+    telecine: optionalKey(optionalRestJsonMember(AvcIntraTelecine)),
   }).annotate({ identifier: "AvcIntraSettings" }),
 );
 
 export type AvcIntraSettings = typeof AvcIntraSettings.Type;
 
 export const H264Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    adaptiveQuantization: Schema_optionalKey(
+  Struct({
+    adaptiveQuantization: optionalKey(
       optionalRestJsonMember(H264AdaptiveQuantization),
     ),
-    bandwidthReductionFilter: Schema_optionalKey(
+    bandwidthReductionFilter: optionalKey(
       optionalRestJsonMember(BandwidthReductionFilter),
     ),
-    bitrate: Schema_optionalKey(
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(1152000000).annotate({
+          isLessThanOrEqualTo(1152000000).annotate({
             expected: "a value less than or equal to 1152000000",
           }),
         ),
       ),
     ),
-    codecLevel: Schema_optionalKey(optionalRestJsonMember(H264CodecLevel)),
-    codecProfile: Schema_optionalKey(optionalRestJsonMember(H264CodecProfile)),
-    dynamicSubGop: Schema_optionalKey(
-      optionalRestJsonMember(H264DynamicSubGop),
-    ),
-    endOfStreamMarkers: Schema_optionalKey(
+    codecLevel: optionalKey(optionalRestJsonMember(H264CodecLevel)),
+    codecProfile: optionalKey(optionalRestJsonMember(H264CodecProfile)),
+    dynamicSubGop: optionalKey(optionalRestJsonMember(H264DynamicSubGop)),
+    endOfStreamMarkers: optionalKey(
       optionalRestJsonMember(H264EndOfStreamMarkers),
     ),
-    entropyEncoding: Schema_optionalKey(
-      optionalRestJsonMember(H264EntropyEncoding),
-    ),
-    explicitWeightedPrediction: Schema_optionalKey(
+    entropyEncoding: optionalKey(optionalRestJsonMember(H264EntropyEncoding)),
+    explicitWeightedPrediction: optionalKey(
       optionalRestJsonMember(H264ExplicitWeightedPrediction),
     ),
-    fieldEncoding: Schema_optionalKey(
-      optionalRestJsonMember(H264FieldEncoding),
-    ),
-    flickerAdaptiveQuantization: Schema_optionalKey(
+    fieldEncoding: optionalKey(optionalRestJsonMember(H264FieldEncoding)),
+    flickerAdaptiveQuantization: optionalKey(
       optionalRestJsonMember(H264FlickerAdaptiveQuantization),
     ),
-    framerateControl: Schema_optionalKey(
-      optionalRestJsonMember(H264FramerateControl),
-    ),
-    framerateConversionAlgorithm: Schema_optionalKey(
+    framerateControl: optionalKey(optionalRestJsonMember(H264FramerateControl)),
+    framerateConversionAlgorithm: optionalKey(
       optionalRestJsonMember(H264FramerateConversionAlgorithm),
     ),
-    framerateDenominator: Schema_optionalKey(
+    framerateDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    framerateNumerator: Schema_optionalKey(
+    framerateNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    gopBReference: Schema_optionalKey(
-      optionalRestJsonMember(H264GopBReference),
-    ),
-    gopClosedCadence: Schema_optionalKey(
+    gopBReference: optionalKey(optionalRestJsonMember(H264GopBReference)),
+    gopClosedCadence: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    gopSize: Schema_optionalKey(
+    gopSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    gopSizeUnits: Schema_optionalKey(optionalRestJsonMember(H264GopSizeUnits)),
-    hrdBufferFinalFillPercentage: Schema_optionalKey(
+    gopSizeUnits: optionalKey(optionalRestJsonMember(H264GopSizeUnits)),
+    hrdBufferFinalFillPercentage: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    hrdBufferInitialFillPercentage: Schema_optionalKey(
+    hrdBufferInitialFillPercentage: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    hrdBufferSize: Schema_optionalKey(
+    hrdBufferSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(1152000000).annotate({
+          isLessThanOrEqualTo(1152000000).annotate({
             expected: "a value less than or equal to 1152000000",
           }),
         ),
       ),
     ),
-    interlaceMode: Schema_optionalKey(
-      optionalRestJsonMember(H264InterlaceMode),
-    ),
-    maxBitrate: Schema_optionalKey(
+    interlaceMode: optionalKey(optionalRestJsonMember(H264InterlaceMode)),
+    maxBitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(1152000000).annotate({
+          isLessThanOrEqualTo(1152000000).annotate({
             expected: "a value less than or equal to 1152000000",
           }),
         ),
       ),
     ),
-    minIInterval: Schema_optionalKey(
+    minIInterval: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(30).annotate({
+          isLessThanOrEqualTo(30).annotate({
             expected: "a value less than or equal to 30",
           }),
         ),
       ),
     ),
-    numberBFramesBetweenReferenceFrames: Schema_optionalKey(
+    numberBFramesBetweenReferenceFrames: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(7).annotate({
+          isLessThanOrEqualTo(7).annotate({
             expected: "a value less than or equal to 7",
           }),
         ),
       ),
     ),
-    numberReferenceFrames: Schema_optionalKey(
+    numberReferenceFrames: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(6).annotate({
+          isLessThanOrEqualTo(6).annotate({
             expected: "a value less than or equal to 6",
           }),
         ),
       ),
     ),
-    parControl: Schema_optionalKey(optionalRestJsonMember(H264ParControl)),
-    parDenominator: Schema_optionalKey(
+    parControl: optionalKey(optionalRestJsonMember(H264ParControl)),
+    parDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    parNumerator: Schema_optionalKey(
+    parNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    perFrameMetrics: Schema_optionalKey(
+    perFrameMetrics: optionalKey(
       optionalRestJsonMember(Schema_Array(FrameMetricType)),
     ),
-    qualityTuningLevel: Schema_optionalKey(
+    qualityTuningLevel: optionalKey(
       optionalRestJsonMember(H264QualityTuningLevel),
     ),
-    qvbrSettings: Schema_optionalKey(optionalRestJsonMember(H264QvbrSettings)),
-    rateControlMode: Schema_optionalKey(
-      optionalRestJsonMember(H264RateControlMode),
-    ),
-    repeatPps: Schema_optionalKey(optionalRestJsonMember(H264RepeatPps)),
-    saliencyAwareEncoding: Schema_optionalKey(
+    qvbrSettings: optionalKey(optionalRestJsonMember(H264QvbrSettings)),
+    rateControlMode: optionalKey(optionalRestJsonMember(H264RateControlMode)),
+    repeatPps: optionalKey(optionalRestJsonMember(H264RepeatPps)),
+    saliencyAwareEncoding: optionalKey(
       optionalRestJsonMember(H264SaliencyAwareEncoding),
     ),
-    scanTypeConversionMode: Schema_optionalKey(
+    scanTypeConversionMode: optionalKey(
       optionalRestJsonMember(H264ScanTypeConversionMode),
     ),
-    sceneChangeDetect: Schema_optionalKey(
+    sceneChangeDetect: optionalKey(
       optionalRestJsonMember(H264SceneChangeDetect),
     ),
-    slices: Schema_optionalKey(
+    slices: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(32).annotate({
+          isLessThanOrEqualTo(32).annotate({
             expected: "a value less than or equal to 32",
           }),
         ),
       ),
     ),
-    slidingWindowMs: Schema_optionalKey(
+    slidingWindowMs: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(3000).annotate({
+          isLessThanOrEqualTo(3000).annotate({
             expected: "a value less than or equal to 3000",
           }),
         ),
       ),
     ),
-    slidingWindowPeakBitrate: Schema_optionalKey(
+    slidingWindowPeakBitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(1152000000).annotate({
+          isLessThanOrEqualTo(1152000000).annotate({
             expected: "a value less than or equal to 1152000000",
           }),
         ),
       ),
     ),
-    slowPal: Schema_optionalKey(optionalRestJsonMember(H264SlowPal)),
-    softness: Schema_optionalKey(
+    slowPal: optionalKey(optionalRestJsonMember(H264SlowPal)),
+    softness: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(128).annotate({
+          isLessThanOrEqualTo(128).annotate({
             expected: "a value less than or equal to 128",
           }),
         ),
       ),
     ),
-    spatialAdaptiveQuantization: Schema_optionalKey(
+    spatialAdaptiveQuantization: optionalKey(
       optionalRestJsonMember(H264SpatialAdaptiveQuantization),
     ),
-    syntax: Schema_optionalKey(optionalRestJsonMember(H264Syntax)),
-    telecine: Schema_optionalKey(optionalRestJsonMember(H264Telecine)),
-    temporalAdaptiveQuantization: Schema_optionalKey(
+    syntax: optionalKey(optionalRestJsonMember(H264Syntax)),
+    telecine: optionalKey(optionalRestJsonMember(H264Telecine)),
+    temporalAdaptiveQuantization: optionalKey(
       optionalRestJsonMember(H264TemporalAdaptiveQuantization),
     ),
-    unregisteredSeiTimecode: Schema_optionalKey(
+    unregisteredSeiTimecode: optionalKey(
       optionalRestJsonMember(H264UnregisteredSeiTimecode),
     ),
-    writeMp4PackagingType: Schema_optionalKey(
+    writeMp4PackagingType: optionalKey(
       optionalRestJsonMember(H264WriteMp4PackagingType),
     ),
   }).annotate({ identifier: "H264Settings" }),
@@ -11097,324 +11022,312 @@ export const H264Settings = /* @__PURE__ */ initializeSchema(() =>
 export type H264Settings = typeof H264Settings.Type;
 
 export const H265Settings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    adaptiveQuantization: Schema_optionalKey(
+  Struct({
+    adaptiveQuantization: optionalKey(
       optionalRestJsonMember(H265AdaptiveQuantization),
     ),
-    alternateTransferFunctionSei: Schema_optionalKey(
+    alternateTransferFunctionSei: optionalKey(
       optionalRestJsonMember(H265AlternateTransferFunctionSei),
     ),
-    bandwidthReductionFilter: Schema_optionalKey(
+    bandwidthReductionFilter: optionalKey(
       optionalRestJsonMember(BandwidthReductionFilter),
     ),
-    bitrate: Schema_optionalKey(
+    bitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(1466400000).annotate({
+          isLessThanOrEqualTo(1466400000).annotate({
             expected: "a value less than or equal to 1466400000",
           }),
         ),
       ),
     ),
-    codecLevel: Schema_optionalKey(optionalRestJsonMember(H265CodecLevel)),
-    codecProfile: Schema_optionalKey(optionalRestJsonMember(H265CodecProfile)),
-    deblocking: Schema_optionalKey(optionalRestJsonMember(H265Deblocking)),
-    dynamicSubGop: Schema_optionalKey(
-      optionalRestJsonMember(H265DynamicSubGop),
-    ),
-    endOfStreamMarkers: Schema_optionalKey(
+    codecLevel: optionalKey(optionalRestJsonMember(H265CodecLevel)),
+    codecProfile: optionalKey(optionalRestJsonMember(H265CodecProfile)),
+    deblocking: optionalKey(optionalRestJsonMember(H265Deblocking)),
+    dynamicSubGop: optionalKey(optionalRestJsonMember(H265DynamicSubGop)),
+    endOfStreamMarkers: optionalKey(
       optionalRestJsonMember(H265EndOfStreamMarkers),
     ),
-    flickerAdaptiveQuantization: Schema_optionalKey(
+    flickerAdaptiveQuantization: optionalKey(
       optionalRestJsonMember(H265FlickerAdaptiveQuantization),
     ),
-    framerateControl: Schema_optionalKey(
-      optionalRestJsonMember(H265FramerateControl),
-    ),
-    framerateConversionAlgorithm: Schema_optionalKey(
+    framerateControl: optionalKey(optionalRestJsonMember(H265FramerateControl)),
+    framerateConversionAlgorithm: optionalKey(
       optionalRestJsonMember(H265FramerateConversionAlgorithm),
     ),
-    framerateDenominator: Schema_optionalKey(
+    framerateDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    framerateNumerator: Schema_optionalKey(
+    framerateNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    gopBReference: Schema_optionalKey(
-      optionalRestJsonMember(H265GopBReference),
-    ),
-    gopClosedCadence: Schema_optionalKey(
+    gopBReference: optionalKey(optionalRestJsonMember(H265GopBReference)),
+    gopClosedCadence: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    gopSize: Schema_optionalKey(
+    gopSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    gopSizeUnits: Schema_optionalKey(optionalRestJsonMember(H265GopSizeUnits)),
-    hrdBufferFinalFillPercentage: Schema_optionalKey(
+    gopSizeUnits: optionalKey(optionalRestJsonMember(H265GopSizeUnits)),
+    hrdBufferFinalFillPercentage: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    hrdBufferInitialFillPercentage: Schema_optionalKey(
+    hrdBufferInitialFillPercentage: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    hrdBufferSize: Schema_optionalKey(
+    hrdBufferSize: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(1466400000).annotate({
+          isLessThanOrEqualTo(1466400000).annotate({
             expected: "a value less than or equal to 1466400000",
           }),
         ),
       ),
     ),
-    interlaceMode: Schema_optionalKey(
-      optionalRestJsonMember(H265InterlaceMode),
-    ),
-    maxBitrate: Schema_optionalKey(
+    interlaceMode: optionalKey(optionalRestJsonMember(H265InterlaceMode)),
+    maxBitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(1466400000).annotate({
+          isLessThanOrEqualTo(1466400000).annotate({
             expected: "a value less than or equal to 1466400000",
           }),
         ),
       ),
     ),
-    minIInterval: Schema_optionalKey(
+    minIInterval: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(30).annotate({
+          isLessThanOrEqualTo(30).annotate({
             expected: "a value less than or equal to 30",
           }),
         ),
       ),
     ),
-    mvOverPictureBoundaries: Schema_optionalKey(
+    mvOverPictureBoundaries: optionalKey(
       optionalRestJsonMember(H265MvOverPictureBoundaries),
     ),
-    mvTemporalPredictor: Schema_optionalKey(
+    mvTemporalPredictor: optionalKey(
       optionalRestJsonMember(H265MvTemporalPredictor),
     ),
-    numberBFramesBetweenReferenceFrames: Schema_optionalKey(
+    numberBFramesBetweenReferenceFrames: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(7).annotate({
+          isLessThanOrEqualTo(7).annotate({
             expected: "a value less than or equal to 7",
           }),
         ),
       ),
     ),
-    numberReferenceFrames: Schema_optionalKey(
+    numberReferenceFrames: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(6).annotate({
+          isLessThanOrEqualTo(6).annotate({
             expected: "a value less than or equal to 6",
           }),
         ),
       ),
     ),
-    parControl: Schema_optionalKey(optionalRestJsonMember(H265ParControl)),
-    parDenominator: Schema_optionalKey(
+    parControl: optionalKey(optionalRestJsonMember(H265ParControl)),
+    parDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    parNumerator: Schema_optionalKey(
+    parNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    perFrameMetrics: Schema_optionalKey(
+    perFrameMetrics: optionalKey(
       optionalRestJsonMember(Schema_Array(FrameMetricType)),
     ),
-    qualityTuningLevel: Schema_optionalKey(
+    qualityTuningLevel: optionalKey(
       optionalRestJsonMember(H265QualityTuningLevel),
     ),
-    qvbrSettings: Schema_optionalKey(optionalRestJsonMember(H265QvbrSettings)),
-    rateControlMode: Schema_optionalKey(
-      optionalRestJsonMember(H265RateControlMode),
-    ),
-    sampleAdaptiveOffsetFilterMode: Schema_optionalKey(
+    qvbrSettings: optionalKey(optionalRestJsonMember(H265QvbrSettings)),
+    rateControlMode: optionalKey(optionalRestJsonMember(H265RateControlMode)),
+    sampleAdaptiveOffsetFilterMode: optionalKey(
       optionalRestJsonMember(H265SampleAdaptiveOffsetFilterMode),
     ),
-    scanTypeConversionMode: Schema_optionalKey(
+    scanTypeConversionMode: optionalKey(
       optionalRestJsonMember(H265ScanTypeConversionMode),
     ),
-    sceneChangeDetect: Schema_optionalKey(
+    sceneChangeDetect: optionalKey(
       optionalRestJsonMember(H265SceneChangeDetect),
     ),
-    slices: Schema_optionalKey(
+    slices: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(32).annotate({
+          isLessThanOrEqualTo(32).annotate({
             expected: "a value less than or equal to 32",
           }),
         ),
       ),
     ),
-    slidingWindowMs: Schema_optionalKey(
+    slidingWindowMs: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(3000).annotate({
+          isLessThanOrEqualTo(3000).annotate({
             expected: "a value less than or equal to 3000",
           }),
         ),
       ),
     ),
-    slidingWindowPeakBitrate: Schema_optionalKey(
+    slidingWindowPeakBitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000).annotate({
+          isGreaterThanOrEqualTo(1000).annotate({
             expected: "a value greater than or equal to 1000",
           }),
-          Schema_isLessThanOrEqualTo(1466400000).annotate({
+          isLessThanOrEqualTo(1466400000).annotate({
             expected: "a value less than or equal to 1466400000",
           }),
         ),
       ),
     ),
-    slowPal: Schema_optionalKey(optionalRestJsonMember(H265SlowPal)),
-    spatialAdaptiveQuantization: Schema_optionalKey(
+    slowPal: optionalKey(optionalRestJsonMember(H265SlowPal)),
+    spatialAdaptiveQuantization: optionalKey(
       optionalRestJsonMember(H265SpatialAdaptiveQuantization),
     ),
-    telecine: Schema_optionalKey(optionalRestJsonMember(H265Telecine)),
-    temporalAdaptiveQuantization: Schema_optionalKey(
+    telecine: optionalKey(optionalRestJsonMember(H265Telecine)),
+    temporalAdaptiveQuantization: optionalKey(
       optionalRestJsonMember(H265TemporalAdaptiveQuantization),
     ),
-    temporalIds: Schema_optionalKey(optionalRestJsonMember(H265TemporalIds)),
-    tileHeight: Schema_optionalKey(
+    temporalIds: optionalKey(optionalRestJsonMember(H265TemporalIds)),
+    tileHeight: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(64).annotate({
+          isGreaterThanOrEqualTo(64).annotate({
             expected: "a value greater than or equal to 64",
           }),
-          Schema_isLessThanOrEqualTo(2160).annotate({
+          isLessThanOrEqualTo(2160).annotate({
             expected: "a value less than or equal to 2160",
           }),
         ),
       ),
     ),
-    tilePadding: Schema_optionalKey(optionalRestJsonMember(H265TilePadding)),
-    tileWidth: Schema_optionalKey(
+    tilePadding: optionalKey(optionalRestJsonMember(H265TilePadding)),
+    tileWidth: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(256).annotate({
+          isGreaterThanOrEqualTo(256).annotate({
             expected: "a value greater than or equal to 256",
           }),
-          Schema_isLessThanOrEqualTo(3840).annotate({
+          isLessThanOrEqualTo(3840).annotate({
             expected: "a value less than or equal to 3840",
           }),
         ),
       ),
     ),
-    tiles: Schema_optionalKey(optionalRestJsonMember(H265Tiles)),
-    treeBlockSize: Schema_optionalKey(
-      optionalRestJsonMember(H265TreeBlockSize),
-    ),
-    unregisteredSeiTimecode: Schema_optionalKey(
+    tiles: optionalKey(optionalRestJsonMember(H265Tiles)),
+    treeBlockSize: optionalKey(optionalRestJsonMember(H265TreeBlockSize)),
+    unregisteredSeiTimecode: optionalKey(
       optionalRestJsonMember(H265UnregisteredSeiTimecode),
     ),
-    writeMp4PackagingType: Schema_optionalKey(
+    writeMp4PackagingType: optionalKey(
       optionalRestJsonMember(H265WriteMp4PackagingType),
     ),
   }).annotate({ identifier: "H265Settings" }),
@@ -11423,82 +11336,78 @@ export const H265Settings = /* @__PURE__ */ initializeSchema(() =>
 export type H265Settings = typeof H265Settings.Type;
 
 export const XavcSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    adaptiveQuantization: Schema_optionalKey(
+  Struct({
+    adaptiveQuantization: optionalKey(
       optionalRestJsonMember(XavcAdaptiveQuantization),
     ),
-    entropyEncoding: Schema_optionalKey(
-      optionalRestJsonMember(XavcEntropyEncoding),
-    ),
-    framerateControl: Schema_optionalKey(
-      optionalRestJsonMember(XavcFramerateControl),
-    ),
-    framerateConversionAlgorithm: Schema_optionalKey(
+    entropyEncoding: optionalKey(optionalRestJsonMember(XavcEntropyEncoding)),
+    framerateControl: optionalKey(optionalRestJsonMember(XavcFramerateControl)),
+    framerateConversionAlgorithm: optionalKey(
       optionalRestJsonMember(XavcFramerateConversionAlgorithm),
     ),
-    framerateDenominator: Schema_optionalKey(
+    framerateDenominator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(1001).annotate({
+          isLessThanOrEqualTo(1001).annotate({
             expected: "a value less than or equal to 1001",
           }),
         ),
       ),
     ),
-    framerateNumerator: Schema_optionalKey(
+    framerateNumerator: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(24).annotate({
+          isGreaterThanOrEqualTo(24).annotate({
             expected: "a value greater than or equal to 24",
           }),
-          Schema_isLessThanOrEqualTo(60000).annotate({
+          isLessThanOrEqualTo(60000).annotate({
             expected: "a value less than or equal to 60000",
           }),
         ),
       ),
     ),
-    perFrameMetrics: Schema_optionalKey(
+    perFrameMetrics: optionalKey(
       optionalRestJsonMember(Schema_Array(FrameMetricType)),
     ),
-    profile: Schema_optionalKey(optionalRestJsonMember(XavcProfile)),
-    slowPal: Schema_optionalKey(optionalRestJsonMember(XavcSlowPal)),
-    softness: Schema_optionalKey(
+    profile: optionalKey(optionalRestJsonMember(XavcProfile)),
+    slowPal: optionalKey(optionalRestJsonMember(XavcSlowPal)),
+    softness: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(128).annotate({
+          isLessThanOrEqualTo(128).annotate({
             expected: "a value less than or equal to 128",
           }),
         ),
       ),
     ),
-    spatialAdaptiveQuantization: Schema_optionalKey(
+    spatialAdaptiveQuantization: optionalKey(
       optionalRestJsonMember(XavcSpatialAdaptiveQuantization),
     ),
-    temporalAdaptiveQuantization: Schema_optionalKey(
+    temporalAdaptiveQuantization: optionalKey(
       optionalRestJsonMember(XavcTemporalAdaptiveQuantization),
     ),
-    xavc4kIntraCbgProfileSettings: Schema_optionalKey(
+    xavc4kIntraCbgProfileSettings: optionalKey(
       optionalRestJsonMember(Xavc4kIntraCbgProfileSettings),
     ),
-    xavc4kIntraVbrProfileSettings: Schema_optionalKey(
+    xavc4kIntraVbrProfileSettings: optionalKey(
       optionalRestJsonMember(Xavc4kIntraVbrProfileSettings),
     ),
-    xavc4kProfileSettings: Schema_optionalKey(
+    xavc4kProfileSettings: optionalKey(
       optionalRestJsonMember(Xavc4kProfileSettings),
     ),
-    xavcHdIntraCbgProfileSettings: Schema_optionalKey(
+    xavcHdIntraCbgProfileSettings: optionalKey(
       optionalRestJsonMember(XavcHdIntraCbgProfileSettings),
     ),
-    xavcHdProfileSettings: Schema_optionalKey(
+    xavcHdProfileSettings: optionalKey(
       optionalRestJsonMember(XavcHdProfileSettings),
     ),
   }).annotate({ identifier: "XavcSettings" }),
@@ -11507,15 +11416,15 @@ export const XavcSettings = /* @__PURE__ */ initializeSchema(() =>
 export type XavcSettings = typeof XavcSettings.Type;
 
 export const NoiseReducer = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    filter: Schema_optionalKey(optionalRestJsonMember(NoiseReducerFilter)),
-    filterSettings: Schema_optionalKey(
+  Struct({
+    filter: optionalKey(optionalRestJsonMember(NoiseReducerFilter)),
+    filterSettings: optionalKey(
       optionalRestJsonMember(NoiseReducerFilterSettings),
     ),
-    spatialFilterSettings: Schema_optionalKey(
+    spatialFilterSettings: optionalKey(
       optionalRestJsonMember(NoiseReducerSpatialFilterSettings),
     ),
-    temporalFilterSettings: Schema_optionalKey(
+    temporalFilterSettings: optionalKey(
       optionalRestJsonMember(NoiseReducerTemporalFilterSettings),
     ),
   }).annotate({ identifier: "NoiseReducer" }),
@@ -11524,8 +11433,8 @@ export const NoiseReducer = /* @__PURE__ */ initializeSchema(() =>
 export type NoiseReducer = typeof NoiseReducer.Type;
 
 export const PartnerWatermarking = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    nexguardFileMarkerSettings: Schema_optionalKey(
+  Struct({
+    nexguardFileMarkerSettings: optionalKey(
       optionalRestJsonMember(NexGuardFileMarkerSettings),
     ),
   }).annotate({ identifier: "PartnerWatermarking" }),
@@ -11534,27 +11443,25 @@ export const PartnerWatermarking = /* @__PURE__ */ initializeSchema(() =>
 export type PartnerWatermarking = typeof PartnerWatermarking.Type;
 
 export const CaptionSourceSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ancillarySourceSettings: Schema_optionalKey(
+  Struct({
+    ancillarySourceSettings: optionalKey(
       optionalRestJsonMember(AncillarySourceSettings),
     ),
-    dvbSubSourceSettings: Schema_optionalKey(
+    dvbSubSourceSettings: optionalKey(
       optionalRestJsonMember(DvbSubSourceSettings),
     ),
-    embeddedSourceSettings: Schema_optionalKey(
+    embeddedSourceSettings: optionalKey(
       optionalRestJsonMember(EmbeddedSourceSettings),
     ),
-    fileSourceSettings: Schema_optionalKey(
-      optionalRestJsonMember(FileSourceSettings),
-    ),
-    sourceType: Schema_optionalKey(optionalRestJsonMember(CaptionSourceType)),
-    teletextSourceSettings: Schema_optionalKey(
+    fileSourceSettings: optionalKey(optionalRestJsonMember(FileSourceSettings)),
+    sourceType: optionalKey(optionalRestJsonMember(CaptionSourceType)),
+    teletextSourceSettings: optionalKey(
       optionalRestJsonMember(TeletextSourceSettings),
     ),
-    trackSourceSettings: Schema_optionalKey(
+    trackSourceSettings: optionalKey(
       optionalRestJsonMember(TrackSourceSettings),
     ),
-    webvttHlsSourceSettings: Schema_optionalKey(
+    webvttHlsSourceSettings: optionalKey(
       optionalRestJsonMember(WebvttHlsSourceSettings),
     ),
   }).annotate({ identifier: "CaptionSourceSettings" }),
@@ -11563,63 +11470,53 @@ export const CaptionSourceSettings = /* @__PURE__ */ initializeSchema(() =>
 export type CaptionSourceSettings = typeof CaptionSourceSettings.Type;
 
 export const AutomatedAbrRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    allowedRenditions: Schema_optionalKey(
+  Struct({
+    allowedRenditions: optionalKey(
       optionalRestJsonMember(Schema_Array(AllowedRenditionSize)),
     ),
-    forceIncludeRenditions: Schema_optionalKey(
+    forceIncludeRenditions: optionalKey(
       optionalRestJsonMember(Schema_Array(ForceIncludeRenditionSize)),
     ),
-    minBottomRenditionSize: Schema_optionalKey(
+    minBottomRenditionSize: optionalKey(
       optionalRestJsonMember(MinBottomRenditionSize),
     ),
-    minTopRenditionSize: Schema_optionalKey(
+    minTopRenditionSize: optionalKey(
       optionalRestJsonMember(MinTopRenditionSize),
     ),
-    type: Schema_optionalKey(optionalRestJsonMember(RuleType)),
+    type: optionalKey(optionalRestJsonMember(RuleType)),
   }).annotate({ identifier: "AutomatedAbrRule" }),
 );
 
 export type AutomatedAbrRule = typeof AutomatedAbrRule.Type;
 
 export const CodecMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bitDepth: Schema_optionalKey(
+  Struct({
+    bitDepth: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    chromaSubsampling: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    codedFrameRate: Schema_optionalKey(optionalRestJsonMember(FrameRate)),
-    colorPrimaries: Schema_optionalKey(optionalRestJsonMember(ColorPrimaries)),
-    contentLightLevel: Schema_optionalKey(
-      optionalRestJsonMember(ContentLightLevel),
-    ),
-    displayAspectRatio: Schema_optionalKey(optionalRestJsonMember(AspectRatio)),
-    dolbyVision: Schema_optionalKey(
-      optionalRestJsonMember(DolbyVisionMetadata),
-    ),
-    fieldOrder: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    hdr10PlusPresence: Schema_optionalKey(
-      optionalRestJsonMember(Hdr10PlusPresence),
-    ),
-    height: Schema_optionalKey(
+    chromaSubsampling: optionalKey(optionalRestJsonMember(Schema_String)),
+    codedFrameRate: optionalKey(optionalRestJsonMember(FrameRate)),
+    colorPrimaries: optionalKey(optionalRestJsonMember(ColorPrimaries)),
+    contentLightLevel: optionalKey(optionalRestJsonMember(ContentLightLevel)),
+    displayAspectRatio: optionalKey(optionalRestJsonMember(AspectRatio)),
+    dolbyVision: optionalKey(optionalRestJsonMember(DolbyVisionMetadata)),
+    fieldOrder: optionalKey(optionalRestJsonMember(Schema_String)),
+    hdr10PlusPresence: optionalKey(optionalRestJsonMember(Hdr10PlusPresence)),
+    height: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    level: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    matrixCoefficients: Schema_optionalKey(
-      optionalRestJsonMember(MatrixCoefficients),
-    ),
-    profile: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    rotation: Schema_optionalKey(
+    level: optionalKey(optionalRestJsonMember(Schema_String)),
+    matrixCoefficients: optionalKey(optionalRestJsonMember(MatrixCoefficients)),
+    profile: optionalKey(optionalRestJsonMember(Schema_String)),
+    rotation: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    sampleAspectRatio: Schema_optionalKey(optionalRestJsonMember(AspectRatio)),
-    scanType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    transferCharacteristics: Schema_optionalKey(
+    sampleAspectRatio: optionalKey(optionalRestJsonMember(AspectRatio)),
+    scanType: optionalKey(optionalRestJsonMember(Schema_String)),
+    transferCharacteristics: optionalKey(
       optionalRestJsonMember(TransferCharacteristics),
     ),
-    width: Schema_optionalKey(
+    width: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "CodecMetadata" }),
@@ -11628,54 +11525,52 @@ export const CodecMetadata = /* @__PURE__ */ initializeSchema(() =>
 export type CodecMetadata = typeof CodecMetadata.Type;
 
 export const S3DestinationSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    accessControl: Schema_optionalKey(
+  Struct({
+    accessControl: optionalKey(
       optionalRestJsonMember(S3DestinationAccessControl),
     ),
-    encryption: Schema_optionalKey(
-      optionalRestJsonMember(S3EncryptionSettings),
-    ),
-    storageClass: Schema_optionalKey(optionalRestJsonMember(S3StorageClass)),
+    encryption: optionalKey(optionalRestJsonMember(S3EncryptionSettings)),
+    storageClass: optionalKey(optionalRestJsonMember(S3StorageClass)),
   }).annotate({ identifier: "S3DestinationSettings" }),
 );
 
 export type S3DestinationSettings = typeof S3DestinationSettings.Type;
 
 export const SpekeKeyProviderCmaf = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    certificateArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_36)),
+  Struct({
+    certificateArn: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_37)),
     ),
-    dashSignaledSystemIds: Schema_optionalKey(
+    dashSignaledSystemIds: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinCodePoints(36),
-            Schema_isMaxCodePoints(36),
-            schemaPattern_37,
+            isMinCodePoints(36),
+            isMaxCodePoints(36),
+            schemaPattern_38,
           ),
         ),
       ),
     ),
-    encryptionContractConfiguration: Schema_optionalKey(
+    encryptionContractConfiguration: optionalKey(
       optionalRestJsonMember(EncryptionContractConfiguration),
     ),
-    hlsSignaledSystemIds: Schema_optionalKey(
+    hlsSignaledSystemIds: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinCodePoints(36),
-            Schema_isMaxCodePoints(36),
-            schemaPattern_37,
+            isMinCodePoints(36),
+            isMaxCodePoints(36),
+            schemaPattern_38,
           ),
         ),
       ),
     ),
-    resourceId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_38)),
-    ),
-    url: Schema_optionalKey(
+    resourceId: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_39)),
+    ),
+    url: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_40)),
     ),
   }).annotate({ identifier: "SpekeKeyProviderCmaf" }),
 );
@@ -11683,21 +11578,21 @@ export const SpekeKeyProviderCmaf = /* @__PURE__ */ initializeSchema(() =>
 export type SpekeKeyProviderCmaf = typeof SpekeKeyProviderCmaf.Type;
 
 export const SpekeKeyProvider = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    certificateArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_36)),
+  Struct({
+    certificateArn: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_37)),
     ),
-    encryptionContractConfiguration: Schema_optionalKey(
+    encryptionContractConfiguration: optionalKey(
       optionalRestJsonMember(EncryptionContractConfiguration),
     ),
-    resourceId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    systemIds: Schema_optionalKey(
+    resourceId: optionalKey(optionalRestJsonMember(Schema_String)),
+    systemIds: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(Schema_String.check(schemaPattern_37)),
+        Schema_Array(Schema_String.check(schemaPattern_38)),
       ),
     ),
-    url: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_39)),
+    url: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_40)),
     ),
   }).annotate({ identifier: "SpekeKeyProvider" }),
 );
@@ -11705,8 +11600,8 @@ export const SpekeKeyProvider = /* @__PURE__ */ initializeSchema(() =>
 export type SpekeKeyProvider = typeof SpekeKeyProvider.Type;
 
 export const CreateQueueResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    queue: Schema_optionalKey(optionalRestJsonMember(Queue)),
+  Struct({
+    queue: optionalKey(optionalRestJsonMember(Queue)),
   }),
 );
 
@@ -11717,13 +11612,13 @@ export const GetQueueResponseContent = CreateQueueResponseContent;
 export type GetQueueResponseContent = typeof GetQueueResponseContent.Type;
 
 export const ListQueuesResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    queues: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Queue))),
-    totalConcurrentJobs: Schema_optionalKey(
+  Struct({
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    queues: optionalKey(optionalRestJsonMember(Schema_Array(Queue))),
+    totalConcurrentJobs: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    unallocatedConcurrentJobs: Schema_optionalKey(
+    unallocatedConcurrentJobs: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }),
@@ -11736,53 +11631,46 @@ export const UpdateQueueResponseContent = CreateQueueResponseContent;
 export type UpdateQueueResponseContent = typeof UpdateQueueResponseContent.Type;
 
 export const AudioDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioChannelTaggingSettings: Schema_optionalKey(
+  Struct({
+    audioChannelTaggingSettings: optionalKey(
       optionalRestJsonMember(AudioChannelTaggingSettings),
     ),
-    audioNormalizationSettings: Schema_optionalKey(
+    audioNormalizationSettings: optionalKey(
       optionalRestJsonMember(AudioNormalizationSettings),
     ),
-    audioPitchCorrectionSettings: Schema_optionalKey(
+    audioPitchCorrectionSettings: optionalKey(
       optionalRestJsonMember(AudioPitchCorrectionSettings),
     ),
-    audioSourceName: Schema_optionalKey(
+    audioSourceName: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
       ),
     ),
-    audioType: Schema_optionalKey(
+    audioType: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(255).annotate({
+          isLessThanOrEqualTo(255).annotate({
             expected: "a value less than or equal to 255",
           }),
         ),
       ),
     ),
-    audioTypeControl: Schema_optionalKey(
-      optionalRestJsonMember(AudioTypeControl),
+    audioTypeControl: optionalKey(optionalRestJsonMember(AudioTypeControl)),
+    codecSettings: optionalKey(optionalRestJsonMember(AudioCodecSettings)),
+    customLanguageCode: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_17)),
     ),
-    codecSettings: Schema_optionalKey(
-      optionalRestJsonMember(AudioCodecSettings),
-    ),
-    customLanguageCode: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_16)),
-    ),
-    languageCode: Schema_optionalKey(optionalRestJsonMember(LanguageCode)),
-    languageCodeControl: Schema_optionalKey(
+    languageCode: optionalKey(optionalRestJsonMember(LanguageCode)),
+    languageCodeControl: optionalKey(
       optionalRestJsonMember(AudioLanguageCodeControl),
     ),
-    remixSettings: Schema_optionalKey(optionalRestJsonMember(RemixSettings)),
-    streamName: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_17)),
+    remixSettings: optionalKey(optionalRestJsonMember(RemixSettings)),
+    streamName: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_18)),
     ),
   }).annotate({ identifier: "AudioDescription" }),
 );
@@ -11790,99 +11678,99 @@ export const AudioDescription = /* @__PURE__ */ initializeSchema(() =>
 export type AudioDescription = typeof AudioDescription.Type;
 
 export const AudioSelector = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioDurationCorrection: Schema_optionalKey(
+  Struct({
+    audioDurationCorrection: optionalKey(
       optionalRestJsonMember(AudioDurationCorrection),
     ),
-    customLanguageCode: Schema_optionalKey(
+    customLanguageCode: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(3),
-          Schema_isMaxCodePoints(3),
-          schemaPattern_29,
+          isMinCodePoints(3),
+          isMaxCodePoints(3),
+          schemaPattern_30,
         ),
       ),
     ),
-    defaultSelection: Schema_optionalKey(
+    defaultSelection: optionalKey(
       optionalRestJsonMember(AudioDefaultSelection),
     ),
-    externalAudioFileInput: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_4)),
+    externalAudioFileInput: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_5)),
     ),
-    hlsRenditionGroupSettings: Schema_optionalKey(
+    hlsRenditionGroupSettings: optionalKey(
       optionalRestJsonMember(HlsRenditionGroupSettings),
     ),
-    languageCode: Schema_optionalKey(optionalRestJsonMember(LanguageCode)),
-    offset: Schema_optionalKey(
+    languageCode: optionalKey(optionalRestJsonMember(LanguageCode)),
+    offset: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-2147483648).annotate({
+          isGreaterThanOrEqualTo(-2147483648).annotate({
             expected: "a value greater than or equal to -2147483648",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    pids: Schema_optionalKey(
+    pids: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(2147483647).annotate({
+            isLessThanOrEqualTo(2147483647).annotate({
               expected: "a value less than or equal to 2147483647",
             }),
           ),
         ),
       ),
     ),
-    programSelection: Schema_optionalKey(
+    programSelection: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(8).annotate({
+          isLessThanOrEqualTo(8).annotate({
             expected: "a value less than or equal to 8",
           }),
         ),
       ),
     ),
-    remixSettings: Schema_optionalKey(optionalRestJsonMember(RemixSettings)),
-    selectorType: Schema_optionalKey(optionalRestJsonMember(AudioSelectorType)),
-    smpte337Passthrough: Schema_optionalKey(
+    remixSettings: optionalKey(optionalRestJsonMember(RemixSettings)),
+    selectorType: optionalKey(optionalRestJsonMember(AudioSelectorType)),
+    smpte337Passthrough: optionalKey(
       optionalRestJsonMember(AudioSmpte337Passthrough),
     ),
-    streams: Schema_optionalKey(
+    streams: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(2147483647).annotate({
+            isLessThanOrEqualTo(2147483647).annotate({
               expected: "a value less than or equal to 2147483647",
             }),
           ),
         ),
       ),
     ),
-    tracks: Schema_optionalKey(
+    tracks: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(2147483647).annotate({
+            isLessThanOrEqualTo(2147483647).annotate({
               expected: "a value less than or equal to 2147483647",
             }),
           ),
@@ -11895,209 +11783,199 @@ export const AudioSelector = /* @__PURE__ */ initializeSchema(() =>
 export type AudioSelector = typeof AudioSelector.Type;
 
 export const CaptionDescriptionPreset = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    customLanguageCode: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_18)),
+  Struct({
+    customLanguageCode: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_19)),
     ),
-    destinationSettings: Schema_optionalKey(
+    destinationSettings: optionalKey(
       optionalRestJsonMember(CaptionDestinationSettings),
     ),
-    languageCode: Schema_optionalKey(optionalRestJsonMember(LanguageCode)),
-    languageDescription: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    languageCode: optionalKey(optionalRestJsonMember(LanguageCode)),
+    languageDescription: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "CaptionDescriptionPreset" }),
 );
 
 export type CaptionDescriptionPreset = typeof CaptionDescriptionPreset.Type;
 
 export const CaptionDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    captionSelectorName: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMinLength(1))),
+  Struct({
+    audioSourceNames: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String.check(isMinLength(1)))),
     ),
-    customLanguageCode: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_18)),
+    captionSelectorName: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMinLength(1))),
     ),
-    destinationSettings: Schema_optionalKey(
+    customLanguageCode: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_19)),
+    ),
+    destinationSettings: optionalKey(
       optionalRestJsonMember(CaptionDestinationSettings),
     ),
-    languageCode: Schema_optionalKey(optionalRestJsonMember(LanguageCode)),
-    languageDescription: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    languageCode: optionalKey(optionalRestJsonMember(LanguageCode)),
+    languageDescription: optionalKey(optionalRestJsonMember(Schema_String)),
+    source: optionalKey(optionalRestJsonMember(CaptionSource)),
   }).annotate({ identifier: "CaptionDescription" }),
 );
 
 export type CaptionDescription = typeof CaptionDescription.Type;
 
 export const ContainerSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cmfcSettings: Schema_optionalKey(optionalRestJsonMember(CmfcSettings)),
-    container: Schema_optionalKey(optionalRestJsonMember(ContainerType)),
-    f4vSettings: Schema_optionalKey(optionalRestJsonMember(F4vSettings)),
-    m2tsSettings: Schema_optionalKey(optionalRestJsonMember(M2tsSettings)),
-    m3u8Settings: Schema_optionalKey(optionalRestJsonMember(M3u8Settings)),
-    movSettings: Schema_optionalKey(optionalRestJsonMember(MovSettings)),
-    mp4Settings: Schema_optionalKey(optionalRestJsonMember(Mp4Settings)),
-    mpdSettings: Schema_optionalKey(optionalRestJsonMember(MpdSettings)),
-    mxfSettings: Schema_optionalKey(optionalRestJsonMember(MxfSettings)),
+  Struct({
+    cmfcSettings: optionalKey(optionalRestJsonMember(CmfcSettings)),
+    container: optionalKey(optionalRestJsonMember(ContainerType)),
+    f4vSettings: optionalKey(optionalRestJsonMember(F4vSettings)),
+    m2tsSettings: optionalKey(optionalRestJsonMember(M2tsSettings)),
+    m3u8Settings: optionalKey(optionalRestJsonMember(M3u8Settings)),
+    movSettings: optionalKey(optionalRestJsonMember(MovSettings)),
+    mp4Settings: optionalKey(optionalRestJsonMember(Mp4Settings)),
+    mpdSettings: optionalKey(optionalRestJsonMember(MpdSettings)),
+    mxfSettings: optionalKey(optionalRestJsonMember(MxfSettings)),
   }).annotate({ identifier: "ContainerSettings" }),
 );
 
 export type ContainerSettings = typeof ContainerSettings.Type;
 
 export const VideoCodecSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    av1Settings: Schema_optionalKey(optionalRestJsonMember(Av1Settings)),
-    avcIntraSettings: Schema_optionalKey(
-      optionalRestJsonMember(AvcIntraSettings),
-    ),
-    codec: Schema_optionalKey(optionalRestJsonMember(VideoCodec)),
-    frameCaptureSettings: Schema_optionalKey(
+  Struct({
+    av1Settings: optionalKey(optionalRestJsonMember(Av1Settings)),
+    avcIntraSettings: optionalKey(optionalRestJsonMember(AvcIntraSettings)),
+    codec: optionalKey(optionalRestJsonMember(VideoCodec)),
+    frameCaptureSettings: optionalKey(
       optionalRestJsonMember(FrameCaptureSettings),
     ),
-    gifSettings: Schema_optionalKey(optionalRestJsonMember(GifSettings)),
-    h264Settings: Schema_optionalKey(optionalRestJsonMember(H264Settings)),
-    h265Settings: Schema_optionalKey(optionalRestJsonMember(H265Settings)),
-    mpeg2Settings: Schema_optionalKey(optionalRestJsonMember(Mpeg2Settings)),
-    passthroughSettings: Schema_optionalKey(
+    gifSettings: optionalKey(optionalRestJsonMember(GifSettings)),
+    h264Settings: optionalKey(optionalRestJsonMember(H264Settings)),
+    h265Settings: optionalKey(optionalRestJsonMember(H265Settings)),
+    mpeg2Settings: optionalKey(optionalRestJsonMember(Mpeg2Settings)),
+    passthroughSettings: optionalKey(
       optionalRestJsonMember(PassthroughSettings),
     ),
-    proresSettings: Schema_optionalKey(optionalRestJsonMember(ProresSettings)),
-    uncompressedSettings: Schema_optionalKey(
+    proresSettings: optionalKey(optionalRestJsonMember(ProresSettings)),
+    uncompressedSettings: optionalKey(
       optionalRestJsonMember(UncompressedSettings),
     ),
-    vc3Settings: Schema_optionalKey(optionalRestJsonMember(Vc3Settings)),
-    vp8Settings: Schema_optionalKey(optionalRestJsonMember(Vp8Settings)),
-    vp9Settings: Schema_optionalKey(optionalRestJsonMember(Vp9Settings)),
-    xavcSettings: Schema_optionalKey(optionalRestJsonMember(XavcSettings)),
+    vc3Settings: optionalKey(optionalRestJsonMember(Vc3Settings)),
+    vp8Settings: optionalKey(optionalRestJsonMember(Vp8Settings)),
+    vp9Settings: optionalKey(optionalRestJsonMember(Vp9Settings)),
+    xavcSettings: optionalKey(optionalRestJsonMember(XavcSettings)),
   }).annotate({ identifier: "VideoCodecSettings" }),
 );
 
 export type VideoCodecSettings = typeof VideoCodecSettings.Type;
 
 export const VideoPreprocessor = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    colorCorrector: Schema_optionalKey(optionalRestJsonMember(ColorCorrector)),
-    deinterlacer: Schema_optionalKey(optionalRestJsonMember(Deinterlacer)),
-    dolbyVision: Schema_optionalKey(optionalRestJsonMember(DolbyVision)),
-    durationControl: Schema_optionalKey(
-      optionalRestJsonMember(DurationControl),
-    ),
-    hdr10Plus: Schema_optionalKey(optionalRestJsonMember(Hdr10Plus)),
-    imageInserter: Schema_optionalKey(optionalRestJsonMember(ImageInserter)),
-    noiseReducer: Schema_optionalKey(optionalRestJsonMember(NoiseReducer)),
-    partnerWatermarking: Schema_optionalKey(
+  Struct({
+    colorCorrector: optionalKey(optionalRestJsonMember(ColorCorrector)),
+    deinterlacer: optionalKey(optionalRestJsonMember(Deinterlacer)),
+    dolbyVision: optionalKey(optionalRestJsonMember(DolbyVision)),
+    durationControl: optionalKey(optionalRestJsonMember(DurationControl)),
+    hdr10Plus: optionalKey(optionalRestJsonMember(Hdr10Plus)),
+    imageInserter: optionalKey(optionalRestJsonMember(ImageInserter)),
+    noiseReducer: optionalKey(optionalRestJsonMember(NoiseReducer)),
+    partnerWatermarking: optionalKey(
       optionalRestJsonMember(PartnerWatermarking),
     ),
-    timecodeBurnin: Schema_optionalKey(optionalRestJsonMember(TimecodeBurnin)),
+    timecodeBurnin: optionalKey(optionalRestJsonMember(TimecodeBurnin)),
   }).annotate({ identifier: "VideoPreprocessor" }),
 );
 
 export type VideoPreprocessor = typeof VideoPreprocessor.Type;
 
 export const CaptionSelector = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    customLanguageCode: Schema_optionalKey(
+  Struct({
+    customLanguageCode: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(3),
-          Schema_isMaxCodePoints(3),
-          schemaPattern_29,
+          isMinCodePoints(3),
+          isMaxCodePoints(3),
+          schemaPattern_30,
         ),
       ),
     ),
-    languageCode: Schema_optionalKey(optionalRestJsonMember(LanguageCode)),
-    sourceSettings: Schema_optionalKey(
-      optionalRestJsonMember(CaptionSourceSettings),
-    ),
+    languageCode: optionalKey(optionalRestJsonMember(LanguageCode)),
+    sourceSettings: optionalKey(optionalRestJsonMember(CaptionSourceSettings)),
   }).annotate({ identifier: "CaptionSelector" }),
 );
 
 export type CaptionSelector = typeof CaptionSelector.Type;
 
 export const AutomatedAbrSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maxAbrBitrate: Schema_optionalKey(
+  Struct({
+    maxAbrBitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(100000).annotate({
+          isGreaterThanOrEqualTo(100000).annotate({
             expected: "a value greater than or equal to 100000",
           }),
-          Schema_isLessThanOrEqualTo(100000000).annotate({
+          isLessThanOrEqualTo(100000000).annotate({
             expected: "a value less than or equal to 100000000",
           }),
         ),
       ),
     ),
-    maxQualityLevel: Schema_optionalKey(
+    maxQualityLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    maxRenditions: Schema_optionalKey(
+    maxRenditions: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(3).annotate({
+          isGreaterThanOrEqualTo(3).annotate({
             expected: "a value greater than or equal to 3",
           }),
-          Schema_isLessThanOrEqualTo(15).annotate({
+          isLessThanOrEqualTo(15).annotate({
             expected: "a value less than or equal to 15",
           }),
         ),
       ),
     ),
-    minAbrBitrate: Schema_optionalKey(
+    minAbrBitrate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(100000).annotate({
+          isGreaterThanOrEqualTo(100000).annotate({
             expected: "a value greater than or equal to 100000",
           }),
-          Schema_isLessThanOrEqualTo(100000000).annotate({
+          isLessThanOrEqualTo(100000000).annotate({
             expected: "a value less than or equal to 100000000",
           }),
         ),
       ),
     ),
-    rules: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(AutomatedAbrRule)),
-    ),
+    rules: optionalKey(optionalRestJsonMember(Schema_Array(AutomatedAbrRule))),
   }).annotate({ identifier: "AutomatedAbrSettings" }),
 );
 
 export type AutomatedAbrSettings = typeof AutomatedAbrSettings.Type;
 
 export const VideoProperties = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bitDepth: Schema_optionalKey(
+  Struct({
+    bitDepth: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    bitRate: Schema_optionalKey(
+    bitRate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    codecMetadata: Schema_optionalKey(optionalRestJsonMember(CodecMetadata)),
-    colorPrimaries: Schema_optionalKey(optionalRestJsonMember(ColorPrimaries)),
-    displayAspectRatio: Schema_optionalKey(optionalRestJsonMember(AspectRatio)),
-    frameRate: Schema_optionalKey(optionalRestJsonMember(FrameRate)),
-    hdrMetadata: Schema_optionalKey(optionalRestJsonMember(HdrMetadata)),
-    height: Schema_optionalKey(
+    codecMetadata: optionalKey(optionalRestJsonMember(CodecMetadata)),
+    colorPrimaries: optionalKey(optionalRestJsonMember(ColorPrimaries)),
+    displayAspectRatio: optionalKey(optionalRestJsonMember(AspectRatio)),
+    frameRate: optionalKey(optionalRestJsonMember(FrameRate)),
+    hdrMetadata: optionalKey(optionalRestJsonMember(HdrMetadata)),
+    height: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    matrixCoefficients: Schema_optionalKey(
-      optionalRestJsonMember(MatrixCoefficients),
-    ),
-    rotation: Schema_optionalKey(
+    matrixCoefficients: optionalKey(optionalRestJsonMember(MatrixCoefficients)),
+    rotation: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    sampleAspectRatio: Schema_optionalKey(optionalRestJsonMember(AspectRatio)),
-    transferCharacteristics: Schema_optionalKey(
+    sampleAspectRatio: optionalKey(optionalRestJsonMember(AspectRatio)),
+    transferCharacteristics: optionalKey(
       optionalRestJsonMember(TransferCharacteristics),
     ),
-    width: Schema_optionalKey(
+    width: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "VideoProperties" }),
@@ -12106,107 +11984,87 @@ export const VideoProperties = /* @__PURE__ */ initializeSchema(() =>
 export type VideoProperties = typeof VideoProperties.Type;
 
 export const DestinationSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    s3Settings: Schema_optionalKey(
-      optionalRestJsonMember(S3DestinationSettings),
-    ),
+  Struct({
+    s3Settings: optionalKey(optionalRestJsonMember(S3DestinationSettings)),
   }).annotate({ identifier: "DestinationSettings" }),
 );
 
 export type DestinationSettings = typeof DestinationSettings.Type;
 
 export const CmafEncryptionSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    clearLeadSegments: Schema_optionalKey(
+  Struct({
+    clearLeadSegments: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(9999).annotate({
+          isLessThanOrEqualTo(9999).annotate({
             expected: "a value less than or equal to 9999",
           }),
         ),
       ),
     ),
-    constantInitializationVector: Schema_optionalKey(
+    constantInitializationVector: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(32),
-          Schema_isMaxCodePoints(32),
-          schemaPattern_34,
+          isMinCodePoints(32),
+          isMaxCodePoints(32),
+          schemaPattern_35,
         ),
       ),
     ),
-    encryptionMethod: Schema_optionalKey(
-      optionalRestJsonMember(CmafEncryptionType),
-    ),
-    initializationVectorInManifest: Schema_optionalKey(
+    encryptionMethod: optionalKey(optionalRestJsonMember(CmafEncryptionType)),
+    initializationVectorInManifest: optionalKey(
       optionalRestJsonMember(CmafInitializationVectorInManifest),
     ),
-    spekeKeyProvider: Schema_optionalKey(
-      optionalRestJsonMember(SpekeKeyProviderCmaf),
-    ),
-    staticKeyProvider: Schema_optionalKey(
-      optionalRestJsonMember(StaticKeyProvider),
-    ),
-    type: Schema_optionalKey(optionalRestJsonMember(CmafKeyProviderType)),
+    spekeKeyProvider: optionalKey(optionalRestJsonMember(SpekeKeyProviderCmaf)),
+    staticKeyProvider: optionalKey(optionalRestJsonMember(StaticKeyProvider)),
+    type: optionalKey(optionalRestJsonMember(CmafKeyProviderType)),
   }).annotate({ identifier: "CmafEncryptionSettings" }),
 );
 
 export type CmafEncryptionSettings = typeof CmafEncryptionSettings.Type;
 
 export const DashIsoEncryptionSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    playbackDeviceCompatibility: Schema_optionalKey(
+  Struct({
+    playbackDeviceCompatibility: optionalKey(
       optionalRestJsonMember(DashIsoPlaybackDeviceCompatibility),
     ),
-    spekeKeyProvider: Schema_optionalKey(
-      optionalRestJsonMember(SpekeKeyProvider),
-    ),
+    spekeKeyProvider: optionalKey(optionalRestJsonMember(SpekeKeyProvider)),
   }).annotate({ identifier: "DashIsoEncryptionSettings" }),
 );
 
 export type DashIsoEncryptionSettings = typeof DashIsoEncryptionSettings.Type;
 
 export const HlsEncryptionSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    constantInitializationVector: Schema_optionalKey(
+  Struct({
+    constantInitializationVector: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(32),
-          Schema_isMaxCodePoints(32),
-          schemaPattern_34,
+          isMinCodePoints(32),
+          isMaxCodePoints(32),
+          schemaPattern_35,
         ),
       ),
     ),
-    encryptionMethod: Schema_optionalKey(
-      optionalRestJsonMember(HlsEncryptionType),
-    ),
-    initializationVectorInManifest: Schema_optionalKey(
+    encryptionMethod: optionalKey(optionalRestJsonMember(HlsEncryptionType)),
+    initializationVectorInManifest: optionalKey(
       optionalRestJsonMember(HlsInitializationVectorInManifest),
     ),
-    offlineEncrypted: Schema_optionalKey(
-      optionalRestJsonMember(HlsOfflineEncrypted),
-    ),
-    spekeKeyProvider: Schema_optionalKey(
-      optionalRestJsonMember(SpekeKeyProvider),
-    ),
-    staticKeyProvider: Schema_optionalKey(
-      optionalRestJsonMember(StaticKeyProvider),
-    ),
-    type: Schema_optionalKey(optionalRestJsonMember(HlsKeyProviderType)),
+    offlineEncrypted: optionalKey(optionalRestJsonMember(HlsOfflineEncrypted)),
+    spekeKeyProvider: optionalKey(optionalRestJsonMember(SpekeKeyProvider)),
+    staticKeyProvider: optionalKey(optionalRestJsonMember(StaticKeyProvider)),
+    type: optionalKey(optionalRestJsonMember(HlsKeyProviderType)),
   }).annotate({ identifier: "HlsEncryptionSettings" }),
 );
 
 export type HlsEncryptionSettings = typeof HlsEncryptionSettings.Type;
 
 export const MsSmoothEncryptionSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    spekeKeyProvider: Schema_optionalKey(
-      optionalRestJsonMember(SpekeKeyProvider),
-    ),
+  Struct({
+    spekeKeyProvider: optionalKey(optionalRestJsonMember(SpekeKeyProvider)),
   }).annotate({ identifier: "MsSmoothEncryptionSettings" }),
 );
 
@@ -12214,7 +12072,7 @@ export type MsSmoothEncryptionSettings = typeof MsSmoothEncryptionSettings.Type;
 
 export const __mapOfAudioSelector = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, AudioSelector).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "__mapOfAudioSelector",
       expected: "an object with property names matching the schema",
     }),
@@ -12224,79 +12082,72 @@ export const __mapOfAudioSelector = /* @__PURE__ */ initializeSchema(() =>
 export type __mapOfAudioSelector = typeof __mapOfAudioSelector.Type;
 
 export const VideoDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    afdSignaling: Schema_optionalKey(optionalRestJsonMember(AfdSignaling)),
-    antiAlias: Schema_optionalKey(optionalRestJsonMember(AntiAlias)),
-    chromaPositionMode: Schema_optionalKey(
-      optionalRestJsonMember(ChromaPositionMode),
+  Struct({
+    afdSignaling: optionalKey(optionalRestJsonMember(AfdSignaling)),
+    antiAlias: optionalKey(optionalRestJsonMember(AntiAlias)),
+    chromaPositionMode: optionalKey(optionalRestJsonMember(ChromaPositionMode)),
+    codecSettings: optionalKey(optionalRestJsonMember(VideoCodecSettings)),
+    colorMetadata: optionalKey(optionalRestJsonMember(ColorMetadata)),
+    crop: optionalKey(optionalRestJsonMember(Rectangle)),
+    dropFrameTimecode: optionalKey(optionalRestJsonMember(DropFrameTimecode)),
+    dynamicMultiviewSettings: optionalKey(
+      optionalRestJsonMember(DynamicMultiviewSettings),
     ),
-    codecSettings: Schema_optionalKey(
-      optionalRestJsonMember(VideoCodecSettings),
-    ),
-    colorMetadata: Schema_optionalKey(optionalRestJsonMember(ColorMetadata)),
-    crop: Schema_optionalKey(optionalRestJsonMember(Rectangle)),
-    dropFrameTimecode: Schema_optionalKey(
-      optionalRestJsonMember(DropFrameTimecode),
-    ),
-    fixedAfd: Schema_optionalKey(
+    fixedAfd: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(15).annotate({
+          isLessThanOrEqualTo(15).annotate({
             expected: "a value less than or equal to 15",
           }),
         ),
       ),
     ),
-    height: Schema_optionalKey(
+    height: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8192).annotate({
+          isLessThanOrEqualTo(8192).annotate({
             expected: "a value less than or equal to 8192",
           }),
         ),
       ),
     ),
-    position: Schema_optionalKey(optionalRestJsonMember(Rectangle)),
-    respondToAfd: Schema_optionalKey(optionalRestJsonMember(RespondToAfd)),
-    scalingBehavior: Schema_optionalKey(
-      optionalRestJsonMember(ScalingBehavior),
-    ),
-    sharpness: Schema_optionalKey(
+    position: optionalKey(optionalRestJsonMember(Rectangle)),
+    respondToAfd: optionalKey(optionalRestJsonMember(RespondToAfd)),
+    scalingBehavior: optionalKey(optionalRestJsonMember(ScalingBehavior)),
+    sharpness: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    timecodeInsertion: Schema_optionalKey(
+    timecodeInsertion: optionalKey(
       optionalRestJsonMember(VideoTimecodeInsertion),
     ),
-    timecodeTrack: Schema_optionalKey(optionalRestJsonMember(TimecodeTrack)),
-    videoPreprocessors: Schema_optionalKey(
-      optionalRestJsonMember(VideoPreprocessor),
-    ),
-    width: Schema_optionalKey(
+    timecodeTrack: optionalKey(optionalRestJsonMember(TimecodeTrack)),
+    videoPreprocessors: optionalKey(optionalRestJsonMember(VideoPreprocessor)),
+    width: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(8192).annotate({
+          isLessThanOrEqualTo(8192).annotate({
             expected: "a value less than or equal to 8192",
           }),
         ),
@@ -12309,7 +12160,7 @@ export type VideoDescription = typeof VideoDescription.Type;
 
 export const __mapOfCaptionSelector = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, CaptionSelector).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "__mapOfCaptionSelector",
       expected: "an object with property names matching the schema",
     }),
@@ -12319,45 +12170,39 @@ export const __mapOfCaptionSelector = /* @__PURE__ */ initializeSchema(() =>
 export type __mapOfCaptionSelector = typeof __mapOfCaptionSelector.Type;
 
 export const AutomatedEncodingSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    abrSettings: Schema_optionalKey(
-      optionalRestJsonMember(AutomatedAbrSettings),
-    ),
+  Struct({
+    abrSettings: optionalKey(optionalRestJsonMember(AutomatedAbrSettings)),
   }).annotate({ identifier: "AutomatedEncodingSettings" }),
 );
 
 export type AutomatedEncodingSettings = typeof AutomatedEncodingSettings.Type;
 
 export const Track = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioProperties: Schema_optionalKey(
-      optionalRestJsonMember(AudioProperties),
-    ),
-    codec: Schema_optionalKey(optionalRestJsonMember(Codec)),
-    dataProperties: Schema_optionalKey(optionalRestJsonMember(DataProperties)),
-    duration: Schema_optionalKey(
+  Struct({
+    audioProperties: optionalKey(optionalRestJsonMember(AudioProperties)),
+    codec: optionalKey(optionalRestJsonMember(Codec)),
+    dataProperties: optionalKey(optionalRestJsonMember(DataProperties)),
+    duration: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    index: Schema_optionalKey(
+    index: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    trackType: Schema_optionalKey(optionalRestJsonMember(TrackType)),
-    videoProperties: Schema_optionalKey(
-      optionalRestJsonMember(VideoProperties),
-    ),
+    trackType: optionalKey(optionalRestJsonMember(TrackType)),
+    videoProperties: optionalKey(optionalRestJsonMember(VideoProperties)),
   }).annotate({ identifier: "Track" }),
 );
 
 export type Track = typeof Track.Type;
 
 export const FileGroupSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    destination: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
+  Struct({
+    destination: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_11)),
     ),
-    destinationSettings: Schema_optionalKey(
+    destinationSettings: optionalKey(
       optionalRestJsonMember(DestinationSettings),
     ),
   }).annotate({ identifier: "FileGroupSettings" }),
@@ -12366,123 +12211,115 @@ export const FileGroupSettings = /* @__PURE__ */ initializeSchema(() =>
 export type FileGroupSettings = typeof FileGroupSettings.Type;
 
 export const CmafGroupSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    additionalManifests: Schema_optionalKey(
+  Struct({
+    additionalManifests: optionalKey(
       optionalRestJsonMember(Schema_Array(CmafAdditionalManifest)),
     ),
-    baseUrl: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    clientCache: Schema_optionalKey(optionalRestJsonMember(CmafClientCache)),
-    codecSpecification: Schema_optionalKey(
+    baseUrl: optionalKey(optionalRestJsonMember(Schema_String)),
+    clientCache: optionalKey(optionalRestJsonMember(CmafClientCache)),
+    codecSpecification: optionalKey(
       optionalRestJsonMember(CmafCodecSpecification),
     ),
-    dashAdaptationSetGrouping: Schema_optionalKey(
+    dashAdaptationSetGrouping: optionalKey(
       optionalRestJsonMember(Schema_Array(DashAdaptationSetGrouping)),
     ),
-    dashIFrameTrickPlayNameModifier: Schema_optionalKey(
+    dashIFrameTrickPlayNameModifier: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
-    dashManifestStyle: Schema_optionalKey(
-      optionalRestJsonMember(DashManifestStyle),
+    dashManifestStyle: optionalKey(optionalRestJsonMember(DashManifestStyle)),
+    destination: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_11)),
     ),
-    destination: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
-    ),
-    destinationSettings: Schema_optionalKey(
+    destinationSettings: optionalKey(
       optionalRestJsonMember(DestinationSettings),
     ),
-    encryption: Schema_optionalKey(
-      optionalRestJsonMember(CmafEncryptionSettings),
-    ),
-    fragmentLength: Schema_optionalKey(
+    encryption: optionalKey(optionalRestJsonMember(CmafEncryptionSettings)),
+    fragmentLength: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    imageBasedTrickPlay: Schema_optionalKey(
+    imageBasedTrickPlay: optionalKey(
       optionalRestJsonMember(CmafImageBasedTrickPlay),
     ),
-    imageBasedTrickPlaySettings: Schema_optionalKey(
+    imageBasedTrickPlaySettings: optionalKey(
       optionalRestJsonMember(CmafImageBasedTrickPlaySettings),
     ),
-    imageBasedTrickPlayVariants: Schema_optionalKey(
+    imageBasedTrickPlayVariants: optionalKey(
       optionalRestJsonMember(Schema_Array(CmafImageBasedTrickPlayVariant)),
     ),
-    manifestCompression: Schema_optionalKey(
+    manifestCompression: optionalKey(
       optionalRestJsonMember(CmafManifestCompression),
     ),
-    manifestDurationFormat: Schema_optionalKey(
+    manifestDurationFormat: optionalKey(
       optionalRestJsonMember(CmafManifestDurationFormat),
     ),
-    minBufferTime: Schema_optionalKey(
+    minBufferTime: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    minFinalSegmentLength: Schema_optionalKey(
+    minFinalSegmentLength: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    mpdManifestBandwidthType: Schema_optionalKey(
+    mpdManifestBandwidthType: optionalKey(
       optionalRestJsonMember(CmafMpdManifestBandwidthType),
     ),
-    mpdProfile: Schema_optionalKey(optionalRestJsonMember(CmafMpdProfile)),
-    ptsOffsetHandlingForBFrames: Schema_optionalKey(
+    mpdProfile: optionalKey(optionalRestJsonMember(CmafMpdProfile)),
+    ptsOffsetHandlingForBFrames: optionalKey(
       optionalRestJsonMember(CmafPtsOffsetHandlingForBFrames),
     ),
-    segmentControl: Schema_optionalKey(
-      optionalRestJsonMember(CmafSegmentControl),
-    ),
-    segmentLength: Schema_optionalKey(
+    segmentControl: optionalKey(optionalRestJsonMember(CmafSegmentControl)),
+    segmentLength: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    segmentLengthControl: Schema_optionalKey(
+    segmentLengthControl: optionalKey(
       optionalRestJsonMember(CmafSegmentLengthControl),
     ),
-    streamInfResolution: Schema_optionalKey(
+    streamInfResolution: optionalKey(
       optionalRestJsonMember(CmafStreamInfResolution),
     ),
-    targetDurationCompatibilityMode: Schema_optionalKey(
+    targetDurationCompatibilityMode: optionalKey(
       optionalRestJsonMember(CmafTargetDurationCompatibilityMode),
     ),
-    videoCompositionOffsets: Schema_optionalKey(
+    videoCompositionOffsets: optionalKey(
       optionalRestJsonMember(CmafVideoCompositionOffsets),
     ),
-    writeDashManifest: Schema_optionalKey(
+    writeDashManifest: optionalKey(
       optionalRestJsonMember(CmafWriteDASHManifest),
     ),
-    writeHlsManifest: Schema_optionalKey(
-      optionalRestJsonMember(CmafWriteHLSManifest),
-    ),
-    writeSegmentTimelineInRepresentation: Schema_optionalKey(
+    writeHlsManifest: optionalKey(optionalRestJsonMember(CmafWriteHLSManifest)),
+    writeSegmentTimelineInRepresentation: optionalKey(
       optionalRestJsonMember(CmafWriteSegmentTimelineInRepresentation),
     ),
   }).annotate({ identifier: "CmafGroupSettings" }),
@@ -12491,107 +12328,101 @@ export const CmafGroupSettings = /* @__PURE__ */ initializeSchema(() =>
 export type CmafGroupSettings = typeof CmafGroupSettings.Type;
 
 export const DashIsoGroupSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    additionalManifests: Schema_optionalKey(
+  Struct({
+    additionalManifests: optionalKey(
       optionalRestJsonMember(Schema_Array(DashAdditionalManifest)),
     ),
-    audioChannelConfigSchemeIdUri: Schema_optionalKey(
+    audioChannelConfigSchemeIdUri: optionalKey(
       optionalRestJsonMember(DashIsoGroupAudioChannelConfigSchemeIdUri),
     ),
-    baseUrl: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    dashAdaptationSetGrouping: Schema_optionalKey(
+    baseUrl: optionalKey(optionalRestJsonMember(Schema_String)),
+    dashAdaptationSetGrouping: optionalKey(
       optionalRestJsonMember(Schema_Array(DashAdaptationSetGrouping)),
     ),
-    dashIFrameTrickPlayNameModifier: Schema_optionalKey(
+    dashIFrameTrickPlayNameModifier: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
-    dashManifestStyle: Schema_optionalKey(
-      optionalRestJsonMember(DashManifestStyle),
+    dashManifestStyle: optionalKey(optionalRestJsonMember(DashManifestStyle)),
+    destination: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_11)),
     ),
-    destination: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
-    ),
-    destinationSettings: Schema_optionalKey(
+    destinationSettings: optionalKey(
       optionalRestJsonMember(DestinationSettings),
     ),
-    encryption: Schema_optionalKey(
-      optionalRestJsonMember(DashIsoEncryptionSettings),
-    ),
-    fragmentLength: Schema_optionalKey(
+    encryption: optionalKey(optionalRestJsonMember(DashIsoEncryptionSettings)),
+    fragmentLength: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    hbbtvCompliance: Schema_optionalKey(
+    hbbtvCompliance: optionalKey(
       optionalRestJsonMember(DashIsoHbbtvCompliance),
     ),
-    imageBasedTrickPlay: Schema_optionalKey(
+    imageBasedTrickPlay: optionalKey(
       optionalRestJsonMember(DashIsoImageBasedTrickPlay),
     ),
-    imageBasedTrickPlaySettings: Schema_optionalKey(
+    imageBasedTrickPlaySettings: optionalKey(
       optionalRestJsonMember(DashIsoImageBasedTrickPlaySettings),
     ),
-    imageBasedTrickPlayVariants: Schema_optionalKey(
+    imageBasedTrickPlayVariants: optionalKey(
       optionalRestJsonMember(Schema_Array(DashIsoImageBasedTrickPlayVariant)),
     ),
-    minBufferTime: Schema_optionalKey(
+    minBufferTime: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    minFinalSegmentLength: Schema_optionalKey(
+    minFinalSegmentLength: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    mpdManifestBandwidthType: Schema_optionalKey(
+    mpdManifestBandwidthType: optionalKey(
       optionalRestJsonMember(DashIsoMpdManifestBandwidthType),
     ),
-    mpdProfile: Schema_optionalKey(optionalRestJsonMember(DashIsoMpdProfile)),
-    ptsOffsetHandlingForBFrames: Schema_optionalKey(
+    mpdProfile: optionalKey(optionalRestJsonMember(DashIsoMpdProfile)),
+    ptsOffsetHandlingForBFrames: optionalKey(
       optionalRestJsonMember(DashIsoPtsOffsetHandlingForBFrames),
     ),
-    segmentControl: Schema_optionalKey(
-      optionalRestJsonMember(DashIsoSegmentControl),
-    ),
-    segmentLength: Schema_optionalKey(
+    segmentControl: optionalKey(optionalRestJsonMember(DashIsoSegmentControl)),
+    segmentLength: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    segmentLengthControl: Schema_optionalKey(
+    segmentLengthControl: optionalKey(
       optionalRestJsonMember(DashIsoSegmentLengthControl),
     ),
-    videoCompositionOffsets: Schema_optionalKey(
+    videoCompositionOffsets: optionalKey(
       optionalRestJsonMember(DashIsoVideoCompositionOffsets),
     ),
-    writeSegmentTimelineInRepresentation: Schema_optionalKey(
+    writeSegmentTimelineInRepresentation: optionalKey(
       optionalRestJsonMember(DashIsoWriteSegmentTimelineInRepresentation),
     ),
   }).annotate({ identifier: "DashIsoGroupSettings" }),
@@ -12600,159 +12431,147 @@ export const DashIsoGroupSettings = /* @__PURE__ */ initializeSchema(() =>
 export type DashIsoGroupSettings = typeof DashIsoGroupSettings.Type;
 
 export const HlsGroupSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    adMarkers: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(HlsAdMarkers)),
-    ),
-    additionalManifests: Schema_optionalKey(
+  Struct({
+    adMarkers: optionalKey(optionalRestJsonMember(Schema_Array(HlsAdMarkers))),
+    additionalManifests: optionalKey(
       optionalRestJsonMember(Schema_Array(HlsAdditionalManifest)),
     ),
-    audioOnlyHeader: Schema_optionalKey(
-      optionalRestJsonMember(HlsAudioOnlyHeader),
-    ),
-    baseUrl: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    captionLanguageMappings: Schema_optionalKey(
+    audioOnlyHeader: optionalKey(optionalRestJsonMember(HlsAudioOnlyHeader)),
+    baseUrl: optionalKey(optionalRestJsonMember(Schema_String)),
+    captionLanguageMappings: optionalKey(
       optionalRestJsonMember(Schema_Array(HlsCaptionLanguageMapping)),
     ),
-    captionLanguageSetting: Schema_optionalKey(
+    captionLanguageSetting: optionalKey(
       optionalRestJsonMember(HlsCaptionLanguageSetting),
     ),
-    captionSegmentLengthControl: Schema_optionalKey(
+    captionSegmentLengthControl: optionalKey(
       optionalRestJsonMember(HlsCaptionSegmentLengthControl),
     ),
-    clientCache: Schema_optionalKey(optionalRestJsonMember(HlsClientCache)),
-    codecSpecification: Schema_optionalKey(
+    clientCache: optionalKey(optionalRestJsonMember(HlsClientCache)),
+    codecSpecification: optionalKey(
       optionalRestJsonMember(HlsCodecSpecification),
     ),
-    destination: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
+    destination: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_11)),
     ),
-    destinationSettings: Schema_optionalKey(
+    destinationSettings: optionalKey(
       optionalRestJsonMember(DestinationSettings),
     ),
-    directoryStructure: Schema_optionalKey(
+    directoryStructure: optionalKey(
       optionalRestJsonMember(HlsDirectoryStructure),
     ),
-    encryption: Schema_optionalKey(
-      optionalRestJsonMember(HlsEncryptionSettings),
-    ),
-    imageBasedTrickPlay: Schema_optionalKey(
+    encryption: optionalKey(optionalRestJsonMember(HlsEncryptionSettings)),
+    imageBasedTrickPlay: optionalKey(
       optionalRestJsonMember(HlsImageBasedTrickPlay),
     ),
-    imageBasedTrickPlaySettings: Schema_optionalKey(
+    imageBasedTrickPlaySettings: optionalKey(
       optionalRestJsonMember(HlsImageBasedTrickPlaySettings),
     ),
-    imageBasedTrickPlayVariants: Schema_optionalKey(
+    imageBasedTrickPlayVariants: optionalKey(
       optionalRestJsonMember(Schema_Array(HlsImageBasedTrickPlayVariant)),
     ),
-    manifestCompression: Schema_optionalKey(
+    manifestCompression: optionalKey(
       optionalRestJsonMember(HlsManifestCompression),
     ),
-    manifestDurationFormat: Schema_optionalKey(
+    manifestDurationFormat: optionalKey(
       optionalRestJsonMember(HlsManifestDurationFormat),
     ),
-    minFinalSegmentLength: Schema_optionalKey(
+    minFinalSegmentLength: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    minSegmentLength: Schema_optionalKey(
+    minSegmentLength: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    outputSelection: Schema_optionalKey(
-      optionalRestJsonMember(HlsOutputSelection),
-    ),
-    programDateTime: Schema_optionalKey(
-      optionalRestJsonMember(HlsProgramDateTime),
-    ),
-    programDateTimePeriod: Schema_optionalKey(
+    outputSelection: optionalKey(optionalRestJsonMember(HlsOutputSelection)),
+    programDateTime: optionalKey(optionalRestJsonMember(HlsProgramDateTime)),
+    programDateTimePeriod: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(3600).annotate({
+          isLessThanOrEqualTo(3600).annotate({
             expected: "a value less than or equal to 3600",
           }),
         ),
       ),
     ),
-    progressiveWriteHlsManifest: Schema_optionalKey(
+    progressiveWriteHlsManifest: optionalKey(
       optionalRestJsonMember(HlsProgressiveWriteHlsManifest),
     ),
-    segmentControl: Schema_optionalKey(
-      optionalRestJsonMember(HlsSegmentControl),
-    ),
-    segmentLength: Schema_optionalKey(
+    segmentControl: optionalKey(optionalRestJsonMember(HlsSegmentControl)),
+    segmentLength: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    segmentLengthControl: Schema_optionalKey(
+    segmentLengthControl: optionalKey(
       optionalRestJsonMember(HlsSegmentLengthControl),
     ),
-    segmentsPerSubdirectory: Schema_optionalKey(
+    segmentsPerSubdirectory: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    streamInfResolution: Schema_optionalKey(
+    streamInfResolution: optionalKey(
       optionalRestJsonMember(HlsStreamInfResolution),
     ),
-    targetDurationCompatibilityMode: Schema_optionalKey(
+    targetDurationCompatibilityMode: optionalKey(
       optionalRestJsonMember(HlsTargetDurationCompatibilityMode),
     ),
-    timedMetadataId3Frame: Schema_optionalKey(
+    timedMetadataId3Frame: optionalKey(
       optionalRestJsonMember(HlsTimedMetadataId3Frame),
     ),
-    timedMetadataId3Period: Schema_optionalKey(
+    timedMetadataId3Period: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-2147483648).annotate({
+          isGreaterThanOrEqualTo(-2147483648).annotate({
             expected: "a value greater than or equal to -2147483648",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    timestampDeltaMilliseconds: Schema_optionalKey(
+    timestampDeltaMilliseconds: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-2147483648).annotate({
+          isGreaterThanOrEqualTo(-2147483648).annotate({
             expected: "a value greater than or equal to -2147483648",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
@@ -12764,39 +12583,37 @@ export const HlsGroupSettings = /* @__PURE__ */ initializeSchema(() =>
 export type HlsGroupSettings = typeof HlsGroupSettings.Type;
 
 export const MsSmoothGroupSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    additionalManifests: Schema_optionalKey(
+  Struct({
+    additionalManifests: optionalKey(
       optionalRestJsonMember(Schema_Array(MsSmoothAdditionalManifest)),
     ),
-    audioDeduplication: Schema_optionalKey(
+    audioDeduplication: optionalKey(
       optionalRestJsonMember(MsSmoothAudioDeduplication),
     ),
-    destination: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
+    destination: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_11)),
     ),
-    destinationSettings: Schema_optionalKey(
+    destinationSettings: optionalKey(
       optionalRestJsonMember(DestinationSettings),
     ),
-    encryption: Schema_optionalKey(
-      optionalRestJsonMember(MsSmoothEncryptionSettings),
-    ),
-    fragmentLength: Schema_optionalKey(
+    encryption: optionalKey(optionalRestJsonMember(MsSmoothEncryptionSettings)),
+    fragmentLength: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    fragmentLengthControl: Schema_optionalKey(
+    fragmentLengthControl: optionalKey(
       optionalRestJsonMember(MsSmoothFragmentLengthControl),
     ),
-    manifestEncoding: Schema_optionalKey(
+    manifestEncoding: optionalKey(
       optionalRestJsonMember(MsSmoothManifestEncoding),
     ),
   }).annotate({ identifier: "MsSmoothGroupSettings" }),
@@ -12805,25 +12622,21 @@ export const MsSmoothGroupSettings = /* @__PURE__ */ initializeSchema(() =>
 export type MsSmoothGroupSettings = typeof MsSmoothGroupSettings.Type;
 
 export const VideoOverlayInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioSelectors: Schema_optionalKey(
-      optionalRestJsonMember(__mapOfAudioSelector),
+  Struct({
+    audioSelectors: optionalKey(optionalRestJsonMember(__mapOfAudioSelector)),
+    fileInput: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_5)),
     ),
-    fileInput: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_4)),
-    ),
-    inputClippings: Schema_optionalKey(
+    inputClippings: optionalKey(
       optionalRestJsonMember(Schema_Array(VideoOverlayInputClipping)),
     ),
-    timecodeSource: Schema_optionalKey(
-      optionalRestJsonMember(InputTimecodeSource),
-    ),
-    timecodeStart: Schema_optionalKey(
+    timecodeSource: optionalKey(optionalRestJsonMember(InputTimecodeSource)),
+    timecodeStart: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(11),
-          Schema_isMaxCodePoints(11),
-          schemaPattern_6,
+          isMinCodePoints(11),
+          isMaxCodePoints(11),
+          schemaPattern_7,
         ),
       ),
     ),
@@ -12833,121 +12646,100 @@ export const VideoOverlayInput = /* @__PURE__ */ initializeSchema(() =>
 export type VideoOverlayInput = typeof VideoOverlayInput.Type;
 
 export const PresetSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioDescriptions: Schema_optionalKey(
+  Struct({
+    audioDescriptions: optionalKey(
       optionalRestJsonMember(Schema_Array(AudioDescription)),
     ),
-    captionDescriptions: Schema_optionalKey(
+    captionDescriptions: optionalKey(
       optionalRestJsonMember(Schema_Array(CaptionDescriptionPreset)),
     ),
-    containerSettings: Schema_optionalKey(
-      optionalRestJsonMember(ContainerSettings),
-    ),
-    videoDescription: Schema_optionalKey(
-      optionalRestJsonMember(VideoDescription),
-    ),
+    containerSettings: optionalKey(optionalRestJsonMember(ContainerSettings)),
+    videoDescription: optionalKey(optionalRestJsonMember(VideoDescription)),
   }).annotate({ identifier: "PresetSettings" }),
 );
 
 export type PresetSettings = typeof PresetSettings.Type;
 
 export const Output = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    audioDescriptions: Schema_optionalKey(
+  Struct({
+    audioDescriptions: optionalKey(
       optionalRestJsonMember(Schema_Array(AudioDescription)),
     ),
-    captionDescriptions: Schema_optionalKey(
+    captionDescriptions: optionalKey(
       optionalRestJsonMember(Schema_Array(CaptionDescription)),
     ),
-    containerSettings: Schema_optionalKey(
-      optionalRestJsonMember(ContainerSettings),
-    ),
-    extension: Schema_optionalKey(
+    containerSettings: optionalKey(optionalRestJsonMember(ContainerSettings)),
+    extension: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    nameModifier: Schema_optionalKey(
+    nameModifier: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
-    outputSettings: Schema_optionalKey(optionalRestJsonMember(OutputSettings)),
-    preset: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(Schema_isMinCodePoints(0))),
+    outputSettings: optionalKey(optionalRestJsonMember(OutputSettings)),
+    preset: optionalKey(
+      optionalRestJsonMember(Schema_String.check(isMinCodePoints(0))),
     ),
-    videoDescription: Schema_optionalKey(
-      optionalRestJsonMember(VideoDescription),
-    ),
+    videoDescription: optionalKey(optionalRestJsonMember(VideoDescription)),
   }).annotate({ identifier: "Output" }),
 );
 
 export type Output = typeof Output.Type;
 
 export const Container = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    bitRate: Schema_optionalKey(
+  Struct({
+    bitRate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    duration: Schema_optionalKey(
+    duration: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    format: Schema_optionalKey(optionalRestJsonMember(Format)),
-    startTimecode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    tracks: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Track))),
+    format: optionalKey(optionalRestJsonMember(Format)),
+    startTimecode: optionalKey(optionalRestJsonMember(Schema_String)),
+    tracks: optionalKey(optionalRestJsonMember(Schema_Array(Track))),
   }).annotate({ identifier: "Container" }),
 );
 
 export type Container = typeof Container.Type;
 
 export const OutputGroupSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    cmafGroupSettings: Schema_optionalKey(
-      optionalRestJsonMember(CmafGroupSettings),
-    ),
-    dashIsoGroupSettings: Schema_optionalKey(
+  Struct({
+    cmafGroupSettings: optionalKey(optionalRestJsonMember(CmafGroupSettings)),
+    dashIsoGroupSettings: optionalKey(
       optionalRestJsonMember(DashIsoGroupSettings),
     ),
-    fileGroupSettings: Schema_optionalKey(
-      optionalRestJsonMember(FileGroupSettings),
-    ),
-    hlsGroupSettings: Schema_optionalKey(
-      optionalRestJsonMember(HlsGroupSettings),
-    ),
-    msSmoothGroupSettings: Schema_optionalKey(
+    fileGroupSettings: optionalKey(optionalRestJsonMember(FileGroupSettings)),
+    hlsGroupSettings: optionalKey(optionalRestJsonMember(HlsGroupSettings)),
+    msSmoothGroupSettings: optionalKey(
       optionalRestJsonMember(MsSmoothGroupSettings),
     ),
-    perFrameMetrics: Schema_optionalKey(
+    perFrameMetrics: optionalKey(
       optionalRestJsonMember(Schema_Array(FrameMetricType)),
     ),
-    type: Schema_optionalKey(optionalRestJsonMember(OutputGroupType)),
+    type: optionalKey(optionalRestJsonMember(OutputGroupType)),
   }).annotate({ identifier: "OutputGroupSettings" }),
 );
 
 export type OutputGroupSettings = typeof OutputGroupSettings.Type;
 
 export const VideoOverlay = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    crop: Schema_optionalKey(optionalRestJsonMember(VideoOverlayCrop)),
-    endTimecode: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_14)),
+  Struct({
+    crop: optionalKey(optionalRestJsonMember(VideoOverlayCrop)),
+    endTimecode: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_15)),
     ),
-    initialPosition: Schema_optionalKey(
-      optionalRestJsonMember(VideoOverlayPosition),
+    initialPosition: optionalKey(optionalRestJsonMember(VideoOverlayPosition)),
+    input: optionalKey(optionalRestJsonMember(VideoOverlayInput)),
+    playback: optionalKey(optionalRestJsonMember(VideoOverlayPlayBackMode)),
+    startTimecode: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_15)),
     ),
-    input: Schema_optionalKey(optionalRestJsonMember(VideoOverlayInput)),
-    playback: Schema_optionalKey(
-      optionalRestJsonMember(VideoOverlayPlayBackMode),
-    ),
-    startTimecode: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_14)),
-    ),
-    transitions: Schema_optionalKey(
+    transitions: optionalKey(
       optionalRestJsonMember(Schema_Array(VideoOverlayTransition)),
     ),
   }).annotate({ identifier: "VideoOverlay" }),
@@ -12956,56 +12748,56 @@ export const VideoOverlay = /* @__PURE__ */ initializeSchema(() =>
 export type VideoOverlay = typeof VideoOverlay.Type;
 
 export const CreatePresetRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    category: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    category: optionalKey(optionalRestJsonMember(Schema_String)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
     name: Schema_String,
     settings: PresetSettings,
-    tags: Schema_optionalKey(optionalRestJsonMember(__mapOf__string)),
+    tags: optionalKey(optionalRestJsonMember(__mapOf__string)),
   }),
 );
 
 export type CreatePresetRequest = typeof CreatePresetRequest.Type;
 
 export const UpdatePresetRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    category: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    category: optionalKey(optionalRestJsonMember(Schema_String)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
     Name: Schema_String,
-    settings: Schema_optionalKey(optionalRestJsonMember(PresetSettings)),
+    settings: optionalKey(optionalRestJsonMember(PresetSettings)),
   }),
 );
 
 export type UpdatePresetRequest = typeof UpdatePresetRequest.Type;
 
 export const Preset = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    category: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    createdAt: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    category: optionalKey(optionalRestJsonMember(Schema_String)),
+    createdAt: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    lastUpdated: Schema_optionalKey(
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
+    lastUpdated: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
     name: Schema_String,
     settings: PresetSettings,
-    type: Schema_optionalKey(optionalRestJsonMember(Type)),
+    type: optionalKey(optionalRestJsonMember(Type)),
   }).annotate({ identifier: "Preset" }),
 );
 
 export type Preset = typeof Preset.Type;
 
 export const ProbeResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    container: Schema_optionalKey(optionalRestJsonMember(Container)),
-    metadata: Schema_optionalKey(optionalRestJsonMember(Metadata)),
-    trackMappings: Schema_optionalKey(
+  Struct({
+    container: optionalKey(optionalRestJsonMember(Container)),
+    metadata: optionalKey(optionalRestJsonMember(Metadata)),
+    trackMappings: optionalKey(
       optionalRestJsonMember(Schema_Array(TrackMapping)),
     ),
   }).annotate({ identifier: "ProbeResult" }),
@@ -13014,224 +12806,203 @@ export const ProbeResult = /* @__PURE__ */ initializeSchema(() =>
 export type ProbeResult = typeof ProbeResult.Type;
 
 export const OutputGroup = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    automatedEncodingSettings: Schema_optionalKey(
+  Struct({
+    automatedEncodingSettings: optionalKey(
       optionalRestJsonMember(AutomatedEncodingSettings),
     ),
-    customName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    name: Schema_optionalKey(
+    customName: optionalKey(optionalRestJsonMember(Schema_String)),
+    name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
       ),
     ),
-    outputGroupSettings: Schema_optionalKey(
+    outputGroupSettings: optionalKey(
       optionalRestJsonMember(OutputGroupSettings),
     ),
-    outputs: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Output))),
+    outputs: optionalKey(optionalRestJsonMember(Schema_Array(Output))),
   }).annotate({ identifier: "OutputGroup" }),
 );
 
 export type OutputGroup = typeof OutputGroup.Type;
 
 export const Input = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    advancedInputFilter: Schema_optionalKey(
+  Struct({
+    advancedInputFilter: optionalKey(
       optionalRestJsonMember(AdvancedInputFilter),
     ),
-    advancedInputFilterSettings: Schema_optionalKey(
+    advancedInputFilterSettings: optionalKey(
       optionalRestJsonMember(AdvancedInputFilterSettings),
     ),
-    audioSelectorGroups: Schema_optionalKey(
+    audioSelectorGroups: optionalKey(
       optionalRestJsonMember(__mapOfAudioSelectorGroup),
     ),
-    audioSelectors: Schema_optionalKey(
-      optionalRestJsonMember(__mapOfAudioSelector),
-    ),
-    captionSelectors: Schema_optionalKey(
+    audioSelectors: optionalKey(optionalRestJsonMember(__mapOfAudioSelector)),
+    captionSelectors: optionalKey(
       optionalRestJsonMember(__mapOfCaptionSelector),
     ),
-    crop: Schema_optionalKey(optionalRestJsonMember(Rectangle)),
-    deblockFilter: Schema_optionalKey(
-      optionalRestJsonMember(InputDeblockFilter),
-    ),
-    decryptionSettings: Schema_optionalKey(
+    crop: optionalKey(optionalRestJsonMember(Rectangle)),
+    deblockFilter: optionalKey(optionalRestJsonMember(InputDeblockFilter)),
+    decryptionSettings: optionalKey(
       optionalRestJsonMember(InputDecryptionSettings),
     ),
-    denoiseFilter: Schema_optionalKey(
-      optionalRestJsonMember(InputDenoiseFilter),
-    ),
-    dolbyVisionMetadataXml: Schema_optionalKey(
+    denoiseFilter: optionalKey(optionalRestJsonMember(InputDenoiseFilter)),
+    dolbyVisionMetadataXml: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinCodePoints(14), schemaPattern_3),
+        Schema_String.check(isMinCodePoints(14), schemaPattern_4),
       ),
     ),
-    dynamicAudioSelectors: Schema_optionalKey(
+    dynamicAudioSelectors: optionalKey(
       optionalRestJsonMember(__mapOfDynamicAudioSelector),
     ),
-    fileInput: Schema_optionalKey(
+    fileInput: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
-          schemaPattern_4,
+          isMinCodePoints(0),
+          isMaxCodePoints(2048),
+          schemaPattern_5,
         ),
       ),
     ),
-    filterEnable: Schema_optionalKey(optionalRestJsonMember(InputFilterEnable)),
-    filterStrength: Schema_optionalKey(
+    filterEnable: optionalKey(optionalRestJsonMember(InputFilterEnable)),
+    filterStrength: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(5).annotate({
+          isLessThanOrEqualTo(5).annotate({
             expected: "a value less than or equal to 5",
           }),
         ),
       ),
     ),
-    imageInserter: Schema_optionalKey(optionalRestJsonMember(ImageInserter)),
-    inputClippings: Schema_optionalKey(
+    imageInserter: optionalKey(optionalRestJsonMember(ImageInserter)),
+    inputClippings: optionalKey(
       optionalRestJsonMember(Schema_Array(InputClipping)),
     ),
-    inputScanType: Schema_optionalKey(optionalRestJsonMember(InputScanType)),
-    multiViewSettings: Schema_optionalKey(
+    inputScanType: optionalKey(optionalRestJsonMember(InputScanType)),
+    multiViewSettings: optionalKey(
       optionalRestJsonMember(Schema_Array(MultiViewSettings)),
     ),
-    position: Schema_optionalKey(optionalRestJsonMember(Rectangle)),
-    programNumber: Schema_optionalKey(
+    position: optionalKey(optionalRestJsonMember(Rectangle)),
+    programNumber: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    psiControl: Schema_optionalKey(optionalRestJsonMember(InputPsiControl)),
-    supplementalImps: Schema_optionalKey(
+    psiControl: optionalKey(optionalRestJsonMember(InputPsiControl)),
+    supplementalImps: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(Schema_String.check(schemaPattern_5)),
+        Schema_Array(Schema_String.check(schemaPattern_6)),
       ),
     ),
-    tamsSettings: Schema_optionalKey(optionalRestJsonMember(InputTamsSettings)),
-    timecodeSource: Schema_optionalKey(
-      optionalRestJsonMember(InputTimecodeSource),
-    ),
-    timecodeStart: Schema_optionalKey(
+    tamsSettings: optionalKey(optionalRestJsonMember(InputTamsSettings)),
+    timecodeSource: optionalKey(optionalRestJsonMember(InputTimecodeSource)),
+    timecodeStart: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(11),
-          Schema_isMaxCodePoints(11),
-          schemaPattern_6,
+          isMinCodePoints(11),
+          isMaxCodePoints(11),
+          schemaPattern_7,
         ),
       ),
     ),
-    videoGenerator: Schema_optionalKey(
-      optionalRestJsonMember(InputVideoGenerator),
-    ),
-    videoOverlays: Schema_optionalKey(
+    videoGenerator: optionalKey(optionalRestJsonMember(InputVideoGenerator)),
+    videoOverlays: optionalKey(
       optionalRestJsonMember(Schema_Array(VideoOverlay)),
     ),
-    videoSelector: Schema_optionalKey(optionalRestJsonMember(VideoSelector)),
+    videoSelector: optionalKey(optionalRestJsonMember(VideoSelector)),
   }).annotate({ identifier: "Input" }),
 );
 
 export type Input = typeof Input.Type;
 
 export const InputTemplate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    advancedInputFilter: Schema_optionalKey(
+  Struct({
+    advancedInputFilter: optionalKey(
       optionalRestJsonMember(AdvancedInputFilter),
     ),
-    advancedInputFilterSettings: Schema_optionalKey(
+    advancedInputFilterSettings: optionalKey(
       optionalRestJsonMember(AdvancedInputFilterSettings),
     ),
-    audioSelectorGroups: Schema_optionalKey(
+    audioSelectorGroups: optionalKey(
       optionalRestJsonMember(__mapOfAudioSelectorGroup),
     ),
-    audioSelectors: Schema_optionalKey(
-      optionalRestJsonMember(__mapOfAudioSelector),
-    ),
-    captionSelectors: Schema_optionalKey(
+    audioSelectors: optionalKey(optionalRestJsonMember(__mapOfAudioSelector)),
+    captionSelectors: optionalKey(
       optionalRestJsonMember(__mapOfCaptionSelector),
     ),
-    crop: Schema_optionalKey(optionalRestJsonMember(Rectangle)),
-    deblockFilter: Schema_optionalKey(
-      optionalRestJsonMember(InputDeblockFilter),
-    ),
-    denoiseFilter: Schema_optionalKey(
-      optionalRestJsonMember(InputDenoiseFilter),
-    ),
-    dolbyVisionMetadataXml: Schema_optionalKey(
+    crop: optionalKey(optionalRestJsonMember(Rectangle)),
+    deblockFilter: optionalKey(optionalRestJsonMember(InputDeblockFilter)),
+    denoiseFilter: optionalKey(optionalRestJsonMember(InputDenoiseFilter)),
+    dolbyVisionMetadataXml: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinCodePoints(14), schemaPattern_3),
+        Schema_String.check(isMinCodePoints(14), schemaPattern_4),
       ),
     ),
-    dynamicAudioSelectors: Schema_optionalKey(
+    dynamicAudioSelectors: optionalKey(
       optionalRestJsonMember(__mapOfDynamicAudioSelector),
     ),
-    filterEnable: Schema_optionalKey(optionalRestJsonMember(InputFilterEnable)),
-    filterStrength: Schema_optionalKey(
+    filterEnable: optionalKey(optionalRestJsonMember(InputFilterEnable)),
+    filterStrength: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(5).annotate({
+          isLessThanOrEqualTo(5).annotate({
             expected: "a value less than or equal to 5",
           }),
         ),
       ),
     ),
-    imageInserter: Schema_optionalKey(optionalRestJsonMember(ImageInserter)),
-    inputClippings: Schema_optionalKey(
+    imageInserter: optionalKey(optionalRestJsonMember(ImageInserter)),
+    inputClippings: optionalKey(
       optionalRestJsonMember(Schema_Array(InputClipping)),
     ),
-    inputScanType: Schema_optionalKey(optionalRestJsonMember(InputScanType)),
-    multiViewSettings: Schema_optionalKey(
+    inputScanType: optionalKey(optionalRestJsonMember(InputScanType)),
+    multiViewSettings: optionalKey(
       optionalRestJsonMember(Schema_Array(MultiViewSettings)),
     ),
-    position: Schema_optionalKey(optionalRestJsonMember(Rectangle)),
-    programNumber: Schema_optionalKey(
+    position: optionalKey(optionalRestJsonMember(Rectangle)),
+    programNumber: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
       ),
     ),
-    psiControl: Schema_optionalKey(optionalRestJsonMember(InputPsiControl)),
-    timecodeSource: Schema_optionalKey(
-      optionalRestJsonMember(InputTimecodeSource),
-    ),
-    timecodeStart: Schema_optionalKey(
+    psiControl: optionalKey(optionalRestJsonMember(InputPsiControl)),
+    timecodeSource: optionalKey(optionalRestJsonMember(InputTimecodeSource)),
+    timecodeStart: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(11),
-          Schema_isMaxCodePoints(11),
-          schemaPattern_6,
+          isMinCodePoints(11),
+          isMaxCodePoints(11),
+          schemaPattern_7,
         ),
       ),
     ),
-    videoOverlays: Schema_optionalKey(
+    videoOverlays: optionalKey(
       optionalRestJsonMember(Schema_Array(VideoOverlay)),
     ),
-    videoSelector: Schema_optionalKey(optionalRestJsonMember(VideoSelector)),
+    videoSelector: optionalKey(optionalRestJsonMember(VideoSelector)),
   }).annotate({ identifier: "InputTemplate" }),
 );
 
@@ -13239,8 +13010,8 @@ export type InputTemplate = typeof InputTemplate.Type;
 
 export const CreatePresetResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      preset: Schema_optionalKey(optionalRestJsonMember(Preset)),
+    Struct({
+      preset: optionalKey(optionalRestJsonMember(Preset)),
     }),
 );
 
@@ -13252,9 +13023,9 @@ export const GetPresetResponseContent = CreatePresetResponseContent;
 export type GetPresetResponseContent = typeof GetPresetResponseContent.Type;
 
 export const ListPresetsResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    presets: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Preset))),
+  Struct({
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    presets: optionalKey(optionalRestJsonMember(Schema_Array(Preset))),
   }),
 );
 
@@ -13266,8 +13037,8 @@ export type UpdatePresetResponseContent =
   typeof UpdatePresetResponseContent.Type;
 
 export const ProbeResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    probeResults: Schema_optionalKey(
+  Struct({
+    probeResults: optionalKey(
       optionalRestJsonMember(Schema_Array(ProbeResult)),
     ),
   }),
@@ -13276,62 +13047,62 @@ export const ProbeResponseContent = /* @__PURE__ */ initializeSchema(() =>
 export type ProbeResponseContent = typeof ProbeResponseContent.Type;
 
 export const JobSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    adAvailOffset: Schema_optionalKey(
+  Struct({
+    adAvailOffset: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-1000).annotate({
+          isGreaterThanOrEqualTo(-1000).annotate({
             expected: "a value greater than or equal to -1000",
           }),
-          Schema_isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
     ),
-    availBlanking: Schema_optionalKey(optionalRestJsonMember(AvailBlanking)),
-    colorConversion3DLUTSettings: Schema_optionalKey(
+    availBlanking: optionalKey(optionalRestJsonMember(AvailBlanking)),
+    colorConversion3DLUTSettings: optionalKey(
       optionalRestJsonMember(Schema_Array(ColorConversion3DLUTSetting)),
     ),
-    esam: Schema_optionalKey(optionalRestJsonMember(EsamSettings)),
-    extendedDataServices: Schema_optionalKey(
+    esam: optionalKey(optionalRestJsonMember(EsamSettings)),
+    extendedDataServices: optionalKey(
       optionalRestJsonMember(ExtendedDataServices),
     ),
-    followSource: Schema_optionalKey(
+    followSource: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(150).annotate({
+          isLessThanOrEqualTo(150).annotate({
             expected: "a value less than or equal to 150",
           }),
         ),
       ),
     ),
-    inputs: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Input))),
-    kantarWatermark: Schema_optionalKey(
+    inputs: optionalKey(optionalRestJsonMember(Schema_Array(Input))),
+    kantarWatermark: optionalKey(
       optionalRestJsonMember(KantarWatermarkSettings),
     ),
-    motionImageInserter: Schema_optionalKey(
+    motionImageInserter: optionalKey(
       optionalRestJsonMember(MotionImageInserter),
     ),
-    motionImageInserters: Schema_optionalKey(
+    motionImageInserters: optionalKey(
       optionalRestJsonMember(Schema_Array(MotionImageInserter)),
     ),
-    nielsenConfiguration: Schema_optionalKey(
+    nielsenConfiguration: optionalKey(
       optionalRestJsonMember(NielsenConfiguration),
     ),
-    nielsenNonLinearWatermark: Schema_optionalKey(
+    nielsenNonLinearWatermark: optionalKey(
       optionalRestJsonMember(NielsenNonLinearWatermarkSettings),
     ),
-    outputGroups: Schema_optionalKey(
+    outputGroups: optionalKey(
       optionalRestJsonMember(Schema_Array(OutputGroup)),
     ),
-    timecodeConfig: Schema_optionalKey(optionalRestJsonMember(TimecodeConfig)),
-    timedMetadataInsertion: Schema_optionalKey(
+    timecodeConfig: optionalKey(optionalRestJsonMember(TimecodeConfig)),
+    timedMetadataInsertion: optionalKey(
       optionalRestJsonMember(TimedMetadataInsertion),
     ),
   }).annotate({ identifier: "JobSettings" }),
@@ -13340,64 +13111,62 @@ export const JobSettings = /* @__PURE__ */ initializeSchema(() =>
 export type JobSettings = typeof JobSettings.Type;
 
 export const JobTemplateSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    adAvailOffset: Schema_optionalKey(
+  Struct({
+    adAvailOffset: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-1000).annotate({
+          isGreaterThanOrEqualTo(-1000).annotate({
             expected: "a value greater than or equal to -1000",
           }),
-          Schema_isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
     ),
-    availBlanking: Schema_optionalKey(optionalRestJsonMember(AvailBlanking)),
-    colorConversion3DLUTSettings: Schema_optionalKey(
+    availBlanking: optionalKey(optionalRestJsonMember(AvailBlanking)),
+    colorConversion3DLUTSettings: optionalKey(
       optionalRestJsonMember(Schema_Array(ColorConversion3DLUTSetting)),
     ),
-    esam: Schema_optionalKey(optionalRestJsonMember(EsamSettings)),
-    extendedDataServices: Schema_optionalKey(
+    esam: optionalKey(optionalRestJsonMember(EsamSettings)),
+    extendedDataServices: optionalKey(
       optionalRestJsonMember(ExtendedDataServices),
     ),
-    followSource: Schema_optionalKey(
+    followSource: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(150).annotate({
+          isLessThanOrEqualTo(150).annotate({
             expected: "a value less than or equal to 150",
           }),
         ),
       ),
     ),
-    inputs: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(InputTemplate)),
-    ),
-    kantarWatermark: Schema_optionalKey(
+    inputs: optionalKey(optionalRestJsonMember(Schema_Array(InputTemplate))),
+    kantarWatermark: optionalKey(
       optionalRestJsonMember(KantarWatermarkSettings),
     ),
-    motionImageInserter: Schema_optionalKey(
+    motionImageInserter: optionalKey(
       optionalRestJsonMember(MotionImageInserter),
     ),
-    motionImageInserters: Schema_optionalKey(
+    motionImageInserters: optionalKey(
       optionalRestJsonMember(Schema_Array(MotionImageInserter)),
     ),
-    nielsenConfiguration: Schema_optionalKey(
+    nielsenConfiguration: optionalKey(
       optionalRestJsonMember(NielsenConfiguration),
     ),
-    nielsenNonLinearWatermark: Schema_optionalKey(
+    nielsenNonLinearWatermark: optionalKey(
       optionalRestJsonMember(NielsenNonLinearWatermarkSettings),
     ),
-    outputGroups: Schema_optionalKey(
+    outputGroups: optionalKey(
       optionalRestJsonMember(Schema_Array(OutputGroup)),
     ),
-    timecodeConfig: Schema_optionalKey(optionalRestJsonMember(TimecodeConfig)),
-    timedMetadataInsertion: Schema_optionalKey(
+    timecodeConfig: optionalKey(optionalRestJsonMember(TimecodeConfig)),
+    timedMetadataInsertion: optionalKey(
       optionalRestJsonMember(TimedMetadataInsertion),
     ),
   }).annotate({ identifier: "JobTemplateSettings" }),
@@ -13406,199 +13175,197 @@ export const JobTemplateSettings = /* @__PURE__ */ initializeSchema(() =>
 export type JobTemplateSettings = typeof JobTemplateSettings.Type;
 
 export const CreateJobRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    accelerationSettings: Schema_optionalKey(
+  Struct({
+    accelerationSettings: optionalKey(
       optionalRestJsonMember(AccelerationSettings),
     ),
-    billingTagsSource: Schema_optionalKey(
-      optionalRestJsonMember(BillingTagsSource),
+    billingTagsSource: optionalKey(optionalRestJsonMember(BillingTagsSource)),
+    clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    elementalInferenceSettings: optionalKey(
+      optionalRestJsonMember(ElementalInferenceSettings),
     ),
-    clientRequestToken: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    hopDestinations: Schema_optionalKey(
+    hopDestinations: optionalKey(
       optionalRestJsonMember(Schema_Array(HopDestination)),
     ),
-    jobEngineVersion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    jobTemplate: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    priority: Schema_optionalKey(
+    jobEngineVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    jobTemplate: optionalKey(optionalRestJsonMember(Schema_String)),
+    priority: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-50).annotate({
+          isGreaterThanOrEqualTo(-50).annotate({
             expected: "a value greater than or equal to -50",
           }),
-          Schema_isLessThanOrEqualTo(50).annotate({
+          isLessThanOrEqualTo(50).annotate({
             expected: "a value less than or equal to 50",
           }),
         ),
       ),
     ),
-    queue: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    queue: optionalKey(optionalRestJsonMember(Schema_String)),
     role: Schema_String,
     settings: JobSettings,
-    simulateReservedQueue: Schema_optionalKey(
+    simulateReservedQueue: optionalKey(
       optionalRestJsonMember(SimulateReservedQueue),
     ),
-    statusUpdateInterval: Schema_optionalKey(
+    statusUpdateInterval: optionalKey(
       optionalRestJsonMember(StatusUpdateInterval),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(__mapOf__string)),
-    userMetadata: Schema_optionalKey(optionalRestJsonMember(__mapOf__string)),
+    tags: optionalKey(optionalRestJsonMember(__mapOf__string)),
+    userMetadata: optionalKey(optionalRestJsonMember(__mapOf__string)),
   }),
 );
 
 export type CreateJobRequest = typeof CreateJobRequest.Type;
 
 export const Job = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    accelerationSettings: Schema_optionalKey(
+  Struct({
+    accelerationSettings: optionalKey(
       optionalRestJsonMember(AccelerationSettings),
     ),
-    accelerationStatus: Schema_optionalKey(
-      optionalRestJsonMember(AccelerationStatus),
-    ),
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    billingTagsSource: Schema_optionalKey(
-      optionalRestJsonMember(BillingTagsSource),
-    ),
-    clientRequestToken: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    createdAt: Schema_optionalKey(
+    accelerationStatus: optionalKey(optionalRestJsonMember(AccelerationStatus)),
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    billingTagsSource: optionalKey(optionalRestJsonMember(BillingTagsSource)),
+    clientRequestToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    createdAt: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    currentPhase: Schema_optionalKey(optionalRestJsonMember(JobPhase)),
-    elementalInferenceConfiguration: Schema_optionalKey(
+    currentPhase: optionalKey(optionalRestJsonMember(JobPhase)),
+    elementalInferenceConfiguration: optionalKey(
       optionalRestJsonMember(ElementalInferenceConfiguration),
     ),
-    errorCode: Schema_optionalKey(
+    elementalInferenceSettings: optionalKey(
+      optionalRestJsonMember(ElementalInferenceSettings),
+    ),
+    errorCode: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    errorMessage: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    hopDestinations: Schema_optionalKey(
+    errorMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    hopDestinations: optionalKey(
       optionalRestJsonMember(Schema_Array(HopDestination)),
     ),
-    id: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    jobEngineVersionRequested: Schema_optionalKey(
+    id: optionalKey(optionalRestJsonMember(Schema_String)),
+    jobEngineVersionRequested: optionalKey(
       optionalRestJsonMember(Schema_String),
     ),
-    jobEngineVersionUsed: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    jobPercentComplete: Schema_optionalKey(
+    jobEngineVersionUsed: optionalKey(optionalRestJsonMember(Schema_String)),
+    jobPercentComplete: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    jobTemplate: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    lastShareDetails: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    messages: Schema_optionalKey(optionalRestJsonMember(JobMessages)),
-    outputGroupDetails: Schema_optionalKey(
+    jobTemplate: optionalKey(optionalRestJsonMember(Schema_String)),
+    lastShareDetails: optionalKey(optionalRestJsonMember(Schema_String)),
+    messages: optionalKey(optionalRestJsonMember(JobMessages)),
+    outputGroupDetails: optionalKey(
       optionalRestJsonMember(Schema_Array(OutputGroupDetail)),
     ),
-    priority: Schema_optionalKey(
+    priority: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-50).annotate({
+          isGreaterThanOrEqualTo(-50).annotate({
             expected: "a value greater than or equal to -50",
           }),
-          Schema_isLessThanOrEqualTo(50).annotate({
+          isLessThanOrEqualTo(50).annotate({
             expected: "a value less than or equal to 50",
           }),
         ),
       ),
     ),
-    queue: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    queueTransitions: Schema_optionalKey(
+    queue: optionalKey(optionalRestJsonMember(Schema_String)),
+    queueTransitions: optionalKey(
       optionalRestJsonMember(Schema_Array(QueueTransition)),
     ),
-    retryCount: Schema_optionalKey(
+    retryCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
     role: Schema_String,
     settings: JobSettings,
-    shareStatus: Schema_optionalKey(optionalRestJsonMember(ShareStatus)),
-    simulateReservedQueue: Schema_optionalKey(
+    shareStatus: optionalKey(optionalRestJsonMember(ShareStatus)),
+    simulateReservedQueue: optionalKey(
       optionalRestJsonMember(SimulateReservedQueue),
     ),
-    status: Schema_optionalKey(optionalRestJsonMember(JobStatus)),
-    statusUpdateInterval: Schema_optionalKey(
+    status: optionalKey(optionalRestJsonMember(JobStatus)),
+    statusUpdateInterval: optionalKey(
       optionalRestJsonMember(StatusUpdateInterval),
     ),
-    timing: Schema_optionalKey(optionalRestJsonMember(Timing)),
-    userMetadata: Schema_optionalKey(optionalRestJsonMember(__mapOf__string)),
-    warnings: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(WarningGroup)),
-    ),
+    timing: optionalKey(optionalRestJsonMember(Timing)),
+    userMetadata: optionalKey(optionalRestJsonMember(__mapOf__string)),
+    warnings: optionalKey(optionalRestJsonMember(Schema_Array(WarningGroup))),
   }).annotate({ identifier: "Job" }),
 );
 
 export type Job = typeof Job.Type;
 
 export const CreateJobTemplateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    accelerationSettings: Schema_optionalKey(
+  Struct({
+    accelerationSettings: optionalKey(
       optionalRestJsonMember(AccelerationSettings),
     ),
-    category: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    hopDestinations: Schema_optionalKey(
+    category: optionalKey(optionalRestJsonMember(Schema_String)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
+    elementalInferenceSettings: optionalKey(
+      optionalRestJsonMember(ElementalInferenceSettings),
+    ),
+    hopDestinations: optionalKey(
       optionalRestJsonMember(Schema_Array(HopDestination)),
     ),
     name: Schema_String,
-    priority: Schema_optionalKey(
+    priority: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-50).annotate({
+          isGreaterThanOrEqualTo(-50).annotate({
             expected: "a value greater than or equal to -50",
           }),
-          Schema_isLessThanOrEqualTo(50).annotate({
+          isLessThanOrEqualTo(50).annotate({
             expected: "a value less than or equal to 50",
           }),
         ),
       ),
     ),
-    queue: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    queue: optionalKey(optionalRestJsonMember(Schema_String)),
     settings: JobTemplateSettings,
-    statusUpdateInterval: Schema_optionalKey(
+    statusUpdateInterval: optionalKey(
       optionalRestJsonMember(StatusUpdateInterval),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(__mapOf__string)),
+    tags: optionalKey(optionalRestJsonMember(__mapOf__string)),
   }),
 );
 
 export type CreateJobTemplateRequest = typeof CreateJobTemplateRequest.Type;
 
 export const UpdateJobTemplateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    accelerationSettings: Schema_optionalKey(
+  Struct({
+    accelerationSettings: optionalKey(
       optionalRestJsonMember(AccelerationSettings),
     ),
-    category: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    hopDestinations: Schema_optionalKey(
+    category: optionalKey(optionalRestJsonMember(Schema_String)),
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
+    elementalInferenceSettings: optionalKey(
+      optionalRestJsonMember(ElementalInferenceSettings),
+    ),
+    hopDestinations: optionalKey(
       optionalRestJsonMember(Schema_Array(HopDestination)),
     ),
     Name: Schema_String,
-    priority: Schema_optionalKey(
+    priority: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-50).annotate({
+          isGreaterThanOrEqualTo(-50).annotate({
             expected: "a value greater than or equal to -50",
           }),
-          Schema_isLessThanOrEqualTo(50).annotate({
+          isLessThanOrEqualTo(50).annotate({
             expected: "a value less than or equal to 50",
           }),
         ),
       ),
     ),
-    queue: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    settings: Schema_optionalKey(optionalRestJsonMember(JobTemplateSettings)),
-    statusUpdateInterval: Schema_optionalKey(
+    queue: optionalKey(optionalRestJsonMember(Schema_String)),
+    settings: optionalKey(optionalRestJsonMember(JobTemplateSettings)),
+    statusUpdateInterval: optionalKey(
       optionalRestJsonMember(StatusUpdateInterval),
     ),
   }),
@@ -13607,54 +13374,57 @@ export const UpdateJobTemplateRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateJobTemplateRequest = typeof UpdateJobTemplateRequest.Type;
 
 export const JobTemplate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    accelerationSettings: Schema_optionalKey(
+  Struct({
+    accelerationSettings: optionalKey(
       optionalRestJsonMember(AccelerationSettings),
     ),
-    arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    category: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    createdAt: Schema_optionalKey(
+    arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    category: optionalKey(optionalRestJsonMember(Schema_String)),
+    createdAt: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    description: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    hopDestinations: Schema_optionalKey(
+    description: optionalKey(optionalRestJsonMember(Schema_String)),
+    elementalInferenceSettings: optionalKey(
+      optionalRestJsonMember(ElementalInferenceSettings),
+    ),
+    hopDestinations: optionalKey(
       optionalRestJsonMember(Schema_Array(HopDestination)),
     ),
-    lastUpdated: Schema_optionalKey(
+    lastUpdated: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
     name: Schema_String,
-    priority: Schema_optionalKey(
+    priority: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-50).annotate({
+          isGreaterThanOrEqualTo(-50).annotate({
             expected: "a value greater than or equal to -50",
           }),
-          Schema_isLessThanOrEqualTo(50).annotate({
+          isLessThanOrEqualTo(50).annotate({
             expected: "a value less than or equal to 50",
           }),
         ),
       ),
     ),
-    queue: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    queue: optionalKey(optionalRestJsonMember(Schema_String)),
     settings: JobTemplateSettings,
-    statusUpdateInterval: Schema_optionalKey(
+    statusUpdateInterval: optionalKey(
       optionalRestJsonMember(StatusUpdateInterval),
     ),
-    type: Schema_optionalKey(optionalRestJsonMember(Type)),
+    type: optionalKey(optionalRestJsonMember(Type)),
   }).annotate({ identifier: "JobTemplate" }),
 );
 
 export type JobTemplate = typeof JobTemplate.Type;
 
 export const CreateJobResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    job: Schema_optionalKey(optionalRestJsonMember(Job)),
+  Struct({
+    job: optionalKey(optionalRestJsonMember(Job)),
   }),
 );
 
@@ -13666,10 +13436,10 @@ export type GetJobResponseContent = typeof GetJobResponseContent.Type;
 
 export const GetJobsQueryResultsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      jobs: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Job))),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      status: Schema_optionalKey(optionalRestJsonMember(JobsQueryStatus)),
+    Struct({
+      jobs: optionalKey(optionalRestJsonMember(Schema_Array(Job))),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+      status: optionalKey(optionalRestJsonMember(JobsQueryStatus)),
     }),
   );
 
@@ -13677,9 +13447,9 @@ export type GetJobsQueryResultsResponseContent =
   typeof GetJobsQueryResultsResponseContent.Type;
 
 export const ListJobsResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    jobs: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Job))),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    jobs: optionalKey(optionalRestJsonMember(Schema_Array(Job))),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -13691,8 +13461,8 @@ export type SearchJobsResponseContent = typeof SearchJobsResponseContent.Type;
 
 export const CreateJobTemplateResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      jobTemplate: Schema_optionalKey(optionalRestJsonMember(JobTemplate)),
+    Struct({
+      jobTemplate: optionalKey(optionalRestJsonMember(JobTemplate)),
     }),
   );
 
@@ -13706,11 +13476,11 @@ export type GetJobTemplateResponseContent =
 
 export const ListJobTemplatesResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      jobTemplates: Schema_optionalKey(
+    Struct({
+      jobTemplates: optionalKey(
         optionalRestJsonMember(Schema_Array(JobTemplate)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 

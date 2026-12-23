@@ -5,161 +5,162 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonEventPayload } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { flow as FxFunction_flow } from "effect/Function";
+import { map } from "effect/Effect";
+import { flow } from "effect/Function";
 import {
-  Empty as HttpApiSchema_Empty,
-  StreamUint8Array as HttpApiSchema_StreamUint8Array,
-  WithHeaders as HttpApiSchema_WithHeaders,
+  Empty,
+  StreamUint8Array,
+  WithHeaders,
 } from "effect/http-api/HttpApiSchema";
 import {
-  encodeKeys as FxSchema_encodeKeys,
-  Literal as FxSchema_Literal,
-  Struct as FxSchema_Struct,
-  toCodecStringTree as FxSchema_toCodecStringTree,
-  toTaggedUnion as FxSchema_toTaggedUnion,
-  Union as FxSchema_Union,
+  encodeKeys,
+  Literal,
+  Struct,
+  toCodecStringTree,
+  toTaggedUnion,
+  Union,
 } from "effect/Schema";
+import { assign, pick } from "effect/Struct";
 import {
-  assign as FxStruct_assign,
-  pick as FxStruct_pick,
-} from "effect/Struct";
-import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  AssociateServiceInput as Schemas_AssociateServiceInput,
-  AssociateServiceResponseContent as Schemas_AssociateServiceResponseContent,
-  ConflictException as Schemas_ConflictException,
-  ContentSizeExceededException as Schemas_ContentSizeExceededException,
-  CreateAgentSpaceInput as Schemas_CreateAgentSpaceInput,
-  CreateAgentSpaceResponseContent as Schemas_CreateAgentSpaceResponseContent,
-  CreateAssetFileRequest as Schemas_CreateAssetFileRequest,
-  CreateAssetFileResponseContent as Schemas_CreateAssetFileResponseContent,
-  CreateAssetRequest as Schemas_CreateAssetRequest,
-  CreateAssetResponseContent as Schemas_CreateAssetResponseContent,
-  CreateBacklogTaskRequest as Schemas_CreateBacklogTaskRequest,
-  CreateBacklogTaskResponseContent as Schemas_CreateBacklogTaskResponseContent,
-  CreateChatRequest as Schemas_CreateChatRequest,
-  CreateChatResponseContent as Schemas_CreateChatResponseContent,
-  CreatePrivateConnectionInput as Schemas_CreatePrivateConnectionInput,
-  CreatePrivateConnectionResponseContent as Schemas_CreatePrivateConnectionResponseContent,
-  CreateTriggerRequest as Schemas_CreateTriggerRequest,
-  CreateTriggerResponseContent as Schemas_CreateTriggerResponseContent,
-  DeleteAgentSpaceInput as Schemas_DeleteAgentSpaceInput,
-  DeleteAssetFileRequest as Schemas_DeleteAssetFileRequest,
-  DeleteAssetRequest as Schemas_DeleteAssetRequest,
-  DeletePrivateConnectionInput as Schemas_DeletePrivateConnectionInput,
-  DeletePrivateConnectionResponseContent as Schemas_DeletePrivateConnectionResponseContent,
-  DeleteTriggerRequest as Schemas_DeleteTriggerRequest,
-  DeregisterServiceInput as Schemas_DeregisterServiceInput,
-  DescribePrivateConnectionInput as Schemas_DescribePrivateConnectionInput,
-  DescribePrivateConnectionResponseContent as Schemas_DescribePrivateConnectionResponseContent,
-  DisableOperatorAppInput as Schemas_DisableOperatorAppInput,
-  DisassociateServiceInput as Schemas_DisassociateServiceInput,
-  EnableOperatorAppInput as Schemas_EnableOperatorAppInput,
-  EnableOperatorAppResponseContent as Schemas_EnableOperatorAppResponseContent,
-  GetAccountUsageInput as Schemas_GetAccountUsageInput,
-  GetAccountUsageResponseContent as Schemas_GetAccountUsageResponseContent,
-  GetAgentSpaceInput as Schemas_GetAgentSpaceInput,
-  GetAgentSpaceResponseContent as Schemas_GetAgentSpaceResponseContent,
-  GetAssetContentRequest as Schemas_GetAssetContentRequest,
-  GetAssetContentResponseContent as Schemas_GetAssetContentResponseContent,
-  GetAssetFileRequest as Schemas_GetAssetFileRequest,
-  GetAssetFileResponseContent as Schemas_GetAssetFileResponseContent,
-  GetAssetRequest as Schemas_GetAssetRequest,
-  GetAssetResponseContent as Schemas_GetAssetResponseContent,
-  GetAssociationInput as Schemas_GetAssociationInput,
-  GetAssociationResponseContent as Schemas_GetAssociationResponseContent,
-  GetBacklogTaskRequest as Schemas_GetBacklogTaskRequest,
-  GetBacklogTaskResponseContent as Schemas_GetBacklogTaskResponseContent,
-  GetOperatorAppInput as Schemas_GetOperatorAppInput,
-  GetOperatorAppResponseContent as Schemas_GetOperatorAppResponseContent,
-  GetRecommendationRequest as Schemas_GetRecommendationRequest,
-  GetRecommendationResponseContent as Schemas_GetRecommendationResponseContent,
-  GetServiceInput as Schemas_GetServiceInput,
-  GetServiceResponseContent as Schemas_GetServiceResponseContent,
-  GetTriggerRequest as Schemas_GetTriggerRequest,
-  GetTriggerResponseContent as Schemas_GetTriggerResponseContent,
-  IdentityCenterServiceException as Schemas_IdentityCenterServiceException,
-  InternalServerException as Schemas_InternalServerException,
-  InvalidParameterException as Schemas_InvalidParameterException,
-  ListAgentSpacesInput as Schemas_ListAgentSpacesInput,
-  ListAgentSpacesResponseContent as Schemas_ListAgentSpacesResponseContent,
-  ListAssetFilesRequest as Schemas_ListAssetFilesRequest,
-  ListAssetFilesResponseContent as Schemas_ListAssetFilesResponseContent,
-  ListAssetsRequest as Schemas_ListAssetsRequest,
-  ListAssetsResponseContent as Schemas_ListAssetsResponseContent,
-  ListAssetTypesRequest as Schemas_ListAssetTypesRequest,
-  ListAssetTypesResponseContent as Schemas_ListAssetTypesResponseContent,
-  ListAssetVersionsRequest as Schemas_ListAssetVersionsRequest,
-  ListAssetVersionsResponseContent as Schemas_ListAssetVersionsResponseContent,
-  ListAssociationsInput as Schemas_ListAssociationsInput,
-  ListAssociationsResponseContent as Schemas_ListAssociationsResponseContent,
-  ListBacklogTasksRequest as Schemas_ListBacklogTasksRequest,
-  ListBacklogTasksResponseContent as Schemas_ListBacklogTasksResponseContent,
-  ListChatsRequest as Schemas_ListChatsRequest,
-  ListChatsResponseContent as Schemas_ListChatsResponseContent,
-  ListExecutionsRequest as Schemas_ListExecutionsRequest,
-  ListExecutionsResponseContent as Schemas_ListExecutionsResponseContent,
-  ListGoalsRequest as Schemas_ListGoalsRequest,
-  ListGoalsResponseContent as Schemas_ListGoalsResponseContent,
-  ListJournalRecordsRequest as Schemas_ListJournalRecordsRequest,
-  ListJournalRecordsResponseContent as Schemas_ListJournalRecordsResponseContent,
-  ListPendingMessagesRequest as Schemas_ListPendingMessagesRequest,
-  ListPendingMessagesResponseContent as Schemas_ListPendingMessagesResponseContent,
-  ListPrivateConnectionsInput as Schemas_ListPrivateConnectionsInput,
-  ListPrivateConnectionsResponseContent as Schemas_ListPrivateConnectionsResponseContent,
-  ListRecommendationsRequest as Schemas_ListRecommendationsRequest,
-  ListRecommendationsResponseContent as Schemas_ListRecommendationsResponseContent,
-  ListServicesInput as Schemas_ListServicesInput,
-  ListServicesResponseContent as Schemas_ListServicesResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ListTriggersRequest as Schemas_ListTriggersRequest,
-  ListTriggersResponseContent as Schemas_ListTriggersResponseContent,
-  ListWebhooksInput as Schemas_ListWebhooksInput,
-  ListWebhooksResponseContent as Schemas_ListWebhooksResponseContent,
-  RegisterServiceInput as Schemas_RegisterServiceInput,
-  RegisterServiceResponseContent as Schemas_RegisterServiceResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  SendMessageContentBlockDeltaEvent as Schemas_SendMessageContentBlockDeltaEvent,
-  SendMessageContentBlockStartEvent as Schemas_SendMessageContentBlockStartEvent,
-  SendMessageContentBlockStopEvent as Schemas_SendMessageContentBlockStopEvent,
-  SendMessageHeartbeatEvent as Schemas_SendMessageHeartbeatEvent,
-  SendMessageRequest as Schemas_SendMessageRequest,
-  SendMessageResponse as Schemas_SendMessageResponse,
-  SendMessageResponseCompletedEvent as Schemas_SendMessageResponseCompletedEvent,
-  SendMessageResponseCreatedEvent as Schemas_SendMessageResponseCreatedEvent,
-  SendMessageResponseFailedEvent as Schemas_SendMessageResponseFailedEvent,
-  SendMessageResponseInProgressEvent as Schemas_SendMessageResponseInProgressEvent,
-  SendMessageSummaryEvent as Schemas_SendMessageSummaryEvent,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateAgentSpaceInput as Schemas_UpdateAgentSpaceInput,
-  UpdateAgentSpaceResponseContent as Schemas_UpdateAgentSpaceResponseContent,
-  UpdateApprovalActionRequest as Schemas_UpdateApprovalActionRequest,
-  UpdateApprovalActionResponseContent as Schemas_UpdateApprovalActionResponseContent,
-  UpdateAssetFileRequest as Schemas_UpdateAssetFileRequest,
-  UpdateAssetFileResponseContent as Schemas_UpdateAssetFileResponseContent,
-  UpdateAssetRequest as Schemas_UpdateAssetRequest,
-  UpdateAssetResponseContent as Schemas_UpdateAssetResponseContent,
-  UpdateAssociationInput as Schemas_UpdateAssociationInput,
-  UpdateAssociationResponseContent as Schemas_UpdateAssociationResponseContent,
-  UpdateBacklogTaskRequest as Schemas_UpdateBacklogTaskRequest,
-  UpdateBacklogTaskResponseContent as Schemas_UpdateBacklogTaskResponseContent,
-  UpdateGoalRequest as Schemas_UpdateGoalRequest,
-  UpdateGoalResponseContent as Schemas_UpdateGoalResponseContent,
-  UpdateOperatorAppIdpConfigInput as Schemas_UpdateOperatorAppIdpConfigInput,
-  UpdateOperatorAppIdpConfigResponseContent as Schemas_UpdateOperatorAppIdpConfigResponseContent,
-  UpdatePrivateConnectionCertificateInput as Schemas_UpdatePrivateConnectionCertificateInput,
-  UpdatePrivateConnectionCertificateResponseContent as Schemas_UpdatePrivateConnectionCertificateResponseContent,
-  UpdateRecommendationRequest as Schemas_UpdateRecommendationRequest,
-  UpdateRecommendationResponseContent as Schemas_UpdateRecommendationResponseContent,
-  UpdateTriggerRequest as Schemas_UpdateTriggerRequest,
-  UpdateTriggerResponseContent as Schemas_UpdateTriggerResponseContent,
-  ValidateAwsAssociationsInput as Schemas_ValidateAwsAssociationsInput,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  AssociateServiceInput,
+  AssociateServiceResponseContent,
+  ConflictException,
+  ContentSizeExceededException,
+  CreateAgentSpaceInput,
+  CreateAgentSpaceResponseContent,
+  CreateAssetFileRequest,
+  CreateAssetFileResponseContent,
+  CreateAssetRequest,
+  CreateAssetResponseContent,
+  CreateBacklogTaskRequest,
+  CreateBacklogTaskResponseContent,
+  CreateChatRequest,
+  CreateChatResponseContent,
+  CreatePrivateConnectionInput,
+  CreatePrivateConnectionResponseContent,
+  CreateTriggerRequest,
+  CreateTriggerResponseContent,
+  DeleteAgentSpaceInput,
+  DeleteAssetFileRequest,
+  DeleteAssetRequest,
+  DeletePrivateConnectionInput,
+  DeletePrivateConnectionResponseContent,
+  DeleteTriggerRequest,
+  DeregisterServiceInput,
+  DescribePrivateConnectionInput,
+  DescribePrivateConnectionResponseContent,
+  DisableOperatorAppInput,
+  DisassociateServiceInput,
+  EnableOperatorAppInput,
+  EnableOperatorAppResponseContent,
+  GetAccountUsageInput,
+  GetAccountUsageResponseContent,
+  GetAgentSpaceInput,
+  GetAgentSpaceResponseContent,
+  GetAssetContentRequest,
+  GetAssetContentResponseContent,
+  GetAssetFileRequest,
+  GetAssetFileResponseContent,
+  GetAssetRequest,
+  GetAssetResponseContent,
+  GetAssociationInput,
+  GetAssociationResponseContent,
+  GetBacklogTaskRequest,
+  GetBacklogTaskResponseContent,
+  GetChatRequest,
+  GetChatResponseContent,
+  GetOperatorAppInput,
+  GetOperatorAppResponseContent,
+  GetRecommendationRequest,
+  GetRecommendationResponseContent,
+  GetServiceInput,
+  GetServiceResponseContent,
+  GetTriggerRequest,
+  GetTriggerResponseContent,
+  IdentityCenterServiceException,
+  InternalServerException,
+  InvalidParameterException,
+  ListAgentSpacesInput,
+  ListAgentSpacesResponseContent,
+  ListAssetFilesRequest,
+  ListAssetFilesResponseContent,
+  ListAssetsRequest,
+  ListAssetsResponseContent,
+  ListAssetTypesRequest,
+  ListAssetTypesResponseContent,
+  ListAssetVersionsRequest,
+  ListAssetVersionsResponseContent,
+  ListAssociationsInput,
+  ListAssociationsResponseContent,
+  ListBacklogTasksRequest,
+  ListBacklogTasksResponseContent,
+  ListChatsRequest,
+  ListChatsResponseContent,
+  ListExecutionsRequest,
+  ListExecutionsResponseContent,
+  ListGoalsRequest,
+  ListGoalsResponseContent,
+  ListJournalRecordsRequest,
+  ListJournalRecordsResponseContent,
+  ListPendingMessagesRequest,
+  ListPendingMessagesResponseContent,
+  ListPrivateConnectionsInput,
+  ListPrivateConnectionsResponseContent,
+  ListRecommendationsRequest,
+  ListRecommendationsResponseContent,
+  ListServicesInput,
+  ListServicesResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  ListTriggersRequest,
+  ListTriggersResponseContent,
+  ListWebhooksInput,
+  ListWebhooksResponseContent,
+  RegisterServiceInput,
+  RegisterServiceResponseContent,
+  ResourceNotFoundException,
+  SendMessageContentBlockDeltaEvent,
+  SendMessageContentBlockStartEvent,
+  SendMessageContentBlockStopEvent,
+  SendMessageHeartbeatEvent,
+  SendMessageRequest,
+  SendMessageResponse,
+  SendMessageResponseCompletedEvent,
+  SendMessageResponseCreatedEvent,
+  SendMessageResponseFailedEvent,
+  SendMessageResponseInProgressEvent,
+  SendMessageSummaryEvent,
+  ServiceQuotaExceededException,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateAgentSpaceInput,
+  UpdateAgentSpaceResponseContent,
+  UpdateApprovalActionRequest,
+  UpdateApprovalActionResponseContent,
+  UpdateAssetFileRequest,
+  UpdateAssetFileResponseContent,
+  UpdateAssetRequest,
+  UpdateAssetResponseContent,
+  UpdateAssociationInput,
+  UpdateAssociationResponseContent,
+  UpdateBacklogTaskRequest,
+  UpdateBacklogTaskResponseContent,
+  UpdateChatRequest,
+  UpdateChatResponseContent,
+  UpdateGoalRequest,
+  UpdateGoalResponseContent,
+  UpdateOperatorAppIdpConfigInput,
+  UpdateOperatorAppIdpConfigResponseContent,
+  UpdatePrivateConnectionCertificateInput,
+  UpdatePrivateConnectionCertificateResponseContent,
+  UpdateRecommendationRequest,
+  UpdateRecommendationResponseContent,
+  UpdateTriggerRequest,
+  UpdateTriggerResponseContent,
+  ValidateAwsAssociationsInput,
+  ValidationException,
 } from "./schemas.js";
 
 export const devOpsAgentService: AwsServiceDefinition = {
@@ -242,61 +243,61 @@ export const devOpsAgentService: AwsServiceDefinition = {
 const devOpsAgentErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const devOpsAgentErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const devOpsAgentErrorInvalidParameterException = {
   name: "InvalidParameterException",
   retryable: null,
-  schema: Schemas_InvalidParameterException,
+  schema: InvalidParameterException,
 };
 
 const devOpsAgentErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const devOpsAgentErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const devOpsAgentErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const devOpsAgentErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const devOpsAgentErrorContentSizeExceededException = {
   name: "ContentSizeExceededException",
   retryable: null,
-  schema: Schemas_ContentSizeExceededException,
+  schema: ContentSizeExceededException,
 };
 
 const devOpsAgentErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: {},
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const devOpsAgentErrorIdentityCenterServiceException = {
   name: "IdentityCenterServiceException",
   retryable: null,
-  schema: Schemas_IdentityCenterServiceException,
+  schema: IdentityCenterServiceException,
 };
 
 const associateServiceOperation = () =>
@@ -309,15 +310,18 @@ const associateServiceOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_AssociateServiceInput.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
-      payload: Schemas_AssociateServiceInput.mapFields(
-        FxStruct_pick(["capabilities", "configuration", "serviceId"]),
+      params: AssociateServiceInput.mapFields(pick(["agentSpaceId"])),
+      payload: AssociateServiceInput.mapFields(
+        pick([
+          "notificationPolicy",
+          "capabilities",
+          "configuration",
+          "serviceId",
+        ]),
       ),
     },
-    input: Schemas_AssociateServiceInput,
-    output: Schemas_AssociateServiceResponseContent,
+    input: AssociateServiceInput,
+    output: AssociateServiceResponseContent,
     errors: [
       devOpsAgentErrorConflictException,
       devOpsAgentErrorInternalServerException,
@@ -342,20 +346,21 @@ const createAgentSpaceOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateAgentSpaceInput.mapFields(
-        FxStruct_pick([
+      payload: CreateAgentSpaceInput.mapFields(
+        pick([
           "preferences",
           "kmsKeyArn",
           "clientToken",
           "name",
           "description",
           "locale",
+          "awsSourceMode",
           "tags",
         ]),
       ),
     },
-    input: Schemas_CreateAgentSpaceInput,
-    output: Schemas_CreateAgentSpaceResponseContent,
+    input: CreateAgentSpaceInput,
+    output: CreateAgentSpaceResponseContent,
     errors: [
       devOpsAgentErrorConflictException,
       devOpsAgentErrorInternalServerException,
@@ -380,15 +385,13 @@ const createAssetOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateAssetRequest.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
-      payload: Schemas_CreateAssetRequest.mapFields(
-        FxStruct_pick(["metadata", "clientToken", "content", "assetType"]),
+      params: CreateAssetRequest.mapFields(pick(["agentSpaceId"])),
+      payload: CreateAssetRequest.mapFields(
+        pick(["metadata", "clientToken", "content", "assetType"]),
       ),
     },
-    input: Schemas_CreateAssetRequest,
-    output: Schemas_CreateAssetResponseContent,
+    input: CreateAssetRequest,
+    output: CreateAssetResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorConflictException,
@@ -413,15 +416,15 @@ const createAssetFileOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateAssetFileRequest.mapFields(
-        FxStruct_pick(["path", "assetId", "agentSpaceId"]),
+      params: CreateAssetFileRequest.mapFields(
+        pick(["path", "assetId", "agentSpaceId"]),
       ),
-      payload: Schemas_CreateAssetFileRequest.mapFields(
-        FxStruct_pick(["metadata", "clientToken", "content"]),
+      payload: CreateAssetFileRequest.mapFields(
+        pick(["metadata", "clientToken", "content"]),
       ),
     },
-    input: Schemas_CreateAssetFileRequest,
-    output: Schemas_CreateAssetFileResponseContent,
+    input: CreateAssetFileRequest,
+    output: CreateAssetFileResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorConflictException,
@@ -446,11 +449,9 @@ const createBacklogTaskOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateBacklogTaskRequest.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
-      payload: Schemas_CreateBacklogTaskRequest.mapFields(
-        FxStruct_pick([
+      params: CreateBacklogTaskRequest.mapFields(pick(["agentSpaceId"])),
+      payload: CreateBacklogTaskRequest.mapFields(
+        pick([
           "reference",
           "taskType",
           "clientToken",
@@ -460,8 +461,8 @@ const createBacklogTaskOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateBacklogTaskRequest,
-    output: Schemas_CreateBacklogTaskResponseContent,
+    input: CreateBacklogTaskRequest,
+    output: CreateBacklogTaskResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorConflictException,
@@ -485,15 +486,11 @@ const createChatOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateChatRequest.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
-      query: Schemas_CreateChatRequest.mapFields(
-        FxStruct_pick(["userType", "userId"]),
-      ),
+      params: CreateChatRequest.mapFields(pick(["agentSpaceId"])),
+      query: CreateChatRequest.mapFields(pick(["userType", "userId"])),
     },
-    input: Schemas_CreateChatRequest,
-    output: Schemas_CreateChatResponseContent,
+    input: CreateChatRequest,
+    output: CreateChatResponseContent,
     errors: [
       devOpsAgentErrorInternalServerException,
       devOpsAgentErrorResourceNotFoundException,
@@ -517,12 +514,12 @@ const createPrivateConnectionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreatePrivateConnectionInput.mapFields(
-        FxStruct_pick(["mode", "name", "tags"]),
+      payload: CreatePrivateConnectionInput.mapFields(
+        pick(["mode", "name", "tags"]),
       ),
     },
-    input: Schemas_CreatePrivateConnectionInput,
-    output: Schemas_CreatePrivateConnectionResponseContent,
+    input: CreatePrivateConnectionInput,
+    output: CreatePrivateConnectionResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -547,15 +544,13 @@ const createTriggerOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateTriggerRequest.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
-      payload: Schemas_CreateTriggerRequest.mapFields(
-        FxStruct_pick(["condition", "clientToken", "action", "type", "status"]),
+      params: CreateTriggerRequest.mapFields(pick(["agentSpaceId"])),
+      payload: CreateTriggerRequest.mapFields(
+        pick(["condition", "clientToken", "action", "type", "status"]),
       ),
     },
-    input: Schemas_CreateTriggerRequest,
-    output: Schemas_CreateTriggerResponseContent,
+    input: CreateTriggerRequest,
+    output: CreateTriggerResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorConflictException,
@@ -579,12 +574,10 @@ const deleteAgentSpaceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteAgentSpaceInput.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
+      params: DeleteAgentSpaceInput.mapFields(pick(["agentSpaceId"])),
     },
-    input: Schemas_DeleteAgentSpaceInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteAgentSpaceInput,
+    output: Empty(204),
     errors: [
       devOpsAgentErrorConflictException,
       devOpsAgentErrorInternalServerException,
@@ -608,12 +601,10 @@ const deleteAssetOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteAssetRequest.mapFields(
-        FxStruct_pick(["assetId", "agentSpaceId"]),
-      ),
+      params: DeleteAssetRequest.mapFields(pick(["assetId", "agentSpaceId"])),
     },
-    input: Schemas_DeleteAssetRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteAssetRequest,
+    output: Empty(200),
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorConflictException,
@@ -637,12 +628,12 @@ const deleteAssetFileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteAssetFileRequest.mapFields(
-        FxStruct_pick(["path", "assetId", "agentSpaceId"]),
+      params: DeleteAssetFileRequest.mapFields(
+        pick(["path", "assetId", "agentSpaceId"]),
       ),
     },
-    input: Schemas_DeleteAssetFileRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteAssetFileRequest,
+    output: Empty(200),
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -666,12 +657,10 @@ const deletePrivateConnectionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeletePrivateConnectionInput.mapFields(
-        FxStruct_pick(["name"]),
-      ),
+      params: DeletePrivateConnectionInput.mapFields(pick(["name"])),
     },
-    input: Schemas_DeletePrivateConnectionInput,
-    output: Schemas_DeletePrivateConnectionResponseContent,
+    input: DeletePrivateConnectionInput,
+    output: DeletePrivateConnectionResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -695,12 +684,12 @@ const deleteTriggerOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteTriggerRequest.mapFields(
-        FxStruct_pick(["triggerId", "agentSpaceId"]),
+      params: DeleteTriggerRequest.mapFields(
+        pick(["triggerId", "agentSpaceId"]),
       ),
     },
-    input: Schemas_DeleteTriggerRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteTriggerRequest,
+    output: Empty(200),
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorConflictException,
@@ -724,12 +713,10 @@ const deregisterServiceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeregisterServiceInput.mapFields(
-        FxStruct_pick(["serviceId"]),
-      ),
+      params: DeregisterServiceInput.mapFields(pick(["serviceId"])),
     },
-    input: Schemas_DeregisterServiceInput,
-    output: HttpApiSchema_Empty(200),
+    input: DeregisterServiceInput,
+    output: Empty(200),
     errors: [
       devOpsAgentErrorConflictException,
       devOpsAgentErrorInternalServerException,
@@ -753,12 +740,10 @@ const describePrivateConnectionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribePrivateConnectionInput.mapFields(
-        FxStruct_pick(["name"]),
-      ),
+      params: DescribePrivateConnectionInput.mapFields(pick(["name"])),
     },
-    input: Schemas_DescribePrivateConnectionInput,
-    output: Schemas_DescribePrivateConnectionResponseContent,
+    input: DescribePrivateConnectionInput,
+    output: DescribePrivateConnectionResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -782,19 +767,15 @@ const disableOperatorAppOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DisableOperatorAppInput.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
-      headers: Schemas_DisableOperatorAppInput.mapFields(
-        FxStruct_pick(["authFlow"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: DisableOperatorAppInput.mapFields(pick(["agentSpaceId"])),
+      headers: DisableOperatorAppInput.mapFields(pick(["authFlow"])).pipe(
+        encodeKeys({
           authFlow: "x-amzn-app-auth-flow",
         }),
       ),
     },
-    input: Schemas_DisableOperatorAppInput,
-    output: HttpApiSchema_Empty(200),
+    input: DisableOperatorAppInput,
+    output: Empty(200),
     errors: [
       devOpsAgentErrorIdentityCenterServiceException,
       devOpsAgentErrorInternalServerException,
@@ -819,12 +800,12 @@ const disassociateServiceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DisassociateServiceInput.mapFields(
-        FxStruct_pick(["agentSpaceId", "associationId"]),
+      params: DisassociateServiceInput.mapFields(
+        pick(["agentSpaceId", "associationId"]),
       ),
     },
-    input: Schemas_DisassociateServiceInput,
-    output: HttpApiSchema_Empty(204),
+    input: DisassociateServiceInput,
+    output: Empty(204),
     errors: [
       devOpsAgentErrorInternalServerException,
       devOpsAgentErrorResourceNotFoundException,
@@ -848,11 +829,9 @@ const enableOperatorAppOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_EnableOperatorAppInput.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
-      payload: Schemas_EnableOperatorAppInput.mapFields(
-        FxStruct_pick([
+      params: EnableOperatorAppInput.mapFields(pick(["agentSpaceId"])),
+      payload: EnableOperatorAppInput.mapFields(
+        pick([
           "idpClientSecret",
           "operatorAppRoleArn",
           "provider",
@@ -863,8 +842,8 @@ const enableOperatorAppOperation = () =>
         ]),
       ),
     },
-    input: Schemas_EnableOperatorAppInput,
-    output: Schemas_EnableOperatorAppResponseContent,
+    input: EnableOperatorAppInput,
+    output: EnableOperatorAppResponseContent,
     errors: [
       devOpsAgentErrorIdentityCenterServiceException,
       devOpsAgentErrorInternalServerException,
@@ -889,8 +868,8 @@ const getAccountUsageOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas_GetAccountUsageInput,
-    output: Schemas_GetAccountUsageResponseContent,
+    input: GetAccountUsageInput,
+    output: GetAccountUsageResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -914,15 +893,11 @@ const getAgentSpaceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAgentSpaceInput.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
-      query: Schemas_GetAgentSpaceInput.mapFields(
-        FxStruct_pick(["includedData"]),
-      ),
+      params: GetAgentSpaceInput.mapFields(pick(["agentSpaceId"])),
+      query: GetAgentSpaceInput.mapFields(pick(["includedData"])),
     },
-    input: Schemas_GetAgentSpaceInput,
-    output: Schemas_GetAgentSpaceResponseContent,
+    input: GetAgentSpaceInput,
+    output: GetAgentSpaceResponseContent,
     errors: [
       devOpsAgentErrorInternalServerException,
       devOpsAgentErrorResourceNotFoundException,
@@ -946,13 +921,11 @@ const getAssetOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAssetRequest.mapFields(
-        FxStruct_pick(["assetId", "agentSpaceId"]),
-      ),
-      query: Schemas_GetAssetRequest.mapFields(FxStruct_pick(["assetVersion"])),
+      params: GetAssetRequest.mapFields(pick(["assetId", "agentSpaceId"])),
+      query: GetAssetRequest.mapFields(pick(["assetVersion"])),
     },
-    input: Schemas_GetAssetRequest,
-    output: Schemas_GetAssetResponseContent,
+    input: GetAssetRequest,
+    output: GetAssetResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -976,15 +949,13 @@ const getAssetContentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAssetContentRequest.mapFields(
-        FxStruct_pick(["assetId", "agentSpaceId"]),
+      params: GetAssetContentRequest.mapFields(
+        pick(["assetId", "agentSpaceId"]),
       ),
-      query: Schemas_GetAssetContentRequest.mapFields(
-        FxStruct_pick(["assetVersion"]),
-      ),
+      query: GetAssetContentRequest.mapFields(pick(["assetVersion"])),
     },
-    input: Schemas_GetAssetContentRequest,
-    output: Schemas_GetAssetContentResponseContent,
+    input: GetAssetContentRequest,
+    output: GetAssetContentResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -1008,15 +979,13 @@ const getAssetFileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAssetFileRequest.mapFields(
-        FxStruct_pick(["path", "assetId", "agentSpaceId"]),
+      params: GetAssetFileRequest.mapFields(
+        pick(["path", "assetId", "agentSpaceId"]),
       ),
-      query: Schemas_GetAssetFileRequest.mapFields(
-        FxStruct_pick(["assetVersion"]),
-      ),
+      query: GetAssetFileRequest.mapFields(pick(["assetVersion"])),
     },
-    input: Schemas_GetAssetFileRequest,
-    output: Schemas_GetAssetFileResponseContent,
+    input: GetAssetFileRequest,
+    output: GetAssetFileResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -1040,12 +1009,12 @@ const getAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAssociationInput.mapFields(
-        FxStruct_pick(["agentSpaceId", "associationId"]),
+      params: GetAssociationInput.mapFields(
+        pick(["agentSpaceId", "associationId"]),
       ),
     },
-    input: Schemas_GetAssociationInput,
-    output: Schemas_GetAssociationResponseContent,
+    input: GetAssociationInput,
+    output: GetAssociationResponseContent,
     errors: [
       devOpsAgentErrorInternalServerException,
       devOpsAgentErrorResourceNotFoundException,
@@ -1069,12 +1038,10 @@ const getBacklogTaskOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetBacklogTaskRequest.mapFields(
-        FxStruct_pick(["agentSpaceId", "taskId"]),
-      ),
+      params: GetBacklogTaskRequest.mapFields(pick(["agentSpaceId", "taskId"])),
     },
-    input: Schemas_GetBacklogTaskRequest,
-    output: Schemas_GetBacklogTaskResponseContent,
+    input: GetBacklogTaskRequest,
+    output: GetBacklogTaskResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorConflictException,
@@ -1082,6 +1049,33 @@ const getBacklogTaskOperation = () =>
       devOpsAgentErrorResourceNotFoundException,
       devOpsAgentErrorThrottlingException,
       devOpsAgentErrorValidationException,
+      devOpsAgentErrorContentSizeExceededException,
+      devOpsAgentErrorInvalidParameterException,
+      devOpsAgentErrorServiceQuotaExceededException,
+    ],
+  }) as const;
+
+const getChatOperation = () =>
+  ({
+    hostPrefix: "dp.",
+    name: "GetChat",
+    method: "GET",
+    path: "/agents/agent-space/:agentSpaceId/chat/get/:executionId",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetChatRequest.mapFields(pick(["executionId", "agentSpaceId"])),
+    },
+    input: GetChatRequest,
+    output: GetChatResponseContent,
+    errors: [
+      devOpsAgentErrorAccessDeniedException,
+      devOpsAgentErrorInternalServerException,
+      devOpsAgentErrorResourceNotFoundException,
+      devOpsAgentErrorThrottlingException,
+      devOpsAgentErrorValidationException,
+      devOpsAgentErrorConflictException,
       devOpsAgentErrorContentSizeExceededException,
       devOpsAgentErrorInvalidParameterException,
       devOpsAgentErrorServiceQuotaExceededException,
@@ -1098,12 +1092,10 @@ const getOperatorAppOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetOperatorAppInput.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
+      params: GetOperatorAppInput.mapFields(pick(["agentSpaceId"])),
     },
-    input: Schemas_GetOperatorAppInput,
-    output: Schemas_GetOperatorAppResponseContent,
+    input: GetOperatorAppInput,
+    output: GetOperatorAppResponseContent,
     errors: [
       devOpsAgentErrorInternalServerException,
       devOpsAgentErrorValidationException,
@@ -1127,15 +1119,15 @@ const getRecommendationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetRecommendationRequest.mapFields(
-        FxStruct_pick(["agentSpaceId", "recommendationId"]),
+      params: GetRecommendationRequest.mapFields(
+        pick(["agentSpaceId", "recommendationId"]),
       ),
-      query: Schemas_GetRecommendationRequest.mapFields(
-        FxStruct_pick(["recommendationVersion"]),
+      query: GetRecommendationRequest.mapFields(
+        pick(["recommendationVersion"]),
       ),
     },
-    input: Schemas_GetRecommendationRequest,
-    output: Schemas_GetRecommendationResponseContent,
+    input: GetRecommendationRequest,
+    output: GetRecommendationResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -1159,10 +1151,10 @@ const getServiceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetServiceInput.mapFields(FxStruct_pick(["serviceId"])),
+      params: GetServiceInput.mapFields(pick(["serviceId"])),
     },
-    input: Schemas_GetServiceInput,
-    output: Schemas_GetServiceResponseContent,
+    input: GetServiceInput,
+    output: GetServiceResponseContent,
     errors: [
       devOpsAgentErrorInternalServerException,
       devOpsAgentErrorResourceNotFoundException,
@@ -1186,12 +1178,10 @@ const getTriggerOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetTriggerRequest.mapFields(
-        FxStruct_pick(["triggerId", "agentSpaceId"]),
-      ),
+      params: GetTriggerRequest.mapFields(pick(["triggerId", "agentSpaceId"])),
     },
-    input: Schemas_GetTriggerRequest,
-    output: Schemas_GetTriggerResponseContent,
+    input: GetTriggerRequest,
+    output: GetTriggerResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -1219,12 +1209,12 @@ const listAgentSpacesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListAgentSpacesInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "includedData"]),
+      query: ListAgentSpacesInput.mapFields(
+        pick(["maxResults", "nextToken", "includedData"]),
       ),
     },
-    input: Schemas_ListAgentSpacesInput,
-    output: Schemas_ListAgentSpacesResponseContent,
+    input: ListAgentSpacesInput,
+    output: ListAgentSpacesResponseContent,
     errors: [
       devOpsAgentErrorInternalServerException,
       devOpsAgentErrorValidationException,
@@ -1252,15 +1242,15 @@ const listAssetFilesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAssetFilesRequest.mapFields(
-        FxStruct_pick(["assetId", "agentSpaceId"]),
+      params: ListAssetFilesRequest.mapFields(
+        pick(["assetId", "agentSpaceId"]),
       ),
-      query: Schemas_ListAssetFilesRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "assetVersion"]),
+      query: ListAssetFilesRequest.mapFields(
+        pick(["nextToken", "maxResults", "assetVersion"]),
       ),
     },
-    input: Schemas_ListAssetFilesRequest,
-    output: Schemas_ListAssetFilesResponseContent,
+    input: ListAssetFilesRequest,
+    output: ListAssetFilesResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -1288,12 +1278,10 @@ const listAssetTypesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListAssetTypesRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
-      ),
+      query: ListAssetTypesRequest.mapFields(pick(["nextToken", "maxResults"])),
     },
-    input: Schemas_ListAssetTypesRequest,
-    output: Schemas_ListAssetTypesResponseContent,
+    input: ListAssetTypesRequest,
+    output: ListAssetTypesResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -1321,15 +1309,15 @@ const listAssetVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAssetVersionsRequest.mapFields(
-        FxStruct_pick(["assetId", "agentSpaceId"]),
+      params: ListAssetVersionsRequest.mapFields(
+        pick(["assetId", "agentSpaceId"]),
       ),
-      query: Schemas_ListAssetVersionsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListAssetVersionsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListAssetVersionsRequest,
-    output: Schemas_ListAssetVersionsResponseContent,
+    input: ListAssetVersionsRequest,
+    output: ListAssetVersionsResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -1357,11 +1345,9 @@ const listAssetsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAssetsRequest.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
-      query: Schemas_ListAssetsRequest.mapFields(
-        FxStruct_pick([
+      params: ListAssetsRequest.mapFields(pick(["agentSpaceId"])),
+      query: ListAssetsRequest.mapFields(
+        pick([
           "updatedBefore",
           "updatedAfter",
           "nextToken",
@@ -1370,8 +1356,8 @@ const listAssetsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListAssetsRequest,
-    output: Schemas_ListAssetsResponseContent,
+    input: ListAssetsRequest,
+    output: ListAssetsResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -1399,15 +1385,13 @@ const listAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAssociationsInput.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
-      query: Schemas_ListAssociationsInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "filterServiceTypes"]),
+      params: ListAssociationsInput.mapFields(pick(["agentSpaceId"])),
+      query: ListAssociationsInput.mapFields(
+        pick(["maxResults", "nextToken", "filterServiceTypes"]),
       ),
     },
-    input: Schemas_ListAssociationsInput,
-    output: Schemas_ListAssociationsResponseContent,
+    input: ListAssociationsInput,
+    output: ListAssociationsResponseContent,
     errors: [
       devOpsAgentErrorInternalServerException,
       devOpsAgentErrorResourceNotFoundException,
@@ -1435,15 +1419,13 @@ const listBacklogTasksOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListBacklogTasksRequest.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
-      payload: Schemas_ListBacklogTasksRequest.mapFields(
-        FxStruct_pick(["filter", "nextToken", "limit", "sortField", "order"]),
+      params: ListBacklogTasksRequest.mapFields(pick(["agentSpaceId"])),
+      payload: ListBacklogTasksRequest.mapFields(
+        pick(["filter", "nextToken", "limit", "sortField", "order"]),
       ),
     },
-    input: Schemas_ListBacklogTasksRequest,
-    output: Schemas_ListBacklogTasksResponseContent,
+    input: ListBacklogTasksRequest,
+    output: ListBacklogTasksResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -1467,21 +1449,19 @@ const listChatsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListChatsRequest.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
-      query: Schemas_ListChatsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "userId"]),
+      params: ListChatsRequest.mapFields(pick(["agentSpaceId"])),
+      query: ListChatsRequest.mapFields(
+        pick(["maxResults", "nextToken", "archiveStatus", "userId"]),
       ),
     },
-    input: Schemas_ListChatsRequest,
-    output: Schemas_ListChatsResponseContent,
+    input: ListChatsRequest,
+    output: ListChatsResponseContent,
     errors: [
+      devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
       devOpsAgentErrorResourceNotFoundException,
       devOpsAgentErrorThrottlingException,
       devOpsAgentErrorValidationException,
-      devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorConflictException,
       devOpsAgentErrorContentSizeExceededException,
       devOpsAgentErrorInvalidParameterException,
@@ -1503,15 +1483,13 @@ const listExecutionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListExecutionsRequest.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
-      payload: Schemas_ListExecutionsRequest.mapFields(
-        FxStruct_pick(["nextToken", "limit", "taskId"]),
+      params: ListExecutionsRequest.mapFields(pick(["agentSpaceId"])),
+      payload: ListExecutionsRequest.mapFields(
+        pick(["nextToken", "limit", "taskId"]),
       ),
     },
-    input: Schemas_ListExecutionsRequest,
-    output: Schemas_ListExecutionsResponseContent,
+    input: ListExecutionsRequest,
+    output: ListExecutionsResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorConflictException,
@@ -1539,15 +1517,13 @@ const listGoalsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListGoalsRequest.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
-      payload: Schemas_ListGoalsRequest.mapFields(
-        FxStruct_pick(["goalType", "nextToken", "limit", "status"]),
+      params: ListGoalsRequest.mapFields(pick(["agentSpaceId"])),
+      payload: ListGoalsRequest.mapFields(
+        pick(["goalType", "nextToken", "limit", "status"]),
       ),
     },
-    input: Schemas_ListGoalsRequest,
-    output: Schemas_ListGoalsResponseContent,
+    input: ListGoalsRequest,
+    output: ListGoalsResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -1575,21 +1551,13 @@ const listJournalRecordsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListJournalRecordsRequest.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
-      payload: Schemas_ListJournalRecordsRequest.mapFields(
-        FxStruct_pick([
-          "executionId",
-          "nextToken",
-          "recordType",
-          "limit",
-          "order",
-        ]),
+      params: ListJournalRecordsRequest.mapFields(pick(["agentSpaceId"])),
+      payload: ListJournalRecordsRequest.mapFields(
+        pick(["executionId", "nextToken", "recordType", "limit", "order"]),
       ),
     },
-    input: Schemas_ListJournalRecordsRequest,
-    output: Schemas_ListJournalRecordsResponseContent,
+    input: ListJournalRecordsRequest,
+    output: ListJournalRecordsResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorConflictException,
@@ -1613,15 +1581,11 @@ const listPendingMessagesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListPendingMessagesRequest.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
-      payload: Schemas_ListPendingMessagesRequest.mapFields(
-        FxStruct_pick(["executionId"]),
-      ),
+      params: ListPendingMessagesRequest.mapFields(pick(["agentSpaceId"])),
+      payload: ListPendingMessagesRequest.mapFields(pick(["executionId"])),
     },
-    input: Schemas_ListPendingMessagesRequest,
-    output: Schemas_ListPendingMessagesResponseContent,
+    input: ListPendingMessagesRequest,
+    output: ListPendingMessagesResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -1645,8 +1609,8 @@ const listPrivateConnectionsOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas_ListPrivateConnectionsInput,
-    output: Schemas_ListPrivateConnectionsResponseContent,
+    input: ListPrivateConnectionsInput,
+    output: ListPrivateConnectionsResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -1670,22 +1634,13 @@ const listRecommendationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListRecommendationsRequest.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
-      payload: Schemas_ListRecommendationsRequest.mapFields(
-        FxStruct_pick([
-          "goalId",
-          "nextToken",
-          "limit",
-          "priority",
-          "taskId",
-          "status",
-        ]),
+      params: ListRecommendationsRequest.mapFields(pick(["agentSpaceId"])),
+      payload: ListRecommendationsRequest.mapFields(
+        pick(["goalId", "nextToken", "limit", "priority", "taskId", "status"]),
       ),
     },
-    input: Schemas_ListRecommendationsRequest,
-    output: Schemas_ListRecommendationsResponseContent,
+    input: ListRecommendationsRequest,
+    output: ListRecommendationsResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -1713,12 +1668,12 @@ const listServicesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListServicesInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "filterServiceType"]),
+      query: ListServicesInput.mapFields(
+        pick(["maxResults", "nextToken", "filterServiceType"]),
       ),
     },
-    input: Schemas_ListServicesInput,
-    output: Schemas_ListServicesResponseContent,
+    input: ListServicesInput,
+    output: ListServicesResponseContent,
     errors: [
       devOpsAgentErrorInternalServerException,
       devOpsAgentErrorValidationException,
@@ -1742,12 +1697,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -1775,15 +1728,13 @@ const listTriggersOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTriggersRequest.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
-      query: Schemas_ListTriggersRequest.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "status"]),
+      params: ListTriggersRequest.mapFields(pick(["agentSpaceId"])),
+      query: ListTriggersRequest.mapFields(
+        pick(["nextToken", "maxResults", "status"]),
       ),
     },
-    input: Schemas_ListTriggersRequest,
-    output: Schemas_ListTriggersResponseContent,
+    input: ListTriggersRequest,
+    output: ListTriggersResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -1807,12 +1758,12 @@ const listWebhooksOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListWebhooksInput.mapFields(
-        FxStruct_pick(["agentSpaceId", "associationId"]),
+      params: ListWebhooksInput.mapFields(
+        pick(["agentSpaceId", "associationId"]),
       ),
     },
-    input: Schemas_ListWebhooksInput,
-    output: Schemas_ListWebhooksResponseContent,
+    input: ListWebhooksInput,
+    output: ListWebhooksResponseContent,
     errors: [
       devOpsAgentErrorInternalServerException,
       devOpsAgentErrorResourceNotFoundException,
@@ -1836,11 +1787,9 @@ const registerServiceOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_RegisterServiceInput.mapFields(
-        FxStruct_pick(["service"]),
-      ),
-      payload: Schemas_RegisterServiceInput.mapFields(
-        FxStruct_pick([
+      params: RegisterServiceInput.mapFields(pick(["service"])),
+      payload: RegisterServiceInput.mapFields(
+        pick([
           "privateConnectionName",
           "targetUrlPrivateConnectionName",
           "kmsKeyArn",
@@ -1851,8 +1800,8 @@ const registerServiceOperation = () =>
         ]),
       ),
     },
-    input: Schemas_RegisterServiceInput,
-    output: Schemas_RegisterServiceResponseContent,
+    input: RegisterServiceInput,
+    output: RegisterServiceResponseContent,
     errors: [
       devOpsAgentErrorInternalServerException,
       devOpsAgentErrorInvalidParameterException,
@@ -1876,11 +1825,9 @@ const sendMessageOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_SendMessageRequest.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
-      payload: Schemas_SendMessageRequest.mapFields(
-        FxStruct_pick([
+      params: SendMessageRequest.mapFields(pick(["agentSpaceId"])),
+      payload: SendMessageRequest.mapFields(
+        pick([
           "executionId",
           "modelTier",
           "context",
@@ -1890,25 +1837,23 @@ const sendMessageOperation = () =>
         ]),
       ),
     },
-    input: Schemas_SendMessageRequest,
-    output: HttpApiSchema_WithHeaders(
-      HttpApiSchema_StreamUint8Array({
+    input: SendMessageRequest,
+    output: WithHeaders(
+      StreamUint8Array({
         contentType: "application/vnd.amazon.eventstream",
       }),
-      FxSchema_toCodecStringTree(
-        Schemas_SendMessageResponse.mapFields(FxStruct_pick([])).pipe(
-          FxSchema_encodeKeys({}),
-        ),
+      toCodecStringTree(
+        SendMessageResponse.mapFields(pick([])).pipe(encodeKeys({})),
       ),
     ),
     errors: [
       devOpsAgentErrorAccessDeniedException,
+      devOpsAgentErrorConflictException,
       devOpsAgentErrorInternalServerException,
       devOpsAgentErrorResourceNotFoundException,
       devOpsAgentErrorServiceQuotaExceededException,
       devOpsAgentErrorThrottlingException,
       devOpsAgentErrorValidationException,
-      devOpsAgentErrorConflictException,
       devOpsAgentErrorContentSizeExceededException,
       devOpsAgentErrorInvalidParameterException,
     ],
@@ -1924,13 +1869,11 @@ const tagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: TagResourceRequest,
+    output: Empty(204),
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -1954,13 +1897,11 @@ const untagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: UntagResourceRequest,
+    output: Empty(204),
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -1984,15 +1925,13 @@ const updateAgentSpaceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateAgentSpaceInput.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
-      payload: Schemas_UpdateAgentSpaceInput.mapFields(
-        FxStruct_pick(["preferences", "name", "description", "locale"]),
+      params: UpdateAgentSpaceInput.mapFields(pick(["agentSpaceId"])),
+      payload: UpdateAgentSpaceInput.mapFields(
+        pick(["preferences", "name", "description", "locale", "awsSourceMode"]),
       ),
     },
-    input: Schemas_UpdateAgentSpaceInput,
-    output: Schemas_UpdateAgentSpaceResponseContent,
+    input: UpdateAgentSpaceInput,
+    output: UpdateAgentSpaceResponseContent,
     errors: [
       devOpsAgentErrorConflictException,
       devOpsAgentErrorInternalServerException,
@@ -2016,21 +1955,15 @@ const updateApprovalActionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateApprovalActionRequest.mapFields(
-        FxStruct_pick(["agentSpaceId", "approvalId"]),
+      params: UpdateApprovalActionRequest.mapFields(
+        pick(["agentSpaceId", "approvalId"]),
       ),
-      payload: Schemas_UpdateApprovalActionRequest.mapFields(
-        FxStruct_pick([
-          "reason",
-          "singleUse",
-          "finalPattern",
-          "action",
-          "ttlSeconds",
-        ]),
+      payload: UpdateApprovalActionRequest.mapFields(
+        pick(["reason", "singleUse", "finalPattern", "action", "ttlSeconds"]),
       ),
     },
-    input: Schemas_UpdateApprovalActionRequest,
-    output: Schemas_UpdateApprovalActionResponseContent,
+    input: UpdateApprovalActionRequest,
+    output: UpdateApprovalActionResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorConflictException,
@@ -2055,15 +1988,13 @@ const updateAssetOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateAssetRequest.mapFields(
-        FxStruct_pick(["assetId", "agentSpaceId"]),
-      ),
-      payload: Schemas_UpdateAssetRequest.mapFields(
-        FxStruct_pick(["metadata", "clientToken", "content"]),
+      params: UpdateAssetRequest.mapFields(pick(["assetId", "agentSpaceId"])),
+      payload: UpdateAssetRequest.mapFields(
+        pick(["metadata", "clientToken", "content"]),
       ),
     },
-    input: Schemas_UpdateAssetRequest,
-    output: Schemas_UpdateAssetResponseContent,
+    input: UpdateAssetRequest,
+    output: UpdateAssetResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorConflictException,
@@ -2088,15 +2019,15 @@ const updateAssetFileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateAssetFileRequest.mapFields(
-        FxStruct_pick(["path", "assetId", "agentSpaceId"]),
+      params: UpdateAssetFileRequest.mapFields(
+        pick(["path", "assetId", "agentSpaceId"]),
       ),
-      payload: Schemas_UpdateAssetFileRequest.mapFields(
-        FxStruct_pick(["metadata", "clientToken", "content"]),
+      payload: UpdateAssetFileRequest.mapFields(
+        pick(["metadata", "clientToken", "content"]),
       ),
     },
-    input: Schemas_UpdateAssetFileRequest,
-    output: Schemas_UpdateAssetFileResponseContent,
+    input: UpdateAssetFileRequest,
+    output: UpdateAssetFileResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorConflictException,
@@ -2120,15 +2051,15 @@ const updateAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateAssociationInput.mapFields(
-        FxStruct_pick(["agentSpaceId", "associationId"]),
+      params: UpdateAssociationInput.mapFields(
+        pick(["agentSpaceId", "associationId"]),
       ),
-      payload: Schemas_UpdateAssociationInput.mapFields(
-        FxStruct_pick(["capabilities", "configuration"]),
+      payload: UpdateAssociationInput.mapFields(
+        pick(["notificationPolicy", "capabilities", "configuration"]),
       ),
     },
-    input: Schemas_UpdateAssociationInput,
-    output: Schemas_UpdateAssociationResponseContent,
+    input: UpdateAssociationInput,
+    output: UpdateAssociationResponseContent,
     errors: [
       devOpsAgentErrorConflictException,
       devOpsAgentErrorInternalServerException,
@@ -2153,15 +2084,48 @@ const updateBacklogTaskOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateBacklogTaskRequest.mapFields(
-        FxStruct_pick(["agentSpaceId", "taskId"]),
+      params: UpdateBacklogTaskRequest.mapFields(
+        pick(["agentSpaceId", "taskId"]),
       ),
-      payload: Schemas_UpdateBacklogTaskRequest.mapFields(
-        FxStruct_pick(["clientToken", "taskStatus"]),
+      payload: UpdateBacklogTaskRequest.mapFields(
+        pick(["clientToken", "taskStatus"]),
       ),
     },
-    input: Schemas_UpdateBacklogTaskRequest,
-    output: Schemas_UpdateBacklogTaskResponseContent,
+    input: UpdateBacklogTaskRequest,
+    output: UpdateBacklogTaskResponseContent,
+    errors: [
+      devOpsAgentErrorAccessDeniedException,
+      devOpsAgentErrorConflictException,
+      devOpsAgentErrorInternalServerException,
+      devOpsAgentErrorResourceNotFoundException,
+      devOpsAgentErrorThrottlingException,
+      devOpsAgentErrorValidationException,
+      devOpsAgentErrorContentSizeExceededException,
+      devOpsAgentErrorInvalidParameterException,
+      devOpsAgentErrorServiceQuotaExceededException,
+    ],
+  }) as const;
+
+const updateChatOperation = () =>
+  ({
+    hostPrefix: "dp.",
+    name: "UpdateChat",
+    method: "PATCH",
+    path: "/agents/agent-space/:agentSpaceId/chat/:executionId",
+    idempotencyTokens: ["clientToken"],
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: UpdateChatRequest.mapFields(
+        pick(["executionId", "agentSpaceId"]),
+      ),
+      payload: UpdateChatRequest.mapFields(
+        pick(["summary", "clientToken", "archiveStatus"]),
+      ),
+    },
+    input: UpdateChatRequest,
+    output: UpdateChatResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorConflictException,
@@ -2186,15 +2150,13 @@ const updateGoalOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateGoalRequest.mapFields(
-        FxStruct_pick(["goalId", "agentSpaceId"]),
-      ),
-      payload: Schemas_UpdateGoalRequest.mapFields(
-        FxStruct_pick(["evaluationSchedule", "clientToken"]),
+      params: UpdateGoalRequest.mapFields(pick(["goalId", "agentSpaceId"])),
+      payload: UpdateGoalRequest.mapFields(
+        pick(["evaluationSchedule", "clientToken"]),
       ),
     },
-    input: Schemas_UpdateGoalRequest,
-    output: Schemas_UpdateGoalResponseContent,
+    input: UpdateGoalRequest,
+    output: UpdateGoalResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorConflictException,
@@ -2218,15 +2180,13 @@ const updateOperatorAppIdpConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateOperatorAppIdpConfigInput.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
-      payload: Schemas_UpdateOperatorAppIdpConfigInput.mapFields(
-        FxStruct_pick(["idpClientSecret"]),
+      params: UpdateOperatorAppIdpConfigInput.mapFields(pick(["agentSpaceId"])),
+      payload: UpdateOperatorAppIdpConfigInput.mapFields(
+        pick(["idpClientSecret"]),
       ),
     },
-    input: Schemas_UpdateOperatorAppIdpConfigInput,
-    output: Schemas_UpdateOperatorAppIdpConfigResponseContent,
+    input: UpdateOperatorAppIdpConfigInput,
+    output: UpdateOperatorAppIdpConfigResponseContent,
     errors: [
       devOpsAgentErrorInternalServerException,
       devOpsAgentErrorResourceNotFoundException,
@@ -2250,15 +2210,13 @@ const updatePrivateConnectionCertificateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdatePrivateConnectionCertificateInput.mapFields(
-        FxStruct_pick(["name"]),
-      ),
-      payload: Schemas_UpdatePrivateConnectionCertificateInput.mapFields(
-        FxStruct_pick(["certificate"]),
+      params: UpdatePrivateConnectionCertificateInput.mapFields(pick(["name"])),
+      payload: UpdatePrivateConnectionCertificateInput.mapFields(
+        pick(["certificate"]),
       ),
     },
-    input: Schemas_UpdatePrivateConnectionCertificateInput,
-    output: Schemas_UpdatePrivateConnectionCertificateResponseContent,
+    input: UpdatePrivateConnectionCertificateInput,
+    output: UpdatePrivateConnectionCertificateResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -2283,15 +2241,15 @@ const updateRecommendationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateRecommendationRequest.mapFields(
-        FxStruct_pick(["agentSpaceId", "recommendationId"]),
+      params: UpdateRecommendationRequest.mapFields(
+        pick(["agentSpaceId", "recommendationId"]),
       ),
-      payload: Schemas_UpdateRecommendationRequest.mapFields(
-        FxStruct_pick(["clientToken", "additionalContext", "status"]),
+      payload: UpdateRecommendationRequest.mapFields(
+        pick(["clientToken", "additionalContext", "status"]),
       ),
     },
-    input: Schemas_UpdateRecommendationRequest,
-    output: Schemas_UpdateRecommendationResponseContent,
+    input: UpdateRecommendationRequest,
+    output: UpdateRecommendationResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorConflictException,
@@ -2316,15 +2274,13 @@ const updateTriggerOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateTriggerRequest.mapFields(
-        FxStruct_pick(["triggerId", "agentSpaceId"]),
+      params: UpdateTriggerRequest.mapFields(
+        pick(["triggerId", "agentSpaceId"]),
       ),
-      payload: Schemas_UpdateTriggerRequest.mapFields(
-        FxStruct_pick(["clientToken", "status"]),
-      ),
+      payload: UpdateTriggerRequest.mapFields(pick(["clientToken", "status"])),
     },
-    input: Schemas_UpdateTriggerRequest,
-    output: Schemas_UpdateTriggerResponseContent,
+    input: UpdateTriggerRequest,
+    output: UpdateTriggerResponseContent,
     errors: [
       devOpsAgentErrorAccessDeniedException,
       devOpsAgentErrorInternalServerException,
@@ -2348,12 +2304,10 @@ const validateAwsAssociationsOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_ValidateAwsAssociationsInput.mapFields(
-        FxStruct_pick(["agentSpaceId"]),
-      ),
+      params: ValidateAwsAssociationsInput.mapFields(pick(["agentSpaceId"])),
     },
-    input: Schemas_ValidateAwsAssociationsInput,
-    output: HttpApiSchema_Empty(204),
+    input: ValidateAwsAssociationsInput,
+    output: Empty(204),
     errors: [
       devOpsAgentErrorInternalServerException,
       devOpsAgentErrorResourceNotFoundException,
@@ -2369,415 +2323,411 @@ const validateAwsAssociationsOperation = () =>
 
 /** Adds a specific service association to an AgentSpace. It overwrites the existing association of the same service. Returns 201 Created on success. */
 export const makeAssociateService = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(associateServiceOperation()),
   );
 
 /** Creates a new AgentSpace with the specified name and description. Duplicate space names are allowed. */
 export const makeCreateAgentSpace = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(createAgentSpaceOperation()),
   );
 
 /** Creates a new asset in the specified agent space */
 export const makeCreateAsset = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(createAssetOperation()),
   );
 
 /** Creates a file in an asset */
 export const makeCreateAssetFile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(createAssetFileOperation()),
   );
 
 /** Creates a new backlog task in the specified agent space */
 export const makeCreateBacklogTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(createBacklogTaskOperation()),
   );
 
 /** Creates a new chat execution in the specified agent space */
 export const makeCreateChat = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(createChatOperation()),
   );
 
 /** Creates a Private Connection to a target resource. */
 export const makeCreatePrivateConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(createPrivateConnectionOperation()),
   );
 
 /** Creates a new Trigger in the specified agent space */
 export const makeCreateTrigger = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(createTriggerOperation()),
   );
 
 /** Deletes an AgentSpace. This operation is idempotent and returns a 204 No Content response on success. Success means AWS accepted the request. */
 export const makeDeleteAgentSpace = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(deleteAgentSpaceOperation()),
   );
 
 /** Deletes an asset and all its files from the specified agent space Success means AWS accepted the request. */
 export const makeDeleteAsset = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(deleteAssetOperation()),
   );
 
 /** Deletes a file from an asset Success means AWS accepted the request. */
 export const makeDeleteAssetFile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(deleteAssetFileOperation()),
   );
 
 /** Deletes a Private Connection. The deletion is asynchronous and returns DELETE_IN_PROGRESS status. */
 export const makeDeletePrivateConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(deletePrivateConnectionOperation()),
   );
 
 /** Deletes a Trigger from the specified agent space Success means AWS accepted the request. */
 export const makeDeleteTrigger = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(deleteTriggerOperation()),
   );
 
 /** Deregister a service Success means AWS accepted the request. */
 export const makeDeregisterService = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(deregisterServiceOperation()),
   );
 
 /** Retrieves details of an existing Private Connection. */
 export const makeDescribePrivateConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(describePrivateConnectionOperation()),
   );
 
 /** Disable the Operator App for the specified AgentSpace Success means AWS accepted the request. */
 export const makeDisableOperatorApp = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(disableOperatorAppOperation()),
   );
 
 /** Deletes a specific service association from an AgentSpace. This operation is idempotent and returns a 204 No Content response on success. Success means AWS accepted the request. */
 export const makeDisassociateService = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(disassociateServiceOperation()),
   );
 
 /** Enable the Operator App to access the given AgentSpace */
 export const makeEnableOperatorApp = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(enableOperatorAppOperation()),
   );
 
 /** Retrieves monthly account usage metrics and limits for the AWS account. */
 export const makeGetAccountUsage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(getAccountUsageOperation()),
   );
 
 /** Retrieves detailed information about a specific AgentSpace. */
 export const makeGetAgentSpace = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(getAgentSpaceOperation()),
   );
 
 /** Gets an asset from the specified agent space */
 export const makeGetAsset = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(getAssetOperation()),
   );
 
 /** Gets an asset's content as a zip bundle */
 export const makeGetAssetContent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(getAssetContentOperation()),
   );
 
 /** Gets a file from an asset */
 export const makeGetAssetFile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(getAssetFileOperation()),
   );
 
 /** Retrieves given associations configured for a specific AgentSpace. */
 export const makeGetAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(getAssociationOperation()),
   );
 
 /** Gets a backlog task for the specified agent space and task id */
 export const makeGetBacklogTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(getBacklogTaskOperation()),
+  );
+
+/** Retrieves the details of a chat execution, including its execution ID, summary, timestamps, and archive status. */
+export const makeGetChat = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(devOpsAgentService)(getChatOperation()),
   );
 
 /** Get the full auth configuration of operator including any enabled auth flow */
 export const makeGetOperatorApp = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(getOperatorAppOperation()),
   );
 
 /** Retrieves a specific recommendation by its ID */
 export const makeGetRecommendation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(getRecommendationOperation()),
   );
 
 /** Retrieves given service by it's unique identifier */
 export const makeGetService = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(getServiceOperation()),
   );
 
 /** Gets a Trigger from the specified agent space */
 export const makeGetTrigger = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(getTriggerOperation()),
   );
 
 /** Lists all AgentSpaces with optional pagination. This call returns one page. Use listAgentSpacesPages to read subsequent pages. */
 export const makeListAgentSpaces = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(listAgentSpacesOperation()),
   );
 
 /** Lists files in an asset This call returns one page. Use listAssetFilesPages to read subsequent pages. */
 export const makeListAssetFiles = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(listAssetFilesOperation()),
   );
 
 /** Lists the supported asset types This call returns one page. Use listAssetTypesPages to read subsequent pages. */
 export const makeListAssetTypes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(listAssetTypesOperation()),
   );
 
 /** Lists versions of an asset in the specified agent space This call returns one page. Use listAssetVersionsPages to read subsequent pages. */
 export const makeListAssetVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(listAssetVersionsOperation()),
   );
 
 /** Lists assets in the specified agent space This call returns one page. Use listAssetsPages to read subsequent pages. */
 export const makeListAssets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(listAssetsOperation()),
   );
 
 /** List all associations for given AgentSpace This call returns one page. Use listAssociationsPages to read subsequent pages. */
 export const makeListAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(listAssociationsOperation()),
   );
 
 /** Lists backlog tasks in the specified agent space with optional filtering and sorting This call returns one page. Use listBacklogTasksPages to read subsequent pages. */
 export const makeListBacklogTasks = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(listBacklogTasksOperation()),
   );
 
 /** Retrieves a paginated list of the user's recent chat executions */
 export const makeListChats = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(listChatsOperation()),
   );
 
 /** List executions This call returns one page. Use listExecutionsPages to read subsequent pages. */
 export const makeListExecutions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(listExecutionsOperation()),
   );
 
 /** Lists goals in the specified agent space with optional filtering This call returns one page. Use listGoalsPages to read subsequent pages. */
 export const makeListGoals = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(listGoalsOperation()),
   );
 
 /** List journal records for a specific execution This call returns one page. Use listJournalRecordsPages to read subsequent pages. */
 export const makeListJournalRecords = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(listJournalRecordsOperation()),
   );
 
 /** List pending messages for a specific execution. */
 export const makeListPendingMessages = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(listPendingMessagesOperation()),
   );
 
 /** Lists all Private Connections in the caller's account. */
 export const makeListPrivateConnections = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(listPrivateConnectionsOperation()),
   );
 
 /** Lists recommendations for the specified agent space */
 export const makeListRecommendations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(listRecommendationsOperation()),
   );
 
 /** List a list of registered service on the account level. This call returns one page. Use listServicesPages to read subsequent pages. */
 export const makeListServices = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(listServicesOperation()),
   );
 
-/** Lists tags for the specified AWS DevOps Agent resource. */
+/** Lists tags for the specified AWS Ops Agent resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(listTagsForResourceOperation()),
   );
 
 /** Lists Triggers in the specified agent space This call returns one page. Use listTriggersPages to read subsequent pages. */
 export const makeListTriggers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(listTriggersOperation()),
   );
 
 /** List all webhooks for given Association */
 export const makeListWebhooks = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(listWebhooksOperation()),
   );
 
 /** This operation registers the specified service */
 export const makeRegisterService = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(registerServiceOperation()),
   );
 
 /** Sends a chat message and streams the response for the specified agent space execution The response includes metadata and an event stream. Keep the Effect scope open while reading the stream. */
 export const makeSendMessage = () =>
-  FxEffect_map(AwsClient, (aws) =>
-    FxFunction_flow(
+  map(AwsClient, (aws) =>
+    flow(
       aws.bindEventStreamResponseOperation(devOpsAgentService)(
         sendMessageOperation(),
-        FxSchema_Union([
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("contentBlockDelta"),
-            payload: awsJsonEventPayload(
-              Schemas_SendMessageContentBlockDeltaEvent,
-            ),
+        Union([
+          Struct({
+            eventType: Literal("contentBlockDelta"),
+            payload: awsJsonEventPayload(SendMessageContentBlockDeltaEvent),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("contentBlockStart"),
-            payload: awsJsonEventPayload(
-              Schemas_SendMessageContentBlockStartEvent,
-            ),
+          Struct({
+            eventType: Literal("contentBlockStart"),
+            payload: awsJsonEventPayload(SendMessageContentBlockStartEvent),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("contentBlockStop"),
-            payload: awsJsonEventPayload(
-              Schemas_SendMessageContentBlockStopEvent,
-            ),
+          Struct({
+            eventType: Literal("contentBlockStop"),
+            payload: awsJsonEventPayload(SendMessageContentBlockStopEvent),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("heartbeat"),
-            payload: awsJsonEventPayload(Schemas_SendMessageHeartbeatEvent),
+          Struct({
+            eventType: Literal("heartbeat"),
+            payload: awsJsonEventPayload(SendMessageHeartbeatEvent),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("responseCompleted"),
-            payload: awsJsonEventPayload(
-              Schemas_SendMessageResponseCompletedEvent,
-            ),
+          Struct({
+            eventType: Literal("responseCompleted"),
+            payload: awsJsonEventPayload(SendMessageResponseCompletedEvent),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("responseCreated"),
-            payload: awsJsonEventPayload(
-              Schemas_SendMessageResponseCreatedEvent,
-            ),
+          Struct({
+            eventType: Literal("responseCreated"),
+            payload: awsJsonEventPayload(SendMessageResponseCreatedEvent),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("responseFailed"),
-            payload: awsJsonEventPayload(
-              Schemas_SendMessageResponseFailedEvent,
-            ),
+          Struct({
+            eventType: Literal("responseFailed"),
+            payload: awsJsonEventPayload(SendMessageResponseFailedEvent),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("responseInProgress"),
-            payload: awsJsonEventPayload(
-              Schemas_SendMessageResponseInProgressEvent,
-            ),
+          Struct({
+            eventType: Literal("responseInProgress"),
+            payload: awsJsonEventPayload(SendMessageResponseInProgressEvent),
           }),
-          FxSchema_Struct({
-            eventType: FxSchema_Literal("summary"),
-            payload: awsJsonEventPayload(Schemas_SendMessageSummaryEvent),
+          Struct({
+            eventType: Literal("summary"),
+            payload: awsJsonEventPayload(SendMessageSummaryEvent),
           }),
-        ]).pipe(FxSchema_toTaggedUnion("eventType")),
+        ]).pipe(toTaggedUnion("eventType")),
         readAwsEventStream,
       ),
-      FxEffect_map((response) =>
-        FxStruct_assign(response.headers, { events: response.body }),
-      ),
+      map((response) => assign(response.headers, { events: response.body })),
     ),
   );
 
-/** Adds or overwrites tags for the specified AWS DevOps Agent resource. Success means AWS accepted the request. */
+/** Adds or overwrites tags for the specified AWS Ops Agent resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(tagResourceOperation()),
   );
 
-/** Removes tags from the specified AWS DevOps Agent resource. Success means AWS accepted the request. */
+/** Removes tags from the specified AWS Ops Agent resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(untagResourceOperation()),
   );
 
 /** Updates the information of an existing AgentSpace. */
 export const makeUpdateAgentSpace = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(updateAgentSpaceOperation()),
   );
 
 /** Updates an approval request with the terminal decision (APPROVED or REJECTED). A single operation handles both verbs via the action enum. */
 export const makeUpdateApprovalAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(updateApprovalActionOperation()),
   );
 
 /** Updates an asset in the specified agent space */
 export const makeUpdateAsset = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(updateAssetOperation()),
   );
 
 /** Updates a file in an asset */
 export const makeUpdateAssetFile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(updateAssetFileOperation()),
   );
 
 /** Partially updates the configuration of an existing service association for an AgentSpace. Present fields are fully replaced; absent fields are left unchanged. Returns 200 OK on success. */
 export const makeUpdateAssociation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(updateAssociationOperation()),
   );
 
 /** Update an existing backlog task. */
 export const makeUpdateBacklogTask = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(updateBacklogTaskOperation()),
+  );
+
+/** Updates a chat execution. You can use this operation to change the chat execution's summary or to archive or unarchive it. */
+export const makeUpdateChat = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(devOpsAgentService)(updateChatOperation()),
   );
 
 /** Update an existing goal */
 export const makeUpdateGoal = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(updateGoalOperation()),
   );
 
 /** Update the external Identity Provider configuration for the Operator App */
 export const makeUpdateOperatorAppIdpConfig = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(
       updateOperatorAppIdpConfigOperation(),
     ),
@@ -2785,7 +2735,7 @@ export const makeUpdateOperatorAppIdpConfig = () =>
 
 /** Updates the certificate associated with a Private Connection. */
 export const makeUpdatePrivateConnectionCertificate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(
       updatePrivateConnectionCertificateOperation(),
     ),
@@ -2793,281 +2743,254 @@ export const makeUpdatePrivateConnectionCertificate = () =>
 
 /** Updates an existing recommendation with new content, status, or metadata */
 export const makeUpdateRecommendation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(updateRecommendationOperation()),
   );
 
 /** Updates the status of an existing Trigger */
 export const makeUpdateTrigger = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(updateTriggerOperation()),
   );
 
 /** Validates an aws association and set status and returns a 204 No Content response on success. Success means AWS accepted the request. */
 export const makeValidateAwsAssociations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(devOpsAgentService)(validateAwsAssociationsOperation()),
   );
 
 /** The makeDevOpsAgentClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeDevOpsAgentClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(devOpsAgentService);
-    const bindEventStreamResponseOperation =
-      aws.bindEventStreamResponseOperation(devOpsAgentService);
-    const bindOperationPages = aws.bindOperationPages(devOpsAgentService);
-    const listAgentSpacesOperationDefinition = listAgentSpacesOperation();
-    const listAssetFilesOperationDefinition = listAssetFilesOperation();
-    const listAssetTypesOperationDefinition = listAssetTypesOperation();
-    const listAssetVersionsOperationDefinition = listAssetVersionsOperation();
-    const listAssetsOperationDefinition = listAssetsOperation();
-    const listAssociationsOperationDefinition = listAssociationsOperation();
-    const listBacklogTasksOperationDefinition = listBacklogTasksOperation();
-    const listExecutionsOperationDefinition = listExecutionsOperation();
-    const listGoalsOperationDefinition = listGoalsOperation();
-    const listJournalRecordsOperationDefinition = listJournalRecordsOperation();
-    const listServicesOperationDefinition = listServicesOperation();
-    const listTriggersOperationDefinition = listTriggersOperation();
-    return {
-      /** Adds a specific service association to an AgentSpace. It overwrites the existing association of the same service. Returns 201 Created on success. */
-      associateService: bindOperation(associateServiceOperation()),
-      /** Creates a new AgentSpace with the specified name and description. Duplicate space names are allowed. */
-      createAgentSpace: bindOperation(createAgentSpaceOperation()),
-      /** Creates a new asset in the specified agent space */
-      createAsset: bindOperation(createAssetOperation()),
-      /** Creates a file in an asset */
-      createAssetFile: bindOperation(createAssetFileOperation()),
-      /** Creates a new backlog task in the specified agent space */
-      createBacklogTask: bindOperation(createBacklogTaskOperation()),
-      /** Creates a new chat execution in the specified agent space */
-      createChat: bindOperation(createChatOperation()),
-      /** Creates a Private Connection to a target resource. */
-      createPrivateConnection: bindOperation(
-        createPrivateConnectionOperation(),
+export const makeDevOpsAgentClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(devOpsAgentService);
+  const bindEventStreamResponseOperation =
+    aws.bindEventStreamResponseOperation(devOpsAgentService);
+  const bindOperationPages = aws.bindOperationPages(devOpsAgentService);
+  const listAgentSpacesOperationDefinition = listAgentSpacesOperation();
+  const listAssetFilesOperationDefinition = listAssetFilesOperation();
+  const listAssetTypesOperationDefinition = listAssetTypesOperation();
+  const listAssetVersionsOperationDefinition = listAssetVersionsOperation();
+  const listAssetsOperationDefinition = listAssetsOperation();
+  const listAssociationsOperationDefinition = listAssociationsOperation();
+  const listBacklogTasksOperationDefinition = listBacklogTasksOperation();
+  const listExecutionsOperationDefinition = listExecutionsOperation();
+  const listGoalsOperationDefinition = listGoalsOperation();
+  const listJournalRecordsOperationDefinition = listJournalRecordsOperation();
+  const listServicesOperationDefinition = listServicesOperation();
+  const listTriggersOperationDefinition = listTriggersOperation();
+  return {
+    /** Adds a specific service association to an AgentSpace. It overwrites the existing association of the same service. Returns 201 Created on success. */
+    associateService: bindOperation(associateServiceOperation()),
+    /** Creates a new AgentSpace with the specified name and description. Duplicate space names are allowed. */
+    createAgentSpace: bindOperation(createAgentSpaceOperation()),
+    /** Creates a new asset in the specified agent space */
+    createAsset: bindOperation(createAssetOperation()),
+    /** Creates a file in an asset */
+    createAssetFile: bindOperation(createAssetFileOperation()),
+    /** Creates a new backlog task in the specified agent space */
+    createBacklogTask: bindOperation(createBacklogTaskOperation()),
+    /** Creates a new chat execution in the specified agent space */
+    createChat: bindOperation(createChatOperation()),
+    /** Creates a Private Connection to a target resource. */
+    createPrivateConnection: bindOperation(createPrivateConnectionOperation()),
+    /** Creates a new Trigger in the specified agent space */
+    createTrigger: bindOperation(createTriggerOperation()),
+    /** Deletes an AgentSpace. This operation is idempotent and returns a 204 No Content response on success. Success means AWS accepted the request. */
+    deleteAgentSpace: bindOperation(deleteAgentSpaceOperation()),
+    /** Deletes an asset and all its files from the specified agent space Success means AWS accepted the request. */
+    deleteAsset: bindOperation(deleteAssetOperation()),
+    /** Deletes a file from an asset Success means AWS accepted the request. */
+    deleteAssetFile: bindOperation(deleteAssetFileOperation()),
+    /** Deletes a Private Connection. The deletion is asynchronous and returns DELETE_IN_PROGRESS status. */
+    deletePrivateConnection: bindOperation(deletePrivateConnectionOperation()),
+    /** Deletes a Trigger from the specified agent space Success means AWS accepted the request. */
+    deleteTrigger: bindOperation(deleteTriggerOperation()),
+    /** Deregister a service Success means AWS accepted the request. */
+    deregisterService: bindOperation(deregisterServiceOperation()),
+    /** Retrieves details of an existing Private Connection. */
+    describePrivateConnection: bindOperation(
+      describePrivateConnectionOperation(),
+    ),
+    /** Disable the Operator App for the specified AgentSpace Success means AWS accepted the request. */
+    disableOperatorApp: bindOperation(disableOperatorAppOperation()),
+    /** Deletes a specific service association from an AgentSpace. This operation is idempotent and returns a 204 No Content response on success. Success means AWS accepted the request. */
+    disassociateService: bindOperation(disassociateServiceOperation()),
+    /** Enable the Operator App to access the given AgentSpace */
+    enableOperatorApp: bindOperation(enableOperatorAppOperation()),
+    /** Retrieves monthly account usage metrics and limits for the AWS account. */
+    getAccountUsage: bindOperation(getAccountUsageOperation()),
+    /** Retrieves detailed information about a specific AgentSpace. */
+    getAgentSpace: bindOperation(getAgentSpaceOperation()),
+    /** Gets an asset from the specified agent space */
+    getAsset: bindOperation(getAssetOperation()),
+    /** Gets an asset's content as a zip bundle */
+    getAssetContent: bindOperation(getAssetContentOperation()),
+    /** Gets a file from an asset */
+    getAssetFile: bindOperation(getAssetFileOperation()),
+    /** Retrieves given associations configured for a specific AgentSpace. */
+    getAssociation: bindOperation(getAssociationOperation()),
+    /** Gets a backlog task for the specified agent space and task id */
+    getBacklogTask: bindOperation(getBacklogTaskOperation()),
+    /** Retrieves the details of a chat execution, including its execution ID, summary, timestamps, and archive status. */
+    getChat: bindOperation(getChatOperation()),
+    /** Get the full auth configuration of operator including any enabled auth flow */
+    getOperatorApp: bindOperation(getOperatorAppOperation()),
+    /** Retrieves a specific recommendation by its ID */
+    getRecommendation: bindOperation(getRecommendationOperation()),
+    /** Retrieves given service by it's unique identifier */
+    getService: bindOperation(getServiceOperation()),
+    /** Gets a Trigger from the specified agent space */
+    getTrigger: bindOperation(getTriggerOperation()),
+    /** Lists all AgentSpaces with optional pagination. This call returns one page. Use listAgentSpacesPages to read subsequent pages. */
+    listAgentSpaces: bindOperation(listAgentSpacesOperationDefinition),
+    /** Lists files in an asset This call returns one page. Use listAssetFilesPages to read subsequent pages. */
+    listAssetFiles: bindOperation(listAssetFilesOperationDefinition),
+    /** Lists the supported asset types This call returns one page. Use listAssetTypesPages to read subsequent pages. */
+    listAssetTypes: bindOperation(listAssetTypesOperationDefinition),
+    /** Lists versions of an asset in the specified agent space This call returns one page. Use listAssetVersionsPages to read subsequent pages. */
+    listAssetVersions: bindOperation(listAssetVersionsOperationDefinition),
+    /** Lists assets in the specified agent space This call returns one page. Use listAssetsPages to read subsequent pages. */
+    listAssets: bindOperation(listAssetsOperationDefinition),
+    /** List all associations for given AgentSpace This call returns one page. Use listAssociationsPages to read subsequent pages. */
+    listAssociations: bindOperation(listAssociationsOperationDefinition),
+    /** Lists backlog tasks in the specified agent space with optional filtering and sorting This call returns one page. Use listBacklogTasksPages to read subsequent pages. */
+    listBacklogTasks: bindOperation(listBacklogTasksOperationDefinition),
+    /** Retrieves a paginated list of the user's recent chat executions */
+    listChats: bindOperation(listChatsOperation()),
+    /** List executions This call returns one page. Use listExecutionsPages to read subsequent pages. */
+    listExecutions: bindOperation(listExecutionsOperationDefinition),
+    /** Lists goals in the specified agent space with optional filtering This call returns one page. Use listGoalsPages to read subsequent pages. */
+    listGoals: bindOperation(listGoalsOperationDefinition),
+    /** List journal records for a specific execution This call returns one page. Use listJournalRecordsPages to read subsequent pages. */
+    listJournalRecords: bindOperation(listJournalRecordsOperationDefinition),
+    /** List pending messages for a specific execution. */
+    listPendingMessages: bindOperation(listPendingMessagesOperation()),
+    /** Lists all Private Connections in the caller's account. */
+    listPrivateConnections: bindOperation(listPrivateConnectionsOperation()),
+    /** Lists recommendations for the specified agent space */
+    listRecommendations: bindOperation(listRecommendationsOperation()),
+    /** List a list of registered service on the account level. This call returns one page. Use listServicesPages to read subsequent pages. */
+    listServices: bindOperation(listServicesOperationDefinition),
+    /** Lists tags for the specified AWS Ops Agent resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Lists Triggers in the specified agent space This call returns one page. Use listTriggersPages to read subsequent pages. */
+    listTriggers: bindOperation(listTriggersOperationDefinition),
+    /** List all webhooks for given Association */
+    listWebhooks: bindOperation(listWebhooksOperation()),
+    /** This operation registers the specified service */
+    registerService: bindOperation(registerServiceOperation()),
+    /** Sends a chat message and streams the response for the specified agent space execution The response includes metadata and an event stream. Keep the Effect scope open while reading the stream. */
+    sendMessage: flow(
+      bindEventStreamResponseOperation(
+        sendMessageOperation(),
+        Union([
+          Struct({
+            eventType: Literal("contentBlockDelta"),
+            payload: awsJsonEventPayload(SendMessageContentBlockDeltaEvent),
+          }),
+          Struct({
+            eventType: Literal("contentBlockStart"),
+            payload: awsJsonEventPayload(SendMessageContentBlockStartEvent),
+          }),
+          Struct({
+            eventType: Literal("contentBlockStop"),
+            payload: awsJsonEventPayload(SendMessageContentBlockStopEvent),
+          }),
+          Struct({
+            eventType: Literal("heartbeat"),
+            payload: awsJsonEventPayload(SendMessageHeartbeatEvent),
+          }),
+          Struct({
+            eventType: Literal("responseCompleted"),
+            payload: awsJsonEventPayload(SendMessageResponseCompletedEvent),
+          }),
+          Struct({
+            eventType: Literal("responseCreated"),
+            payload: awsJsonEventPayload(SendMessageResponseCreatedEvent),
+          }),
+          Struct({
+            eventType: Literal("responseFailed"),
+            payload: awsJsonEventPayload(SendMessageResponseFailedEvent),
+          }),
+          Struct({
+            eventType: Literal("responseInProgress"),
+            payload: awsJsonEventPayload(SendMessageResponseInProgressEvent),
+          }),
+          Struct({
+            eventType: Literal("summary"),
+            payload: awsJsonEventPayload(SendMessageSummaryEvent),
+          }),
+        ]).pipe(toTaggedUnion("eventType")),
+        readAwsEventStream,
       ),
-      /** Creates a new Trigger in the specified agent space */
-      createTrigger: bindOperation(createTriggerOperation()),
-      /** Deletes an AgentSpace. This operation is idempotent and returns a 204 No Content response on success. Success means AWS accepted the request. */
-      deleteAgentSpace: bindOperation(deleteAgentSpaceOperation()),
-      /** Deletes an asset and all its files from the specified agent space Success means AWS accepted the request. */
-      deleteAsset: bindOperation(deleteAssetOperation()),
-      /** Deletes a file from an asset Success means AWS accepted the request. */
-      deleteAssetFile: bindOperation(deleteAssetFileOperation()),
-      /** Deletes a Private Connection. The deletion is asynchronous and returns DELETE_IN_PROGRESS status. */
-      deletePrivateConnection: bindOperation(
-        deletePrivateConnectionOperation(),
-      ),
-      /** Deletes a Trigger from the specified agent space Success means AWS accepted the request. */
-      deleteTrigger: bindOperation(deleteTriggerOperation()),
-      /** Deregister a service Success means AWS accepted the request. */
-      deregisterService: bindOperation(deregisterServiceOperation()),
-      /** Retrieves details of an existing Private Connection. */
-      describePrivateConnection: bindOperation(
-        describePrivateConnectionOperation(),
-      ),
-      /** Disable the Operator App for the specified AgentSpace Success means AWS accepted the request. */
-      disableOperatorApp: bindOperation(disableOperatorAppOperation()),
-      /** Deletes a specific service association from an AgentSpace. This operation is idempotent and returns a 204 No Content response on success. Success means AWS accepted the request. */
-      disassociateService: bindOperation(disassociateServiceOperation()),
-      /** Enable the Operator App to access the given AgentSpace */
-      enableOperatorApp: bindOperation(enableOperatorAppOperation()),
-      /** Retrieves monthly account usage metrics and limits for the AWS account. */
-      getAccountUsage: bindOperation(getAccountUsageOperation()),
-      /** Retrieves detailed information about a specific AgentSpace. */
-      getAgentSpace: bindOperation(getAgentSpaceOperation()),
-      /** Gets an asset from the specified agent space */
-      getAsset: bindOperation(getAssetOperation()),
-      /** Gets an asset's content as a zip bundle */
-      getAssetContent: bindOperation(getAssetContentOperation()),
-      /** Gets a file from an asset */
-      getAssetFile: bindOperation(getAssetFileOperation()),
-      /** Retrieves given associations configured for a specific AgentSpace. */
-      getAssociation: bindOperation(getAssociationOperation()),
-      /** Gets a backlog task for the specified agent space and task id */
-      getBacklogTask: bindOperation(getBacklogTaskOperation()),
-      /** Get the full auth configuration of operator including any enabled auth flow */
-      getOperatorApp: bindOperation(getOperatorAppOperation()),
-      /** Retrieves a specific recommendation by its ID */
-      getRecommendation: bindOperation(getRecommendationOperation()),
-      /** Retrieves given service by it's unique identifier */
-      getService: bindOperation(getServiceOperation()),
-      /** Gets a Trigger from the specified agent space */
-      getTrigger: bindOperation(getTriggerOperation()),
-      /** Lists all AgentSpaces with optional pagination. This call returns one page. Use listAgentSpacesPages to read subsequent pages. */
-      listAgentSpaces: bindOperation(listAgentSpacesOperationDefinition),
-      /** Lists files in an asset This call returns one page. Use listAssetFilesPages to read subsequent pages. */
-      listAssetFiles: bindOperation(listAssetFilesOperationDefinition),
-      /** Lists the supported asset types This call returns one page. Use listAssetTypesPages to read subsequent pages. */
-      listAssetTypes: bindOperation(listAssetTypesOperationDefinition),
-      /** Lists versions of an asset in the specified agent space This call returns one page. Use listAssetVersionsPages to read subsequent pages. */
-      listAssetVersions: bindOperation(listAssetVersionsOperationDefinition),
-      /** Lists assets in the specified agent space This call returns one page. Use listAssetsPages to read subsequent pages. */
-      listAssets: bindOperation(listAssetsOperationDefinition),
-      /** List all associations for given AgentSpace This call returns one page. Use listAssociationsPages to read subsequent pages. */
-      listAssociations: bindOperation(listAssociationsOperationDefinition),
-      /** Lists backlog tasks in the specified agent space with optional filtering and sorting This call returns one page. Use listBacklogTasksPages to read subsequent pages. */
-      listBacklogTasks: bindOperation(listBacklogTasksOperationDefinition),
-      /** Retrieves a paginated list of the user's recent chat executions */
-      listChats: bindOperation(listChatsOperation()),
-      /** List executions This call returns one page. Use listExecutionsPages to read subsequent pages. */
-      listExecutions: bindOperation(listExecutionsOperationDefinition),
-      /** Lists goals in the specified agent space with optional filtering This call returns one page. Use listGoalsPages to read subsequent pages. */
-      listGoals: bindOperation(listGoalsOperationDefinition),
-      /** List journal records for a specific execution This call returns one page. Use listJournalRecordsPages to read subsequent pages. */
-      listJournalRecords: bindOperation(listJournalRecordsOperationDefinition),
-      /** List pending messages for a specific execution. */
-      listPendingMessages: bindOperation(listPendingMessagesOperation()),
-      /** Lists all Private Connections in the caller's account. */
-      listPrivateConnections: bindOperation(listPrivateConnectionsOperation()),
-      /** Lists recommendations for the specified agent space */
-      listRecommendations: bindOperation(listRecommendationsOperation()),
-      /** List a list of registered service on the account level. This call returns one page. Use listServicesPages to read subsequent pages. */
-      listServices: bindOperation(listServicesOperationDefinition),
-      /** Lists tags for the specified AWS DevOps Agent resource. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Lists Triggers in the specified agent space This call returns one page. Use listTriggersPages to read subsequent pages. */
-      listTriggers: bindOperation(listTriggersOperationDefinition),
-      /** List all webhooks for given Association */
-      listWebhooks: bindOperation(listWebhooksOperation()),
-      /** This operation registers the specified service */
-      registerService: bindOperation(registerServiceOperation()),
-      /** Sends a chat message and streams the response for the specified agent space execution The response includes metadata and an event stream. Keep the Effect scope open while reading the stream. */
-      sendMessage: FxFunction_flow(
-        bindEventStreamResponseOperation(
-          sendMessageOperation(),
-          FxSchema_Union([
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("contentBlockDelta"),
-              payload: awsJsonEventPayload(
-                Schemas_SendMessageContentBlockDeltaEvent,
-              ),
-            }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("contentBlockStart"),
-              payload: awsJsonEventPayload(
-                Schemas_SendMessageContentBlockStartEvent,
-              ),
-            }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("contentBlockStop"),
-              payload: awsJsonEventPayload(
-                Schemas_SendMessageContentBlockStopEvent,
-              ),
-            }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("heartbeat"),
-              payload: awsJsonEventPayload(Schemas_SendMessageHeartbeatEvent),
-            }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("responseCompleted"),
-              payload: awsJsonEventPayload(
-                Schemas_SendMessageResponseCompletedEvent,
-              ),
-            }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("responseCreated"),
-              payload: awsJsonEventPayload(
-                Schemas_SendMessageResponseCreatedEvent,
-              ),
-            }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("responseFailed"),
-              payload: awsJsonEventPayload(
-                Schemas_SendMessageResponseFailedEvent,
-              ),
-            }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("responseInProgress"),
-              payload: awsJsonEventPayload(
-                Schemas_SendMessageResponseInProgressEvent,
-              ),
-            }),
-            FxSchema_Struct({
-              eventType: FxSchema_Literal("summary"),
-              payload: awsJsonEventPayload(Schemas_SendMessageSummaryEvent),
-            }),
-          ]).pipe(FxSchema_toTaggedUnion("eventType")),
-          readAwsEventStream,
-        ),
-        FxEffect_map((response) =>
-          FxStruct_assign(response.headers, { events: response.body }),
-        ),
-      ),
-      /** Adds or overwrites tags for the specified AWS DevOps Agent resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes tags from the specified AWS DevOps Agent resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates the information of an existing AgentSpace. */
-      updateAgentSpace: bindOperation(updateAgentSpaceOperation()),
-      /** Updates an approval request with the terminal decision (APPROVED or REJECTED). A single operation handles both verbs via the action enum. */
-      updateApprovalAction: bindOperation(updateApprovalActionOperation()),
-      /** Updates an asset in the specified agent space */
-      updateAsset: bindOperation(updateAssetOperation()),
-      /** Updates a file in an asset */
-      updateAssetFile: bindOperation(updateAssetFileOperation()),
-      /** Partially updates the configuration of an existing service association for an AgentSpace. Present fields are fully replaced; absent fields are left unchanged. Returns 200 OK on success. */
-      updateAssociation: bindOperation(updateAssociationOperation()),
-      /** Update an existing backlog task. */
-      updateBacklogTask: bindOperation(updateBacklogTaskOperation()),
-      /** Update an existing goal */
-      updateGoal: bindOperation(updateGoalOperation()),
-      /** Update the external Identity Provider configuration for the Operator App */
-      updateOperatorAppIdpConfig: bindOperation(
-        updateOperatorAppIdpConfigOperation(),
-      ),
-      /** Updates the certificate associated with a Private Connection. */
-      updatePrivateConnectionCertificate: bindOperation(
-        updatePrivateConnectionCertificateOperation(),
-      ),
-      /** Updates an existing recommendation with new content, status, or metadata */
-      updateRecommendation: bindOperation(updateRecommendationOperation()),
-      /** Updates the status of an existing Trigger */
-      updateTrigger: bindOperation(updateTriggerOperation()),
-      /** Validates an aws association and set status and returns a 204 No Content response on success. Success means AWS accepted the request. */
-      validateAwsAssociations: bindOperation(
-        validateAwsAssociationsOperation(),
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAgentSpacesPages: bindOperationPages(
-        listAgentSpacesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAssetFilesPages: bindOperationPages(
-        listAssetFilesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAssetTypesPages: bindOperationPages(
-        listAssetTypesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAssetVersionsPages: bindOperationPages(
-        listAssetVersionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAssetsPages: bindOperationPages(listAssetsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAssociationsPages: bindOperationPages(
-        listAssociationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listBacklogTasksPages: bindOperationPages(
-        listBacklogTasksOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listExecutionsPages: bindOperationPages(
-        listExecutionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listGoalsPages: bindOperationPages(listGoalsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listJournalRecordsPages: bindOperationPages(
-        listJournalRecordsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listServicesPages: bindOperationPages(listServicesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTriggersPages: bindOperationPages(listTriggersOperationDefinition),
-    };
-  },
-);
+      map((response) => assign(response.headers, { events: response.body })),
+    ),
+    /** Adds or overwrites tags for the specified AWS Ops Agent resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes tags from the specified AWS Ops Agent resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates the information of an existing AgentSpace. */
+    updateAgentSpace: bindOperation(updateAgentSpaceOperation()),
+    /** Updates an approval request with the terminal decision (APPROVED or REJECTED). A single operation handles both verbs via the action enum. */
+    updateApprovalAction: bindOperation(updateApprovalActionOperation()),
+    /** Updates an asset in the specified agent space */
+    updateAsset: bindOperation(updateAssetOperation()),
+    /** Updates a file in an asset */
+    updateAssetFile: bindOperation(updateAssetFileOperation()),
+    /** Partially updates the configuration of an existing service association for an AgentSpace. Present fields are fully replaced; absent fields are left unchanged. Returns 200 OK on success. */
+    updateAssociation: bindOperation(updateAssociationOperation()),
+    /** Update an existing backlog task. */
+    updateBacklogTask: bindOperation(updateBacklogTaskOperation()),
+    /** Updates a chat execution. You can use this operation to change the chat execution's summary or to archive or unarchive it. */
+    updateChat: bindOperation(updateChatOperation()),
+    /** Update an existing goal */
+    updateGoal: bindOperation(updateGoalOperation()),
+    /** Update the external Identity Provider configuration for the Operator App */
+    updateOperatorAppIdpConfig: bindOperation(
+      updateOperatorAppIdpConfigOperation(),
+    ),
+    /** Updates the certificate associated with a Private Connection. */
+    updatePrivateConnectionCertificate: bindOperation(
+      updatePrivateConnectionCertificateOperation(),
+    ),
+    /** Updates an existing recommendation with new content, status, or metadata */
+    updateRecommendation: bindOperation(updateRecommendationOperation()),
+    /** Updates the status of an existing Trigger */
+    updateTrigger: bindOperation(updateTriggerOperation()),
+    /** Validates an aws association and set status and returns a 204 No Content response on success. Success means AWS accepted the request. */
+    validateAwsAssociations: bindOperation(validateAwsAssociationsOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAgentSpacesPages: bindOperationPages(
+      listAgentSpacesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAssetFilesPages: bindOperationPages(listAssetFilesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAssetTypesPages: bindOperationPages(listAssetTypesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAssetVersionsPages: bindOperationPages(
+      listAssetVersionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAssetsPages: bindOperationPages(listAssetsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAssociationsPages: bindOperationPages(
+      listAssociationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBacklogTasksPages: bindOperationPages(
+      listBacklogTasksOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listExecutionsPages: bindOperationPages(listExecutionsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listGoalsPages: bindOperationPages(listGoalsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listJournalRecordsPages: bindOperationPages(
+      listJournalRecordsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listServicesPages: bindOperationPages(listServicesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTriggersPages: bindOperationPages(listTriggersOperationDefinition),
+  };
+});

@@ -72,7 +72,7 @@ export const PostV2MoneyManagementPayoutIntentsInput =
           }),
           value: Schema.Number.annotate({
             description:
-              "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+              "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
           }).check(Schema.isInt()),
         }),
         [
@@ -242,6 +242,7 @@ export const PostV2MoneyManagementPayoutIntentsInput =
                             Schema.Literal("fps"),
                             Schema.Literal("rtp"),
                             Schema.Literal("sepa"),
+                            Schema.Literal("sepa_instant"),
                             Schema.Literal("swift"),
                           ]),
                         ).annotate({
@@ -435,6 +436,7 @@ export const PostV2MoneyManagementPayoutIntentsIdInput =
                               Schema.Literal("fps"),
                               Schema.Literal("rtp"),
                               Schema.Literal("sepa"),
+                              Schema.Literal("sepa_instant"),
                               Schema.Literal("swift"),
                             ]),
                           ).annotate({

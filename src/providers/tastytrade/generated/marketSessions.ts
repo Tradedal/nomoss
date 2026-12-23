@@ -513,7 +513,7 @@ export type GetMarketTimeSessionsQuery = {
 
 export const GetMarketTimeSessionsQuery = Schema.Struct({
   "from-date": Schema.optionalKey(
-    Schema.String.annotate({ default: "2026-11-16", format: "date" }),
+    Schema.String.annotate({ default: "2026-12-17", format: "date" }),
   ),
   "instrument-collection": Schema.optionalKey(
     Schema.Literals(["Equity", "CME", "CFE"]).annotate({ default: "Equity" }),
@@ -1288,7 +1288,7 @@ export type GetMarketTimeEquitiesSessionsNextQuery = { readonly date?: string };
 
 export const GetMarketTimeEquitiesSessionsNextQuery = Schema.Struct({
   date: Schema.optionalKey(
-    Schema.String.annotate({ default: "2026-11-16", format: "date" }),
+    Schema.String.annotate({ default: "2026-12-17", format: "date" }),
   ),
 });
 
@@ -1533,7 +1533,7 @@ export type GetMarketTimeEquitiesSessionsPreviousQuery = {
 
 export const GetMarketTimeEquitiesSessionsPreviousQuery = Schema.Struct({
   date: Schema.optionalKey(
-    Schema.String.annotate({ default: "2026-11-16", format: "date" }),
+    Schema.String.annotate({ default: "2026-12-17", format: "date" }),
   ),
 });
 
@@ -2492,7 +2492,7 @@ export type GetMarketTimeFuturesSessionsNextInstrumentCollectionQuery = {
 export const GetMarketTimeFuturesSessionsNextInstrumentCollectionQuery =
   Schema.Struct({
     date: Schema.optionalKey(
-      Schema.String.annotate({ default: "2026-11-16", format: "date" }),
+      Schema.String.annotate({ default: "2026-12-17", format: "date" }),
     ),
   });
 
@@ -2819,7 +2819,7 @@ export type GetMarketTimeFuturesSessionsPreviousInstrumentCollectionQuery = {
 export const GetMarketTimeFuturesSessionsPreviousInstrumentCollectionQuery =
   Schema.Struct({
     date: Schema.optionalKey(
-      Schema.String.annotate({ default: "2026-11-16", format: "date" }),
+      Schema.String.annotate({ default: "2026-12-17", format: "date" }),
     ),
   });
 
@@ -3751,7 +3751,7 @@ export class TastytradeMarketSessionsApi extends HttpApi.make(
   "TastytradeMarketSessionsApi",
 )
   .annotate(OpenApi.Title, "Market Sessions")
-  .annotate(OpenApi.Version, "2.3.0")
+  .annotate(OpenApi.Version, "2.5.0")
   .annotate(OpenApi.Description, "tastytrade Market Sessions API.")
   .annotate(OpenApi.Servers, [
     { url: "https://api.cert.tastyworks.com", description: "Sandbox" },

@@ -43,7 +43,13 @@ export type StripeRefundPropsEntity = {
 
 export const StripeRefundPropsEntitySchema = annotateResourceSchema(
   Schema.Struct({
-    amount: Schema.optionalKey(Schema.Int),
+    amount: Schema.optionalKey(
+      Schema.Int.check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
+    ),
     charge: Schema.optionalKey(
       Schema.Union([
         Schema.Union([
@@ -100,11 +106,17 @@ export const StripeRefundPropsEntitySchema = annotateResourceSchema(
       Schema.String.annotate({
         description:
           "For payment methods without native refund support (e.g., Konbini, PromptPay), use this email from the customer to receive refund instructions.",
-      }).check(
-        Schema.isMaxCodePoints(800).annotate({
-          expected: "a string with at most 800 code points",
-        }),
-      ),
+      })
+        .check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        )
+        .check(
+          Schema.isMaxCodePoints(800).annotate({
+            expected: "a string with at most 800 code points",
+          }),
+        ),
     ),
     metadata: Schema.optionalKey(
       StripeRefundPropsSchemaInputResourceInputAlternatives,

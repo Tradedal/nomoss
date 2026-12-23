@@ -44,7 +44,14 @@ export const GetRefundsInput = /* @__PURE__ */ initializeSchema(() =>
 export type GetRefundsInput = typeof GetRefundsInput.Type;
 export const PostRefundsInput = /* @__PURE__ */ initializeSchema(() =>
   Schema.Struct({
-    amount: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+    amount: Schema.optionalKey(
+      Schema.Number.check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
+    ),
     charge: Schema.optionalKey(
       Schema.String.annotate({
         description: "The identifier of the charge to refund.",
@@ -72,11 +79,14 @@ export const PostRefundsInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.String.annotate({
         description:
           "For payment methods without native refund support (e.g., Konbini, PromptPay), use this email from the customer to receive refund instructions.",
-      }).check(Schema.isMaxCodePoints(800)),
+      }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(800)),
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -137,7 +147,10 @@ export const PostRefundsRefundInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:

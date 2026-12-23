@@ -329,6 +329,47 @@ export const Stripev2_error_accounts_v2_access_blocked =
   );
 export type Stripev2_error_accounts_v2_access_blocked =
   typeof Stripev2_error_accounts_v2_access_blocked.Type;
+export const Stripev2_error_kyc_access_not_allowed_for_account_list =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal(
+              "kyc_access_not_allowed_for_account_list",
+            ).annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.kyc_access_not_allowed_for_account_list",
+      description:
+        "KYC Read restricted API keys don't support listing accounts.",
+    }),
+  );
+export type Stripev2_error_kyc_access_not_allowed_for_account_list =
+  typeof Stripev2_error_kyc_access_not_allowed_for_account_list.Type;
 export const Stripev2_error_account_capability_not_supported =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -1738,6 +1779,47 @@ export const Stripev2_error_capability_cannot_be_unrequested_due_to_other_capabi
   );
 export type Stripev2_error_capability_cannot_be_unrequested_due_to_other_capability_requirement =
   typeof Stripev2_error_capability_cannot_be_unrequested_due_to_other_capability_requirement.Type;
+export const Stripev2_error_capability_management_not_distributable =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal(
+              "capability_management_not_distributable",
+            ).annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.capability_management_not_distributable",
+      description:
+        "The platform cannot request this capability for connected accounts.",
+    }),
+  );
+export type Stripev2_error_capability_management_not_distributable =
+  typeof Stripev2_error_capability_management_not_distributable.Type;
 export const Stripev2_error_capability_not_available_for_dashboard_type =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -2045,6 +2127,44 @@ export const Stripev2_error_capability_not_available_without_other_capability_in
   );
 export type Stripev2_error_capability_not_available_without_other_capability_in_country =
   typeof Stripev2_error_capability_not_available_without_other_capability_in_country.Type;
+export const Stripev2_error_capability_not_distributable =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal("capability_not_distributable").annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.capability_not_distributable",
+      description: "Provisioning authority is restricted or rejected.",
+    }),
+  );
+export type Stripev2_error_capability_not_distributable =
+  typeof Stripev2_error_capability_not_distributable.Type;
 export const Stripev2_error_configuration_creation_invalid =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -2087,6 +2207,45 @@ export const Stripev2_error_configuration_creation_invalid =
   );
 export type Stripev2_error_configuration_creation_invalid =
   typeof Stripev2_error_configuration_creation_invalid.Type;
+export const Stripev2_error_configuration_not_distributable =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal("configuration_not_distributable").annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.configuration_not_distributable",
+      description:
+        "Provisioning authority has not been requested or is pending.",
+    }),
+  );
+export type Stripev2_error_configuration_not_distributable =
+  typeof Stripev2_error_configuration_not_distributable.Type;
 export const Stripev2_error_connect_identity_not_verified =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -4326,7 +4485,8 @@ export const Stripev2_error_unsupported_field_for_configs =
       ],
     ).annotate({
       identifier: "Stripev2.error.unsupported_field_for_configs",
-      description: "Cannot set responsibilities on the current configurations.",
+      description:
+        "Cannot set `dashboard` or `defaults.responsibilities` on the Account's current configurations.",
     }),
   );
 export type Stripev2_error_unsupported_field_for_configs =
@@ -4576,6 +4736,133 @@ export const Stripev2_error_account_not_yet_compatible_with_v2 =
   );
 export type Stripev2_error_account_not_yet_compatible_with_v2 =
   typeof Stripev2_error_account_not_yet_compatible_with_v2.Type;
+export const Stripev2_error_kyc_access_full_service_agreement_not_supported =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal(
+              "kyc_access_full_service_agreement_not_supported",
+            ).annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            doc_url: Schema.String.annotate({
+              description: "A URL to more information about the error reported",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripev2.error.kyc_access_full_service_agreement_not_supported",
+      description:
+        "The connected account is not capable of accepting the full service agreement required for KYC read.",
+    }),
+  );
+export type Stripev2_error_kyc_access_full_service_agreement_not_supported =
+  typeof Stripev2_error_kyc_access_full_service_agreement_not_supported.Type;
+export const Stripev2_error_kyc_access_not_allowed_for_country =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal("kyc_access_not_allowed_for_country").annotate(
+              {
+                description:
+                  "Short code to identify the error, should not be handled programmatically",
+              },
+            ),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.kyc_access_not_allowed_for_country",
+      description:
+        "The connected account's country doesn't support sharing KYC data via KYC read.",
+    }),
+  );
+export type Stripev2_error_kyc_access_not_allowed_for_country =
+  typeof Stripev2_error_kyc_access_not_allowed_for_country.Type;
+export const Stripev2_error_kyc_access_not_allowed_service_agreement =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal(
+              "kyc_access_not_allowed_service_agreement",
+            ).annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.kyc_access_not_allowed_service_agreement",
+      description:
+        "The connected account hasn't accepted the full service agreement required for KYC read.",
+    }),
+  );
+export type Stripev2_error_kyc_access_not_allowed_service_agreement =
+  typeof Stripev2_error_kyc_access_not_allowed_service_agreement.Type;
 export const Stripev2_error_v1_account_instead_of_v2_account =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -5406,6 +5693,86 @@ export const Stripev2_error_immutable_identity_param =
   );
 export type Stripev2_error_immutable_identity_param =
   typeof Stripev2_error_immutable_identity_param.Type;
+export const Stripev2_error_account_configuration_update_not_supported =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal(
+              "account_configuration_update_not_supported",
+            ).annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.account_configuration_update_not_supported",
+      description:
+        "Updating the supplied account configuration is not supported.",
+    }),
+  );
+export type Stripev2_error_account_configuration_update_not_supported =
+  typeof Stripev2_error_account_configuration_update_not_supported.Type;
+export const Stripev2_error_account_update_not_supported =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal("account_update_not_supported").annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.account_update_not_supported",
+      description:
+        "Updating this account is not supported, regardless of the supplied fields.",
+    }),
+  );
+export type Stripev2_error_account_update_not_supported =
+  typeof Stripev2_error_account_update_not_supported.Type;
 export const Stripev2_error_attach_payment_method_to_customer =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -6125,6 +6492,501 @@ export const Stripev2_error_stripe_loss_liable_cannot_be_deleted =
   );
 export type Stripev2_error_stripe_loss_liable_cannot_be_deleted =
   typeof Stripev2_error_stripe_loss_liable_cannot_be_deleted.Type;
+export const Stripev2_error_account_rejection_not_permitted =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal("account_rejection_not_permitted").annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            doc_url: Schema.String.annotate({
+              description: "A URL to more information about the error reported",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.account_rejection_not_permitted",
+      description: "The Account cannot be rejected by the platform.",
+    }),
+  );
+export type Stripev2_error_account_rejection_not_permitted =
+  typeof Stripev2_error_account_rejection_not_permitted.Type;
+export const Stripev2_error_invalid_fields = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal("invalid_fields").annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            flag_set_id: Schema.String,
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.invalid_fields",
+      description: "",
+    }),
+);
+export type Stripev2_error_invalid_fields =
+  typeof Stripev2_error_invalid_fields.Type;
+export const Stripev2_error_account_not_rejected_by_platform =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal("account_not_rejected_by_platform").annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.account_not_rejected_by_platform",
+      description:
+        "The Account does not have a platform rejection that can be reversed.",
+    }),
+  );
+export type Stripev2_error_account_not_rejected_by_platform =
+  typeof Stripev2_error_account_not_rejected_by_platform.Type;
+export const Stripev2_error_platform_rejected_cannot_unreject =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal("platform_rejected_cannot_unreject").annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.platform_rejected_cannot_unreject",
+      description:
+        "The Account cannot be unrejected because the platform that controls it is rejected.",
+    }),
+  );
+export type Stripev2_error_platform_rejected_cannot_unreject =
+  typeof Stripev2_error_platform_rejected_cannot_unreject.Type;
+export const Stripev2_error_claimable_sandbox_account_not_configured =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal(
+              "claimable_sandbox_account_not_configured",
+            ).annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.claimable_sandbox_account_not_configured",
+      description:
+        "The account calling the API is not an app managed sandbox associated with a claimable sandbox Stripe App.\nSee the [claimable sandboxes guide](https://docs.stripe.com/sandboxes/claimable-sandboxes) on how to set up a claimable sandbox Stripe App.",
+    }),
+  );
+export type Stripev2_error_claimable_sandbox_account_not_configured =
+  typeof Stripev2_error_claimable_sandbox_account_not_configured.Type;
+export const Stripev2_error_claimable_sandbox_app_public_version_missing =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal(
+              "claimable_sandbox_app_public_version_missing",
+            ).annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.claimable_sandbox_app_public_version_missing",
+      description:
+        "When channel is set to public but the app does not have a published version configured.",
+    }),
+  );
+export type Stripev2_error_claimable_sandbox_app_public_version_missing =
+  typeof Stripev2_error_claimable_sandbox_app_public_version_missing.Type;
+export const Stripev2_error_claimable_sandbox_app_test_version_missing =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal(
+              "claimable_sandbox_app_test_version_missing",
+            ).annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.claimable_sandbox_app_test_version_missing",
+      description:
+        "When channel is set to testing but the app does not have a test version configured.",
+    }),
+  );
+export type Stripev2_error_claimable_sandbox_app_test_version_missing =
+  typeof Stripev2_error_claimable_sandbox_app_test_version_missing.Type;
+export const Stripev2_error_claimable_sandbox_app_testing_channel_install_limit_exceeded =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal(
+              "claimable_sandbox_app_testing_channel_install_limit_exceeded",
+            ).annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripev2.error.claimable_sandbox_app_testing_channel_install_limit_exceeded",
+      description:
+        "When the account has reached its testing channel live mode install limit and can no longer provision new claimable sandboxes in the testing channel.",
+    }),
+  );
+export type Stripev2_error_claimable_sandbox_app_testing_channel_install_limit_exceeded =
+  typeof Stripev2_error_claimable_sandbox_app_testing_channel_install_limit_exceeded.Type;
+export const Stripev2_error_claimable_sandbox_creation_rate_limit_exceeded =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal(
+              "claimable_sandbox_creation_rate_limit_exceeded",
+            ).annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+            type: Schema.Literal("rate_limit").annotate({
+              description: "The type of error returned",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripev2.error.claimable_sandbox_creation_rate_limit_exceeded",
+      description:
+        "When the account reaches its claimable sandbox creation rate limit for the public channel.",
+    }),
+  );
+export type Stripev2_error_claimable_sandbox_creation_rate_limit_exceeded =
+  typeof Stripev2_error_claimable_sandbox_creation_rate_limit_exceeded.Type;
+export const Stripev2_error_claimable_sandbox_monthly_quota_exceeded =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal(
+              "claimable_sandbox_monthly_quota_exceeded",
+            ).annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.claimable_sandbox_monthly_quota_exceeded",
+      description:
+        "When the account has reached its claimable sandbox creation limit for the rolling 30-day period.",
+    }),
+  );
+export type Stripev2_error_claimable_sandbox_monthly_quota_exceeded =
+  typeof Stripev2_error_claimable_sandbox_monthly_quota_exceeded.Type;
+export const Stripev2_error_claimable_sandbox_testing_creation_rate_limit_exceeded =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal(
+              "claimable_sandbox_testing_creation_rate_limit_exceeded",
+            ).annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+            type: Schema.Literal("rate_limit").annotate({
+              description: "The type of error returned",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripev2.error.claimable_sandbox_testing_creation_rate_limit_exceeded",
+      description:
+        "When the account reaches its claimable sandbox creation rate limit for the testing channel.",
+    }),
+  );
+export type Stripev2_error_claimable_sandbox_testing_creation_rate_limit_exceeded =
+  typeof Stripev2_error_claimable_sandbox_testing_creation_rate_limit_exceeded.Type;
+export const Stripev2_error_claimable_sandbox_cannot_renew_link =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal(
+              "claimable_sandbox_cannot_renew_link",
+            ).annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.claimable_sandbox_cannot_renew_link",
+      description:
+        "When attempting to renew the claimable sandbox onboarding link, the sandbox is not `unclaimed` or `claimed`.",
+    }),
+  );
+export type Stripev2_error_claimable_sandbox_cannot_renew_link =
+  typeof Stripev2_error_claimable_sandbox_cannot_renew_link.Type;
 export const Stripev2_error_expired_azure_partner_authorization =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -7567,8 +8429,7 @@ export const Stripev2_error_us_bank_account_microdeposits_failed_to_send =
       ],
     ).annotate({
       identifier: "Stripev2.error.us_bank_account_microdeposits_failed_to_send",
-      description:
-        "Returned when an attempt is made to confirm microdeposits before the microdeposits have been sent.",
+      description: "Returned when Stripe was unable to send the microdeposits.",
     }),
   );
 export type Stripev2_error_us_bank_account_microdeposits_failed_to_send =
@@ -8527,7 +9388,7 @@ export const Stripev2_error_inbound_transfer_from_payment_method_mandate_inactiv
       identifier:
         "Stripev2.error.inbound_transfer_from_payment_method_mandate_inactive",
       description:
-        "Returned when the payment method's scheme requires an active mandate (e.g. UK Bacs) but no active\nInboundTransferMandate authorizes Stripe to debit it.",
+        "Returned when the payment method's scheme requires an active mandate but no active\nInboundTransferMandate authorizes Stripe to debit it.",
     }),
   );
 export type Stripev2_error_inbound_transfer_from_payment_method_mandate_inactive =
@@ -9822,6 +10683,56 @@ export const Stripev2_error_fx_quote_expired = /* @__PURE__ */ initializeSchema(
 );
 export type Stripev2_error_fx_quote_expired =
   typeof Stripev2_error_fx_quote_expired.Type;
+export const Stripev2_error_hitl_confirmation_required =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            approval_request_id: Schema.String.annotate({
+              description: "The ID of the approval request for this operation.",
+            }),
+            code: Schema.Literal("hitl_confirmation_required").annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            confirmation_url: Schema.String.annotate({
+              description:
+                "The Dashboard page where the requester confirms this operation.",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+            user_message: Schema.String.annotate({
+              description:
+                "A user-friendly message that can be shown to end-users",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.hitl_confirmation_required",
+      description:
+        "The requester must confirm the operation in the Dashboard before it can execute.",
+    }),
+  );
+export type Stripev2_error_hitl_confirmation_required =
+  typeof Stripev2_error_hitl_confirmation_required.Type;
 export const Stripev2_error_idempotency_conflict =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -10360,6 +11271,51 @@ export const Stripev2_error_outbound_flow_unsupported_currency =
   );
 export type Stripev2_error_outbound_flow_unsupported_currency =
   typeof Stripev2_error_outbound_flow_unsupported_currency.Type;
+export const Stripev2_error_outbound_payment_amount_limit_exceeded =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal(
+              "outbound_payment_amount_limit_exceeded",
+            ).annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+            user_message: Schema.String.annotate({
+              description:
+                "A user-friendly message that can be shown to end-users",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.outbound_payment_amount_limit_exceeded",
+      description:
+        "Error returned when the OutboundPayment would exceed a sending limit on your account.",
+    }),
+  );
+export type Stripev2_error_outbound_payment_amount_limit_exceeded =
+  typeof Stripev2_error_outbound_payment_amount_limit_exceeded.Type;
 export const Stripev2_error_outbound_payment_cannot_be_processed =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -11885,6 +12841,49 @@ export const Stripev2_error_to_recipient_not_found =
   );
 export type Stripev2_error_to_recipient_not_found =
   typeof Stripev2_error_to_recipient_not_found.Type;
+export const Stripev2_error_transaction_limit_exceeded =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal("transaction_limit_exceeded").annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+            user_message: Schema.String.annotate({
+              description:
+                "A user-friendly message that can be shown to end-users",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.transaction_limit_exceeded",
+      description:
+        "Error returned when the OutboundPayment/OutboundTransfer would exceed a sending limit on your account.",
+    }),
+  );
+export type Stripev2_error_transaction_limit_exceeded =
+  typeof Stripev2_error_transaction_limit_exceeded.Type;
 export const Stripev2_error_unsupported_parameter_delivery_options =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -12304,45 +13303,6 @@ export const Stripev2_error_incompatible_payout_method_currency =
   );
 export type Stripev2_error_incompatible_payout_method_currency =
   typeof Stripev2_error_incompatible_payout_method_currency.Type;
-export const Stripev2_error_invalid_fields = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema.StructWithRest(
-      Schema.Struct({
-        error: Schema.StructWithRest(
-          Schema.Struct({
-            code: Schema.Literal("invalid_fields").annotate({
-              description:
-                "Short code to identify the error, should not be handled programmatically",
-            }),
-            flag_set_id: Schema.String,
-            message: Schema.String.annotate({
-              description:
-                "A human-readable message providing more details about the error",
-            }),
-          }),
-          [
-            Schema.Record(
-              Schema.String,
-              Schema.Json.annotate({ expected: "JSON value" }),
-            ),
-          ],
-        ).annotate({
-          description: "Information about the error that occurred",
-        }),
-      }),
-      [
-        Schema.Record(
-          Schema.String,
-          Schema.Json.annotate({ expected: "JSON value" }),
-        ),
-      ],
-    ).annotate({
-      identifier: "Stripev2.error.invalid_fields",
-      description: "",
-    }),
-);
-export type Stripev2_error_invalid_fields =
-  typeof Stripev2_error_invalid_fields.Type;
 export const Stripev2_error_invalid_payout_method =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -13703,3 +14663,354 @@ export const Stripev2_error_recipient_verification_not_acknowledgable =
   );
 export type Stripev2_error_recipient_verification_not_acknowledgable =
   typeof Stripev2_error_recipient_verification_not_acknowledgable.Type;
+export const Stripev2_error_account_inaccessible =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal("account_inaccessible").annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.account_inaccessible",
+      description:
+        "Error returned when the caller does not have access to the requested account.",
+    }),
+  );
+export type Stripev2_error_account_inaccessible =
+  typeof Stripev2_error_account_inaccessible.Type;
+export const Stripev2_error_invalid_account_details =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal("invalid_account_details").annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.invalid_account_details",
+      description:
+        "Error returned when account_details does not specify exactly one selector accepted by the endpoint.",
+    }),
+  );
+export type Stripev2_error_invalid_account_details =
+  typeof Stripev2_error_invalid_account_details.Type;
+export const Stripev2_error_signal_inaccessible =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal("signal_inaccessible").annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.signal_inaccessible",
+      description:
+        "Error returned when the caller does not have access to the requested signal.",
+    }),
+  );
+export type Stripev2_error_signal_inaccessible =
+  typeof Stripev2_error_signal_inaccessible.Type;
+export const Stripev2_error_account_activity_permission_denied =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal("account_activity_permission_denied").annotate(
+              {
+                description:
+                  "Short code to identify the error, should not be handled programmatically",
+              },
+            ),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.account_activity_permission_denied",
+      description:
+        "Error returned when the caller does not have access to the Account Activity API.",
+    }),
+  );
+export type Stripev2_error_account_activity_permission_denied =
+  typeof Stripev2_error_account_activity_permission_denied.Type;
+export const Stripev2_error_fraudulent_website_quota_exceeded =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal("fraudulent_website_quota_exceeded").annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.fraudulent_website_quota_exceeded",
+      description:
+        "Error returned when the caller has exhausted its monthly quota for the fraudulent_website signal.",
+    }),
+  );
+export type Stripev2_error_fraudulent_website_quota_exceeded =
+  typeof Stripev2_error_fraudulent_website_quota_exceeded.Type;
+export const Stripev2_error_missing_data_for_evaluation =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal("missing_data_for_evaluation").annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+            missing_data: Schema.Array(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  path: Schema.String.annotate({
+                    description:
+                      "Path of the required account data that is missing.",
+                  }),
+                  signals: Schema.Array(
+                    Schema.Union([
+                      Schema.Literal("fraudulent_website"),
+                      Schema.Literal("user_account_sharing"),
+                      Schema.Literal("user_multi_accounting"),
+                    ]),
+                  ).annotate({
+                    description:
+                      "List of signals that require the missing data.",
+                  }),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ),
+            ).annotate({ description: "List of missing data requirements." }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.missing_data_for_evaluation",
+      description:
+        "Error returned when required data for evaluation is missing.",
+    }),
+  );
+export type Stripev2_error_missing_data_for_evaluation =
+  typeof Stripev2_error_missing_data_for_evaluation.Type;
+export const Stripev2_error_signal_type_access_denied =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal("signal_type_access_denied").annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+            signal_types_failed: Schema.Array(
+              Schema.Union([
+                Schema.Literal("fraudulent_merchant"),
+                Schema.Literal("fraudulent_website"),
+                Schema.Literal("user_account_sharing"),
+                Schema.Literal("user_multi_accounting"),
+              ]),
+            ).annotate({
+              description:
+                "The signal types for which the caller lacks product access.",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.signal_type_access_denied",
+      description:
+        "Error returned when the caller does not have access to the requested signal type,\ne.g. the user is not onboarded to a product that provides this signal.",
+    }),
+  );
+export type Stripev2_error_signal_type_access_denied =
+  typeof Stripev2_error_signal_type_access_denied.Type;
+export const Stripev2_error_account_evaluation_inaccessible =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        error: Schema.StructWithRest(
+          Schema.Struct({
+            code: Schema.Literal("account_evaluation_inaccessible").annotate({
+              description:
+                "Short code to identify the error, should not be handled programmatically",
+            }),
+            message: Schema.String.annotate({
+              description:
+                "A human-readable message providing more details about the error",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description: "Information about the error that occurred",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.error.account_evaluation_inaccessible",
+      description:
+        "Error returned when the requested account evaluation is missing or inaccessible.",
+    }),
+  );
+export type Stripev2_error_account_evaluation_inaccessible =
+  typeof Stripev2_error_account_evaluation_inaccessible.Type;

@@ -4,29 +4,29 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPropertyNames,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMaxProperties as Schema_isMaxProperties,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isMinProperties as Schema_isMinProperties,
-  isPropertyNames as Schema_isPropertyNames,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
+  Struct,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 export const CancelJobRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     jobId: Schema_String,
     reason: Schema_String,
   }),
@@ -35,8 +35,8 @@ export const CancelJobRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CancelJobRequest = typeof CancelJobRequest.Type;
 
 export const ClientException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -47,7 +47,7 @@ export const ServerException = ClientException;
 export type ServerException = typeof ServerException.Type;
 
 export const CancelJobsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     jobs: Schema_Array(Schema_String),
     reason: Schema_String,
   }),
@@ -57,13 +57,11 @@ export type CancelJobsRequest = typeof CancelJobsRequest.Type;
 
 export const CreateComputeEnvironmentResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      computeEnvironmentName: Schema_optionalKey(
+    Struct({
+      computeEnvironmentName: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      computeEnvironmentArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      computeEnvironmentArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -72,7 +70,7 @@ export type CreateComputeEnvironmentResponseContent =
 
 export const CreateConsumableResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       consumableResourceName: Schema_String,
       consumableResourceArn: Schema_String,
     }),
@@ -83,7 +81,7 @@ export type CreateConsumableResourceResponseContent =
 
 export const CreateJobQueueResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       jobQueueName: Schema_String,
       jobQueueArn: Schema_String,
     }),
@@ -94,9 +92,9 @@ export type CreateJobQueueResponseContent =
 
 export const CreateQuotaShareResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      quotaShareName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      quotaShareArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      quotaShareName: optionalKey(optionalRestJsonMember(Schema_String)),
+      quotaShareArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -105,7 +103,7 @@ export type CreateQuotaShareResponseContent =
 
 export const CreateSchedulingPolicyResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       name: Schema_String,
       arn: Schema_String,
     }),
@@ -116,7 +114,7 @@ export type CreateSchedulingPolicyResponseContent =
 
 export const CreateServiceEnvironmentResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       serviceEnvironmentName: Schema_String,
       serviceEnvironmentArn: Schema_String,
     }),
@@ -127,7 +125,7 @@ export type CreateServiceEnvironmentResponseContent =
 
 export const DeleteComputeEnvironmentRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       computeEnvironment: Schema_String,
     }),
 );
@@ -137,7 +135,7 @@ export type DeleteComputeEnvironmentRequest =
 
 export const DeleteConsumableResourceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       consumableResource: Schema_String,
     }),
 );
@@ -146,7 +144,7 @@ export type DeleteConsumableResourceRequest =
   typeof DeleteConsumableResourceRequest.Type;
 
 export const DeleteJobQueueRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     jobQueue: Schema_String,
   }),
 );
@@ -154,7 +152,7 @@ export const DeleteJobQueueRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DeleteJobQueueRequest = typeof DeleteJobQueueRequest.Type;
 
 export const DeleteQuotaShareRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     quotaShareArn: Schema_String,
   }),
 );
@@ -163,7 +161,7 @@ export type DeleteQuotaShareRequest = typeof DeleteQuotaShareRequest.Type;
 
 export const DeleteSchedulingPolicyRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String,
     }),
 );
@@ -173,7 +171,7 @@ export type DeleteSchedulingPolicyRequest =
 
 export const DeleteServiceEnvironmentRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       serviceEnvironment: Schema_String,
     }),
 );
@@ -183,7 +181,7 @@ export type DeleteServiceEnvironmentRequest =
 
 export const DeregisterJobDefinitionRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       jobDefinition: Schema_String,
     }),
 );
@@ -193,14 +191,14 @@ export type DeregisterJobDefinitionRequest =
 
 export const DescribeComputeEnvironmentsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      computeEnvironments: Schema_optionalKey(
+    Struct({
+      computeEnvironments: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      maxResults: Schema_optionalKey(
+      maxResults: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -215,18 +213,16 @@ export type DescribeConsumableResourceRequest =
 
 export const DescribeJobDefinitionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      jobDefinitions: Schema_optionalKey(
+    Struct({
+      jobDefinitions: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      maxResults: Schema_optionalKey(
+      maxResults: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      jobDefinitionName: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      status: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      jobDefinitionName: optionalKey(optionalRestJsonMember(Schema_String)),
+      status: optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -234,21 +230,19 @@ export type DescribeJobDefinitionsRequest =
   typeof DescribeJobDefinitionsRequest.Type;
 
 export const DescribeJobQueuesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    jobQueues: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    maxResults: Schema_optionalKey(
+  Struct({
+    jobQueues: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    maxResults: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type DescribeJobQueuesRequest = typeof DescribeJobQueuesRequest.Type;
 
 export const DescribeJobsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     jobs: Schema_Array(Schema_String),
   }),
 );
@@ -261,7 +255,7 @@ export type DescribeQuotaShareRequest = typeof DescribeQuotaShareRequest.Type;
 
 export const DescribeSchedulingPoliciesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       arns: Schema_Array(Schema_String),
     }),
   );
@@ -271,14 +265,14 @@ export type DescribeSchedulingPoliciesRequest =
 
 export const DescribeServiceEnvironmentsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      serviceEnvironments: Schema_optionalKey(
+    Struct({
+      serviceEnvironments: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      maxResults: Schema_optionalKey(
+      maxResults: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -286,7 +280,7 @@ export type DescribeServiceEnvironmentsRequest =
   typeof DescribeServiceEnvironmentsRequest.Type;
 
 export const DescribeServiceJobRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     jobId: Schema_String,
   }),
 );
@@ -298,12 +292,12 @@ export const GetJobQueueSnapshotRequest = DeleteJobQueueRequest;
 export type GetJobQueueSnapshotRequest = typeof GetJobQueueSnapshotRequest.Type;
 
 export const ListQuotaSharesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     jobQueue: Schema_String,
-    maxResults: Schema_optionalKey(
+    maxResults: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -311,11 +305,11 @@ export type ListQuotaSharesRequest = typeof ListQuotaSharesRequest.Type;
 
 export const ListSchedulingPoliciesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      maxResults: Schema_optionalKey(
+    Struct({
+      maxResults: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -323,7 +317,7 @@ export type ListSchedulingPoliciesRequest =
   typeof ListSchedulingPoliciesRequest.Type;
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String,
   }),
 );
@@ -332,7 +326,7 @@ export type ListTagsForResourceRequest = typeof ListTagsForResourceRequest.Type;
 
 export const RegisterJobDefinitionResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       jobDefinitionName: Schema_String,
       jobDefinitionArn: Schema_String,
       revision: Schema_Number.check(Schema_isFinite()),
@@ -343,8 +337,8 @@ export type RegisterJobDefinitionResponseContent =
   typeof RegisterJobDefinitionResponseContent.Type;
 
 export const SubmitJobResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    jobArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    jobArn: optionalKey(optionalRestJsonMember(Schema_String)),
     jobName: Schema_String,
     jobId: Schema_String,
   }),
@@ -375,11 +369,11 @@ export type TerminateServiceJobsRequest =
   typeof TerminateServiceJobsRequest.Type;
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String,
     tagKeys: Schema_Array(
-      Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(128)),
-    ).check(Schema_isMinLength(1), Schema_isMaxLength(50)),
+      Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    ).check(isMinLength(1), isMaxLength(50)),
   }),
 );
 
@@ -393,18 +387,15 @@ export type UpdateComputeEnvironmentResponseContent =
 
 export const UpdateConsumableResourceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       consumableResource: Schema_String,
-      operation: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      quantity: Schema_optionalKey(
+      operation: optionalKey(optionalRestJsonMember(Schema_String)),
+      quantity: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      clientToken: Schema_optionalKey(
+      clientToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(64)),
         ),
       ),
     }),
@@ -415,10 +406,10 @@ export type UpdateConsumableResourceRequest =
 
 export const UpdateConsumableResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       consumableResourceName: Schema_String,
       consumableResourceArn: Schema_String,
-      totalQuantity: Schema_optionalKey(
+      totalQuantity: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }),
@@ -429,9 +420,9 @@ export type UpdateConsumableResourceResponseContent =
 
 export const UpdateJobQueueResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      jobQueueName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      jobQueueArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      jobQueueName: optionalKey(optionalRestJsonMember(Schema_String)),
+      jobQueueArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -450,7 +441,7 @@ export type UpdateServiceEnvironmentResponseContent =
   typeof UpdateServiceEnvironmentResponseContent.Type;
 
 export const UpdateServiceJobRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     jobId: Schema_String,
     schedulingPriority: Schema_Number.check(Schema_isFinite()),
   }),
@@ -460,10 +451,10 @@ export type UpdateServiceJobRequest = typeof UpdateServiceJobRequest.Type;
 
 export const UpdateServiceJobResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      jobArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      jobName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      jobId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      jobArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      jobName: optionalKey(optionalRestJsonMember(Schema_String)),
+      jobId: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -471,7 +462,7 @@ export type UpdateServiceJobResponseContent =
   typeof UpdateServiceJobResponseContent.Type;
 
 export const CancelJobsErrorDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     job: Schema_String,
     code: Schema_String,
     message: Schema_String,
@@ -495,16 +486,14 @@ export type CEState = typeof CEState.Type;
 export const TagrisTagsMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_String.check(Schema_isMinCodePoints(0), Schema_isMaxCodePoints(256)),
+    Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
   ).check(
-    Schema_isMinProperties(1).annotate({
-      expected: "a value with at least 1 entry",
-    }),
-    Schema_isMaxProperties(50).annotate({
+    isMinProperties(1).annotate({ expected: "a value with at least 1 entry" }),
+    isMaxProperties(50).annotate({
       expected: "a value with at most 50 entries",
     }),
-    Schema_isPropertyNames(
-      Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(128)),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
     ).annotate({
       identifier: "TagrisTagsMap",
       expected: "an object with property names matching the schema",
@@ -521,7 +510,7 @@ export const JQState = /* @__PURE__ */ initializeSchema(() =>
 export type JQState = typeof JQState.Type;
 
 export const ComputeEnvironmentOrder = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     order: Schema_Number.check(Schema_isFinite()),
     computeEnvironment: Schema_String,
   }).annotate({ identifier: "ComputeEnvironmentOrder" }),
@@ -530,7 +519,7 @@ export const ComputeEnvironmentOrder = /* @__PURE__ */ initializeSchema(() =>
 export type ComputeEnvironmentOrder = typeof ComputeEnvironmentOrder.Type;
 
 export const ServiceEnvironmentOrder = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     order: Schema_Number.check(Schema_isFinite()),
     serviceEnvironment: Schema_String,
   }).annotate({ identifier: "ServiceEnvironmentOrder" }),
@@ -545,7 +534,7 @@ export const JobQueueType = /* @__PURE__ */ initializeSchema(() =>
 export type JobQueueType = typeof JobQueueType.Type;
 
 export const QuotaShareCapacityLimit = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     maxCapacity: Schema_Number.check(Schema_isFinite()),
     capacityUnit: Schema_String,
   }).annotate({ identifier: "QuotaShareCapacityLimit" }),
@@ -572,11 +561,11 @@ export const ServiceEnvironmentState = /* @__PURE__ */ initializeSchema(() =>
 export type ServiceEnvironmentState = typeof ServiceEnvironmentState.Type;
 
 export const CapacityLimit = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    maxCapacity: Schema_optionalKey(
+  Struct({
+    maxCapacity: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    capacityUnit: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    capacityUnit: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "CapacityLimit" }),
 );
 
@@ -590,9 +579,9 @@ export type QuotaShareStatus = typeof QuotaShareStatus.Type;
 
 export const ServiceJobCapacityUsageDetail = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      capacityUnit: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      quantity: Schema_optionalKey(
+    Struct({
+      capacityUnit: optionalKey(optionalRestJsonMember(Schema_String)),
+      quantity: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
@@ -611,8 +600,8 @@ export type ServiceJobType = typeof ServiceJobType.Type;
 
 export const ServiceJobPreemptionConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      preemptionRetriesBeforeTermination: Schema_optionalKey(
+    Struct({
+      preemptionRetriesBeforeTermination: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "ServiceJobPreemptionConfiguration" }),
@@ -628,8 +617,8 @@ export const ServiceJobStatus = /* @__PURE__ */ initializeSchema(() =>
 export type ServiceJobStatus = typeof ServiceJobStatus.Type;
 
 export const ServiceJobTimeout = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    attemptDurationSeconds: Schema_optionalKey(
+  Struct({
+    attemptDurationSeconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "ServiceJobTimeout" }),
@@ -638,27 +627,25 @@ export const ServiceJobTimeout = /* @__PURE__ */ initializeSchema(() =>
 export type ServiceJobTimeout = typeof ServiceJobTimeout.Type;
 
 export const KeyValuesPair = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    values: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
+  Struct({
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    values: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
   }).annotate({ identifier: "KeyValuesPair" }),
 );
 
 export type KeyValuesPair = typeof KeyValuesPair.Type;
 
 export const ConsumableResourceSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     consumableResourceArn: Schema_String,
     consumableResourceName: Schema_String,
-    totalQuantity: Schema_optionalKey(
+    totalQuantity: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    inUseQuantity: Schema_optionalKey(
+    inUseQuantity: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    resourceType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceType: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ConsumableResourceSummary" }),
 );
 
@@ -672,7 +659,7 @@ export type JobStatus = typeof JobStatus.Type;
 
 export const SchedulingPolicyListingDetail = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String,
     }).annotate({ identifier: "SchedulingPolicyListingDetail" }),
 );
@@ -688,7 +675,7 @@ export type JobDefinitionType = typeof JobDefinitionType.Type;
 
 export const ParametersMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_String).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "ParametersMap",
       expected: "an object with property names matching the schema",
     }),
@@ -698,8 +685,8 @@ export const ParametersMap = /* @__PURE__ */ initializeSchema(() =>
 export type ParametersMap = typeof ParametersMap.Type;
 
 export const JobTimeout = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    attemptDurationSeconds: Schema_optionalKey(
+  Struct({
+    attemptDurationSeconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "JobTimeout" }),
@@ -714,8 +701,8 @@ export const PlatformCapability = /* @__PURE__ */ initializeSchema(() =>
 export type PlatformCapability = typeof PlatformCapability.Type;
 
 export const ArrayProperties = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    size: Schema_optionalKey(
+  Struct({
+    size: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "ArrayProperties" }),
@@ -724,7 +711,7 @@ export const ArrayProperties = /* @__PURE__ */ initializeSchema(() =>
 export type ArrayProperties = typeof ArrayProperties.Type;
 
 export const TerminateJobsErrorDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     job: Schema_String,
     code: Schema_String,
     message: Schema_String,
@@ -735,7 +722,7 @@ export type TerminateJobsErrorDetail = typeof TerminateJobsErrorDetail.Type;
 
 export const TerminateServiceJobsErrorDetail = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       job: Schema_String,
       code: Schema_String,
       message: Schema_String,
@@ -746,18 +733,16 @@ export type TerminateServiceJobsErrorDetail =
   typeof TerminateServiceJobsErrorDetail.Type;
 
 export const UpdatePolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    terminateJobsOnUpdate: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    jobExecutionTimeoutMinutes: Schema_optionalKey(
+  Struct({
+    terminateJobsOnUpdate: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    jobExecutionTimeoutMinutes: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(7200).annotate({
+          isLessThanOrEqualTo(7200).annotate({
             expected: "a value less than or equal to 7200",
           }),
         ),
@@ -782,7 +767,7 @@ export type CRAllocationStrategy = typeof CRAllocationStrategy.Type;
 
 export const TagsMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_String).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "TagsMap",
       expected: "an object with property names matching the schema",
     }),
@@ -792,20 +777,17 @@ export const TagsMap = /* @__PURE__ */ initializeSchema(() =>
 export type TagsMap = typeof TagsMap.Type;
 
 export const Ec2Configuration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    imageType: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
-    imageIdOverride: Schema_optionalKey(
+  Struct({
+    imageType: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+    imageIdOverride: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
-    batchImageStatus: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    imageKubernetesVersion: Schema_optionalKey(
+    batchImageStatus: optionalKey(optionalRestJsonMember(Schema_String)),
+    imageKubernetesVersion: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
   }).annotate({ identifier: "Ec2Configuration" }),
@@ -814,8 +796,8 @@ export const Ec2Configuration = /* @__PURE__ */ initializeSchema(() =>
 export type Ec2Configuration = typeof Ec2Configuration.Type;
 
 export const ComputeScalingPolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    minScaleDownDelayMinutes: Schema_optionalKey(
+  Struct({
+    minScaleDownDelayMinutes: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "ComputeScalingPolicy" }),
@@ -871,9 +853,9 @@ export type QuotaShareIdleResourceAssignmentStrategy =
   typeof QuotaShareIdleResourceAssignmentStrategy.Type;
 
 export const ShareAttributes = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     shareIdentifier: Schema_String,
-    weightFactor: Schema_optionalKey(
+    weightFactor: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
       ),
@@ -902,11 +884,11 @@ export const JQStatus = /* @__PURE__ */ initializeSchema(() =>
 export type JQStatus = typeof JQStatus.Type;
 
 export const NodeDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    nodeIndex: Schema_optionalKey(
+  Struct({
+    nodeIndex: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    isMainNode: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    isMainNode: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "NodeDetails" }),
 );
 
@@ -919,9 +901,9 @@ export const ServiceEnvironmentStatus = /* @__PURE__ */ initializeSchema(() =>
 export type ServiceEnvironmentStatus = typeof ServiceEnvironmentStatus.Type;
 
 export const FrontOfQueueJobSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    jobArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    earliestTimeAtPosition: Schema_optionalKey(
+  Struct({
+    jobArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    earliestTimeAtPosition: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "FrontOfQueueJobSummary" }),
@@ -930,9 +912,9 @@ export const FrontOfQueueJobSummary = /* @__PURE__ */ initializeSchema(() =>
 export type FrontOfQueueJobSummary = typeof FrontOfQueueJobSummary.Type;
 
 export const QueueSnapshotCapacityUsage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    capacityUnit: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    quantity: Schema_optionalKey(
+  Struct({
+    capacityUnit: optionalKey(optionalRestJsonMember(Schema_String)),
+    quantity: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -943,9 +925,9 @@ export const QueueSnapshotCapacityUsage = /* @__PURE__ */ initializeSchema(() =>
 export type QueueSnapshotCapacityUsage = typeof QueueSnapshotCapacityUsage.Type;
 
 export const JobCapacityUsageSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    capacityUnit: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    quantity: Schema_optionalKey(
+  Struct({
+    capacityUnit: optionalKey(optionalRestJsonMember(Schema_String)),
+    quantity: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -956,23 +938,23 @@ export const JobCapacityUsageSummary = /* @__PURE__ */ initializeSchema(() =>
 export type JobCapacityUsageSummary = typeof JobCapacityUsageSummary.Type;
 
 export const ContainerSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    exitCode: Schema_optionalKey(
+  Struct({
+    exitCode: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    reason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    reason: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ContainerSummary" }),
 );
 
 export type ContainerSummary = typeof ContainerSummary.Type;
 
 export const NodePropertiesSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    isMainNode: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    numNodes: Schema_optionalKey(
+  Struct({
+    isMainNode: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    numNodes: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    nodeIndex: Schema_optionalKey(
+    nodeIndex: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "NodePropertiesSummary" }),
@@ -982,9 +964,9 @@ export type NodePropertiesSummary = typeof NodePropertiesSummary.Type;
 
 export const ServiceJobCapacityUsageSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      capacityUnit: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      quantity: Schema_optionalKey(
+    Struct({
+      capacityUnit: optionalKey(optionalRestJsonMember(Schema_String)),
+      quantity: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
@@ -996,26 +978,26 @@ export type ServiceJobCapacityUsageSummary =
   typeof ServiceJobCapacityUsageSummary.Type;
 
 export const KeyValuePair = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    value: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    value: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "KeyValuePair" }),
 );
 
 export type KeyValuePair = typeof KeyValuePair.Type;
 
 export const MountPoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    containerPath: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    readOnly: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    sourceVolume: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    containerPath: optionalKey(optionalRestJsonMember(Schema_String)),
+    readOnly: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    sourceVolume: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "MountPoint" }),
 );
 
 export type MountPoint = typeof MountPoint.Type;
 
 export const Ulimit = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     hardLimit: Schema_Number.check(Schema_isFinite()),
     name: Schema_String,
     softLimit: Schema_Number.check(Schema_isFinite()),
@@ -1025,7 +1007,7 @@ export const Ulimit = /* @__PURE__ */ initializeSchema(() =>
 export type Ulimit = typeof Ulimit.Type;
 
 export const Secret = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
     valueFrom: Schema_String,
   }).annotate({ identifier: "Secret" }),
@@ -1035,10 +1017,8 @@ export type Secret = typeof Secret.Type;
 
 export const FargatePlatformConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      platformVersion: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+    Struct({
+      platformVersion: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "FargatePlatformConfiguration" }),
 );
 
@@ -1046,7 +1026,7 @@ export type FargatePlatformConfiguration =
   typeof FargatePlatformConfiguration.Type;
 
 export const EphemeralStorage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     sizeInGiB: Schema_Number.check(Schema_isFinite()),
   }).annotate({ identifier: "EphemeralStorage" }),
 );
@@ -1054,18 +1034,16 @@ export const EphemeralStorage = /* @__PURE__ */ initializeSchema(() =>
 export type EphemeralStorage = typeof EphemeralStorage.Type;
 
 export const RuntimePlatform = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    operatingSystemFamily: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    cpuArchitecture: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    operatingSystemFamily: optionalKey(optionalRestJsonMember(Schema_String)),
+    cpuArchitecture: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "RuntimePlatform" }),
 );
 
 export type RuntimePlatform = typeof RuntimePlatform.Type;
 
 export const RepositoryCredentials = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     credentialsParameter: Schema_String,
   }).annotate({ identifier: "RepositoryCredentials" }),
 );
@@ -1074,11 +1052,9 @@ export type RepositoryCredentials = typeof RepositoryCredentials.Type;
 
 export const ConsumableResourceRequirement = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      consumableResource: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      quantity: Schema_optionalKey(
+    Struct({
+      consumableResource: optionalKey(optionalRestJsonMember(Schema_String)),
+      quantity: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "ConsumableResourceRequirement" }),
@@ -1106,8 +1082,8 @@ export const UserdataType = /* @__PURE__ */ initializeSchema(() =>
 export type UserdataType = typeof UserdataType.Type;
 
 export const InfrastructureOptimization = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    scaleInAfter: Schema_optionalKey(
+  Struct({
+    scaleInAfter: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "InfrastructureOptimization" }),
@@ -1128,12 +1104,10 @@ export const EksAccessEntryStatus = /* @__PURE__ */ initializeSchema(() =>
 export type EksAccessEntryStatus = typeof EksAccessEntryStatus.Type;
 
 export const NetworkInterface = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    attachmentId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ipv6Address: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    privateIpv4Address: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+  Struct({
+    attachmentId: optionalKey(optionalRestJsonMember(Schema_String)),
+    ipv6Address: optionalKey(optionalRestJsonMember(Schema_String)),
+    privateIpv4Address: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "NetworkInterface" }),
 );
 
@@ -1141,7 +1115,7 @@ export type NetworkInterface = typeof NetworkInterface.Type;
 
 export const ArrayJobStatusSummary = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_Number.check(Schema_isFinite())).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "ArrayJobStatusSummary",
       expected: "an object with property names matching the schema",
     }),
@@ -1151,13 +1125,13 @@ export const ArrayJobStatusSummary = /* @__PURE__ */ initializeSchema(() =>
 export type ArrayJobStatusSummary = typeof ArrayJobStatusSummary.Type;
 
 export const EksAttemptContainerDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    containerID: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    exitCode: Schema_optionalKey(
+  Struct({
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    containerID: optionalKey(optionalRestJsonMember(Schema_String)),
+    exitCode: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    reason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    reason: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "EksAttemptContainerDetail" }),
 );
 
@@ -1177,9 +1151,9 @@ export type ServiceJobRetryAction = typeof ServiceJobRetryAction.Type;
 
 export const FrontOfQuotaShareJobSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      jobArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      earliestTimeAtPosition: Schema_optionalKey(
+    Struct({
+      jobArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      earliestTimeAtPosition: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "FrontOfQuotaShareJobSummary" }),
@@ -1189,21 +1163,21 @@ export type FrontOfQuotaShareJobSummary =
   typeof FrontOfQuotaShareJobSummary.Type;
 
 export const Host = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sourcePath: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    sourcePath: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "Host" }),
 );
 
 export type Host = typeof Host.Type;
 
 export const S3FilesVolumeConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     fileSystemArn: Schema_String,
-    rootDirectory: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    transitEncryptionPort: Schema_optionalKey(
+    rootDirectory: optionalKey(optionalRestJsonMember(Schema_String)),
+    transitEncryptionPort: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    accessPointArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    accessPointArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "S3FilesVolumeConfiguration" }),
 );
 
@@ -1216,10 +1190,10 @@ export const ResourceType = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceType = typeof ResourceType.Type;
 
 export const Tmpfs = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     containerPath: Schema_String,
     size: Schema_Number.check(Schema_isFinite()),
-    mountOptions: Schema_optionalKey(
+    mountOptions: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
   }).annotate({ identifier: "Tmpfs" }),
@@ -1235,7 +1209,7 @@ export type LogDriver = typeof LogDriver.Type;
 
 export const LogConfigurationOptionsMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_String).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "LogConfigurationOptionsMap",
       expected: "an object with property names matching the schema",
     }),
@@ -1257,7 +1231,7 @@ export const RetryAction = /* @__PURE__ */ initializeSchema(() =>
 export type RetryAction = typeof RetryAction.Type;
 
 export const ImagePullSecret = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
   }).annotate({ identifier: "ImagePullSecret" }),
 );
@@ -1266,7 +1240,7 @@ export type ImagePullSecret = typeof ImagePullSecret.Type;
 
 export const ManagedInstancesNetworkConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       subnets: Schema_Array(Schema_String),
       securityGroups: Schema_Array(Schema_String),
     }).annotate({ identifier: "ManagedInstancesNetworkConfiguration" }),
@@ -1277,8 +1251,8 @@ export type ManagedInstancesNetworkConfiguration =
 
 export const InstanceRequirementsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      allowedInstanceTypes: Schema_optionalKey(
+    Struct({
+      allowedInstanceTypes: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
     }).annotate({ identifier: "InstanceRequirementsRequest" }),
@@ -1289,8 +1263,8 @@ export type InstanceRequirementsRequest =
 
 export const ManagedInstancesStorageConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      storageSizeGiB: Schema_optionalKey(
+    Struct({
+      storageSizeGiB: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "ManagedInstancesStorageConfiguration" }),
@@ -1300,13 +1274,9 @@ export type ManagedInstancesStorageConfiguration =
   typeof ManagedInstancesStorageConfiguration.Type;
 
 export const CapacityReservationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    reservationGroupArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    reservationPreference: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+  Struct({
+    reservationGroupArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    reservationPreference: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "CapacityReservationRequest" }),
 );
 
@@ -1314,10 +1284,8 @@ export type CapacityReservationRequest = typeof CapacityReservationRequest.Type;
 
 export const ManagedInstancesLocalStorageConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      useLocalStorage: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
+    Struct({
+      useLocalStorage: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({ identifier: "ManagedInstancesLocalStorageConfiguration" }),
   );
 
@@ -1325,9 +1293,9 @@ export type ManagedInstancesLocalStorageConfiguration =
   typeof ManagedInstancesLocalStorageConfiguration.Type;
 
 export const FairshareCapacityUsage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    capacityUnit: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    quantity: Schema_optionalKey(
+  Struct({
+    capacityUnit: optionalKey(optionalRestJsonMember(Schema_String)),
+    quantity: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -1338,9 +1306,9 @@ export const FairshareCapacityUsage = /* @__PURE__ */ initializeSchema(() =>
 export type FairshareCapacityUsage = typeof FairshareCapacityUsage.Type;
 
 export const QuotaShareCapacityUsage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    capacityUnit: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    quantity: Schema_optionalKey(
+  Struct({
+    capacityUnit: optionalKey(optionalRestJsonMember(Schema_String)),
+    quantity: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -1364,9 +1332,9 @@ export type DeviceCgroupPermission = typeof DeviceCgroupPermission.Type;
 
 export const EksContainerEnvironmentVariable = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       name: Schema_String,
-      value: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      value: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "EksContainerEnvironmentVariable" }),
 );
 
@@ -1374,53 +1342,30 @@ export type EksContainerEnvironmentVariable =
   typeof EksContainerEnvironmentVariable.Type;
 
 export const EksContainerVolumeMount = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    mountPath: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    subPath: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    readOnly: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+  Struct({
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    mountPath: optionalKey(optionalRestJsonMember(Schema_String)),
+    subPath: optionalKey(optionalRestJsonMember(Schema_String)),
+    readOnly: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "EksContainerVolumeMount" }),
 );
 
 export type EksContainerVolumeMount = typeof EksContainerVolumeMount.Type;
 
-export const EksContainerSecurityContext = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      runAsUser: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-      ),
-      runAsGroup: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-      ),
-      privileged: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      allowPrivilegeEscalation: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      readOnlyRootFilesystem: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean),
-      ),
-      runAsNonRoot: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    }).annotate({ identifier: "EksContainerSecurityContext" }),
-);
-
-export type EksContainerSecurityContext =
-  typeof EksContainerSecurityContext.Type;
-
 export const EksHostPath = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    path: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    path: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "EksHostPath" }),
 );
 
 export type EksHostPath = typeof EksHostPath.Type;
 
 export const EksEmptyDir = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    medium: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    sizeLimit: Schema_optionalKey(
+  Struct({
+    medium: optionalKey(optionalRestJsonMember(Schema_String)),
+    sizeLimit: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
   }).annotate({ identifier: "EksEmptyDir" }),
@@ -1429,18 +1374,18 @@ export const EksEmptyDir = /* @__PURE__ */ initializeSchema(() =>
 export type EksEmptyDir = typeof EksEmptyDir.Type;
 
 export const EksSecret = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     secretName: Schema_String,
-    optional: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    optional: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "EksSecret" }),
 );
 
 export type EksSecret = typeof EksSecret.Type;
 
 export const EksPersistentVolumeClaim = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     claimName: Schema_String,
-    readOnly: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    readOnly: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "EksPersistentVolumeClaim" }),
 );
 
@@ -1448,7 +1393,7 @@ export type EksPersistentVolumeClaim = typeof EksPersistentVolumeClaim.Type;
 
 export const EksLabelsMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_String).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "EksLabelsMap",
       expected: "an object with property names matching the schema",
     }),
@@ -1459,7 +1404,7 @@ export type EksLabelsMap = typeof EksLabelsMap.Type;
 
 export const EksAnnotationsMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_String).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "EksAnnotationsMap",
       expected: "an object with property names matching the schema",
     }),
@@ -1469,9 +1414,9 @@ export const EksAnnotationsMap = /* @__PURE__ */ initializeSchema(() =>
 export type EksAnnotationsMap = typeof EksAnnotationsMap.Type;
 
 export const TaskContainerDependency = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    containerName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    condition: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    containerName: optionalKey(optionalRestJsonMember(Schema_String)),
+    condition: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "TaskContainerDependency" }),
 );
 
@@ -1486,9 +1431,9 @@ export type EFSAuthorizationConfigIAM = typeof EFSAuthorizationConfigIAM.Type;
 export const EksLimits = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+    Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
   ).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "EksLimits",
       expected: "an object with property names matching the schema",
     }),
@@ -1500,9 +1445,9 @@ export type EksLimits = typeof EksLimits.Type;
 export const EksRequests = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+    Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
   ).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "EksRequests",
       expected: "an object with property names matching the schema",
     }),
@@ -1510,6 +1455,35 @@ export const EksRequests = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type EksRequests = typeof EksRequests.Type;
+
+export const EksContainerLinuxCapabilities = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      add: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(
+            Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+          ).check(isMinLength(0), isMaxLength(64)),
+        ),
+      ),
+      drop: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(
+            Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+          ).check(isMinLength(0), isMaxLength(64)),
+        ),
+      ),
+    }).annotate({ identifier: "EksContainerLinuxCapabilities" }),
+);
+
+export type EksContainerLinuxCapabilities =
+  typeof EksContainerLinuxCapabilities.Type;
+
+export const EksSeccompProfileType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "EksSeccompProfileType" }),
+);
+
+export type EksSeccompProfileType = typeof EksSeccompProfileType.Type;
 
 export const FirelensConfigurationType = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "FirelensConfigurationType" }),
@@ -1520,7 +1494,7 @@ export type FirelensConfigurationType = typeof FirelensConfigurationType.Type;
 export const FirelensConfigurationOptionsMap = /* @__PURE__ */ initializeSchema(
   () =>
     Schema_Record(Schema_String, Schema_String).check(
-      Schema_isPropertyNames(Schema_String).annotate({
+      isPropertyNames(Schema_String).annotate({
         identifier: "FirelensConfigurationOptionsMap",
         expected: "an object with property names matching the schema",
       }),
@@ -1531,7 +1505,7 @@ export type FirelensConfigurationOptionsMap =
   typeof FirelensConfigurationOptionsMap.Type;
 
 export const CancelJobsResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     successful: Schema_Array(Schema_String),
     errors: Schema_Array(CancelJobsErrorDetail),
   }),
@@ -1541,13 +1515,13 @@ export type CancelJobsResponseContent = typeof CancelJobsResponseContent.Type;
 
 export const CreateConsumableResourceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       consumableResourceName: Schema_String,
-      totalQuantity: Schema_optionalKey(
+      totalQuantity: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      resourceType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      tags: Schema_optionalKey(optionalRestJsonMember(TagrisTagsMap)),
+      resourceType: optionalKey(optionalRestJsonMember(Schema_String)),
+      tags: optionalKey(optionalRestJsonMember(TagrisTagsMap)),
     }),
 );
 
@@ -1556,23 +1530,23 @@ export type CreateConsumableResourceRequest =
 
 export const DescribeConsumableResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       consumableResourceName: Schema_String,
       consumableResourceArn: Schema_String,
-      totalQuantity: Schema_optionalKey(
+      totalQuantity: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      inUseQuantity: Schema_optionalKey(
+      inUseQuantity: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      availableQuantity: Schema_optionalKey(
+      availableQuantity: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      resourceType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      createdAt: Schema_optionalKey(
+      resourceType: optionalKey(optionalRestJsonMember(Schema_String)),
+      createdAt: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      tags: Schema_optionalKey(optionalRestJsonMember(TagrisTagsMap)),
+      tags: optionalKey(optionalRestJsonMember(TagrisTagsMap)),
     }),
   );
 
@@ -1581,8 +1555,8 @@ export type DescribeConsumableResourceResponseContent =
 
 export const ListTagsForResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      tags: Schema_optionalKey(optionalRestJsonMember(TagrisTagsMap)),
+    Struct({
+      tags: optionalKey(optionalRestJsonMember(TagrisTagsMap)),
     }),
   );
 
@@ -1590,7 +1564,7 @@ export type ListTagsForResourceResponseContent =
   typeof ListTagsForResourceResponseContent.Type;
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String,
     tags: TagrisTagsMap,
   }),
@@ -1600,14 +1574,12 @@ export type TagResourceRequest = typeof TagResourceRequest.Type;
 
 export const CreateServiceEnvironmentRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       serviceEnvironmentName: Schema_String,
       serviceEnvironmentType: ServiceEnvironmentType,
-      state: Schema_optionalKey(
-        optionalRestJsonMember(ServiceEnvironmentState),
-      ),
+      state: optionalKey(optionalRestJsonMember(ServiceEnvironmentState)),
       capacityLimits: Schema_Array(CapacityLimit),
-      tags: Schema_optionalKey(optionalRestJsonMember(TagrisTagsMap)),
+      tags: optionalKey(optionalRestJsonMember(TagrisTagsMap)),
     }),
 );
 
@@ -1616,12 +1588,10 @@ export type CreateServiceEnvironmentRequest =
 
 export const UpdateServiceEnvironmentRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       serviceEnvironment: Schema_String,
-      state: Schema_optionalKey(
-        optionalRestJsonMember(ServiceEnvironmentState),
-      ),
-      capacityLimits: Schema_optionalKey(
+      state: optionalKey(optionalRestJsonMember(ServiceEnvironmentState)),
+      capacityLimits: optionalKey(
         optionalRestJsonMember(Schema_Array(CapacityLimit)),
       ),
     }),
@@ -1632,14 +1602,12 @@ export type UpdateServiceEnvironmentRequest =
 
 export const ListConsumableResourcesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      filters: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(KeyValuesPair)),
-      ),
-      maxResults: Schema_optionalKey(
+    Struct({
+      filters: optionalKey(optionalRestJsonMember(Schema_Array(KeyValuesPair))),
+      maxResults: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -1648,15 +1616,13 @@ export type ListConsumableResourcesRequest =
 
 export const ListJobsByConsumableResourceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       consumableResource: Schema_String,
-      filters: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Array(KeyValuesPair)),
-      ),
-      maxResults: Schema_optionalKey(
+      filters: optionalKey(optionalRestJsonMember(Schema_Array(KeyValuesPair))),
+      maxResults: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -1664,16 +1630,14 @@ export type ListJobsByConsumableResourceRequest =
   typeof ListJobsByConsumableResourceRequest.Type;
 
 export const ListServiceJobsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    jobQueue: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    jobStatus: Schema_optionalKey(optionalRestJsonMember(ServiceJobStatus)),
-    maxResults: Schema_optionalKey(
+  Struct({
+    jobQueue: optionalKey(optionalRestJsonMember(Schema_String)),
+    jobStatus: optionalKey(optionalRestJsonMember(ServiceJobStatus)),
+    maxResults: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    filters: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(KeyValuesPair)),
-    ),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    filters: optionalKey(optionalRestJsonMember(Schema_Array(KeyValuesPair))),
   }),
 );
 
@@ -1681,9 +1645,9 @@ export type ListServiceJobsRequest = typeof ListServiceJobsRequest.Type;
 
 export const ListConsumableResourcesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       consumableResources: Schema_Array(ConsumableResourceSummary),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -1691,18 +1655,16 @@ export type ListConsumableResourcesResponseContent =
   typeof ListConsumableResourcesResponseContent.Type;
 
 export const ListJobsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    jobQueue: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    arrayJobId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    multiNodeJobId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    jobStatus: Schema_optionalKey(optionalRestJsonMember(JobStatus)),
-    maxResults: Schema_optionalKey(
+  Struct({
+    jobQueue: optionalKey(optionalRestJsonMember(Schema_String)),
+    arrayJobId: optionalKey(optionalRestJsonMember(Schema_String)),
+    multiNodeJobId: optionalKey(optionalRestJsonMember(Schema_String)),
+    jobStatus: optionalKey(optionalRestJsonMember(JobStatus)),
+    maxResults: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    filters: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(KeyValuesPair)),
-    ),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
+    filters: optionalKey(optionalRestJsonMember(Schema_Array(KeyValuesPair))),
   }),
 );
 
@@ -1710,11 +1672,11 @@ export type ListJobsRequest = typeof ListJobsRequest.Type;
 
 export const ListSchedulingPoliciesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      schedulingPolicies: Schema_optionalKey(
+    Struct({
+      schedulingPolicies: optionalKey(
         optionalRestJsonMember(Schema_Array(SchedulingPolicyListingDetail)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -1723,7 +1685,7 @@ export type ListSchedulingPoliciesResponseContent =
 
 export const TerminateJobsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       successful: Schema_Array(Schema_String),
       errors: Schema_Array(TerminateJobsErrorDetail),
     }),
@@ -1734,7 +1696,7 @@ export type TerminateJobsResponseContent =
 
 export const TerminateServiceJobsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       successful: Schema_Array(Schema_String),
       errors: Schema_Array(TerminateServiceJobsErrorDetail),
     }),
@@ -1744,17 +1706,15 @@ export type TerminateServiceJobsResponseContent =
   typeof TerminateServiceJobsResponseContent.Type;
 
 export const EcsSettings = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    containerInsights: Schema_optionalKey(
-      optionalRestJsonMember(ContainerInsights),
-    ),
+  Struct({
+    containerInsights: optionalKey(optionalRestJsonMember(ContainerInsights)),
   }).annotate({ identifier: "EcsSettings" }),
 );
 
 export type EcsSettings = typeof EcsSettings.Type;
 
 export const JobStateTimeLimitAction = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     reason: Schema_String,
     state: JobStateTimeLimitActionsState,
     maxTimeSeconds: Schema_Number.check(Schema_isFinite()),
@@ -1766,9 +1726,9 @@ export type JobStateTimeLimitAction = typeof JobStateTimeLimitAction.Type;
 
 export const QuotaShareResourceSharingConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       strategy: QuotaShareResourceSharingStrategy,
-      borrowLimit: Schema_optionalKey(
+      borrowLimit: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "QuotaShareResourceSharingConfiguration" }),
@@ -1779,7 +1739,7 @@ export type QuotaShareResourceSharingConfiguration =
 
 export const QuotaSharePreemptionConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       inSharePreemption: QuotaShareInSharePreemptionState,
     }).annotate({ identifier: "QuotaSharePreemptionConfiguration" }),
   );
@@ -1788,7 +1748,7 @@ export type QuotaSharePreemptionConfiguration =
   typeof QuotaSharePreemptionConfiguration.Type;
 
 export const QuotaSharePolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     idleResourceAssignmentStrategy: QuotaShareIdleResourceAssignmentStrategy,
   }).annotate({ identifier: "QuotaSharePolicy" }),
 );
@@ -1796,14 +1756,14 @@ export const QuotaSharePolicy = /* @__PURE__ */ initializeSchema(() =>
 export type QuotaSharePolicy = typeof QuotaSharePolicy.Type;
 
 export const FairsharePolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    shareDecaySeconds: Schema_optionalKey(
+  Struct({
+    shareDecaySeconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    computeReservation: Schema_optionalKey(
+    computeReservation: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    shareDistribution: Schema_optionalKey(
+    shareDistribution: optionalKey(
       optionalRestJsonMember(Schema_Array(ShareAttributes)),
     ),
   }).annotate({ identifier: "FairsharePolicy" }),
@@ -1812,27 +1772,25 @@ export const FairsharePolicy = /* @__PURE__ */ initializeSchema(() =>
 export type FairsharePolicy = typeof FairsharePolicy.Type;
 
 export const ServiceEnvironmentDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     serviceEnvironmentName: Schema_String,
     serviceEnvironmentArn: Schema_String,
     serviceEnvironmentType: ServiceEnvironmentType,
-    state: Schema_optionalKey(optionalRestJsonMember(ServiceEnvironmentState)),
-    status: Schema_optionalKey(
-      optionalRestJsonMember(ServiceEnvironmentStatus),
-    ),
+    state: optionalKey(optionalRestJsonMember(ServiceEnvironmentState)),
+    status: optionalKey(optionalRestJsonMember(ServiceEnvironmentStatus)),
     capacityLimits: Schema_Array(CapacityLimit),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagrisTagsMap)),
+    tags: optionalKey(optionalRestJsonMember(TagrisTagsMap)),
   }).annotate({ identifier: "ServiceEnvironmentDetail" }),
 );
 
 export type ServiceEnvironmentDetail = typeof ServiceEnvironmentDetail.Type;
 
 export const FrontOfQueueDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    jobs: Schema_optionalKey(
+  Struct({
+    jobs: optionalKey(
       optionalRestJsonMember(Schema_Array(FrontOfQueueJobSummary)),
     ),
-    lastUpdatedAt: Schema_optionalKey(
+    lastUpdatedAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "FrontOfQueueDetail" }),
@@ -1842,8 +1800,8 @@ export type FrontOfQueueDetail = typeof FrontOfQueueDetail.Type;
 
 export const ConsumableResourceProperties = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      consumableResourceList: Schema_optionalKey(
+    Struct({
+      consumableResourceList: optionalKey(
         optionalRestJsonMember(Schema_Array(ConsumableResourceRequirement)),
       ),
     }).annotate({ identifier: "ConsumableResourceProperties" }),
@@ -1853,9 +1811,9 @@ export type ConsumableResourceProperties =
   typeof ConsumableResourceProperties.Type;
 
 export const JobDependency = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    jobId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    type: Schema_optionalKey(optionalRestJsonMember(ArrayJobDependency)),
+  Struct({
+    jobId: optionalKey(optionalRestJsonMember(Schema_String)),
+    type: optionalKey(optionalRestJsonMember(ArrayJobDependency)),
   }).annotate({ identifier: "JobDependency" }),
 );
 
@@ -1863,18 +1821,14 @@ export type JobDependency = typeof JobDependency.Type;
 
 export const LaunchTemplateSpecificationOverride =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      launchTemplateId: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      launchTemplateName: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      version: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      targetInstanceTypes: Schema_optionalKey(
+    Struct({
+      launchTemplateId: optionalKey(optionalRestJsonMember(Schema_String)),
+      launchTemplateName: optionalKey(optionalRestJsonMember(Schema_String)),
+      version: optionalKey(optionalRestJsonMember(Schema_String)),
+      targetInstanceTypes: optionalKey(
         optionalRestJsonMember(Schema_Array(Schema_String)),
       ),
-      userdataType: Schema_optionalKey(optionalRestJsonMember(UserdataType)),
+      userdataType: optionalKey(optionalRestJsonMember(UserdataType)),
     }).annotate({ identifier: "LaunchTemplateSpecificationOverride" }),
   );
 
@@ -1882,26 +1836,24 @@ export type LaunchTemplateSpecificationOverride =
   typeof LaunchTemplateSpecificationOverride.Type;
 
 export const EksAccessEntry = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     desiredState: EksAccessEntryDesiredState,
-    status: Schema_optionalKey(optionalRestJsonMember(EksAccessEntryStatus)),
+    status: optionalKey(optionalRestJsonMember(EksAccessEntryStatus)),
   }).annotate({ identifier: "EksAccessEntry" }),
 );
 
 export type EksAccessEntry = typeof EksAccessEntry.Type;
 
 export const AttemptContainerDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    containerInstanceArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    taskArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    exitCode: Schema_optionalKey(
+  Struct({
+    containerInstanceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    taskArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    exitCode: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    reason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    logStreamName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    networkInterfaces: Schema_optionalKey(
+    reason: optionalKey(optionalRestJsonMember(Schema_String)),
+    logStreamName: optionalKey(optionalRestJsonMember(Schema_String)),
+    networkInterfaces: optionalKey(
       optionalRestJsonMember(Schema_Array(NetworkInterface)),
     ),
   }).annotate({ identifier: "AttemptContainerDetail" }),
@@ -1911,14 +1863,14 @@ export type AttemptContainerDetail = typeof AttemptContainerDetail.Type;
 
 export const AttemptTaskContainerDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      exitCode: Schema_optionalKey(
+    Struct({
+      exitCode: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      reason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      logStreamName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      networkInterfaces: Schema_optionalKey(
+      name: optionalKey(optionalRestJsonMember(Schema_String)),
+      reason: optionalKey(optionalRestJsonMember(Schema_String)),
+      logStreamName: optionalKey(optionalRestJsonMember(Schema_String)),
+      networkInterfaces: optionalKey(
         optionalRestJsonMember(Schema_Array(NetworkInterface)),
       ),
     }).annotate({ identifier: "AttemptTaskContainerDetails" }),
@@ -1928,17 +1880,15 @@ export type AttemptTaskContainerDetails =
   typeof AttemptTaskContainerDetails.Type;
 
 export const ArrayPropertiesDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    statusSummary: Schema_optionalKey(
-      optionalRestJsonMember(ArrayJobStatusSummary),
-    ),
-    statusSummaryLastUpdatedAt: Schema_optionalKey(
+  Struct({
+    statusSummary: optionalKey(optionalRestJsonMember(ArrayJobStatusSummary)),
+    statusSummaryLastUpdatedAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    size: Schema_optionalKey(
+    size: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    index: Schema_optionalKey(
+    index: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "ArrayPropertiesDetail" }),
@@ -1947,17 +1897,15 @@ export const ArrayPropertiesDetail = /* @__PURE__ */ initializeSchema(() =>
 export type ArrayPropertiesDetail = typeof ArrayPropertiesDetail.Type;
 
 export const ArrayPropertiesSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    size: Schema_optionalKey(
+  Struct({
+    size: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    index: Schema_optionalKey(
+    index: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    statusSummary: Schema_optionalKey(
-      optionalRestJsonMember(ArrayJobStatusSummary),
-    ),
-    statusSummaryLastUpdatedAt: Schema_optionalKey(
+    statusSummary: optionalKey(optionalRestJsonMember(ArrayJobStatusSummary)),
+    statusSummaryLastUpdatedAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "ArrayPropertiesSummary" }),
@@ -1966,31 +1914,31 @@ export const ArrayPropertiesSummary = /* @__PURE__ */ initializeSchema(() =>
 export type ArrayPropertiesSummary = typeof ArrayPropertiesSummary.Type;
 
 export const EksAttemptDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    containers: Schema_optionalKey(
+  Struct({
+    containers: optionalKey(
       optionalRestJsonMember(Schema_Array(EksAttemptContainerDetail)),
     ),
-    initContainers: Schema_optionalKey(
+    initContainers: optionalKey(
       optionalRestJsonMember(Schema_Array(EksAttemptContainerDetail)),
     ),
-    eksClusterArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    podName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    podNamespace: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    nodeName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    startedAt: Schema_optionalKey(
+    eksClusterArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    podName: optionalKey(optionalRestJsonMember(Schema_String)),
+    podNamespace: optionalKey(optionalRestJsonMember(Schema_String)),
+    nodeName: optionalKey(optionalRestJsonMember(Schema_String)),
+    startedAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    stoppedAt: Schema_optionalKey(
+    stoppedAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    statusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    statusReason: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "EksAttemptDetail" }),
 );
 
 export type EksAttemptDetail = typeof EksAttemptDetail.Type;
 
 export const ServiceResourceId = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: ServiceResourceIdName,
     value: Schema_String,
   }).annotate({ identifier: "ServiceResourceId" }),
@@ -1999,9 +1947,9 @@ export const ServiceResourceId = /* @__PURE__ */ initializeSchema(() =>
 export type ServiceResourceId = typeof ServiceResourceId.Type;
 
 export const ServiceJobEvaluateOnExit = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    action: Schema_optionalKey(optionalRestJsonMember(ServiceJobRetryAction)),
-    onStatusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    action: optionalKey(optionalRestJsonMember(ServiceJobRetryAction)),
+    onStatusReason: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ServiceJobEvaluateOnExit" }),
 );
 
@@ -2013,7 +1961,7 @@ export const FrontOfQuotaSharesJobSummaryMap = /* @__PURE__ */ initializeSchema(
       Schema_String,
       Schema_Array(FrontOfQuotaShareJobSummary),
     ).check(
-      Schema_isPropertyNames(Schema_String).annotate({
+      isPropertyNames(Schema_String).annotate({
         identifier: "FrontOfQuotaSharesJobSummaryMap",
         expected: "an object with property names matching the schema",
       }),
@@ -2024,7 +1972,7 @@ export type FrontOfQuotaSharesJobSummaryMap =
   typeof FrontOfQuotaSharesJobSummaryMap.Type;
 
 export const ResourceRequirement = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     value: Schema_String,
     type: ResourceType,
   }).annotate({ identifier: "ResourceRequirement" }),
@@ -2033,32 +1981,28 @@ export const ResourceRequirement = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceRequirement = typeof ResourceRequirement.Type;
 
 export const LogConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     logDriver: LogDriver,
-    options: Schema_optionalKey(
-      optionalRestJsonMember(LogConfigurationOptionsMap),
-    ),
-    secretOptions: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Secret)),
-    ),
+    options: optionalKey(optionalRestJsonMember(LogConfigurationOptionsMap)),
+    secretOptions: optionalKey(optionalRestJsonMember(Schema_Array(Secret))),
   }).annotate({ identifier: "LogConfiguration" }),
 );
 
 export type LogConfiguration = typeof LogConfiguration.Type;
 
 export const NetworkConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    assignPublicIp: Schema_optionalKey(optionalRestJsonMember(AssignPublicIp)),
+  Struct({
+    assignPublicIp: optionalKey(optionalRestJsonMember(AssignPublicIp)),
   }).annotate({ identifier: "NetworkConfiguration" }),
 );
 
 export type NetworkConfiguration = typeof NetworkConfiguration.Type;
 
 export const EvaluateOnExit = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    onStatusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    onReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    onExitCode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    onStatusReason: optionalKey(optionalRestJsonMember(Schema_String)),
+    onReason: optionalKey(optionalRestJsonMember(Schema_String)),
+    onExitCode: optionalKey(optionalRestJsonMember(Schema_String)),
     action: RetryAction,
   }).annotate({ identifier: "EvaluateOnExit" }),
 );
@@ -2066,27 +2010,25 @@ export const EvaluateOnExit = /* @__PURE__ */ initializeSchema(() =>
 export type EvaluateOnExit = typeof EvaluateOnExit.Type;
 
 export const InstanceLaunchTemplate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ec2InstanceProfileArn: Schema_String,
     networkConfiguration: ManagedInstancesNetworkConfiguration,
-    instanceRequirements: Schema_optionalKey(
+    instanceRequirements: optionalKey(
       optionalRestJsonMember(InstanceRequirementsRequest),
     ),
-    capacityOptionType: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    storageConfiguration: Schema_optionalKey(
+    capacityOptionType: optionalKey(optionalRestJsonMember(Schema_String)),
+    storageConfiguration: optionalKey(
       optionalRestJsonMember(ManagedInstancesStorageConfiguration),
     ),
-    monitoring: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    fipsEnabled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    capacityReservations: Schema_optionalKey(
+    monitoring: optionalKey(optionalRestJsonMember(Schema_String)),
+    fipsEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    capacityReservations: optionalKey(
       optionalRestJsonMember(CapacityReservationRequest),
     ),
-    instanceMetadataTagsPropagation: Schema_optionalKey(
+    instanceMetadataTagsPropagation: optionalKey(
       optionalRestJsonMember(Schema_Boolean),
     ),
-    localStorageConfiguration: Schema_optionalKey(
+    localStorageConfiguration: optionalKey(
       optionalRestJsonMember(ManagedInstancesLocalStorageConfiguration),
     ),
   }).annotate({ identifier: "InstanceLaunchTemplate" }),
@@ -2096,27 +2038,25 @@ export type InstanceLaunchTemplate = typeof InstanceLaunchTemplate.Type;
 
 export const InstanceLaunchTemplateUpdate = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      ec2InstanceProfileArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      networkConfiguration: Schema_optionalKey(
+    Struct({
+      ec2InstanceProfileArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      networkConfiguration: optionalKey(
         optionalRestJsonMember(ManagedInstancesNetworkConfiguration),
       ),
-      instanceRequirements: Schema_optionalKey(
+      instanceRequirements: optionalKey(
         optionalRestJsonMember(InstanceRequirementsRequest),
       ),
-      storageConfiguration: Schema_optionalKey(
+      storageConfiguration: optionalKey(
         optionalRestJsonMember(ManagedInstancesStorageConfiguration),
       ),
-      monitoring: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      capacityReservations: Schema_optionalKey(
+      monitoring: optionalKey(optionalRestJsonMember(Schema_String)),
+      capacityReservations: optionalKey(
         optionalRestJsonMember(CapacityReservationRequest),
       ),
-      instanceMetadataTagsPropagation: Schema_optionalKey(
+      instanceMetadataTagsPropagation: optionalKey(
         optionalRestJsonMember(Schema_Boolean),
       ),
-      localStorageConfiguration: Schema_optionalKey(
+      localStorageConfiguration: optionalKey(
         optionalRestJsonMember(ManagedInstancesLocalStorageConfiguration),
       ),
     }).annotate({ identifier: "InstanceLaunchTemplateUpdate" }),
@@ -2127,11 +2067,9 @@ export type InstanceLaunchTemplateUpdate =
 
 export const FairshareCapacityUtilization = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      shareIdentifier: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      capacityUsage: Schema_optionalKey(
+    Struct({
+      shareIdentifier: optionalKey(optionalRestJsonMember(Schema_String)),
+      capacityUsage: optionalKey(
         optionalRestJsonMember(Schema_Array(FairshareCapacityUsage)),
       ),
     }).annotate({ identifier: "FairshareCapacityUtilization" }),
@@ -2142,9 +2080,9 @@ export type FairshareCapacityUtilization =
 
 export const QuotaShareCapacityUtilization = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      quotaShareName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      capacityUsage: Schema_optionalKey(
+    Struct({
+      quotaShareName: optionalKey(optionalRestJsonMember(Schema_String)),
+      capacityUsage: optionalKey(
         optionalRestJsonMember(Schema_Array(QuotaShareCapacityUsage)),
       ),
     }).annotate({ identifier: "QuotaShareCapacityUtilization" }),
@@ -2154,10 +2092,10 @@ export type QuotaShareCapacityUtilization =
   typeof QuotaShareCapacityUtilization.Type;
 
 export const Device = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     hostPath: Schema_String,
-    containerPath: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    permissions: Schema_optionalKey(
+    containerPath: optionalKey(optionalRestJsonMember(Schema_String)),
+    permissions: optionalKey(
       optionalRestJsonMember(Schema_Array(DeviceCgroupPermission)),
     ),
   }).annotate({ identifier: "Device" }),
@@ -2166,12 +2104,12 @@ export const Device = /* @__PURE__ */ initializeSchema(() =>
 export type Device = typeof Device.Type;
 
 export const EksVolume = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
-    hostPath: Schema_optionalKey(optionalRestJsonMember(EksHostPath)),
-    emptyDir: Schema_optionalKey(optionalRestJsonMember(EksEmptyDir)),
-    secret: Schema_optionalKey(optionalRestJsonMember(EksSecret)),
-    persistentVolumeClaim: Schema_optionalKey(
+    hostPath: optionalKey(optionalRestJsonMember(EksHostPath)),
+    emptyDir: optionalKey(optionalRestJsonMember(EksEmptyDir)),
+    secret: optionalKey(optionalRestJsonMember(EksSecret)),
+    persistentVolumeClaim: optionalKey(
       optionalRestJsonMember(EksPersistentVolumeClaim),
     ),
   }).annotate({ identifier: "EksVolume" }),
@@ -2180,19 +2118,19 @@ export const EksVolume = /* @__PURE__ */ initializeSchema(() =>
 export type EksVolume = typeof EksVolume.Type;
 
 export const EksMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    labels: Schema_optionalKey(optionalRestJsonMember(EksLabelsMap)),
-    annotations: Schema_optionalKey(optionalRestJsonMember(EksAnnotationsMap)),
-    namespace: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    labels: optionalKey(optionalRestJsonMember(EksLabelsMap)),
+    annotations: optionalKey(optionalRestJsonMember(EksAnnotationsMap)),
+    namespace: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "EksMetadata" }),
 );
 
 export type EksMetadata = typeof EksMetadata.Type;
 
 export const EFSAuthorizationConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    accessPointId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    iam: Schema_optionalKey(optionalRestJsonMember(EFSAuthorizationConfigIAM)),
+  Struct({
+    accessPointId: optionalKey(optionalRestJsonMember(Schema_String)),
+    iam: optionalKey(optionalRestJsonMember(EFSAuthorizationConfigIAM)),
   }).annotate({ identifier: "EFSAuthorizationConfig" }),
 );
 
@@ -2200,19 +2138,32 @@ export type EFSAuthorizationConfig = typeof EFSAuthorizationConfig.Type;
 
 export const EksContainerResourceRequirements =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      limits: Schema_optionalKey(optionalRestJsonMember(EksLimits)),
-      requests: Schema_optionalKey(optionalRestJsonMember(EksRequests)),
+    Struct({
+      limits: optionalKey(optionalRestJsonMember(EksLimits)),
+      requests: optionalKey(optionalRestJsonMember(EksRequests)),
     }).annotate({ identifier: "EksContainerResourceRequirements" }),
   );
 
 export type EksContainerResourceRequirements =
   typeof EksContainerResourceRequirements.Type;
 
+export const EksSeccompProfile = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    type: EksSeccompProfileType,
+    localhostProfile: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(4095)),
+      ),
+    ),
+  }).annotate({ identifier: "EksSeccompProfile" }),
+);
+
+export type EksSeccompProfile = typeof EksSeccompProfile.Type;
+
 export const FirelensConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     type: FirelensConfigurationType,
-    options: Schema_optionalKey(
+    options: optionalKey(
       optionalRestJsonMember(FirelensConfigurationOptionsMap),
     ),
   }).annotate({ identifier: "FirelensConfiguration" }),
@@ -2221,22 +2172,20 @@ export const FirelensConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type FirelensConfiguration = typeof FirelensConfiguration.Type;
 
 export const CreateJobQueueRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     jobQueueName: Schema_String,
-    state: Schema_optionalKey(optionalRestJsonMember(JQState)),
-    schedulingPolicyArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
+    state: optionalKey(optionalRestJsonMember(JQState)),
+    schedulingPolicyArn: optionalKey(optionalRestJsonMember(Schema_String)),
     priority: Schema_Number.check(Schema_isFinite()),
-    computeEnvironmentOrder: Schema_optionalKey(
+    computeEnvironmentOrder: optionalKey(
       optionalRestJsonMember(Schema_Array(ComputeEnvironmentOrder)),
     ),
-    serviceEnvironmentOrder: Schema_optionalKey(
+    serviceEnvironmentOrder: optionalKey(
       optionalRestJsonMember(Schema_Array(ServiceEnvironmentOrder)),
     ),
-    jobQueueType: Schema_optionalKey(optionalRestJsonMember(JobQueueType)),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagrisTagsMap)),
-    jobStateTimeLimitActions: Schema_optionalKey(
+    jobQueueType: optionalKey(optionalRestJsonMember(JobQueueType)),
+    tags: optionalKey(optionalRestJsonMember(TagrisTagsMap)),
+    jobStateTimeLimitActions: optionalKey(
       optionalRestJsonMember(Schema_Array(JobStateTimeLimitAction)),
     ),
   }),
@@ -2245,22 +2194,20 @@ export const CreateJobQueueRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateJobQueueRequest = typeof CreateJobQueueRequest.Type;
 
 export const UpdateJobQueueRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     jobQueue: Schema_String,
-    state: Schema_optionalKey(optionalRestJsonMember(JQState)),
-    schedulingPolicyArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    priority: Schema_optionalKey(
+    state: optionalKey(optionalRestJsonMember(JQState)),
+    schedulingPolicyArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    priority: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    computeEnvironmentOrder: Schema_optionalKey(
+    computeEnvironmentOrder: optionalKey(
       optionalRestJsonMember(Schema_Array(ComputeEnvironmentOrder)),
     ),
-    serviceEnvironmentOrder: Schema_optionalKey(
+    serviceEnvironmentOrder: optionalKey(
       optionalRestJsonMember(Schema_Array(ServiceEnvironmentOrder)),
     ),
-    jobStateTimeLimitActions: Schema_optionalKey(
+    jobStateTimeLimitActions: optionalKey(
       optionalRestJsonMember(Schema_Array(JobStateTimeLimitAction)),
     ),
   }),
@@ -2269,23 +2216,21 @@ export const UpdateJobQueueRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateJobQueueRequest = typeof UpdateJobQueueRequest.Type;
 
 export const JobQueueDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     jobQueueName: Schema_String,
     jobQueueArn: Schema_String,
     state: JQState,
-    schedulingPolicyArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    status: Schema_optionalKey(optionalRestJsonMember(JQStatus)),
-    statusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    schedulingPolicyArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    status: optionalKey(optionalRestJsonMember(JQStatus)),
+    statusReason: optionalKey(optionalRestJsonMember(Schema_String)),
     priority: Schema_Number.check(Schema_isFinite()),
     computeEnvironmentOrder: Schema_Array(ComputeEnvironmentOrder),
-    serviceEnvironmentOrder: Schema_optionalKey(
+    serviceEnvironmentOrder: optionalKey(
       optionalRestJsonMember(Schema_Array(ServiceEnvironmentOrder)),
     ),
-    jobQueueType: Schema_optionalKey(optionalRestJsonMember(JobQueueType)),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagrisTagsMap)),
-    jobStateTimeLimitActions: Schema_optionalKey(
+    jobQueueType: optionalKey(optionalRestJsonMember(JobQueueType)),
+    tags: optionalKey(optionalRestJsonMember(TagrisTagsMap)),
+    jobStateTimeLimitActions: optionalKey(
       optionalRestJsonMember(Schema_Array(JobStateTimeLimitAction)),
     ),
   }).annotate({ identifier: "JobQueueDetail" }),
@@ -2294,14 +2239,14 @@ export const JobQueueDetail = /* @__PURE__ */ initializeSchema(() =>
 export type JobQueueDetail = typeof JobQueueDetail.Type;
 
 export const CreateQuotaShareRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     quotaShareName: Schema_String,
     jobQueue: Schema_String,
     capacityLimits: Schema_Array(QuotaShareCapacityLimit),
     resourceSharingConfiguration: QuotaShareResourceSharingConfiguration,
     preemptionConfiguration: QuotaSharePreemptionConfiguration,
-    state: Schema_optionalKey(optionalRestJsonMember(QuotaShareState)),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagrisTagsMap)),
+    state: optionalKey(optionalRestJsonMember(QuotaShareState)),
+    tags: optionalKey(optionalRestJsonMember(TagrisTagsMap)),
   }),
 );
 
@@ -2309,22 +2254,22 @@ export type CreateQuotaShareRequest = typeof CreateQuotaShareRequest.Type;
 
 export const DescribeQuotaShareResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      quotaShareName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      quotaShareArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      jobQueueArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      capacityLimits: Schema_optionalKey(
+    Struct({
+      quotaShareName: optionalKey(optionalRestJsonMember(Schema_String)),
+      quotaShareArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      jobQueueArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      capacityLimits: optionalKey(
         optionalRestJsonMember(Schema_Array(QuotaShareCapacityLimit)),
       ),
-      resourceSharingConfiguration: Schema_optionalKey(
+      resourceSharingConfiguration: optionalKey(
         optionalRestJsonMember(QuotaShareResourceSharingConfiguration),
       ),
-      preemptionConfiguration: Schema_optionalKey(
+      preemptionConfiguration: optionalKey(
         optionalRestJsonMember(QuotaSharePreemptionConfiguration),
       ),
-      state: Schema_optionalKey(optionalRestJsonMember(QuotaShareState)),
-      status: Schema_optionalKey(optionalRestJsonMember(QuotaShareStatus)),
-      tags: Schema_optionalKey(optionalRestJsonMember(TagrisTagsMap)),
+      state: optionalKey(optionalRestJsonMember(QuotaShareState)),
+      status: optionalKey(optionalRestJsonMember(QuotaShareStatus)),
+      tags: optionalKey(optionalRestJsonMember(TagrisTagsMap)),
     }),
   );
 
@@ -2332,39 +2277,39 @@ export type DescribeQuotaShareResponseContent =
   typeof DescribeQuotaShareResponseContent.Type;
 
 export const UpdateQuotaShareRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     quotaShareArn: Schema_String,
-    capacityLimits: Schema_optionalKey(
+    capacityLimits: optionalKey(
       optionalRestJsonMember(Schema_Array(QuotaShareCapacityLimit)),
     ),
-    resourceSharingConfiguration: Schema_optionalKey(
+    resourceSharingConfiguration: optionalKey(
       optionalRestJsonMember(QuotaShareResourceSharingConfiguration),
     ),
-    preemptionConfiguration: Schema_optionalKey(
+    preemptionConfiguration: optionalKey(
       optionalRestJsonMember(QuotaSharePreemptionConfiguration),
     ),
-    state: Schema_optionalKey(optionalRestJsonMember(QuotaShareState)),
+    state: optionalKey(optionalRestJsonMember(QuotaShareState)),
   }),
 );
 
 export type UpdateQuotaShareRequest = typeof UpdateQuotaShareRequest.Type;
 
 export const QuotaShareDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    quotaShareName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    quotaShareArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    jobQueueArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    capacityLimits: Schema_optionalKey(
+  Struct({
+    quotaShareName: optionalKey(optionalRestJsonMember(Schema_String)),
+    quotaShareArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    jobQueueArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    capacityLimits: optionalKey(
       optionalRestJsonMember(Schema_Array(QuotaShareCapacityLimit)),
     ),
-    resourceSharingConfiguration: Schema_optionalKey(
+    resourceSharingConfiguration: optionalKey(
       optionalRestJsonMember(QuotaShareResourceSharingConfiguration),
     ),
-    preemptionConfiguration: Schema_optionalKey(
+    preemptionConfiguration: optionalKey(
       optionalRestJsonMember(QuotaSharePreemptionConfiguration),
     ),
-    state: Schema_optionalKey(optionalRestJsonMember(QuotaShareState)),
-    status: Schema_optionalKey(optionalRestJsonMember(QuotaShareStatus)),
+    state: optionalKey(optionalRestJsonMember(QuotaShareState)),
+    status: optionalKey(optionalRestJsonMember(QuotaShareStatus)),
   }).annotate({ identifier: "QuotaShareDetail" }),
 );
 
@@ -2372,15 +2317,11 @@ export type QuotaShareDetail = typeof QuotaShareDetail.Type;
 
 export const CreateSchedulingPolicyRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       name: Schema_String,
-      quotaSharePolicy: Schema_optionalKey(
-        optionalRestJsonMember(QuotaSharePolicy),
-      ),
-      fairsharePolicy: Schema_optionalKey(
-        optionalRestJsonMember(FairsharePolicy),
-      ),
-      tags: Schema_optionalKey(optionalRestJsonMember(TagrisTagsMap)),
+      quotaSharePolicy: optionalKey(optionalRestJsonMember(QuotaSharePolicy)),
+      fairsharePolicy: optionalKey(optionalRestJsonMember(FairsharePolicy)),
+      tags: optionalKey(optionalRestJsonMember(TagrisTagsMap)),
     }),
 );
 
@@ -2389,14 +2330,10 @@ export type CreateSchedulingPolicyRequest =
 
 export const UpdateSchedulingPolicyRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       arn: Schema_String,
-      quotaSharePolicy: Schema_optionalKey(
-        optionalRestJsonMember(QuotaSharePolicy),
-      ),
-      fairsharePolicy: Schema_optionalKey(
-        optionalRestJsonMember(FairsharePolicy),
-      ),
+      quotaSharePolicy: optionalKey(optionalRestJsonMember(QuotaSharePolicy)),
+      fairsharePolicy: optionalKey(optionalRestJsonMember(FairsharePolicy)),
     }),
 );
 
@@ -2404,16 +2341,12 @@ export type UpdateSchedulingPolicyRequest =
   typeof UpdateSchedulingPolicyRequest.Type;
 
 export const SchedulingPolicyDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
     arn: Schema_String,
-    quotaSharePolicy: Schema_optionalKey(
-      optionalRestJsonMember(QuotaSharePolicy),
-    ),
-    fairsharePolicy: Schema_optionalKey(
-      optionalRestJsonMember(FairsharePolicy),
-    ),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagrisTagsMap)),
+    quotaSharePolicy: optionalKey(optionalRestJsonMember(QuotaSharePolicy)),
+    fairsharePolicy: optionalKey(optionalRestJsonMember(FairsharePolicy)),
+    tags: optionalKey(optionalRestJsonMember(TagrisTagsMap)),
   }).annotate({ identifier: "SchedulingPolicyDetail" }),
 );
 
@@ -2421,11 +2354,11 @@ export type SchedulingPolicyDetail = typeof SchedulingPolicyDetail.Type;
 
 export const DescribeServiceEnvironmentsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      serviceEnvironments: Schema_optionalKey(
+    Struct({
+      serviceEnvironments: optionalKey(
         optionalRestJsonMember(Schema_Array(ServiceEnvironmentDetail)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -2434,20 +2367,16 @@ export type DescribeServiceEnvironmentsResponseContent =
 
 export const ListJobsByConsumableResourceSummary =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       jobArn: Schema_String,
       jobQueueArn: Schema_String,
       jobName: Schema_String,
-      jobDefinitionArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      shareIdentifier: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      jobDefinitionArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      shareIdentifier: optionalKey(optionalRestJsonMember(Schema_String)),
       jobStatus: Schema_String,
       quantity: Schema_Number.check(Schema_isFinite()),
-      statusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      startedAt: Schema_optionalKey(
+      statusReason: optionalKey(optionalRestJsonMember(Schema_String)),
+      startedAt: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
       createdAt: Schema_Number.check(Schema_isFinite()),
@@ -2460,20 +2389,16 @@ export type ListJobsByConsumableResourceSummary =
 
 export const LaunchTemplateSpecification = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      launchTemplateId: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      launchTemplateName: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      version: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      overrides: Schema_optionalKey(
+    Struct({
+      launchTemplateId: optionalKey(optionalRestJsonMember(Schema_String)),
+      launchTemplateName: optionalKey(optionalRestJsonMember(Schema_String)),
+      version: optionalKey(optionalRestJsonMember(Schema_String)),
+      overrides: optionalKey(
         optionalRestJsonMember(
           Schema_Array(LaunchTemplateSpecificationOverride),
         ),
       ),
-      userdataType: Schema_optionalKey(optionalRestJsonMember(UserdataType)),
+      userdataType: optionalKey(optionalRestJsonMember(UserdataType)),
     }).annotate({ identifier: "LaunchTemplateSpecification" }),
 );
 
@@ -2481,30 +2406,28 @@ export type LaunchTemplateSpecification =
   typeof LaunchTemplateSpecification.Type;
 
 export const EksConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     eksClusterArn: Schema_String,
     kubernetesNamespace: Schema_String,
-    accessEntry: Schema_optionalKey(optionalRestJsonMember(EksAccessEntry)),
+    accessEntry: optionalKey(optionalRestJsonMember(EksAccessEntry)),
   }).annotate({ identifier: "EksConfiguration" }),
 );
 
 export type EksConfiguration = typeof EksConfiguration.Type;
 
 export const EksConfigurationUpdate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    accessEntry: Schema_optionalKey(optionalRestJsonMember(EksAccessEntry)),
+  Struct({
+    accessEntry: optionalKey(optionalRestJsonMember(EksAccessEntry)),
   }).annotate({ identifier: "EksConfigurationUpdate" }),
 );
 
 export type EksConfigurationUpdate = typeof EksConfigurationUpdate.Type;
 
 export const AttemptEcsTaskDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    containerInstanceArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    taskArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    containers: Schema_optionalKey(
+  Struct({
+    containerInstanceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    taskArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    containers: optionalKey(
       optionalRestJsonMember(Schema_Array(AttemptTaskContainerDetails)),
     ),
   }).annotate({ identifier: "AttemptEcsTaskDetails" }),
@@ -2513,91 +2436,83 @@ export const AttemptEcsTaskDetails = /* @__PURE__ */ initializeSchema(() =>
 export type AttemptEcsTaskDetails = typeof AttemptEcsTaskDetails.Type;
 
 export const JobSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    jobArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    jobArn: optionalKey(optionalRestJsonMember(Schema_String)),
     jobId: Schema_String,
     jobName: Schema_String,
-    capacityUsage: Schema_optionalKey(
+    capacityUsage: optionalKey(
       optionalRestJsonMember(Schema_Array(JobCapacityUsageSummary)),
     ),
-    createdAt: Schema_optionalKey(
+    createdAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    scheduledAt: Schema_optionalKey(
+    scheduledAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    shareIdentifier: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    status: Schema_optionalKey(optionalRestJsonMember(JobStatus)),
-    statusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    startedAt: Schema_optionalKey(
+    shareIdentifier: optionalKey(optionalRestJsonMember(Schema_String)),
+    status: optionalKey(optionalRestJsonMember(JobStatus)),
+    statusReason: optionalKey(optionalRestJsonMember(Schema_String)),
+    startedAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    stoppedAt: Schema_optionalKey(
+    stoppedAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    container: Schema_optionalKey(optionalRestJsonMember(ContainerSummary)),
-    arrayProperties: Schema_optionalKey(
+    container: optionalKey(optionalRestJsonMember(ContainerSummary)),
+    arrayProperties: optionalKey(
       optionalRestJsonMember(ArrayPropertiesSummary),
     ),
-    nodeProperties: Schema_optionalKey(
-      optionalRestJsonMember(NodePropertiesSummary),
-    ),
-    jobDefinition: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    isCancelled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    isTerminated: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    nodeProperties: optionalKey(optionalRestJsonMember(NodePropertiesSummary)),
+    jobDefinition: optionalKey(optionalRestJsonMember(Schema_String)),
+    isCancelled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    isTerminated: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "JobSummary" }),
 );
 
 export type JobSummary = typeof JobSummary.Type;
 
 export const ServiceJobAttemptDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    serviceResourceId: Schema_optionalKey(
-      optionalRestJsonMember(ServiceResourceId),
-    ),
-    startedAt: Schema_optionalKey(
+  Struct({
+    serviceResourceId: optionalKey(optionalRestJsonMember(ServiceResourceId)),
+    startedAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    stoppedAt: Schema_optionalKey(
+    stoppedAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    statusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    statusReason: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ServiceJobAttemptDetail" }),
 );
 
 export type ServiceJobAttemptDetail = typeof ServiceJobAttemptDetail.Type;
 
 export const LatestServiceJobAttempt = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    serviceResourceId: Schema_optionalKey(
-      optionalRestJsonMember(ServiceResourceId),
-    ),
+  Struct({
+    serviceResourceId: optionalKey(optionalRestJsonMember(ServiceResourceId)),
   }).annotate({ identifier: "LatestServiceJobAttempt" }),
 );
 
 export type LatestServiceJobAttempt = typeof LatestServiceJobAttempt.Type;
 
 export const ServiceJobPreemptedAttempt = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    serviceResourceId: Schema_optionalKey(
-      optionalRestJsonMember(ServiceResourceId),
-    ),
-    startedAt: Schema_optionalKey(
+  Struct({
+    serviceResourceId: optionalKey(optionalRestJsonMember(ServiceResourceId)),
+    startedAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    stoppedAt: Schema_optionalKey(
+    stoppedAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    statusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    statusReason: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ServiceJobPreemptedAttempt" }),
 );
 
 export type ServiceJobPreemptedAttempt = typeof ServiceJobPreemptedAttempt.Type;
 
 export const ServiceJobRetryStrategy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     attempts: Schema_Number.check(Schema_isFinite()),
-    evaluateOnExit: Schema_optionalKey(
+    evaluateOnExit: optionalKey(
       optionalRestJsonMember(Schema_Array(ServiceJobEvaluateOnExit)),
     ),
   }).annotate({ identifier: "ServiceJobRetryStrategy" }),
@@ -2606,11 +2521,11 @@ export const ServiceJobRetryStrategy = /* @__PURE__ */ initializeSchema(() =>
 export type ServiceJobRetryStrategy = typeof ServiceJobRetryStrategy.Type;
 
 export const FrontOfQuotaSharesDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    quotaShares: Schema_optionalKey(
+  Struct({
+    quotaShares: optionalKey(
       optionalRestJsonMember(FrontOfQuotaSharesJobSummaryMap),
     ),
-    lastUpdatedAt: Schema_optionalKey(
+    lastUpdatedAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "FrontOfQuotaSharesDetail" }),
@@ -2619,21 +2534,19 @@ export const FrontOfQuotaSharesDetail = /* @__PURE__ */ initializeSchema(() =>
 export type FrontOfQuotaSharesDetail = typeof FrontOfQuotaSharesDetail.Type;
 
 export const ContainerOverrides = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    vcpus: Schema_optionalKey(
+  Struct({
+    vcpus: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    memory: Schema_optionalKey(
+    memory: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    command: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    instanceType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    environment: Schema_optionalKey(
+    command: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    instanceType: optionalKey(optionalRestJsonMember(Schema_String)),
+    environment: optionalKey(
       optionalRestJsonMember(Schema_Array(KeyValuePair)),
     ),
-    resourceRequirements: Schema_optionalKey(
+    resourceRequirements: optionalKey(
       optionalRestJsonMember(Schema_Array(ResourceRequirement)),
     ),
   }).annotate({ identifier: "ContainerOverrides" }),
@@ -2642,15 +2555,13 @@ export const ContainerOverrides = /* @__PURE__ */ initializeSchema(() =>
 export type ContainerOverrides = typeof ContainerOverrides.Type;
 
 export const TaskContainerOverrides = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    command: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    environment: Schema_optionalKey(
+  Struct({
+    command: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    environment: optionalKey(
       optionalRestJsonMember(Schema_Array(KeyValuePair)),
     ),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    resourceRequirements: Schema_optionalKey(
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceRequirements: optionalKey(
       optionalRestJsonMember(Schema_Array(ResourceRequirement)),
     ),
   }).annotate({ identifier: "TaskContainerOverrides" }),
@@ -2659,11 +2570,11 @@ export const TaskContainerOverrides = /* @__PURE__ */ initializeSchema(() =>
 export type TaskContainerOverrides = typeof TaskContainerOverrides.Type;
 
 export const RetryStrategy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    attempts: Schema_optionalKey(
+  Struct({
+    attempts: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    evaluateOnExit: Schema_optionalKey(
+    evaluateOnExit: optionalKey(
       optionalRestJsonMember(Schema_Array(EvaluateOnExit)),
     ),
   }).annotate({ identifier: "RetryStrategy" }),
@@ -2672,11 +2583,11 @@ export const RetryStrategy = /* @__PURE__ */ initializeSchema(() =>
 export type RetryStrategy = typeof RetryStrategy.Type;
 
 export const ManagedInstancesProvider = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    propagateTags: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    propagateTags: optionalKey(optionalRestJsonMember(Schema_String)),
     infrastructureRoleArn: Schema_String,
     instanceLaunchTemplate: InstanceLaunchTemplate,
-    infrastructureOptimization: Schema_optionalKey(
+    infrastructureOptimization: optionalKey(
       optionalRestJsonMember(InfrastructureOptimization),
     ),
   }).annotate({ identifier: "ManagedInstancesProvider" }),
@@ -2686,15 +2597,13 @@ export type ManagedInstancesProvider = typeof ManagedInstancesProvider.Type;
 
 export const UpdateManagedInstancesProviderConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      propagateTags: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      infrastructureRoleArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      instanceLaunchTemplate: Schema_optionalKey(
+    Struct({
+      propagateTags: optionalKey(optionalRestJsonMember(Schema_String)),
+      infrastructureRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      instanceLaunchTemplate: optionalKey(
         optionalRestJsonMember(InstanceLaunchTemplateUpdate),
       ),
-      infrastructureOptimization: Schema_optionalKey(
+      infrastructureOptimization: optionalKey(
         optionalRestJsonMember(InfrastructureOptimization),
       ),
     }).annotate({ identifier: "UpdateManagedInstancesProviderConfiguration" }),
@@ -2704,11 +2613,11 @@ export type UpdateManagedInstancesProviderConfiguration =
   typeof UpdateManagedInstancesProviderConfiguration.Type;
 
 export const FairshareUtilizationDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    activeShareCount: Schema_optionalKey(
+  Struct({
+    activeShareCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    topCapacityUtilization: Schema_optionalKey(
+    topCapacityUtilization: optionalKey(
       optionalRestJsonMember(Schema_Array(FairshareCapacityUtilization)),
     ),
   }).annotate({ identifier: "FairshareUtilizationDetail" }),
@@ -2718,8 +2627,8 @@ export type FairshareUtilizationDetail = typeof FairshareUtilizationDetail.Type;
 
 export const QuotaShareUtilizationDetail = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      topCapacityUtilization: Schema_optionalKey(
+    Struct({
+      topCapacityUtilization: optionalKey(
         optionalRestJsonMember(Schema_Array(QuotaShareCapacityUtilization)),
       ),
     }).annotate({ identifier: "QuotaShareUtilizationDetail" }),
@@ -2729,19 +2638,17 @@ export type QuotaShareUtilizationDetail =
   typeof QuotaShareUtilizationDetail.Type;
 
 export const LinuxParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    devices: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Device))),
-    initProcessEnabled: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    sharedMemorySize: Schema_optionalKey(
+  Struct({
+    devices: optionalKey(optionalRestJsonMember(Schema_Array(Device))),
+    initProcessEnabled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    sharedMemorySize: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    tmpfs: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Tmpfs))),
-    maxSwap: Schema_optionalKey(
+    tmpfs: optionalKey(optionalRestJsonMember(Schema_Array(Tmpfs))),
+    maxSwap: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    swappiness: Schema_optionalKey(
+    swappiness: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "LinuxParameters" }),
@@ -2750,16 +2657,16 @@ export const LinuxParameters = /* @__PURE__ */ initializeSchema(() =>
 export type LinuxParameters = typeof LinuxParameters.Type;
 
 export const EFSVolumeConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     fileSystemId: Schema_String,
-    rootDirectory: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    transitEncryption: Schema_optionalKey(
+    rootDirectory: optionalKey(optionalRestJsonMember(Schema_String)),
+    transitEncryption: optionalKey(
       optionalRestJsonMember(EFSTransitEncryption),
     ),
-    transitEncryptionPort: Schema_optionalKey(
+    transitEncryptionPort: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    authorizationConfig: Schema_optionalKey(
+    authorizationConfig: optionalKey(
       optionalRestJsonMember(EFSAuthorizationConfig),
     ),
   }).annotate({ identifier: "EFSVolumeConfiguration" }),
@@ -2767,48 +2674,16 @@ export const EFSVolumeConfiguration = /* @__PURE__ */ initializeSchema(() =>
 
 export type EFSVolumeConfiguration = typeof EFSVolumeConfiguration.Type;
 
-export const EksContainer = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    image: Schema_String,
-    imagePullPolicy: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    command: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    args: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    env: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(EksContainerEnvironmentVariable)),
-    ),
-    resources: Schema_optionalKey(
-      optionalRestJsonMember(EksContainerResourceRequirements),
-    ),
-    volumeMounts: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(EksContainerVolumeMount)),
-    ),
-    securityContext: Schema_optionalKey(
-      optionalRestJsonMember(EksContainerSecurityContext),
-    ),
-  }).annotate({ identifier: "EksContainer" }),
-);
-
-export type EksContainer = typeof EksContainer.Type;
-
 export const EksContainerOverride = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    image: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    command: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    args: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    env: Schema_optionalKey(
+  Struct({
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    image: optionalKey(optionalRestJsonMember(Schema_String)),
+    command: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    args: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    env: optionalKey(
       optionalRestJsonMember(Schema_Array(EksContainerEnvironmentVariable)),
     ),
-    resources: Schema_optionalKey(
+    resources: optionalKey(
       optionalRestJsonMember(EksContainerResourceRequirements),
     ),
   }).annotate({ identifier: "EksContainerOverride" }),
@@ -2816,45 +2691,58 @@ export const EksContainerOverride = /* @__PURE__ */ initializeSchema(() =>
 
 export type EksContainerOverride = typeof EksContainerOverride.Type;
 
-export const EksContainerDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    image: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    imagePullPolicy: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    command: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    args: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    env: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(EksContainerEnvironmentVariable)),
-    ),
-    resources: Schema_optionalKey(
-      optionalRestJsonMember(EksContainerResourceRequirements),
-    ),
-    exitCode: Schema_optionalKey(
+export const EksPodSecurityContext = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    runAsUser: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    reason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    volumeMounts: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(EksContainerVolumeMount)),
+    runAsGroup: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    securityContext: Schema_optionalKey(
-      optionalRestJsonMember(EksContainerSecurityContext),
+    runAsNonRoot: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    seccompProfile: optionalKey(optionalRestJsonMember(EksSeccompProfile)),
+    fsGroup: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-  }).annotate({ identifier: "EksContainerDetail" }),
+  }).annotate({ identifier: "EksPodSecurityContext" }),
 );
 
-export type EksContainerDetail = typeof EksContainerDetail.Type;
+export type EksPodSecurityContext = typeof EksPodSecurityContext.Type;
+
+export const EksContainerSecurityContext = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      runAsUser: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      runAsGroup: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      privileged: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      allowPrivilegeEscalation: optionalKey(
+        optionalRestJsonMember(Schema_Boolean),
+      ),
+      readOnlyRootFilesystem: optionalKey(
+        optionalRestJsonMember(Schema_Boolean),
+      ),
+      runAsNonRoot: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      capabilities: optionalKey(
+        optionalRestJsonMember(EksContainerLinuxCapabilities),
+      ),
+      seccompProfile: optionalKey(optionalRestJsonMember(EksSeccompProfile)),
+    }).annotate({ identifier: "EksContainerSecurityContext" }),
+);
+
+export type EksContainerSecurityContext =
+  typeof EksContainerSecurityContext.Type;
 
 export const DescribeJobQueuesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      jobQueues: Schema_optionalKey(
+    Struct({
+      jobQueues: optionalKey(
         optionalRestJsonMember(Schema_Array(JobQueueDetail)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -2863,11 +2751,11 @@ export type DescribeJobQueuesResponseContent =
 
 export const ListQuotaSharesResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      quotaShares: Schema_optionalKey(
+    Struct({
+      quotaShares: optionalKey(
         optionalRestJsonMember(Schema_Array(QuotaShareDetail)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -2876,8 +2764,8 @@ export type ListQuotaSharesResponseContent =
 
 export const DescribeSchedulingPoliciesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      schedulingPolicies: Schema_optionalKey(
+    Struct({
+      schedulingPolicies: optionalKey(
         optionalRestJsonMember(Schema_Array(SchedulingPolicyDetail)),
       ),
     }),
@@ -2888,9 +2776,9 @@ export type DescribeSchedulingPoliciesResponseContent =
 
 export const ListJobsByConsumableResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       jobs: Schema_Array(ListJobsByConsumableResourceSummary),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -2898,18 +2786,16 @@ export type ListJobsByConsumableResourceResponseContent =
   typeof ListJobsByConsumableResourceResponseContent.Type;
 
 export const AttemptDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    container: Schema_optionalKey(
-      optionalRestJsonMember(AttemptContainerDetail),
-    ),
-    startedAt: Schema_optionalKey(
+  Struct({
+    container: optionalKey(optionalRestJsonMember(AttemptContainerDetail)),
+    startedAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    stoppedAt: Schema_optionalKey(
+    stoppedAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    statusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    taskProperties: Schema_optionalKey(
+    statusReason: optionalKey(optionalRestJsonMember(Schema_String)),
+    taskProperties: optionalKey(
       optionalRestJsonMember(Schema_Array(AttemptEcsTaskDetails)),
     ),
   }).annotate({ identifier: "AttemptDetail" }),
@@ -2918,43 +2804,41 @@ export const AttemptDetail = /* @__PURE__ */ initializeSchema(() =>
 export type AttemptDetail = typeof AttemptDetail.Type;
 
 export const ListJobsResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     jobSummaryList: Schema_Array(JobSummary),
-    nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
 export type ListJobsResponseContent = typeof ListJobsResponseContent.Type;
 
 export const ServiceJobSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    latestAttempt: Schema_optionalKey(
-      optionalRestJsonMember(LatestServiceJobAttempt),
-    ),
-    capacityUsage: Schema_optionalKey(
+  Struct({
+    latestAttempt: optionalKey(optionalRestJsonMember(LatestServiceJobAttempt)),
+    capacityUsage: optionalKey(
       optionalRestJsonMember(Schema_Array(ServiceJobCapacityUsageSummary)),
     ),
-    createdAt: Schema_optionalKey(
+    createdAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    jobArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    jobArn: optionalKey(optionalRestJsonMember(Schema_String)),
     jobId: Schema_String,
     jobName: Schema_String,
-    scheduledAt: Schema_optionalKey(
+    scheduledAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
     serviceJobType: ServiceJobType,
-    shareIdentifier: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    quotaShareName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    status: Schema_optionalKey(optionalRestJsonMember(ServiceJobStatus)),
-    statusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    startedAt: Schema_optionalKey(
+    shareIdentifier: optionalKey(optionalRestJsonMember(Schema_String)),
+    quotaShareName: optionalKey(optionalRestJsonMember(Schema_String)),
+    status: optionalKey(optionalRestJsonMember(ServiceJobStatus)),
+    statusReason: optionalKey(optionalRestJsonMember(Schema_String)),
+    startedAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    stoppedAt: Schema_optionalKey(
+    stoppedAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    isTerminated: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    isTerminated: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "ServiceJobSummary" }),
 );
 
@@ -2962,11 +2846,11 @@ export type ServiceJobSummary = typeof ServiceJobSummary.Type;
 
 export const ServiceJobPreemptionSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      preemptedAttemptCount: Schema_optionalKey(
+    Struct({
+      preemptedAttemptCount: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      recentPreemptedAttempts: Schema_optionalKey(
+      recentPreemptedAttempts: optionalKey(
         optionalRestJsonMember(Schema_Array(ServiceJobPreemptedAttempt)),
       ),
     }).annotate({ identifier: "ServiceJobPreemptionSummary" }),
@@ -2976,29 +2860,25 @@ export type ServiceJobPreemptionSummary =
   typeof ServiceJobPreemptionSummary.Type;
 
 export const SubmitServiceJobRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     jobName: Schema_String,
     jobQueue: Schema_String,
-    retryStrategy: Schema_optionalKey(
-      optionalRestJsonMember(ServiceJobRetryStrategy),
-    ),
-    schedulingPriority: Schema_optionalKey(
+    retryStrategy: optionalKey(optionalRestJsonMember(ServiceJobRetryStrategy)),
+    schedulingPriority: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
     serviceRequestPayload: Schema_String,
     serviceJobType: ServiceJobType,
-    shareIdentifier: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    quotaShareName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    preemptionConfiguration: Schema_optionalKey(
+    shareIdentifier: optionalKey(optionalRestJsonMember(Schema_String)),
+    quotaShareName: optionalKey(optionalRestJsonMember(Schema_String)),
+    preemptionConfiguration: optionalKey(
       optionalRestJsonMember(ServiceJobPreemptionConfiguration),
     ),
-    timeoutConfig: Schema_optionalKey(
-      optionalRestJsonMember(ServiceJobTimeout),
-    ),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagrisTagsMap)),
-    clientToken: Schema_optionalKey(
+    timeoutConfig: optionalKey(optionalRestJsonMember(ServiceJobTimeout)),
+    tags: optionalKey(optionalRestJsonMember(TagrisTagsMap)),
+    clientToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(64)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(64)),
       ),
     ),
   }),
@@ -3007,8 +2887,8 @@ export const SubmitServiceJobRequest = /* @__PURE__ */ initializeSchema(() =>
 export type SubmitServiceJobRequest = typeof SubmitServiceJobRequest.Type;
 
 export const TaskPropertiesOverride = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    containers: Schema_optionalKey(
+  Struct({
+    containers: optionalKey(
       optionalRestJsonMember(Schema_Array(TaskContainerOverrides)),
     ),
   }).annotate({ identifier: "TaskPropertiesOverride" }),
@@ -3017,102 +2897,94 @@ export const TaskPropertiesOverride = /* @__PURE__ */ initializeSchema(() =>
 export type TaskPropertiesOverride = typeof TaskPropertiesOverride.Type;
 
 export const ComputeResource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     type: CRType,
-    allocationStrategy: Schema_optionalKey(
+    allocationStrategy: optionalKey(
       optionalRestJsonMember(CRAllocationStrategy),
     ),
-    minvCpus: Schema_optionalKey(
+    minvCpus: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
     maxvCpus: Schema_Number.check(Schema_isFinite()),
-    desiredvCpus: Schema_optionalKey(
+    desiredvCpus: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    instanceTypes: Schema_optionalKey(
+    instanceTypes: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    imageId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    subnets: Schema_optionalKey(
+    imageId: optionalKey(optionalRestJsonMember(Schema_String)),
+    subnets: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    securityGroupIds: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    securityGroupIds: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    ec2KeyPair: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    instanceRole: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagsMap)),
-    placementGroup: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    bidPercentage: Schema_optionalKey(
+    ec2KeyPair: optionalKey(optionalRestJsonMember(Schema_String)),
+    instanceRole: optionalKey(optionalRestJsonMember(Schema_String)),
+    tags: optionalKey(optionalRestJsonMember(TagsMap)),
+    placementGroup: optionalKey(optionalRestJsonMember(Schema_String)),
+    bidPercentage: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    spotIamFleetRole: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    launchTemplate: Schema_optionalKey(
+    spotIamFleetRole: optionalKey(optionalRestJsonMember(Schema_String)),
+    launchTemplate: optionalKey(
       optionalRestJsonMember(LaunchTemplateSpecification),
     ),
-    ec2Configuration: Schema_optionalKey(
+    ec2Configuration: optionalKey(
       optionalRestJsonMember(Schema_Array(Ec2Configuration)),
     ),
-    scalingPolicy: Schema_optionalKey(
-      optionalRestJsonMember(ComputeScalingPolicy),
-    ),
-    managedInstancesProvider: Schema_optionalKey(
+    scalingPolicy: optionalKey(optionalRestJsonMember(ComputeScalingPolicy)),
+    managedInstancesProvider: optionalKey(
       optionalRestJsonMember(ManagedInstancesProvider),
     ),
-    capacityTags: Schema_optionalKey(optionalRestJsonMember(TagrisTagsMap)),
+    capacityTags: optionalKey(optionalRestJsonMember(TagrisTagsMap)),
   }).annotate({ identifier: "ComputeResource" }),
 );
 
 export type ComputeResource = typeof ComputeResource.Type;
 
 export const ComputeResourceUpdate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    minvCpus: Schema_optionalKey(
+  Struct({
+    minvCpus: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    maxvCpus: Schema_optionalKey(
+    maxvCpus: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    desiredvCpus: Schema_optionalKey(
+    desiredvCpus: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    subnets: Schema_optionalKey(
+    subnets: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    securityGroupIds: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    securityGroupIds: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    allocationStrategy: Schema_optionalKey(
+    allocationStrategy: optionalKey(
       optionalRestJsonMember(CRUpdateAllocationStrategy),
     ),
-    instanceTypes: Schema_optionalKey(
+    instanceTypes: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    ec2KeyPair: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    instanceRole: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagsMap)),
-    placementGroup: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    bidPercentage: Schema_optionalKey(
+    ec2KeyPair: optionalKey(optionalRestJsonMember(Schema_String)),
+    instanceRole: optionalKey(optionalRestJsonMember(Schema_String)),
+    tags: optionalKey(optionalRestJsonMember(TagsMap)),
+    placementGroup: optionalKey(optionalRestJsonMember(Schema_String)),
+    bidPercentage: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    launchTemplate: Schema_optionalKey(
+    launchTemplate: optionalKey(
       optionalRestJsonMember(LaunchTemplateSpecification),
     ),
-    ec2Configuration: Schema_optionalKey(
+    ec2Configuration: optionalKey(
       optionalRestJsonMember(Schema_Array(Ec2Configuration)),
     ),
-    updateToLatestImageVersion: Schema_optionalKey(
+    updateToLatestImageVersion: optionalKey(
       optionalRestJsonMember(Schema_Boolean),
     ),
-    type: Schema_optionalKey(optionalRestJsonMember(CRType)),
-    imageId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    scalingPolicy: Schema_optionalKey(
-      optionalRestJsonMember(ComputeScalingPolicy),
-    ),
-    managedInstancesProvider: Schema_optionalKey(
+    type: optionalKey(optionalRestJsonMember(CRType)),
+    imageId: optionalKey(optionalRestJsonMember(Schema_String)),
+    scalingPolicy: optionalKey(optionalRestJsonMember(ComputeScalingPolicy)),
+    managedInstancesProvider: optionalKey(
       optionalRestJsonMember(UpdateManagedInstancesProviderConfiguration),
     ),
-    capacityTags: Schema_optionalKey(optionalRestJsonMember(TagrisTagsMap)),
+    capacityTags: optionalKey(optionalRestJsonMember(TagrisTagsMap)),
   }).annotate({ identifier: "ComputeResourceUpdate" }),
 );
 
@@ -3120,17 +2992,17 @@ export type ComputeResourceUpdate = typeof ComputeResourceUpdate.Type;
 
 export const QueueSnapshotUtilizationDetail = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      totalCapacityUsage: Schema_optionalKey(
+    Struct({
+      totalCapacityUsage: optionalKey(
         optionalRestJsonMember(Schema_Array(QueueSnapshotCapacityUsage)),
       ),
-      fairshareUtilization: Schema_optionalKey(
+      fairshareUtilization: optionalKey(
         optionalRestJsonMember(FairshareUtilizationDetail),
       ),
-      quotaShareUtilization: Schema_optionalKey(
+      quotaShareUtilization: optionalKey(
         optionalRestJsonMember(QuotaShareUtilizationDetail),
       ),
-      lastUpdatedAt: Schema_optionalKey(
+      lastUpdatedAt: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "QueueSnapshotUtilizationDetail" }),
@@ -3140,48 +3012,38 @@ export type QueueSnapshotUtilizationDetail =
   typeof QueueSnapshotUtilizationDetail.Type;
 
 export const TaskContainerProperties = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    command: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    dependsOn: Schema_optionalKey(
+  Struct({
+    command: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    dependsOn: optionalKey(
       optionalRestJsonMember(Schema_Array(TaskContainerDependency)),
     ),
-    environment: Schema_optionalKey(
+    environment: optionalKey(
       optionalRestJsonMember(Schema_Array(KeyValuePair)),
     ),
-    essential: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    firelensConfiguration: Schema_optionalKey(
+    essential: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    firelensConfiguration: optionalKey(
       optionalRestJsonMember(FirelensConfiguration),
     ),
     image: Schema_String,
-    linuxParameters: Schema_optionalKey(
-      optionalRestJsonMember(LinuxParameters),
-    ),
-    logConfiguration: Schema_optionalKey(
-      optionalRestJsonMember(LogConfiguration),
-    ),
-    mountPoints: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(MountPoint)),
-    ),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    privileged: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    readonlyRootFilesystem: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    repositoryCredentials: Schema_optionalKey(
+    linuxParameters: optionalKey(optionalRestJsonMember(LinuxParameters)),
+    logConfiguration: optionalKey(optionalRestJsonMember(LogConfiguration)),
+    mountPoints: optionalKey(optionalRestJsonMember(Schema_Array(MountPoint))),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    privileged: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    readonlyRootFilesystem: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    repositoryCredentials: optionalKey(
       optionalRestJsonMember(RepositoryCredentials),
     ),
-    resourceRequirements: Schema_optionalKey(
+    resourceRequirements: optionalKey(
       optionalRestJsonMember(Schema_Array(ResourceRequirement)),
     ),
-    secrets: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Secret))),
-    ulimits: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Ulimit))),
-    user: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    startTimeout: Schema_optionalKey(
+    secrets: optionalKey(optionalRestJsonMember(Schema_Array(Secret))),
+    ulimits: optionalKey(optionalRestJsonMember(Schema_Array(Ulimit))),
+    user: optionalKey(optionalRestJsonMember(Schema_String)),
+    startTimeout: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    stopTimeout: Schema_optionalKey(
+    stopTimeout: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "TaskContainerProperties" }),
@@ -3190,56 +3052,46 @@ export const TaskContainerProperties = /* @__PURE__ */ initializeSchema(() =>
 export type TaskContainerProperties = typeof TaskContainerProperties.Type;
 
 export const TaskContainerDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    command: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    dependsOn: Schema_optionalKey(
+  Struct({
+    command: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    dependsOn: optionalKey(
       optionalRestJsonMember(Schema_Array(TaskContainerDependency)),
     ),
-    environment: Schema_optionalKey(
+    environment: optionalKey(
       optionalRestJsonMember(Schema_Array(KeyValuePair)),
     ),
-    essential: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    firelensConfiguration: Schema_optionalKey(
+    essential: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    firelensConfiguration: optionalKey(
       optionalRestJsonMember(FirelensConfiguration),
     ),
-    image: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    linuxParameters: Schema_optionalKey(
-      optionalRestJsonMember(LinuxParameters),
-    ),
-    logConfiguration: Schema_optionalKey(
-      optionalRestJsonMember(LogConfiguration),
-    ),
-    mountPoints: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(MountPoint)),
-    ),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    privileged: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    readonlyRootFilesystem: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    repositoryCredentials: Schema_optionalKey(
+    image: optionalKey(optionalRestJsonMember(Schema_String)),
+    linuxParameters: optionalKey(optionalRestJsonMember(LinuxParameters)),
+    logConfiguration: optionalKey(optionalRestJsonMember(LogConfiguration)),
+    mountPoints: optionalKey(optionalRestJsonMember(Schema_Array(MountPoint))),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    privileged: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    readonlyRootFilesystem: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    repositoryCredentials: optionalKey(
       optionalRestJsonMember(RepositoryCredentials),
     ),
-    resourceRequirements: Schema_optionalKey(
+    resourceRequirements: optionalKey(
       optionalRestJsonMember(Schema_Array(ResourceRequirement)),
     ),
-    secrets: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Secret))),
-    ulimits: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Ulimit))),
-    user: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    startTimeout: Schema_optionalKey(
+    secrets: optionalKey(optionalRestJsonMember(Schema_Array(Secret))),
+    ulimits: optionalKey(optionalRestJsonMember(Schema_Array(Ulimit))),
+    user: optionalKey(optionalRestJsonMember(Schema_String)),
+    startTimeout: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    stopTimeout: Schema_optionalKey(
+    stopTimeout: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    exitCode: Schema_optionalKey(
+    exitCode: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    reason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    logStreamName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    networkInterfaces: Schema_optionalKey(
+    reason: optionalKey(optionalRestJsonMember(Schema_String)),
+    logStreamName: optionalKey(optionalRestJsonMember(Schema_String)),
+    networkInterfaces: optionalKey(
       optionalRestJsonMember(Schema_Array(NetworkInterface)),
     ),
   }).annotate({ identifier: "TaskContainerDetails" }),
@@ -3248,13 +3100,13 @@ export const TaskContainerDetails = /* @__PURE__ */ initializeSchema(() =>
 export type TaskContainerDetails = typeof TaskContainerDetails.Type;
 
 export const Volume = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    host: Schema_optionalKey(optionalRestJsonMember(Host)),
-    name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    efsVolumeConfiguration: Schema_optionalKey(
+  Struct({
+    host: optionalKey(optionalRestJsonMember(Host)),
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    efsVolumeConfiguration: optionalKey(
       optionalRestJsonMember(EFSVolumeConfiguration),
     ),
-    s3filesVolumeConfiguration: Schema_optionalKey(
+    s3filesVolumeConfiguration: optionalKey(
       optionalRestJsonMember(S3FilesVolumeConfiguration),
     ),
   }).annotate({ identifier: "Volume" }),
@@ -3262,83 +3114,77 @@ export const Volume = /* @__PURE__ */ initializeSchema(() =>
 
 export type Volume = typeof Volume.Type;
 
-export const EksPodProperties = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    serviceAccountName: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    hostNetwork: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    dnsPolicy: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    imagePullSecrets: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(ImagePullSecret)),
-    ),
-    containers: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(EksContainer)),
-    ),
-    initContainers: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(EksContainer)),
-    ),
-    volumes: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(EksVolume)),
-    ),
-    metadata: Schema_optionalKey(optionalRestJsonMember(EksMetadata)),
-    shareProcessNamespace: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-  }).annotate({ identifier: "EksPodProperties" }),
-);
-
-export type EksPodProperties = typeof EksPodProperties.Type;
-
 export const EksPodPropertiesOverride = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    containers: Schema_optionalKey(
+  Struct({
+    containers: optionalKey(
       optionalRestJsonMember(Schema_Array(EksContainerOverride)),
     ),
-    initContainers: Schema_optionalKey(
+    initContainers: optionalKey(
       optionalRestJsonMember(Schema_Array(EksContainerOverride)),
     ),
-    metadata: Schema_optionalKey(optionalRestJsonMember(EksMetadata)),
+    metadata: optionalKey(optionalRestJsonMember(EksMetadata)),
   }).annotate({ identifier: "EksPodPropertiesOverride" }),
 );
 
 export type EksPodPropertiesOverride = typeof EksPodPropertiesOverride.Type;
 
-export const EksPodPropertiesDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    serviceAccountName: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
+export const EksContainer = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    image: Schema_String,
+    imagePullPolicy: optionalKey(optionalRestJsonMember(Schema_String)),
+    command: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    args: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    env: optionalKey(
+      optionalRestJsonMember(Schema_Array(EksContainerEnvironmentVariable)),
     ),
-    hostNetwork: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    dnsPolicy: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    imagePullSecrets: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(ImagePullSecret)),
+    resources: optionalKey(
+      optionalRestJsonMember(EksContainerResourceRequirements),
     ),
-    containers: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(EksContainerDetail)),
+    volumeMounts: optionalKey(
+      optionalRestJsonMember(Schema_Array(EksContainerVolumeMount)),
     ),
-    initContainers: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(EksContainerDetail)),
+    securityContext: optionalKey(
+      optionalRestJsonMember(EksContainerSecurityContext),
     ),
-    volumes: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(EksVolume)),
-    ),
-    podName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    nodeName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    metadata: Schema_optionalKey(optionalRestJsonMember(EksMetadata)),
-    shareProcessNamespace: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-  }).annotate({ identifier: "EksPodPropertiesDetail" }),
+  }).annotate({ identifier: "EksContainer" }),
 );
 
-export type EksPodPropertiesDetail = typeof EksPodPropertiesDetail.Type;
+export type EksContainer = typeof EksContainer.Type;
+
+export const EksContainerDetail = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    name: optionalKey(optionalRestJsonMember(Schema_String)),
+    image: optionalKey(optionalRestJsonMember(Schema_String)),
+    imagePullPolicy: optionalKey(optionalRestJsonMember(Schema_String)),
+    command: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    args: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    env: optionalKey(
+      optionalRestJsonMember(Schema_Array(EksContainerEnvironmentVariable)),
+    ),
+    resources: optionalKey(
+      optionalRestJsonMember(EksContainerResourceRequirements),
+    ),
+    exitCode: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    reason: optionalKey(optionalRestJsonMember(Schema_String)),
+    volumeMounts: optionalKey(
+      optionalRestJsonMember(Schema_Array(EksContainerVolumeMount)),
+    ),
+    securityContext: optionalKey(
+      optionalRestJsonMember(EksContainerSecurityContext),
+    ),
+  }).annotate({ identifier: "EksContainerDetail" }),
+);
+
+export type EksContainerDetail = typeof EksContainerDetail.Type;
 
 export const ListServiceJobsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       jobSummaryList: Schema_Array(ServiceJobSummary),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
 );
 
@@ -3347,57 +3193,51 @@ export type ListServiceJobsResponseContent =
 
 export const DescribeServiceJobResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      attempts: Schema_optionalKey(
+    Struct({
+      attempts: optionalKey(
         optionalRestJsonMember(Schema_Array(ServiceJobAttemptDetail)),
       ),
-      capacityUsage: Schema_optionalKey(
+      capacityUsage: optionalKey(
         optionalRestJsonMember(Schema_Array(ServiceJobCapacityUsageDetail)),
       ),
-      createdAt: Schema_optionalKey(
+      createdAt: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      isTerminated: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      jobArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      isTerminated: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      jobArn: optionalKey(optionalRestJsonMember(Schema_String)),
       jobId: Schema_String,
       jobName: Schema_String,
       jobQueue: Schema_String,
-      latestAttempt: Schema_optionalKey(
+      latestAttempt: optionalKey(
         optionalRestJsonMember(LatestServiceJobAttempt),
       ),
-      retryStrategy: Schema_optionalKey(
+      retryStrategy: optionalKey(
         optionalRestJsonMember(ServiceJobRetryStrategy),
       ),
-      scheduledAt: Schema_optionalKey(
+      scheduledAt: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      schedulingPriority: Schema_optionalKey(
+      schedulingPriority: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      serviceRequestPayload: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      serviceRequestPayload: optionalKey(optionalRestJsonMember(Schema_String)),
       serviceJobType: ServiceJobType,
-      shareIdentifier: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
-      quotaShareName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      preemptionConfiguration: Schema_optionalKey(
+      shareIdentifier: optionalKey(optionalRestJsonMember(Schema_String)),
+      quotaShareName: optionalKey(optionalRestJsonMember(Schema_String)),
+      preemptionConfiguration: optionalKey(
         optionalRestJsonMember(ServiceJobPreemptionConfiguration),
       ),
-      preemptionSummary: Schema_optionalKey(
+      preemptionSummary: optionalKey(
         optionalRestJsonMember(ServiceJobPreemptionSummary),
       ),
       startedAt: Schema_Number.check(Schema_isFinite()),
       status: ServiceJobStatus,
-      statusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      stoppedAt: Schema_optionalKey(
+      statusReason: optionalKey(optionalRestJsonMember(Schema_String)),
+      stoppedAt: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      tags: Schema_optionalKey(optionalRestJsonMember(TagrisTagsMap)),
-      timeoutConfig: Schema_optionalKey(
-        optionalRestJsonMember(ServiceJobTimeout),
-      ),
+      tags: optionalKey(optionalRestJsonMember(TagrisTagsMap)),
+      timeoutConfig: optionalKey(optionalRestJsonMember(ServiceJobTimeout)),
     }),
   );
 
@@ -3405,8 +3245,8 @@ export type DescribeServiceJobResponseContent =
   typeof DescribeServiceJobResponseContent.Type;
 
 export const EcsPropertiesOverride = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    taskProperties: Schema_optionalKey(
+  Struct({
+    taskProperties: optionalKey(
       optionalRestJsonMember(Schema_Array(TaskPropertiesOverride)),
     ),
   }).annotate({ identifier: "EcsPropertiesOverride" }),
@@ -3416,23 +3256,19 @@ export type EcsPropertiesOverride = typeof EcsPropertiesOverride.Type;
 
 export const CreateComputeEnvironmentRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       computeEnvironmentName: Schema_String,
       type: CEType,
-      state: Schema_optionalKey(optionalRestJsonMember(CEState)),
-      unmanagedvCpus: Schema_optionalKey(
+      state: optionalKey(optionalRestJsonMember(CEState)),
+      unmanagedvCpus: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      computeResources: Schema_optionalKey(
-        optionalRestJsonMember(ComputeResource),
-      ),
-      serviceRole: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      tags: Schema_optionalKey(optionalRestJsonMember(TagrisTagsMap)),
-      eksConfiguration: Schema_optionalKey(
-        optionalRestJsonMember(EksConfiguration),
-      ),
-      context: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      ecsSettings: Schema_optionalKey(optionalRestJsonMember(EcsSettings)),
+      computeResources: optionalKey(optionalRestJsonMember(ComputeResource)),
+      serviceRole: optionalKey(optionalRestJsonMember(Schema_String)),
+      tags: optionalKey(optionalRestJsonMember(TagrisTagsMap)),
+      eksConfiguration: optionalKey(optionalRestJsonMember(EksConfiguration)),
+      context: optionalKey(optionalRestJsonMember(Schema_String)),
+      ecsSettings: optionalKey(optionalRestJsonMember(EcsSettings)),
     }),
 );
 
@@ -3440,32 +3276,28 @@ export type CreateComputeEnvironmentRequest =
   typeof CreateComputeEnvironmentRequest.Type;
 
 export const ComputeEnvironmentDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     computeEnvironmentName: Schema_String,
     computeEnvironmentArn: Schema_String,
-    unmanagedvCpus: Schema_optionalKey(
+    unmanagedvCpus: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    ecsClusterArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagrisTagsMap)),
-    type: Schema_optionalKey(optionalRestJsonMember(CEType)),
-    state: Schema_optionalKey(optionalRestJsonMember(CEState)),
-    status: Schema_optionalKey(optionalRestJsonMember(CEStatus)),
-    statusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    computeResources: Schema_optionalKey(
-      optionalRestJsonMember(ComputeResource),
-    ),
-    serviceRole: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    updatePolicy: Schema_optionalKey(optionalRestJsonMember(UpdatePolicy)),
-    eksConfiguration: Schema_optionalKey(
-      optionalRestJsonMember(EksConfiguration),
-    ),
-    containerOrchestrationType: Schema_optionalKey(
+    ecsClusterArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    tags: optionalKey(optionalRestJsonMember(TagrisTagsMap)),
+    type: optionalKey(optionalRestJsonMember(CEType)),
+    state: optionalKey(optionalRestJsonMember(CEState)),
+    status: optionalKey(optionalRestJsonMember(CEStatus)),
+    statusReason: optionalKey(optionalRestJsonMember(Schema_String)),
+    computeResources: optionalKey(optionalRestJsonMember(ComputeResource)),
+    serviceRole: optionalKey(optionalRestJsonMember(Schema_String)),
+    updatePolicy: optionalKey(optionalRestJsonMember(UpdatePolicy)),
+    eksConfiguration: optionalKey(optionalRestJsonMember(EksConfiguration)),
+    containerOrchestrationType: optionalKey(
       optionalRestJsonMember(OrchestrationType),
     ),
-    uuid: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    context: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ecsSettings: Schema_optionalKey(optionalRestJsonMember(EcsSettings)),
+    uuid: optionalKey(optionalRestJsonMember(Schema_String)),
+    context: optionalKey(optionalRestJsonMember(Schema_String)),
+    ecsSettings: optionalKey(optionalRestJsonMember(EcsSettings)),
   }).annotate({ identifier: "ComputeEnvironmentDetail" }),
 );
 
@@ -3473,20 +3305,20 @@ export type ComputeEnvironmentDetail = typeof ComputeEnvironmentDetail.Type;
 
 export const UpdateComputeEnvironmentRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       computeEnvironment: Schema_String,
-      state: Schema_optionalKey(optionalRestJsonMember(CEState)),
-      unmanagedvCpus: Schema_optionalKey(
+      state: optionalKey(optionalRestJsonMember(CEState)),
+      unmanagedvCpus: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      computeResources: Schema_optionalKey(
+      computeResources: optionalKey(
         optionalRestJsonMember(ComputeResourceUpdate),
       ),
-      serviceRole: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      updatePolicy: Schema_optionalKey(optionalRestJsonMember(UpdatePolicy)),
-      context: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      ecsSettings: Schema_optionalKey(optionalRestJsonMember(EcsSettings)),
-      eksConfiguration: Schema_optionalKey(
+      serviceRole: optionalKey(optionalRestJsonMember(Schema_String)),
+      updatePolicy: optionalKey(optionalRestJsonMember(UpdatePolicy)),
+      context: optionalKey(optionalRestJsonMember(Schema_String)),
+      ecsSettings: optionalKey(optionalRestJsonMember(EcsSettings)),
+      eksConfiguration: optionalKey(
         optionalRestJsonMember(EksConfigurationUpdate),
       ),
     }),
@@ -3497,14 +3329,12 @@ export type UpdateComputeEnvironmentRequest =
 
 export const GetJobQueueSnapshotResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      frontOfQueue: Schema_optionalKey(
-        optionalRestJsonMember(FrontOfQueueDetail),
-      ),
-      frontOfQuotaShares: Schema_optionalKey(
+    Struct({
+      frontOfQueue: optionalKey(optionalRestJsonMember(FrontOfQueueDetail)),
+      frontOfQuotaShares: optionalKey(
         optionalRestJsonMember(FrontOfQuotaSharesDetail),
       ),
-      queueUtilization: Schema_optionalKey(
+      queueUtilization: optionalKey(
         optionalRestJsonMember(QueueSnapshotUtilizationDetail),
       ),
     }),
@@ -3514,59 +3344,43 @@ export type GetJobQueueSnapshotResponseContent =
   typeof GetJobQueueSnapshotResponseContent.Type;
 
 export const ContainerProperties = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    image: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    vcpus: Schema_optionalKey(
+  Struct({
+    image: optionalKey(optionalRestJsonMember(Schema_String)),
+    vcpus: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    memory: Schema_optionalKey(
+    memory: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    command: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    jobRoleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    executionRoleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    volumes: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Volume))),
-    environment: Schema_optionalKey(
+    command: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    jobRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    executionRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    volumes: optionalKey(optionalRestJsonMember(Schema_Array(Volume))),
+    environment: optionalKey(
       optionalRestJsonMember(Schema_Array(KeyValuePair)),
     ),
-    mountPoints: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(MountPoint)),
-    ),
-    readonlyRootFilesystem: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    privileged: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    ulimits: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Ulimit))),
-    user: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    instanceType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    resourceRequirements: Schema_optionalKey(
+    mountPoints: optionalKey(optionalRestJsonMember(Schema_Array(MountPoint))),
+    readonlyRootFilesystem: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    privileged: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    ulimits: optionalKey(optionalRestJsonMember(Schema_Array(Ulimit))),
+    user: optionalKey(optionalRestJsonMember(Schema_String)),
+    instanceType: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourceRequirements: optionalKey(
       optionalRestJsonMember(Schema_Array(ResourceRequirement)),
     ),
-    linuxParameters: Schema_optionalKey(
-      optionalRestJsonMember(LinuxParameters),
-    ),
-    logConfiguration: Schema_optionalKey(
-      optionalRestJsonMember(LogConfiguration),
-    ),
-    secrets: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Secret))),
-    networkConfiguration: Schema_optionalKey(
+    linuxParameters: optionalKey(optionalRestJsonMember(LinuxParameters)),
+    logConfiguration: optionalKey(optionalRestJsonMember(LogConfiguration)),
+    secrets: optionalKey(optionalRestJsonMember(Schema_Array(Secret))),
+    networkConfiguration: optionalKey(
       optionalRestJsonMember(NetworkConfiguration),
     ),
-    fargatePlatformConfiguration: Schema_optionalKey(
+    fargatePlatformConfiguration: optionalKey(
       optionalRestJsonMember(FargatePlatformConfiguration),
     ),
-    enableExecuteCommand: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    ephemeralStorage: Schema_optionalKey(
-      optionalRestJsonMember(EphemeralStorage),
-    ),
-    runtimePlatform: Schema_optionalKey(
-      optionalRestJsonMember(RuntimePlatform),
-    ),
-    repositoryCredentials: Schema_optionalKey(
+    enableExecuteCommand: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    ephemeralStorage: optionalKey(optionalRestJsonMember(EphemeralStorage)),
+    runtimePlatform: optionalKey(optionalRestJsonMember(RuntimePlatform)),
+    repositoryCredentials: optionalKey(
       optionalRestJsonMember(RepositoryCredentials),
     ),
   }).annotate({ identifier: "ContainerProperties" }),
@@ -3575,149 +3389,109 @@ export const ContainerProperties = /* @__PURE__ */ initializeSchema(() =>
 export type ContainerProperties = typeof ContainerProperties.Type;
 
 export const ContainerDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    image: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    vcpus: Schema_optionalKey(
+  Struct({
+    image: optionalKey(optionalRestJsonMember(Schema_String)),
+    vcpus: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    memory: Schema_optionalKey(
+    memory: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    command: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    jobRoleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    executionRoleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    volumes: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Volume))),
-    environment: Schema_optionalKey(
+    command: optionalKey(optionalRestJsonMember(Schema_Array(Schema_String))),
+    jobRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    executionRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    volumes: optionalKey(optionalRestJsonMember(Schema_Array(Volume))),
+    environment: optionalKey(
       optionalRestJsonMember(Schema_Array(KeyValuePair)),
     ),
-    mountPoints: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(MountPoint)),
-    ),
-    readonlyRootFilesystem: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    ulimits: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Ulimit))),
-    privileged: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    user: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    exitCode: Schema_optionalKey(
+    mountPoints: optionalKey(optionalRestJsonMember(Schema_Array(MountPoint))),
+    readonlyRootFilesystem: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    ulimits: optionalKey(optionalRestJsonMember(Schema_Array(Ulimit))),
+    privileged: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    user: optionalKey(optionalRestJsonMember(Schema_String)),
+    exitCode: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    reason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    containerInstanceArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    taskArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    logStreamName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    instanceType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    networkInterfaces: Schema_optionalKey(
+    reason: optionalKey(optionalRestJsonMember(Schema_String)),
+    containerInstanceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    taskArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    logStreamName: optionalKey(optionalRestJsonMember(Schema_String)),
+    instanceType: optionalKey(optionalRestJsonMember(Schema_String)),
+    networkInterfaces: optionalKey(
       optionalRestJsonMember(Schema_Array(NetworkInterface)),
     ),
-    resourceRequirements: Schema_optionalKey(
+    resourceRequirements: optionalKey(
       optionalRestJsonMember(Schema_Array(ResourceRequirement)),
     ),
-    linuxParameters: Schema_optionalKey(
-      optionalRestJsonMember(LinuxParameters),
-    ),
-    logConfiguration: Schema_optionalKey(
-      optionalRestJsonMember(LogConfiguration),
-    ),
-    secrets: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Secret))),
-    networkConfiguration: Schema_optionalKey(
+    linuxParameters: optionalKey(optionalRestJsonMember(LinuxParameters)),
+    logConfiguration: optionalKey(optionalRestJsonMember(LogConfiguration)),
+    secrets: optionalKey(optionalRestJsonMember(Schema_Array(Secret))),
+    networkConfiguration: optionalKey(
       optionalRestJsonMember(NetworkConfiguration),
     ),
-    fargatePlatformConfiguration: Schema_optionalKey(
+    fargatePlatformConfiguration: optionalKey(
       optionalRestJsonMember(FargatePlatformConfiguration),
     ),
-    ephemeralStorage: Schema_optionalKey(
-      optionalRestJsonMember(EphemeralStorage),
-    ),
-    runtimePlatform: Schema_optionalKey(
-      optionalRestJsonMember(RuntimePlatform),
-    ),
-    repositoryCredentials: Schema_optionalKey(
+    ephemeralStorage: optionalKey(optionalRestJsonMember(EphemeralStorage)),
+    runtimePlatform: optionalKey(optionalRestJsonMember(RuntimePlatform)),
+    repositoryCredentials: optionalKey(
       optionalRestJsonMember(RepositoryCredentials),
     ),
-    enableExecuteCommand: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
+    enableExecuteCommand: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "ContainerDetail" }),
 );
 
 export type ContainerDetail = typeof ContainerDetail.Type;
 
 export const EcsTaskProperties = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     containers: Schema_Array(TaskContainerProperties),
-    ephemeralStorage: Schema_optionalKey(
-      optionalRestJsonMember(EphemeralStorage),
-    ),
-    executionRoleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    platformVersion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ipcMode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    taskRoleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    pidMode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    networkConfiguration: Schema_optionalKey(
+    ephemeralStorage: optionalKey(optionalRestJsonMember(EphemeralStorage)),
+    executionRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    platformVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    ipcMode: optionalKey(optionalRestJsonMember(Schema_String)),
+    taskRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    pidMode: optionalKey(optionalRestJsonMember(Schema_String)),
+    networkConfiguration: optionalKey(
       optionalRestJsonMember(NetworkConfiguration),
     ),
-    runtimePlatform: Schema_optionalKey(
-      optionalRestJsonMember(RuntimePlatform),
-    ),
-    volumes: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Volume))),
-    enableExecuteCommand: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    networkMode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    runtimePlatform: optionalKey(optionalRestJsonMember(RuntimePlatform)),
+    volumes: optionalKey(optionalRestJsonMember(Schema_Array(Volume))),
+    enableExecuteCommand: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    networkMode: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "EcsTaskProperties" }),
 );
 
 export type EcsTaskProperties = typeof EcsTaskProperties.Type;
 
 export const EcsTaskDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    containers: Schema_optionalKey(
+  Struct({
+    containers: optionalKey(
       optionalRestJsonMember(Schema_Array(TaskContainerDetails)),
     ),
-    containerInstanceArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    taskArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ephemeralStorage: Schema_optionalKey(
-      optionalRestJsonMember(EphemeralStorage),
-    ),
-    executionRoleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    platformVersion: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ipcMode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    taskRoleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    pidMode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    networkConfiguration: Schema_optionalKey(
+    containerInstanceArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    taskArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    ephemeralStorage: optionalKey(optionalRestJsonMember(EphemeralStorage)),
+    executionRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    platformVersion: optionalKey(optionalRestJsonMember(Schema_String)),
+    ipcMode: optionalKey(optionalRestJsonMember(Schema_String)),
+    taskRoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    pidMode: optionalKey(optionalRestJsonMember(Schema_String)),
+    networkConfiguration: optionalKey(
       optionalRestJsonMember(NetworkConfiguration),
     ),
-    runtimePlatform: Schema_optionalKey(
-      optionalRestJsonMember(RuntimePlatform),
-    ),
-    volumes: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Volume))),
-    enableExecuteCommand: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    networkMode: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    runtimePlatform: optionalKey(optionalRestJsonMember(RuntimePlatform)),
+    volumes: optionalKey(optionalRestJsonMember(Schema_Array(Volume))),
+    enableExecuteCommand: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    networkMode: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "EcsTaskDetails" }),
 );
 
 export type EcsTaskDetails = typeof EcsTaskDetails.Type;
 
-export const EksProperties = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    podProperties: Schema_optionalKey(optionalRestJsonMember(EksPodProperties)),
-  }).annotate({ identifier: "EksProperties" }),
-);
-
-export type EksProperties = typeof EksProperties.Type;
-
 export const EksPropertiesOverride = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    podProperties: Schema_optionalKey(
+  Struct({
+    podProperties: optionalKey(
       optionalRestJsonMember(EksPodPropertiesOverride),
     ),
   }).annotate({ identifier: "EksPropertiesOverride" }),
@@ -3725,23 +3499,59 @@ export const EksPropertiesOverride = /* @__PURE__ */ initializeSchema(() =>
 
 export type EksPropertiesOverride = typeof EksPropertiesOverride.Type;
 
-export const EksPropertiesDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    podProperties: Schema_optionalKey(
-      optionalRestJsonMember(EksPodPropertiesDetail),
+export const EksPodProperties = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    serviceAccountName: optionalKey(optionalRestJsonMember(Schema_String)),
+    hostNetwork: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    dnsPolicy: optionalKey(optionalRestJsonMember(Schema_String)),
+    imagePullSecrets: optionalKey(
+      optionalRestJsonMember(Schema_Array(ImagePullSecret)),
     ),
-  }).annotate({ identifier: "EksPropertiesDetail" }),
+    containers: optionalKey(optionalRestJsonMember(Schema_Array(EksContainer))),
+    initContainers: optionalKey(
+      optionalRestJsonMember(Schema_Array(EksContainer)),
+    ),
+    volumes: optionalKey(optionalRestJsonMember(Schema_Array(EksVolume))),
+    metadata: optionalKey(optionalRestJsonMember(EksMetadata)),
+    shareProcessNamespace: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    securityContext: optionalKey(optionalRestJsonMember(EksPodSecurityContext)),
+  }).annotate({ identifier: "EksPodProperties" }),
 );
 
-export type EksPropertiesDetail = typeof EksPropertiesDetail.Type;
+export type EksPodProperties = typeof EksPodProperties.Type;
+
+export const EksPodPropertiesDetail = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    serviceAccountName: optionalKey(optionalRestJsonMember(Schema_String)),
+    hostNetwork: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    dnsPolicy: optionalKey(optionalRestJsonMember(Schema_String)),
+    imagePullSecrets: optionalKey(
+      optionalRestJsonMember(Schema_Array(ImagePullSecret)),
+    ),
+    containers: optionalKey(
+      optionalRestJsonMember(Schema_Array(EksContainerDetail)),
+    ),
+    initContainers: optionalKey(
+      optionalRestJsonMember(Schema_Array(EksContainerDetail)),
+    ),
+    volumes: optionalKey(optionalRestJsonMember(Schema_Array(EksVolume))),
+    podName: optionalKey(optionalRestJsonMember(Schema_String)),
+    nodeName: optionalKey(optionalRestJsonMember(Schema_String)),
+    metadata: optionalKey(optionalRestJsonMember(EksMetadata)),
+    shareProcessNamespace: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    securityContext: optionalKey(optionalRestJsonMember(EksPodSecurityContext)),
+  }).annotate({ identifier: "EksPodPropertiesDetail" }),
+);
+
+export type EksPodPropertiesDetail = typeof EksPodPropertiesDetail.Type;
 
 export const DescribeComputeEnvironmentsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      computeEnvironments: Schema_optionalKey(
+    Struct({
+      computeEnvironments: optionalKey(
         optionalRestJsonMember(Schema_Array(ComputeEnvironmentDetail)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -3749,7 +3559,7 @@ export type DescribeComputeEnvironmentsResponseContent =
   typeof DescribeComputeEnvironmentsResponseContent.Type;
 
 export const EcsProperties = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     taskProperties: Schema_Array(EcsTaskProperties),
   }).annotate({ identifier: "EcsProperties" }),
 );
@@ -3757,8 +3567,8 @@ export const EcsProperties = /* @__PURE__ */ initializeSchema(() =>
 export type EcsProperties = typeof EcsProperties.Type;
 
 export const EcsPropertiesDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    taskProperties: Schema_optionalKey(
+  Struct({
+    taskProperties: optionalKey(
       optionalRestJsonMember(Schema_Array(EcsTaskDetails)),
     ),
   }).annotate({ identifier: "EcsPropertiesDetail" }),
@@ -3767,21 +3577,19 @@ export const EcsPropertiesDetail = /* @__PURE__ */ initializeSchema(() =>
 export type EcsPropertiesDetail = typeof EcsPropertiesDetail.Type;
 
 export const NodePropertyOverride = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     targetNodes: Schema_String,
-    containerOverrides: Schema_optionalKey(
-      optionalRestJsonMember(ContainerOverrides),
-    ),
-    ecsPropertiesOverride: Schema_optionalKey(
+    containerOverrides: optionalKey(optionalRestJsonMember(ContainerOverrides)),
+    ecsPropertiesOverride: optionalKey(
       optionalRestJsonMember(EcsPropertiesOverride),
     ),
-    instanceTypes: Schema_optionalKey(
+    instanceTypes: optionalKey(
       optionalRestJsonMember(Schema_Array(Schema_String)),
     ),
-    eksPropertiesOverride: Schema_optionalKey(
+    eksPropertiesOverride: optionalKey(
       optionalRestJsonMember(EksPropertiesOverride),
     ),
-    consumableResourcePropertiesOverride: Schema_optionalKey(
+    consumableResourcePropertiesOverride: optionalKey(
       optionalRestJsonMember(ConsumableResourceProperties),
     ),
   }).annotate({ identifier: "NodePropertyOverride" }),
@@ -3789,29 +3597,28 @@ export const NodePropertyOverride = /* @__PURE__ */ initializeSchema(() =>
 
 export type NodePropertyOverride = typeof NodePropertyOverride.Type;
 
-export const NodeRangeProperty = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    targetNodes: Schema_String,
-    container: Schema_optionalKey(optionalRestJsonMember(ContainerProperties)),
-    instanceTypes: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Schema_String)),
-    ),
-    ecsProperties: Schema_optionalKey(optionalRestJsonMember(EcsProperties)),
-    eksProperties: Schema_optionalKey(optionalRestJsonMember(EksProperties)),
-    consumableResourceProperties: Schema_optionalKey(
-      optionalRestJsonMember(ConsumableResourceProperties),
-    ),
-  }).annotate({ identifier: "NodeRangeProperty" }),
+export const EksProperties = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    podProperties: optionalKey(optionalRestJsonMember(EksPodProperties)),
+  }).annotate({ identifier: "EksProperties" }),
 );
 
-export type NodeRangeProperty = typeof NodeRangeProperty.Type;
+export type EksProperties = typeof EksProperties.Type;
+
+export const EksPropertiesDetail = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    podProperties: optionalKey(optionalRestJsonMember(EksPodPropertiesDetail)),
+  }).annotate({ identifier: "EksPropertiesDetail" }),
+);
+
+export type EksPropertiesDetail = typeof EksPropertiesDetail.Type;
 
 export const NodeOverrides = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    numNodes: Schema_optionalKey(
+  Struct({
+    numNodes: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    nodePropertyOverrides: Schema_optionalKey(
+    nodePropertyOverrides: optionalKey(
       optionalRestJsonMember(Schema_Array(NodePropertyOverride)),
     ),
   }).annotate({ identifier: "NodeOverrides" }),
@@ -3819,8 +3626,57 @@ export const NodeOverrides = /* @__PURE__ */ initializeSchema(() =>
 
 export type NodeOverrides = typeof NodeOverrides.Type;
 
+export const NodeRangeProperty = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    targetNodes: Schema_String,
+    container: optionalKey(optionalRestJsonMember(ContainerProperties)),
+    instanceTypes: optionalKey(
+      optionalRestJsonMember(Schema_Array(Schema_String)),
+    ),
+    ecsProperties: optionalKey(optionalRestJsonMember(EcsProperties)),
+    eksProperties: optionalKey(optionalRestJsonMember(EksProperties)),
+    consumableResourceProperties: optionalKey(
+      optionalRestJsonMember(ConsumableResourceProperties),
+    ),
+  }).annotate({ identifier: "NodeRangeProperty" }),
+);
+
+export type NodeRangeProperty = typeof NodeRangeProperty.Type;
+
+export const SubmitJobRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    jobName: Schema_String,
+    jobQueue: Schema_String,
+    shareIdentifier: optionalKey(optionalRestJsonMember(Schema_String)),
+    schedulingPriorityOverride: optionalKey(
+      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+    ),
+    arrayProperties: optionalKey(optionalRestJsonMember(ArrayProperties)),
+    dependsOn: optionalKey(optionalRestJsonMember(Schema_Array(JobDependency))),
+    jobDefinition: Schema_String,
+    parameters: optionalKey(optionalRestJsonMember(ParametersMap)),
+    containerOverrides: optionalKey(optionalRestJsonMember(ContainerOverrides)),
+    nodeOverrides: optionalKey(optionalRestJsonMember(NodeOverrides)),
+    retryStrategy: optionalKey(optionalRestJsonMember(RetryStrategy)),
+    propagateTags: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    timeout: optionalKey(optionalRestJsonMember(JobTimeout)),
+    tags: optionalKey(optionalRestJsonMember(TagrisTagsMap)),
+    eksPropertiesOverride: optionalKey(
+      optionalRestJsonMember(EksPropertiesOverride),
+    ),
+    ecsPropertiesOverride: optionalKey(
+      optionalRestJsonMember(EcsPropertiesOverride),
+    ),
+    consumableResourcePropertiesOverride: optionalKey(
+      optionalRestJsonMember(ConsumableResourceProperties),
+    ),
+  }),
+);
+
+export type SubmitJobRequest = typeof SubmitJobRequest.Type;
+
 export const NodeProperties = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     numNodes: Schema_Number.check(Schema_isFinite()),
     mainNode: Schema_Number.check(Schema_isFinite()),
     nodeRangeProperties: Schema_Array(NodeRangeProperty),
@@ -3829,69 +3685,29 @@ export const NodeProperties = /* @__PURE__ */ initializeSchema(() =>
 
 export type NodeProperties = typeof NodeProperties.Type;
 
-export const SubmitJobRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    jobName: Schema_String,
-    jobQueue: Schema_String,
-    shareIdentifier: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    schedulingPriorityOverride: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-    ),
-    arrayProperties: Schema_optionalKey(
-      optionalRestJsonMember(ArrayProperties),
-    ),
-    dependsOn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(JobDependency)),
-    ),
-    jobDefinition: Schema_String,
-    parameters: Schema_optionalKey(optionalRestJsonMember(ParametersMap)),
-    containerOverrides: Schema_optionalKey(
-      optionalRestJsonMember(ContainerOverrides),
-    ),
-    nodeOverrides: Schema_optionalKey(optionalRestJsonMember(NodeOverrides)),
-    retryStrategy: Schema_optionalKey(optionalRestJsonMember(RetryStrategy)),
-    propagateTags: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    timeout: Schema_optionalKey(optionalRestJsonMember(JobTimeout)),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagrisTagsMap)),
-    eksPropertiesOverride: Schema_optionalKey(
-      optionalRestJsonMember(EksPropertiesOverride),
-    ),
-    ecsPropertiesOverride: Schema_optionalKey(
-      optionalRestJsonMember(EcsPropertiesOverride),
-    ),
-    consumableResourcePropertiesOverride: Schema_optionalKey(
-      optionalRestJsonMember(ConsumableResourceProperties),
-    ),
-  }),
-);
-
-export type SubmitJobRequest = typeof SubmitJobRequest.Type;
-
 export const RegisterJobDefinitionRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       jobDefinitionName: Schema_String,
       type: JobDefinitionType,
-      parameters: Schema_optionalKey(optionalRestJsonMember(ParametersMap)),
-      schedulingPriority: Schema_optionalKey(
+      parameters: optionalKey(optionalRestJsonMember(ParametersMap)),
+      schedulingPriority: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      containerProperties: Schema_optionalKey(
+      containerProperties: optionalKey(
         optionalRestJsonMember(ContainerProperties),
       ),
-      nodeProperties: Schema_optionalKey(
-        optionalRestJsonMember(NodeProperties),
-      ),
-      retryStrategy: Schema_optionalKey(optionalRestJsonMember(RetryStrategy)),
-      propagateTags: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      timeout: Schema_optionalKey(optionalRestJsonMember(JobTimeout)),
-      tags: Schema_optionalKey(optionalRestJsonMember(TagrisTagsMap)),
-      platformCapabilities: Schema_optionalKey(
+      nodeProperties: optionalKey(optionalRestJsonMember(NodeProperties)),
+      retryStrategy: optionalKey(optionalRestJsonMember(RetryStrategy)),
+      propagateTags: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      timeout: optionalKey(optionalRestJsonMember(JobTimeout)),
+      tags: optionalKey(optionalRestJsonMember(TagrisTagsMap)),
+      platformCapabilities: optionalKey(
         optionalRestJsonMember(Schema_Array(PlatformCapability)),
       ),
-      eksProperties: Schema_optionalKey(optionalRestJsonMember(EksProperties)),
-      ecsProperties: Schema_optionalKey(optionalRestJsonMember(EcsProperties)),
-      consumableResourceProperties: Schema_optionalKey(
+      eksProperties: optionalKey(optionalRestJsonMember(EksProperties)),
+      ecsProperties: optionalKey(optionalRestJsonMember(EcsProperties)),
+      consumableResourceProperties: optionalKey(
         optionalRestJsonMember(ConsumableResourceProperties),
       ),
     }),
@@ -3901,33 +3717,33 @@ export type RegisterJobDefinitionRequest =
   typeof RegisterJobDefinitionRequest.Type;
 
 export const JobDefinition = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     jobDefinitionName: Schema_String,
     jobDefinitionArn: Schema_String,
     revision: Schema_Number.check(Schema_isFinite()),
-    status: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    status: optionalKey(optionalRestJsonMember(Schema_String)),
     type: Schema_String,
-    schedulingPriority: Schema_optionalKey(
+    schedulingPriority: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    parameters: Schema_optionalKey(optionalRestJsonMember(ParametersMap)),
-    retryStrategy: Schema_optionalKey(optionalRestJsonMember(RetryStrategy)),
-    containerProperties: Schema_optionalKey(
+    parameters: optionalKey(optionalRestJsonMember(ParametersMap)),
+    retryStrategy: optionalKey(optionalRestJsonMember(RetryStrategy)),
+    containerProperties: optionalKey(
       optionalRestJsonMember(ContainerProperties),
     ),
-    timeout: Schema_optionalKey(optionalRestJsonMember(JobTimeout)),
-    nodeProperties: Schema_optionalKey(optionalRestJsonMember(NodeProperties)),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagrisTagsMap)),
-    propagateTags: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    platformCapabilities: Schema_optionalKey(
+    timeout: optionalKey(optionalRestJsonMember(JobTimeout)),
+    nodeProperties: optionalKey(optionalRestJsonMember(NodeProperties)),
+    tags: optionalKey(optionalRestJsonMember(TagrisTagsMap)),
+    propagateTags: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    platformCapabilities: optionalKey(
       optionalRestJsonMember(Schema_Array(PlatformCapability)),
     ),
-    ecsProperties: Schema_optionalKey(optionalRestJsonMember(EcsProperties)),
-    eksProperties: Schema_optionalKey(optionalRestJsonMember(EksProperties)),
-    containerOrchestrationType: Schema_optionalKey(
+    ecsProperties: optionalKey(optionalRestJsonMember(EcsProperties)),
+    eksProperties: optionalKey(optionalRestJsonMember(EksProperties)),
+    containerOrchestrationType: optionalKey(
       optionalRestJsonMember(OrchestrationType),
     ),
-    consumableResourceProperties: Schema_optionalKey(
+    consumableResourceProperties: optionalKey(
       optionalRestJsonMember(ConsumableResourceProperties),
     ),
   }).annotate({ identifier: "JobDefinition" }),
@@ -3936,57 +3752,47 @@ export const JobDefinition = /* @__PURE__ */ initializeSchema(() =>
 export type JobDefinition = typeof JobDefinition.Type;
 
 export const JobDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    jobArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    jobArn: optionalKey(optionalRestJsonMember(Schema_String)),
     jobName: Schema_String,
     jobId: Schema_String,
     jobQueue: Schema_String,
     status: JobStatus,
-    shareIdentifier: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    schedulingPriority: Schema_optionalKey(
+    shareIdentifier: optionalKey(optionalRestJsonMember(Schema_String)),
+    schedulingPriority: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    attempts: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(AttemptDetail)),
-    ),
-    statusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    createdAt: Schema_optionalKey(
+    attempts: optionalKey(optionalRestJsonMember(Schema_Array(AttemptDetail))),
+    statusReason: optionalKey(optionalRestJsonMember(Schema_String)),
+    createdAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    retryStrategy: Schema_optionalKey(optionalRestJsonMember(RetryStrategy)),
+    retryStrategy: optionalKey(optionalRestJsonMember(RetryStrategy)),
     startedAt: Schema_Number.check(Schema_isFinite()),
-    stoppedAt: Schema_optionalKey(
+    stoppedAt: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    dependsOn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(JobDependency)),
-    ),
+    dependsOn: optionalKey(optionalRestJsonMember(Schema_Array(JobDependency))),
     jobDefinition: Schema_String,
-    parameters: Schema_optionalKey(optionalRestJsonMember(ParametersMap)),
-    container: Schema_optionalKey(optionalRestJsonMember(ContainerDetail)),
-    nodeDetails: Schema_optionalKey(optionalRestJsonMember(NodeDetails)),
-    nodeProperties: Schema_optionalKey(optionalRestJsonMember(NodeProperties)),
-    arrayProperties: Schema_optionalKey(
-      optionalRestJsonMember(ArrayPropertiesDetail),
-    ),
-    timeout: Schema_optionalKey(optionalRestJsonMember(JobTimeout)),
-    tags: Schema_optionalKey(optionalRestJsonMember(TagrisTagsMap)),
-    propagateTags: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    platformCapabilities: Schema_optionalKey(
+    parameters: optionalKey(optionalRestJsonMember(ParametersMap)),
+    container: optionalKey(optionalRestJsonMember(ContainerDetail)),
+    nodeDetails: optionalKey(optionalRestJsonMember(NodeDetails)),
+    nodeProperties: optionalKey(optionalRestJsonMember(NodeProperties)),
+    arrayProperties: optionalKey(optionalRestJsonMember(ArrayPropertiesDetail)),
+    timeout: optionalKey(optionalRestJsonMember(JobTimeout)),
+    tags: optionalKey(optionalRestJsonMember(TagrisTagsMap)),
+    propagateTags: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    platformCapabilities: optionalKey(
       optionalRestJsonMember(Schema_Array(PlatformCapability)),
     ),
-    eksProperties: Schema_optionalKey(
-      optionalRestJsonMember(EksPropertiesDetail),
-    ),
-    eksAttempts: Schema_optionalKey(
+    eksProperties: optionalKey(optionalRestJsonMember(EksPropertiesDetail)),
+    eksAttempts: optionalKey(
       optionalRestJsonMember(Schema_Array(EksAttemptDetail)),
     ),
-    ecsProperties: Schema_optionalKey(
-      optionalRestJsonMember(EcsPropertiesDetail),
-    ),
-    isCancelled: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    isTerminated: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    consumableResourceProperties: Schema_optionalKey(
+    ecsProperties: optionalKey(optionalRestJsonMember(EcsPropertiesDetail)),
+    isCancelled: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    isTerminated: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    consumableResourceProperties: optionalKey(
       optionalRestJsonMember(ConsumableResourceProperties),
     ),
   }).annotate({ identifier: "JobDetail" }),
@@ -3996,11 +3802,11 @@ export type JobDetail = typeof JobDetail.Type;
 
 export const DescribeJobDefinitionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      jobDefinitions: Schema_optionalKey(
+    Struct({
+      jobDefinitions: optionalKey(
         optionalRestJsonMember(Schema_Array(JobDefinition)),
       ),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -4009,8 +3815,8 @@ export type DescribeJobDefinitionsResponseContent =
 
 export const DescribeJobsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      jobs: Schema_optionalKey(optionalRestJsonMember(Schema_Array(JobDetail))),
+    Struct({
+      jobs: optionalKey(optionalRestJsonMember(Schema_Array(JobDetail))),
     }),
 );
 

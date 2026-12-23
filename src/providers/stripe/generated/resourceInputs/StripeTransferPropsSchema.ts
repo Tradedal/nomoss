@@ -40,7 +40,18 @@ export const StripeTransferPropsSchema = annotateResourceSchema(
       Schema.Number.annotate({
         description:
           "A positive integer in cents (or local equivalent) representing how much to transfer.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        )
+        .check(
+          Schema.isLessThanOrEqualTo(99999999999999).annotate({
+            expected: "a value less than or equal to 99999999999999",
+          }),
+        ),
     ),
     currency: Schema.String.annotate({
       description:

@@ -33,7 +33,13 @@ export const StripeFileLinkPropsEntitySchema = annotateResourceSchema(
       Schema.Number.annotate({
         description: "The link isn't usable after this future timestamp.",
         format: "unix-time",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ),
     file: Schema.Union([
       Schema.Union([

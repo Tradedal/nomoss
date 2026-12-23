@@ -31,7 +31,18 @@ export const StripeCouponPropsSchemaInputResourceInputProperties =
       Schema.Number.annotate({
         description:
           "A positive integer representing the amount to subtract from an invoice total (required if `percent_off` is not passed).",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        )
+        .check(
+          Schema.isLessThanOrEqualTo(999999999999).annotate({
+            expected: "a value less than or equal to 999999999999",
+          }),
+        ),
     ),
     applies_to: Schema.optionalKey(
       Schema.StructWithRest(
@@ -43,6 +54,10 @@ export const StripeCouponPropsSchemaInputResourceInputProperties =
                   expected: "a string with at most 5000 code points",
                 }),
               ),
+            ).check(
+              Schema.isMaxLength(100).annotate({
+                expected: "a value with a length of at most 100",
+              }),
             ),
           ),
         }),
@@ -68,16 +83,35 @@ export const StripeCouponPropsSchemaInputResourceInputProperties =
     currency_options: Schema.optionalKey(
       Schema.Record(
         Schema.String,
-        Schema.StructWithRest(Schema.Struct({ amount_off: Schema.Int }), [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ]).annotate({ title: "currency_option" }),
-      ).annotate({
-        description:
-          "Coupons defined in each available currency option (only supported if `amount_off` is passed). Each key must be a three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html) and a [supported currency](https://stripe.com/docs/currencies).",
-      }),
+        Schema.StructWithRest(
+          Schema.Struct({
+            amount_off: Schema.Int.check(
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+            ).check(
+              Schema.isLessThanOrEqualTo(999999999999).annotate({
+                expected: "a value less than or equal to 999999999999",
+              }),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({ title: "currency_option" }),
+      )
+        .annotate({
+          description:
+            "Coupons defined in each available currency option (only supported if `amount_off` is passed). Each key must be a three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html) and a [supported currency](https://stripe.com/docs/currencies).",
+        })
+        .check(
+          Schema.isMinProperties(1).annotate({
+            expected: "a value with at least 1 entry",
+          }),
+        ),
     ),
     duration: Schema.optionalKey(
       Schema.Literals(["forever", "once", "repeating"]).annotate({
@@ -89,7 +123,13 @@ export const StripeCouponPropsSchemaInputResourceInputProperties =
       Schema.Number.annotate({
         description:
           "Required only if `duration` is `repeating`, in which case it must be a positive integer that specifies the number of months the discount will be in effect.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ),
     expand: Schema.optionalKey(
       Schema.Array(
@@ -117,11 +157,24 @@ export const StripeCouponPropsSchemaInputResourceInputProperties =
       Schema.Number.annotate({
         description:
           "A positive integer specifying the number of times the coupon can be redeemed before it's no longer valid. For example, you might have a 50% off coupon that the first 20 readers of your blog can use.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(
+            Schema.isMaxCodePoints(500).annotate({
+              expected: "a string with at most 500 code points",
+            }),
+          ),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -142,13 +195,30 @@ export const StripeCouponPropsSchemaInputResourceInputProperties =
       Schema.Number.annotate({
         description:
           "A positive float larger than 0, and smaller or equal to 100, that represents the discount the coupon will apply (required if `amount_off` is not passed).",
-      }).check(Schema.isFinite().annotate({ expected: "a finite number" })),
+      })
+        .check(Schema.isFinite().annotate({ expected: "a finite number" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(0.01).annotate({
+            expected: "a value greater than or equal to 0.01",
+          }),
+        )
+        .check(
+          Schema.isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
     ),
     redeem_by: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "Unix timestamp specifying the last time at which the coupon can be redeemed (cannot be set to more than 5 years in the future). After the redeem_by date, the coupon can no longer be applied to new customers.",
         format: "unix-time",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ),
   });

@@ -1,12 +1,8 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
-import type { GetPricesPriceInput, GetPricesPriceOutput } from "@nomoss/stripe-sdk/prices";
+import type {
+  GetPricesPriceInput,
+  GetPricesPriceOutput,
+} from "@nomoss/stripe-sdk/prices";
 import {
   GetPricesPriceOperation,
   PostPricesInput,
@@ -16,6 +12,13 @@ import {
   PostPricesPriceOperation,
   type PostPricesPriceOutput,
 } from "@nomoss/stripe-sdk/prices";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import type { StripePricePropsEntity } from "../resourceInputs/StripePricePropsEntitySchema.js";
 import type { StripePriceProps } from "../resourceInputs/StripePricePropsSchema.js";
 import {

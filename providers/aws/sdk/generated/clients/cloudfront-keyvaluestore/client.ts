@@ -3,28 +3,28 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { encodeKeys as FxSchema_encodeKeys } from "effect/Schema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { encodeKeys } from "effect/Schema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ConflictException as Schemas_ConflictException,
-  DeleteKeyRequest as Schemas_DeleteKeyRequest,
-  DeleteKeyResponseContent as Schemas_DeleteKeyResponseContent,
-  DescribeKeyValueStoreRequest as Schemas_DescribeKeyValueStoreRequest,
-  DescribeKeyValueStoreResponseContent as Schemas_DescribeKeyValueStoreResponseContent,
-  GetKeyRequest as Schemas_GetKeyRequest,
-  GetKeyResponseContent as Schemas_GetKeyResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListKeysRequest as Schemas_ListKeysRequest,
-  ListKeysResponseContent as Schemas_ListKeysResponseContent,
-  PutKeyRequest as Schemas_PutKeyRequest,
-  PutKeyResponseContent as Schemas_PutKeyResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  UpdateKeysRequest as Schemas_UpdateKeysRequest,
-  UpdateKeysResponseContent as Schemas_UpdateKeysResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  ConflictException,
+  DeleteKeyRequest,
+  DeleteKeyResponseContent,
+  DescribeKeyValueStoreRequest,
+  DescribeKeyValueStoreResponseContent,
+  GetKeyRequest,
+  GetKeyResponseContent,
+  InternalServerException,
+  ListKeysRequest,
+  ListKeysResponseContent,
+  PutKeyRequest,
+  PutKeyResponseContent,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  UpdateKeysRequest,
+  UpdateKeysResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const cloudFrontKeyValueStoreService: AwsServiceDefinition = {
@@ -44,37 +44,37 @@ export const cloudFrontKeyValueStoreService: AwsServiceDefinition = {
 const cloudFrontKeyValueStoreErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const cloudFrontKeyValueStoreErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const cloudFrontKeyValueStoreErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const cloudFrontKeyValueStoreErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const cloudFrontKeyValueStoreErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const cloudFrontKeyValueStoreErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const deleteKeyOperation = () =>
@@ -86,19 +86,15 @@ const deleteKeyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteKeyRequest.mapFields(
-        FxStruct_pick(["KvsARN", "Key"]),
-      ),
-      headers: Schemas_DeleteKeyRequest.mapFields(
-        FxStruct_pick(["IfMatch"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: DeleteKeyRequest.mapFields(pick(["KvsARN", "Key"])),
+      headers: DeleteKeyRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
     },
-    input: Schemas_DeleteKeyRequest,
-    output: Schemas_DeleteKeyResponseContent,
+    input: DeleteKeyRequest,
+    output: DeleteKeyResponseContent,
     errors: [
       cloudFrontKeyValueStoreErrorAccessDeniedException,
       cloudFrontKeyValueStoreErrorConflictException,
@@ -118,12 +114,10 @@ const describeKeyValueStoreOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeKeyValueStoreRequest.mapFields(
-        FxStruct_pick(["KvsARN"]),
-      ),
+      params: DescribeKeyValueStoreRequest.mapFields(pick(["KvsARN"])),
     },
-    input: Schemas_DescribeKeyValueStoreRequest,
-    output: Schemas_DescribeKeyValueStoreResponseContent,
+    input: DescribeKeyValueStoreRequest,
+    output: DescribeKeyValueStoreResponseContent,
     errors: [
       cloudFrontKeyValueStoreErrorAccessDeniedException,
       cloudFrontKeyValueStoreErrorConflictException,
@@ -141,10 +135,10 @@ const getKeyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetKeyRequest.mapFields(FxStruct_pick(["KvsARN", "Key"])),
+      params: GetKeyRequest.mapFields(pick(["KvsARN", "Key"])),
     },
-    input: Schemas_GetKeyRequest,
-    output: Schemas_GetKeyResponseContent,
+    input: GetKeyRequest,
+    output: GetKeyResponseContent,
     errors: [
       cloudFrontKeyValueStoreErrorAccessDeniedException,
       cloudFrontKeyValueStoreErrorConflictException,
@@ -166,13 +160,11 @@ const listKeysOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListKeysRequest.mapFields(FxStruct_pick(["KvsARN"])),
-      query: Schemas_ListKeysRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
-      ),
+      params: ListKeysRequest.mapFields(pick(["KvsARN"])),
+      query: ListKeysRequest.mapFields(pick(["NextToken", "MaxResults"])),
     },
-    input: Schemas_ListKeysRequest,
-    output: Schemas_ListKeysResponseContent,
+    input: ListKeysRequest,
+    output: ListKeysResponseContent,
     errors: [
       cloudFrontKeyValueStoreErrorAccessDeniedException,
       cloudFrontKeyValueStoreErrorConflictException,
@@ -191,16 +183,16 @@ const putKeyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutKeyRequest.mapFields(FxStruct_pick(["KvsARN", "Key"])),
-      headers: Schemas_PutKeyRequest.mapFields(FxStruct_pick(["IfMatch"])).pipe(
-        FxSchema_encodeKeys({
+      params: PutKeyRequest.mapFields(pick(["KvsARN", "Key"])),
+      headers: PutKeyRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: Schemas_PutKeyRequest.mapFields(FxStruct_pick(["Value"])),
+      payload: PutKeyRequest.mapFields(pick(["Value"])),
     },
-    input: Schemas_PutKeyRequest,
-    output: Schemas_PutKeyResponseContent,
+    input: PutKeyRequest,
+    output: PutKeyResponseContent,
     errors: [
       cloudFrontKeyValueStoreErrorAccessDeniedException,
       cloudFrontKeyValueStoreErrorConflictException,
@@ -220,20 +212,16 @@ const updateKeysOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateKeysRequest.mapFields(FxStruct_pick(["KvsARN"])),
-      headers: Schemas_UpdateKeysRequest.mapFields(
-        FxStruct_pick(["IfMatch"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: UpdateKeysRequest.mapFields(pick(["KvsARN"])),
+      headers: UpdateKeysRequest.mapFields(pick(["IfMatch"])).pipe(
+        encodeKeys({
           IfMatch: "If-Match",
         }),
       ),
-      payload: Schemas_UpdateKeysRequest.mapFields(
-        FxStruct_pick(["Puts", "Deletes"]),
-      ),
+      payload: UpdateKeysRequest.mapFields(pick(["Puts", "Deletes"])),
     },
-    input: Schemas_UpdateKeysRequest,
-    output: Schemas_UpdateKeysResponseContent,
+    input: UpdateKeysRequest,
+    output: UpdateKeysResponseContent,
     errors: [
       cloudFrontKeyValueStoreErrorAccessDeniedException,
       cloudFrontKeyValueStoreErrorConflictException,
@@ -244,46 +232,46 @@ const updateKeysOperation = () =>
     ],
   }) as const;
 
-/** Deletes the key value pair specified by the key. */
+/** Deletes the key-value pair specified by the key. */
 export const makeDeleteKey = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontKeyValueStoreService)(deleteKeyOperation()),
   );
 
-/** Returns metadata information about Key Value Store. */
+/** Returns metadata information about the key value store. */
 export const makeDescribeKeyValueStore = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontKeyValueStoreService)(
       describeKeyValueStoreOperation(),
     ),
   );
 
-/** Returns a key value pair. */
+/** Returns a key-value pair. */
 export const makeGetKey = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontKeyValueStoreService)(getKeyOperation()),
   );
 
-/** Returns a list of key value pairs. This call returns one page. Use listKeysPages to read subsequent pages. */
+/** Returns a list of key-value pairs. This call returns one page. Use listKeysPages to read subsequent pages. */
 export const makeListKeys = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontKeyValueStoreService)(listKeysOperation()),
   );
 
-/** Creates a new key value pair or replaces the value of an existing key. */
+/** Creates a new key-value pair or replaces the value of an existing key. */
 export const makePutKey = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontKeyValueStoreService)(putKeyOperation()),
   );
 
-/** Puts or Deletes multiple key value pairs in a single, all-or-nothing operation. */
+/** Puts or deletes multiple key-value pairs in a single, all-or-nothing operation. */
 export const makeUpdateKeys = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cloudFrontKeyValueStoreService)(updateKeysOperation()),
   );
 
 /** The makeCloudFrontKeyValueStoreClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeCloudFrontKeyValueStoreClient = /* @__PURE__ */ FxEffect_map(
+export const makeCloudFrontKeyValueStoreClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(cloudFrontKeyValueStoreService);
@@ -292,17 +280,17 @@ export const makeCloudFrontKeyValueStoreClient = /* @__PURE__ */ FxEffect_map(
     );
     const listKeysOperationDefinition = listKeysOperation();
     return {
-      /** Deletes the key value pair specified by the key. */
+      /** Deletes the key-value pair specified by the key. */
       deleteKey: bindOperation(deleteKeyOperation()),
-      /** Returns metadata information about Key Value Store. */
+      /** Returns metadata information about the key value store. */
       describeKeyValueStore: bindOperation(describeKeyValueStoreOperation()),
-      /** Returns a key value pair. */
+      /** Returns a key-value pair. */
       getKey: bindOperation(getKeyOperation()),
-      /** Returns a list of key value pairs. This call returns one page. Use listKeysPages to read subsequent pages. */
+      /** Returns a list of key-value pairs. This call returns one page. Use listKeysPages to read subsequent pages. */
       listKeys: bindOperation(listKeysOperationDefinition),
-      /** Creates a new key value pair or replaces the value of an existing key. */
+      /** Creates a new key-value pair or replaces the value of an existing key. */
       putKey: bindOperation(putKeyOperation()),
-      /** Puts or Deletes multiple key value pairs in a single, all-or-nothing operation. */
+      /** Puts or deletes multiple key-value pairs in a single, all-or-nothing operation. */
       updateKeys: bindOperation(updateKeysOperation()),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listKeysPages: bindOperationPages(listKeysOperationDefinition),

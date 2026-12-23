@@ -4,34 +4,34 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  Json,
+  Never,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  Json as Schema_Json,
-  Never as Schema_Never,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
   Uint8Array as Schema_Uint8Array,
+  Struct,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9-_]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9-_]+$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
       "u",
@@ -40,7 +40,7 @@ const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$",
       "u",
@@ -49,7 +49,7 @@ const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^([\\+-]?\\d{4}(?!\\d{2}\\b))((-?)((0[1-9]|1[0-2])(\\3([12]\\d|0[1-9]|3[01]))?|W([0-4]\\d|5[0-2])(-?[1-7])?|(00[1-9]|0[1-9]\\d|[12]\\d{2}|3([0-5]\\d|6[1-6])))([T\\s]((([01]\\d|2[0-3])((:?)[0-5]\\d)?|24:?00)([\\.,]\\d+(?!:))?)?(\\17[0-5]\\d([\\.,]\\d+)?)?([zZ]|([\\+-])([01]\\d|2[0-3]):?([0-5]\\d)?)?)?)?$",
       "u",
@@ -58,19 +58,19 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-fA-F0-9]{16}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-fA-F0-9]{16}$", "u")),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-fA-F0-9]{6}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-fA-F0-9]{6}$", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-fA-F0-9]{64}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-fA-F0-9]{64}$", "u")),
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(([0-9A-Fa-f]{2}-){7}|([0-9A-Fa-f]{2}:){7}|([0-9A-Fa-f]{2}\\s){7}|([0-9A-Fa-f]{2}){7})([0-9A-Fa-f]{2})$",
       "u",
@@ -79,27 +79,24 @@ const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp("^([0-9A-Fa-f]{2}[:-]?){5}([0-9A-Fa-f]{2})$", "u"),
   ),
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-fA-F0-9]{32}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-fA-F0-9]{32}$", "u")),
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-fA-F0-9]{8}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-fA-F0-9]{8}$", "u")),
 );
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(
+  Struct({
+    Message: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
       ),
     ),
   }),
@@ -108,17 +105,14 @@ export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
 export type AccessDeniedException = typeof AccessDeniedException.Type;
 
 export const ConflictException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(
+  Struct({
+    Message: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
       ),
     ),
-    ResourceId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ResourceType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    ResourceId: optionalKey(optionalRestJsonMember(Schema_String)),
+    ResourceType: optionalKey(optionalRestJsonMember(Schema_String)),
   }),
 );
 
@@ -142,14 +136,11 @@ export type ValidationException = typeof ValidationException.Type;
 
 export const AssociateMulticastGroupWithFuotaTaskRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Id: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
+    Struct({
+      Id: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       MulticastGroupId: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
+        isMinCodePoints(0),
+        isMaxCodePoints(256),
       ),
     }),
   );
@@ -159,14 +150,11 @@ export type AssociateMulticastGroupWithFuotaTaskRequest =
 
 export const AssociateWirelessDeviceWithFuotaTaskRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Id: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
+    Struct({
+      Id: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       WirelessDeviceId: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
+        isMinCodePoints(0),
+        isMaxCodePoints(256),
       ),
     }),
   );
@@ -182,11 +170,8 @@ export type AssociateWirelessDeviceWithMulticastGroupRequest =
 
 export const AssociateWirelessDeviceWithThingRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Id: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
+    Struct({
+      Id: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ThingArn: Schema_String,
     }),
   );
@@ -196,14 +181,11 @@ export type AssociateWirelessDeviceWithThingRequest =
 
 export const AssociateWirelessGatewayWithCertificateRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Id: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
+    Struct({
+      Id: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       IotCertificateId: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(4096),
+        isMinLength(1),
+        isMaxCodePoints(4096),
       ),
     }),
   );
@@ -213,13 +195,10 @@ export type AssociateWirelessGatewayWithCertificateRequest =
 
 export const AssociateWirelessGatewayWithCertificateResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      IotCertificateId: Schema_optionalKey(
+    Struct({
+      IotCertificateId: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(4096)),
         ),
       ),
     }),
@@ -236,11 +215,8 @@ export type AssociateWirelessGatewayWithThingRequest =
 
 export const CancelMulticastGroupSessionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Id: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
+    Struct({
+      Id: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
     }),
   );
 
@@ -249,13 +225,13 @@ export type CancelMulticastGroupSessionRequest =
 
 export const CreateDestinationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      Name: Schema_optionalKey(
+    Struct({
+      Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      Name: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(128),
+            isMinCodePoints(0),
+            isMaxCodePoints(128),
             schemaPattern,
           ),
         ),
@@ -268,14 +244,11 @@ export type CreateDestinationResponseContent =
 
 export const CreateDeviceProfileResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      Id: Schema_optionalKey(
+    Struct({
+      Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      Id: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
     }),
@@ -286,21 +259,15 @@ export type CreateDeviceProfileResponseContent =
 
 export const CreateFuotaTaskResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Arn: Schema_optionalKey(
+    Struct({
+      Arn: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(128),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(128)),
         ),
       ),
-      Id: Schema_optionalKey(
+      Id: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
     }),
@@ -317,20 +284,17 @@ export type CreateMulticastGroupResponseContent =
 
 export const CreateNetworkAnalyzerConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Arn: Schema_optionalKey(
+    Struct({
+      Arn: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(1124),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1124)),
         ),
       ),
-      Name: Schema_optionalKey(
+      Name: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1024),
+            isMinLength(1),
+            isMaxCodePoints(1024),
             schemaPattern,
           ),
         ),
@@ -361,14 +325,11 @@ export type CreateWirelessGatewayResponseContent =
 
 export const CreateWirelessGatewayTaskRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Id: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
+    Struct({
+      Id: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       WirelessGatewayTaskDefinitionId: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(36),
+        isMinCodePoints(0),
+        isMaxCodePoints(36),
         schemaPattern_3,
       ),
     }),
@@ -379,17 +340,17 @@ export type CreateWirelessGatewayTaskRequest =
 
 export const CreateWirelessGatewayTaskDefinitionResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Id: Schema_optionalKey(
+    Struct({
+      Id: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(36),
+            isMinCodePoints(0),
+            isMaxCodePoints(36),
             schemaPattern_3,
           ),
         ),
       ),
-      Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      Arn: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -397,10 +358,10 @@ export type CreateWirelessGatewayTaskDefinitionResponseContent =
   typeof CreateWirelessGatewayTaskDefinitionResponseContent.Type;
 
 export const DeleteDestinationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(128),
+      isMinCodePoints(0),
+      isMaxCodePoints(128),
       schemaPattern,
     ),
   }),
@@ -423,10 +384,10 @@ export type DeleteMulticastGroupRequest =
 
 export const DeleteNetworkAnalyzerConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ConfigurationName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1024),
+        isMinLength(1),
+        isMaxCodePoints(1024),
         schemaPattern,
       ),
     }),
@@ -464,10 +425,10 @@ export type DeleteWirelessGatewayTaskRequest =
 
 export const DeleteWirelessGatewayTaskDefinitionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Id: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(36),
+        isMinCodePoints(0),
+        isMaxCodePoints(36),
         schemaPattern_3,
       ),
     }),
@@ -521,9 +482,7 @@ export const GetDeviceProfileRequest = CancelMulticastGroupSessionRequest;
 export type GetDeviceProfileRequest = typeof GetDeviceProfileRequest.Type;
 
 export const GetEventConfigurationByResourceTypesRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema_Record(Schema_String, Schema_Never),
-  );
+  /* @__PURE__ */ initializeSchema(() => Schema_Record(Schema_String, Never));
 
 export type GetEventConfigurationByResourceTypesRequest =
   typeof GetEventConfigurationByResourceTypesRequest.Type;
@@ -562,8 +521,8 @@ export type GetNetworkAnalyzerConfigurationRequest =
 
 export const GetPositionEstimateResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      GeoJsonPayload: Schema_optionalKey(
+    Struct({
+      GeoJsonPayload: optionalKey(
         Schema_Uint8Array.annotate({ expected: "Uint8Array" }),
       ),
     }),
@@ -573,10 +532,10 @@ export type GetPositionEstimateResponse =
   typeof GetPositionEstimateResponse.Type;
 
 export const GetResourceLogLevelRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceIdentifier: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(256),
+      isMinCodePoints(0),
+      isMaxCodePoints(256),
     ),
     ResourceType: Schema_String,
   }),
@@ -601,10 +560,10 @@ export type GetWirelessDeviceImportTaskRequest =
 
 export const GetWirelessDeviceStatisticsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       WirelessDeviceId: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
+        isMinCodePoints(0),
+        isMaxCodePoints(256),
       ),
     }),
   );
@@ -620,21 +579,15 @@ export type GetWirelessGatewayCertificateRequest =
 
 export const GetWirelessGatewayCertificateResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      IotCertificateId: Schema_optionalKey(
+    Struct({
+      IotCertificateId: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(4096)),
         ),
       ),
-      LoRaWANNetworkServerCertificateId: Schema_optionalKey(
+      LoRaWANNetworkServerCertificateId: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(4096)),
         ),
       ),
     }),
@@ -651,10 +604,10 @@ export type GetWirelessGatewayFirmwareInformationRequest =
 
 export const GetWirelessGatewayStatisticsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       WirelessGatewayId: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
+        isMinCodePoints(0),
+        isMaxCodePoints(256),
       ),
     }),
   );
@@ -674,26 +627,23 @@ export type GetWirelessGatewayTaskDefinitionRequest =
   typeof GetWirelessGatewayTaskDefinitionRequest.Type;
 
 export const ListDestinationsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MaxResults: Schema_optionalKey(
+  Struct({
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 0 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(250).annotate({
+          isLessThanOrEqualTo(250).annotate({
             expected: "a value less than or equal to 250",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(
+    NextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(4096),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
       ),
     ),
   }),
@@ -702,23 +652,20 @@ export const ListDestinationsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListDestinationsRequest = typeof ListDestinationsRequest.Type;
 
 export const ListFuotaTasksRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NextToken: Schema_optionalKey(
+  Struct({
+    NextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(4096),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
       ),
     ),
-    MaxResults: Schema_optionalKey(
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 0 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(250).annotate({
+          isLessThanOrEqualTo(250).annotate({
             expected: "a value less than or equal to 250",
           }),
         ),
@@ -735,27 +682,21 @@ export type ListMulticastGroupsRequest = typeof ListMulticastGroupsRequest.Type;
 
 export const ListMulticastGroupsByFuotaTaskRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Id: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
-      NextToken: Schema_optionalKey(
+    Struct({
+      Id: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
-      MaxResults: Schema_optionalKey(
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ default: 0 }).check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(250).annotate({
+            isLessThanOrEqualTo(250).annotate({
               expected: "a value less than or equal to 250",
             }),
           ),
@@ -781,11 +722,8 @@ export const ListServiceProfilesRequest = ListFuotaTasksRequest;
 export type ListServiceProfilesRequest = typeof ListServiceProfilesRequest.Type;
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ResourceArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1011),
-    ),
+  Struct({
+    ResourceArn: Schema_String.check(isMinLength(1), isMaxCodePoints(1011)),
   }),
 );
 
@@ -814,13 +752,10 @@ export type ResetResourceLogLevelRequest =
 
 export const SendDataToMulticastGroupResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      MessageId: Schema_optionalKey(
+    Struct({
+      MessageId: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
     }),
@@ -831,8 +766,8 @@ export type SendDataToMulticastGroupResponseContent =
 
 export const SendDataToWirelessDeviceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      MessageId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      MessageId: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -841,21 +776,15 @@ export type SendDataToWirelessDeviceResponseContent =
 
 export const StartSingleWirelessDeviceImportTaskResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Id: Schema_optionalKey(
+    Struct({
+      Id: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      Arn: Schema_optionalKey(
+      Arn: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(128),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(128)),
         ),
       ),
     }),
@@ -871,21 +800,15 @@ export type StartWirelessDeviceImportTaskResponseContent =
   typeof StartWirelessDeviceImportTaskResponseContent.Type;
 
 export const TooManyTagsException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Message: Schema_optionalKey(
+  Struct({
+    Message: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
       ),
     ),
-    ResourceName: Schema_optionalKey(
+    ResourceName: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1011),
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1011)),
       ),
     ),
   }),
@@ -899,13 +822,10 @@ export type TestWirelessDeviceRequest = typeof TestWirelessDeviceRequest.Type;
 
 export const TestWirelessDeviceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Result: Schema_optionalKey(
+    Struct({
+      Result: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
         ),
       ),
     }),
@@ -915,14 +835,11 @@ export type TestWirelessDeviceResponseContent =
   typeof TestWirelessDeviceResponseContent.Type;
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ResourceArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1011),
-    ),
+  Struct({
+    ResourceArn: Schema_String.check(isMinLength(1), isMaxCodePoints(1011)),
     TagKeys: Schema_Array(
-      Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(128)),
-    ).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
+      Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    ).check(isMinLength(0), isMaxLength(200)),
   }),
 );
 
@@ -930,53 +847,44 @@ export type UntagResourceRequest = typeof UntagResourceRequest.Type;
 
 export const UpdateWirelessGatewayRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Id: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
-      Name: Schema_optionalKey(
+    Struct({
+      Id: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+      Name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      Description: Schema_optionalKey(
+      Description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
         ),
       ),
-      JoinEuiFilters: Schema_optionalKey(
+      JoinEuiFilters: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
             Schema_Array(Schema_String.check(schemaPattern_5)).check(
-              Schema_isMinLength(2),
-              Schema_isMaxLength(2),
+              isMinLength(2),
+              isMaxLength(2),
             ),
-          ).check(Schema_isMinLength(0), Schema_isMaxLength(3)),
+          ).check(isMinLength(0), isMaxLength(3)),
         ),
       ),
-      NetIdFilters: Schema_optionalKey(
+      NetIdFilters: optionalKey(
         optionalRestJsonMember(
           Schema_Array(Schema_String.check(schemaPattern_6)).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(10),
+            isMinLength(0),
+            isMaxLength(10),
           ),
         ),
       ),
-      MaxEirp: Schema_optionalKey(
+      MaxEirp: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "float" }).check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(30).annotate({
+            isLessThanOrEqualTo(30).annotate({
               expected: "a value less than or equal to 30",
             }),
           ),
@@ -989,20 +897,17 @@ export type UpdateWirelessGatewayRequest =
   typeof UpdateWirelessGatewayRequest.Type;
 
 export const SidewalkAccountInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AmazonId: Schema_optionalKey(
+  Struct({
+    AmazonId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
       ),
     ),
-    AppServerPrivateKey: Schema_optionalKey(
+    AppServerPrivateKey: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(4096),
+          isMinLength(1),
+          isMaxCodePoints(4096),
           schemaPattern_7,
         ),
       ),
@@ -1013,15 +918,9 @@ export const SidewalkAccountInfo = /* @__PURE__ */ initializeSchema(() =>
 export type SidewalkAccountInfo = typeof SidewalkAccountInfo.Type;
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Key: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
-    ),
-    Value: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(256),
-    ),
+  Struct({
+    Key: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    Value: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
   }).annotate({ identifier: "Tag" }),
 );
 
@@ -1034,197 +933,188 @@ export const ExpressionType = /* @__PURE__ */ initializeSchema(() =>
 export type ExpressionType = typeof ExpressionType.Type;
 
 export const LoRaWANDeviceProfile = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SupportsClassB: Schema_optionalKey(
+  Struct({
+    SupportsClassB: optionalKey(
       optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    ClassBTimeout: Schema_optionalKey(
+    ClassBTimeout: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
     ),
-    PingSlotPeriod: Schema_optionalKey(
+    PingSlotPeriod: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(4096).annotate({
+          isLessThanOrEqualTo(4096).annotate({
             expected: "a value less than or equal to 4096",
           }),
         ),
       ),
     ),
-    PingSlotDr: Schema_optionalKey(
+    PingSlotDr: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(15).annotate({
+          isLessThanOrEqualTo(15).annotate({
             expected: "a value less than or equal to 15",
           }),
         ),
       ),
     ),
-    PingSlotFreq: Schema_optionalKey(
+    PingSlotFreq: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000000).annotate({
+          isGreaterThanOrEqualTo(1000000).annotate({
             expected: "a value greater than or equal to 1000000",
           }),
-          Schema_isLessThanOrEqualTo(16700000).annotate({
+          isLessThanOrEqualTo(16700000).annotate({
             expected: "a value less than or equal to 16700000",
           }),
         ),
       ),
     ),
-    SupportsClassC: Schema_optionalKey(
+    SupportsClassC: optionalKey(
       optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    ClassCTimeout: Schema_optionalKey(
+    ClassCTimeout: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
     ),
-    MacVersion: Schema_optionalKey(
+    MacVersion: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(64),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(64)),
       ),
     ),
-    RegParamsRevision: Schema_optionalKey(
+    RegParamsRevision: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(64),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(64)),
       ),
     ),
-    RxDelay1: Schema_optionalKey(
+    RxDelay1: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(15).annotate({
+          isLessThanOrEqualTo(15).annotate({
             expected: "a value less than or equal to 15",
           }),
         ),
       ),
     ),
-    RxDrOffset1: Schema_optionalKey(
+    RxDrOffset1: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(7).annotate({
+          isLessThanOrEqualTo(7).annotate({
             expected: "a value less than or equal to 7",
           }),
         ),
       ),
     ),
-    RxDataRate2: Schema_optionalKey(
+    RxDataRate2: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(15).annotate({
+          isLessThanOrEqualTo(15).annotate({
             expected: "a value less than or equal to 15",
           }),
         ),
       ),
     ),
-    RxFreq2: Schema_optionalKey(
+    RxFreq2: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1000000).annotate({
+          isGreaterThanOrEqualTo(1000000).annotate({
             expected: "a value greater than or equal to 1000000",
           }),
-          Schema_isLessThanOrEqualTo(16700000).annotate({
+          isLessThanOrEqualTo(16700000).annotate({
             expected: "a value less than or equal to 16700000",
           }),
         ),
       ),
     ),
-    FactoryPresetFreqsList: Schema_optionalKey(
+    FactoryPresetFreqsList: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1000000).annotate({
+            isGreaterThanOrEqualTo(1000000).annotate({
               expected: "a value greater than or equal to 1000000",
             }),
-            Schema_isLessThanOrEqualTo(16700000).annotate({
+            isLessThanOrEqualTo(16700000).annotate({
               expected: "a value less than or equal to 16700000",
             }),
           ),
-        ).check(Schema_isMinLength(0), Schema_isMaxLength(20)),
+        ).check(isMinLength(0), isMaxLength(20)),
       ),
     ),
-    MaxEirp: Schema_optionalKey(
+    MaxEirp: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(15).annotate({
-            expected: "a value less than or equal to 15",
+          isLessThanOrEqualTo(36).annotate({
+            expected: "a value less than or equal to 36",
           }),
         ),
       ),
     ),
-    MaxDutyCycle: Schema_optionalKey(
+    MaxDutyCycle: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    RfRegion: Schema_optionalKey(
+    RfRegion: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(64),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(64)),
       ),
     ),
-    SupportsJoin: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    Supports32BitFCnt: Schema_optionalKey(
+    SupportsJoin: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    Supports32BitFCnt: optionalKey(
       optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
   }).annotate({ identifier: "LoRaWANDeviceProfile" }),
@@ -1236,7 +1126,7 @@ export const SidewalkCreateDeviceProfile = /* @__PURE__ */ initializeSchema(
   () =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({ identifier: "SidewalkCreateDeviceProfile" }),
 );
 
@@ -1244,89 +1134,89 @@ export type SidewalkCreateDeviceProfile =
   typeof SidewalkCreateDeviceProfile.Type;
 
 export const LoRaWANServiceProfile = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AddGwMetadata: Schema_optionalKey(
+  Struct({
+    AddGwMetadata: optionalKey(
       optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    DrMin: Schema_optionalKey(
+    DrMin: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(15).annotate({
+          isLessThanOrEqualTo(15).annotate({
             expected: "a value less than or equal to 15",
           }),
         ),
       ),
     ),
-    DrMax: Schema_optionalKey(
+    DrMax: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(15).annotate({
+          isLessThanOrEqualTo(15).annotate({
             expected: "a value less than or equal to 15",
           }),
         ),
       ),
     ),
-    PrAllowed: Schema_optionalKey(
+    PrAllowed: optionalKey(
       optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    RaAllowed: Schema_optionalKey(
+    RaAllowed: optionalKey(
       optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    TxPowerIndexMin: Schema_optionalKey(
+    TxPowerIndexMin: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(15).annotate({
+          isLessThanOrEqualTo(15).annotate({
             expected: "a value less than or equal to 15",
           }),
         ),
       ),
     ),
-    TxPowerIndexMax: Schema_optionalKey(
+    TxPowerIndexMax: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(15).annotate({
+          isLessThanOrEqualTo(15).annotate({
             expected: "a value less than or equal to 15",
           }),
         ),
       ),
     ),
-    NbTransMin: Schema_optionalKey(
+    NbTransMin: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(15).annotate({
+          isLessThanOrEqualTo(15).annotate({
             expected: "a value less than or equal to 15",
           }),
         ),
       ),
     ),
-    NbTransMax: Schema_optionalKey(
+    NbTransMax: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(15).annotate({
+          isLessThanOrEqualTo(15).annotate({
             expected: "a value less than or equal to 15",
           }),
         ),
@@ -1368,16 +1258,13 @@ export const FuotaTaskStatus = /* @__PURE__ */ initializeSchema(() =>
 export type FuotaTaskStatus = typeof FuotaTaskStatus.Type;
 
 export const LoRaWANFuotaTaskGetInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    RfRegion: Schema_optionalKey(
+  Struct({
+    RfRegion: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(64),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(64)),
       ),
     ),
-    StartTime: Schema_optionalKey(
+    StartTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
   }).annotate({ identifier: "LoRaWANFuotaTaskGetInfo" }),
@@ -1392,57 +1279,57 @@ export const LogLevel = /* @__PURE__ */ initializeSchema(() =>
 export type LogLevel = typeof LogLevel.Type;
 
 export const LoRaWANMulticastSession = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DlDr: Schema_optionalKey(
+  Struct({
+    DlDr: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(15).annotate({
+          isLessThanOrEqualTo(15).annotate({
             expected: "a value less than or equal to 15",
           }),
         ),
       ),
     ),
-    DlFreq: Schema_optionalKey(
+    DlFreq: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(100000000).annotate({
+          isGreaterThanOrEqualTo(100000000).annotate({
             expected: "a value greater than or equal to 100000000",
           }),
-          Schema_isLessThanOrEqualTo(1000000000).annotate({
+          isLessThanOrEqualTo(1000000000).annotate({
             expected: "a value less than or equal to 1000000000",
           }),
         ),
       ),
     ),
-    SessionStartTime: Schema_optionalKey(
+    SessionStartTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    SessionTimeout: Schema_optionalKey(
+    SessionTimeout: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(60).annotate({
+          isGreaterThanOrEqualTo(60).annotate({
             expected: "a value greater than or equal to 60",
           }),
-          Schema_isLessThanOrEqualTo(172800).annotate({
+          isLessThanOrEqualTo(172800).annotate({
             expected: "a value less than or equal to 172800",
           }),
         ),
       ),
     ),
-    PingSlotPeriod: Schema_optionalKey(
+    PingSlotPeriod: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(32).annotate({
+          isGreaterThanOrEqualTo(32).annotate({
             expected: "a value greater than or equal to 32",
           }),
-          Schema_isLessThanOrEqualTo(4096).annotate({
+          isLessThanOrEqualTo(4096).annotate({
             expected: "a value less than or equal to 4096",
           }),
         ),
@@ -1455,25 +1342,22 @@ export type LoRaWANMulticastSession = typeof LoRaWANMulticastSession.Type;
 
 export const SidewalkAccountInfoWithFingerprint =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AmazonId: Schema_optionalKey(
+    Struct({
+      AmazonId: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
         ),
       ),
-      Fingerprint: Schema_optionalKey(
+      Fingerprint: optionalKey(
         optionalRestJsonMember(
           Schema_String.annotate({ format: "password" }).check(
-            Schema_isMinCodePoints(64),
-            Schema_isMaxCodePoints(64),
+            isMinCodePoints(64),
+            isMaxCodePoints(64),
             schemaPattern_7,
           ),
         ),
       ),
-      Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      Arn: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "SidewalkAccountInfoWithFingerprint" }),
   );
 
@@ -1487,22 +1371,22 @@ export const PositionResourceType = /* @__PURE__ */ initializeSchema(() =>
 export type PositionResourceType = typeof PositionResourceType.Type;
 
 export const Accuracy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    HorizontalAccuracy: Schema_optionalKey(
+  Struct({
+    HorizontalAccuracy: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "float" }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
       ),
     ),
-    VerticalAccuracy: Schema_optionalKey(
+    VerticalAccuracy: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "float" }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
@@ -1526,18 +1410,18 @@ export const PositionSolverProvider = /* @__PURE__ */ initializeSchema(() =>
 export type PositionSolverProvider = typeof PositionSolverProvider.Type;
 
 export const WiFiAccessPoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     MacAddress: Schema_String.check(
-      Schema_isMinCodePoints(12),
-      Schema_isMaxCodePoints(17),
+      isMinCodePoints(12),
+      isMaxCodePoints(17),
       schemaPattern_9,
     ),
     Rss: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(-128).annotate({
+      isGreaterThanOrEqualTo(-128).annotate({
         expected: "a value greater than or equal to -128",
       }),
-      Schema_isLessThanOrEqualTo(0).annotate({
+      isLessThanOrEqualTo(0).annotate({
         expected: "a value less than or equal to 0",
       }),
     ),
@@ -1547,7 +1431,7 @@ export const WiFiAccessPoint = /* @__PURE__ */ initializeSchema(() =>
 export type WiFiAccessPoint = typeof WiFiAccessPoint.Type;
 
 export const Ip = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     IpAddress: Schema_String,
   }).annotate({ identifier: "Ip" }),
 );
@@ -1555,34 +1439,31 @@ export const Ip = /* @__PURE__ */ initializeSchema(() =>
 export type Ip = typeof Ip.Type;
 
 export const Gnss = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Payload: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(2048),
-    ),
-    CaptureTime: Schema_optionalKey(
+  Struct({
+    Payload: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+    CaptureTime: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
       ),
     ),
-    CaptureTimeAccuracy: Schema_optionalKey(
+    CaptureTimeAccuracy: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
       ),
     ),
-    AssistPosition: Schema_optionalKey(
+    AssistPosition: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
-        ).check(Schema_isMinLength(2), Schema_isMaxLength(2)),
+        ).check(isMinLength(2), isMaxLength(2)),
       ),
     ),
-    AssistAltitude: Schema_optionalKey(
+    AssistAltitude: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
       ),
     ),
-    Use2DSolver: Schema_optionalKey(
+    Use2DSolver: optionalKey(
       optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
   }).annotate({ identifier: "Gnss" }),
@@ -1611,216 +1492,207 @@ export type WirelessGatewayServiceType = typeof WirelessGatewayServiceType.Type;
 
 export const LoRaWANGetServiceProfileInfo = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      UlRate: Schema_optionalKey(
+    Struct({
+      UlRate: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(2147483647).annotate({
+            isLessThanOrEqualTo(2147483647).annotate({
               expected: "a value less than or equal to 2147483647",
             }),
           ),
         ),
       ),
-      UlBucketSize: Schema_optionalKey(
+      UlBucketSize: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(2147483647).annotate({
+            isLessThanOrEqualTo(2147483647).annotate({
               expected: "a value less than or equal to 2147483647",
             }),
           ),
         ),
       ),
-      UlRatePolicy: Schema_optionalKey(
+      UlRatePolicy: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      DlRate: Schema_optionalKey(
+      DlRate: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(2147483647).annotate({
+            isLessThanOrEqualTo(2147483647).annotate({
               expected: "a value less than or equal to 2147483647",
             }),
           ),
         ),
       ),
-      DlBucketSize: Schema_optionalKey(
+      DlBucketSize: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(2147483647).annotate({
+            isLessThanOrEqualTo(2147483647).annotate({
               expected: "a value less than or equal to 2147483647",
             }),
           ),
         ),
       ),
-      DlRatePolicy: Schema_optionalKey(
+      DlRatePolicy: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      AddGwMetadata: Schema_optionalKey(
+      AddGwMetadata: optionalKey(
         optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
       ),
-      DevStatusReqFreq: Schema_optionalKey(
+      DevStatusReqFreq: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(2147483647).annotate({
+            isLessThanOrEqualTo(2147483647).annotate({
               expected: "a value less than or equal to 2147483647",
             }),
           ),
         ),
       ),
-      ReportDevStatusBattery: Schema_optionalKey(
+      ReportDevStatusBattery: optionalKey(
         optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
       ),
-      ReportDevStatusMargin: Schema_optionalKey(
+      ReportDevStatusMargin: optionalKey(
         optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
       ),
-      DrMin: Schema_optionalKey(
+      DrMin: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ default: 0 }).check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(15).annotate({
+            isLessThanOrEqualTo(15).annotate({
               expected: "a value less than or equal to 15",
             }),
           ),
         ),
       ),
-      DrMax: Schema_optionalKey(
+      DrMax: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ default: 0 }).check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(15).annotate({
+            isLessThanOrEqualTo(15).annotate({
               expected: "a value less than or equal to 15",
             }),
           ),
         ),
       ),
-      ChannelMask: Schema_optionalKey(
+      ChannelMask: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
         ),
       ),
-      PrAllowed: Schema_optionalKey(
+      PrAllowed: optionalKey(
         optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
       ),
-      HrAllowed: Schema_optionalKey(
+      HrAllowed: optionalKey(
         optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
       ),
-      RaAllowed: Schema_optionalKey(
+      RaAllowed: optionalKey(
         optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
       ),
-      NwkGeoLoc: Schema_optionalKey(
+      NwkGeoLoc: optionalKey(
         optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
       ),
-      TargetPer: Schema_optionalKey(
+      TargetPer: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ default: 0 }).check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      MinGwDiversity: Schema_optionalKey(
+      MinGwDiversity: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      TxPowerIndexMin: Schema_optionalKey(
+      TxPowerIndexMin: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(15).annotate({
+            isLessThanOrEqualTo(15).annotate({
               expected: "a value less than or equal to 15",
             }),
           ),
         ),
       ),
-      TxPowerIndexMax: Schema_optionalKey(
+      TxPowerIndexMax: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(15).annotate({
+            isLessThanOrEqualTo(15).annotate({
               expected: "a value less than or equal to 15",
             }),
           ),
         ),
       ),
-      NbTransMin: Schema_optionalKey(
+      NbTransMin: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(15).annotate({
+            isLessThanOrEqualTo(15).annotate({
               expected: "a value less than or equal to 15",
             }),
           ),
         ),
       ),
-      NbTransMax: Schema_optionalKey(
+      NbTransMax: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(15).annotate({
+            isLessThanOrEqualTo(15).annotate({
               expected: "a value less than or equal to 15",
             }),
           ),
@@ -1863,22 +1735,16 @@ export const DeviceProfileType = /* @__PURE__ */ initializeSchema(() =>
 export type DeviceProfileType = typeof DeviceProfileType.Type;
 
 export const DeviceProfile = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Name: Schema_optionalKey(
+  Struct({
+    Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    Name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    Id: Schema_optionalKey(
+    Id: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
   }).annotate({ identifier: "DeviceProfile" }),
@@ -1900,29 +1766,20 @@ export type EventNotificationResourceType =
   typeof EventNotificationResourceType.Type;
 
 export const FuotaTask = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Id: Schema_optionalKey(
+  Struct({
+    Id: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    Arn: Schema_optionalKey(
+    Arn: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(128),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(128)),
       ),
     ),
-    Name: Schema_optionalKey(
+    Name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
   }).annotate({ identifier: "FuotaTask" }),
@@ -1931,29 +1788,20 @@ export const FuotaTask = /* @__PURE__ */ initializeSchema(() =>
 export type FuotaTask = typeof FuotaTask.Type;
 
 export const MulticastGroup = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Id: Schema_optionalKey(
+  Struct({
+    Id: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    Arn: Schema_optionalKey(
+    Arn: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(128),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(128)),
       ),
     ),
-    Name: Schema_optionalKey(
+    Name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
   }).annotate({ identifier: "MulticastGroup" }),
@@ -1962,13 +1810,10 @@ export const MulticastGroup = /* @__PURE__ */ initializeSchema(() =>
 export type MulticastGroup = typeof MulticastGroup.Type;
 
 export const MulticastGroupByFuotaTask = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Id: Schema_optionalKey(
+  Struct({
+    Id: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
   }).annotate({ identifier: "MulticastGroupByFuotaTask" }),
@@ -1978,20 +1823,17 @@ export type MulticastGroupByFuotaTask = typeof MulticastGroupByFuotaTask.Type;
 
 export const NetworkAnalyzerConfigurations = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Arn: Schema_optionalKey(
+    Struct({
+      Arn: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(1124),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1124)),
         ),
       ),
-      Name: Schema_optionalKey(
+      Name: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1024),
+            isMinLength(1),
+            isMaxCodePoints(1024),
             schemaPattern,
           ),
         ),
@@ -2003,22 +1845,16 @@ export type NetworkAnalyzerConfigurations =
   typeof NetworkAnalyzerConfigurations.Type;
 
 export const ServiceProfile = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Name: Schema_optionalKey(
+  Struct({
+    Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    Name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    Id: Schema_optionalKey(
+    Id: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
   }).annotate({ identifier: "ServiceProfile" }),
@@ -2035,8 +1871,8 @@ export type WirelessGatewayTaskDefinitionType =
   typeof WirelessGatewayTaskDefinitionType.Type;
 
 export const LoRaWANStartFuotaTask = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    StartTime: Schema_optionalKey(
+  Struct({
+    StartTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
   }).annotate({ identifier: "LoRaWANStartFuotaTask" }),
@@ -2045,12 +1881,12 @@ export const LoRaWANStartFuotaTask = /* @__PURE__ */ initializeSchema(() =>
 export type LoRaWANStartFuotaTask = typeof LoRaWANStartFuotaTask.Type;
 
 export const SidewalkUpdateAccount = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AppServerPrivateKey: Schema_optionalKey(
+  Struct({
+    AppServerPrivateKey: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(4096),
+          isMinLength(1),
+          isMaxCodePoints(4096),
           schemaPattern_7,
         ),
       ),
@@ -2061,13 +1897,10 @@ export const SidewalkUpdateAccount = /* @__PURE__ */ initializeSchema(() =>
 export type SidewalkUpdateAccount = typeof SidewalkUpdateAccount.Type;
 
 export const SidewalkUpdateImportInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DeviceCreationFile: Schema_optionalKey(
+  Struct({
+    DeviceCreationFile: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(1024),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
       ),
     ),
   }).annotate({ identifier: "SidewalkUpdateImportInfo" }),
@@ -2083,8 +1916,8 @@ export type SupportedRfRegion = typeof SupportedRfRegion.Type;
 
 export const DlClass = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256).annotate({ identifier: "DlClass" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(256).annotate({ identifier: "DlClass" }),
   ),
 );
 
@@ -2092,25 +1925,22 @@ export type DlClass = typeof DlClass.Type;
 
 export const ParticipatingGatewaysMulticast = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      GatewayList: Schema_optionalKey(
+    Struct({
+      GatewayList: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
-          ).check(Schema_isMinLength(0), Schema_isMaxLength(20)),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+          ).check(isMinLength(0), isMaxLength(20)),
         ),
       ),
-      TransmissionInterval: Schema_optionalKey(
+      TransmissionInterval: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(60000).annotate({
+            isLessThanOrEqualTo(60000).annotate({
               expected: "a value less than or equal to 60000",
             }),
           ),
@@ -2124,28 +1954,28 @@ export type ParticipatingGatewaysMulticast =
 
 export const DefaultSessionParametersMulticast =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DlDr: Schema_optionalKey(
+    Struct({
+      DlDr: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(15).annotate({
+            isLessThanOrEqualTo(15).annotate({
               expected: "a value less than or equal to 15",
             }),
           ),
         ),
       ),
-      DlFreq: Schema_optionalKey(
+      DlFreq: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(100000000).annotate({
+            isGreaterThanOrEqualTo(100000000).annotate({
               expected: "a value greater than or equal to 100000000",
             }),
-            Schema_isLessThanOrEqualTo(1000000000).annotate({
+            isLessThanOrEqualTo(1000000000).annotate({
               expected: "a value less than or equal to 1000000000",
             }),
           ),
@@ -2170,14 +2000,14 @@ export const MulticastFrameInfo = /* @__PURE__ */ initializeSchema(() =>
 export type MulticastFrameInfo = typeof MulticastFrameInfo.Type;
 
 export const OtaaV1_1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AppKey: Schema_optionalKey(
+  Struct({
+    AppKey: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    NwkKey: Schema_optionalKey(
+    NwkKey: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    JoinEui: Schema_optionalKey(
+    JoinEui: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_5)),
     ),
   }).annotate({ identifier: "OtaaV1_1" }),
@@ -2186,17 +2016,17 @@ export const OtaaV1_1 = /* @__PURE__ */ initializeSchema(() =>
 export type OtaaV1_1 = typeof OtaaV1_1.Type;
 
 export const OtaaV1_0_x = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AppKey: Schema_optionalKey(
+  Struct({
+    AppKey: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    AppEui: Schema_optionalKey(
+    AppEui: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_5)),
     ),
-    JoinEui: Schema_optionalKey(
+    JoinEui: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_5)),
     ),
-    GenAppKey: Schema_optionalKey(
+    GenAppKey: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
   }).annotate({ identifier: "OtaaV1_0_x" }),
@@ -2205,12 +2035,12 @@ export const OtaaV1_0_x = /* @__PURE__ */ initializeSchema(() =>
 export type OtaaV1_0_x = typeof OtaaV1_0_x.Type;
 
 export const SidewalkPositioning = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DestinationName: Schema_optionalKey(
+  Struct({
+    DestinationName: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(128),
+          isMinCodePoints(0),
+          isMaxCodePoints(128),
           schemaPattern,
         ),
       ),
@@ -2221,33 +2051,33 @@ export const SidewalkPositioning = /* @__PURE__ */ initializeSchema(() =>
 export type SidewalkPositioning = typeof SidewalkPositioning.Type;
 
 export const Beaconing = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DataRate: Schema_optionalKey(
+  Struct({
+    DataRate: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(15).annotate({
+          isLessThanOrEqualTo(15).annotate({
             expected: "a value less than or equal to 15",
           }),
         ),
       ),
     ),
-    Frequencies: Schema_optionalKey(
+    Frequencies: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(100000000).annotate({
+            isGreaterThanOrEqualTo(100000000).annotate({
               expected: "a value greater than or equal to 100000000",
             }),
-            Schema_isLessThanOrEqualTo(1000000000).annotate({
+            isLessThanOrEqualTo(1000000000).annotate({
               expected: "a value less than or equal to 1000000000",
             }),
           ),
-        ).check(Schema_isMinLength(0), Schema_isMaxLength(10)),
+        ).check(isMinLength(0), isMaxLength(10)),
       ),
     ),
   }).annotate({ identifier: "Beaconing" }),
@@ -2256,29 +2086,23 @@ export const Beaconing = /* @__PURE__ */ initializeSchema(() =>
 export type Beaconing = typeof Beaconing.Type;
 
 export const DakCertificateMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     CertificateId: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(256),
+      isMinCodePoints(0),
+      isMaxCodePoints(256),
     ),
-    MaxAllowedSignature: Schema_optionalKey(
+    MaxAllowedSignature: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    FactorySupport: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    ApId: Schema_optionalKey(
+    FactorySupport: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    ApId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    DeviceTypeId: Schema_optionalKey(
+    DeviceTypeId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
       ),
     ),
   }).annotate({ identifier: "DakCertificateMetadata" }),
@@ -2308,8 +2132,8 @@ export type SummaryMetricConfigurationStatus =
 
 export const MetricName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256).annotate({ identifier: "MetricName" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(256).annotate({ identifier: "MetricName" }),
   ),
 );
 
@@ -2328,33 +2152,33 @@ export const MetricQueryStatus = /* @__PURE__ */ initializeSchema(() =>
 export type MetricQueryStatus = typeof MetricQueryStatus.Type;
 
 export const MetricQueryValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Min: Schema_optionalKey(
+  Struct({
+    Min: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Max: Schema_optionalKey(
+    Max: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Sum: Schema_optionalKey(
+    Sum: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Avg: Schema_optionalKey(
+    Avg: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Std: Schema_optionalKey(
+    Std: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    P90: Schema_optionalKey(
+    P90: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -2365,12 +2189,9 @@ export const MetricQueryValue = /* @__PURE__ */ initializeSchema(() =>
 export type MetricQueryValue = typeof MetricQueryValue.Type;
 
 export const GnssCapture = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Payload: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(2048),
-    ),
-    CaptureTime: Schema_optionalKey(
+  Struct({
+    Payload: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+    CaptureTime: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
       ),
@@ -2381,15 +2202,15 @@ export const GnssCapture = /* @__PURE__ */ initializeSchema(() =>
 export type GnssCapture = typeof GnssCapture.Type;
 
 export const WiFiCellular = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ConfidencePercent: Schema_optionalKey(
+  Struct({
+    ConfidencePercent: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 68 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(50).annotate({
+          isGreaterThanOrEqualTo(50).annotate({
             expected: "a value greater than or equal to 50",
           }),
-          Schema_isLessThanOrEqualTo(99).annotate({
+          isLessThanOrEqualTo(99).annotate({
             expected: "a value less than or equal to 99",
           }),
         ),
@@ -2415,16 +2236,16 @@ export type WirelessDeviceSidewalkStatus =
   typeof WirelessDeviceSidewalkStatus.Type;
 
 export const LoRaWANGatewayMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    GatewayEui: Schema_optionalKey(
+  Struct({
+    GatewayEui: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_8)),
     ),
-    Snr: Schema_optionalKey(
+    Snr: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Rssi: Schema_optionalKey(
+    Rssi: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -2436,42 +2257,33 @@ export type LoRaWANGatewayMetadata = typeof LoRaWANGatewayMetadata.Type;
 
 export const LoRaWANPublicGatewayMetadata = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      ProviderNetId: Schema_optionalKey(
+    Struct({
+      ProviderNetId: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      Id: Schema_optionalKey(
+      Id: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      Rssi: Schema_optionalKey(
+      Rssi: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      Snr: Schema_optionalKey(
+      Snr: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      RfRegion: Schema_optionalKey(
+      RfRegion: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(64),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(64)),
         ),
       ),
-      DlAllowed: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      DlAllowed: optionalKey(optionalRestJsonMember(Schema_Boolean)),
     }).annotate({ identifier: "LoRaWANPublicGatewayMetadata" }),
 );
 
@@ -2497,26 +2309,20 @@ export const DeviceState = /* @__PURE__ */ initializeSchema(() =>
 export type DeviceState = typeof DeviceState.Type;
 
 export const LoRaWANGatewayVersion = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    PackageVersion: Schema_optionalKey(
+  Struct({
+    PackageVersion: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(32)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(32)),
       ),
     ),
-    Model: Schema_optionalKey(
+    Model: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(4096),
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(4096)),
       ),
     ),
-    Station: Schema_optionalKey(
+    Station: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(4096),
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(4096)),
       ),
     ),
   }).annotate({ identifier: "LoRaWANGatewayVersion" }),
@@ -2525,8 +2331,8 @@ export const LoRaWANGatewayVersion = /* @__PURE__ */ initializeSchema(() =>
 export type LoRaWANGatewayVersion = typeof LoRaWANGatewayVersion.Type;
 
 export const LoRaWANListDevice = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DevEui: Schema_optionalKey(
+  Struct({
+    DevEui: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_5)),
     ),
   }).annotate({ identifier: "LoRaWANListDevice" }),
@@ -2541,15 +2347,15 @@ export const FuotaDeviceStatus = /* @__PURE__ */ initializeSchema(() =>
 export type FuotaDeviceStatus = typeof FuotaDeviceStatus.Type;
 
 export const LoRaWANMulticastMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    FPort: Schema_optionalKey(
+  Struct({
+    FPort: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(223).annotate({
+          isLessThanOrEqualTo(223).annotate({
             expected: "a value less than or equal to 223",
           }),
         ),
@@ -2561,15 +2367,15 @@ export const LoRaWANMulticastMetadata = /* @__PURE__ */ initializeSchema(() =>
 export type LoRaWANMulticastMetadata = typeof LoRaWANMulticastMetadata.Type;
 
 export const UpdateAbpV1_1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    FCntStart: Schema_optionalKey(
+  Struct({
+    FCntStart: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
@@ -2581,15 +2387,15 @@ export const UpdateAbpV1_1 = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateAbpV1_1 = typeof UpdateAbpV1_1.Type;
 
 export const UpdateAbpV1_0_x = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    FCntStart: Schema_optionalKey(
+  Struct({
+    FCntStart: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
@@ -2601,17 +2407,17 @@ export const UpdateAbpV1_0_x = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateAbpV1_0_x = typeof UpdateAbpV1_0_x.Type;
 
 export const SessionKeysAbpV1_1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    FNwkSIntKey: Schema_optionalKey(
+  Struct({
+    FNwkSIntKey: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    SNwkSIntKey: Schema_optionalKey(
+    SNwkSIntKey: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    NwkSEncKey: Schema_optionalKey(
+    NwkSEncKey: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    AppSKey: Schema_optionalKey(
+    AppSKey: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
   }).annotate({ identifier: "SessionKeysAbpV1_1" }),
@@ -2620,11 +2426,11 @@ export const SessionKeysAbpV1_1 = /* @__PURE__ */ initializeSchema(() =>
 export type SessionKeysAbpV1_1 = typeof SessionKeysAbpV1_1.Type;
 
 export const SessionKeysAbpV1_0_x = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NwkSKey: Schema_optionalKey(
+  Struct({
+    NwkSKey: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
-    AppSKey: Schema_optionalKey(
+    AppSKey: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
     ),
   }).annotate({ identifier: "SessionKeysAbpV1_0_x" }),
@@ -2633,41 +2439,41 @@ export const SessionKeysAbpV1_0_x = /* @__PURE__ */ initializeSchema(() =>
 export type SessionKeysAbpV1_0_x = typeof SessionKeysAbpV1_0_x.Type;
 
 export const Positioning = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ClockSync: Schema_optionalKey(
+  Struct({
+    ClockSync: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(223).annotate({
+          isLessThanOrEqualTo(223).annotate({
             expected: "a value less than or equal to 223",
           }),
         ),
       ),
     ),
-    Stream: Schema_optionalKey(
+    Stream: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(223).annotate({
+          isLessThanOrEqualTo(223).annotate({
             expected: "a value less than or equal to 223",
           }),
         ),
       ),
     ),
-    Gnss: Schema_optionalKey(
+    Gnss: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(223).annotate({
+          isLessThanOrEqualTo(223).annotate({
             expected: "a value less than or equal to 223",
           }),
         ),
@@ -2698,8 +2504,8 @@ export type FuotaTaskEvent = typeof FuotaTaskEvent.Type;
 
 export const DimensionName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(0),
-    Schema_isMaxCodePoints(256).annotate({ identifier: "DimensionName" }),
+    isMinCodePoints(0),
+    isMaxCodePoints(256).annotate({ identifier: "DimensionName" }),
   ),
 );
 
@@ -2719,22 +2525,22 @@ export const PositionConfigurationFec = /* @__PURE__ */ initializeSchema(() =>
 export type PositionConfigurationFec = typeof PositionConfigurationFec.Type;
 
 export const GsmLocalId = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Bsic: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(63).annotate({
+      isLessThanOrEqualTo(63).annotate({
         expected: "a value less than or equal to 63",
       }),
     ),
     Bcch: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(1023).annotate({
+      isLessThanOrEqualTo(1023).annotate({
         expected: "a value less than or equal to 1023",
       }),
     ),
@@ -2744,22 +2550,22 @@ export const GsmLocalId = /* @__PURE__ */ initializeSchema(() =>
 export type GsmLocalId = typeof GsmLocalId.Type;
 
 export const WcdmaLocalId = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Uarfcndl: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(16383).annotate({
+      isLessThanOrEqualTo(16383).annotate({
         expected: "a value less than or equal to 16383",
       }),
     ),
     Psc: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(511).annotate({
+      isLessThanOrEqualTo(511).annotate({
         expected: "a value less than or equal to 511",
       }),
     ),
@@ -2769,55 +2575,55 @@ export const WcdmaLocalId = /* @__PURE__ */ initializeSchema(() =>
 export type WcdmaLocalId = typeof WcdmaLocalId.Type;
 
 export const WcdmaNmrObj = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Uarfcndl: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(16383).annotate({
+      isLessThanOrEqualTo(16383).annotate({
         expected: "a value less than or equal to 16383",
       }),
     ),
     Psc: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(511).annotate({
+      isLessThanOrEqualTo(511).annotate({
         expected: "a value less than or equal to 511",
       }),
     ),
     UtranCid: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(268435455).annotate({
+      isLessThanOrEqualTo(268435455).annotate({
         expected: "a value less than or equal to 268435455",
       }),
     ),
-    Rscp: Schema_optionalKey(
+    Rscp: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-120).annotate({
+          isGreaterThanOrEqualTo(-120).annotate({
             expected: "a value greater than or equal to -120",
           }),
-          Schema_isLessThanOrEqualTo(-25).annotate({
+          isLessThanOrEqualTo(-25).annotate({
             expected: "a value less than or equal to -25",
           }),
         ),
       ),
     ),
-    PathLoss: Schema_optionalKey(
+    PathLoss: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(46).annotate({
+          isGreaterThanOrEqualTo(46).annotate({
             expected: "a value greater than or equal to 46",
           }),
-          Schema_isLessThanOrEqualTo(158).annotate({
+          isLessThanOrEqualTo(158).annotate({
             expected: "a value less than or equal to 158",
           }),
         ),
@@ -2829,22 +2635,22 @@ export const WcdmaNmrObj = /* @__PURE__ */ initializeSchema(() =>
 export type WcdmaNmrObj = typeof WcdmaNmrObj.Type;
 
 export const TdscdmaLocalId = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Uarfcn: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(16383).annotate({
+      isLessThanOrEqualTo(16383).annotate({
         expected: "a value less than or equal to 16383",
       }),
     ),
     CellParams: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(127).annotate({
+      isLessThanOrEqualTo(127).annotate({
         expected: "a value less than or equal to 127",
       }),
     ),
@@ -2854,59 +2660,59 @@ export const TdscdmaLocalId = /* @__PURE__ */ initializeSchema(() =>
 export type TdscdmaLocalId = typeof TdscdmaLocalId.Type;
 
 export const TdscdmaNmrObj = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Uarfcn: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(16383).annotate({
+      isLessThanOrEqualTo(16383).annotate({
         expected: "a value less than or equal to 16383",
       }),
     ),
     CellParams: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(127).annotate({
+      isLessThanOrEqualTo(127).annotate({
         expected: "a value less than or equal to 127",
       }),
     ),
-    UtranCid: Schema_optionalKey(
+    UtranCid: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(268435455).annotate({
+          isLessThanOrEqualTo(268435455).annotate({
             expected: "a value less than or equal to 268435455",
           }),
         ),
       ),
     ),
-    Rscp: Schema_optionalKey(
+    Rscp: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-120).annotate({
+          isGreaterThanOrEqualTo(-120).annotate({
             expected: "a value greater than or equal to -120",
           }),
-          Schema_isLessThanOrEqualTo(-25).annotate({
+          isLessThanOrEqualTo(-25).annotate({
             expected: "a value less than or equal to -25",
           }),
         ),
       ),
     ),
-    PathLoss: Schema_optionalKey(
+    PathLoss: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(46).annotate({
+          isGreaterThanOrEqualTo(46).annotate({
             expected: "a value greater than or equal to 46",
           }),
-          Schema_isLessThanOrEqualTo(158).annotate({
+          isLessThanOrEqualTo(158).annotate({
             expected: "a value less than or equal to 158",
           }),
         ),
@@ -2918,22 +2724,22 @@ export const TdscdmaNmrObj = /* @__PURE__ */ initializeSchema(() =>
 export type TdscdmaNmrObj = typeof TdscdmaNmrObj.Type;
 
 export const LteLocalId = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Pci: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(503).annotate({
+      isLessThanOrEqualTo(503).annotate({
         expected: "a value less than or equal to 503",
       }),
     ),
     Earfcn: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(262143).annotate({
+      isLessThanOrEqualTo(262143).annotate({
         expected: "a value less than or equal to 262143",
       }),
     ),
@@ -2943,59 +2749,59 @@ export const LteLocalId = /* @__PURE__ */ initializeSchema(() =>
 export type LteLocalId = typeof LteLocalId.Type;
 
 export const LteNmrObj = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Pci: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(503).annotate({
+      isLessThanOrEqualTo(503).annotate({
         expected: "a value less than or equal to 503",
       }),
     ),
     Earfcn: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(262143).annotate({
+      isLessThanOrEqualTo(262143).annotate({
         expected: "a value less than or equal to 262143",
       }),
     ),
-    EutranCid: Schema_optionalKey(
+    EutranCid: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 0 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(268435455).annotate({
+          isLessThanOrEqualTo(268435455).annotate({
             expected: "a value less than or equal to 268435455",
           }),
         ),
       ),
     ),
-    Rsrp: Schema_optionalKey(
+    Rsrp: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-140).annotate({
+          isGreaterThanOrEqualTo(-140).annotate({
             expected: "a value greater than or equal to -140",
           }),
-          Schema_isLessThanOrEqualTo(-44).annotate({
+          isLessThanOrEqualTo(-44).annotate({
             expected: "a value less than or equal to -44",
           }),
         ),
       ),
     ),
-    Rsrq: Schema_optionalKey(
+    Rsrq: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "float" }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-19.5).annotate({
+          isGreaterThanOrEqualTo(-19.5).annotate({
             expected: "a value greater than or equal to -19.5",
           }),
-          Schema_isLessThanOrEqualTo(-3).annotate({
+          isLessThanOrEqualTo(-3).annotate({
             expected: "a value less than or equal to -3",
           }),
         ),
@@ -3007,22 +2813,22 @@ export const LteNmrObj = /* @__PURE__ */ initializeSchema(() =>
 export type LteNmrObj = typeof LteNmrObj.Type;
 
 export const CdmaLocalId = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     PnOffset: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(511).annotate({
+      isLessThanOrEqualTo(511).annotate({
         expected: "a value less than or equal to 511",
       }),
     ),
     CdmaChannel: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(4095).annotate({
+      isLessThanOrEqualTo(4095).annotate({
         expected: "a value less than or equal to 4095",
       }),
     ),
@@ -3032,46 +2838,46 @@ export const CdmaLocalId = /* @__PURE__ */ initializeSchema(() =>
 export type CdmaLocalId = typeof CdmaLocalId.Type;
 
 export const CdmaNmrObj = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     PnOffset: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(511).annotate({
+      isLessThanOrEqualTo(511).annotate({
         expected: "a value less than or equal to 511",
       }),
     ),
     CdmaChannel: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(4095).annotate({
+      isLessThanOrEqualTo(4095).annotate({
         expected: "a value less than or equal to 4095",
       }),
     ),
-    PilotPower: Schema_optionalKey(
+    PilotPower: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-142).annotate({
+          isGreaterThanOrEqualTo(-142).annotate({
             expected: "a value greater than or equal to -142",
           }),
-          Schema_isLessThanOrEqualTo(-49).annotate({
+          isLessThanOrEqualTo(-49).annotate({
             expected: "a value less than or equal to -49",
           }),
         ),
       ),
     ),
-    BaseStationId: Schema_optionalKey(
+    BaseStationId: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
@@ -3101,22 +2907,22 @@ export const ApplicationConfigType = /* @__PURE__ */ initializeSchema(() =>
 export type ApplicationConfigType = typeof ApplicationConfigType.Type;
 
 export const GlobalIdentity = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Lac: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(65535).annotate({
+      isLessThanOrEqualTo(65535).annotate({
         expected: "a value less than or equal to 65535",
       }),
     ),
     GeranCid: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(65535).annotate({
+      isLessThanOrEqualTo(65535).annotate({
         expected: "a value less than or equal to 65535",
       }),
     ),
@@ -3132,17 +2938,14 @@ export const DownlinkMode = /* @__PURE__ */ initializeSchema(() =>
 export type DownlinkMode = typeof DownlinkMode.Type;
 
 export const GatewayListItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    GatewayId: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(256),
-    ),
+  Struct({
+    GatewayId: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
     DownlinkFrequency: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(100000000).annotate({
+      isGreaterThanOrEqualTo(100000000).annotate({
         expected: "a value greater than or equal to 100000000",
       }),
-      Schema_isLessThanOrEqualTo(1000000000).annotate({
+      isLessThanOrEqualTo(1000000000).annotate({
         expected: "a value less than or equal to 1000000000",
       }),
     ),
@@ -3153,9 +2956,9 @@ export type GatewayListItem = typeof GatewayListItem.Type;
 
 export const AssociateAwsAccountWithPartnerAccountResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Sidewalk: Schema_optionalKey(optionalRestJsonMember(SidewalkAccountInfo)),
-      Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      Sidewalk: optionalKey(optionalRestJsonMember(SidewalkAccountInfo)),
+      Arn: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -3164,23 +2967,20 @@ export type AssociateAwsAccountWithPartnerAccountResponseContent =
 
 export const AssociateAwsAccountWithPartnerAccountRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Sidewalk: SidewalkAccountInfo,
-      ClientRequestToken: Schema_optionalKey(
+      ClientRequestToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern,
           ),
         ),
       ),
-      Tags: Schema_optionalKey(
+      Tags: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Tag).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(200),
-          ),
+          Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
         ),
       ),
     }),
@@ -3191,13 +2991,10 @@ export type AssociateAwsAccountWithPartnerAccountRequest =
 
 export const ListTagsForResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Tags: Schema_optionalKey(
+    Struct({
+      Tags: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Tag).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(200),
-          ),
+          Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
         ),
       ),
     }),
@@ -3208,25 +3005,16 @@ export type ListTagsForResourceResponseContent =
 
 export const StartBulkAssociateWirelessDeviceWithMulticastGroupRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Id: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
-      QueryString: Schema_optionalKey(
+    Struct({
+      Id: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+      QueryString: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
-      Tags: Schema_optionalKey(
+      Tags: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Tag).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(200),
-          ),
+          Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
         ),
       ),
     }),
@@ -3242,56 +3030,37 @@ export type StartBulkDisassociateWirelessDeviceFromMulticastGroupRequest =
   typeof StartBulkDisassociateWirelessDeviceFromMulticastGroupRequest.Type;
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ResourceArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1011),
-    ),
-    Tags: Schema_Array(Tag).check(
-      Schema_isMinLength(0),
-      Schema_isMaxLength(200),
-    ),
+  Struct({
+    ResourceArn: Schema_String.check(isMinLength(1), isMaxCodePoints(1011)),
+    Tags: Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
   }),
 );
 
 export type TagResourceRequest = typeof TagResourceRequest.Type;
 
 export const CreateDestinationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(128),
+      isMinCodePoints(0),
+      isMaxCodePoints(128),
       schemaPattern,
     ),
     ExpressionType: ExpressionType,
-    Expression: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(2048),
-    ),
-    Description: Schema_optionalKey(
+    Expression: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+    Description: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
       ),
     ),
-    RoleArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
-    ),
-    Tags: Schema_optionalKey(
+    RoleArn: Schema_String.check(isMinCodePoints(20), isMaxCodePoints(2048)),
+    Tags: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(Tag).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
+        Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
       ),
     ),
-    ClientRequestToken: Schema_optionalKey(
+    ClientRequestToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
-          schemaPattern,
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(64), schemaPattern),
       ),
     ),
   }),
@@ -3301,42 +3070,31 @@ export type CreateDestinationRequest = typeof CreateDestinationRequest.Type;
 
 export const GetDestinationResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      Name: Schema_optionalKey(
+    Struct({
+      Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      Name: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(128),
+            isMinCodePoints(0),
+            isMaxCodePoints(128),
             schemaPattern,
           ),
         ),
       ),
-      Expression: Schema_optionalKey(
+      Expression: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
         ),
       ),
-      ExpressionType: Schema_optionalKey(
-        optionalRestJsonMember(ExpressionType),
-      ),
-      Description: Schema_optionalKey(
+      ExpressionType: optionalKey(optionalRestJsonMember(ExpressionType)),
+      Description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
         ),
       ),
-      RoleArn: Schema_optionalKey(
+      RoleArn: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(20),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinCodePoints(20), isMaxCodePoints(2048)),
         ),
       ),
     }),
@@ -3346,35 +3104,26 @@ export type GetDestinationResponseContent =
   typeof GetDestinationResponseContent.Type;
 
 export const UpdateDestinationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(128),
+      isMinCodePoints(0),
+      isMaxCodePoints(128),
       schemaPattern,
     ),
-    ExpressionType: Schema_optionalKey(optionalRestJsonMember(ExpressionType)),
-    Expression: Schema_optionalKey(
+    ExpressionType: optionalKey(optionalRestJsonMember(ExpressionType)),
+    Expression: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
       ),
     ),
-    Description: Schema_optionalKey(
+    Description: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
       ),
     ),
-    RoleArn: Schema_optionalKey(
+    RoleArn: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(20), isMaxCodePoints(2048)),
       ),
     ),
   }),
@@ -3383,40 +3132,31 @@ export const UpdateDestinationRequest = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateDestinationRequest = typeof UpdateDestinationRequest.Type;
 
 export const Destinations = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Name: Schema_optionalKey(
+  Struct({
+    Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    Name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(128),
+          isMinCodePoints(0),
+          isMaxCodePoints(128),
           schemaPattern,
         ),
       ),
     ),
-    ExpressionType: Schema_optionalKey(optionalRestJsonMember(ExpressionType)),
-    Expression: Schema_optionalKey(
+    ExpressionType: optionalKey(optionalRestJsonMember(ExpressionType)),
+    Expression: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
       ),
     ),
-    Description: Schema_optionalKey(
+    Description: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
       ),
     ),
-    RoleArn: Schema_optionalKey(
+    RoleArn: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(20), isMaxCodePoints(2048)),
       ),
     ),
   }).annotate({ identifier: "Destinations" }),
@@ -3425,33 +3165,24 @@ export const Destinations = /* @__PURE__ */ initializeSchema(() =>
 export type Destinations = typeof Destinations.Type;
 
 export const CreateDeviceProfileRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(
+  Struct({
+    Name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    LoRaWAN: Schema_optionalKey(optionalRestJsonMember(LoRaWANDeviceProfile)),
-    Tags: Schema_optionalKey(
+    LoRaWAN: optionalKey(optionalRestJsonMember(LoRaWANDeviceProfile)),
+    Tags: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(Tag).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
+        Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
       ),
     ),
-    ClientRequestToken: Schema_optionalKey(
+    ClientRequestToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
-          schemaPattern,
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(64), schemaPattern),
       ),
     ),
-    Sidewalk: Schema_optionalKey(
-      optionalRestJsonMember(SidewalkCreateDeviceProfile),
-    ),
+    Sidewalk: optionalKey(optionalRestJsonMember(SidewalkCreateDeviceProfile)),
   }),
 );
 
@@ -3459,31 +3190,23 @@ export type CreateDeviceProfileRequest = typeof CreateDeviceProfileRequest.Type;
 
 export const CreateServiceProfileRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Name: Schema_optionalKey(
+    Struct({
+      Name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      LoRaWAN: Schema_optionalKey(
-        optionalRestJsonMember(LoRaWANServiceProfile),
-      ),
-      Tags: Schema_optionalKey(
+      LoRaWAN: optionalKey(optionalRestJsonMember(LoRaWANServiceProfile)),
+      Tags: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Tag).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(200),
-          ),
+          Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
         ),
       ),
-      ClientRequestToken: Schema_optionalKey(
+      ClientRequestToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern,
           ),
         ),
@@ -3496,13 +3219,10 @@ export type CreateServiceProfileRequest =
 
 export const DeleteQueuedMessagesRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Id: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
+    Struct({
+      Id: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       MessageId: Schema_String,
-      WirelessDeviceType: Schema_optionalKey(
+      WirelessDeviceType: optionalKey(
         optionalRestJsonMember(WirelessDeviceType),
       ),
     }),
@@ -3513,12 +3233,9 @@ export type DeleteQueuedMessagesRequest =
 
 export const DeregisterWirelessDeviceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Identifier: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
-      WirelessDeviceType: Schema_optionalKey(
+    Struct({
+      Identifier: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+      WirelessDeviceType: optionalKey(
         optionalRestJsonMember(WirelessDeviceType),
       ),
     }),
@@ -3528,105 +3245,80 @@ export type DeregisterWirelessDeviceRequest =
   typeof DeregisterWirelessDeviceRequest.Type;
 
 export const ListQueuedMessagesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Id: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(256),
-    ),
-    NextToken: Schema_optionalKey(
+  Struct({
+    Id: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+    NextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(4096),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
       ),
     ),
-    MaxResults: Schema_optionalKey(
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 0 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(250).annotate({
+          isLessThanOrEqualTo(250).annotate({
             expected: "a value less than or equal to 250",
           }),
         ),
       ),
     ),
-    WirelessDeviceType: Schema_optionalKey(
-      optionalRestJsonMember(WirelessDeviceType),
-    ),
+    WirelessDeviceType: optionalKey(optionalRestJsonMember(WirelessDeviceType)),
   }),
 );
 
 export type ListQueuedMessagesRequest = typeof ListQueuedMessagesRequest.Type;
 
 export const ListWirelessDevicesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MaxResults: Schema_optionalKey(
+  Struct({
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 0 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(250).annotate({
+          isLessThanOrEqualTo(250).annotate({
             expected: "a value less than or equal to 250",
           }),
         ),
       ),
     ),
-    NextToken: Schema_optionalKey(
+    NextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(4096),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
       ),
     ),
-    DestinationName: Schema_optionalKey(
+    DestinationName: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(128),
+          isMinCodePoints(0),
+          isMaxCodePoints(128),
           schemaPattern,
         ),
       ),
     ),
-    DeviceProfileId: Schema_optionalKey(
+    DeviceProfileId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    ServiceProfileId: Schema_optionalKey(
+    ServiceProfileId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    WirelessDeviceType: Schema_optionalKey(
-      optionalRestJsonMember(WirelessDeviceType),
-    ),
-    FuotaTaskId: Schema_optionalKey(
+    WirelessDeviceType: optionalKey(optionalRestJsonMember(WirelessDeviceType)),
+    FuotaTaskId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    MulticastGroupId: Schema_optionalKey(
+    MulticastGroupId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
   }),
@@ -3636,19 +3328,17 @@ export type ListWirelessDevicesRequest = typeof ListWirelessDevicesRequest.Type;
 
 export const CreateWirelessGatewayTaskResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      WirelessGatewayTaskDefinitionId: Schema_optionalKey(
+    Struct({
+      WirelessGatewayTaskDefinitionId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(36),
+            isMinCodePoints(0),
+            isMaxCodePoints(36),
             schemaPattern_3,
           ),
         ),
       ),
-      Status: Schema_optionalKey(
-        optionalRestJsonMember(WirelessGatewayTaskStatus),
-      ),
+      Status: optionalKey(optionalRestJsonMember(WirelessGatewayTaskStatus)),
     }),
   );
 
@@ -3657,33 +3347,28 @@ export type CreateWirelessGatewayTaskResponseContent =
 
 export const GetWirelessGatewayTaskResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      WirelessGatewayId: Schema_optionalKey(
+    Struct({
+      WirelessGatewayId: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      WirelessGatewayTaskDefinitionId: Schema_optionalKey(
+      WirelessGatewayTaskDefinitionId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(36),
+            isMinCodePoints(0),
+            isMaxCodePoints(36),
             schemaPattern_3,
           ),
         ),
       ),
-      LastUplinkReceivedAt: Schema_optionalKey(
+      LastUplinkReceivedAt: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_4)),
       ),
-      TaskCreatedAt: Schema_optionalKey(
+      TaskCreatedAt: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_4)),
       ),
-      Status: Schema_optionalKey(
-        optionalRestJsonMember(WirelessGatewayTaskStatus),
-      ),
+      Status: optionalKey(optionalRestJsonMember(WirelessGatewayTaskStatus)),
     }),
   );
 
@@ -3692,10 +3377,10 @@ export type GetWirelessGatewayTaskResponseContent =
 
 export const DisassociateAwsAccountFromPartnerAccountRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       PartnerAccountId: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
+        isMinCodePoints(0),
+        isMaxCodePoints(256),
       ),
       PartnerType: PartnerType,
     }),
@@ -3711,102 +3396,82 @@ export type GetPartnerAccountRequest = typeof GetPartnerAccountRequest.Type;
 
 export const GetFuotaTaskResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Arn: Schema_optionalKey(
+    Struct({
+      Arn: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(128),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(128)),
         ),
       ),
-      Id: Schema_optionalKey(
+      Id: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      Status: Schema_optionalKey(optionalRestJsonMember(FuotaTaskStatus)),
-      Name: Schema_optionalKey(
+      Status: optionalKey(optionalRestJsonMember(FuotaTaskStatus)),
+      Name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      Description: Schema_optionalKey(
+      Description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
         ),
       ),
-      LoRaWAN: Schema_optionalKey(
-        optionalRestJsonMember(LoRaWANFuotaTaskGetInfo),
-      ),
-      FirmwareUpdateImage: Schema_optionalKey(
+      LoRaWAN: optionalKey(optionalRestJsonMember(LoRaWANFuotaTaskGetInfo)),
+      FirmwareUpdateImage: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(4096)),
         ),
       ),
-      FirmwareUpdateRole: Schema_optionalKey(
+      FirmwareUpdateRole: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
         ),
       ),
-      CreatedAt: Schema_optionalKey(
+      CreatedAt: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      RedundancyPercent: Schema_optionalKey(
+      RedundancyPercent: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      FragmentSizeBytes: Schema_optionalKey(
+      FragmentSizeBytes: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
           ),
         ),
       ),
-      FragmentIntervalMS: Schema_optionalKey(
+      FragmentIntervalMS: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
           ),
         ),
       ),
-      Descriptor: Schema_optionalKey(
+      Descriptor: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(332),
+            isMinCodePoints(0),
+            isMaxCodePoints(332),
             schemaPattern_2,
           ),
         ),
@@ -3819,8 +3484,8 @@ export type GetFuotaTaskResponseContent =
 
 export const GetResourceLogLevelResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LogLevel: Schema_optionalKey(optionalRestJsonMember(LogLevel)),
+    Struct({
+      LogLevel: optionalKey(optionalRestJsonMember(LogLevel)),
     }),
   );
 
@@ -3828,10 +3493,10 @@ export type GetResourceLogLevelResponseContent =
   typeof GetResourceLogLevelResponseContent.Type;
 
 export const PutResourceLogLevelRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceIdentifier: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(256),
+      isMinCodePoints(0),
+      isMaxCodePoints(256),
     ),
     ResourceType: Schema_String,
     LogLevel: LogLevel,
@@ -3842,10 +3507,8 @@ export type PutResourceLogLevelRequest = typeof PutResourceLogLevelRequest.Type;
 
 export const GetMulticastGroupSessionResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LoRaWAN: Schema_optionalKey(
-        optionalRestJsonMember(LoRaWANMulticastSession),
-      ),
+    Struct({
+      LoRaWAN: optionalKey(optionalRestJsonMember(LoRaWANMulticastSession)),
     }),
   );
 
@@ -3854,11 +3517,8 @@ export type GetMulticastGroupSessionResponseContent =
 
 export const StartMulticastGroupSessionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Id: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
+    Struct({
+      Id: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       LoRaWAN: LoRaWANMulticastSession,
     }),
   );
@@ -3868,11 +3528,11 @@ export type StartMulticastGroupSessionRequest =
 
 export const GetPartnerAccountResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Sidewalk: Schema_optionalKey(
+    Struct({
+      Sidewalk: optionalKey(
         optionalRestJsonMember(SidewalkAccountInfoWithFingerprint),
       ),
-      AccountLinked: Schema_optionalKey(
+      AccountLinked: optionalKey(
         optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
       ),
     }),
@@ -3883,16 +3543,13 @@ export type GetPartnerAccountResponseContent =
 
 export const ListPartnerAccountsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
-      Sidewalk: Schema_optionalKey(
+      Sidewalk: optionalKey(
         optionalRestJsonMember(
           Schema_Array(SidewalkAccountInfoWithFingerprint),
         ),
@@ -3904,7 +3561,7 @@ export type ListPartnerAccountsResponseContent =
   typeof ListPartnerAccountsResponseContent.Type;
 
 export const GetPositionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceIdentifier: Schema_String.check(schemaPattern_3),
     ResourceType: PositionResourceType,
   }),
@@ -3923,29 +3580,24 @@ export type GetResourcePositionRequest = typeof GetResourcePositionRequest.Type;
 
 export const ListPositionConfigurationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ResourceType: Schema_optionalKey(
-        optionalRestJsonMember(PositionResourceType),
-      ),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      ResourceType: optionalKey(optionalRestJsonMember(PositionResourceType)),
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ default: 0 }).check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(250).annotate({
+            isLessThanOrEqualTo(250).annotate({
               expected: "a value less than or equal to 250",
             }),
           ),
         ),
       ),
-      NextToken: Schema_optionalKey(
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
     }),
@@ -3955,7 +3607,7 @@ export type ListPositionConfigurationsRequest =
   typeof ListPositionConfigurationsRequest.Type;
 
 export const UpdatePositionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceIdentifier: Schema_String.check(schemaPattern_3),
     ResourceType: PositionResourceType,
     Position: Schema_Array(
@@ -3968,10 +3620,10 @@ export type UpdatePositionRequest = typeof UpdatePositionRequest.Type;
 
 export const UpdateResourcePositionRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ResourceIdentifier: Schema_String.check(schemaPattern_3),
       ResourceType: PositionResourceType,
-      GeoJsonPayload: Schema_optionalKey(
+      GeoJsonPayload: optionalKey(
         Schema_Uint8Array.annotate({ expected: "Uint8Array" }),
       ),
     }),
@@ -3981,28 +3633,23 @@ export type UpdateResourcePositionRequest =
   typeof UpdateResourcePositionRequest.Type;
 
 export const GetPositionResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Position: Schema_optionalKey(
+  Struct({
+    Position: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
         ),
       ),
     ),
-    Accuracy: Schema_optionalKey(optionalRestJsonMember(Accuracy)),
-    SolverType: Schema_optionalKey(optionalRestJsonMember(PositionSolverType)),
-    SolverProvider: Schema_optionalKey(
-      optionalRestJsonMember(PositionSolverProvider),
-    ),
-    SolverVersion: Schema_optionalKey(
+    Accuracy: optionalKey(optionalRestJsonMember(Accuracy)),
+    SolverType: optionalKey(optionalRestJsonMember(PositionSolverType)),
+    SolverProvider: optionalKey(optionalRestJsonMember(PositionSolverProvider)),
+    SolverVersion: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(50),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(50)),
       ),
     ),
-    Timestamp: Schema_optionalKey(
+    Timestamp: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_4)),
     ),
   }),
@@ -4012,13 +3659,10 @@ export type GetPositionResponseContent = typeof GetPositionResponseContent.Type;
 
 export const GetResourceEventConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Identifier: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
+    Struct({
+      Identifier: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       IdentifierType: IdentifierType,
-      PartnerType: Schema_optionalKey(
+      PartnerType: optionalKey(
         optionalRestJsonMember(EventNotificationPartnerType),
       ),
     }),
@@ -4028,8 +3672,8 @@ export type GetResourceEventConfigurationRequest =
   typeof GetResourceEventConfigurationRequest.Type;
 
 export const GetServiceEndpointRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ServiceType: Schema_optionalKey(
+  Struct({
+    ServiceType: optionalKey(
       optionalRestJsonMember(WirelessGatewayServiceType),
     ),
   }),
@@ -4039,24 +3683,18 @@ export type GetServiceEndpointRequest = typeof GetServiceEndpointRequest.Type;
 
 export const GetServiceEndpointResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ServiceType: Schema_optionalKey(
+    Struct({
+      ServiceType: optionalKey(
         optionalRestJsonMember(WirelessGatewayServiceType),
       ),
-      ServiceEndpoint: Schema_optionalKey(
+      ServiceEndpoint: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
         ),
       ),
-      ServerTrust: Schema_optionalKey(
+      ServerTrust: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(4096)),
         ),
       ),
     }),
@@ -4067,25 +3705,19 @@ export type GetServiceEndpointResponseContent =
 
 export const GetServiceProfileResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      Name: Schema_optionalKey(
+    Struct({
+      Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      Name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      Id: Schema_optionalKey(
+      Id: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      LoRaWAN: Schema_optionalKey(
+      LoRaWAN: optionalKey(
         optionalRestJsonMember(LoRaWANGetServiceProfileInfo),
       ),
     }),
@@ -4095,11 +3727,8 @@ export type GetServiceProfileResponseContent =
   typeof GetServiceProfileResponseContent.Type;
 
 export const GetWirelessDeviceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Identifier: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(256),
-    ),
+  Struct({
+    Identifier: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
     IdentifierType: WirelessDeviceIdType,
   }),
 );
@@ -4107,11 +3736,8 @@ export const GetWirelessDeviceRequest = /* @__PURE__ */ initializeSchema(() =>
 export type GetWirelessDeviceRequest = typeof GetWirelessDeviceRequest.Type;
 
 export const GetWirelessGatewayRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Identifier: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(256),
-    ),
+  Struct({
+    Identifier: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
     IdentifierType: WirelessGatewayIdType,
   }),
 );
@@ -4120,21 +3746,16 @@ export type GetWirelessGatewayRequest = typeof GetWirelessGatewayRequest.Type;
 
 export const GetWirelessGatewayStatisticsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      WirelessGatewayId: Schema_optionalKey(
+    Struct({
+      WirelessGatewayId: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      LastUplinkReceivedAt: Schema_optionalKey(
+      LastUplinkReceivedAt: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_4)),
       ),
-      ConnectionStatus: Schema_optionalKey(
-        optionalRestJsonMember(ConnectionStatus),
-      ),
+      ConnectionStatus: optionalKey(optionalRestJsonMember(ConnectionStatus)),
     }),
   );
 
@@ -4142,31 +3763,26 @@ export type GetWirelessGatewayStatisticsResponseContent =
   typeof GetWirelessGatewayStatisticsResponseContent.Type;
 
 export const ListDeviceProfilesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NextToken: Schema_optionalKey(
+  Struct({
+    NextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(4096),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
       ),
     ),
-    MaxResults: Schema_optionalKey(
+    MaxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 0 }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(250).annotate({
+          isLessThanOrEqualTo(250).annotate({
             expected: "a value less than or equal to 250",
           }),
         ),
       ),
     ),
-    DeviceProfileType: Schema_optionalKey(
-      optionalRestJsonMember(DeviceProfileType),
-    ),
+    DeviceProfileType: optionalKey(optionalRestJsonMember(DeviceProfileType)),
   }),
 );
 
@@ -4174,16 +3790,13 @@ export type ListDeviceProfilesRequest = typeof ListDeviceProfilesRequest.Type;
 
 export const ListDeviceProfilesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
-      DeviceProfileList: Schema_optionalKey(
+      DeviceProfileList: optionalKey(
         optionalRestJsonMember(Schema_Array(DeviceProfile)),
       ),
     }),
@@ -4194,33 +3807,27 @@ export type ListDeviceProfilesResponseContent =
 
 export const ListDevicesForWirelessDeviceImportTaskRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Id: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
-      MaxResults: Schema_optionalKey(
+    Struct({
+      Id: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ default: 0 }).check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(250).annotate({
+            isLessThanOrEqualTo(250).annotate({
               expected: "a value less than or equal to 250",
             }),
           ),
         ),
       ),
-      NextToken: Schema_optionalKey(
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
-      Status: Schema_optionalKey(optionalRestJsonMember(OnboardStatus)),
+      Status: optionalKey(optionalRestJsonMember(OnboardStatus)),
     }),
   );
 
@@ -4228,20 +3835,15 @@ export type ListDevicesForWirelessDeviceImportTaskRequest =
   typeof ListDevicesForWirelessDeviceImportTaskRequest.Type;
 
 export const ImportedSidewalkDevice = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SidewalkManufacturingSn: Schema_optionalKey(
+  Struct({
+    SidewalkManufacturingSn: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(64),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(64)),
       ),
     ),
-    OnboardingStatus: Schema_optionalKey(optionalRestJsonMember(OnboardStatus)),
-    OnboardingStatusReason: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String),
-    ),
-    LastUpdateTime: Schema_optionalKey(
+    OnboardingStatus: optionalKey(optionalRestJsonMember(OnboardStatus)),
+    OnboardingStatusReason: optionalKey(optionalRestJsonMember(Schema_String)),
+    LastUpdateTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
   }).annotate({ identifier: "ImportedSidewalkDevice" }),
@@ -4251,27 +3853,24 @@ export type ImportedSidewalkDevice = typeof ImportedSidewalkDevice.Type;
 
 export const ListEventConfigurationsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ResourceType: EventNotificationResourceType,
-      MaxResults: Schema_optionalKey(
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ default: 0 }).check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(250).annotate({
+            isLessThanOrEqualTo(250).annotate({
               expected: "a value less than or equal to 250",
             }),
           ),
         ),
       ),
-      NextToken: Schema_optionalKey(
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
     }),
@@ -4282,16 +3881,13 @@ export type ListEventConfigurationsRequest =
 
 export const ListFuotaTasksResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
-      FuotaTaskList: Schema_optionalKey(
+      FuotaTaskList: optionalKey(
         optionalRestJsonMember(Schema_Array(FuotaTask)),
       ),
     }),
@@ -4302,16 +3898,13 @@ export type ListFuotaTasksResponseContent =
 
 export const ListMulticastGroupsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
-      MulticastGroupList: Schema_optionalKey(
+      MulticastGroupList: optionalKey(
         optionalRestJsonMember(Schema_Array(MulticastGroup)),
       ),
     }),
@@ -4322,16 +3915,13 @@ export type ListMulticastGroupsResponseContent =
 
 export const ListMulticastGroupsByFuotaTaskResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
-      MulticastGroupList: Schema_optionalKey(
+      MulticastGroupList: optionalKey(
         optionalRestJsonMember(Schema_Array(MulticastGroupByFuotaTask)),
       ),
     }),
@@ -4342,16 +3932,13 @@ export type ListMulticastGroupsByFuotaTaskResponseContent =
 
 export const ListNetworkAnalyzerConfigurationsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
-      NetworkAnalyzerConfigurationList: Schema_optionalKey(
+      NetworkAnalyzerConfigurationList: optionalKey(
         optionalRestJsonMember(Schema_Array(NetworkAnalyzerConfigurations)),
       ),
     }),
@@ -4362,16 +3949,13 @@ export type ListNetworkAnalyzerConfigurationsResponseContent =
 
 export const ListServiceProfilesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
-      ServiceProfileList: Schema_optionalKey(
+      ServiceProfileList: optionalKey(
         optionalRestJsonMember(Schema_Array(ServiceProfile)),
       ),
     }),
@@ -4382,29 +3966,26 @@ export type ListServiceProfilesResponseContent =
 
 export const ListWirelessGatewayTaskDefinitionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      MaxResults: Schema_optionalKey(
+    Struct({
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ default: 0 }).check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(250).annotate({
+            isLessThanOrEqualTo(250).annotate({
               expected: "a value less than or equal to 250",
             }),
           ),
         ),
       ),
-      NextToken: Schema_optionalKey(
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
-      TaskDefinitionType: Schema_optionalKey(
+      TaskDefinitionType: optionalKey(
         optionalRestJsonMember(WirelessGatewayTaskDefinitionType),
       ),
     }),
@@ -4414,12 +3995,9 @@ export type ListWirelessGatewayTaskDefinitionsRequest =
   typeof ListWirelessGatewayTaskDefinitionsRequest.Type;
 
 export const StartFuotaTaskRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Id: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(256),
-    ),
-    LoRaWAN: Schema_optionalKey(optionalRestJsonMember(LoRaWANStartFuotaTask)),
+  Struct({
+    Id: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+    LoRaWAN: optionalKey(optionalRestJsonMember(LoRaWANStartFuotaTask)),
   }),
 );
 
@@ -4427,11 +4005,11 @@ export type StartFuotaTaskRequest = typeof StartFuotaTaskRequest.Type;
 
 export const UpdatePartnerAccountRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Sidewalk: SidewalkUpdateAccount,
       PartnerAccountId: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
+        isMinCodePoints(0),
+        isMaxCodePoints(256),
       ),
       PartnerType: PartnerType,
     }),
@@ -4442,11 +4020,8 @@ export type UpdatePartnerAccountRequest =
 
 export const UpdateWirelessDeviceImportTaskRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Id: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
+    Struct({
+      Id: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       Sidewalk: SidewalkUpdateImportInfo,
     }),
   );
@@ -4455,21 +4030,21 @@ export type UpdateWirelessDeviceImportTaskRequest =
   typeof UpdateWirelessDeviceImportTaskRequest.Type;
 
 export const LoRaWANFuotaTask = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    RfRegion: Schema_optionalKey(optionalRestJsonMember(SupportedRfRegion)),
+  Struct({
+    RfRegion: optionalKey(optionalRestJsonMember(SupportedRfRegion)),
   }).annotate({ identifier: "LoRaWANFuotaTask" }),
 );
 
 export type LoRaWANFuotaTask = typeof LoRaWANFuotaTask.Type;
 
 export const LoRaWANMulticast = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    RfRegion: Schema_optionalKey(optionalRestJsonMember(SupportedRfRegion)),
-    DlClass: Schema_optionalKey(optionalRestJsonMember(DlClass)),
-    ParticipatingGateways: Schema_optionalKey(
+  Struct({
+    RfRegion: optionalKey(optionalRestJsonMember(SupportedRfRegion)),
+    DlClass: optionalKey(optionalRestJsonMember(DlClass)),
+    ParticipatingGateways: optionalKey(
       optionalRestJsonMember(ParticipatingGatewaysMulticast),
     ),
-    DefaultSessionParameters: Schema_optionalKey(
+    DefaultSessionParameters: optionalKey(
       optionalRestJsonMember(DefaultSessionParametersMulticast),
     ),
   }).annotate({ identifier: "LoRaWANMulticast" }),
@@ -4478,19 +4053,19 @@ export const LoRaWANMulticast = /* @__PURE__ */ initializeSchema(() =>
 export type LoRaWANMulticast = typeof LoRaWANMulticast.Type;
 
 export const LoRaWANMulticastGet = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    RfRegion: Schema_optionalKey(optionalRestJsonMember(SupportedRfRegion)),
-    DlClass: Schema_optionalKey(optionalRestJsonMember(DlClass)),
-    NumberOfDevicesRequested: Schema_optionalKey(
+  Struct({
+    RfRegion: optionalKey(optionalRestJsonMember(SupportedRfRegion)),
+    DlClass: optionalKey(optionalRestJsonMember(DlClass)),
+    NumberOfDevicesRequested: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    NumberOfDevicesInGroup: Schema_optionalKey(
+    NumberOfDevicesInGroup: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    ParticipatingGateways: Schema_optionalKey(
+    ParticipatingGateways: optionalKey(
       optionalRestJsonMember(ParticipatingGatewaysMulticast),
     ),
-    DefaultSessionParameters: Schema_optionalKey(
+    DefaultSessionParameters: optionalKey(
       optionalRestJsonMember(DefaultSessionParametersMulticast),
     ),
   }).annotate({ identifier: "LoRaWANMulticastGet" }),
@@ -4499,14 +4074,12 @@ export const LoRaWANMulticastGet = /* @__PURE__ */ initializeSchema(() =>
 export type LoRaWANMulticastGet = typeof LoRaWANMulticastGet.Type;
 
 export const TraceContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    WirelessDeviceFrameInfo: Schema_optionalKey(
+  Struct({
+    WirelessDeviceFrameInfo: optionalKey(
       optionalRestJsonMember(WirelessDeviceFrameInfo),
     ),
-    LogLevel: Schema_optionalKey(optionalRestJsonMember(LogLevel)),
-    MulticastFrameInfo: Schema_optionalKey(
-      optionalRestJsonMember(MulticastFrameInfo),
-    ),
+    LogLevel: optionalKey(optionalRestJsonMember(LogLevel)),
+    MulticastFrameInfo: optionalKey(optionalRestJsonMember(MulticastFrameInfo)),
   }).annotate({ identifier: "TraceContent" }),
 );
 
@@ -4514,24 +4087,16 @@ export type TraceContent = typeof TraceContent.Type;
 
 export const SidewalkCreateWirelessDevice = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      DeviceProfileId: Schema_optionalKey(
+    Struct({
+      DeviceProfileId: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      Positioning: Schema_optionalKey(
-        optionalRestJsonMember(SidewalkPositioning),
-      ),
-      SidewalkManufacturingSn: Schema_optionalKey(
+      Positioning: optionalKey(optionalRestJsonMember(SidewalkPositioning)),
+      SidewalkManufacturingSn: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(64),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(64)),
         ),
       ),
     }).annotate({ identifier: "SidewalkCreateWirelessDevice" }),
@@ -4541,28 +4106,20 @@ export type SidewalkCreateWirelessDevice =
   typeof SidewalkCreateWirelessDevice.Type;
 
 export const SidewalkGetStartImportInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DeviceCreationFileList: Schema_optionalKey(
+  Struct({
+    DeviceCreationFileList: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(1024),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
         ),
       ),
     ),
-    Role: Schema_optionalKey(
+    Role: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
       ),
     ),
-    Positioning: Schema_optionalKey(
-      optionalRestJsonMember(SidewalkPositioning),
-    ),
+    Positioning: optionalKey(optionalRestJsonMember(SidewalkPositioning)),
   }).annotate({ identifier: "SidewalkGetStartImportInfo" }),
 );
 
@@ -4570,10 +4127,8 @@ export type SidewalkGetStartImportInfo = typeof SidewalkGetStartImportInfo.Type;
 
 export const SidewalkListDevicesForImportInfo =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Positioning: Schema_optionalKey(
-        optionalRestJsonMember(SidewalkPositioning),
-      ),
+    Struct({
+      Positioning: optionalKey(optionalRestJsonMember(SidewalkPositioning)),
     }).annotate({ identifier: "SidewalkListDevicesForImportInfo" }),
   );
 
@@ -4582,18 +4137,13 @@ export type SidewalkListDevicesForImportInfo =
 
 export const SidewalkSingleStartImportInfo = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      SidewalkManufacturingSn: Schema_optionalKey(
+    Struct({
+      SidewalkManufacturingSn: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(64),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(64)),
         ),
       ),
-      Positioning: Schema_optionalKey(
-        optionalRestJsonMember(SidewalkPositioning),
-      ),
+      Positioning: optionalKey(optionalRestJsonMember(SidewalkPositioning)),
     }).annotate({ identifier: "SidewalkSingleStartImportInfo" }),
 );
 
@@ -4601,26 +4151,18 @@ export type SidewalkSingleStartImportInfo =
   typeof SidewalkSingleStartImportInfo.Type;
 
 export const SidewalkStartImportInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DeviceCreationFile: Schema_optionalKey(
+  Struct({
+    DeviceCreationFile: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(1024),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
       ),
     ),
-    Role: Schema_optionalKey(
+    Role: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
       ),
     ),
-    Positioning: Schema_optionalKey(
-      optionalRestJsonMember(SidewalkPositioning),
-    ),
+    Positioning: optionalKey(optionalRestJsonMember(SidewalkPositioning)),
   }).annotate({ identifier: "SidewalkStartImportInfo" }),
 );
 
@@ -4628,10 +4170,8 @@ export type SidewalkStartImportInfo = typeof SidewalkStartImportInfo.Type;
 
 export const SidewalkUpdateWirelessDevice = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Positioning: Schema_optionalKey(
-        optionalRestJsonMember(SidewalkPositioning),
-      ),
+    Struct({
+      Positioning: optionalKey(optionalRestJsonMember(SidewalkPositioning)),
     }).annotate({ identifier: "SidewalkUpdateWirelessDevice" }),
 );
 
@@ -4639,60 +4179,57 @@ export type SidewalkUpdateWirelessDevice =
   typeof SidewalkUpdateWirelessDevice.Type;
 
 export const LoRaWANGateway = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    GatewayEui: Schema_optionalKey(
+  Struct({
+    GatewayEui: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_8)),
     ),
-    RfRegion: Schema_optionalKey(
+    RfRegion: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(64),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(64)),
       ),
     ),
-    JoinEuiFilters: Schema_optionalKey(
+    JoinEuiFilters: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Array(Schema_String.check(schemaPattern_5)).check(
-            Schema_isMinLength(2),
-            Schema_isMaxLength(2),
+            isMinLength(2),
+            isMaxLength(2),
           ),
-        ).check(Schema_isMinLength(0), Schema_isMaxLength(3)),
+        ).check(isMinLength(0), isMaxLength(3)),
       ),
     ),
-    NetIdFilters: Schema_optionalKey(
+    NetIdFilters: optionalKey(
       optionalRestJsonMember(
         Schema_Array(Schema_String.check(schemaPattern_6)).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(10),
+          isMinLength(0),
+          isMaxLength(10),
         ),
       ),
     ),
-    SubBands: Schema_optionalKey(
+    SubBands: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(8).annotate({
+            isLessThanOrEqualTo(8).annotate({
               expected: "a value less than or equal to 8",
             }),
           ),
-        ).check(Schema_isMinLength(0), Schema_isMaxLength(8)),
+        ).check(isMinLength(0), isMaxLength(8)),
       ),
     ),
-    Beaconing: Schema_optionalKey(optionalRestJsonMember(Beaconing)),
-    MaxEirp: Schema_optionalKey(
+    Beaconing: optionalKey(optionalRestJsonMember(Beaconing)),
+    MaxEirp: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "float" }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(30).annotate({
+          isLessThanOrEqualTo(30).annotate({
             expected: "a value less than or equal to 30",
           }),
         ),
@@ -4704,20 +4241,18 @@ export const LoRaWANGateway = /* @__PURE__ */ initializeSchema(() =>
 export type LoRaWANGateway = typeof LoRaWANGateway.Type;
 
 export const SidewalkGetDeviceProfile = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ApplicationServerPublicKey: Schema_optionalKey(
+  Struct({
+    ApplicationServerPublicKey: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(4096),
+          isMinLength(1),
+          isMaxCodePoints(4096),
           schemaPattern_7,
         ),
       ),
     ),
-    QualificationStatus: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Boolean),
-    ),
-    DakCertificateMetadata: Schema_optionalKey(
+    QualificationStatus: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    DakCertificateMetadata: optionalKey(
       optionalRestJsonMember(Schema_Array(DakCertificateMetadata)),
     ),
   }).annotate({ identifier: "SidewalkGetDeviceProfile" }),
@@ -4726,8 +4261,8 @@ export const SidewalkGetDeviceProfile = /* @__PURE__ */ initializeSchema(() =>
 export type SidewalkGetDeviceProfile = typeof SidewalkGetDeviceProfile.Type;
 
 export const SummaryMetricConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Status: Schema_optionalKey(
+  Struct({
+    Status: optionalKey(
       optionalRestJsonMember(SummaryMetricConfigurationStatus),
     ),
   }).annotate({ identifier: "SummaryMetricConfiguration" }),
@@ -4736,29 +4271,26 @@ export const SummaryMetricConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type SummaryMetricConfiguration = typeof SummaryMetricConfiguration.Type;
 
 export const GnssMultiFrame = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Captures: Schema_Array(GnssCapture).check(
-      Schema_isMinLength(2),
-      Schema_isMaxLength(32),
-    ),
-    CaptureTimeAccuracy: Schema_optionalKey(
+  Struct({
+    Captures: Schema_Array(GnssCapture).check(isMinLength(2), isMaxLength(32)),
+    CaptureTimeAccuracy: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
       ),
     ),
-    AssistPosition: Schema_optionalKey(
+    AssistPosition: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
-        ).check(Schema_isMinLength(2), Schema_isMaxLength(2)),
+        ).check(isMinLength(2), isMaxLength(2)),
       ),
     ),
-    AssistAltitude: Schema_optionalKey(
+    AssistAltitude: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "float" }).check(Schema_isFinite()),
       ),
     ),
-    Use2DSolver: Schema_optionalKey(
+    Use2DSolver: optionalKey(
       optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
   }).annotate({ identifier: "GnssMultiFrame" }),
@@ -4767,8 +4299,8 @@ export const GnssMultiFrame = /* @__PURE__ */ initializeSchema(() =>
 export type GnssMultiFrame = typeof GnssMultiFrame.Type;
 
 export const AdvancedConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    WiFiCellular: Schema_optionalKey(optionalRestJsonMember(WiFiCellular)),
+  Struct({
+    WiFiCellular: optionalKey(optionalRestJsonMember(WiFiCellular)),
   }).annotate({ identifier: "AdvancedConfiguration" }),
 );
 
@@ -4776,8 +4308,8 @@ export type AdvancedConfiguration = typeof AdvancedConfiguration.Type;
 
 export const SidewalkResourceTypeEventConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      WirelessDeviceEventTopic: Schema_optionalKey(
+    Struct({
+      WirelessDeviceEventTopic: optionalKey(
         optionalRestJsonMember(EventNotificationTopicStatus),
       ),
     }).annotate({ identifier: "SidewalkResourceTypeEventConfiguration" }),
@@ -4788,8 +4320,8 @@ export type SidewalkResourceTypeEventConfiguration =
 
 export const LoRaWANJoinResourceTypeEventConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      WirelessDeviceEventTopic: Schema_optionalKey(
+    Struct({
+      WirelessDeviceEventTopic: optionalKey(
         optionalRestJsonMember(EventNotificationTopicStatus),
       ),
     }).annotate({ identifier: "LoRaWANJoinResourceTypeEventConfiguration" }),
@@ -4800,8 +4332,8 @@ export type LoRaWANJoinResourceTypeEventConfiguration =
 
 export const LoRaWANConnectionStatusResourceTypeEventConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      WirelessGatewayEventTopic: Schema_optionalKey(
+    Struct({
+      WirelessGatewayEventTopic: optionalKey(
         optionalRestJsonMember(EventNotificationTopicStatus),
       ),
     }).annotate({
@@ -4814,8 +4346,8 @@ export type LoRaWANConnectionStatusResourceTypeEventConfiguration =
 
 export const SidewalkEventNotificationConfigurations =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AmazonIdEventTopic: Schema_optionalKey(
+    Struct({
+      AmazonIdEventTopic: optionalKey(
         optionalRestJsonMember(EventNotificationTopicStatus),
       ),
     }).annotate({ identifier: "SidewalkEventNotificationConfigurations" }),
@@ -4826,8 +4358,8 @@ export type SidewalkEventNotificationConfigurations =
 
 export const LoRaWANJoinEventNotificationConfigurations =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DevEuiEventTopic: Schema_optionalKey(
+    Struct({
+      DevEuiEventTopic: optionalKey(
         optionalRestJsonMember(EventNotificationTopicStatus),
       ),
     }).annotate({ identifier: "LoRaWANJoinEventNotificationConfigurations" }),
@@ -4838,8 +4370,8 @@ export type LoRaWANJoinEventNotificationConfigurations =
 
 export const LoRaWANConnectionStatusEventNotificationConfigurations =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      GatewayEuiEventTopic: Schema_optionalKey(
+    Struct({
+      GatewayEuiEventTopic: optionalKey(
         optionalRestJsonMember(EventNotificationTopicStatus),
       ),
     }).annotate({
@@ -4851,26 +4383,26 @@ export type LoRaWANConnectionStatusEventNotificationConfigurations =
   typeof LoRaWANConnectionStatusEventNotificationConfigurations.Type;
 
 export const LoRaWANDeviceMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DevEui: Schema_optionalKey(
+  Struct({
+    DevEui: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_5)),
     ),
-    FPort: Schema_optionalKey(
+    FPort: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    DataRate: Schema_optionalKey(
+    DataRate: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    Frequency: Schema_optionalKey(
+    Frequency: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    Timestamp: Schema_optionalKey(
+    Timestamp: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_4)),
     ),
-    Gateways: Schema_optionalKey(
+    Gateways: optionalKey(
       optionalRestJsonMember(Schema_Array(LoRaWANGatewayMetadata)),
     ),
-    PublicGateways: Schema_optionalKey(
+    PublicGateways: optionalKey(
       optionalRestJsonMember(Schema_Array(LoRaWANPublicGatewayMetadata)),
     ),
   }).annotate({ identifier: "LoRaWANDeviceMetadata" }),
@@ -4879,13 +4411,13 @@ export const LoRaWANDeviceMetadata = /* @__PURE__ */ initializeSchema(() =>
 export type LoRaWANDeviceMetadata = typeof LoRaWANDeviceMetadata.Type;
 
 export const SidewalkDeviceMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Rssi: Schema_optionalKey(
+  Struct({
+    Rssi: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    BatteryLevel: Schema_optionalKey(optionalRestJsonMember(BatteryLevel)),
-    Event: Schema_optionalKey(optionalRestJsonMember(Event)),
-    DeviceState: Schema_optionalKey(optionalRestJsonMember(DeviceState)),
+    BatteryLevel: optionalKey(optionalRestJsonMember(BatteryLevel)),
+    Event: optionalKey(optionalRestJsonMember(Event)),
+    DeviceState: optionalKey(optionalRestJsonMember(DeviceState)),
   }).annotate({ identifier: "SidewalkDeviceMetadata" }),
 );
 
@@ -4893,8 +4425,8 @@ export type SidewalkDeviceMetadata = typeof SidewalkDeviceMetadata.Type;
 
 export const LoRaWANGatewayCurrentVersion = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      CurrentVersion: Schema_optionalKey(
+    Struct({
+      CurrentVersion: optionalKey(
         optionalRestJsonMember(LoRaWANGatewayVersion),
       ),
     }).annotate({ identifier: "LoRaWANGatewayCurrentVersion" }),
@@ -4905,34 +4437,29 @@ export type LoRaWANGatewayCurrentVersion =
 
 export const LoRaWANUpdateGatewayTaskCreate = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      UpdateSignature: Schema_optionalKey(
+    Struct({
+      UpdateSignature: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(4096)),
         ),
       ),
-      SigKeyCrc: Schema_optionalKey(
+      SigKeyCrc: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(4294967295).annotate({
+            isLessThanOrEqualTo(4294967295).annotate({
               expected: "a value less than or equal to 4294967295",
             }),
           ),
         ),
       ),
-      CurrentVersion: Schema_optionalKey(
+      CurrentVersion: optionalKey(
         optionalRestJsonMember(LoRaWANGatewayVersion),
       ),
-      UpdateVersion: Schema_optionalKey(
-        optionalRestJsonMember(LoRaWANGatewayVersion),
-      ),
+      UpdateVersion: optionalKey(optionalRestJsonMember(LoRaWANGatewayVersion)),
     }).annotate({ identifier: "LoRaWANUpdateGatewayTaskCreate" }),
 );
 
@@ -4941,13 +4468,11 @@ export type LoRaWANUpdateGatewayTaskCreate =
 
 export const LoRaWANUpdateGatewayTaskEntry = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      CurrentVersion: Schema_optionalKey(
+    Struct({
+      CurrentVersion: optionalKey(
         optionalRestJsonMember(LoRaWANGatewayVersion),
       ),
-      UpdateVersion: Schema_optionalKey(
-        optionalRestJsonMember(LoRaWANGatewayVersion),
-      ),
+      UpdateVersion: optionalKey(optionalRestJsonMember(LoRaWANGatewayVersion)),
     }).annotate({ identifier: "LoRaWANUpdateGatewayTaskEntry" }),
 );
 
@@ -4955,29 +4480,27 @@ export type LoRaWANUpdateGatewayTaskEntry =
   typeof LoRaWANUpdateGatewayTaskEntry.Type;
 
 export const MulticastWirelessMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    LoRaWAN: Schema_optionalKey(
-      optionalRestJsonMember(LoRaWANMulticastMetadata),
-    ),
+  Struct({
+    LoRaWAN: optionalKey(optionalRestJsonMember(LoRaWANMulticastMetadata)),
   }).annotate({ identifier: "MulticastWirelessMetadata" }),
 );
 
 export type MulticastWirelessMetadata = typeof MulticastWirelessMetadata.Type;
 
 export const AbpV1_1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DevAddr: Schema_optionalKey(
+  Struct({
+    DevAddr: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_11)),
     ),
-    SessionKeys: Schema_optionalKey(optionalRestJsonMember(SessionKeysAbpV1_1)),
-    FCntStart: Schema_optionalKey(
+    SessionKeys: optionalKey(optionalRestJsonMember(SessionKeysAbpV1_1)),
+    FCntStart: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
@@ -4989,21 +4512,19 @@ export const AbpV1_1 = /* @__PURE__ */ initializeSchema(() =>
 export type AbpV1_1 = typeof AbpV1_1.Type;
 
 export const AbpV1_0_x = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DevAddr: Schema_optionalKey(
+  Struct({
+    DevAddr: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_11)),
     ),
-    SessionKeys: Schema_optionalKey(
-      optionalRestJsonMember(SessionKeysAbpV1_0_x),
-    ),
-    FCntStart: Schema_optionalKey(
+    SessionKeys: optionalKey(optionalRestJsonMember(SessionKeysAbpV1_0_x)),
+    FCntStart: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
@@ -5016,7 +4537,7 @@ export type AbpV1_0_x = typeof AbpV1_0_x.Type;
 
 export const WirelessGatewayEventLogOption = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Event: WirelessGatewayEvent,
       LogLevel: LogLevel,
     }).annotate({ identifier: "WirelessGatewayEventLogOption" }),
@@ -5027,7 +4548,7 @@ export type WirelessGatewayEventLogOption =
 
 export const WirelessDeviceEventLogOption = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Event: WirelessDeviceEvent,
       LogLevel: LogLevel,
     }).annotate({ identifier: "WirelessDeviceEventLogOption" }),
@@ -5037,7 +4558,7 @@ export type WirelessDeviceEventLogOption =
   typeof WirelessDeviceEventLogOption.Type;
 
 export const FuotaTaskEventLogOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Event: FuotaTaskEvent,
     LogLevel: LogLevel,
   }).annotate({ identifier: "FuotaTaskEventLogOption" }),
@@ -5046,14 +4567,11 @@ export const FuotaTaskEventLogOption = /* @__PURE__ */ initializeSchema(() =>
 export type FuotaTaskEventLogOption = typeof FuotaTaskEventLogOption.Type;
 
 export const Dimension = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(optionalRestJsonMember(DimensionName)),
-    value: Schema_optionalKey(
+  Struct({
+    name: optionalKey(optionalRestJsonMember(DimensionName)),
+    value: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
   }).annotate({ identifier: "Dimension" }),
@@ -5062,22 +4580,18 @@ export const Dimension = /* @__PURE__ */ initializeSchema(() =>
 export type Dimension = typeof Dimension.Type;
 
 export const SemtechGnssDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Provider: Schema_optionalKey(
-      optionalRestJsonMember(PositionSolverProvider),
-    ),
-    Type: Schema_optionalKey(optionalRestJsonMember(PositionSolverType)),
-    Status: Schema_optionalKey(
-      optionalRestJsonMember(PositionConfigurationStatus),
-    ),
-    Fec: Schema_optionalKey(optionalRestJsonMember(PositionConfigurationFec)),
+  Struct({
+    Provider: optionalKey(optionalRestJsonMember(PositionSolverProvider)),
+    Type: optionalKey(optionalRestJsonMember(PositionSolverType)),
+    Status: optionalKey(optionalRestJsonMember(PositionConfigurationStatus)),
+    Fec: optionalKey(optionalRestJsonMember(PositionConfigurationFec)),
   }).annotate({ identifier: "SemtechGnssDetail" }),
 );
 
 export type SemtechGnssDetail = typeof SemtechGnssDetail.Type;
 
 export const SemtechGnssConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Status: PositionConfigurationStatus,
     Fec: PositionConfigurationFec,
   }).annotate({ identifier: "SemtechGnssConfiguration" }),
@@ -5086,33 +4600,33 @@ export const SemtechGnssConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type SemtechGnssConfiguration = typeof SemtechGnssConfiguration.Type;
 
 export const WcdmaObj = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Mcc: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(200).annotate({
+      isGreaterThanOrEqualTo(200).annotate({
         expected: "a value greater than or equal to 200",
       }),
-      Schema_isLessThanOrEqualTo(999).annotate({
+      isLessThanOrEqualTo(999).annotate({
         expected: "a value less than or equal to 999",
       }),
     ),
     Mnc: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(999).annotate({
+      isLessThanOrEqualTo(999).annotate({
         expected: "a value less than or equal to 999",
       }),
     ),
-    Lac: Schema_optionalKey(
+    Lac: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
@@ -5120,46 +4634,43 @@ export const WcdmaObj = /* @__PURE__ */ initializeSchema(() =>
     ),
     UtranCid: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(268435455).annotate({
+      isLessThanOrEqualTo(268435455).annotate({
         expected: "a value less than or equal to 268435455",
       }),
     ),
-    WcdmaLocalId: Schema_optionalKey(optionalRestJsonMember(WcdmaLocalId)),
-    Rscp: Schema_optionalKey(
+    WcdmaLocalId: optionalKey(optionalRestJsonMember(WcdmaLocalId)),
+    Rscp: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-120).annotate({
+          isGreaterThanOrEqualTo(-120).annotate({
             expected: "a value greater than or equal to -120",
           }),
-          Schema_isLessThanOrEqualTo(-25).annotate({
+          isLessThanOrEqualTo(-25).annotate({
             expected: "a value less than or equal to -25",
           }),
         ),
       ),
     ),
-    PathLoss: Schema_optionalKey(
+    PathLoss: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(46).annotate({
+          isGreaterThanOrEqualTo(46).annotate({
             expected: "a value greater than or equal to 46",
           }),
-          Schema_isLessThanOrEqualTo(158).annotate({
+          isLessThanOrEqualTo(158).annotate({
             expected: "a value less than or equal to 158",
           }),
         ),
       ),
     ),
-    WcdmaNmr: Schema_optionalKey(
+    WcdmaNmr: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(WcdmaNmrObj).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(32),
-        ),
+        Schema_Array(WcdmaNmrObj).check(isMinLength(1), isMaxLength(32)),
       ),
     ),
   }).annotate({ identifier: "WcdmaObj" }),
@@ -5168,33 +4679,33 @@ export const WcdmaObj = /* @__PURE__ */ initializeSchema(() =>
 export type WcdmaObj = typeof WcdmaObj.Type;
 
 export const TdscdmaObj = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Mcc: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(200).annotate({
+      isGreaterThanOrEqualTo(200).annotate({
         expected: "a value greater than or equal to 200",
       }),
-      Schema_isLessThanOrEqualTo(999).annotate({
+      isLessThanOrEqualTo(999).annotate({
         expected: "a value less than or equal to 999",
       }),
     ),
     Mnc: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(999).annotate({
+      isLessThanOrEqualTo(999).annotate({
         expected: "a value less than or equal to 999",
       }),
     ),
-    Lac: Schema_optionalKey(
+    Lac: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
@@ -5202,59 +4713,56 @@ export const TdscdmaObj = /* @__PURE__ */ initializeSchema(() =>
     ),
     UtranCid: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(268435455).annotate({
+      isLessThanOrEqualTo(268435455).annotate({
         expected: "a value less than or equal to 268435455",
       }),
     ),
-    TdscdmaLocalId: Schema_optionalKey(optionalRestJsonMember(TdscdmaLocalId)),
-    TdscdmaTimingAdvance: Schema_optionalKey(
+    TdscdmaLocalId: optionalKey(optionalRestJsonMember(TdscdmaLocalId)),
+    TdscdmaTimingAdvance: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(1530).annotate({
+          isLessThanOrEqualTo(1530).annotate({
             expected: "a value less than or equal to 1530",
           }),
         ),
       ),
     ),
-    Rscp: Schema_optionalKey(
+    Rscp: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-120).annotate({
+          isGreaterThanOrEqualTo(-120).annotate({
             expected: "a value greater than or equal to -120",
           }),
-          Schema_isLessThanOrEqualTo(-25).annotate({
+          isLessThanOrEqualTo(-25).annotate({
             expected: "a value less than or equal to -25",
           }),
         ),
       ),
     ),
-    PathLoss: Schema_optionalKey(
+    PathLoss: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(46).annotate({
+          isGreaterThanOrEqualTo(46).annotate({
             expected: "a value greater than or equal to 46",
           }),
-          Schema_isLessThanOrEqualTo(158).annotate({
+          isLessThanOrEqualTo(158).annotate({
             expected: "a value less than or equal to 158",
           }),
         ),
       ),
     ),
-    TdscdmaNmr: Schema_optionalKey(
+    TdscdmaNmr: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(TdscdmaNmrObj).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(32),
-        ),
+        Schema_Array(TdscdmaNmrObj).check(isMinLength(1), isMaxLength(32)),
       ),
     ),
   }).annotate({ identifier: "TdscdmaObj" }),
@@ -5263,96 +4771,93 @@ export const TdscdmaObj = /* @__PURE__ */ initializeSchema(() =>
 export type TdscdmaObj = typeof TdscdmaObj.Type;
 
 export const LteObj = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Mcc: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(200).annotate({
+      isGreaterThanOrEqualTo(200).annotate({
         expected: "a value greater than or equal to 200",
       }),
-      Schema_isLessThanOrEqualTo(999).annotate({
+      isLessThanOrEqualTo(999).annotate({
         expected: "a value less than or equal to 999",
       }),
     ),
     Mnc: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(999).annotate({
+      isLessThanOrEqualTo(999).annotate({
         expected: "a value less than or equal to 999",
       }),
     ),
     EutranCid: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(268435455).annotate({
+      isLessThanOrEqualTo(268435455).annotate({
         expected: "a value less than or equal to 268435455",
       }),
     ),
-    Tac: Schema_optionalKey(
+    Tac: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
     ),
-    LteLocalId: Schema_optionalKey(optionalRestJsonMember(LteLocalId)),
-    LteTimingAdvance: Schema_optionalKey(
+    LteLocalId: optionalKey(optionalRestJsonMember(LteLocalId)),
+    LteTimingAdvance: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(1282).annotate({
+          isLessThanOrEqualTo(1282).annotate({
             expected: "a value less than or equal to 1282",
           }),
         ),
       ),
     ),
-    Rsrp: Schema_optionalKey(
+    Rsrp: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-140).annotate({
+          isGreaterThanOrEqualTo(-140).annotate({
             expected: "a value greater than or equal to -140",
           }),
-          Schema_isLessThanOrEqualTo(-44).annotate({
+          isLessThanOrEqualTo(-44).annotate({
             expected: "a value less than or equal to -44",
           }),
         ),
       ),
     ),
-    Rsrq: Schema_optionalKey(
+    Rsrq: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "float" }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-19.5).annotate({
+          isGreaterThanOrEqualTo(-19.5).annotate({
             expected: "a value greater than or equal to -19.5",
           }),
-          Schema_isLessThanOrEqualTo(-3).annotate({
+          isLessThanOrEqualTo(-3).annotate({
             expected: "a value less than or equal to -3",
           }),
         ),
       ),
     ),
-    NrCapable: Schema_optionalKey(
+    NrCapable: optionalKey(
       optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    LteNmr: Schema_optionalKey(
+    LteNmr: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(LteNmrObj).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(32),
-        ),
+        Schema_Array(LteNmrObj).check(isMinLength(1), isMaxLength(32)),
       ),
     ),
   }).annotate({ identifier: "LteObj" }),
@@ -5361,93 +4866,90 @@ export const LteObj = /* @__PURE__ */ initializeSchema(() =>
 export type LteObj = typeof LteObj.Type;
 
 export const CdmaObj = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     SystemId: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(32767).annotate({
+      isLessThanOrEqualTo(32767).annotate({
         expected: "a value less than or equal to 32767",
       }),
     ),
     NetworkId: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(65535).annotate({
+      isLessThanOrEqualTo(65535).annotate({
         expected: "a value less than or equal to 65535",
       }),
     ),
     BaseStationId: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(65535).annotate({
+      isLessThanOrEqualTo(65535).annotate({
         expected: "a value less than or equal to 65535",
       }),
     ),
-    RegistrationZone: Schema_optionalKey(
+    RegistrationZone: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(4095).annotate({
+          isLessThanOrEqualTo(4095).annotate({
             expected: "a value less than or equal to 4095",
           }),
         ),
       ),
     ),
-    CdmaLocalId: Schema_optionalKey(optionalRestJsonMember(CdmaLocalId)),
-    PilotPower: Schema_optionalKey(
+    CdmaLocalId: optionalKey(optionalRestJsonMember(CdmaLocalId)),
+    PilotPower: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-142).annotate({
+          isGreaterThanOrEqualTo(-142).annotate({
             expected: "a value greater than or equal to -142",
           }),
-          Schema_isLessThanOrEqualTo(-49).annotate({
+          isLessThanOrEqualTo(-49).annotate({
             expected: "a value less than or equal to -49",
           }),
         ),
       ),
     ),
-    BaseLat: Schema_optionalKey(
+    BaseLat: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "float" }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-90).annotate({
+          isGreaterThanOrEqualTo(-90).annotate({
             expected: "a value greater than or equal to -90",
           }),
-          Schema_isLessThanOrEqualTo(90).annotate({
+          isLessThanOrEqualTo(90).annotate({
             expected: "a value less than or equal to 90",
           }),
         ),
       ),
     ),
-    BaseLng: Schema_optionalKey(
+    BaseLng: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "float" }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-180).annotate({
+          isGreaterThanOrEqualTo(-180).annotate({
             expected: "a value greater than or equal to -180",
           }),
-          Schema_isLessThanOrEqualTo(180).annotate({
+          isLessThanOrEqualTo(180).annotate({
             expected: "a value less than or equal to 180",
           }),
         ),
       ),
     ),
-    CdmaNmr: Schema_optionalKey(
+    CdmaNmr: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(CdmaNmrObj).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(32),
-        ),
+        Schema_Array(CdmaNmrObj).check(isMinLength(1), isMaxLength(32)),
       ),
     ),
   }).annotate({ identifier: "CdmaObj" }),
@@ -5456,41 +4958,38 @@ export const CdmaObj = /* @__PURE__ */ initializeSchema(() =>
 export type CdmaObj = typeof CdmaObj.Type;
 
 export const CertificateList = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     SigningAlg: SigningAlg,
-    Value: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(2048),
-    ),
+    Value: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
   }).annotate({ identifier: "CertificateList" }),
 );
 
 export type CertificateList = typeof CertificateList.Type;
 
 export const SidewalkSendDataToDevice = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Seq: Schema_optionalKey(
+  Struct({
+    Seq: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(16383).annotate({
+          isLessThanOrEqualTo(16383).annotate({
             expected: "a value less than or equal to 16383",
           }),
         ),
       ),
     ),
-    MessageType: Schema_optionalKey(optionalRestJsonMember(MessageType)),
-    AckModeRetryDurationSecs: Schema_optionalKey(
+    MessageType: optionalKey(optionalRestJsonMember(MessageType)),
+    AckModeRetryDurationSecs: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(604800).annotate({
+          isLessThanOrEqualTo(604800).annotate({
             expected: "a value less than or equal to 604800",
           }),
         ),
@@ -5502,26 +5001,26 @@ export const SidewalkSendDataToDevice = /* @__PURE__ */ initializeSchema(() =>
 export type SidewalkSendDataToDevice = typeof SidewalkSendDataToDevice.Type;
 
 export const ApplicationConfig = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    FPort: Schema_optionalKey(
+  Struct({
+    FPort: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(223).annotate({
+          isLessThanOrEqualTo(223).annotate({
             expected: "a value less than or equal to 223",
           }),
         ),
       ),
     ),
-    Type: Schema_optionalKey(optionalRestJsonMember(ApplicationConfigType)),
-    DestinationName: Schema_optionalKey(
+    Type: optionalKey(optionalRestJsonMember(ApplicationConfigType)),
+    DestinationName: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(128),
+          isMinCodePoints(0),
+          isMaxCodePoints(128),
           schemaPattern,
         ),
       ),
@@ -5532,54 +5031,54 @@ export const ApplicationConfig = /* @__PURE__ */ initializeSchema(() =>
 export type ApplicationConfig = typeof ApplicationConfig.Type;
 
 export const GsmNmrObj = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Bsic: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(63).annotate({
+      isLessThanOrEqualTo(63).annotate({
         expected: "a value less than or equal to 63",
       }),
     ),
     Bcch: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(1023).annotate({
+      isLessThanOrEqualTo(1023).annotate({
         expected: "a value less than or equal to 1023",
       }),
     ),
-    RxLevel: Schema_optionalKey(
+    RxLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-110).annotate({
+          isGreaterThanOrEqualTo(-110).annotate({
             expected: "a value greater than or equal to -110",
           }),
-          Schema_isLessThanOrEqualTo(-25).annotate({
+          isLessThanOrEqualTo(-25).annotate({
             expected: "a value less than or equal to -25",
           }),
         ),
       ),
     ),
-    GlobalIdentity: Schema_optionalKey(optionalRestJsonMember(GlobalIdentity)),
+    GlobalIdentity: optionalKey(optionalRestJsonMember(GlobalIdentity)),
   }).annotate({ identifier: "GsmNmrObj" }),
 );
 
 export type GsmNmrObj = typeof GsmNmrObj.Type;
 
 export const ParticipatingGateways = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     DownlinkMode: DownlinkMode,
     GatewayList: Schema_Array(GatewayListItem),
     TransmissionInterval: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(604800).annotate({
+      isLessThanOrEqualTo(604800).annotate({
         expected: "a value less than or equal to 604800",
       }),
     ),
@@ -5590,16 +5089,13 @@ export type ParticipatingGateways = typeof ParticipatingGateways.Type;
 
 export const ListDestinationsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
-      DestinationList: Schema_optionalKey(
+      DestinationList: optionalKey(
         optionalRestJsonMember(Schema_Array(Destinations)),
       ),
     }),
@@ -5609,94 +5105,82 @@ export type ListDestinationsResponseContent =
   typeof ListDestinationsResponseContent.Type;
 
 export const ImportedWirelessDevice = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Sidewalk: Schema_optionalKey(
-      optionalRestJsonMember(ImportedSidewalkDevice),
-    ),
+  Struct({
+    Sidewalk: optionalKey(optionalRestJsonMember(ImportedSidewalkDevice)),
   }).annotate({ identifier: "ImportedWirelessDevice" }),
 );
 
 export type ImportedWirelessDevice = typeof ImportedWirelessDevice.Type;
 
 export const CreateFuotaTaskRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(
+  Struct({
+    Name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    Description: Schema_optionalKey(
+    Description: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
       ),
     ),
-    ClientRequestToken: Schema_optionalKey(
+    ClientRequestToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
-          schemaPattern,
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(64), schemaPattern),
       ),
     ),
-    LoRaWAN: Schema_optionalKey(optionalRestJsonMember(LoRaWANFuotaTask)),
+    LoRaWAN: optionalKey(optionalRestJsonMember(LoRaWANFuotaTask)),
     FirmwareUpdateImage: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
+      isMinLength(1),
+      isMaxCodePoints(4096),
     ),
     FirmwareUpdateRole: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
     ),
-    Tags: Schema_optionalKey(
+    Tags: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(Tag).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
+        Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
       ),
     ),
-    RedundancyPercent: Schema_optionalKey(
+    RedundancyPercent: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    FragmentSizeBytes: Schema_optionalKey(
+    FragmentSizeBytes: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
     ),
-    FragmentIntervalMS: Schema_optionalKey(
+    FragmentIntervalMS: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
     ),
-    Descriptor: Schema_optionalKey(
+    Descriptor: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(332),
+          isMinCodePoints(0),
+          isMaxCodePoints(332),
           schemaPattern_2,
         ),
       ),
@@ -5707,82 +5191,67 @@ export const CreateFuotaTaskRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateFuotaTaskRequest = typeof CreateFuotaTaskRequest.Type;
 
 export const UpdateFuotaTaskRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Id: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(256),
-    ),
-    Name: Schema_optionalKey(
+  Struct({
+    Id: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+    Name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    Description: Schema_optionalKey(
+    Description: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
       ),
     ),
-    LoRaWAN: Schema_optionalKey(optionalRestJsonMember(LoRaWANFuotaTask)),
-    FirmwareUpdateImage: Schema_optionalKey(
+    LoRaWAN: optionalKey(optionalRestJsonMember(LoRaWANFuotaTask)),
+    FirmwareUpdateImage: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(4096),
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(4096)),
       ),
     ),
-    FirmwareUpdateRole: Schema_optionalKey(
+    FirmwareUpdateRole: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
       ),
     ),
-    RedundancyPercent: Schema_optionalKey(
+    RedundancyPercent: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    FragmentSizeBytes: Schema_optionalKey(
+    FragmentSizeBytes: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
     ),
-    FragmentIntervalMS: Schema_optionalKey(
+    FragmentIntervalMS: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
     ),
-    Descriptor: Schema_optionalKey(
+    Descriptor: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(332),
+          isMinCodePoints(0),
+          isMaxCodePoints(332),
           schemaPattern_2,
         ),
       ),
@@ -5794,39 +5263,30 @@ export type UpdateFuotaTaskRequest = typeof UpdateFuotaTaskRequest.Type;
 
 export const CreateMulticastGroupRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Name: Schema_optionalKey(
+    Struct({
+      Name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      Description: Schema_optionalKey(
+      Description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
         ),
       ),
-      ClientRequestToken: Schema_optionalKey(
+      ClientRequestToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern,
           ),
         ),
       ),
       LoRaWAN: LoRaWANMulticast,
-      Tags: Schema_optionalKey(
+      Tags: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Tag).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(200),
-          ),
+          Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
         ),
       ),
     }),
@@ -5837,28 +5297,19 @@ export type CreateMulticastGroupRequest =
 
 export const UpdateMulticastGroupRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Id: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
-      Name: Schema_optionalKey(
+    Struct({
+      Id: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+      Name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      Description: Schema_optionalKey(
+      Description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
         ),
       ),
-      LoRaWAN: Schema_optionalKey(optionalRestJsonMember(LoRaWANMulticast)),
+      LoRaWAN: optionalKey(optionalRestJsonMember(LoRaWANMulticast)),
     }),
 );
 
@@ -5867,49 +5318,34 @@ export type UpdateMulticastGroupRequest =
 
 export const GetMulticastGroupResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Arn: Schema_optionalKey(
+    Struct({
+      Arn: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(128),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(128)),
         ),
       ),
-      Id: Schema_optionalKey(
+      Id: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      Name: Schema_optionalKey(
+      Name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      Description: Schema_optionalKey(
+      Description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
         ),
       ),
-      Status: Schema_optionalKey(
+      Status: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      LoRaWAN: Schema_optionalKey(optionalRestJsonMember(LoRaWANMulticastGet)),
-      CreatedAt: Schema_optionalKey(
+      LoRaWAN: optionalKey(optionalRestJsonMember(LoRaWANMulticastGet)),
+      CreatedAt: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
@@ -5922,66 +5358,51 @@ export type GetMulticastGroupResponseContent =
 
 export const CreateNetworkAnalyzerConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Name: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1024),
+        isMinLength(1),
+        isMaxCodePoints(1024),
         schemaPattern,
       ),
-      TraceContent: Schema_optionalKey(optionalRestJsonMember(TraceContent)),
-      WirelessDevices: Schema_optionalKey(
+      TraceContent: optionalKey(optionalRestJsonMember(TraceContent)),
+      WirelessDevices: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
-          ).check(Schema_isMinLength(0), Schema_isMaxLength(250)),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+          ).check(isMinLength(0), isMaxLength(250)),
         ),
       ),
-      WirelessGateways: Schema_optionalKey(
+      WirelessGateways: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
           ),
         ),
       ),
-      Description: Schema_optionalKey(
+      Description: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
+        ),
+      ),
+      Tags: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
+        ),
+      ),
+      ClientRequestToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
-          ),
-        ),
-      ),
-      Tags: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_Array(Tag).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(200),
-          ),
-        ),
-      ),
-      ClientRequestToken: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern,
           ),
         ),
       ),
-      MulticastGroups: Schema_optionalKey(
+      MulticastGroups: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
-          ).check(Schema_isMinLength(0), Schema_isMaxLength(10)),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+          ).check(isMinLength(0), isMaxLength(10)),
         ),
       ),
     }),
@@ -5992,61 +5413,46 @@ export type CreateNetworkAnalyzerConfigurationRequest =
 
 export const GetNetworkAnalyzerConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      TraceContent: Schema_optionalKey(optionalRestJsonMember(TraceContent)),
-      WirelessDevices: Schema_optionalKey(
+    Struct({
+      TraceContent: optionalKey(optionalRestJsonMember(TraceContent)),
+      WirelessDevices: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
-          ).check(Schema_isMinLength(0), Schema_isMaxLength(250)),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+          ).check(isMinLength(0), isMaxLength(250)),
         ),
       ),
-      WirelessGateways: Schema_optionalKey(
+      WirelessGateways: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
           ),
         ),
       ),
-      Description: Schema_optionalKey(
+      Description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
         ),
       ),
-      Arn: Schema_optionalKey(
+      Arn: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(1124),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1124)),
         ),
       ),
-      Name: Schema_optionalKey(
+      Name: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(1024),
+            isMinLength(1),
+            isMaxCodePoints(1024),
             schemaPattern,
           ),
         ),
       ),
-      MulticastGroups: Schema_optionalKey(
+      MulticastGroups: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
-          ).check(Schema_isMinLength(0), Schema_isMaxLength(10)),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+          ).check(isMinLength(0), isMaxLength(10)),
         ),
       ),
     }),
@@ -6057,79 +5463,58 @@ export type GetNetworkAnalyzerConfigurationResponseContent =
 
 export const UpdateNetworkAnalyzerConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ConfigurationName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(1024),
+        isMinLength(1),
+        isMaxCodePoints(1024),
         schemaPattern,
       ),
-      TraceContent: Schema_optionalKey(optionalRestJsonMember(TraceContent)),
-      WirelessDevicesToAdd: Schema_optionalKey(
+      TraceContent: optionalKey(optionalRestJsonMember(TraceContent)),
+      WirelessDevicesToAdd: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
-          ).check(Schema_isMinLength(0), Schema_isMaxLength(250)),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+          ).check(isMinLength(0), isMaxLength(250)),
         ),
       ),
-      WirelessDevicesToRemove: Schema_optionalKey(
+      WirelessDevicesToRemove: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
-          ).check(Schema_isMinLength(0), Schema_isMaxLength(250)),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+          ).check(isMinLength(0), isMaxLength(250)),
         ),
       ),
-      WirelessGatewaysToAdd: Schema_optionalKey(
+      WirelessGatewaysToAdd: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
           ),
         ),
       ),
-      WirelessGatewaysToRemove: Schema_optionalKey(
+      WirelessGatewaysToRemove: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
           ),
         ),
       ),
-      Description: Schema_optionalKey(
+      Description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
         ),
       ),
-      MulticastGroupsToAdd: Schema_optionalKey(
+      MulticastGroupsToAdd: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
-          ).check(Schema_isMinLength(0), Schema_isMaxLength(10)),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+          ).check(isMinLength(0), isMaxLength(10)),
         ),
       ),
-      MulticastGroupsToRemove: Schema_optionalKey(
+      MulticastGroupsToRemove: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
-          ).check(Schema_isMinLength(0), Schema_isMaxLength(10)),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+          ).check(isMinLength(0), isMaxLength(10)),
         ),
       ),
     }),
@@ -6140,53 +5525,43 @@ export type UpdateNetworkAnalyzerConfigurationRequest =
 
 export const GetWirelessDeviceImportTaskResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Id: Schema_optionalKey(
+    Struct({
+      Id: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      Arn: Schema_optionalKey(
+      Arn: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(128),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(128)),
         ),
       ),
-      DestinationName: Schema_optionalKey(
+      DestinationName: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(128),
+            isMinCodePoints(0),
+            isMaxCodePoints(128),
             schemaPattern,
           ),
         ),
       ),
-      Positioning: Schema_optionalKey(
-        optionalRestJsonMember(PositioningConfigStatus),
-      ),
-      Sidewalk: Schema_optionalKey(
-        optionalRestJsonMember(SidewalkGetStartImportInfo),
-      ),
-      CreationTime: Schema_optionalKey(
+      Positioning: optionalKey(optionalRestJsonMember(PositioningConfigStatus)),
+      Sidewalk: optionalKey(optionalRestJsonMember(SidewalkGetStartImportInfo)),
+      CreationTime: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      Status: Schema_optionalKey(optionalRestJsonMember(ImportTaskStatus)),
-      StatusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      InitializedImportedDeviceCount: Schema_optionalKey(
+      Status: optionalKey(optionalRestJsonMember(ImportTaskStatus)),
+      StatusReason: optionalKey(optionalRestJsonMember(Schema_String)),
+      InitializedImportedDeviceCount: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      PendingImportedDeviceCount: Schema_optionalKey(
+      PendingImportedDeviceCount: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      OnboardedImportedDeviceCount: Schema_optionalKey(
+      OnboardedImportedDeviceCount: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
-      FailedImportedDeviceCount: Schema_optionalKey(
+      FailedImportedDeviceCount: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }),
@@ -6196,53 +5571,43 @@ export type GetWirelessDeviceImportTaskResponseContent =
   typeof GetWirelessDeviceImportTaskResponseContent.Type;
 
 export const WirelessDeviceImportTask = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Id: Schema_optionalKey(
+  Struct({
+    Id: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    Arn: Schema_optionalKey(
+    Arn: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(128),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(128)),
       ),
     ),
-    DestinationName: Schema_optionalKey(
+    DestinationName: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(128),
+          isMinCodePoints(0),
+          isMaxCodePoints(128),
           schemaPattern,
         ),
       ),
     ),
-    Positioning: Schema_optionalKey(
-      optionalRestJsonMember(PositioningConfigStatus),
-    ),
-    Sidewalk: Schema_optionalKey(
-      optionalRestJsonMember(SidewalkGetStartImportInfo),
-    ),
-    CreationTime: Schema_optionalKey(
+    Positioning: optionalKey(optionalRestJsonMember(PositioningConfigStatus)),
+    Sidewalk: optionalKey(optionalRestJsonMember(SidewalkGetStartImportInfo)),
+    CreationTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    Status: Schema_optionalKey(optionalRestJsonMember(ImportTaskStatus)),
-    StatusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    InitializedImportedDeviceCount: Schema_optionalKey(
+    Status: optionalKey(optionalRestJsonMember(ImportTaskStatus)),
+    StatusReason: optionalKey(optionalRestJsonMember(Schema_String)),
+    InitializedImportedDeviceCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    PendingImportedDeviceCount: Schema_optionalKey(
+    PendingImportedDeviceCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    OnboardedImportedDeviceCount: Schema_optionalKey(
+    OnboardedImportedDeviceCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    FailedImportedDeviceCount: Schema_optionalKey(
+    FailedImportedDeviceCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "WirelessDeviceImportTask" }),
@@ -6252,33 +5617,28 @@ export type WirelessDeviceImportTask = typeof WirelessDeviceImportTask.Type;
 
 export const StartSingleWirelessDeviceImportTaskRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       DestinationName: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(128),
+        isMinCodePoints(0),
+        isMaxCodePoints(128),
         schemaPattern,
       ),
-      ClientRequestToken: Schema_optionalKey(
+      ClientRequestToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern,
           ),
         ),
       ),
-      DeviceName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      Tags: Schema_optionalKey(
+      DeviceName: optionalKey(optionalRestJsonMember(Schema_String)),
+      Tags: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Tag).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(200),
-          ),
+          Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
         ),
       ),
-      Positioning: Schema_optionalKey(
-        optionalRestJsonMember(PositioningConfigStatus),
-      ),
+      Positioning: optionalKey(optionalRestJsonMember(PositioningConfigStatus)),
       Sidewalk: SidewalkSingleStartImportInfo,
     }),
   );
@@ -6288,32 +5648,27 @@ export type StartSingleWirelessDeviceImportTaskRequest =
 
 export const StartWirelessDeviceImportTaskRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       DestinationName: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(128),
+        isMinCodePoints(0),
+        isMaxCodePoints(128),
         schemaPattern,
       ),
-      ClientRequestToken: Schema_optionalKey(
+      ClientRequestToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern,
           ),
         ),
       ),
-      Tags: Schema_optionalKey(
+      Tags: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Tag).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(200),
-          ),
+          Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
         ),
       ),
-      Positioning: Schema_optionalKey(
-        optionalRestJsonMember(PositioningConfigStatus),
-      ),
+      Positioning: optionalKey(optionalRestJsonMember(PositioningConfigStatus)),
       Sidewalk: SidewalkStartImportInfo,
     }),
   );
@@ -6323,37 +5678,28 @@ export type StartWirelessDeviceImportTaskRequest =
 
 export const CreateWirelessGatewayRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Name: Schema_optionalKey(
+    Struct({
+      Name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      Description: Schema_optionalKey(
+      Description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
         ),
       ),
       LoRaWAN: LoRaWANGateway,
-      Tags: Schema_optionalKey(
+      Tags: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Tag).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(200),
-          ),
+          Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
         ),
       ),
-      ClientRequestToken: Schema_optionalKey(
+      ClientRequestToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern,
           ),
         ),
@@ -6366,35 +5712,26 @@ export type CreateWirelessGatewayRequest =
 
 export const GetWirelessGatewayResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Name: Schema_optionalKey(
+    Struct({
+      Name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      Id: Schema_optionalKey(
+      Id: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      Description: Schema_optionalKey(
+      Description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
         ),
       ),
-      LoRaWAN: Schema_optionalKey(optionalRestJsonMember(LoRaWANGateway)),
-      Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      ThingName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      ThingArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      LoRaWAN: optionalKey(optionalRestJsonMember(LoRaWANGateway)),
+      Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      ThingName: optionalKey(optionalRestJsonMember(Schema_String)),
+      ThingArn: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -6402,34 +5739,25 @@ export type GetWirelessGatewayResponseContent =
   typeof GetWirelessGatewayResponseContent.Type;
 
 export const WirelessGatewayStatistics = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Id: Schema_optionalKey(
+  Struct({
+    Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    Id: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    Name: Schema_optionalKey(
+    Name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    Description: Schema_optionalKey(
+    Description: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
       ),
     ),
-    LoRaWAN: Schema_optionalKey(optionalRestJsonMember(LoRaWANGateway)),
-    LastUplinkReceivedAt: Schema_optionalKey(
+    LoRaWAN: optionalKey(optionalRestJsonMember(LoRaWANGateway)),
+    LastUplinkReceivedAt: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_4)),
     ),
   }).annotate({ identifier: "WirelessGatewayStatistics" }),
@@ -6439,28 +5767,20 @@ export type WirelessGatewayStatistics = typeof WirelessGatewayStatistics.Type;
 
 export const GetDeviceProfileResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      Name: Schema_optionalKey(
+    Struct({
+      Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      Name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      Id: Schema_optionalKey(
+      Id: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      LoRaWAN: Schema_optionalKey(optionalRestJsonMember(LoRaWANDeviceProfile)),
-      Sidewalk: Schema_optionalKey(
-        optionalRestJsonMember(SidewalkGetDeviceProfile),
-      ),
+      LoRaWAN: optionalKey(optionalRestJsonMember(LoRaWANDeviceProfile)),
+      Sidewalk: optionalKey(optionalRestJsonMember(SidewalkGetDeviceProfile)),
     }),
 );
 
@@ -6469,8 +5789,8 @@ export type GetDeviceProfileResponseContent =
 
 export const GetMetricConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SummaryMetric: Schema_optionalKey(
+    Struct({
+      SummaryMetric: optionalKey(
         optionalRestJsonMember(SummaryMetricConfiguration),
       ),
     }),
@@ -6487,8 +5807,8 @@ export type UpdateMetricConfigurationRequest =
 
 export const DeviceRegistrationStateResourceTypeEventConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Sidewalk: Schema_optionalKey(
+    Struct({
+      Sidewalk: optionalKey(
         optionalRestJsonMember(SidewalkResourceTypeEventConfiguration),
       ),
     }).annotate({
@@ -6501,8 +5821,8 @@ export type DeviceRegistrationStateResourceTypeEventConfiguration =
 
 export const ProximityResourceTypeEventConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Sidewalk: Schema_optionalKey(
+    Struct({
+      Sidewalk: optionalKey(
         optionalRestJsonMember(SidewalkResourceTypeEventConfiguration),
       ),
     }).annotate({ identifier: "ProximityResourceTypeEventConfiguration" }),
@@ -6513,8 +5833,8 @@ export type ProximityResourceTypeEventConfiguration =
 
 export const MessageDeliveryStatusResourceTypeEventConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Sidewalk: Schema_optionalKey(
+    Struct({
+      Sidewalk: optionalKey(
         optionalRestJsonMember(SidewalkResourceTypeEventConfiguration),
       ),
     }).annotate({
@@ -6527,8 +5847,8 @@ export type MessageDeliveryStatusResourceTypeEventConfiguration =
 
 export const JoinResourceTypeEventConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LoRaWAN: Schema_optionalKey(
+    Struct({
+      LoRaWAN: optionalKey(
         optionalRestJsonMember(LoRaWANJoinResourceTypeEventConfiguration),
       ),
     }).annotate({ identifier: "JoinResourceTypeEventConfiguration" }),
@@ -6539,8 +5859,8 @@ export type JoinResourceTypeEventConfiguration =
 
 export const ConnectionStatusResourceTypeEventConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LoRaWAN: Schema_optionalKey(
+    Struct({
+      LoRaWAN: optionalKey(
         optionalRestJsonMember(
           LoRaWANConnectionStatusResourceTypeEventConfiguration,
         ),
@@ -6555,11 +5875,11 @@ export type ConnectionStatusResourceTypeEventConfiguration =
 
 export const DeviceRegistrationStateEventConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Sidewalk: Schema_optionalKey(
+    Struct({
+      Sidewalk: optionalKey(
         optionalRestJsonMember(SidewalkEventNotificationConfigurations),
       ),
-      WirelessDeviceIdEventTopic: Schema_optionalKey(
+      WirelessDeviceIdEventTopic: optionalKey(
         optionalRestJsonMember(EventNotificationTopicStatus),
       ),
     }).annotate({ identifier: "DeviceRegistrationStateEventConfiguration" }),
@@ -6570,11 +5890,11 @@ export type DeviceRegistrationStateEventConfiguration =
 
 export const ProximityEventConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Sidewalk: Schema_optionalKey(
+    Struct({
+      Sidewalk: optionalKey(
         optionalRestJsonMember(SidewalkEventNotificationConfigurations),
       ),
-      WirelessDeviceIdEventTopic: Schema_optionalKey(
+      WirelessDeviceIdEventTopic: optionalKey(
         optionalRestJsonMember(EventNotificationTopicStatus),
       ),
     }).annotate({ identifier: "ProximityEventConfiguration" }),
@@ -6585,11 +5905,11 @@ export type ProximityEventConfiguration =
 
 export const MessageDeliveryStatusEventConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Sidewalk: Schema_optionalKey(
+    Struct({
+      Sidewalk: optionalKey(
         optionalRestJsonMember(SidewalkEventNotificationConfigurations),
       ),
-      WirelessDeviceIdEventTopic: Schema_optionalKey(
+      WirelessDeviceIdEventTopic: optionalKey(
         optionalRestJsonMember(EventNotificationTopicStatus),
       ),
     }).annotate({ identifier: "MessageDeliveryStatusEventConfiguration" }),
@@ -6599,11 +5919,11 @@ export type MessageDeliveryStatusEventConfiguration =
   typeof MessageDeliveryStatusEventConfiguration.Type;
 
 export const JoinEventConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    LoRaWAN: Schema_optionalKey(
+  Struct({
+    LoRaWAN: optionalKey(
       optionalRestJsonMember(LoRaWANJoinEventNotificationConfigurations),
     ),
-    WirelessDeviceIdEventTopic: Schema_optionalKey(
+    WirelessDeviceIdEventTopic: optionalKey(
       optionalRestJsonMember(EventNotificationTopicStatus),
     ),
   }).annotate({ identifier: "JoinEventConfiguration" }),
@@ -6613,13 +5933,13 @@ export type JoinEventConfiguration = typeof JoinEventConfiguration.Type;
 
 export const ConnectionStatusEventConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LoRaWAN: Schema_optionalKey(
+    Struct({
+      LoRaWAN: optionalKey(
         optionalRestJsonMember(
           LoRaWANConnectionStatusEventNotificationConfigurations,
         ),
       ),
-      WirelessGatewayIdEventTopic: Schema_optionalKey(
+      WirelessGatewayIdEventTopic: optionalKey(
         optionalRestJsonMember(EventNotificationTopicStatus),
       ),
     }).annotate({ identifier: "ConnectionStatusEventConfiguration" }),
@@ -6630,24 +5950,17 @@ export type ConnectionStatusEventConfiguration =
 
 export const GetWirelessDeviceStatisticsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      WirelessDeviceId: Schema_optionalKey(
+    Struct({
+      WirelessDeviceId: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      LastUplinkReceivedAt: Schema_optionalKey(
+      LastUplinkReceivedAt: optionalKey(
         optionalRestJsonMember(Schema_String.check(schemaPattern_4)),
       ),
-      LoRaWAN: Schema_optionalKey(
-        optionalRestJsonMember(LoRaWANDeviceMetadata),
-      ),
-      Sidewalk: Schema_optionalKey(
-        optionalRestJsonMember(SidewalkDeviceMetadata),
-      ),
+      LoRaWAN: optionalKey(optionalRestJsonMember(LoRaWANDeviceMetadata)),
+      Sidewalk: optionalKey(optionalRestJsonMember(SidewalkDeviceMetadata)),
     }),
   );
 
@@ -6656,8 +5969,8 @@ export type GetWirelessDeviceStatisticsResponseContent =
 
 export const GetWirelessGatewayFirmwareInformationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      LoRaWAN: Schema_optionalKey(
+    Struct({
+      LoRaWAN: optionalKey(
         optionalRestJsonMember(LoRaWANGatewayCurrentVersion),
       ),
     }),
@@ -6668,24 +5981,18 @@ export type GetWirelessGatewayFirmwareInformationResponseContent =
 
 export const UpdateWirelessGatewayTaskCreate = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      UpdateDataSource: Schema_optionalKey(
+    Struct({
+      UpdateDataSource: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(4096)),
         ),
       ),
-      UpdateDataRole: Schema_optionalKey(
+      UpdateDataRole: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(4096)),
         ),
       ),
-      LoRaWAN: Schema_optionalKey(
+      LoRaWAN: optionalKey(
         optionalRestJsonMember(LoRaWANUpdateGatewayTaskCreate),
       ),
     }).annotate({ identifier: "UpdateWirelessGatewayTaskCreate" }),
@@ -6696,20 +6003,20 @@ export type UpdateWirelessGatewayTaskCreate =
 
 export const UpdateWirelessGatewayTaskEntry = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Id: Schema_optionalKey(
+    Struct({
+      Id: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(36),
+            isMinCodePoints(0),
+            isMaxCodePoints(36),
             schemaPattern_3,
           ),
         ),
       ),
-      LoRaWAN: Schema_optionalKey(
+      LoRaWAN: optionalKey(
         optionalRestJsonMember(LoRaWANUpdateGatewayTaskEntry),
       ),
-      Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      Arn: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "UpdateWirelessGatewayTaskEntry" }),
 );
 
@@ -6718,14 +6025,11 @@ export type UpdateWirelessGatewayTaskEntry =
 
 export const SendDataToMulticastGroupRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Id: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
+    Struct({
+      Id: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       PayloadData: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(2048),
+        isMinCodePoints(0),
+        isMaxCodePoints(2048),
         schemaPattern_2,
       ),
       WirelessMetadata: MulticastWirelessMetadata,
@@ -6736,10 +6040,10 @@ export type SendDataToMulticastGroupRequest =
   typeof SendDataToMulticastGroupRequest.Type;
 
 export const WirelessGatewayLogOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Type: WirelessGatewayType,
     LogLevel: LogLevel,
-    Events: Schema_optionalKey(
+    Events: optionalKey(
       optionalRestJsonMember(Schema_Array(WirelessGatewayEventLogOption)),
     ),
   }).annotate({ identifier: "WirelessGatewayLogOption" }),
@@ -6748,10 +6052,10 @@ export const WirelessGatewayLogOption = /* @__PURE__ */ initializeSchema(() =>
 export type WirelessGatewayLogOption = typeof WirelessGatewayLogOption.Type;
 
 export const WirelessDeviceLogOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Type: WirelessDeviceType,
     LogLevel: LogLevel,
-    Events: Schema_optionalKey(
+    Events: optionalKey(
       optionalRestJsonMember(Schema_Array(WirelessDeviceEventLogOption)),
     ),
   }).annotate({ identifier: "WirelessDeviceLogOption" }),
@@ -6760,10 +6064,10 @@ export const WirelessDeviceLogOption = /* @__PURE__ */ initializeSchema(() =>
 export type WirelessDeviceLogOption = typeof WirelessDeviceLogOption.Type;
 
 export const FuotaTaskLogOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Type: FuotaTaskType,
     LogLevel: LogLevel,
-    Events: Schema_optionalKey(
+    Events: optionalKey(
       optionalRestJsonMember(Schema_Array(FuotaTaskEventLogOption)),
     ),
   }).annotate({ identifier: "FuotaTaskLogOption" }),
@@ -6772,28 +6076,21 @@ export const FuotaTaskLogOption = /* @__PURE__ */ initializeSchema(() =>
 export type FuotaTaskLogOption = typeof FuotaTaskLogOption.Type;
 
 export const SummaryMetricQuery = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    QueryId: Schema_optionalKey(
+  Struct({
+    QueryId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    MetricName: Schema_optionalKey(optionalRestJsonMember(MetricName)),
-    Dimensions: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Dimension)),
-    ),
-    AggregationPeriod: Schema_optionalKey(
-      optionalRestJsonMember(AggregationPeriod),
-    ),
-    StartTimestamp: Schema_optionalKey(
+    MetricName: optionalKey(optionalRestJsonMember(MetricName)),
+    Dimensions: optionalKey(optionalRestJsonMember(Schema_Array(Dimension))),
+    AggregationPeriod: optionalKey(optionalRestJsonMember(AggregationPeriod)),
+    StartTimestamp: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    EndTimestamp: Schema_optionalKey(
+    EndTimestamp: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -6804,57 +6101,42 @@ export const SummaryMetricQuery = /* @__PURE__ */ initializeSchema(() =>
 export type SummaryMetricQuery = typeof SummaryMetricQuery.Type;
 
 export const SummaryMetricQueryResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    QueryId: Schema_optionalKey(
+  Struct({
+    QueryId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    QueryStatus: Schema_optionalKey(optionalRestJsonMember(MetricQueryStatus)),
-    Error: Schema_optionalKey(
+    QueryStatus: optionalKey(optionalRestJsonMember(MetricQueryStatus)),
+    Error: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    MetricName: Schema_optionalKey(optionalRestJsonMember(MetricName)),
-    Dimensions: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Dimension)),
-    ),
-    AggregationPeriod: Schema_optionalKey(
-      optionalRestJsonMember(AggregationPeriod),
-    ),
-    StartTimestamp: Schema_optionalKey(
+    MetricName: optionalKey(optionalRestJsonMember(MetricName)),
+    Dimensions: optionalKey(optionalRestJsonMember(Schema_Array(Dimension))),
+    AggregationPeriod: optionalKey(optionalRestJsonMember(AggregationPeriod)),
+    StartTimestamp: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    EndTimestamp: Schema_optionalKey(
+    EndTimestamp: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Timestamps: Schema_optionalKey(
+    Timestamps: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
     ),
-    Values: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(MetricQueryValue)),
-    ),
-    Unit: Schema_optionalKey(
+    Values: optionalKey(optionalRestJsonMember(Schema_Array(MetricQueryValue))),
+    Unit: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
   }).annotate({ identifier: "SummaryMetricQueryResult" }),
@@ -6863,8 +6145,8 @@ export const SummaryMetricQueryResult = /* @__PURE__ */ initializeSchema(() =>
 export type SummaryMetricQueryResult = typeof SummaryMetricQueryResult.Type;
 
 export const PositionSolverDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SemtechGnss: Schema_optionalKey(optionalRestJsonMember(SemtechGnssDetail)),
+  Struct({
+    SemtechGnss: optionalKey(optionalRestJsonMember(SemtechGnssDetail)),
   }).annotate({ identifier: "PositionSolverDetails" }),
 );
 
@@ -6872,8 +6154,8 @@ export type PositionSolverDetails = typeof PositionSolverDetails.Type;
 
 export const PositionSolverConfigurations = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      SemtechGnss: Schema_optionalKey(
+    Struct({
+      SemtechGnss: optionalKey(
         optionalRestJsonMember(SemtechGnssConfiguration),
       ),
     }).annotate({ identifier: "PositionSolverConfigurations" }),
@@ -6883,155 +6165,120 @@ export type PositionSolverConfigurations =
   typeof PositionSolverConfigurations.Type;
 
 export const SidewalkDevice = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AmazonId: Schema_optionalKey(
+  Struct({
+    AmazonId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
       ),
     ),
-    SidewalkId: Schema_optionalKey(
+    SidewalkId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    SidewalkManufacturingSn: Schema_optionalKey(
+    SidewalkManufacturingSn: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(64),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(64)),
       ),
     ),
-    DeviceCertificates: Schema_optionalKey(
+    DeviceCertificates: optionalKey(
       optionalRestJsonMember(Schema_Array(CertificateList)),
     ),
-    PrivateKeys: Schema_optionalKey(
+    PrivateKeys: optionalKey(
       optionalRestJsonMember(Schema_Array(CertificateList)),
     ),
-    DeviceProfileId: Schema_optionalKey(
+    DeviceProfileId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    CertificateId: Schema_optionalKey(
+    CertificateId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    Status: Schema_optionalKey(
-      optionalRestJsonMember(WirelessDeviceSidewalkStatus),
-    ),
-    Positioning: Schema_optionalKey(
-      optionalRestJsonMember(SidewalkPositioning),
-    ),
+    Status: optionalKey(optionalRestJsonMember(WirelessDeviceSidewalkStatus)),
+    Positioning: optionalKey(optionalRestJsonMember(SidewalkPositioning)),
   }).annotate({ identifier: "SidewalkDevice" }),
 );
 
 export type SidewalkDevice = typeof SidewalkDevice.Type;
 
 export const SidewalkListDevice = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AmazonId: Schema_optionalKey(
+  Struct({
+    AmazonId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
       ),
     ),
-    SidewalkId: Schema_optionalKey(
+    SidewalkId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    SidewalkManufacturingSn: Schema_optionalKey(
+    SidewalkManufacturingSn: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(64),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(64)),
       ),
     ),
-    DeviceCertificates: Schema_optionalKey(
+    DeviceCertificates: optionalKey(
       optionalRestJsonMember(Schema_Array(CertificateList)),
     ),
-    DeviceProfileId: Schema_optionalKey(
+    DeviceProfileId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    Status: Schema_optionalKey(
-      optionalRestJsonMember(WirelessDeviceSidewalkStatus),
-    ),
-    Positioning: Schema_optionalKey(
-      optionalRestJsonMember(SidewalkPositioning),
-    ),
+    Status: optionalKey(optionalRestJsonMember(WirelessDeviceSidewalkStatus)),
+    Positioning: optionalKey(optionalRestJsonMember(SidewalkPositioning)),
   }).annotate({ identifier: "SidewalkListDevice" }),
 );
 
 export type SidewalkListDevice = typeof SidewalkListDevice.Type;
 
 export const FPorts = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Fuota: Schema_optionalKey(
+  Struct({
+    Fuota: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(223).annotate({
+          isLessThanOrEqualTo(223).annotate({
             expected: "a value less than or equal to 223",
           }),
         ),
       ),
     ),
-    Multicast: Schema_optionalKey(
+    Multicast: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(223).annotate({
+          isLessThanOrEqualTo(223).annotate({
             expected: "a value less than or equal to 223",
           }),
         ),
       ),
     ),
-    ClockSync: Schema_optionalKey(
+    ClockSync: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(223).annotate({
+          isLessThanOrEqualTo(223).annotate({
             expected: "a value less than or equal to 223",
           }),
         ),
       ),
     ),
-    Positioning: Schema_optionalKey(optionalRestJsonMember(Positioning)),
-    Applications: Schema_optionalKey(
+    Positioning: optionalKey(optionalRestJsonMember(Positioning)),
+    Applications: optionalKey(
       optionalRestJsonMember(Schema_Array(ApplicationConfig)),
     ),
   }).annotate({ identifier: "FPorts" }),
@@ -7040,9 +6287,9 @@ export const FPorts = /* @__PURE__ */ initializeSchema(() =>
 export type FPorts = typeof FPorts.Type;
 
 export const UpdateFPorts = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Positioning: Schema_optionalKey(optionalRestJsonMember(Positioning)),
-    Applications: Schema_optionalKey(
+  Struct({
+    Positioning: optionalKey(optionalRestJsonMember(Positioning)),
+    Applications: optionalKey(
       optionalRestJsonMember(Schema_Array(ApplicationConfig)),
     ),
   }).annotate({ identifier: "UpdateFPorts" }),
@@ -7051,76 +6298,73 @@ export const UpdateFPorts = /* @__PURE__ */ initializeSchema(() =>
 export type UpdateFPorts = typeof UpdateFPorts.Type;
 
 export const GsmObj = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Mcc: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(200).annotate({
+      isGreaterThanOrEqualTo(200).annotate({
         expected: "a value greater than or equal to 200",
       }),
-      Schema_isLessThanOrEqualTo(999).annotate({
+      isLessThanOrEqualTo(999).annotate({
         expected: "a value less than or equal to 999",
       }),
     ),
     Mnc: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(999).annotate({
+      isLessThanOrEqualTo(999).annotate({
         expected: "a value less than or equal to 999",
       }),
     ),
     Lac: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(65535).annotate({
+      isLessThanOrEqualTo(65535).annotate({
         expected: "a value less than or equal to 65535",
       }),
     ),
     GeranCid: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
-      Schema_isLessThanOrEqualTo(65535).annotate({
+      isLessThanOrEqualTo(65535).annotate({
         expected: "a value less than or equal to 65535",
       }),
     ),
-    GsmLocalId: Schema_optionalKey(optionalRestJsonMember(GsmLocalId)),
-    GsmTimingAdvance: Schema_optionalKey(
+    GsmLocalId: optionalKey(optionalRestJsonMember(GsmLocalId)),
+    GsmTimingAdvance: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(63).annotate({
+          isLessThanOrEqualTo(63).annotate({
             expected: "a value less than or equal to 63",
           }),
         ),
       ),
     ),
-    RxLevel: Schema_optionalKey(
+    RxLevel: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(-110).annotate({
+          isGreaterThanOrEqualTo(-110).annotate({
             expected: "a value greater than or equal to -110",
           }),
-          Schema_isLessThanOrEqualTo(-25).annotate({
+          isLessThanOrEqualTo(-25).annotate({
             expected: "a value less than or equal to -25",
           }),
         ),
       ),
     ),
-    GsmNmr: Schema_optionalKey(
+    GsmNmr: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(GsmNmrObj).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(32),
-        ),
+        Schema_Array(GsmNmrObj).check(isMinLength(1), isMaxLength(32)),
       ),
     ),
   }).annotate({ identifier: "GsmObj" }),
@@ -7129,21 +6373,21 @@ export const GsmObj = /* @__PURE__ */ initializeSchema(() =>
 export type GsmObj = typeof GsmObj.Type;
 
 export const LoRaWANSendDataToDevice = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    FPort: Schema_optionalKey(
+  Struct({
+    FPort: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(223).annotate({
+          isLessThanOrEqualTo(223).annotate({
             expected: "a value less than or equal to 223",
           }),
         ),
       ),
     ),
-    ParticipatingGateways: Schema_optionalKey(
+    ParticipatingGateways: optionalKey(
       optionalRestJsonMember(ParticipatingGateways),
     ),
   }).annotate({ identifier: "LoRaWANSendDataToDevice" }),
@@ -7153,31 +6397,26 @@ export type LoRaWANSendDataToDevice = typeof LoRaWANSendDataToDevice.Type;
 
 export const ListDevicesForWirelessDeviceImportTaskResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
-      DestinationName: Schema_optionalKey(
+      DestinationName: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(128),
+            isMinCodePoints(0),
+            isMaxCodePoints(128),
             schemaPattern,
           ),
         ),
       ),
-      Positioning: Schema_optionalKey(
-        optionalRestJsonMember(PositioningConfigStatus),
-      ),
-      Sidewalk: Schema_optionalKey(
+      Positioning: optionalKey(optionalRestJsonMember(PositioningConfigStatus)),
+      Sidewalk: optionalKey(
         optionalRestJsonMember(SidewalkListDevicesForImportInfo),
       ),
-      ImportedWirelessDeviceList: Schema_optionalKey(
+      ImportedWirelessDeviceList: optionalKey(
         optionalRestJsonMember(Schema_Array(ImportedWirelessDevice)),
       ),
     }),
@@ -7188,16 +6427,13 @@ export type ListDevicesForWirelessDeviceImportTaskResponseContent =
 
 export const ListWirelessDeviceImportTasksResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
-      WirelessDeviceImportTaskList: Schema_optionalKey(
+      WirelessDeviceImportTaskList: optionalKey(
         optionalRestJsonMember(Schema_Array(WirelessDeviceImportTask)),
       ),
     }),
@@ -7208,16 +6444,13 @@ export type ListWirelessDeviceImportTasksResponseContent =
 
 export const ListWirelessGatewaysResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
-      WirelessGatewayList: Schema_optionalKey(
+      WirelessGatewayList: optionalKey(
         optionalRestJsonMember(Schema_Array(WirelessGatewayStatistics)),
       ),
     }),
@@ -7228,22 +6461,22 @@ export type ListWirelessGatewaysResponseContent =
 
 export const GetEventConfigurationByResourceTypesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DeviceRegistrationState: Schema_optionalKey(
+    Struct({
+      DeviceRegistrationState: optionalKey(
         optionalRestJsonMember(
           DeviceRegistrationStateResourceTypeEventConfiguration,
         ),
       ),
-      Proximity: Schema_optionalKey(
+      Proximity: optionalKey(
         optionalRestJsonMember(ProximityResourceTypeEventConfiguration),
       ),
-      Join: Schema_optionalKey(
+      Join: optionalKey(
         optionalRestJsonMember(JoinResourceTypeEventConfiguration),
       ),
-      ConnectionStatus: Schema_optionalKey(
+      ConnectionStatus: optionalKey(
         optionalRestJsonMember(ConnectionStatusResourceTypeEventConfiguration),
       ),
-      MessageDeliveryStatus: Schema_optionalKey(
+      MessageDeliveryStatus: optionalKey(
         optionalRestJsonMember(
           MessageDeliveryStatusResourceTypeEventConfiguration,
         ),
@@ -7262,18 +6495,18 @@ export type UpdateEventConfigurationByResourceTypesRequest =
 
 export const GetResourceEventConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DeviceRegistrationState: Schema_optionalKey(
+    Struct({
+      DeviceRegistrationState: optionalKey(
         optionalRestJsonMember(DeviceRegistrationStateEventConfiguration),
       ),
-      Proximity: Schema_optionalKey(
+      Proximity: optionalKey(
         optionalRestJsonMember(ProximityEventConfiguration),
       ),
-      Join: Schema_optionalKey(optionalRestJsonMember(JoinEventConfiguration)),
-      ConnectionStatus: Schema_optionalKey(
+      Join: optionalKey(optionalRestJsonMember(JoinEventConfiguration)),
+      ConnectionStatus: optionalKey(
         optionalRestJsonMember(ConnectionStatusEventConfiguration),
       ),
-      MessageDeliveryStatus: Schema_optionalKey(
+      MessageDeliveryStatus: optionalKey(
         optionalRestJsonMember(MessageDeliveryStatusEventConfiguration),
       ),
     }),
@@ -7284,26 +6517,23 @@ export type GetResourceEventConfigurationResponseContent =
 
 export const UpdateResourceEventConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Identifier: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
+    Struct({
+      Identifier: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       IdentifierType: IdentifierType,
-      PartnerType: Schema_optionalKey(
+      PartnerType: optionalKey(
         optionalRestJsonMember(EventNotificationPartnerType),
       ),
-      DeviceRegistrationState: Schema_optionalKey(
+      DeviceRegistrationState: optionalKey(
         optionalRestJsonMember(DeviceRegistrationStateEventConfiguration),
       ),
-      Proximity: Schema_optionalKey(
+      Proximity: optionalKey(
         optionalRestJsonMember(ProximityEventConfiguration),
       ),
-      Join: Schema_optionalKey(optionalRestJsonMember(JoinEventConfiguration)),
-      ConnectionStatus: Schema_optionalKey(
+      Join: optionalKey(optionalRestJsonMember(JoinEventConfiguration)),
+      ConnectionStatus: optionalKey(
         optionalRestJsonMember(ConnectionStatusEventConfiguration),
       ),
-      MessageDeliveryStatus: Schema_optionalKey(
+      MessageDeliveryStatus: optionalKey(
         optionalRestJsonMember(MessageDeliveryStatusEventConfiguration),
       ),
     }),
@@ -7314,18 +6544,18 @@ export type UpdateResourceEventConfigurationRequest =
 
 export const EventNotificationItemConfigurations =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DeviceRegistrationState: Schema_optionalKey(
+    Struct({
+      DeviceRegistrationState: optionalKey(
         optionalRestJsonMember(DeviceRegistrationStateEventConfiguration),
       ),
-      Proximity: Schema_optionalKey(
+      Proximity: optionalKey(
         optionalRestJsonMember(ProximityEventConfiguration),
       ),
-      Join: Schema_optionalKey(optionalRestJsonMember(JoinEventConfiguration)),
-      ConnectionStatus: Schema_optionalKey(
+      Join: optionalKey(optionalRestJsonMember(JoinEventConfiguration)),
+      ConnectionStatus: optionalKey(
         optionalRestJsonMember(ConnectionStatusEventConfiguration),
       ),
-      MessageDeliveryStatus: Schema_optionalKey(
+      MessageDeliveryStatus: optionalKey(
         optionalRestJsonMember(MessageDeliveryStatusEventConfiguration),
       ),
     }).annotate({ identifier: "EventNotificationItemConfigurations" }),
@@ -7336,34 +6566,28 @@ export type EventNotificationItemConfigurations =
 
 export const CreateWirelessGatewayTaskDefinitionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       AutoCreateTasks: Schema_Boolean.annotate({ default: false }),
-      Name: Schema_optionalKey(
+      Name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
         ),
       ),
-      Update: Schema_optionalKey(
+      Update: optionalKey(
         optionalRestJsonMember(UpdateWirelessGatewayTaskCreate),
       ),
-      ClientRequestToken: Schema_optionalKey(
+      ClientRequestToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern,
           ),
         ),
       ),
-      Tags: Schema_optionalKey(
+      Tags: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Tag).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(200),
-          ),
+          Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
         ),
       ),
     }),
@@ -7374,22 +6598,19 @@ export type CreateWirelessGatewayTaskDefinitionRequest =
 
 export const GetWirelessGatewayTaskDefinitionResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      AutoCreateTasks: Schema_optionalKey(
+    Struct({
+      AutoCreateTasks: optionalKey(
         optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
       ),
-      Name: Schema_optionalKey(
+      Name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
         ),
       ),
-      Update: Schema_optionalKey(
+      Update: optionalKey(
         optionalRestJsonMember(UpdateWirelessGatewayTaskCreate),
       ),
-      Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      Arn: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -7398,16 +6619,13 @@ export type GetWirelessGatewayTaskDefinitionResponseContent =
 
 export const ListWirelessGatewayTaskDefinitionsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
-      TaskDefinitions: Schema_optionalKey(
+      TaskDefinitions: optionalKey(
         optionalRestJsonMember(Schema_Array(UpdateWirelessGatewayTaskEntry)),
       ),
     }),
@@ -7418,15 +6636,15 @@ export type ListWirelessGatewayTaskDefinitionsResponseContent =
 
 export const GetLogLevelsByResourceTypesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DefaultLogLevel: Schema_optionalKey(optionalRestJsonMember(LogLevel)),
-      WirelessGatewayLogOptions: Schema_optionalKey(
+    Struct({
+      DefaultLogLevel: optionalKey(optionalRestJsonMember(LogLevel)),
+      WirelessGatewayLogOptions: optionalKey(
         optionalRestJsonMember(Schema_Array(WirelessGatewayLogOption)),
       ),
-      WirelessDeviceLogOptions: Schema_optionalKey(
+      WirelessDeviceLogOptions: optionalKey(
         optionalRestJsonMember(Schema_Array(WirelessDeviceLogOption)),
       ),
-      FuotaTaskLogOptions: Schema_optionalKey(
+      FuotaTaskLogOptions: optionalKey(
         optionalRestJsonMember(Schema_Array(FuotaTaskLogOption)),
       ),
     }),
@@ -7437,15 +6655,15 @@ export type GetLogLevelsByResourceTypesResponseContent =
 
 export const UpdateLogLevelsByResourceTypesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      DefaultLogLevel: Schema_optionalKey(optionalRestJsonMember(LogLevel)),
-      FuotaTaskLogOptions: Schema_optionalKey(
+    Struct({
+      DefaultLogLevel: optionalKey(optionalRestJsonMember(LogLevel)),
+      FuotaTaskLogOptions: optionalKey(
         optionalRestJsonMember(Schema_Array(FuotaTaskLogOption)),
       ),
-      WirelessDeviceLogOptions: Schema_optionalKey(
+      WirelessDeviceLogOptions: optionalKey(
         optionalRestJsonMember(Schema_Array(WirelessDeviceLogOption)),
       ),
-      WirelessGatewayLogOptions: Schema_optionalKey(
+      WirelessGatewayLogOptions: optionalKey(
         optionalRestJsonMember(Schema_Array(WirelessGatewayLogOption)),
       ),
     }),
@@ -7455,8 +6673,8 @@ export type UpdateLogLevelsByResourceTypesRequest =
   typeof UpdateLogLevelsByResourceTypesRequest.Type;
 
 export const GetMetricsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SummaryMetricQueries: Schema_optionalKey(
+  Struct({
+    SummaryMetricQueries: optionalKey(
       optionalRestJsonMember(Schema_Array(SummaryMetricQuery)),
     ),
   }),
@@ -7465,8 +6683,8 @@ export const GetMetricsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type GetMetricsRequest = typeof GetMetricsRequest.Type;
 
 export const GetMetricsResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SummaryMetricQueryResults: Schema_optionalKey(
+  Struct({
+    SummaryMetricQueryResults: optionalKey(
       optionalRestJsonMember(Schema_Array(SummaryMetricQueryResult)),
     ),
   }),
@@ -7476,15 +6694,13 @@ export type GetMetricsResponseContent = typeof GetMetricsResponseContent.Type;
 
 export const GetPositionConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Solvers: Schema_optionalKey(
-        optionalRestJsonMember(PositionSolverDetails),
-      ),
-      Destination: Schema_optionalKey(
+    Struct({
+      Solvers: optionalKey(optionalRestJsonMember(PositionSolverDetails)),
+      Destination: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(128),
+            isMinCodePoints(0),
+            isMaxCodePoints(128),
             schemaPattern,
           ),
         ),
@@ -7496,19 +6712,17 @@ export type GetPositionConfigurationResponseContent =
   typeof GetPositionConfigurationResponseContent.Type;
 
 export const PositionConfigurationItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ResourceIdentifier: Schema_optionalKey(
+  Struct({
+    ResourceIdentifier: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
-    ResourceType: Schema_optionalKey(
-      optionalRestJsonMember(PositionResourceType),
-    ),
-    Solvers: Schema_optionalKey(optionalRestJsonMember(PositionSolverDetails)),
-    Destination: Schema_optionalKey(
+    ResourceType: optionalKey(optionalRestJsonMember(PositionResourceType)),
+    Solvers: optionalKey(optionalRestJsonMember(PositionSolverDetails)),
+    Destination: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(128),
+          isMinCodePoints(0),
+          isMaxCodePoints(128),
           schemaPattern,
         ),
       ),
@@ -7520,17 +6734,17 @@ export type PositionConfigurationItem = typeof PositionConfigurationItem.Type;
 
 export const PutPositionConfigurationRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ResourceIdentifier: Schema_String.check(schemaPattern_3),
       ResourceType: PositionResourceType,
-      Solvers: Schema_optionalKey(
+      Solvers: optionalKey(
         optionalRestJsonMember(PositionSolverConfigurations),
       ),
-      Destination: Schema_optionalKey(
+      Destination: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(128),
+            isMinCodePoints(0),
+            isMaxCodePoints(128),
             schemaPattern,
           ),
         ),
@@ -7542,168 +6756,128 @@ export type PutPositionConfigurationRequest =
   typeof PutPositionConfigurationRequest.Type;
 
 export const WirelessDeviceStatistics = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Id: Schema_optionalKey(
+  Struct({
+    Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    Id: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    Type: Schema_optionalKey(optionalRestJsonMember(WirelessDeviceType)),
-    Name: Schema_optionalKey(
+    Type: optionalKey(optionalRestJsonMember(WirelessDeviceType)),
+    Name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    DestinationName: Schema_optionalKey(
+    DestinationName: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(128),
+          isMinCodePoints(0),
+          isMaxCodePoints(128),
           schemaPattern,
         ),
       ),
     ),
-    LastUplinkReceivedAt: Schema_optionalKey(
+    LastUplinkReceivedAt: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_4)),
     ),
-    LoRaWAN: Schema_optionalKey(optionalRestJsonMember(LoRaWANListDevice)),
-    Sidewalk: Schema_optionalKey(optionalRestJsonMember(SidewalkListDevice)),
-    FuotaDeviceStatus: Schema_optionalKey(
-      optionalRestJsonMember(FuotaDeviceStatus),
-    ),
-    MulticastDeviceStatus: Schema_optionalKey(
+    LoRaWAN: optionalKey(optionalRestJsonMember(LoRaWANListDevice)),
+    Sidewalk: optionalKey(optionalRestJsonMember(SidewalkListDevice)),
+    FuotaDeviceStatus: optionalKey(optionalRestJsonMember(FuotaDeviceStatus)),
+    MulticastDeviceStatus: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    McGroupId: Schema_optionalKey(
+    McGroupId: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(256).annotate({
+          isLessThanOrEqualTo(256).annotate({
             expected: "a value less than or equal to 256",
           }),
         ),
       ),
     ),
-    Positioning: Schema_optionalKey(
-      optionalRestJsonMember(PositioningConfigStatus),
-    ),
+    Positioning: optionalKey(optionalRestJsonMember(PositioningConfigStatus)),
   }).annotate({ identifier: "WirelessDeviceStatistics" }),
 );
 
 export type WirelessDeviceStatistics = typeof WirelessDeviceStatistics.Type;
 
 export const LoRaWANDevice = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DevEui: Schema_optionalKey(
+  Struct({
+    DevEui: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_5)),
     ),
-    DeviceProfileId: Schema_optionalKey(
+    DeviceProfileId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    ServiceProfileId: Schema_optionalKey(
+    ServiceProfileId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    OtaaV1_1: Schema_optionalKey(optionalRestJsonMember(OtaaV1_1)),
-    OtaaV1_0_x: Schema_optionalKey(optionalRestJsonMember(OtaaV1_0_x)),
-    AbpV1_1: Schema_optionalKey(optionalRestJsonMember(AbpV1_1)),
-    AbpV1_0_x: Schema_optionalKey(optionalRestJsonMember(AbpV1_0_x)),
-    FPorts: Schema_optionalKey(optionalRestJsonMember(FPorts)),
+    OtaaV1_1: optionalKey(optionalRestJsonMember(OtaaV1_1)),
+    OtaaV1_0_x: optionalKey(optionalRestJsonMember(OtaaV1_0_x)),
+    AbpV1_1: optionalKey(optionalRestJsonMember(AbpV1_1)),
+    AbpV1_0_x: optionalKey(optionalRestJsonMember(AbpV1_0_x)),
+    FPorts: optionalKey(optionalRestJsonMember(FPorts)),
   }).annotate({ identifier: "LoRaWANDevice" }),
 );
 
 export type LoRaWANDevice = typeof LoRaWANDevice.Type;
 
 export const LoRaWANUpdateDevice = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DeviceProfileId: Schema_optionalKey(
+  Struct({
+    DeviceProfileId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    ServiceProfileId: Schema_optionalKey(
+    ServiceProfileId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    AbpV1_1: Schema_optionalKey(optionalRestJsonMember(UpdateAbpV1_1)),
-    AbpV1_0_x: Schema_optionalKey(optionalRestJsonMember(UpdateAbpV1_0_x)),
-    FPorts: Schema_optionalKey(optionalRestJsonMember(UpdateFPorts)),
+    AbpV1_1: optionalKey(optionalRestJsonMember(UpdateAbpV1_1)),
+    AbpV1_0_x: optionalKey(optionalRestJsonMember(UpdateAbpV1_0_x)),
+    FPorts: optionalKey(optionalRestJsonMember(UpdateFPorts)),
   }).annotate({ identifier: "LoRaWANUpdateDevice" }),
 );
 
 export type LoRaWANUpdateDevice = typeof LoRaWANUpdateDevice.Type;
 
 export const CellTowers = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Gsm: Schema_optionalKey(
+  Struct({
+    Gsm: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(GsmObj).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(16),
-        ),
+        Schema_Array(GsmObj).check(isMinLength(1), isMaxLength(16)),
       ),
     ),
-    Wcdma: Schema_optionalKey(
+    Wcdma: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(WcdmaObj).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(16),
-        ),
+        Schema_Array(WcdmaObj).check(isMinLength(1), isMaxLength(16)),
       ),
     ),
-    Tdscdma: Schema_optionalKey(
+    Tdscdma: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(TdscdmaObj).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(16),
-        ),
+        Schema_Array(TdscdmaObj).check(isMinLength(1), isMaxLength(16)),
       ),
     ),
-    Lte: Schema_optionalKey(
+    Lte: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(LteObj).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(16),
-        ),
+        Schema_Array(LteObj).check(isMinLength(1), isMaxLength(16)),
       ),
     ),
-    Cdma: Schema_optionalKey(
+    Cdma: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(CdmaObj).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(16),
-        ),
+        Schema_Array(CdmaObj).check(isMinLength(1), isMaxLength(16)),
       ),
     ),
   }).annotate({ identifier: "CellTowers" }),
@@ -7712,60 +6886,51 @@ export const CellTowers = /* @__PURE__ */ initializeSchema(() =>
 export type CellTowers = typeof CellTowers.Type;
 
 export const DownlinkQueueMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MessageId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    TransmitMode: Schema_optionalKey(
+  Struct({
+    MessageId: optionalKey(optionalRestJsonMember(Schema_String)),
+    TransmitMode: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(1).annotate({
+          isLessThanOrEqualTo(1).annotate({
             expected: "a value less than or equal to 1",
           }),
         ),
       ),
     ),
-    ReceivedAt: Schema_optionalKey(
+    ReceivedAt: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_4)),
     ),
-    LoRaWAN: Schema_optionalKey(
-      optionalRestJsonMember(LoRaWANSendDataToDevice),
-    ),
+    LoRaWAN: optionalKey(optionalRestJsonMember(LoRaWANSendDataToDevice)),
   }).annotate({ identifier: "DownlinkQueueMessage" }),
 );
 
 export type DownlinkQueueMessage = typeof DownlinkQueueMessage.Type;
 
 export const WirelessMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    LoRaWAN: Schema_optionalKey(
-      optionalRestJsonMember(LoRaWANSendDataToDevice),
-    ),
-    Sidewalk: Schema_optionalKey(
-      optionalRestJsonMember(SidewalkSendDataToDevice),
-    ),
+  Struct({
+    LoRaWAN: optionalKey(optionalRestJsonMember(LoRaWANSendDataToDevice)),
+    Sidewalk: optionalKey(optionalRestJsonMember(SidewalkSendDataToDevice)),
   }).annotate({ identifier: "WirelessMetadata" }),
 );
 
 export type WirelessMetadata = typeof WirelessMetadata.Type;
 
 export const EventConfigurationItem = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Identifier: Schema_optionalKey(
+  Struct({
+    Identifier: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    IdentifierType: Schema_optionalKey(optionalRestJsonMember(IdentifierType)),
-    PartnerType: Schema_optionalKey(
+    IdentifierType: optionalKey(optionalRestJsonMember(IdentifierType)),
+    PartnerType: optionalKey(
       optionalRestJsonMember(EventNotificationPartnerType),
     ),
-    Events: Schema_optionalKey(
+    Events: optionalKey(
       optionalRestJsonMember(EventNotificationItemConfigurations),
     ),
   }).annotate({ identifier: "EventConfigurationItem" }),
@@ -7775,16 +6940,13 @@ export type EventConfigurationItem = typeof EventConfigurationItem.Type;
 
 export const ListPositionConfigurationsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      PositionConfigurationList: Schema_optionalKey(
+    Struct({
+      PositionConfigurationList: optionalKey(
         optionalRestJsonMember(Schema_Array(PositionConfigurationItem)),
       ),
-      NextToken: Schema_optionalKey(
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
     }),
@@ -7795,16 +6957,13 @@ export type ListPositionConfigurationsResponseContent =
 
 export const ListWirelessDevicesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
-      WirelessDeviceList: Schema_optionalKey(
+      WirelessDeviceList: optionalKey(
         optionalRestJsonMember(Schema_Array(WirelessDeviceStatistics)),
       ),
     }),
@@ -7815,51 +6974,40 @@ export type ListWirelessDevicesResponseContent =
 
 export const CreateWirelessDeviceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Type: WirelessDeviceType,
-      Name: Schema_optionalKey(
+      Name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      Description: Schema_optionalKey(
+      Description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
         ),
       ),
       DestinationName: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(128),
+        isMinCodePoints(0),
+        isMaxCodePoints(128),
         schemaPattern,
       ),
-      ClientRequestToken: Schema_optionalKey(
+      ClientRequestToken: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
+            isMinLength(1),
+            isMaxCodePoints(64),
             schemaPattern,
           ),
         ),
       ),
-      LoRaWAN: Schema_optionalKey(optionalRestJsonMember(LoRaWANDevice)),
-      Tags: Schema_optionalKey(
+      LoRaWAN: optionalKey(optionalRestJsonMember(LoRaWANDevice)),
+      Tags: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Tag).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(200),
-          ),
+          Schema_Array(Tag).check(isMinLength(0), isMaxLength(200)),
         ),
       ),
-      Positioning: Schema_optionalKey(
-        optionalRestJsonMember(PositioningConfigStatus),
-      ),
-      Sidewalk: Schema_optionalKey(
+      Positioning: optionalKey(optionalRestJsonMember(PositioningConfigStatus)),
+      Sidewalk: optionalKey(
         optionalRestJsonMember(SidewalkCreateWirelessDevice),
       ),
     }),
@@ -7870,49 +7018,38 @@ export type CreateWirelessDeviceRequest =
 
 export const GetWirelessDeviceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      Type: Schema_optionalKey(optionalRestJsonMember(WirelessDeviceType)),
-      Name: Schema_optionalKey(
+    Struct({
+      Type: optionalKey(optionalRestJsonMember(WirelessDeviceType)),
+      Name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      Description: Schema_optionalKey(
+      Description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
         ),
       ),
-      DestinationName: Schema_optionalKey(
+      DestinationName: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(128),
+            isMinCodePoints(0),
+            isMaxCodePoints(128),
             schemaPattern,
           ),
         ),
       ),
-      Id: Schema_optionalKey(
+      Id: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      ThingName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      ThingArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      LoRaWAN: Schema_optionalKey(optionalRestJsonMember(LoRaWANDevice)),
-      Sidewalk: Schema_optionalKey(optionalRestJsonMember(SidewalkDevice)),
-      Positioning: Schema_optionalKey(
-        optionalRestJsonMember(PositioningConfigStatus),
-      ),
+      Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      ThingName: optionalKey(optionalRestJsonMember(Schema_String)),
+      ThingArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      LoRaWAN: optionalKey(optionalRestJsonMember(LoRaWANDevice)),
+      Sidewalk: optionalKey(optionalRestJsonMember(SidewalkDevice)),
+      Positioning: optionalKey(optionalRestJsonMember(PositioningConfigStatus)),
     }),
   );
 
@@ -7921,41 +7058,30 @@ export type GetWirelessDeviceResponseContent =
 
 export const UpdateWirelessDeviceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Id: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
-      DestinationName: Schema_optionalKey(
+    Struct({
+      Id: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+      DestinationName: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(128),
+            isMinCodePoints(0),
+            isMaxCodePoints(128),
             schemaPattern,
           ),
         ),
       ),
-      Name: Schema_optionalKey(
+      Name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
       ),
-      Description: Schema_optionalKey(
+      Description: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
         ),
       ),
-      LoRaWAN: Schema_optionalKey(optionalRestJsonMember(LoRaWANUpdateDevice)),
-      Positioning: Schema_optionalKey(
-        optionalRestJsonMember(PositioningConfigStatus),
-      ),
-      Sidewalk: Schema_optionalKey(
+      LoRaWAN: optionalKey(optionalRestJsonMember(LoRaWANUpdateDevice)),
+      Positioning: optionalKey(optionalRestJsonMember(PositioningConfigStatus)),
+      Sidewalk: optionalKey(
         optionalRestJsonMember(SidewalkUpdateWirelessDevice),
       ),
     }),
@@ -7965,20 +7091,20 @@ export type UpdateWirelessDeviceRequest =
   typeof UpdateWirelessDeviceRequest.Type;
 
 export const GetPositionEstimateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    WiFiAccessPoints: Schema_optionalKey(
+  Struct({
+    WiFiAccessPoints: optionalKey(
       optionalRestJsonMember(Schema_Array(WiFiAccessPoint)),
     ),
-    CellTowers: Schema_optionalKey(optionalRestJsonMember(CellTowers)),
-    Ip: Schema_optionalKey(optionalRestJsonMember(Ip)),
-    Gnss: Schema_optionalKey(optionalRestJsonMember(Gnss)),
-    GnssMultiFrame: Schema_optionalKey(optionalRestJsonMember(GnssMultiFrame)),
-    Timestamp: Schema_optionalKey(
+    CellTowers: optionalKey(optionalRestJsonMember(CellTowers)),
+    Ip: optionalKey(optionalRestJsonMember(Ip)),
+    Gnss: optionalKey(optionalRestJsonMember(Gnss)),
+    GnssMultiFrame: optionalKey(optionalRestJsonMember(GnssMultiFrame)),
+    Timestamp: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    AdvancedConfiguration: Schema_optionalKey(
+    AdvancedConfiguration: optionalKey(
       optionalRestJsonMember(AdvancedConfiguration),
     ),
   }),
@@ -7988,16 +7114,13 @@ export type GetPositionEstimateRequest = typeof GetPositionEstimateRequest.Type;
 
 export const ListQueuedMessagesResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
-      DownlinkQueueMessagesList: Schema_optionalKey(
+      DownlinkQueueMessagesList: optionalKey(
         optionalRestJsonMember(Schema_Array(DownlinkQueueMessage)),
       ),
     }),
@@ -8008,28 +7131,23 @@ export type ListQueuedMessagesResponseContent =
 
 export const SendDataToWirelessDeviceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Id: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
+    Struct({
+      Id: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       TransmitMode: Schema_Number.check(
         Schema_isFinite(),
-        Schema_isGreaterThanOrEqualTo(0).annotate({
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema_isLessThanOrEqualTo(1).annotate({
+        isLessThanOrEqualTo(1).annotate({
           expected: "a value less than or equal to 1",
         }),
       ),
       PayloadData: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(2048),
+        isMinCodePoints(0),
+        isMaxCodePoints(2048),
         schemaPattern_2,
       ),
-      WirelessMetadata: Schema_optionalKey(
-        optionalRestJsonMember(WirelessMetadata),
-      ),
+      WirelessMetadata: optionalKey(optionalRestJsonMember(WirelessMetadata)),
     }),
 );
 
@@ -8038,16 +7156,13 @@ export type SendDataToWirelessDeviceRequest =
 
 export const ListEventConfigurationsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
-      EventConfigurationsList: Schema_optionalKey(
+      EventConfigurationsList: optionalKey(
         optionalRestJsonMember(Schema_Array(EventConfigurationItem)),
       ),
     }),

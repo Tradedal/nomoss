@@ -2,8 +2,8 @@
   "serviceName": "PartnerCentralRevenueMeasurement",
   "smithy": {
     "specification": "refs/aws-api-models/models/partnercentral-revenue-measurement/service/2022-07-26/partnercentral-revenue-measurement-2022-07-26.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "66edaface242efeb5fb9ba8887de958afc87ff561ed7f5b2f8d9c5dd25f92b5d",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "aba5a3953951cb9c57fdaee2ddde708cde736372165bc62c8094a94dd3e1dbe2",
     "serviceId": "com.amazonaws.partnercentralrevenuemeasurement#PartnerCentralRevenueMeasurement"
   }
 }

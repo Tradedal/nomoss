@@ -1,0 +1,9 @@
+{
+  "serviceName": "ConnectScheduling",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/connectscheduling/service/2026-07-16/connectscheduling-2026-07-16.json",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "4180bef6af739189b408f432f891ad78361ef238af9833cb0413179a5c76d3d7",
+    "serviceId": "com.amazonaws.connectscheduling#AmazonConnectScheduling"
+  }
+}

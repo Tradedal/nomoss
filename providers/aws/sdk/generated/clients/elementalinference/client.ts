@@ -3,63 +3,88 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  AssociateFeedRequest as Schemas_AssociateFeedRequest,
-  AssociateFeedResponseContent as Schemas_AssociateFeedResponseContent,
-  ConflictException as Schemas_ConflictException,
-  CreateDictionaryRequest as Schemas_CreateDictionaryRequest,
-  CreateDictionaryResponseContent as Schemas_CreateDictionaryResponseContent,
-  CreateFeedRequest as Schemas_CreateFeedRequest,
-  CreateFeedResponseContent as Schemas_CreateFeedResponseContent,
-  CreateScheduleActionRequest as Schemas_CreateScheduleActionRequest,
-  CreateScheduleActionResponseContent as Schemas_CreateScheduleActionResponseContent,
-  DeleteDictionaryRequest as Schemas_DeleteDictionaryRequest,
-  DeleteDictionaryResponseContent as Schemas_DeleteDictionaryResponseContent,
-  DeleteFeedPolicyRequest as Schemas_DeleteFeedPolicyRequest,
-  DeleteFeedRequest as Schemas_DeleteFeedRequest,
-  DeleteFeedResponseContent as Schemas_DeleteFeedResponseContent,
-  DeleteScheduleActionRequest as Schemas_DeleteScheduleActionRequest,
-  DeleteScheduleActionResponseContent as Schemas_DeleteScheduleActionResponseContent,
-  DisassociateFeedRequest as Schemas_DisassociateFeedRequest,
-  DisassociateFeedResponseContent as Schemas_DisassociateFeedResponseContent,
-  ExportDictionaryEntriesRequest as Schemas_ExportDictionaryEntriesRequest,
-  ExportDictionaryEntriesResponseContent as Schemas_ExportDictionaryEntriesResponseContent,
-  GatewayTimedOutException as Schemas_GatewayTimedOutException,
-  GetDictionaryRequest as Schemas_GetDictionaryRequest,
-  GetDictionaryResponseContent as Schemas_GetDictionaryResponseContent,
-  GetFeedPolicyRequest as Schemas_GetFeedPolicyRequest,
-  GetFeedPolicyResponseContent as Schemas_GetFeedPolicyResponseContent,
-  GetFeedRequest as Schemas_GetFeedRequest,
-  GetFeedResponseContent as Schemas_GetFeedResponseContent,
-  GetFixtureRequest as Schemas_GetFixtureRequest,
-  GetFixtureResponseContent as Schemas_GetFixtureResponseContent,
-  InternalServerErrorException as Schemas_InternalServerErrorException,
-  ListDictionariesRequest as Schemas_ListDictionariesRequest,
-  ListDictionariesResponseContent as Schemas_ListDictionariesResponseContent,
-  ListFeedsRequest as Schemas_ListFeedsRequest,
-  ListFeedsResponseContent as Schemas_ListFeedsResponseContent,
-  ListScheduleActionsRequest as Schemas_ListScheduleActionsRequest,
-  ListScheduleActionsResponseContent as Schemas_ListScheduleActionsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  PutFeedPolicyRequest as Schemas_PutFeedPolicyRequest,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  SearchFixturesRequest as Schemas_SearchFixturesRequest,
-  SearchFixturesResponseContent as Schemas_SearchFixturesResponseContent,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  ServiceUnavailableException as Schemas_ServiceUnavailableException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  TooManyRequestException as Schemas_TooManyRequestException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateDictionaryRequest as Schemas_UpdateDictionaryRequest,
-  UpdateDictionaryResponseContent as Schemas_UpdateDictionaryResponseContent,
-  UpdateFeedRequest as Schemas_UpdateFeedRequest,
-  UpdateFeedResponseContent as Schemas_UpdateFeedResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  AssociateFeedRequest,
+  AssociateFeedResponseContent,
+  ConflictException,
+  CreateDictionaryRequest,
+  CreateDictionaryResponseContent,
+  CreateFeedRequest,
+  CreateFeedResponseContent,
+  CreateFunctionRequest,
+  CreateFunctionResponseContent,
+  CreateQuestionSetRequest,
+  CreateQuestionSetResponseContent,
+  CreateQuestionSetVersionRequest,
+  CreateQuestionSetVersionResponseContent,
+  CreateScheduleActionRequest,
+  CreateScheduleActionResponseContent,
+  DeleteDictionaryRequest,
+  DeleteDictionaryResponseContent,
+  DeleteFeedPolicyRequest,
+  DeleteFeedRequest,
+  DeleteFeedResponseContent,
+  DeleteFunctionRequest,
+  DeleteFunctionResponseContent,
+  DeleteQuestionSetRequest,
+  DeleteQuestionSetResponseContent,
+  DeleteQuestionSetVersionRequest,
+  DeleteScheduleActionRequest,
+  DeleteScheduleActionResponseContent,
+  DisassociateFeedRequest,
+  DisassociateFeedResponseContent,
+  ExportDictionaryEntriesRequest,
+  ExportDictionaryEntriesResponseContent,
+  GatewayTimedOutException,
+  GetDictionaryRequest,
+  GetDictionaryResponseContent,
+  GetFeedPolicyRequest,
+  GetFeedPolicyResponseContent,
+  GetFeedRequest,
+  GetFeedResponseContent,
+  GetFixtureRequest,
+  GetFixtureResponseContent,
+  GetFunctionRequest,
+  GetFunctionResponseContent,
+  GetQuestionSetRequest,
+  GetQuestionSetResponseContent,
+  InternalServerErrorException,
+  ListDictionariesRequest,
+  ListDictionariesResponseContent,
+  ListFeedsRequest,
+  ListFeedsResponseContent,
+  ListFunctionsRequest,
+  ListFunctionsResponseContent,
+  ListQuestionSetsRequest,
+  ListQuestionSetsResponseContent,
+  ListQuestionSetVersionsRequest,
+  ListQuestionSetVersionsResponseContent,
+  ListScheduleActionsRequest,
+  ListScheduleActionsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  PutFeedPolicyRequest,
+  ResourceNotFoundException,
+  SearchFixturesRequest,
+  SearchFixturesResponseContent,
+  ServiceQuotaExceededException,
+  ServiceUnavailableException,
+  TagResourceRequest,
+  TooManyRequestException,
+  UntagResourceRequest,
+  UpdateDictionaryRequest,
+  UpdateDictionaryResponseContent,
+  UpdateFeedRequest,
+  UpdateFeedResponseContent,
+  UpdateFunctionRequest,
+  UpdateFunctionResponseContent,
+  UpdateQuestionSetRequest,
+  UpdateQuestionSetResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const elementalInferenceService: AwsServiceDefinition = {
@@ -192,55 +217,55 @@ export const elementalInferenceService: AwsServiceDefinition = {
 const elementalInferenceErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const elementalInferenceErrorConflictException = {
   name: "ConflictException",
   retryable: {},
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const elementalInferenceErrorInternalServerErrorException = {
   name: "InternalServerErrorException",
   retryable: {},
-  schema: Schemas_InternalServerErrorException,
+  schema: InternalServerErrorException,
 };
 
 const elementalInferenceErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const elementalInferenceErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const elementalInferenceErrorTooManyRequestException = {
   name: "TooManyRequestException",
   retryable: {},
-  schema: Schemas_TooManyRequestException,
+  schema: TooManyRequestException,
 };
 
 const elementalInferenceErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const elementalInferenceErrorGatewayTimedOutException = {
   name: "GatewayTimedOutException",
   retryable: {},
-  schema: Schemas_GatewayTimedOutException,
+  schema: GatewayTimedOutException,
 };
 
 const elementalInferenceErrorServiceUnavailableException = {
   name: "ServiceUnavailableException",
   retryable: {},
-  schema: Schemas_ServiceUnavailableException,
+  schema: ServiceUnavailableException,
 };
 
 const associateFeedOperation = () =>
@@ -253,13 +278,13 @@ const associateFeedOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_AssociateFeedRequest.mapFields(FxStruct_pick(["id"])),
-      payload: Schemas_AssociateFeedRequest.mapFields(
-        FxStruct_pick(["outputs", "dryRun", "associatedResourceName"]),
+      params: AssociateFeedRequest.mapFields(pick(["id"])),
+      payload: AssociateFeedRequest.mapFields(
+        pick(["outputs", "dryRun", "associatedResourceName"]),
       ),
     },
-    input: Schemas_AssociateFeedRequest,
-    output: Schemas_AssociateFeedResponseContent,
+    input: AssociateFeedRequest,
+    output: AssociateFeedResponseContent,
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorConflictException,
@@ -280,12 +305,12 @@ const createDictionaryOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_CreateDictionaryRequest.mapFields(
-        FxStruct_pick(["entries", "name", "language", "tags"]),
+      payload: CreateDictionaryRequest.mapFields(
+        pick(["entries", "name", "language", "tags"]),
       ),
     },
-    input: Schemas_CreateDictionaryRequest,
-    output: Schemas_CreateDictionaryResponseContent,
+    input: CreateDictionaryRequest,
+    output: CreateDictionaryResponseContent,
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorConflictException,
@@ -305,16 +330,101 @@ const createFeedOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_CreateFeedRequest.mapFields(
-        FxStruct_pick(["outputs", "accessRoleArn", "name", "tags"]),
+      payload: CreateFeedRequest.mapFields(
+        pick(["outputs", "accessRoleArn", "name", "tags"]),
       ),
     },
-    input: Schemas_CreateFeedRequest,
-    output: Schemas_CreateFeedResponseContent,
+    input: CreateFeedRequest,
+    output: CreateFeedResponseContent,
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorConflictException,
       elementalInferenceErrorInternalServerErrorException,
+      elementalInferenceErrorServiceQuotaExceededException,
+      elementalInferenceErrorTooManyRequestException,
+      elementalInferenceErrorValidationException,
+    ],
+  }) as const;
+
+const createFunctionOperation = () =>
+  ({
+    name: "CreateFunction",
+    method: "POST",
+    path: "/v1/function",
+    rest: {
+      status: 202,
+    },
+    requestFields: {
+      payload: CreateFunctionRequest.mapFields(
+        pick([
+          "requestExpression",
+          "responseExpression",
+          "name",
+          "description",
+          "eventBridgeDelivery",
+          "target",
+          "tags",
+        ]),
+      ),
+    },
+    input: CreateFunctionRequest,
+    output: CreateFunctionResponseContent,
+    errors: [
+      elementalInferenceErrorAccessDeniedException,
+      elementalInferenceErrorConflictException,
+      elementalInferenceErrorInternalServerErrorException,
+      elementalInferenceErrorServiceQuotaExceededException,
+      elementalInferenceErrorTooManyRequestException,
+      elementalInferenceErrorValidationException,
+    ],
+  }) as const;
+
+const createQuestionSetOperation = () =>
+  ({
+    name: "CreateQuestionSet",
+    method: "POST",
+    path: "/v1/question-set",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: CreateQuestionSetRequest.mapFields(
+        pick(["yesNo", "yesNoPerOption", "name", "chooseOne", "tags"]),
+      ),
+    },
+    input: CreateQuestionSetRequest,
+    output: CreateQuestionSetResponseContent,
+    errors: [
+      elementalInferenceErrorAccessDeniedException,
+      elementalInferenceErrorConflictException,
+      elementalInferenceErrorInternalServerErrorException,
+      elementalInferenceErrorServiceQuotaExceededException,
+      elementalInferenceErrorTooManyRequestException,
+      elementalInferenceErrorValidationException,
+    ],
+  }) as const;
+
+const createQuestionSetVersionOperation = () =>
+  ({
+    name: "CreateQuestionSetVersion",
+    method: "POST",
+    path: "/v1/question-set/:id/versions",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: CreateQuestionSetVersionRequest.mapFields(pick(["id"])),
+      payload: CreateQuestionSetVersionRequest.mapFields(
+        pick(["sha256", "description"]),
+      ),
+    },
+    input: CreateQuestionSetVersionRequest,
+    output: CreateQuestionSetVersionResponseContent,
+    errors: [
+      elementalInferenceErrorAccessDeniedException,
+      elementalInferenceErrorConflictException,
+      elementalInferenceErrorInternalServerErrorException,
+      elementalInferenceErrorResourceNotFoundException,
       elementalInferenceErrorServiceQuotaExceededException,
       elementalInferenceErrorTooManyRequestException,
       elementalInferenceErrorValidationException,
@@ -330,15 +440,13 @@ const createScheduleActionOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateScheduleActionRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
-      payload: Schemas_CreateScheduleActionRequest.mapFields(
-        FxStruct_pick(["operations", "startConfiguration", "actionName"]),
+      params: CreateScheduleActionRequest.mapFields(pick(["id"])),
+      payload: CreateScheduleActionRequest.mapFields(
+        pick(["operations", "startConfiguration", "actionName"]),
       ),
     },
-    input: Schemas_CreateScheduleActionRequest,
-    output: Schemas_CreateScheduleActionResponseContent,
+    input: CreateScheduleActionRequest,
+    output: CreateScheduleActionResponseContent,
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorConflictException,
@@ -359,10 +467,10 @@ const deleteDictionaryOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteDictionaryRequest.mapFields(FxStruct_pick(["id"])),
+      params: DeleteDictionaryRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_DeleteDictionaryRequest,
-    output: Schemas_DeleteDictionaryResponseContent,
+    input: DeleteDictionaryRequest,
+    output: DeleteDictionaryResponseContent,
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorConflictException,
@@ -382,10 +490,10 @@ const deleteFeedOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteFeedRequest.mapFields(FxStruct_pick(["id"])),
+      params: DeleteFeedRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_DeleteFeedRequest,
-    output: Schemas_DeleteFeedResponseContent,
+    input: DeleteFeedRequest,
+    output: DeleteFeedResponseContent,
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorConflictException,
@@ -405,12 +513,84 @@ const deleteFeedPolicyOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteFeedPolicyRequest.mapFields(FxStruct_pick(["id"])),
+      params: DeleteFeedPolicyRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_DeleteFeedPolicyRequest,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteFeedPolicyRequest,
+    output: Empty(204),
     errors: [
       elementalInferenceErrorAccessDeniedException,
+      elementalInferenceErrorConflictException,
+      elementalInferenceErrorInternalServerErrorException,
+      elementalInferenceErrorResourceNotFoundException,
+      elementalInferenceErrorTooManyRequestException,
+      elementalInferenceErrorValidationException,
+    ],
+  }) as const;
+
+const deleteFunctionOperation = () =>
+  ({
+    name: "DeleteFunction",
+    method: "DELETE",
+    path: "/v1/function/:id",
+    rest: {
+      status: 202,
+    },
+    requestFields: {
+      params: DeleteFunctionRequest.mapFields(pick(["id"])),
+    },
+    input: DeleteFunctionRequest,
+    output: DeleteFunctionResponseContent,
+    errors: [
+      elementalInferenceErrorAccessDeniedException,
+      elementalInferenceErrorConflictException,
+      elementalInferenceErrorInternalServerErrorException,
+      elementalInferenceErrorResourceNotFoundException,
+      elementalInferenceErrorTooManyRequestException,
+      elementalInferenceErrorValidationException,
+    ],
+  }) as const;
+
+const deleteQuestionSetOperation = () =>
+  ({
+    name: "DeleteQuestionSet",
+    method: "DELETE",
+    path: "/v1/question-set/:id",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: DeleteQuestionSetRequest.mapFields(pick(["id"])),
+    },
+    input: DeleteQuestionSetRequest,
+    output: DeleteQuestionSetResponseContent,
+    errors: [
+      elementalInferenceErrorAccessDeniedException,
+      elementalInferenceErrorConflictException,
+      elementalInferenceErrorInternalServerErrorException,
+      elementalInferenceErrorResourceNotFoundException,
+      elementalInferenceErrorTooManyRequestException,
+      elementalInferenceErrorValidationException,
+    ],
+  }) as const;
+
+const deleteQuestionSetVersionOperation = () =>
+  ({
+    name: "DeleteQuestionSetVersion",
+    method: "DELETE",
+    path: "/v1/question-set/:id/versions/:questionSetVersion",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: DeleteQuestionSetVersionRequest.mapFields(
+        pick(["id", "questionSetVersion"]),
+      ),
+    },
+    input: DeleteQuestionSetVersionRequest,
+    output: Empty(200),
+    errors: [
+      elementalInferenceErrorAccessDeniedException,
+      elementalInferenceErrorConflictException,
       elementalInferenceErrorInternalServerErrorException,
       elementalInferenceErrorResourceNotFoundException,
       elementalInferenceErrorTooManyRequestException,
@@ -427,15 +607,11 @@ const deleteScheduleActionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteScheduleActionRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
-      query: Schemas_DeleteScheduleActionRequest.mapFields(
-        FxStruct_pick(["actionName"]),
-      ),
+      params: DeleteScheduleActionRequest.mapFields(pick(["id"])),
+      query: DeleteScheduleActionRequest.mapFields(pick(["actionName"])),
     },
-    input: Schemas_DeleteScheduleActionRequest,
-    output: Schemas_DeleteScheduleActionResponseContent,
+    input: DeleteScheduleActionRequest,
+    output: DeleteScheduleActionResponseContent,
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorConflictException,
@@ -456,13 +632,13 @@ const disassociateFeedOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DisassociateFeedRequest.mapFields(FxStruct_pick(["id"])),
-      payload: Schemas_DisassociateFeedRequest.mapFields(
-        FxStruct_pick(["dryRun", "associatedResourceName"]),
+      params: DisassociateFeedRequest.mapFields(pick(["id"])),
+      payload: DisassociateFeedRequest.mapFields(
+        pick(["dryRun", "associatedResourceName"]),
       ),
     },
-    input: Schemas_DisassociateFeedRequest,
-    output: Schemas_DisassociateFeedResponseContent,
+    input: DisassociateFeedRequest,
+    output: DisassociateFeedResponseContent,
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorConflictException,
@@ -482,12 +658,10 @@ const exportDictionaryEntriesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ExportDictionaryEntriesRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
+      params: ExportDictionaryEntriesRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_ExportDictionaryEntriesRequest,
-    output: Schemas_ExportDictionaryEntriesResponseContent,
+    input: ExportDictionaryEntriesRequest,
+    output: ExportDictionaryEntriesResponseContent,
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorInternalServerErrorException,
@@ -506,10 +680,10 @@ const getDictionaryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetDictionaryRequest.mapFields(FxStruct_pick(["id"])),
+      params: GetDictionaryRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_GetDictionaryRequest,
-    output: Schemas_GetDictionaryResponseContent,
+    input: GetDictionaryRequest,
+    output: GetDictionaryResponseContent,
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorInternalServerErrorException,
@@ -528,10 +702,10 @@ const getFeedOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetFeedRequest.mapFields(FxStruct_pick(["id"])),
+      params: GetFeedRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_GetFeedRequest,
-    output: Schemas_GetFeedResponseContent,
+    input: GetFeedRequest,
+    output: GetFeedResponseContent,
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorInternalServerErrorException,
@@ -549,10 +723,10 @@ const getFeedPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetFeedPolicyRequest.mapFields(FxStruct_pick(["id"])),
+      params: GetFeedPolicyRequest.mapFields(pick(["id"])),
     },
-    input: Schemas_GetFeedPolicyRequest,
-    output: Schemas_GetFeedPolicyResponseContent,
+    input: GetFeedPolicyRequest,
+    output: GetFeedPolicyResponseContent,
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorInternalServerErrorException,
@@ -571,16 +745,61 @@ const getFixtureOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetFixtureRequest.mapFields(FxStruct_pick(["fixtureId"])),
+      params: GetFixtureRequest.mapFields(pick(["fixtureId"])),
     },
-    input: Schemas_GetFixtureRequest,
-    output: Schemas_GetFixtureResponseContent,
+    input: GetFixtureRequest,
+    output: GetFixtureResponseContent,
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorGatewayTimedOutException,
       elementalInferenceErrorInternalServerErrorException,
       elementalInferenceErrorResourceNotFoundException,
       elementalInferenceErrorServiceUnavailableException,
+      elementalInferenceErrorTooManyRequestException,
+      elementalInferenceErrorValidationException,
+    ],
+  }) as const;
+
+const getFunctionOperation = () =>
+  ({
+    name: "GetFunction",
+    method: "GET",
+    path: "/v1/function/:id",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetFunctionRequest.mapFields(pick(["id"])),
+    },
+    input: GetFunctionRequest,
+    output: GetFunctionResponseContent,
+    errors: [
+      elementalInferenceErrorAccessDeniedException,
+      elementalInferenceErrorInternalServerErrorException,
+      elementalInferenceErrorResourceNotFoundException,
+      elementalInferenceErrorTooManyRequestException,
+      elementalInferenceErrorValidationException,
+    ],
+  }) as const;
+
+const getQuestionSetOperation = () =>
+  ({
+    name: "GetQuestionSet",
+    method: "GET",
+    path: "/v1/question-set/:id",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetQuestionSetRequest.mapFields(pick(["id"])),
+      query: GetQuestionSetRequest.mapFields(pick(["questionSetVersion"])),
+    },
+    input: GetQuestionSetRequest,
+    output: GetQuestionSetResponseContent,
+    errors: [
+      elementalInferenceErrorAccessDeniedException,
+      elementalInferenceErrorInternalServerErrorException,
+      elementalInferenceErrorResourceNotFoundException,
       elementalInferenceErrorTooManyRequestException,
       elementalInferenceErrorValidationException,
     ],
@@ -599,12 +818,12 @@ const listDictionariesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListDictionariesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListDictionariesRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListDictionariesRequest,
-    output: Schemas_ListDictionariesResponseContent,
+    input: ListDictionariesRequest,
+    output: ListDictionariesResponseContent,
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorInternalServerErrorException,
@@ -626,16 +845,95 @@ const listFeedsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListFeedsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
-      ),
+      query: ListFeedsRequest.mapFields(pick(["maxResults", "nextToken"])),
     },
-    input: Schemas_ListFeedsRequest,
-    output: Schemas_ListFeedsResponseContent,
+    input: ListFeedsRequest,
+    output: ListFeedsResponseContent,
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorInternalServerErrorException,
       elementalInferenceErrorResourceNotFoundException,
+      elementalInferenceErrorTooManyRequestException,
+      elementalInferenceErrorValidationException,
+    ],
+  }) as const;
+
+const listFunctionsOperation = () =>
+  ({
+    name: "ListFunctions",
+    method: "GET",
+    path: "/v1/functions",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      query: ListFunctionsRequest.mapFields(pick(["maxResults", "nextToken"])),
+    },
+    input: ListFunctionsRequest,
+    output: ListFunctionsResponseContent,
+    errors: [
+      elementalInferenceErrorAccessDeniedException,
+      elementalInferenceErrorInternalServerErrorException,
+      elementalInferenceErrorTooManyRequestException,
+      elementalInferenceErrorValidationException,
+    ],
+  }) as const;
+
+const listQuestionSetVersionsOperation = () =>
+  ({
+    name: "ListQuestionSetVersions",
+    method: "GET",
+    path: "/v1/question-set/:id/versions",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: ListQuestionSetVersionsRequest.mapFields(pick(["id"])),
+      query: ListQuestionSetVersionsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
+      ),
+    },
+    input: ListQuestionSetVersionsRequest,
+    output: ListQuestionSetVersionsResponseContent,
+    errors: [
+      elementalInferenceErrorAccessDeniedException,
+      elementalInferenceErrorInternalServerErrorException,
+      elementalInferenceErrorResourceNotFoundException,
+      elementalInferenceErrorTooManyRequestException,
+      elementalInferenceErrorValidationException,
+    ],
+  }) as const;
+
+const listQuestionSetsOperation = () =>
+  ({
+    name: "ListQuestionSets",
+    method: "GET",
+    path: "/v1/question-sets",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      query: ListQuestionSetsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
+      ),
+    },
+    input: ListQuestionSetsRequest,
+    output: ListQuestionSetsResponseContent,
+    errors: [
+      elementalInferenceErrorAccessDeniedException,
+      elementalInferenceErrorInternalServerErrorException,
       elementalInferenceErrorTooManyRequestException,
       elementalInferenceErrorValidationException,
     ],
@@ -654,15 +952,13 @@ const listScheduleActionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListScheduleActionsRequest.mapFields(
-        FxStruct_pick(["id"]),
-      ),
-      query: Schemas_ListScheduleActionsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      params: ListScheduleActionsRequest.mapFields(pick(["id"])),
+      query: ListScheduleActionsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListScheduleActionsRequest,
-    output: Schemas_ListScheduleActionsResponseContent,
+    input: ListScheduleActionsRequest,
+    output: ListScheduleActionsResponseContent,
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorInternalServerErrorException,
@@ -681,12 +977,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorInternalServerErrorException,
@@ -705,13 +999,11 @@ const putFeedPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutFeedPolicyRequest.mapFields(FxStruct_pick(["id"])),
-      payload: Schemas_PutFeedPolicyRequest.mapFields(
-        FxStruct_pick(["policy"]),
-      ),
+      params: PutFeedPolicyRequest.mapFields(pick(["id"])),
+      payload: PutFeedPolicyRequest.mapFields(pick(["policy"])),
     },
-    input: Schemas_PutFeedPolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: PutFeedPolicyRequest,
+    output: Empty(200),
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorConflictException,
@@ -735,8 +1027,8 @@ const searchFixturesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SearchFixturesRequest.mapFields(
-        FxStruct_pick([
+      payload: SearchFixturesRequest.mapFields(
+        pick([
           "endDate",
           "maxResults",
           "nextToken",
@@ -746,8 +1038,8 @@ const searchFixturesOperation = () =>
         ]),
       ),
     },
-    input: Schemas_SearchFixturesRequest,
-    output: Schemas_SearchFixturesResponseContent,
+    input: SearchFixturesRequest,
+    output: SearchFixturesResponseContent,
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorGatewayTimedOutException,
@@ -767,13 +1059,11 @@ const tagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: TagResourceRequest,
+    output: Empty(204),
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorConflictException,
@@ -793,13 +1083,11 @@ const untagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: UntagResourceRequest,
+    output: Empty(204),
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorConflictException,
@@ -819,13 +1107,13 @@ const updateDictionaryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateDictionaryRequest.mapFields(FxStruct_pick(["id"])),
-      payload: Schemas_UpdateDictionaryRequest.mapFields(
-        FxStruct_pick(["entries", "name", "language"]),
+      params: UpdateDictionaryRequest.mapFields(pick(["id"])),
+      payload: UpdateDictionaryRequest.mapFields(
+        pick(["entries", "name", "language"]),
       ),
     },
-    input: Schemas_UpdateDictionaryRequest,
-    output: Schemas_UpdateDictionaryResponseContent,
+    input: UpdateDictionaryRequest,
+    output: UpdateDictionaryResponseContent,
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorConflictException,
@@ -845,13 +1133,13 @@ const updateFeedOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateFeedRequest.mapFields(FxStruct_pick(["id"])),
-      payload: Schemas_UpdateFeedRequest.mapFields(
-        FxStruct_pick(["outputs", "accessRoleArn", "name"]),
+      params: UpdateFeedRequest.mapFields(pick(["id"])),
+      payload: UpdateFeedRequest.mapFields(
+        pick(["outputs", "accessRoleArn", "name"]),
       ),
     },
-    input: Schemas_UpdateFeedRequest,
-    output: Schemas_UpdateFeedResponseContent,
+    input: UpdateFeedRequest,
+    output: UpdateFeedResponseContent,
     errors: [
       elementalInferenceErrorAccessDeniedException,
       elementalInferenceErrorConflictException,
@@ -863,27 +1151,106 @@ const updateFeedOperation = () =>
     ],
   }) as const;
 
+const updateFunctionOperation = () =>
+  ({
+    name: "UpdateFunction",
+    method: "PATCH",
+    path: "/v1/function/:id",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: UpdateFunctionRequest.mapFields(pick(["id"])),
+      payload: UpdateFunctionRequest.mapFields(
+        pick([
+          "requestExpression",
+          "responseExpression",
+          "name",
+          "description",
+          "eventBridgeDelivery",
+          "target",
+        ]),
+      ),
+    },
+    input: UpdateFunctionRequest,
+    output: UpdateFunctionResponseContent,
+    errors: [
+      elementalInferenceErrorAccessDeniedException,
+      elementalInferenceErrorConflictException,
+      elementalInferenceErrorInternalServerErrorException,
+      elementalInferenceErrorResourceNotFoundException,
+      elementalInferenceErrorTooManyRequestException,
+      elementalInferenceErrorValidationException,
+    ],
+  }) as const;
+
+const updateQuestionSetOperation = () =>
+  ({
+    name: "UpdateQuestionSet",
+    method: "PATCH",
+    path: "/v1/question-set/:id",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: UpdateQuestionSetRequest.mapFields(pick(["id"])),
+      payload: UpdateQuestionSetRequest.mapFields(
+        pick(["yesNo", "yesNoPerOption", "name", "chooseOne"]),
+      ),
+    },
+    input: UpdateQuestionSetRequest,
+    output: UpdateQuestionSetResponseContent,
+    errors: [
+      elementalInferenceErrorAccessDeniedException,
+      elementalInferenceErrorConflictException,
+      elementalInferenceErrorInternalServerErrorException,
+      elementalInferenceErrorResourceNotFoundException,
+      elementalInferenceErrorTooManyRequestException,
+      elementalInferenceErrorValidationException,
+    ],
+  }) as const;
+
 /** Associates a resource with the feed. The resource provides the input that Elemental Inference needs in order to perform an Elemental Inference feature, such as cropping video. You always provide the resource by associating it with a feed. You can associate only one resource with each feed. With an association, a specific source media is claiming ownership of the feed. */
 export const makeAssociateFeed = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(associateFeedOperation()),
   );
 
 /** Creates a custom dictionary for improving transcription accuracy. A dictionary contains custom words and phrases that the ASR engine might not recognize, such as brand names, technical terms, or proper nouns. You can reference a dictionary when configuring a smart subtitles output. */
 export const makeCreateDictionary = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(createDictionaryOperation()),
   );
 
 /** Creates a feed. The feed is the target for the live media stream that is being sent by the calling application. An example of a calling application is AWS Elemental MediaLive. */
 export const makeCreateFeed = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(createFeedOperation()),
+  );
+
+/** Creates a function. A function analyzes a feed by building a request from the feed's media and metadata, optionally sending that request to an Amazon Bedrock model in your account, and publishing the result to the feed's metadata timeline. */
+export const makeCreateFunction = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(elementalInferenceService)(createFunctionOperation()),
+  );
+
+/** Creates a question set. Use a question set to get answers about content that's specific to your business, in addition to the built-in contextual metadata classifications. A question set contains your own questions. You ask Elemental Inference these questions about each shot or scene of the media in a contextual metadata output, and Elemental Inference answers each question with scores. To use a question set, reference it in the customQuestions property of the contextual metadata configuration of a feed output. */
+export const makeCreateQuestionSet = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(elementalInferenceService)(createQuestionSetOperation()),
+  );
+
+/** Publishes the DRAFT version of the specified question set as a new version. The new version has the same name and questions as DRAFT, and you can't change it. DRAFT doesn't change, so you can continue to update it. */
+export const makeCreateQuestionSetVersion = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(elementalInferenceService)(
+      createQuestionSetVersionOperation(),
+    ),
   );
 
 /** Creates a schedule action on a feed. A schedule action applies configuration changes to the feed at a time that you specify, in the same way as an UpdateFeed request. */
 export const makeCreateScheduleAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(
       createScheduleActionOperation(),
     ),
@@ -891,25 +1258,45 @@ export const makeCreateScheduleAction = () =>
 
 /** Deletes the specified dictionary. You cannot delete a dictionary that is referenced by a feed. You must first remove the dictionary reference from the feed's subtitling configuration. */
 export const makeDeleteDictionary = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(deleteDictionaryOperation()),
   );
 
 /** Deletes the specified feed. You can delete the feed at any time. Elemental Inference doesn't block you from deleting a feed when the calling application is calling PutMedia or GetMetadata on that feed, although both these calls will start to fail. For more information about managing inactive feeds, see the Elemental Inference User Guide. */
 export const makeDeleteFeed = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(deleteFeedOperation()),
   );
 
 /** Deletes the resource-based policy attached to the specified feed. After you delete the policy, the operation revokes the cross-account access that the policy granted. Success means AWS accepted the request. */
 export const makeDeleteFeedPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(deleteFeedPolicyOperation()),
+  );
+
+/** Deletes a function. If any feed still references the function, the operation returns a ConflictException. A disabled function output still references the function. Use GetFunction to find those feeds, then remove the function output from each one with UpdateFeed, or delete the feed, before retrying. */
+export const makeDeleteFunction = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(elementalInferenceService)(deleteFunctionOperation()),
+  );
+
+/** Deletes the specified question set, including its DRAFT version and all its published versions. You can't delete a question set while any feed references any of its versions, including an archived feed. You must first remove the question set from the customQuestions configuration of each feed output that references it, or delete those feeds. */
+export const makeDeleteQuestionSet = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(elementalInferenceService)(deleteQuestionSetOperation()),
+  );
+
+/** Deletes a published version of the specified question set. You can't delete a version while a feed references it, including an archived feed. You can't restore a deleted version, and Elemental Inference doesn't reuse its number. Success means AWS accepted the request. */
+export const makeDeleteQuestionSetVersion = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(elementalInferenceService)(
+      deleteQuestionSetVersionOperation(),
+    ),
   );
 
 /** Deletes a schedule action from a feed. A deleted action never runs. */
 export const makeDeleteScheduleAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(
       deleteScheduleActionOperation(),
     ),
@@ -917,13 +1304,13 @@ export const makeDeleteScheduleAction = () =>
 
 /** Releases the resource (the source media) that is associated with this feed. The outputs in the feed become DISABLED. */
 export const makeDisassociateFeed = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(disassociateFeedOperation()),
   );
 
 /** Exports the entries from the specified dictionary. */
 export const makeExportDictionaryEntries = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(
       exportDictionaryEntriesOperation(),
     ),
@@ -931,43 +1318,75 @@ export const makeExportDictionaryEntries = () =>
 
 /** Retrieves information about the specified dictionary. */
 export const makeGetDictionary = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(getDictionaryOperation()),
   );
 
 /** Retrieves information about the specified feed. */
 export const makeGetFeed = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(getFeedOperation()),
   );
 
 /** Retrieves the resource-based policy attached to the specified feed. */
 export const makeGetFeedPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(getFeedPolicyOperation()),
   );
 
 /** Retrieves information about the specified fixture (a sports event, such as a specific basketball game). You obtain a fixtureId from SearchFixtures, or from the clipping output of a feed. */
 export const makeGetFixture = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(getFixtureOperation()),
+  );
+
+/** Retrieves the details of a function, including its expressions, the media context that Elemental Inference derived from the request expression, and the feeds that currently reference it. */
+export const makeGetFunction = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(elementalInferenceService)(getFunctionOperation()),
+  );
+
+/** Retrieves information about the specified question set at one version. By default, GetQuestionSet returns the DRAFT version. To retrieve a published version, specify questionSetVersion. */
+export const makeGetQuestionSet = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(elementalInferenceService)(getQuestionSetOperation()),
   );
 
 /** Lists the dictionaries in your account. This call returns one page. Use listDictionariesPages to read subsequent pages. */
 export const makeListDictionaries = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(listDictionariesOperation()),
   );
 
 /** Displays a list of feeds that belong to this AWS account. This call returns one page. Use listFeedsPages to read subsequent pages. */
 export const makeListFeeds = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(listFeedsOperation()),
+  );
+
+/** Lists the functions in this account, in this Region. Each entry is a summary. To get the expressions of a function, use GetFunction. This call returns one page. Use listFunctionsPages to read subsequent pages. */
+export const makeListFunctions = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(elementalInferenceService)(listFunctionsOperation()),
+  );
+
+/** Lists the versions of the specified question set. The list starts with the DRAFT version, followed by the published versions from the highest version number to the lowest. The list doesn't include deleted versions. This call returns one page. Use listQuestionSetVersionsPages to read subsequent pages. */
+export const makeListQuestionSetVersions = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(elementalInferenceService)(
+      listQuestionSetVersionsOperation(),
+    ),
+  );
+
+/** Lists the question sets in your account. The response doesn't include the questions in each question set. To retrieve them, use GetQuestionSet. This call returns one page. Use listQuestionSetsPages to read subsequent pages. */
+export const makeListQuestionSets = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(elementalInferenceService)(listQuestionSetsOperation()),
   );
 
 /** Displays a list of the schedule actions on a feed, including the status of each action and, for a failed action, information about why it failed. This call returns one page. Use listScheduleActionsPages to read subsequent pages. */
 export const makeListScheduleActions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(
       listScheduleActionsOperation(),
     ),
@@ -975,7 +1394,7 @@ export const makeListScheduleActions = () =>
 
 /** List all tags that are on an Elemental Inference resource in the current region. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(
       listTagsForResourceOperation(),
     ),
@@ -983,42 +1402,54 @@ export const makeListTagsForResource = () =>
 
 /** Attaches or replaces a resource-based policy on the specified feed. A resource-based policy grants cross-account access to the feed. Success means AWS accepted the request. */
 export const makePutFeedPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(putFeedPolicyOperation()),
   );
 
 /** Searches for the fixtures (sports events, such as a specific basketball game) that are available for a sport in a date window. Each fixture in the response includes a fixtureId that you specify in the clipping output of a feed, so that Elemental Inference maps the event data for that fixture onto the clipping metadata. This operation is paginated: if there are more fixtures than fit in one page, the response includes a nextToken that you pass in a subsequent request. This call returns one page. Use searchFixturesPages to read subsequent pages. */
 export const makeSearchFixtures = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(searchFixturesOperation()),
   );
 
 /** Associates the specified tags to the resource identified by the specified resourceArn in the current region. If existing tags on a resource are not specified in the request parameters, they are not changed. When a resource is deleted, the tags associated with that resource are also deleted. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(tagResourceOperation()),
   );
 
 /** Deletes specified tags from the specified resource in the current region. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(untagResourceOperation()),
   );
 
 /** Updates the specified dictionary. */
 export const makeUpdateDictionary = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(updateDictionaryOperation()),
   );
 
 /** Updates the name and/or outputs in a feed. */
 export const makeUpdateFeed = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(elementalInferenceService)(updateFeedOperation()),
   );
 
+/** Updates a function. Include only the parameters that you want to change; parameters that you don't include aren't affected. Elemental Inference validates the updated expressions in the same way as CreateFunction. */
+export const makeUpdateFunction = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(elementalInferenceService)(updateFunctionOperation()),
+  );
+
+/** Updates the DRAFT version of the specified question set. UpdateQuestionSet doesn't create a version and doesn't change published versions. To publish the updated DRAFT as a new version, use CreateQuestionSetVersion. */
+export const makeUpdateQuestionSet = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(elementalInferenceService)(updateQuestionSetOperation()),
+  );
+
 /** The makeElementalInferenceClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeElementalInferenceClient = /* @__PURE__ */ FxEffect_map(
+export const makeElementalInferenceClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(elementalInferenceService);
@@ -1027,6 +1458,10 @@ export const makeElementalInferenceClient = /* @__PURE__ */ FxEffect_map(
     );
     const listDictionariesOperationDefinition = listDictionariesOperation();
     const listFeedsOperationDefinition = listFeedsOperation();
+    const listFunctionsOperationDefinition = listFunctionsOperation();
+    const listQuestionSetVersionsOperationDefinition =
+      listQuestionSetVersionsOperation();
+    const listQuestionSetsOperationDefinition = listQuestionSetsOperation();
     const listScheduleActionsOperationDefinition =
       listScheduleActionsOperation();
     const searchFixturesOperationDefinition = searchFixturesOperation();
@@ -1037,6 +1472,14 @@ export const makeElementalInferenceClient = /* @__PURE__ */ FxEffect_map(
       createDictionary: bindOperation(createDictionaryOperation()),
       /** Creates a feed. The feed is the target for the live media stream that is being sent by the calling application. An example of a calling application is AWS Elemental MediaLive. */
       createFeed: bindOperation(createFeedOperation()),
+      /** Creates a function. A function analyzes a feed by building a request from the feed's media and metadata, optionally sending that request to an Amazon Bedrock model in your account, and publishing the result to the feed's metadata timeline. */
+      createFunction: bindOperation(createFunctionOperation()),
+      /** Creates a question set. Use a question set to get answers about content that's specific to your business, in addition to the built-in contextual metadata classifications. A question set contains your own questions. You ask Elemental Inference these questions about each shot or scene of the media in a contextual metadata output, and Elemental Inference answers each question with scores. To use a question set, reference it in the customQuestions property of the contextual metadata configuration of a feed output. */
+      createQuestionSet: bindOperation(createQuestionSetOperation()),
+      /** Publishes the DRAFT version of the specified question set as a new version. The new version has the same name and questions as DRAFT, and you can't change it. DRAFT doesn't change, so you can continue to update it. */
+      createQuestionSetVersion: bindOperation(
+        createQuestionSetVersionOperation(),
+      ),
       /** Creates a schedule action on a feed. A schedule action applies configuration changes to the feed at a time that you specify, in the same way as an UpdateFeed request. */
       createScheduleAction: bindOperation(createScheduleActionOperation()),
       /** Deletes the specified dictionary. You cannot delete a dictionary that is referenced by a feed. You must first remove the dictionary reference from the feed's subtitling configuration. */
@@ -1045,6 +1488,14 @@ export const makeElementalInferenceClient = /* @__PURE__ */ FxEffect_map(
       deleteFeed: bindOperation(deleteFeedOperation()),
       /** Deletes the resource-based policy attached to the specified feed. After you delete the policy, the operation revokes the cross-account access that the policy granted. Success means AWS accepted the request. */
       deleteFeedPolicy: bindOperation(deleteFeedPolicyOperation()),
+      /** Deletes a function. If any feed still references the function, the operation returns a ConflictException. A disabled function output still references the function. Use GetFunction to find those feeds, then remove the function output from each one with UpdateFeed, or delete the feed, before retrying. */
+      deleteFunction: bindOperation(deleteFunctionOperation()),
+      /** Deletes the specified question set, including its DRAFT version and all its published versions. You can't delete a question set while any feed references any of its versions, including an archived feed. You must first remove the question set from the customQuestions configuration of each feed output that references it, or delete those feeds. */
+      deleteQuestionSet: bindOperation(deleteQuestionSetOperation()),
+      /** Deletes a published version of the specified question set. You can't delete a version while a feed references it, including an archived feed. You can't restore a deleted version, and Elemental Inference doesn't reuse its number. Success means AWS accepted the request. */
+      deleteQuestionSetVersion: bindOperation(
+        deleteQuestionSetVersionOperation(),
+      ),
       /** Deletes a schedule action from a feed. A deleted action never runs. */
       deleteScheduleAction: bindOperation(deleteScheduleActionOperation()),
       /** Releases the resource (the source media) that is associated with this feed. The outputs in the feed become DISABLED. */
@@ -1061,10 +1512,22 @@ export const makeElementalInferenceClient = /* @__PURE__ */ FxEffect_map(
       getFeedPolicy: bindOperation(getFeedPolicyOperation()),
       /** Retrieves information about the specified fixture (a sports event, such as a specific basketball game). You obtain a fixtureId from SearchFixtures, or from the clipping output of a feed. */
       getFixture: bindOperation(getFixtureOperation()),
+      /** Retrieves the details of a function, including its expressions, the media context that Elemental Inference derived from the request expression, and the feeds that currently reference it. */
+      getFunction: bindOperation(getFunctionOperation()),
+      /** Retrieves information about the specified question set at one version. By default, GetQuestionSet returns the DRAFT version. To retrieve a published version, specify questionSetVersion. */
+      getQuestionSet: bindOperation(getQuestionSetOperation()),
       /** Lists the dictionaries in your account. This call returns one page. Use listDictionariesPages to read subsequent pages. */
       listDictionaries: bindOperation(listDictionariesOperationDefinition),
       /** Displays a list of feeds that belong to this AWS account. This call returns one page. Use listFeedsPages to read subsequent pages. */
       listFeeds: bindOperation(listFeedsOperationDefinition),
+      /** Lists the functions in this account, in this Region. Each entry is a summary. To get the expressions of a function, use GetFunction. This call returns one page. Use listFunctionsPages to read subsequent pages. */
+      listFunctions: bindOperation(listFunctionsOperationDefinition),
+      /** Lists the versions of the specified question set. The list starts with the DRAFT version, followed by the published versions from the highest version number to the lowest. The list doesn't include deleted versions. This call returns one page. Use listQuestionSetVersionsPages to read subsequent pages. */
+      listQuestionSetVersions: bindOperation(
+        listQuestionSetVersionsOperationDefinition,
+      ),
+      /** Lists the question sets in your account. The response doesn't include the questions in each question set. To retrieve them, use GetQuestionSet. This call returns one page. Use listQuestionSetsPages to read subsequent pages. */
+      listQuestionSets: bindOperation(listQuestionSetsOperationDefinition),
       /** Displays a list of the schedule actions on a feed, including the status of each action and, for a failed action, information about why it failed. This call returns one page. Use listScheduleActionsPages to read subsequent pages. */
       listScheduleActions: bindOperation(
         listScheduleActionsOperationDefinition,
@@ -1083,12 +1546,26 @@ export const makeElementalInferenceClient = /* @__PURE__ */ FxEffect_map(
       updateDictionary: bindOperation(updateDictionaryOperation()),
       /** Updates the name and/or outputs in a feed. */
       updateFeed: bindOperation(updateFeedOperation()),
+      /** Updates a function. Include only the parameters that you want to change; parameters that you don't include aren't affected. Elemental Inference validates the updated expressions in the same way as CreateFunction. */
+      updateFunction: bindOperation(updateFunctionOperation()),
+      /** Updates the DRAFT version of the specified question set. UpdateQuestionSet doesn't create a version and doesn't change published versions. To publish the updated DRAFT as a new version, use CreateQuestionSetVersion. */
+      updateQuestionSet: bindOperation(updateQuestionSetOperation()),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listDictionariesPages: bindOperationPages(
         listDictionariesOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listFeedsPages: bindOperationPages(listFeedsOperationDefinition),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listFunctionsPages: bindOperationPages(listFunctionsOperationDefinition),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listQuestionSetVersionsPages: bindOperationPages(
+        listQuestionSetVersionsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listQuestionSetsPages: bindOperationPages(
+        listQuestionSetsOperationDefinition,
+      ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listScheduleActionsPages: bindOperationPages(
         listScheduleActionsOperationDefinition,

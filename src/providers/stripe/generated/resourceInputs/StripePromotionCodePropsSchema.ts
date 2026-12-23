@@ -46,7 +46,7 @@ export const StripePromotionCodePropsSchema = annotateResourceSchema(
     code: Schema.optionalKey(
       Schema.String.annotate({
         description:
-          "The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for a specific customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), and dashes (-).\n\nIf left blank, we will generate one automatically.",
+          "The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for a specific customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), dashes (-), and underscores (_).\n\nIf left blank, we will generate one automatically.",
       }).check(
         Schema.isMaxCodePoints(500).annotate({
           expected: "a string with at most 500 code points",
@@ -79,15 +79,27 @@ export const StripePromotionCodePropsSchema = annotateResourceSchema(
     expires_at: Schema.optionalKey(
       Schema.Number.annotate({
         description:
-          "The timestamp at which this promotion code will expire. If the coupon has specified a `redeems_by`, then this value cannot be after the coupon's `redeems_by`.",
+          "The timestamp at which this promotion code will expire. If the coupon has specified a `redeem_by`, then this value cannot be after the coupon's `redeem_by`.",
         format: "unix-time",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ),
     max_redemptions: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "A positive integer specifying the number of times the promotion code can be redeemed. If the coupon has specified a `max_redemptions`, then this value cannot be greater than the coupon's `max_redemptions`.",
-      }).check(Schema.isInt().annotate({ expected: "an integer" })),
+      })
+        .check(Schema.isInt().annotate({ expected: "an integer" }))
+        .check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
     ),
     metadata: Schema.optionalKey(
       StripePromotionCodePropsSchemaInputResourceInputProperties,

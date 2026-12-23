@@ -337,6 +337,7 @@ export class AwsOpenApi extends Context.Service<AwsOpenApi>()(
               bindings: request["x-aws-http-bindings"],
               status: Number(status),
               body: declaration.requestBody !== undefined,
+              requestChecksum: request["x-aws-request-checksum"],
               requestBlob: request["x-aws-binary-request"],
               response: request["x-aws-rest-response"],
             })),

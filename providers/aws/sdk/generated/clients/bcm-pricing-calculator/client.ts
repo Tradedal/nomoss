@@ -4,84 +4,86 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  BatchCreateBillScenarioCommitmentModificationRequest as Schemas_BatchCreateBillScenarioCommitmentModificationRequest,
-  BatchCreateBillScenarioCommitmentModificationResponse as Schemas_BatchCreateBillScenarioCommitmentModificationResponse,
-  BatchCreateBillScenarioUsageModificationRequest as Schemas_BatchCreateBillScenarioUsageModificationRequest,
-  BatchCreateBillScenarioUsageModificationResponse as Schemas_BatchCreateBillScenarioUsageModificationResponse,
-  BatchCreateWorkloadEstimateUsageRequest as Schemas_BatchCreateWorkloadEstimateUsageRequest,
-  BatchCreateWorkloadEstimateUsageResponse as Schemas_BatchCreateWorkloadEstimateUsageResponse,
-  BatchDeleteBillScenarioCommitmentModificationRequest as Schemas_BatchDeleteBillScenarioCommitmentModificationRequest,
-  BatchDeleteBillScenarioCommitmentModificationResponse as Schemas_BatchDeleteBillScenarioCommitmentModificationResponse,
-  BatchDeleteBillScenarioUsageModificationRequest as Schemas_BatchDeleteBillScenarioUsageModificationRequest,
-  BatchDeleteBillScenarioUsageModificationResponse as Schemas_BatchDeleteBillScenarioUsageModificationResponse,
-  BatchDeleteWorkloadEstimateUsageRequest as Schemas_BatchDeleteWorkloadEstimateUsageRequest,
-  BatchDeleteWorkloadEstimateUsageResponse as Schemas_BatchDeleteWorkloadEstimateUsageResponse,
-  BatchUpdateBillScenarioCommitmentModificationRequest as Schemas_BatchUpdateBillScenarioCommitmentModificationRequest,
-  BatchUpdateBillScenarioCommitmentModificationResponse as Schemas_BatchUpdateBillScenarioCommitmentModificationResponse,
-  BatchUpdateBillScenarioUsageModificationRequest as Schemas_BatchUpdateBillScenarioUsageModificationRequest,
-  BatchUpdateBillScenarioUsageModificationResponse as Schemas_BatchUpdateBillScenarioUsageModificationResponse,
-  BatchUpdateWorkloadEstimateUsageRequest as Schemas_BatchUpdateWorkloadEstimateUsageRequest,
-  BatchUpdateWorkloadEstimateUsageResponse as Schemas_BatchUpdateWorkloadEstimateUsageResponse,
-  ConflictException as Schemas_ConflictException,
-  CreateBillEstimateRequest as Schemas_CreateBillEstimateRequest,
-  CreateBillEstimateResponse as Schemas_CreateBillEstimateResponse,
-  CreateBillScenarioRequest as Schemas_CreateBillScenarioRequest,
-  CreateBillScenarioResponse as Schemas_CreateBillScenarioResponse,
-  CreateWorkloadEstimateRequest as Schemas_CreateWorkloadEstimateRequest,
-  CreateWorkloadEstimateResponse as Schemas_CreateWorkloadEstimateResponse,
-  DataUnavailableException as Schemas_DataUnavailableException,
-  DeleteBillEstimateRequest as Schemas_DeleteBillEstimateRequest,
-  DeleteBillScenarioRequest as Schemas_DeleteBillScenarioRequest,
-  DeleteWorkloadEstimateRequest as Schemas_DeleteWorkloadEstimateRequest,
-  GetBillEstimateRequest as Schemas_GetBillEstimateRequest,
-  GetBillEstimateResponse as Schemas_GetBillEstimateResponse,
-  GetBillScenarioRequest as Schemas_GetBillScenarioRequest,
-  GetBillScenarioResponse as Schemas_GetBillScenarioResponse,
-  GetPreferencesRequest as Schemas_GetPreferencesRequest,
-  GetPreferencesResponse as Schemas_GetPreferencesResponse,
-  GetWorkloadEstimateRequest as Schemas_GetWorkloadEstimateRequest,
-  GetWorkloadEstimateResponse as Schemas_GetWorkloadEstimateResponse,
-  InternalServerException as Schemas_InternalServerException,
-  ListBillEstimateCommitmentsRequest as Schemas_ListBillEstimateCommitmentsRequest,
-  ListBillEstimateCommitmentsResponse as Schemas_ListBillEstimateCommitmentsResponse,
-  ListBillEstimateInputCommitmentModificationsRequest as Schemas_ListBillEstimateInputCommitmentModificationsRequest,
-  ListBillEstimateInputCommitmentModificationsResponse as Schemas_ListBillEstimateInputCommitmentModificationsResponse,
-  ListBillEstimateInputUsageModificationsRequest as Schemas_ListBillEstimateInputUsageModificationsRequest,
-  ListBillEstimateInputUsageModificationsResponse as Schemas_ListBillEstimateInputUsageModificationsResponse,
-  ListBillEstimateLineItemsRequest as Schemas_ListBillEstimateLineItemsRequest,
-  ListBillEstimateLineItemsResponse as Schemas_ListBillEstimateLineItemsResponse,
-  ListBillEstimatesRequest as Schemas_ListBillEstimatesRequest,
-  ListBillEstimatesResponse as Schemas_ListBillEstimatesResponse,
-  ListBillScenarioCommitmentModificationsRequest as Schemas_ListBillScenarioCommitmentModificationsRequest,
-  ListBillScenarioCommitmentModificationsResponse as Schemas_ListBillScenarioCommitmentModificationsResponse,
-  ListBillScenariosRequest as Schemas_ListBillScenariosRequest,
-  ListBillScenariosResponse as Schemas_ListBillScenariosResponse,
-  ListBillScenarioUsageModificationsRequest as Schemas_ListBillScenarioUsageModificationsRequest,
-  ListBillScenarioUsageModificationsResponse as Schemas_ListBillScenarioUsageModificationsResponse,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  ListWorkloadEstimatesRequest as Schemas_ListWorkloadEstimatesRequest,
-  ListWorkloadEstimatesResponse as Schemas_ListWorkloadEstimatesResponse,
-  ListWorkloadEstimateUsageRequest as Schemas_ListWorkloadEstimateUsageRequest,
-  ListWorkloadEstimateUsageResponse as Schemas_ListWorkloadEstimateUsageResponse,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateBillEstimateRequest as Schemas_UpdateBillEstimateRequest,
-  UpdateBillEstimateResponse as Schemas_UpdateBillEstimateResponse,
-  UpdateBillScenarioRequest as Schemas_UpdateBillScenarioRequest,
-  UpdateBillScenarioResponse as Schemas_UpdateBillScenarioResponse,
-  UpdatePreferencesRequest as Schemas_UpdatePreferencesRequest,
-  UpdatePreferencesResponse as Schemas_UpdatePreferencesResponse,
-  UpdateWorkloadEstimateRequest as Schemas_UpdateWorkloadEstimateRequest,
-  UpdateWorkloadEstimateResponse as Schemas_UpdateWorkloadEstimateResponse,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  BatchCreateBillScenarioCommitmentModificationRequest,
+  BatchCreateBillScenarioCommitmentModificationResponse,
+  BatchCreateBillScenarioUsageModificationRequest,
+  BatchCreateBillScenarioUsageModificationResponse,
+  BatchCreateWorkloadEstimateUsageRequest,
+  BatchCreateWorkloadEstimateUsageResponse,
+  BatchDeleteBillScenarioCommitmentModificationRequest,
+  BatchDeleteBillScenarioCommitmentModificationResponse,
+  BatchDeleteBillScenarioUsageModificationRequest,
+  BatchDeleteBillScenarioUsageModificationResponse,
+  BatchDeleteWorkloadEstimateUsageRequest,
+  BatchDeleteWorkloadEstimateUsageResponse,
+  BatchUpdateBillScenarioCommitmentModificationRequest,
+  BatchUpdateBillScenarioCommitmentModificationResponse,
+  BatchUpdateBillScenarioUsageModificationRequest,
+  BatchUpdateBillScenarioUsageModificationResponse,
+  BatchUpdateWorkloadEstimateUsageRequest,
+  BatchUpdateWorkloadEstimateUsageResponse,
+  ConflictException,
+  CreateBillEstimateRequest,
+  CreateBillEstimateResponse,
+  CreateBillScenarioRequest,
+  CreateBillScenarioResponse,
+  CreateWorkloadEstimateRequest,
+  CreateWorkloadEstimateResponse,
+  DataUnavailableException,
+  DeleteBillEstimateRequest,
+  DeleteBillScenarioRequest,
+  DeleteWorkloadEstimateRequest,
+  GetBillEstimateRequest,
+  GetBillEstimateResponse,
+  GetBillScenarioRequest,
+  GetBillScenarioResponse,
+  GetPreferencesRequest,
+  GetPreferencesResponse,
+  GetUsageLinesEstimatedCostRequest,
+  GetUsageLinesEstimatedCostResponse,
+  GetWorkloadEstimateRequest,
+  GetWorkloadEstimateResponse,
+  InternalServerException,
+  ListBillEstimateCommitmentsRequest,
+  ListBillEstimateCommitmentsResponse,
+  ListBillEstimateInputCommitmentModificationsRequest,
+  ListBillEstimateInputCommitmentModificationsResponse,
+  ListBillEstimateInputUsageModificationsRequest,
+  ListBillEstimateInputUsageModificationsResponse,
+  ListBillEstimateLineItemsRequest,
+  ListBillEstimateLineItemsResponse,
+  ListBillEstimatesRequest,
+  ListBillEstimatesResponse,
+  ListBillScenarioCommitmentModificationsRequest,
+  ListBillScenarioCommitmentModificationsResponse,
+  ListBillScenariosRequest,
+  ListBillScenariosResponse,
+  ListBillScenarioUsageModificationsRequest,
+  ListBillScenarioUsageModificationsResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  ListWorkloadEstimatesRequest,
+  ListWorkloadEstimatesResponse,
+  ListWorkloadEstimateUsageRequest,
+  ListWorkloadEstimateUsageResponse,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateBillEstimateRequest,
+  UpdateBillEstimateResponse,
+  UpdateBillScenarioRequest,
+  UpdateBillScenarioResponse,
+  UpdatePreferencesRequest,
+  UpdatePreferencesResponse,
+  UpdateWorkloadEstimateRequest,
+  UpdateWorkloadEstimateResponse,
+  ValidationException,
 } from "./schemas.js";
 
 export const bcmPricingCalculatorService: AwsServiceDefinition = {
@@ -224,54 +226,54 @@ export const bcmPricingCalculatorService: AwsServiceDefinition = {
 const bcmPricingCalculatorErrorDataUnavailableException = {
   name: "DataUnavailableException",
   retryable: null,
-  schema: Schemas_DataUnavailableException,
+  schema: DataUnavailableException,
 };
 
 const bcmPricingCalculatorErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const bcmPricingCalculatorErrorAccessDeniedException = {
   name: "AccessDeniedException",
   code: "AccessDeniedCode",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const bcmPricingCalculatorErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   code: "ResourceNotFoundCode",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const bcmPricingCalculatorErrorConflictException = {
   name: "ConflictException",
   code: "ConflictCode",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const bcmPricingCalculatorErrorThrottlingException = {
   name: "ThrottlingException",
   code: "ThrottlingCode",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const bcmPricingCalculatorErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const bcmPricingCalculatorErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   code: "ServiceQuotaCode",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const batchCreateBillScenarioCommitmentModificationOperation = () =>
@@ -286,15 +288,14 @@ const batchCreateBillScenarioCommitmentModificationOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload:
-        Schemas_BatchCreateBillScenarioCommitmentModificationRequest.pipe(
-          HttpApiSchema_asJson({
-            contentType: "application/x-amz-json-1.0",
-          }),
-        ),
+      payload: BatchCreateBillScenarioCommitmentModificationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
     },
-    input: Schemas_BatchCreateBillScenarioCommitmentModificationRequest,
-    output: Schemas_BatchCreateBillScenarioCommitmentModificationResponse,
+    input: BatchCreateBillScenarioCommitmentModificationRequest,
+    output: BatchCreateBillScenarioCommitmentModificationResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -318,14 +319,14 @@ const batchCreateBillScenarioUsageModificationOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_BatchCreateBillScenarioUsageModificationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: BatchCreateBillScenarioUsageModificationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_BatchCreateBillScenarioUsageModificationRequest,
-    output: Schemas_BatchCreateBillScenarioUsageModificationResponse,
+    input: BatchCreateBillScenarioUsageModificationRequest,
+    output: BatchCreateBillScenarioUsageModificationResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -350,14 +351,14 @@ const batchCreateWorkloadEstimateUsageOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_BatchCreateWorkloadEstimateUsageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: BatchCreateWorkloadEstimateUsageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_BatchCreateWorkloadEstimateUsageRequest,
-    output: Schemas_BatchCreateWorkloadEstimateUsageResponse,
+    input: BatchCreateWorkloadEstimateUsageRequest,
+    output: BatchCreateWorkloadEstimateUsageResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -381,15 +382,14 @@ const batchDeleteBillScenarioCommitmentModificationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload:
-        Schemas_BatchDeleteBillScenarioCommitmentModificationRequest.pipe(
-          HttpApiSchema_asJson({
-            contentType: "application/x-amz-json-1.0",
-          }),
-        ),
+      payload: BatchDeleteBillScenarioCommitmentModificationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
     },
-    input: Schemas_BatchDeleteBillScenarioCommitmentModificationRequest,
-    output: Schemas_BatchDeleteBillScenarioCommitmentModificationResponse,
+    input: BatchDeleteBillScenarioCommitmentModificationRequest,
+    output: BatchDeleteBillScenarioCommitmentModificationResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -412,14 +412,14 @@ const batchDeleteBillScenarioUsageModificationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_BatchDeleteBillScenarioUsageModificationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: BatchDeleteBillScenarioUsageModificationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_BatchDeleteBillScenarioUsageModificationRequest,
-    output: Schemas_BatchDeleteBillScenarioUsageModificationResponse,
+    input: BatchDeleteBillScenarioUsageModificationRequest,
+    output: BatchDeleteBillScenarioUsageModificationResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -443,14 +443,14 @@ const batchDeleteWorkloadEstimateUsageOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_BatchDeleteWorkloadEstimateUsageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: BatchDeleteWorkloadEstimateUsageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_BatchDeleteWorkloadEstimateUsageRequest,
-    output: Schemas_BatchDeleteWorkloadEstimateUsageResponse,
+    input: BatchDeleteWorkloadEstimateUsageRequest,
+    output: BatchDeleteWorkloadEstimateUsageResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -473,15 +473,14 @@ const batchUpdateBillScenarioCommitmentModificationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload:
-        Schemas_BatchUpdateBillScenarioCommitmentModificationRequest.pipe(
-          HttpApiSchema_asJson({
-            contentType: "application/x-amz-json-1.0",
-          }),
-        ),
+      payload: BatchUpdateBillScenarioCommitmentModificationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
     },
-    input: Schemas_BatchUpdateBillScenarioCommitmentModificationRequest,
-    output: Schemas_BatchUpdateBillScenarioCommitmentModificationResponse,
+    input: BatchUpdateBillScenarioCommitmentModificationRequest,
+    output: BatchUpdateBillScenarioCommitmentModificationResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -504,14 +503,14 @@ const batchUpdateBillScenarioUsageModificationOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_BatchUpdateBillScenarioUsageModificationRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: BatchUpdateBillScenarioUsageModificationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_BatchUpdateBillScenarioUsageModificationRequest,
-    output: Schemas_BatchUpdateBillScenarioUsageModificationResponse,
+    input: BatchUpdateBillScenarioUsageModificationRequest,
+    output: BatchUpdateBillScenarioUsageModificationResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -535,14 +534,14 @@ const batchUpdateWorkloadEstimateUsageOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_BatchUpdateWorkloadEstimateUsageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: BatchUpdateWorkloadEstimateUsageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_BatchUpdateWorkloadEstimateUsageRequest,
-    output: Schemas_BatchUpdateWorkloadEstimateUsageResponse,
+    input: BatchUpdateWorkloadEstimateUsageRequest,
+    output: BatchUpdateWorkloadEstimateUsageResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -565,14 +564,14 @@ const createBillEstimateOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateBillEstimateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateBillEstimateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateBillEstimateRequest,
-    output: Schemas_CreateBillEstimateResponse,
+    input: CreateBillEstimateRequest,
+    output: CreateBillEstimateResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -595,14 +594,14 @@ const createBillScenarioOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateBillScenarioRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateBillScenarioRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateBillScenarioRequest,
-    output: Schemas_CreateBillScenarioResponse,
+    input: CreateBillScenarioRequest,
+    output: CreateBillScenarioResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -625,14 +624,14 @@ const createWorkloadEstimateOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateWorkloadEstimateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateWorkloadEstimateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateWorkloadEstimateRequest,
-    output: Schemas_CreateWorkloadEstimateResponse,
+    input: CreateWorkloadEstimateRequest,
+    output: CreateWorkloadEstimateResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -654,13 +653,13 @@ const deleteBillEstimateOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteBillEstimateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteBillEstimateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteBillEstimateRequest,
+    input: DeleteBillEstimateRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
@@ -682,13 +681,13 @@ const deleteBillScenarioOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteBillScenarioRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteBillScenarioRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteBillScenarioRequest,
+    input: DeleteBillScenarioRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
@@ -710,13 +709,13 @@ const deleteWorkloadEstimateOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeleteWorkloadEstimateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteWorkloadEstimateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteWorkloadEstimateRequest,
+    input: DeleteWorkloadEstimateRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
@@ -737,14 +736,14 @@ const getBillEstimateOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetBillEstimateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetBillEstimateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetBillEstimateRequest,
-    output: Schemas_GetBillEstimateResponse,
+    input: GetBillEstimateRequest,
+    output: GetBillEstimateResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -765,14 +764,14 @@ const getBillScenarioOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetBillScenarioRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetBillScenarioRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetBillScenarioRequest,
-    output: Schemas_GetBillScenarioResponse,
+    input: GetBillScenarioRequest,
+    output: GetBillScenarioResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -793,14 +792,41 @@ const getPreferencesOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetPreferencesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetPreferencesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetPreferencesRequest,
-    output: Schemas_GetPreferencesResponse,
+    input: GetPreferencesRequest,
+    output: GetPreferencesResponse,
+    errors: [
+      bcmPricingCalculatorErrorDataUnavailableException,
+      bcmPricingCalculatorErrorValidationException,
+      bcmPricingCalculatorErrorAccessDeniedException,
+      bcmPricingCalculatorErrorThrottlingException,
+      bcmPricingCalculatorErrorInternalServerException,
+    ],
+  }) as const;
+
+const getUsageLinesEstimatedCostOperation = () =>
+  ({
+    name: "GetUsageLinesEstimatedCost",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSBCMPricingCalculator.GetUsageLinesEstimatedCost",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: GetUsageLinesEstimatedCostRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: GetUsageLinesEstimatedCostRequest,
+    output: GetUsageLinesEstimatedCostResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -820,14 +846,14 @@ const getWorkloadEstimateOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetWorkloadEstimateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetWorkloadEstimateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetWorkloadEstimateRequest,
-    output: Schemas_GetWorkloadEstimateResponse,
+    input: GetWorkloadEstimateRequest,
+    output: GetWorkloadEstimateResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -852,14 +878,14 @@ const listBillEstimateCommitmentsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListBillEstimateCommitmentsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListBillEstimateCommitmentsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListBillEstimateCommitmentsRequest,
-    output: Schemas_ListBillEstimateCommitmentsResponse,
+    input: ListBillEstimateCommitmentsRequest,
+    output: ListBillEstimateCommitmentsResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -885,14 +911,14 @@ const listBillEstimateInputCommitmentModificationsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListBillEstimateInputCommitmentModificationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListBillEstimateInputCommitmentModificationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListBillEstimateInputCommitmentModificationsRequest,
-    output: Schemas_ListBillEstimateInputCommitmentModificationsResponse,
+    input: ListBillEstimateInputCommitmentModificationsRequest,
+    output: ListBillEstimateInputCommitmentModificationsResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -918,14 +944,14 @@ const listBillEstimateInputUsageModificationsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListBillEstimateInputUsageModificationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListBillEstimateInputUsageModificationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListBillEstimateInputUsageModificationsRequest,
-    output: Schemas_ListBillEstimateInputUsageModificationsResponse,
+    input: ListBillEstimateInputUsageModificationsRequest,
+    output: ListBillEstimateInputUsageModificationsResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -950,14 +976,14 @@ const listBillEstimateLineItemsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListBillEstimateLineItemsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListBillEstimateLineItemsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListBillEstimateLineItemsRequest,
-    output: Schemas_ListBillEstimateLineItemsResponse,
+    input: ListBillEstimateLineItemsRequest,
+    output: ListBillEstimateLineItemsResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -982,14 +1008,14 @@ const listBillEstimatesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListBillEstimatesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListBillEstimatesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListBillEstimatesRequest,
-    output: Schemas_ListBillEstimatesResponse,
+    input: ListBillEstimatesRequest,
+    output: ListBillEstimatesResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -1014,14 +1040,14 @@ const listBillScenarioCommitmentModificationsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListBillScenarioCommitmentModificationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListBillScenarioCommitmentModificationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListBillScenarioCommitmentModificationsRequest,
-    output: Schemas_ListBillScenarioCommitmentModificationsResponse,
+    input: ListBillScenarioCommitmentModificationsRequest,
+    output: ListBillScenarioCommitmentModificationsResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -1047,14 +1073,14 @@ const listBillScenarioUsageModificationsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListBillScenarioUsageModificationsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListBillScenarioUsageModificationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListBillScenarioUsageModificationsRequest,
-    output: Schemas_ListBillScenarioUsageModificationsResponse,
+    input: ListBillScenarioUsageModificationsRequest,
+    output: ListBillScenarioUsageModificationsResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -1079,14 +1105,14 @@ const listBillScenariosOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListBillScenariosRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListBillScenariosRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListBillScenariosRequest,
-    output: Schemas_ListBillScenariosResponse,
+    input: ListBillScenariosRequest,
+    output: ListBillScenariosResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -1106,14 +1132,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       bcmPricingCalculatorErrorValidationException,
       bcmPricingCalculatorErrorAccessDeniedException,
@@ -1137,14 +1163,14 @@ const listWorkloadEstimateUsageOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListWorkloadEstimateUsageRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListWorkloadEstimateUsageRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListWorkloadEstimateUsageRequest,
-    output: Schemas_ListWorkloadEstimateUsageResponse,
+    input: ListWorkloadEstimateUsageRequest,
+    output: ListWorkloadEstimateUsageResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -1169,14 +1195,14 @@ const listWorkloadEstimatesOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListWorkloadEstimatesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListWorkloadEstimatesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListWorkloadEstimatesRequest,
-    output: Schemas_ListWorkloadEstimatesResponse,
+    input: ListWorkloadEstimatesRequest,
+    output: ListWorkloadEstimatesResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -1196,13 +1222,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       bcmPricingCalculatorErrorValidationException,
@@ -1224,13 +1250,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       bcmPricingCalculatorErrorValidationException,
@@ -1251,14 +1277,14 @@ const updateBillEstimateOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateBillEstimateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateBillEstimateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateBillEstimateRequest,
-    output: Schemas_UpdateBillEstimateResponse,
+    input: UpdateBillEstimateRequest,
+    output: UpdateBillEstimateResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -1280,14 +1306,14 @@ const updateBillScenarioOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateBillScenarioRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateBillScenarioRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateBillScenarioRequest,
-    output: Schemas_UpdateBillScenarioResponse,
+    input: UpdateBillScenarioRequest,
+    output: UpdateBillScenarioResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -1309,14 +1335,14 @@ const updatePreferencesOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdatePreferencesRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdatePreferencesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdatePreferencesRequest,
-    output: Schemas_UpdatePreferencesResponse,
+    input: UpdatePreferencesRequest,
+    output: UpdatePreferencesResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -1337,14 +1363,14 @@ const updateWorkloadEstimateOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdateWorkloadEstimateRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateWorkloadEstimateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateWorkloadEstimateRequest,
-    output: Schemas_UpdateWorkloadEstimateResponse,
+    input: UpdateWorkloadEstimateRequest,
+    output: UpdateWorkloadEstimateResponse,
     errors: [
       bcmPricingCalculatorErrorDataUnavailableException,
       bcmPricingCalculatorErrorValidationException,
@@ -1358,7 +1384,7 @@ const updateWorkloadEstimateOperation = () =>
 
 /** Create Compute Savings Plans, EC2 Instance Savings Plans, or EC2 Reserved Instances commitments that you want to model in a Bill Scenario. */
 export const makeBatchCreateBillScenarioCommitmentModification = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       batchCreateBillScenarioCommitmentModificationOperation(),
     ),
@@ -1366,7 +1392,7 @@ export const makeBatchCreateBillScenarioCommitmentModification = () =>
 
 /** Create Amazon Web Services service usage that you want to model in a Bill Scenario. */
 export const makeBatchCreateBillScenarioUsageModification = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       batchCreateBillScenarioUsageModificationOperation(),
     ),
@@ -1374,31 +1400,31 @@ export const makeBatchCreateBillScenarioUsageModification = () =>
 
 /** Create Amazon Web Services service usage that you want to model in a Workload Estimate. */
 export const makeBatchCreateWorkloadEstimateUsage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       batchCreateWorkloadEstimateUsageOperation(),
     ),
   );
 
-/** Delete commitment that you have created in a Bill Scenario. You can only delete a commitment that you had added and cannot model deletion (or removal) of a existing commitment. If you want model deletion of an existing commitment, see the negate BillScenarioCommitmentModificationAction of BatchCreateBillScenarioCommitmentModification operation. */
+/** Delete commitment that you have created in a Bill Scenario. You can only delete a commitment that you had added and can't model deletion (or removal) of a existing commitment. If you want model deletion of an existing commitment, see the negate BillScenarioCommitmentModificationAction of BatchCreateBillScenarioCommitmentModification operation. */
 export const makeBatchDeleteBillScenarioCommitmentModification = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       batchDeleteBillScenarioCommitmentModificationOperation(),
     ),
   );
 
-/** Delete usage that you have created in a Bill Scenario. You can only delete usage that you had added and cannot model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see BatchUpdateBillScenarioUsageModification. */
+/** Delete usage that you have created in a Bill Scenario. You can only delete usage that you had added and can't model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see BatchUpdateBillScenarioUsageModification. */
 export const makeBatchDeleteBillScenarioUsageModification = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       batchDeleteBillScenarioUsageModificationOperation(),
     ),
   );
 
-/** Delete usage that you have created in a Workload estimate. You can only delete usage that you had added and cannot model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see BatchUpdateWorkloadEstimateUsage. */
+/** Delete usage that you have created in a Workload estimate. You can only delete usage that you had added and can't model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see BatchUpdateWorkloadEstimateUsage. */
 export const makeBatchDeleteWorkloadEstimateUsage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       batchDeleteWorkloadEstimateUsageOperation(),
     ),
@@ -1406,7 +1432,7 @@ export const makeBatchDeleteWorkloadEstimateUsage = () =>
 
 /** Update a newly added or existing commitment. You can update the commitment group based on a commitment ID and a Bill scenario ID. */
 export const makeBatchUpdateBillScenarioCommitmentModification = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       batchUpdateBillScenarioCommitmentModificationOperation(),
     ),
@@ -1414,7 +1440,7 @@ export const makeBatchUpdateBillScenarioCommitmentModification = () =>
 
 /** Update a newly added or existing usage lines. You can update the usage amounts, usage hour, and usage group based on a usage ID and a Bill scenario ID. */
 export const makeBatchUpdateBillScenarioUsageModification = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       batchUpdateBillScenarioUsageModificationOperation(),
     ),
@@ -1422,7 +1448,7 @@ export const makeBatchUpdateBillScenarioUsageModification = () =>
 
 /** Update a newly added or existing usage lines. You can update the usage amounts and usage group based on a usage ID and a Workload estimate ID. */
 export const makeBatchUpdateWorkloadEstimateUsage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       batchUpdateWorkloadEstimateUsageOperation(),
     ),
@@ -1430,7 +1456,7 @@ export const makeBatchUpdateWorkloadEstimateUsage = () =>
 
 /** Create a Bill estimate from a Bill scenario. In the Bill scenario you can model usage addition, usage changes, and usage removal. You can also model commitment addition and commitment removal. After all changes in a Bill scenario is made satisfactorily, you can call this API with a Bill scenario ID to generate the Bill estimate. Bill estimate calculates the pre-tax cost for your consolidated billing family, incorporating all modeled usage and commitments alongside existing usage and commitments from your most recent completed anniversary bill, with any applicable discounts applied. */
 export const makeCreateBillEstimate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       createBillEstimateOperation(),
     ),
@@ -1438,7 +1464,7 @@ export const makeCreateBillEstimate = () =>
 
 /** Creates a new bill scenario to model potential changes to Amazon Web Services usage and costs. */
 export const makeCreateBillScenario = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       createBillScenarioOperation(),
     ),
@@ -1446,7 +1472,7 @@ export const makeCreateBillScenario = () =>
 
 /** Creates a new workload estimate to model costs for a specific workload. */
 export const makeCreateWorkloadEstimate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       createWorkloadEstimateOperation(),
     ),
@@ -1454,7 +1480,7 @@ export const makeCreateWorkloadEstimate = () =>
 
 /** Deletes an existing bill estimate. Success means AWS accepted the request. */
 export const makeDeleteBillEstimate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       deleteBillEstimateOperation(),
     ),
@@ -1462,7 +1488,7 @@ export const makeDeleteBillEstimate = () =>
 
 /** Deletes an existing bill scenario. Success means AWS accepted the request. */
 export const makeDeleteBillScenario = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       deleteBillScenarioOperation(),
     ),
@@ -1470,7 +1496,7 @@ export const makeDeleteBillScenario = () =>
 
 /** Deletes an existing workload estimate. Success means AWS accepted the request. */
 export const makeDeleteWorkloadEstimate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       deleteWorkloadEstimateOperation(),
     ),
@@ -1478,25 +1504,33 @@ export const makeDeleteWorkloadEstimate = () =>
 
 /** Retrieves details of a specific bill estimate. */
 export const makeGetBillEstimate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(getBillEstimateOperation()),
   );
 
 /** Retrieves details of a specific bill scenario. */
 export const makeGetBillScenario = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(getBillScenarioOperation()),
   );
 
 /** Retrieves the current preferences for Pricing Calculator. */
 export const makeGetPreferences = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(getPreferencesOperation()),
+  );
+
+/** Retrieves the estimated cost of a list of usage lines. Each usage line identifies a billing line by its service code, usage type, and operation, and includes the usage amount to price. The estimate is based on Amazon Web Services pricing data and the rate type you choose. It doesn't include taxes, and your actual charges depend on your usage. */
+export const makeGetUsageLinesEstimatedCost = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(bcmPricingCalculatorService)(
+      getUsageLinesEstimatedCostOperation(),
+    ),
   );
 
 /** Retrieves details of a specific workload estimate. */
 export const makeGetWorkloadEstimate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       getWorkloadEstimateOperation(),
     ),
@@ -1504,7 +1538,7 @@ export const makeGetWorkloadEstimate = () =>
 
 /** Lists the commitments associated with a bill estimate. This call returns one page. Use listBillEstimateCommitmentsPages to read subsequent pages. */
 export const makeListBillEstimateCommitments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       listBillEstimateCommitmentsOperation(),
     ),
@@ -1512,7 +1546,7 @@ export const makeListBillEstimateCommitments = () =>
 
 /** Lists the input commitment modifications associated with a bill estimate. This call returns one page. Use listBillEstimateInputCommitmentModificationsPages to read subsequent pages. */
 export const makeListBillEstimateInputCommitmentModifications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       listBillEstimateInputCommitmentModificationsOperation(),
     ),
@@ -1520,7 +1554,7 @@ export const makeListBillEstimateInputCommitmentModifications = () =>
 
 /** Lists the input usage modifications associated with a bill estimate. This call returns one page. Use listBillEstimateInputUsageModificationsPages to read subsequent pages. */
 export const makeListBillEstimateInputUsageModifications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       listBillEstimateInputUsageModificationsOperation(),
     ),
@@ -1528,7 +1562,7 @@ export const makeListBillEstimateInputUsageModifications = () =>
 
 /** Lists the line items associated with a bill estimate. This call returns one page. Use listBillEstimateLineItemsPages to read subsequent pages. */
 export const makeListBillEstimateLineItems = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       listBillEstimateLineItemsOperation(),
     ),
@@ -1536,7 +1570,7 @@ export const makeListBillEstimateLineItems = () =>
 
 /** Lists all bill estimates for the account. This call returns one page. Use listBillEstimatesPages to read subsequent pages. */
 export const makeListBillEstimates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       listBillEstimatesOperation(),
     ),
@@ -1544,7 +1578,7 @@ export const makeListBillEstimates = () =>
 
 /** Lists the commitment modifications associated with a bill scenario. This call returns one page. Use listBillScenarioCommitmentModificationsPages to read subsequent pages. */
 export const makeListBillScenarioCommitmentModifications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       listBillScenarioCommitmentModificationsOperation(),
     ),
@@ -1552,7 +1586,7 @@ export const makeListBillScenarioCommitmentModifications = () =>
 
 /** Lists the usage modifications associated with a bill scenario. This call returns one page. Use listBillScenarioUsageModificationsPages to read subsequent pages. */
 export const makeListBillScenarioUsageModifications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       listBillScenarioUsageModificationsOperation(),
     ),
@@ -1560,7 +1594,7 @@ export const makeListBillScenarioUsageModifications = () =>
 
 /** Lists all bill scenarios for the account. This call returns one page. Use listBillScenariosPages to read subsequent pages. */
 export const makeListBillScenarios = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       listBillScenariosOperation(),
     ),
@@ -1568,7 +1602,7 @@ export const makeListBillScenarios = () =>
 
 /** Lists all tags associated with a specified resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       listTagsForResourceOperation(),
     ),
@@ -1576,7 +1610,7 @@ export const makeListTagsForResource = () =>
 
 /** Lists the usage associated with a workload estimate. This call returns one page. Use listWorkloadEstimateUsagePages to read subsequent pages. */
 export const makeListWorkloadEstimateUsage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       listWorkloadEstimateUsageOperation(),
     ),
@@ -1584,7 +1618,7 @@ export const makeListWorkloadEstimateUsage = () =>
 
 /** Lists all workload estimates for the account. This call returns one page. Use listWorkloadEstimatesPages to read subsequent pages. */
 export const makeListWorkloadEstimates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       listWorkloadEstimatesOperation(),
     ),
@@ -1592,19 +1626,19 @@ export const makeListWorkloadEstimates = () =>
 
 /** Adds one or more tags to a specified resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(tagResourceOperation()),
   );
 
 /** Removes one or more tags from a specified resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(untagResourceOperation()),
   );
 
 /** Updates an existing bill estimate. */
 export const makeUpdateBillEstimate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       updateBillEstimateOperation(),
     ),
@@ -1612,7 +1646,7 @@ export const makeUpdateBillEstimate = () =>
 
 /** Updates an existing bill scenario. */
 export const makeUpdateBillScenario = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       updateBillScenarioOperation(),
     ),
@@ -1620,7 +1654,7 @@ export const makeUpdateBillScenario = () =>
 
 /** Updates the preferences for Pricing Calculator. */
 export const makeUpdatePreferences = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       updatePreferencesOperation(),
     ),
@@ -1628,14 +1662,14 @@ export const makeUpdatePreferences = () =>
 
 /** Updates an existing workload estimate. */
 export const makeUpdateWorkloadEstimate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(bcmPricingCalculatorService)(
       updateWorkloadEstimateOperation(),
     ),
   );
 
 /** The makeBCMPricingCalculatorClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeBCMPricingCalculatorClient = /* @__PURE__ */ FxEffect_map(
+export const makeBCMPricingCalculatorClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(bcmPricingCalculatorService);
@@ -1673,15 +1707,15 @@ export const makeBCMPricingCalculatorClient = /* @__PURE__ */ FxEffect_map(
       batchCreateWorkloadEstimateUsage: bindOperation(
         batchCreateWorkloadEstimateUsageOperation(),
       ),
-      /** Delete commitment that you have created in a Bill Scenario. You can only delete a commitment that you had added and cannot model deletion (or removal) of a existing commitment. If you want model deletion of an existing commitment, see the negate BillScenarioCommitmentModificationAction of BatchCreateBillScenarioCommitmentModification operation. */
+      /** Delete commitment that you have created in a Bill Scenario. You can only delete a commitment that you had added and can't model deletion (or removal) of a existing commitment. If you want model deletion of an existing commitment, see the negate BillScenarioCommitmentModificationAction of BatchCreateBillScenarioCommitmentModification operation. */
       batchDeleteBillScenarioCommitmentModification: bindOperation(
         batchDeleteBillScenarioCommitmentModificationOperation(),
       ),
-      /** Delete usage that you have created in a Bill Scenario. You can only delete usage that you had added and cannot model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see BatchUpdateBillScenarioUsageModification. */
+      /** Delete usage that you have created in a Bill Scenario. You can only delete usage that you had added and can't model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see BatchUpdateBillScenarioUsageModification. */
       batchDeleteBillScenarioUsageModification: bindOperation(
         batchDeleteBillScenarioUsageModificationOperation(),
       ),
-      /** Delete usage that you have created in a Workload estimate. You can only delete usage that you had added and cannot model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see BatchUpdateWorkloadEstimateUsage. */
+      /** Delete usage that you have created in a Workload estimate. You can only delete usage that you had added and can't model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see BatchUpdateWorkloadEstimateUsage. */
       batchDeleteWorkloadEstimateUsage: bindOperation(
         batchDeleteWorkloadEstimateUsageOperation(),
       ),
@@ -1715,6 +1749,10 @@ export const makeBCMPricingCalculatorClient = /* @__PURE__ */ FxEffect_map(
       getBillScenario: bindOperation(getBillScenarioOperation()),
       /** Retrieves the current preferences for Pricing Calculator. */
       getPreferences: bindOperation(getPreferencesOperation()),
+      /** Retrieves the estimated cost of a list of usage lines. Each usage line identifies a billing line by its service code, usage type, and operation, and includes the usage amount to price. The estimate is based on Amazon Web Services pricing data and the rate type you choose. It doesn't include taxes, and your actual charges depend on your usage. */
+      getUsageLinesEstimatedCost: bindOperation(
+        getUsageLinesEstimatedCostOperation(),
+      ),
       /** Retrieves details of a specific workload estimate. */
       getWorkloadEstimate: bindOperation(getWorkloadEstimateOperation()),
       /** Lists the commitments associated with a bill estimate. This call returns one page. Use listBillEstimateCommitmentsPages to read subsequent pages. */

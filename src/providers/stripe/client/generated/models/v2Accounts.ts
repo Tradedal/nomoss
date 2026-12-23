@@ -41,7 +41,7 @@ export const Stripev2_core_account_token = /* @__PURE__ */ initializeSchema(
       identifier: "Stripev2.core.account_token",
       title: "Account Token",
       description:
-        "Account tokens are single-use tokens which tokenize an account's contact_email, display_name, contact_phone, and identity.",
+        "Account tokens are single-use tokens which tokenize an account's `contact_email`, `display_name`, `contact_phone`, and `identity`.\nIn live mode, you must create account tokens using a live publishable key.\nIn a sandbox, you can create account tokens with secret or publishable keys.",
     }),
 );
 export type Stripev2_core_account_token =
@@ -180,7 +180,7 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                                 ),
                               ).annotate({
                                 description:
-                                  "The list of up to 4 default custom fields to be displayed on invoices for this customer. When updating, pass an empty string to remove previously-defined fields.",
+                                  "The list of up to 4 default custom fields to be displayed on invoices for this customer. When updating, pass an empty array to remove previously-defined fields.",
                               }),
                               footer: Schema.optionalKey(
                                 Schema.String.annotate({
@@ -1230,6 +1230,85 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                           ).annotate({
                             description:
                               "Allow the merchant to process Bancontact payments.",
+                          }),
+                        ),
+                        billie_payments: Schema.optionalKey(
+                          Schema.StructWithRest(
+                            Schema.Struct({
+                              status: Schema.Union([
+                                Schema.Literal("active"),
+                                Schema.Literal("pending"),
+                                Schema.Literal("rejected"),
+                                Schema.Literal("restricted"),
+                                Schema.Literal("unsupported"),
+                              ]).annotate({
+                                description: "The status of the Capability.",
+                              }),
+                              status_details: Schema.Array(
+                                Schema.StructWithRest(
+                                  Schema.Struct({
+                                    code: Schema.Union([
+                                      Schema.Literal("determining_status"),
+                                      Schema.Literal("rejected_fraud"),
+                                      Schema.Literal(
+                                        "rejected_incomplete_verification",
+                                      ),
+                                      Schema.Literal("rejected_listed"),
+                                      Schema.Literal("rejected_other"),
+                                      Schema.Literal("rejected_platform_fraud"),
+                                      Schema.Literal("rejected_platform_other"),
+                                      Schema.Literal(
+                                        "rejected_platform_terms_of_service",
+                                      ),
+                                      Schema.Literal(
+                                        "rejected_terms_of_service",
+                                      ),
+                                      Schema.Literal("requirements_past_due"),
+                                      Schema.Literal(
+                                        "requirements_pending_verification",
+                                      ),
+                                      Schema.Literal("restricted_other"),
+                                      Schema.Literal("unsupported_business"),
+                                      Schema.Literal("unsupported_country"),
+                                      Schema.Literal("unsupported_entity_type"),
+                                    ]).annotate({
+                                      description:
+                                        "Machine-readable code explaining the reason for the Capability to be in its current status.",
+                                    }),
+                                    resolution: Schema.Union([
+                                      Schema.Literal("contact_stripe"),
+                                      Schema.Literal("no_resolution"),
+                                      Schema.Literal("provide_info"),
+                                    ]).annotate({
+                                      description:
+                                        "Machine-readable code explaining how to make the Capability active.",
+                                    }),
+                                  }),
+                                  [
+                                    Schema.Record(
+                                      Schema.String,
+                                      Schema.Json.annotate({
+                                        expected: "JSON value",
+                                      }),
+                                    ),
+                                  ],
+                                ),
+                              ).annotate({
+                                description:
+                                  "Additional details about the capability's status. This value is empty when `status` is `active`.",
+                              }),
+                            }),
+                            [
+                              Schema.Record(
+                                Schema.String,
+                                Schema.Json.annotate({
+                                  expected: "JSON value",
+                                }),
+                              ),
+                            ],
+                          ).annotate({
+                            description:
+                              "Allow the merchant to process Billie payments.",
                           }),
                         ),
                         blik_payments: Schema.optionalKey(
@@ -2654,6 +2733,85 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                               "Allow the merchant to process Link payments.",
                           }),
                         ),
+                        mb_way_payments: Schema.optionalKey(
+                          Schema.StructWithRest(
+                            Schema.Struct({
+                              status: Schema.Union([
+                                Schema.Literal("active"),
+                                Schema.Literal("pending"),
+                                Schema.Literal("rejected"),
+                                Schema.Literal("restricted"),
+                                Schema.Literal("unsupported"),
+                              ]).annotate({
+                                description: "The status of the Capability.",
+                              }),
+                              status_details: Schema.Array(
+                                Schema.StructWithRest(
+                                  Schema.Struct({
+                                    code: Schema.Union([
+                                      Schema.Literal("determining_status"),
+                                      Schema.Literal("rejected_fraud"),
+                                      Schema.Literal(
+                                        "rejected_incomplete_verification",
+                                      ),
+                                      Schema.Literal("rejected_listed"),
+                                      Schema.Literal("rejected_other"),
+                                      Schema.Literal("rejected_platform_fraud"),
+                                      Schema.Literal("rejected_platform_other"),
+                                      Schema.Literal(
+                                        "rejected_platform_terms_of_service",
+                                      ),
+                                      Schema.Literal(
+                                        "rejected_terms_of_service",
+                                      ),
+                                      Schema.Literal("requirements_past_due"),
+                                      Schema.Literal(
+                                        "requirements_pending_verification",
+                                      ),
+                                      Schema.Literal("restricted_other"),
+                                      Schema.Literal("unsupported_business"),
+                                      Schema.Literal("unsupported_country"),
+                                      Schema.Literal("unsupported_entity_type"),
+                                    ]).annotate({
+                                      description:
+                                        "Machine-readable code explaining the reason for the Capability to be in its current status.",
+                                    }),
+                                    resolution: Schema.Union([
+                                      Schema.Literal("contact_stripe"),
+                                      Schema.Literal("no_resolution"),
+                                      Schema.Literal("provide_info"),
+                                    ]).annotate({
+                                      description:
+                                        "Machine-readable code explaining how to make the Capability active.",
+                                    }),
+                                  }),
+                                  [
+                                    Schema.Record(
+                                      Schema.String,
+                                      Schema.Json.annotate({
+                                        expected: "JSON value",
+                                      }),
+                                    ),
+                                  ],
+                                ),
+                              ).annotate({
+                                description:
+                                  "Additional details about the capability's status. This value is empty when `status` is `active`.",
+                              }),
+                            }),
+                            [
+                              Schema.Record(
+                                Schema.String,
+                                Schema.Json.annotate({
+                                  expected: "JSON value",
+                                }),
+                              ),
+                            ],
+                          ).annotate({
+                            description:
+                              "Allow the merchant to process MB WAY payments.",
+                          }),
+                        ),
                         mobilepay_payments: Schema.optionalKey(
                           Schema.StructWithRest(
                             Schema.Struct({
@@ -2968,6 +3126,85 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                           ).annotate({
                             description:
                               "Allow the merchant to process Naver Pay payments.",
+                          }),
+                        ),
+                        nz_bank_account_becs_debit_payments: Schema.optionalKey(
+                          Schema.StructWithRest(
+                            Schema.Struct({
+                              status: Schema.Union([
+                                Schema.Literal("active"),
+                                Schema.Literal("pending"),
+                                Schema.Literal("rejected"),
+                                Schema.Literal("restricted"),
+                                Schema.Literal("unsupported"),
+                              ]).annotate({
+                                description: "The status of the Capability.",
+                              }),
+                              status_details: Schema.Array(
+                                Schema.StructWithRest(
+                                  Schema.Struct({
+                                    code: Schema.Union([
+                                      Schema.Literal("determining_status"),
+                                      Schema.Literal("rejected_fraud"),
+                                      Schema.Literal(
+                                        "rejected_incomplete_verification",
+                                      ),
+                                      Schema.Literal("rejected_listed"),
+                                      Schema.Literal("rejected_other"),
+                                      Schema.Literal("rejected_platform_fraud"),
+                                      Schema.Literal("rejected_platform_other"),
+                                      Schema.Literal(
+                                        "rejected_platform_terms_of_service",
+                                      ),
+                                      Schema.Literal(
+                                        "rejected_terms_of_service",
+                                      ),
+                                      Schema.Literal("requirements_past_due"),
+                                      Schema.Literal(
+                                        "requirements_pending_verification",
+                                      ),
+                                      Schema.Literal("restricted_other"),
+                                      Schema.Literal("unsupported_business"),
+                                      Schema.Literal("unsupported_country"),
+                                      Schema.Literal("unsupported_entity_type"),
+                                    ]).annotate({
+                                      description:
+                                        "Machine-readable code explaining the reason for the Capability to be in its current status.",
+                                    }),
+                                    resolution: Schema.Union([
+                                      Schema.Literal("contact_stripe"),
+                                      Schema.Literal("no_resolution"),
+                                      Schema.Literal("provide_info"),
+                                    ]).annotate({
+                                      description:
+                                        "Machine-readable code explaining how to make the Capability active.",
+                                    }),
+                                  }),
+                                  [
+                                    Schema.Record(
+                                      Schema.String,
+                                      Schema.Json.annotate({
+                                        expected: "JSON value",
+                                      }),
+                                    ),
+                                  ],
+                                ),
+                              ).annotate({
+                                description:
+                                  "Additional details about the capability's status. This value is empty when `status` is `active`.",
+                              }),
+                            }),
+                            [
+                              Schema.Record(
+                                Schema.String,
+                                Schema.Json.annotate({
+                                  expected: "JSON value",
+                                }),
+                              ),
+                            ],
+                          ).annotate({
+                            description:
+                              "Allow the merchant to process New Zealand BECS Direct Debit payments.",
                           }),
                         ),
                         oxxo_payments: Schema.optionalKey(
@@ -3363,6 +3600,164 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                           ).annotate({
                             description:
                               "Allow the merchant to process PayNow payments.",
+                          }),
+                        ),
+                        paypay_payments: Schema.optionalKey(
+                          Schema.StructWithRest(
+                            Schema.Struct({
+                              status: Schema.Union([
+                                Schema.Literal("active"),
+                                Schema.Literal("pending"),
+                                Schema.Literal("rejected"),
+                                Schema.Literal("restricted"),
+                                Schema.Literal("unsupported"),
+                              ]).annotate({
+                                description: "The status of the Capability.",
+                              }),
+                              status_details: Schema.Array(
+                                Schema.StructWithRest(
+                                  Schema.Struct({
+                                    code: Schema.Union([
+                                      Schema.Literal("determining_status"),
+                                      Schema.Literal("rejected_fraud"),
+                                      Schema.Literal(
+                                        "rejected_incomplete_verification",
+                                      ),
+                                      Schema.Literal("rejected_listed"),
+                                      Schema.Literal("rejected_other"),
+                                      Schema.Literal("rejected_platform_fraud"),
+                                      Schema.Literal("rejected_platform_other"),
+                                      Schema.Literal(
+                                        "rejected_platform_terms_of_service",
+                                      ),
+                                      Schema.Literal(
+                                        "rejected_terms_of_service",
+                                      ),
+                                      Schema.Literal("requirements_past_due"),
+                                      Schema.Literal(
+                                        "requirements_pending_verification",
+                                      ),
+                                      Schema.Literal("restricted_other"),
+                                      Schema.Literal("unsupported_business"),
+                                      Schema.Literal("unsupported_country"),
+                                      Schema.Literal("unsupported_entity_type"),
+                                    ]).annotate({
+                                      description:
+                                        "Machine-readable code explaining the reason for the Capability to be in its current status.",
+                                    }),
+                                    resolution: Schema.Union([
+                                      Schema.Literal("contact_stripe"),
+                                      Schema.Literal("no_resolution"),
+                                      Schema.Literal("provide_info"),
+                                    ]).annotate({
+                                      description:
+                                        "Machine-readable code explaining how to make the Capability active.",
+                                    }),
+                                  }),
+                                  [
+                                    Schema.Record(
+                                      Schema.String,
+                                      Schema.Json.annotate({
+                                        expected: "JSON value",
+                                      }),
+                                    ),
+                                  ],
+                                ),
+                              ).annotate({
+                                description:
+                                  "Additional details about the capability's status. This value is empty when `status` is `active`.",
+                              }),
+                            }),
+                            [
+                              Schema.Record(
+                                Schema.String,
+                                Schema.Json.annotate({
+                                  expected: "JSON value",
+                                }),
+                              ),
+                            ],
+                          ).annotate({
+                            description:
+                              "Allow the merchant to process PayPay payments.",
+                          }),
+                        ),
+                        pix_payments: Schema.optionalKey(
+                          Schema.StructWithRest(
+                            Schema.Struct({
+                              status: Schema.Union([
+                                Schema.Literal("active"),
+                                Schema.Literal("pending"),
+                                Schema.Literal("rejected"),
+                                Schema.Literal("restricted"),
+                                Schema.Literal("unsupported"),
+                              ]).annotate({
+                                description: "The status of the Capability.",
+                              }),
+                              status_details: Schema.Array(
+                                Schema.StructWithRest(
+                                  Schema.Struct({
+                                    code: Schema.Union([
+                                      Schema.Literal("determining_status"),
+                                      Schema.Literal("rejected_fraud"),
+                                      Schema.Literal(
+                                        "rejected_incomplete_verification",
+                                      ),
+                                      Schema.Literal("rejected_listed"),
+                                      Schema.Literal("rejected_other"),
+                                      Schema.Literal("rejected_platform_fraud"),
+                                      Schema.Literal("rejected_platform_other"),
+                                      Schema.Literal(
+                                        "rejected_platform_terms_of_service",
+                                      ),
+                                      Schema.Literal(
+                                        "rejected_terms_of_service",
+                                      ),
+                                      Schema.Literal("requirements_past_due"),
+                                      Schema.Literal(
+                                        "requirements_pending_verification",
+                                      ),
+                                      Schema.Literal("restricted_other"),
+                                      Schema.Literal("unsupported_business"),
+                                      Schema.Literal("unsupported_country"),
+                                      Schema.Literal("unsupported_entity_type"),
+                                    ]).annotate({
+                                      description:
+                                        "Machine-readable code explaining the reason for the Capability to be in its current status.",
+                                    }),
+                                    resolution: Schema.Union([
+                                      Schema.Literal("contact_stripe"),
+                                      Schema.Literal("no_resolution"),
+                                      Schema.Literal("provide_info"),
+                                    ]).annotate({
+                                      description:
+                                        "Machine-readable code explaining how to make the Capability active.",
+                                    }),
+                                  }),
+                                  [
+                                    Schema.Record(
+                                      Schema.String,
+                                      Schema.Json.annotate({
+                                        expected: "JSON value",
+                                      }),
+                                    ),
+                                  ],
+                                ),
+                              ).annotate({
+                                description:
+                                  "Additional details about the capability's status. This value is empty when `status` is `active`.",
+                              }),
+                            }),
+                            [
+                              Schema.Record(
+                                Schema.String,
+                                Schema.Json.annotate({
+                                  expected: "JSON value",
+                                }),
+                              ),
+                            ],
+                          ).annotate({
+                            description:
+                              "Allow the merchant to process Pix payments.",
                           }),
                         ),
                         promptpay_payments: Schema.optionalKey(
@@ -4345,6 +4740,85 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                               "Allow the merchant to process US bank transfer payments.",
                           }),
                         ),
+                        wero_payments: Schema.optionalKey(
+                          Schema.StructWithRest(
+                            Schema.Struct({
+                              status: Schema.Union([
+                                Schema.Literal("active"),
+                                Schema.Literal("pending"),
+                                Schema.Literal("rejected"),
+                                Schema.Literal("restricted"),
+                                Schema.Literal("unsupported"),
+                              ]).annotate({
+                                description: "The status of the Capability.",
+                              }),
+                              status_details: Schema.Array(
+                                Schema.StructWithRest(
+                                  Schema.Struct({
+                                    code: Schema.Union([
+                                      Schema.Literal("determining_status"),
+                                      Schema.Literal("rejected_fraud"),
+                                      Schema.Literal(
+                                        "rejected_incomplete_verification",
+                                      ),
+                                      Schema.Literal("rejected_listed"),
+                                      Schema.Literal("rejected_other"),
+                                      Schema.Literal("rejected_platform_fraud"),
+                                      Schema.Literal("rejected_platform_other"),
+                                      Schema.Literal(
+                                        "rejected_platform_terms_of_service",
+                                      ),
+                                      Schema.Literal(
+                                        "rejected_terms_of_service",
+                                      ),
+                                      Schema.Literal("requirements_past_due"),
+                                      Schema.Literal(
+                                        "requirements_pending_verification",
+                                      ),
+                                      Schema.Literal("restricted_other"),
+                                      Schema.Literal("unsupported_business"),
+                                      Schema.Literal("unsupported_country"),
+                                      Schema.Literal("unsupported_entity_type"),
+                                    ]).annotate({
+                                      description:
+                                        "Machine-readable code explaining the reason for the Capability to be in its current status.",
+                                    }),
+                                    resolution: Schema.Union([
+                                      Schema.Literal("contact_stripe"),
+                                      Schema.Literal("no_resolution"),
+                                      Schema.Literal("provide_info"),
+                                    ]).annotate({
+                                      description:
+                                        "Machine-readable code explaining how to make the Capability active.",
+                                    }),
+                                  }),
+                                  [
+                                    Schema.Record(
+                                      Schema.String,
+                                      Schema.Json.annotate({
+                                        expected: "JSON value",
+                                      }),
+                                    ),
+                                  ],
+                                ),
+                              ).annotate({
+                                description:
+                                  "Additional details about the capability's status. This value is empty when `status` is `active`.",
+                              }),
+                            }),
+                            [
+                              Schema.Record(
+                                Schema.String,
+                                Schema.Json.annotate({
+                                  expected: "JSON value",
+                                }),
+                              ),
+                            ],
+                          ).annotate({
+                            description:
+                              "Allow the merchant to process Wero payments.",
+                          }),
+                        ),
                         zip_payments: Schema.optionalKey(
                           Schema.StructWithRest(
                             Schema.Struct({
@@ -4480,6 +4954,12 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                   konbini_payments: Schema.optionalKey(
                     Schema.StructWithRest(
                       Schema.Struct({
+                        additional_material: Schema.optionalKey(
+                          Schema.String.annotate({
+                            description:
+                              "Information provided to support the onboarding process for Konbini payments.",
+                          }),
+                        ),
                         support: Schema.optionalKey(
                           Schema.StructWithRest(
                             Schema.Struct({
@@ -4553,6 +5033,128 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                     Schema.String.annotate({
                       description:
                         "The Merchant Category Code (MCC) for the merchant. MCCs classify businesses based on the goods or services they provide.",
+                    }),
+                  ),
+                  paypay_payments: Schema.optionalKey(
+                    Schema.StructWithRest(
+                      Schema.Struct({
+                        additional_files: Schema.Array(Schema.String).annotate({
+                          description:
+                            "Additional files supporting PayPay payments configuration.",
+                        }),
+                        goods_type: Schema.optionalKey(
+                          Schema.Union([
+                            Schema.Literal("digital_content"),
+                            Schema.Literal("other"),
+                          ]).annotate({
+                            description:
+                              "The type of goods sold by the merchant for PayPay payments.",
+                          }),
+                        ),
+                        site: Schema.optionalKey(
+                          Schema.StructWithRest(
+                            Schema.Struct({
+                              accessible: Schema.optionalKey(
+                                Schema.Record(
+                                  Schema.String,
+                                  Schema.Json.annotate({
+                                    expected: "JSON value",
+                                  }),
+                                ).annotate({
+                                  description:
+                                    "Additional information about the business's website when it's accessible.",
+                                }),
+                              ),
+                              in_development: Schema.optionalKey(
+                                Schema.StructWithRest(
+                                  Schema.Struct({
+                                    password_provided: Schema.Boolean.annotate({
+                                      description:
+                                        "Whether a password needed to access the business's website has been provided.",
+                                    }),
+                                    username: Schema.optionalKey(
+                                      Schema.String.annotate({
+                                        description:
+                                          "The username needed to access the business's website.",
+                                      }),
+                                    ),
+                                  }),
+                                  [
+                                    Schema.Record(
+                                      Schema.String,
+                                      Schema.Json.annotate({
+                                        expected: "JSON value",
+                                      }),
+                                    ),
+                                  ],
+                                ).annotate({
+                                  description:
+                                    "Additional information about the business's website when it's in development.",
+                                }),
+                              ),
+                              restricted: Schema.optionalKey(
+                                Schema.StructWithRest(
+                                  Schema.Struct({
+                                    payment_flow_file: Schema.optionalKey(
+                                      Schema.String.annotate({
+                                        description:
+                                          "The file explaining the payment flow for the business.",
+                                      }),
+                                    ),
+                                  }),
+                                  [
+                                    Schema.Record(
+                                      Schema.String,
+                                      Schema.Json.annotate({
+                                        expected: "JSON value",
+                                      }),
+                                    ),
+                                  ],
+                                ).annotate({
+                                  description:
+                                    "Additional information about the business's website when it has restricted access.",
+                                }),
+                              ),
+                              type: Schema.optionalKey(
+                                Schema.Union([
+                                  Schema.Literal("accessible"),
+                                  Schema.Literal("in_development"),
+                                  Schema.Literal("restricted"),
+                                ]).annotate({
+                                  description:
+                                    "The status of the business's website.",
+                                }),
+                              ),
+                            }),
+                            [
+                              Schema.Record(
+                                Schema.String,
+                                Schema.Json.annotate({
+                                  expected: "JSON value",
+                                }),
+                              ),
+                            ],
+                          ).annotate({
+                            description:
+                              "The business's website for PayPay payments.",
+                          }),
+                        ),
+                        specified_commercial_transactions_act_url:
+                          Schema.optionalKey(
+                            Schema.String.annotate({
+                              description:
+                                "URL to the Specified Commercial Transactions Act page for PayPay payments.",
+                            }),
+                          ),
+                      }),
+                      [
+                        Schema.Record(
+                          Schema.String,
+                          Schema.Json.annotate({ expected: "JSON value" }),
+                        ),
+                      ],
+                    ).annotate({
+                      description: "Settings for PayPay payments.",
                     }),
                   ),
                   script_statement_descriptor: Schema.optionalKey(
@@ -5351,6 +5953,100 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                                     "Enables this Account to receive OutboundPayments to linked bank accounts over SEPA rails.",
                                 }),
                               ),
+                              sepa_instant: Schema.optionalKey(
+                                Schema.StructWithRest(
+                                  Schema.Struct({
+                                    status: Schema.Union([
+                                      Schema.Literal("active"),
+                                      Schema.Literal("pending"),
+                                      Schema.Literal("rejected"),
+                                      Schema.Literal("restricted"),
+                                      Schema.Literal("unsupported"),
+                                    ]).annotate({
+                                      description:
+                                        "The status of the Capability.",
+                                    }),
+                                    status_details: Schema.Array(
+                                      Schema.StructWithRest(
+                                        Schema.Struct({
+                                          code: Schema.Union([
+                                            Schema.Literal(
+                                              "determining_status",
+                                            ),
+                                            Schema.Literal("rejected_fraud"),
+                                            Schema.Literal(
+                                              "rejected_incomplete_verification",
+                                            ),
+                                            Schema.Literal("rejected_listed"),
+                                            Schema.Literal("rejected_other"),
+                                            Schema.Literal(
+                                              "rejected_platform_fraud",
+                                            ),
+                                            Schema.Literal(
+                                              "rejected_platform_other",
+                                            ),
+                                            Schema.Literal(
+                                              "rejected_platform_terms_of_service",
+                                            ),
+                                            Schema.Literal(
+                                              "rejected_terms_of_service",
+                                            ),
+                                            Schema.Literal(
+                                              "requirements_past_due",
+                                            ),
+                                            Schema.Literal(
+                                              "requirements_pending_verification",
+                                            ),
+                                            Schema.Literal("restricted_other"),
+                                            Schema.Literal(
+                                              "unsupported_business",
+                                            ),
+                                            Schema.Literal(
+                                              "unsupported_country",
+                                            ),
+                                            Schema.Literal(
+                                              "unsupported_entity_type",
+                                            ),
+                                          ]).annotate({
+                                            description:
+                                              "Machine-readable code explaining the reason for the Capability to be in its current status.",
+                                          }),
+                                          resolution: Schema.Union([
+                                            Schema.Literal("contact_stripe"),
+                                            Schema.Literal("no_resolution"),
+                                            Schema.Literal("provide_info"),
+                                          ]).annotate({
+                                            description:
+                                              "Machine-readable code explaining how to make the Capability active.",
+                                          }),
+                                        }),
+                                        [
+                                          Schema.Record(
+                                            Schema.String,
+                                            Schema.Json.annotate({
+                                              expected: "JSON value",
+                                            }),
+                                          ),
+                                        ],
+                                      ),
+                                    ).annotate({
+                                      description:
+                                        "Additional details about the capability's status. This value is empty when `status` is `active`.",
+                                    }),
+                                  }),
+                                  [
+                                    Schema.Record(
+                                      Schema.String,
+                                      Schema.Json.annotate({
+                                        expected: "JSON value",
+                                      }),
+                                    ),
+                                  ],
+                                ).annotate({
+                                  description:
+                                    "Enables this Account to receive OutboundPayments to linked bank accounts over SEPA instant (real time) rails.",
+                                }),
+                              ),
                               swift: Schema.optionalKey(
                                 Schema.StructWithRest(
                                   Schema.Struct({
@@ -5801,7 +6497,7 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
           Schema.Literal("none"),
         ]).annotate({
           description:
-            "A value indicating the Stripe dashboard this Account has access to. This will depend on which configurations are enabled for this account.",
+            "Specifies the account's Stripe-hosted Dashboard access. Available values depend on the configurations enabled for the account. Learn more about [configuring Dashboard access](https://docs.stripe.com/connect/accounts-v2/connected-account-configuration#set-dashboard-access).",
         }),
       ),
       defaults: Schema.optionalKey(
@@ -5942,6 +6638,15 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
             ),
             responsibilities: Schema.StructWithRest(
               Schema.Struct({
+                application_controller: Schema.optionalKey(
+                  Schema.Union([
+                    Schema.Literal("other"),
+                    Schema.Literal("self"),
+                  ]).annotate({
+                    description:
+                      "The application that controls this account, relative to the caller. Null when no application controls the account.",
+                  }),
+                ),
                 fees_collector: Schema.optionalKey(
                   Schema.Union([
                     Schema.Literal("application"),
@@ -5950,7 +6655,7 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                     Schema.Literal("stripe"),
                   ]).annotate({
                     description:
-                      "Indicates whether the platform or connected account is responsible for paying Stripe fees for pricing-control-eligible products.",
+                      "Controls who pays Stripe fees for direct charges and other pricing-control-eligible Stripe products. For new integrations, setting `losses_collector=application` requires `fees_collector=application`; legacy Custom and Express accounts can also use `application_custom` or `application_express`. For destination charges and separate charges and transfers, Stripe bills the platform regardless of this setting. Learn more about [fee behavior on connected accounts](https://docs.stripe.com/connect/direct-charges-fee-payer-behavior), including application fees and pricing considerations.",
                   }),
                 ),
                 losses_collector: Schema.optionalKey(
@@ -5959,7 +6664,7 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                     Schema.Literal("stripe"),
                   ]).annotate({
                     description:
-                      "A value indicating the responsibility for losses on this account.",
+                      "Controls who is responsible for payment-related negative balances on this account. The platform remains liable for negative balances on its own account. To use Stripe negative balance liability, your integration must meet [Managed Risk requirements](https://docs.stripe.com/connect/risk-management/managed-risk).",
                   }),
                 ),
                 requirements_collector: Schema.Union([
@@ -6346,7 +7051,7 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                                       resource: Schema.optionalKey(
                                         Schema.String.annotate({
                                           description:
-                                            "If `resource` is the type, the resource token.",
+                                            "If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.",
                                         }),
                                       ),
                                       type: Schema.Union([
@@ -6416,7 +7121,7 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                                 resource: Schema.optionalKey(
                                   Schema.String.annotate({
                                     description:
-                                      "If `resource` is the type, the resource token.",
+                                      "If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.",
                                   }),
                                 ),
                                 type: Schema.Union([
@@ -6732,8 +7437,10 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                                   Schema.Literal("bank_accounts.local"),
                                   Schema.Literal("bank_accounts.rtp"),
                                   Schema.Literal("bank_accounts.sepa"),
+                                  Schema.Literal("bank_accounts.sepa_instant"),
                                   Schema.Literal("bank_accounts.swift"),
                                   Schema.Literal("bank_accounts.wire"),
+                                  Schema.Literal("billie_payments"),
                                   Schema.Literal("blik_payments"),
                                   Schema.Literal("blik_recurring_payments"),
                                   Schema.Literal("boleto_payments"),
@@ -6753,15 +7460,21 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                                   Schema.Literal("konbini_payments"),
                                   Schema.Literal("kr_card_payments"),
                                   Schema.Literal("link_payments"),
+                                  Schema.Literal("mb_way_payments"),
                                   Schema.Literal("mobilepay_payments"),
                                   Schema.Literal("multibanco_payments"),
                                   Schema.Literal("mx_bank_transfer_payments"),
                                   Schema.Literal("naver_pay_payments"),
+                                  Schema.Literal(
+                                    "nz_bank_account_becs_debit_payments",
+                                  ),
                                   Schema.Literal("oxxo_payments"),
                                   Schema.Literal("p24_payments"),
                                   Schema.Literal("payco_payments"),
                                   Schema.Literal("paynow_payments"),
+                                  Schema.Literal("paypay_payments"),
                                   Schema.Literal("pay_by_bank_payments"),
+                                  Schema.Literal("pix_payments"),
                                   Schema.Literal("promptpay_payments"),
                                   Schema.Literal("revolut_pay_payments"),
                                   Schema.Literal("samsung_pay_payments"),
@@ -6775,6 +7488,7 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                                   Schema.Literal("swish_payments"),
                                   Schema.Literal("twint_payments"),
                                   Schema.Literal("us_bank_transfer_payments"),
+                                  Schema.Literal("wero_payments"),
                                   Schema.Literal("zip_payments"),
                                 ]).annotate({
                                   description:
@@ -6870,7 +7584,7 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                           resource: Schema.optionalKey(
                             Schema.String.annotate({
                               description:
-                                "If `resource` is the type, the resource token.",
+                                "If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.",
                             }),
                           ),
                           type: Schema.Union([
@@ -6964,7 +7678,7 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                       ],
                     ).annotate({
                       description:
-                        "The soonest date and time a requirement on the Account will become `past due`. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: `2022-09-18T13:22:18.123Z`.",
+                        "The soonest deadline across the Account's requirements: `status` is the strictest current status of all requirements, and `time` is the soonest time a requirement can impact the Account.",
                     }),
                   ),
                 }),
@@ -7074,19 +7788,19 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                         directors: Schema.optionalKey(
                           Schema.Boolean.annotate({
                             description:
-                              "Whether the company\u2019s directors have been provided. Set this Boolean to true after creating all the company\u2019s directors with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).",
+                              "Whether the company\u2019s directors have been provided. Set this Boolean to true after creating all the company\u2019s directors with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).",
                           }),
                         ),
                         executives: Schema.optionalKey(
                           Schema.Boolean.annotate({
                             description:
-                              "Whether the company\u2019s executives have been provided. Set this Boolean to true after creating all the company\u2019s executives with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).",
+                              "Whether the company\u2019s executives have been provided. Set this Boolean to true after creating all the company\u2019s executives with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).",
                           }),
                         ),
                         owners: Schema.optionalKey(
                           Schema.Boolean.annotate({
                             description:
-                              "Whether the company\u2019s owners have been provided. Set this Boolean to true after creating all the company\u2019s owners with the [Persons API](https://docs.stripe.com/api/v2/core/accounts/createperson).",
+                              "Whether the company\u2019s owners have been provided. Set this Boolean to true after creating all the company\u2019s owners with the [Persons API](https://docs.stripe.com/api/v2/core/persons/create).",
                           }),
                         ),
                         ownership_exemption_reason: Schema.optionalKey(
@@ -7342,7 +8056,7 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                               }),
                               value: Schema.Number.annotate({
                                 description:
-                                  "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+                                  "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
                               }).check(Schema.isInt()),
                             }),
                             [
@@ -7865,7 +8579,7 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                               }),
                               value: Schema.Number.annotate({
                                 description:
-                                  "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+                                  "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
                               }).check(Schema.isInt()),
                             }),
                             [
@@ -8672,6 +9386,7 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                             Schema.Literal("pl_pesel"),
                             Schema.Literal("pt_nif"),
                             Schema.Literal("ro_cnp"),
+                            Schema.Literal("rs_jmbg"),
                             Schema.Literal("sa_tin"),
                             Schema.Literal("se_pin"),
                             Schema.Literal("sg_fin"),
@@ -9046,6 +9761,49 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
         description:
           "String representing the object's type. Objects of the same type share the same value of the object field.",
       }),
+      rejection: Schema.optionalKey(
+        Schema.StructWithRest(
+          Schema.Struct({
+            platform_rejection: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  reason: Schema.Union([
+                    Schema.Literal("credit"),
+                    Schema.Literal("fraud"),
+                    Schema.Literal("fraud_no_intent_to_fulfill"),
+                    Schema.Literal("fraud_other"),
+                    Schema.Literal("fraud_payment_method_casher"),
+                    Schema.Literal("fraud_payment_method_tester"),
+                    Schema.Literal("other"),
+                    Schema.Literal("terms_of_service"),
+                  ]).annotate({
+                    description:
+                      "The reason the platform rejected the Account.",
+                  }),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({
+                description:
+                  "Details about the platform's rejection of the Account. Null if the platform hasn't rejected the Account.",
+              }),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description:
+            "Information about the rejection of the Account. Null if the platform has not rejected the Account.",
+        }),
+      ),
       requirements: Schema.optionalKey(
         Schema.StructWithRest(
           Schema.Struct({
@@ -9394,7 +10152,7 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                                       resource: Schema.optionalKey(
                                         Schema.String.annotate({
                                           description:
-                                            "If `resource` is the type, the resource token.",
+                                            "If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.",
                                         }),
                                       ),
                                       type: Schema.Union([
@@ -9464,7 +10222,7 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                                 resource: Schema.optionalKey(
                                   Schema.String.annotate({
                                     description:
-                                      "If `resource` is the type, the resource token.",
+                                      "If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.",
                                   }),
                                 ),
                                 type: Schema.Union([
@@ -9780,8 +10538,10 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                                   Schema.Literal("bank_accounts.local"),
                                   Schema.Literal("bank_accounts.rtp"),
                                   Schema.Literal("bank_accounts.sepa"),
+                                  Schema.Literal("bank_accounts.sepa_instant"),
                                   Schema.Literal("bank_accounts.swift"),
                                   Schema.Literal("bank_accounts.wire"),
+                                  Schema.Literal("billie_payments"),
                                   Schema.Literal("blik_payments"),
                                   Schema.Literal("blik_recurring_payments"),
                                   Schema.Literal("boleto_payments"),
@@ -9801,15 +10561,21 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                                   Schema.Literal("konbini_payments"),
                                   Schema.Literal("kr_card_payments"),
                                   Schema.Literal("link_payments"),
+                                  Schema.Literal("mb_way_payments"),
                                   Schema.Literal("mobilepay_payments"),
                                   Schema.Literal("multibanco_payments"),
                                   Schema.Literal("mx_bank_transfer_payments"),
                                   Schema.Literal("naver_pay_payments"),
+                                  Schema.Literal(
+                                    "nz_bank_account_becs_debit_payments",
+                                  ),
                                   Schema.Literal("oxxo_payments"),
                                   Schema.Literal("p24_payments"),
                                   Schema.Literal("payco_payments"),
                                   Schema.Literal("paynow_payments"),
+                                  Schema.Literal("paypay_payments"),
                                   Schema.Literal("pay_by_bank_payments"),
+                                  Schema.Literal("pix_payments"),
                                   Schema.Literal("promptpay_payments"),
                                   Schema.Literal("revolut_pay_payments"),
                                   Schema.Literal("samsung_pay_payments"),
@@ -9823,6 +10589,7 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                                   Schema.Literal("swish_payments"),
                                   Schema.Literal("twint_payments"),
                                   Schema.Literal("us_bank_transfer_payments"),
+                                  Schema.Literal("wero_payments"),
                                   Schema.Literal("zip_payments"),
                                 ]).annotate({
                                   description:
@@ -9918,7 +10685,7 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                           resource: Schema.optionalKey(
                             Schema.String.annotate({
                               description:
-                                "If `resource` is the type, the resource token.",
+                                "If the type is an API resource, such as `person` or `payment_method`, the ID of that resource.",
                             }),
                           ),
                           type: Schema.Union([
@@ -10005,7 +10772,7 @@ export const Stripev2_core_account = /* @__PURE__ */ initializeSchema(() =>
                       ],
                     ).annotate({
                       description:
-                        "The soonest date and time a requirement on the Account will become `past due`. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: `2022-09-18T13:22:18.123Z`.",
+                        "The soonest deadline across the Account's requirements: `status` is the strictest current status of all requirements, and `time` is the soonest time a requirement can impact the Account.",
                     }),
                   ),
                 }),
@@ -10086,7 +10853,7 @@ export const Stripev2_core_account_person_token =
       identifier: "Stripev2.core.account_person_token",
       title: "Person Token",
       description:
-        "Person Tokens are single-use tokens which tokenize person information, and are used for creating or updating a Person.",
+        "Person Tokens are single-use tokens which tokenize person information, and are used for creating or updating a Person.\nIn live mode, you must create person tokens using a live publishable key.\nIn a sandbox, you can create person tokens with secret or publishable keys.",
     }),
   );
 export type Stripev2_core_account_person_token =
@@ -10558,6 +11325,7 @@ export const Stripev2_core_account_person = /* @__PURE__ */ initializeSchema(
                   Schema.Literal("pl_pesel"),
                   Schema.Literal("pt_nif"),
                   Schema.Literal("ro_cnp"),
+                  Schema.Literal("rs_jmbg"),
                   Schema.Literal("sa_tin"),
                   Schema.Literal("se_pin"),
                   Schema.Literal("sg_fin"),
@@ -10890,6 +11658,363 @@ export const Stripev2_core_account_person = /* @__PURE__ */ initializeSchema(
 );
 export type Stripev2_core_account_person =
   typeof Stripev2_core_account_person.Type;
+export const Stripev2_core_claimable_sandbox = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        channel: Schema.Union([
+          Schema.Literal("public"),
+          Schema.Literal("testing"),
+        ]).annotate({
+          description:
+            "The distribution channel used to pre-install your Stripe App on the claimable sandbox.\nUse `testing` to install your app's external test version or `public` to install its published version.",
+        }),
+        claimed_at: Schema.optionalKey(
+          Schema.String.annotate({
+            description:
+              "Time at which the sandbox was claimed. Set when the status is `claimed` or `live`.\nRepresented as an RFC 3339 timestamp in UTC with millisecond precision,\nfor example `2022-09-18T13:22:18.123Z`.",
+            format: "date-time",
+          }),
+        ),
+        created: Schema.String.annotate({
+          description:
+            "Time at which the sandbox was created. Represented as an RFC 3339 timestamp in UTC\nwith millisecond precision, for example `2022-09-18T13:22:18.123Z`.",
+          format: "date-time",
+        }),
+        expires_at: Schema.optionalKey(
+          Schema.String.annotate({
+            description:
+              "Time at which the unclaimed sandbox expires. Null when the status is `claimed` or `live`.\nRepresented as an RFC 3339 timestamp in UTC with millisecond precision,\nfor example `2022-09-18T13:22:18.123Z`.",
+            format: "date-time",
+          }),
+        ),
+        id: Schema.String.annotate({
+          description: "Unique identifier for the claimable sandbox.",
+        }),
+        livemode: Schema.Boolean.annotate({
+          description:
+            "Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.",
+        }),
+        object: Schema.Literal("v2.core.claimable_sandbox").annotate({
+          description:
+            "String representing the object's type. Objects of the same type share the same value of the object field.",
+        }),
+        onboarding_link_details: Schema.optionalKey(
+          Schema.StructWithRest(
+            Schema.Struct({
+              expires_at: Schema.String.annotate({
+                description:
+                  "Time at which the onboarding link expires. Represented as an RFC 3339 timestamp in UTC\nwith millisecond precision, for example `2022-09-18T13:22:18.123Z`.",
+                format: "date-time",
+              }),
+              refresh_url: Schema.String.annotate({
+                description:
+                  "The URL the user will be redirected to if the onboarding link is expired or invalid.\nThe URL specified should attempt to generate a new onboarding link,\nand re-direct the user to this new onboarding link so that they can proceed with the onboarding flow.",
+              }),
+              return_url: Schema.optionalKey(
+                Schema.String.annotate({
+                  description:
+                    "The URL offered to the user as a way back to your app after they claim the sandbox.",
+                }),
+              ),
+              url: Schema.String.annotate({
+                description:
+                  "The URL that lets a user claim the sandbox or continue onboarding their Stripe account,\ndepending on the sandbox's status.",
+              }),
+            }),
+            [
+              Schema.Record(
+                Schema.String,
+                Schema.Json.annotate({ expected: "JSON value" }),
+              ),
+            ],
+          ).annotate({
+            description:
+              "Details about the onboarding link.\nNull when the sandbox status is `live` or `expired`.",
+          }),
+        ),
+        owner_details: Schema.optionalKey(
+          Schema.StructWithRest(
+            Schema.Struct({
+              account: Schema.optionalKey(
+                Schema.String.annotate({
+                  description:
+                    "The ID of the live mode Stripe account that owns the sandbox.\nThis field is only set when `owner_details.app_install_status` is `installed`.",
+                }),
+              ),
+              app_install_status: Schema.optionalKey(
+                Schema.Union([
+                  Schema.Literal("installed"),
+                  Schema.Literal("pending_install"),
+                  Schema.Literal("pending_onboarding"),
+                ]).annotate({
+                  description:
+                    "Indicates whether the platform app is installed on the sandbox\u2019s live mode owner account.",
+                }),
+              ),
+            }),
+            [
+              Schema.Record(
+                Schema.String,
+                Schema.Json.annotate({ expected: "JSON value" }),
+              ),
+            ],
+          ).annotate({
+            description:
+              "Details about the live mode owner account of the sandbox.\nThis will be null until the sandbox is claimed.",
+          }),
+        ),
+        prefill: Schema.StructWithRest(
+          Schema.Struct({
+            country: Schema.String.annotate({
+              description:
+                "Country in which the account holder resides, or in which the business is legally established.\nUse two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).",
+            }),
+            email: Schema.String.annotate({
+              description:
+                "Email address of the user who will claim the sandbox.\nStripe sends this address an invitation to claim the sandbox and a reminder before the unclaimed sandbox expires.",
+            }),
+            name: Schema.String.annotate({
+              description: "Name for the sandbox.",
+            }),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({
+          description:
+            "Values prefilled during the creation of the sandbox. When a user claims the sandbox, they will be able to update these values.",
+        }),
+        sandbox_details: Schema.StructWithRest(
+          Schema.Struct({
+            account: Schema.String.annotate({
+              description: "The sandbox's Stripe account ID.",
+            }),
+            api_keys: Schema.optionalKey(
+              Schema.StructWithRest(
+                Schema.Struct({
+                  mcp: Schema.optionalKey(
+                    Schema.StructWithRest(
+                      Schema.Struct({
+                        created: Schema.String.annotate({
+                          description:
+                            "Time at which the API key was created. Represented as an RFC 3339 timestamp in UTC\nwith millisecond precision, for example `2022-09-18T13:22:18.123Z`.",
+                          format: "date-time",
+                        }),
+                        expires_at: Schema.optionalKey(
+                          Schema.String.annotate({
+                            description:
+                              "Time at which the API key expires. Represented as an RFC 3339 timestamp in UTC\nwith millisecond precision, for example `2022-09-18T13:22:18.123Z`.",
+                            format: "date-time",
+                          }),
+                        ),
+                        id: Schema.String.annotate({
+                          description: "Unique identifier of the API key.",
+                        }),
+                        secret_key: Schema.optionalKey(
+                          Schema.StructWithRest(
+                            Schema.Struct({
+                              token: Schema.optionalKey(
+                                Schema.String.annotate({
+                                  description:
+                                    "The plaintext token for the API key.",
+                                }),
+                              ),
+                            }),
+                            [
+                              Schema.Record(
+                                Schema.String,
+                                Schema.Json.annotate({
+                                  expected: "JSON value",
+                                }),
+                              ),
+                            ],
+                          ).annotate({
+                            description:
+                              "Token for the secret key. Present only in the create response;\nnull in subsequent retrieve responses.",
+                          }),
+                        ),
+                        status: Schema.Union([
+                          Schema.Literal("active"),
+                          Schema.Literal("expired"),
+                        ]).annotate({
+                          description: "Current status of the API key.",
+                        }),
+                        type: Schema.Literal("secret_key").annotate({
+                          description: "Type of the API key.",
+                        }),
+                      }),
+                      [
+                        Schema.Record(
+                          Schema.String,
+                          Schema.Json.annotate({ expected: "JSON value" }),
+                        ),
+                      ],
+                    ).annotate({
+                      description:
+                        "Object hash for the sandbox's MCP key.\nNull unless `enable_mcp_access: true` was passed in the creation request.",
+                    }),
+                  ),
+                  publishable: Schema.StructWithRest(
+                    Schema.Struct({
+                      created: Schema.String.annotate({
+                        description:
+                          "Time at which the API key was created. Represented as an RFC 3339 timestamp in UTC\nwith millisecond precision, for example `2022-09-18T13:22:18.123Z`.",
+                        format: "date-time",
+                      }),
+                      expires_at: Schema.optionalKey(
+                        Schema.String.annotate({
+                          description:
+                            "Time at which the API key expires. Represented as an RFC 3339 timestamp in UTC\nwith millisecond precision, for example `2022-09-18T13:22:18.123Z`.",
+                          format: "date-time",
+                        }),
+                      ),
+                      id: Schema.String.annotate({
+                        description: "Unique identifier of the API key.",
+                      }),
+                      publishable_key: Schema.optionalKey(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            token: Schema.optionalKey(
+                              Schema.String.annotate({
+                                description:
+                                  "The plaintext token for the API key.",
+                              }),
+                            ),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({
+                          description:
+                            "Token for the publishable key. Present only in the create response;\nnull in subsequent retrieve responses.",
+                        }),
+                      ),
+                      status: Schema.Union([
+                        Schema.Literal("active"),
+                        Schema.Literal("expired"),
+                      ]).annotate({
+                        description: "Current status of the API key.",
+                      }),
+                      type: Schema.Literal("publishable_key").annotate({
+                        description: "Type of the API key.",
+                      }),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({
+                    description:
+                      "Object hash for the sandbox's publishable key.",
+                  }),
+                  secret: Schema.StructWithRest(
+                    Schema.Struct({
+                      created: Schema.String.annotate({
+                        description:
+                          "Time at which the API key was created. Represented as an RFC 3339 timestamp in UTC\nwith millisecond precision, for example `2022-09-18T13:22:18.123Z`.",
+                        format: "date-time",
+                      }),
+                      expires_at: Schema.optionalKey(
+                        Schema.String.annotate({
+                          description:
+                            "Time at which the API key expires. Represented as an RFC 3339 timestamp in UTC\nwith millisecond precision, for example `2022-09-18T13:22:18.123Z`.",
+                          format: "date-time",
+                        }),
+                      ),
+                      id: Schema.String.annotate({
+                        description: "Unique identifier of the API key.",
+                      }),
+                      secret_key: Schema.optionalKey(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            token: Schema.optionalKey(
+                              Schema.String.annotate({
+                                description:
+                                  "The plaintext token for the API key.",
+                              }),
+                            ),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({
+                          description:
+                            "Token for the secret key. Present only in the create response;\nnull in subsequent retrieve responses.",
+                        }),
+                      ),
+                      status: Schema.Union([
+                        Schema.Literal("active"),
+                        Schema.Literal("expired"),
+                      ]).annotate({
+                        description: "Current status of the API key.",
+                      }),
+                      type: Schema.Literal("secret_key").annotate({
+                        description: "Type of the API key.",
+                      }),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({
+                    description: "Object hash for the sandbox's secret key.",
+                  }),
+                }),
+                [
+                  Schema.Record(
+                    Schema.String,
+                    Schema.Json.annotate({ expected: "JSON value" }),
+                  ),
+                ],
+              ).annotate({
+                description:
+                  "Keys that can be used to set up an integration for this sandbox and operate on the account.\nPresent in the create response. To fetch this field in the retrieve response,\npass `sandbox_details.api_keys` in the `include` parameter.",
+              }),
+            ),
+          }),
+          [
+            Schema.Record(
+              Schema.String,
+              Schema.Json.annotate({ expected: "JSON value" }),
+            ),
+          ],
+        ).annotate({ description: "Data about the Stripe sandbox object." }),
+        status: Schema.Union([
+          Schema.Literal("claimed"),
+          Schema.Literal("expired"),
+          Schema.Literal("live"),
+          Schema.Literal("unclaimed"),
+        ]).annotate({ description: "Status of the sandbox." }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripev2.core.claimable_sandbox",
+      title: "Claimable Sandbox",
+      description:
+        "A claimable sandbox is a Stripe sandbox that a user can claim into a new or existing Stripe account\nthrough an onboarding link. You can prefill it with an email address, sandbox name, and country.\nClaimable sandboxes have 60 days to be claimed. After this expiration time has passed,\nif the sandbox is not claimed, it will be deleted.",
+    }),
+);
+export type Stripev2_core_claimable_sandbox =
+  typeof Stripev2_core_claimable_sandbox.Type;
 export const Stripev2_core_event_destination = /* @__PURE__ */ initializeSchema(
   () =>
     Schema.StructWithRest(
@@ -11238,7 +12363,7 @@ export const Stripev2_core_event = /* @__PURE__ */ initializeSchema(() =>
     identifier: "Stripev2.core.event",
     title: "Event",
     description:
-      "Events are generated to keep you informed of activity in your business account. APIs in the /v2 namespace generate [thin events](https://docs.stripe.com/event-destinations#benefits-of-thin-events) which have small, unversioned payloads that include a reference to the ID of the object that has changed. The Events v2 API returns these new thin events. [Retrieve the event object](https://docs.stripe.com/event-destinations#fetch-data) for additional data about the event. Use the related object ID in the event payload to [fetch the API resource](https://docs.stripe.com/event-destinations#retrieve-the-object-associated-with-thin-events) of the object associated with the event. Comparatively, events generated by most API v1 include a versioned snapshot of an API object in their payload.\nYou can access events through the [Retrieve Event API](https://docs.stripe.com/api/v2/core/events/retrieve) for 30 days.",
+      "Events are generated to keep you informed of activity in your business account. APIs in the /v2 namespace generate [thin events](https://docs.stripe.com/events/how-events-work#thin-events) which have small, unversioned payloads that include a reference to the ID of the object that has changed. The Events v2 API returns these new thin events. [Retrieve the event object](https://docs.stripe.com/events/how-events-work#fetch-data) for additional data about the event. Use the related object ID in the event payload to [fetch the API resource](https://docs.stripe.com/events/how-events-work#fetch-data) of the object associated with the event. Comparatively, events generated by most API v1 include a versioned snapshot of an API object in their payload.\nYou can access events through the [Retrieve Event API](https://docs.stripe.com/api/v2/core/events/retrieve) for 30 days.",
   }),
 );
 export type Stripev2_core_event = typeof Stripev2_core_event.Type;
@@ -11380,7 +12505,7 @@ export const Stripev2_core_vault_us_bank_account =
                     Schema.Literal("descriptor_code"),
                   ]).annotate({
                     description:
-                      "Microdeposit type can be amounts or descriptor_type.",
+                      "Microdeposit type can be `amounts` or `descriptor_code`.",
                   }),
                   sent: Schema.String.annotate({
                     description: "Time when microdeposits were sent.",

@@ -1,17 +1,4 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
-import type { StripeThreeDSecureAuthenticationPropsEntity } from "../resourceInputs/StripeThreeDSecureAuthenticationPropsEntitySchema.js";
-import type { StripeThreeDSecureAuthenticationProps } from "../resourceInputs/StripeThreeDSecureAuthenticationPropsSchema.js";
-import {
-  type StripeThreeDSecureAuthenticationOutputs,
-  StripeThreeDSecureAuthenticationOutputsSchema,
-} from "../resourceOutputs.js";
 import type {
   GetThreeDSecureAuthenticationsAuthenticationInput,
   GetThreeDSecureAuthenticationsAuthenticationOutput,
@@ -22,6 +9,19 @@ import {
   PostThreeDSecureAuthenticationsOperation,
   type PostThreeDSecureAuthenticationsOutput,
 } from "@nomoss/stripe-sdk/threeDSecureAuthentications";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { StripeThreeDSecureAuthenticationPropsEntity } from "../resourceInputs/StripeThreeDSecureAuthenticationPropsEntitySchema.js";
+import type { StripeThreeDSecureAuthenticationProps } from "../resourceInputs/StripeThreeDSecureAuthenticationPropsSchema.js";
+import {
+  type StripeThreeDSecureAuthenticationOutputs,
+  StripeThreeDSecureAuthenticationOutputsSchema,
+} from "../resourceOutputs.js";
 
 /**
  * The projectStripeThreeDSecureAuthenticationOutputs function selects values to save

@@ -5,7 +5,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-import software.amazon.smithy.aws.traits.HttpChecksumTrait;
 import software.amazon.smithy.aws.traits.customizations.S3UnwrappedXmlOutputTrait;
 import software.amazon.smithy.aws.traits.protocols.AwsQueryTrait;
 import software.amazon.smithy.aws.traits.protocols.Ec2QueryNameTrait;
@@ -30,7 +29,6 @@ import software.amazon.smithy.model.shapes.MemberShape;
 import software.amazon.smithy.model.shapes.OperationShape;
 import software.amazon.smithy.model.shapes.Shape;
 import software.amazon.smithy.model.traits.EventPayloadTrait;
-import software.amazon.smithy.model.traits.HttpChecksumRequiredTrait;
 import software.amazon.smithy.model.traits.HttpPayloadTrait;
 import software.amazon.smithy.model.traits.HttpTrait;
 import software.amazon.smithy.model.traits.RequiredTrait;
@@ -420,45 +418,11 @@ public final class AwsRestXmlOpenApiProtocol implements OpenApiProtocol<RestXmlT
         .withMember("query", literals)
         .withOptionalMember("requestXmlRoot", requestRoot)
         .withOptionalMember("greedyLabelIndex", greedyLabelIndex)
-        .withOptionalMember("requestChecksum", requestChecksum(operation, request))
+        .withOptionalMember("requestChecksum", AwsJsonOpenApiExtension.requestChecksum(operation, request))
         .withOptionalMember(
             "unwrappedXmlOutput",
             operation.getTrait(S3UnwrappedXmlOutputTrait.class).map(trait -> Node.from(true)))
         .build();
-  }
-
-  /**
-   * An optional checksum still covers the payload when a caller selects an
-   * algorithm. A required checksum without an algorithm member uses Content-MD5.
-   *
-   * @see ../../refs/smithy/docs/source-2.0/aws/aws-core.rst (HTTP request checksums)
-   * @see HttpChecksumTrait#getRequestAlgorithmMember
-   * @see HttpBindingIndex#getRequestBindings
-   */
-  private static Optional<ObjectNode> requestChecksum(
-      OperationShape operation, Collection<HttpBinding> bindings) {
-    var trait = operation.getTrait(HttpChecksumTrait.class);
-    var required = trait.map(HttpChecksumTrait::isRequestChecksumRequired)
-        .orElseGet(() -> operation.hasTrait(HttpChecksumRequiredTrait.class));
-    var algorithm = trait.flatMap(HttpChecksumTrait::getRequestAlgorithmMember)
-        .map(member -> bindings.stream()
-            .filter(binding -> binding.getLocation() == HttpBinding.Location.HEADER
-                && binding.getMemberName().equals(member))
-            .findFirst()
-            .orElseThrow()
-            .getLocationName());
-
-    if (!required && algorithm.isEmpty()) {
-      return Optional.empty();
-    }
-
-    var checksum = ObjectNode.objectNodeBuilder()
-        .withOptionalMember("algorithmHeader", algorithm.map(Node::from));
-    if (!required) {
-      checksum.withMember("whenSpecified", true);
-    }
-
-    return Optional.of(checksum.build());
   }
 
   /**

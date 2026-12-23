@@ -3,36 +3,36 @@
 
 import { apply } from "effect/Function";
 import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isInt,
+  isMaxCodePoints,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  isPropertyNames,
+  Literal,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
-  type Codec as Schema_Codec,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isInt as Schema_isInt,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
-  Literal as Schema_Literal,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  suspend as Schema_suspend,
-  Union as Schema_Union,
+  Struct,
+  suspend,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9_.-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_.-]+$", "u")),
 );
 
 export const ResourceNotFoundException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(Schema_String),
+  Struct({
+    message: optionalKey(Schema_String),
   }),
 );
 
@@ -66,8 +66,8 @@ export type TrimmedDataAccessException = {
 
 export const StreamArn = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(37),
-    Schema_isMaxCodePoints(1024).annotate({ identifier: "StreamArn" }),
+    isMinCodePoints(37),
+    isMaxCodePoints(1024).annotate({ identifier: "StreamArn" }),
   ),
 );
 
@@ -75,8 +75,8 @@ export type StreamArn = typeof Schema_String.Type;
 
 export const ShardId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(28),
-    Schema_isMaxCodePoints(65).annotate({ identifier: "ShardId" }),
+    isMinCodePoints(28),
+    isMaxCodePoints(65).annotate({ identifier: "ShardId" }),
   ),
 );
 
@@ -84,20 +84,20 @@ export type ShardId = typeof Schema_String.Type;
 
 export const ShardIterator = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(2048).annotate({ identifier: "ShardIterator" }),
+    isMinLength(1),
+    isMaxCodePoints(2048).annotate({ identifier: "ShardIterator" }),
   ),
 );
 
 export type ShardIterator = typeof Schema_String.Type;
 
 export const ShardIteratorType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("TRIM_HORIZON"),
-    Schema_Literal("LATEST"),
-    Schema_Literal("AT_SEQUENCE_NUMBER"),
-    Schema_Literal("AFTER_SEQUENCE_NUMBER"),
-    Schema_Literal("AT_TIMESTAMP"),
+  Union([
+    Literal("TRIM_HORIZON"),
+    Literal("LATEST"),
+    Literal("AT_SEQUENCE_NUMBER"),
+    Literal("AFTER_SEQUENCE_NUMBER"),
+    Literal("AT_TIMESTAMP"),
   ]).annotate({ identifier: "ShardIteratorType" }),
 );
 
@@ -110,8 +110,8 @@ export type ShardIteratorType =
 
 export const SequenceNumber = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(21),
-    Schema_isMaxCodePoints(40).annotate({ identifier: "SequenceNumber" }),
+    isMinCodePoints(21),
+    isMaxCodePoints(40).annotate({ identifier: "SequenceNumber" }),
   ),
 );
 
@@ -119,8 +119,8 @@ export type SequenceNumber = typeof Schema_String.Type;
 
 export const TableName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinCodePoints(3),
-    Schema_isMaxCodePoints(255),
+    isMinCodePoints(3),
+    isMaxCodePoints(255),
     schemaPattern.annotate({ identifier: "TableName" }),
   ),
 );
@@ -128,28 +128,28 @@ export const TableName = /* @__PURE__ */ initializeSchema(() =>
 export type TableName = typeof Schema_String.Type;
 
 export const ShardFilterType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("CHILD_SHARDS").annotate({ identifier: "ShardFilterType" }),
+  Literal("CHILD_SHARDS").annotate({ identifier: "ShardFilterType" }),
 );
 
 export type ShardFilterType = "CHILD_SHARDS";
 
 export const StreamStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ENABLING"),
-    Schema_Literal("ENABLED"),
-    Schema_Literal("DISABLING"),
-    Schema_Literal("DISABLED"),
+  Union([
+    Literal("ENABLING"),
+    Literal("ENABLED"),
+    Literal("DISABLING"),
+    Literal("DISABLED"),
   ]).annotate({ identifier: "StreamStatus" }),
 );
 
 export type StreamStatus = "ENABLING" | "ENABLED" | "DISABLING" | "DISABLED";
 
 export const StreamViewType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("NEW_IMAGE"),
-    Schema_Literal("OLD_IMAGE"),
-    Schema_Literal("NEW_AND_OLD_IMAGES"),
-    Schema_Literal("KEYS_ONLY"),
+  Union([
+    Literal("NEW_IMAGE"),
+    Literal("OLD_IMAGE"),
+    Literal("NEW_AND_OLD_IMAGES"),
+    Literal("KEYS_ONLY"),
   ]).annotate({ identifier: "StreamViewType" }),
 );
 
@@ -160,19 +160,17 @@ export type StreamViewType =
   | "KEYS_ONLY";
 
 export const OperationType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("INSERT"),
-    Schema_Literal("MODIFY"),
-    Schema_Literal("REMOVE"),
-  ]).annotate({ identifier: "OperationType" }),
+  Union([Literal("INSERT"), Literal("MODIFY"), Literal("REMOVE")]).annotate({
+    identifier: "OperationType",
+  }),
 );
 
 export type OperationType = "INSERT" | "MODIFY" | "REMOVE";
 
 export const Identity = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    PrincipalId: Schema_optionalKey(Schema_String),
-    Type: Schema_optionalKey(Schema_String),
+  Struct({
+    PrincipalId: optionalKey(Schema_String),
+    Type: optionalKey(Schema_String),
   }).annotate({ identifier: "Identity" }),
 );
 
@@ -183,17 +181,15 @@ export type Identity = {
 
 export const KeySchemaAttributeName = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(255).annotate({
-      identifier: "KeySchemaAttributeName",
-    }),
+    isMinLength(1),
+    isMaxCodePoints(255).annotate({ identifier: "KeySchemaAttributeName" }),
   ),
 );
 
 export type KeySchemaAttributeName = typeof Schema_String.Type;
 
 export const KeyType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("HASH"), Schema_Literal("RANGE")]).annotate({
+  Union([Literal("HASH"), Literal("RANGE")]).annotate({
     identifier: "KeyType",
   }),
 );
@@ -203,13 +199,10 @@ export type KeyType = "HASH" | "RANGE";
 export const MapAttributeValue = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_suspend((): Schema_Codec<AttributeValue> => AttributeValue),
+    suspend((): Codec<AttributeValue> => AttributeValue),
   ).check(
-    Schema_isPropertyNames(
-      Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(65535),
-      ),
+    isPropertyNames(
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(65535)),
     ).annotate({
       identifier: "MapAttributeValue",
       expected: "an object with property names matching the schema",
@@ -222,12 +215,12 @@ export type MapAttributeValue = Readonly<
 >;
 
 export const GetRecordsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ShardIterator: ShardIterator,
-    Limit: Schema_optionalKey(
+    Limit: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
@@ -241,8 +234,8 @@ export type GetRecordsInput = {
 };
 
 export const GetShardIteratorOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ShardIterator: Schema_optionalKey(ShardIterator),
+  Struct({
+    ShardIterator: optionalKey(ShardIterator),
   }),
 );
 
@@ -251,12 +244,12 @@ export type GetShardIteratorOutput = {
 };
 
 export const GetShardIteratorInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     StreamArn: StreamArn,
     ShardId: ShardId,
     ShardIteratorType: ShardIteratorType,
-    SequenceNumber: Schema_optionalKey(SequenceNumber),
-    Timestamp: Schema_optionalKey(
+    SequenceNumber: optionalKey(SequenceNumber),
+    Timestamp: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }),
@@ -271,9 +264,9 @@ export type GetShardIteratorInput = {
 };
 
 export const SequenceNumberRange = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    StartingSequenceNumber: Schema_optionalKey(SequenceNumber),
-    EndingSequenceNumber: Schema_optionalKey(SequenceNumber),
+  Struct({
+    StartingSequenceNumber: optionalKey(SequenceNumber),
+    EndingSequenceNumber: optionalKey(SequenceNumber),
   }).annotate({ identifier: "SequenceNumberRange" }),
 );
 
@@ -283,17 +276,17 @@ export type SequenceNumberRange = {
 };
 
 export const ListStreamsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    TableName: Schema_optionalKey(TableName),
-    Limit: Schema_optionalKey(
+  Struct({
+    TableName: optionalKey(TableName),
+    Limit: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    ExclusiveStartStreamArn: Schema_optionalKey(StreamArn),
+    ExclusiveStartStreamArn: optionalKey(StreamArn),
   }),
 );
 
@@ -304,10 +297,10 @@ export type ListStreamsInput = {
 };
 
 export const Stream = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    StreamArn: Schema_optionalKey(StreamArn),
-    TableName: Schema_optionalKey(TableName),
-    StreamLabel: Schema_optionalKey(Schema_String),
+  Struct({
+    StreamArn: optionalKey(StreamArn),
+    TableName: optionalKey(TableName),
+    StreamLabel: optionalKey(Schema_String),
   }).annotate({ identifier: "Stream" }),
 );
 
@@ -318,9 +311,9 @@ export type Stream = {
 };
 
 export const ShardFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Type: Schema_optionalKey(ShardFilterType),
-    ShardId: Schema_optionalKey(ShardId),
+  Struct({
+    Type: optionalKey(ShardFilterType),
+    ShardId: optionalKey(ShardId),
   }).annotate({ identifier: "ShardFilter" }),
 );
 
@@ -330,7 +323,7 @@ export type ShardFilter = {
 };
 
 export const KeySchemaElement = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AttributeName: KeySchemaAttributeName,
     KeyType: KeyType,
   }).annotate({ identifier: "KeySchemaElement" }),
@@ -341,40 +334,38 @@ export type KeySchemaElement = {
   readonly KeyType: KeyType;
 };
 
-export const AttributeValue: Schema_Codec<AttributeValue> =
+export const AttributeValue: Codec<AttributeValue> =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           S: Schema_String,
         }).annotate({ title: "S" }),
-        Schema_Struct({
+        Struct({
           N: Schema_String,
         }).annotate({ title: "N" }),
-        Schema_Struct({
+        Struct({
           B: Schema_String,
         }).annotate({ title: "B" }),
-        Schema_Struct({
+        Struct({
           SS: Schema_Array(Schema_String),
         }).annotate({ title: "SS" }),
-        Schema_Struct({
+        Struct({
           NS: Schema_Array(Schema_String),
         }).annotate({ title: "NS" }),
-        Schema_Struct({
+        Struct({
           BS: Schema_Array(Schema_String),
         }).annotate({ title: "BS" }),
-        Schema_Struct({
+        Struct({
           M: MapAttributeValue,
         }).annotate({ title: "M" }),
-        Schema_Struct({
-          L: Schema_Array(
-            Schema_suspend((): Schema_Codec<AttributeValue> => AttributeValue),
-          ),
+        Struct({
+          L: Schema_Array(suspend((): Codec<AttributeValue> => AttributeValue)),
         }).annotate({ title: "L" }),
-        Schema_Struct({
+        Struct({
           NULL: Schema_Boolean,
         }).annotate({ title: "NULL" }),
-        Schema_Struct({
+        Struct({
           BOOL: Schema_Boolean,
         }).annotate({ title: "BOOL" }),
       ],
@@ -417,10 +408,10 @@ export type AttributeValue =
     };
 
 export const Shard = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ShardId: Schema_optionalKey(ShardId),
-    SequenceNumberRange: Schema_optionalKey(SequenceNumberRange),
-    ParentShardId: Schema_optionalKey(ShardId),
+  Struct({
+    ShardId: optionalKey(ShardId),
+    SequenceNumberRange: optionalKey(SequenceNumberRange),
+    ParentShardId: optionalKey(ShardId),
   }).annotate({ identifier: "Shard" }),
 );
 
@@ -431,9 +422,9 @@ export type Shard = {
 };
 
 export const ListStreamsOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Streams: Schema_optionalKey(Schema_Array(Stream)),
-    LastEvaluatedStreamArn: Schema_optionalKey(StreamArn),
+  Struct({
+    Streams: optionalKey(Schema_Array(Stream)),
+    LastEvaluatedStreamArn: optionalKey(StreamArn),
   }),
 );
 
@@ -443,18 +434,18 @@ export type ListStreamsOutput = {
 };
 
 export const DescribeStreamInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     StreamArn: StreamArn,
-    Limit: Schema_optionalKey(
+    Limit: optionalKey(
       Schema_Number.annotate({ format: "int32" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    ExclusiveStartShardId: Schema_optionalKey(ShardId),
-    ShardFilter: Schema_optionalKey(ShardFilter),
+    ExclusiveStartShardId: optionalKey(ShardId),
+    ShardFilter: optionalKey(ShardFilter),
   }),
 );
 
@@ -467,11 +458,8 @@ export type DescribeStreamInput = {
 
 export const AttributeMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, AttributeValue).check(
-    Schema_isPropertyNames(
-      Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(65535),
-      ),
+    isPropertyNames(
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(65535)),
     ).annotate({
       identifier: "AttributeMap",
       expected: "an object with property names matching the schema",
@@ -484,20 +472,20 @@ export type AttributeMap = Readonly<
 >;
 
 export const StreamDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    StreamArn: Schema_optionalKey(StreamArn),
-    StreamLabel: Schema_optionalKey(Schema_String),
-    StreamStatus: Schema_optionalKey(StreamStatus),
-    StreamViewType: Schema_optionalKey(StreamViewType),
-    CreationRequestDateTime: Schema_optionalKey(
+  Struct({
+    StreamArn: optionalKey(StreamArn),
+    StreamLabel: optionalKey(Schema_String),
+    StreamStatus: optionalKey(StreamStatus),
+    StreamViewType: optionalKey(StreamViewType),
+    CreationRequestDateTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    TableName: Schema_optionalKey(TableName),
-    KeySchema: Schema_optionalKey(
-      Schema_Array(KeySchemaElement).check(Schema_isMinLength(1)),
+    TableName: optionalKey(TableName),
+    KeySchema: optionalKey(
+      Schema_Array(KeySchemaElement).check(isMinLength(1)),
     ),
-    Shards: Schema_optionalKey(Schema_Array(Shard)),
-    LastEvaluatedShardId: Schema_optionalKey(ShardId),
+    Shards: optionalKey(Schema_Array(Shard)),
+    LastEvaluatedShardId: optionalKey(ShardId),
   }).annotate({ identifier: "StreamDescription" }),
 );
 
@@ -514,23 +502,23 @@ export type StreamDescription = {
 };
 
 export const StreamRecord = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ApproximateCreationDateTime: Schema_optionalKey(
+  Struct({
+    ApproximateCreationDateTime: optionalKey(
       Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Keys: Schema_optionalKey(AttributeMap),
-    NewImage: Schema_optionalKey(AttributeMap),
-    OldImage: Schema_optionalKey(AttributeMap),
-    SequenceNumber: Schema_optionalKey(SequenceNumber),
-    SizeBytes: Schema_optionalKey(
+    Keys: optionalKey(AttributeMap),
+    NewImage: optionalKey(AttributeMap),
+    OldImage: optionalKey(AttributeMap),
+    SequenceNumber: optionalKey(SequenceNumber),
+    SizeBytes: optionalKey(
       Schema_Number.annotate({ format: "int64" }).check(
-        Schema_isInt(),
-        Schema_isGreaterThanOrEqualTo(1).annotate({
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
     ),
-    StreamViewType: Schema_optionalKey(StreamViewType),
+    StreamViewType: optionalKey(StreamViewType),
   }).annotate({ identifier: "StreamRecord" }),
 );
 
@@ -545,8 +533,8 @@ export type StreamRecord = {
 };
 
 export const DescribeStreamOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    StreamDescription: Schema_optionalKey(StreamDescription),
+  Struct({
+    StreamDescription: optionalKey(StreamDescription),
   }),
 );
 
@@ -555,14 +543,14 @@ export type DescribeStreamOutput = {
 };
 
 export const Record1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    eventID: Schema_optionalKey(Schema_String),
-    eventName: Schema_optionalKey(OperationType),
-    eventVersion: Schema_optionalKey(Schema_String),
-    eventSource: Schema_optionalKey(Schema_String),
-    awsRegion: Schema_optionalKey(Schema_String),
-    dynamodb: Schema_optionalKey(StreamRecord),
-    userIdentity: Schema_optionalKey(Identity),
+  Struct({
+    eventID: optionalKey(Schema_String),
+    eventName: optionalKey(OperationType),
+    eventVersion: optionalKey(Schema_String),
+    eventSource: optionalKey(Schema_String),
+    awsRegion: optionalKey(Schema_String),
+    dynamodb: optionalKey(StreamRecord),
+    userIdentity: optionalKey(Identity),
   }).annotate({ identifier: "Record" }),
 );
 
@@ -577,9 +565,9 @@ export type Record1 = {
 };
 
 export const GetRecordsOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Records: Schema_optionalKey(Schema_Array(Record1)),
-    NextShardIterator: Schema_optionalKey(ShardIterator),
+  Struct({
+    Records: optionalKey(Schema_Array(Record1)),
+    NextShardIterator: optionalKey(ShardIterator),
   }),
 );
 

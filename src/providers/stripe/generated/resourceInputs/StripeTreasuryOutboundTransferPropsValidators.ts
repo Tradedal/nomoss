@@ -30,7 +30,18 @@ export const StripeTreasuryOutboundTransferPropsSchemaInputResourceInputProperti
   Schema.Struct({
     amount: Schema.Number.annotate({
       description: "Amount (in cents) to be transferred.",
-    }).check(Schema.isInt().annotate({ expected: "an integer" })),
+    })
+      .check(Schema.isInt().annotate({ expected: "an integer" }))
+      .check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      )
+      .check(
+        Schema.isLessThanOrEqualTo(9999999999).annotate({
+          expected: "a value less than or equal to 9999999999",
+        }),
+      ),
     currency: Schema.String.annotate({
       description:
         "Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).",
@@ -69,7 +80,7 @@ export const StripeTreasuryOutboundTransferPropsSchemaInputResourceInputProperti
           ),
         ],
       ).annotate({
-        title: "payment_method_data",
+        title: "payment_method_data_api_params",
         description:
           "Hash used to generate the PaymentMethod to be used for this OutboundTransfer. Exclusive with `destination_payment_method`.",
       }),
@@ -91,7 +102,7 @@ export const StripeTreasuryOutboundTransferPropsSchemaInputResourceInputProperti
                     Schema.Json.annotate({ expected: "JSON value" }),
                   ),
                 ],
-              ).annotate({ title: "payment_method_options_param" }),
+              ).annotate({ title: "payment_method_options_param_api_params" }),
               Schema.Literal(""),
             ]),
           ),
@@ -103,7 +114,7 @@ export const StripeTreasuryOutboundTransferPropsSchemaInputResourceInputProperti
           ),
         ],
       ).annotate({
-        title: "payment_method_options",
+        title: "payment_method_options_api_params",
         description: "Hash describing payment method configuration details.",
       }),
     ),
@@ -123,7 +134,14 @@ export const StripeTreasuryOutboundTransferPropsSchemaInputResourceInputProperti
       description: "The FinancialAccount to pull funds from.",
     }),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(
+          Schema.isMaxCodePoints(500).annotate({
+            expected: "a string with at most 500 code points",
+          }),
+        ),
+      ).annotate({
         description:
           "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
       }),

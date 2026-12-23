@@ -20,7 +20,7 @@ export const Stripebilling_meter_event_summary =
       Schema.Struct({
         aggregated_value: Schema.Number.annotate({
           description:
-            "Aggregated value of all the events within `start_time` (inclusive) and `end_time` (inclusive). The aggregation strategy is defined on meter via `default_aggregation`.",
+            "Aggregated value of all the events within `start_time` (inclusive) and `end_time` (exclusive). The aggregation strategy is defined on meter via `default_aggregation`.",
         }).check(Schema.isFinite()),
         end_time: Schema.Number.annotate({
           description:
@@ -32,7 +32,7 @@ export const Stripebilling_meter_event_summary =
         }).check(Schema.isMaxCodePoints(5000)),
         livemode: Schema.Boolean.annotate({
           description:
-            "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+            "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
         }),
         meter: Schema.String.annotate({
           description: "The meter associated with this event summary.",
@@ -249,7 +249,7 @@ export const Stripebilling_credit_grants_resource_monetary_amount =
             "Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).",
         }).check(Schema.isMaxCodePoints(5000)),
         value: Schema.Number.annotate({
-          description: "A positive integer representing the amount.",
+          description: "A non-negative integer representing the amount.",
         }).check(Schema.isInt()),
       }),
       [
@@ -266,6 +266,28 @@ export const Stripebilling_credit_grants_resource_monetary_amount =
   );
 export type Stripebilling_credit_grants_resource_monetary_amount =
   typeof Stripebilling_credit_grants_resource_monetary_amount.Type;
+export const Stripeportal_browser_binding = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        enabled: Schema.Boolean.annotate({
+          description: "Whether the feature is enabled.",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier: "Stripeportal_browser_binding",
+      title: "PortalBrowserBinding",
+      description: "",
+    }),
+);
+export type Stripeportal_browser_binding =
+  typeof Stripeportal_browser_binding.Type;
 export const Stripeportal_customer_update = /* @__PURE__ */ initializeSchema(
   () =>
     Schema.StructWithRest(
@@ -548,7 +570,7 @@ export const Stripeportal_subscription_update_product_adjustable_quantity =
       Schema.Struct({
         enabled: Schema.Boolean.annotate({
           description:
-            "If true, the quantity can be adjusted to any non-negative integer.",
+            "If true, the quantity can be adjusted to any integer between `minimum` and `maximum`.",
         }),
         maximum: Schema.optionalKey(
           Schema.Union([
@@ -775,7 +797,7 @@ export const Stripebilling_feedback_option: Schema.Codec<Stripebilling_feedback_
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("billing.feedback_option").annotate({
             description:
@@ -846,7 +868,7 @@ export const Stripebilling_meter: Schema.Codec<Stripebilling_meter> =
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("billing.meter").annotate({
             description:
@@ -1845,7 +1867,7 @@ export const Stripebilling_credit_grant: Schema.Codec<Stripebilling_credit_grant
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.Record(
             Schema.String,
@@ -1913,7 +1935,7 @@ export const Stripebilling_credit_grant: Schema.Codec<Stripebilling_credit_grant
         identifier: "Stripebilling.credit_grant",
         title: "Credit Grant",
         description:
-          "A credit grant is an API resource that documents the allocation of some billing credits to a customer.\n\nRelated guide: [Billing credits](https://docs.stripe.com/billing/subscriptions/usage-based/billing-credits)",
+          "A credit grant is an API resource that documents the allocation of billing credits to a customer you invoice for a metered subscription.\n\nRelated guide: [Billing credits](https://docs.stripe.com/billing/subscriptions/usage-based/billing-credits)",
       }),
   );
 export type Stripebilling_credit_grant = {
@@ -2006,6 +2028,7 @@ export const Stripeportal_features: Schema.Codec<Stripeportal_features> =
     (): Schema.Codec<Stripeportal_features> =>
       Schema.StructWithRest(
         Schema.Struct({
+          browser_binding: Schema.optionalKey(Stripeportal_browser_binding),
           customer_update: Stripeportal_customer_update,
           invoice_history: Stripeportal_invoice_list,
           payment_method_update: Stripeportal_payment_method_update,
@@ -2026,6 +2049,7 @@ export const Stripeportal_features: Schema.Codec<Stripeportal_features> =
       }),
   );
 export type Stripeportal_features = {
+  readonly browser_binding?: Stripeportal_browser_binding;
   readonly customer_update: Stripeportal_customer_update;
   readonly invoice_history: Stripeportal_invoice_list;
   readonly payment_method_update: Stripeportal_payment_method_update;
@@ -2115,7 +2139,7 @@ export const Stripebilling_credit_balance_transaction: Schema.Codec<Stripebillin
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("billing.credit_balance_transaction").annotate(
             {
@@ -2226,7 +2250,7 @@ export const Stripebilling_portal_configuration: Schema.Codec<Stripebilling_port
           }),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           login_page: Stripeportal_login_page,
           metadata: Schema.optionalKey(
@@ -2352,7 +2376,7 @@ export const Stripebilling_alert: Schema.Codec<Stripebilling_alert> =
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("billing.alert").annotate({
             description:

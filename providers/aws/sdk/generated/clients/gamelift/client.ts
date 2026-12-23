@@ -4,245 +4,245 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AcceptMatchInput as Schemas_AcceptMatchInput,
-  ClaimGameServerInput as Schemas_ClaimGameServerInput,
-  ClaimGameServerOutput as Schemas_ClaimGameServerOutput,
-  ConflictException as Schemas_ConflictException,
-  CreateAliasInput as Schemas_CreateAliasInput,
-  CreateAliasOutput as Schemas_CreateAliasOutput,
-  CreateBuildInput as Schemas_CreateBuildInput,
-  CreateBuildOutput as Schemas_CreateBuildOutput,
-  CreateContainerFleetInput as Schemas_CreateContainerFleetInput,
-  CreateContainerFleetOutput as Schemas_CreateContainerFleetOutput,
-  CreateContainerGroupDefinitionInput as Schemas_CreateContainerGroupDefinitionInput,
-  CreateContainerGroupDefinitionOutput as Schemas_CreateContainerGroupDefinitionOutput,
-  CreateFleetInput as Schemas_CreateFleetInput,
-  CreateFleetLocationsInput as Schemas_CreateFleetLocationsInput,
-  CreateFleetLocationsOutput as Schemas_CreateFleetLocationsOutput,
-  CreateFleetOutput as Schemas_CreateFleetOutput,
-  CreateGameServerGroupInput as Schemas_CreateGameServerGroupInput,
-  CreateGameServerGroupOutput as Schemas_CreateGameServerGroupOutput,
-  CreateGameSessionInput as Schemas_CreateGameSessionInput,
-  CreateGameSessionOutput as Schemas_CreateGameSessionOutput,
-  CreateGameSessionQueueInput as Schemas_CreateGameSessionQueueInput,
-  CreateGameSessionQueueOutput as Schemas_CreateGameSessionQueueOutput,
-  CreateLocationInput as Schemas_CreateLocationInput,
-  CreateLocationOutput as Schemas_CreateLocationOutput,
-  CreateMatchmakingConfigurationInput as Schemas_CreateMatchmakingConfigurationInput,
-  CreateMatchmakingConfigurationOutput as Schemas_CreateMatchmakingConfigurationOutput,
-  CreateMatchmakingRuleSetInput as Schemas_CreateMatchmakingRuleSetInput,
-  CreateMatchmakingRuleSetOutput as Schemas_CreateMatchmakingRuleSetOutput,
-  CreatePlayerSessionInput as Schemas_CreatePlayerSessionInput,
-  CreatePlayerSessionOutput as Schemas_CreatePlayerSessionOutput,
-  CreatePlayerSessionsInput as Schemas_CreatePlayerSessionsInput,
-  CreatePlayerSessionsOutput as Schemas_CreatePlayerSessionsOutput,
-  CreateScriptInput as Schemas_CreateScriptInput,
-  CreateScriptOutput as Schemas_CreateScriptOutput,
-  CreateVpcPeeringAuthorizationInput as Schemas_CreateVpcPeeringAuthorizationInput,
-  CreateVpcPeeringAuthorizationOutput as Schemas_CreateVpcPeeringAuthorizationOutput,
-  CreateVpcPeeringConnectionInput as Schemas_CreateVpcPeeringConnectionInput,
-  DeleteAliasInput as Schemas_DeleteAliasInput,
-  DeleteBuildInput as Schemas_DeleteBuildInput,
-  DeleteContainerFleetInput as Schemas_DeleteContainerFleetInput,
-  DeleteContainerGroupDefinitionInput as Schemas_DeleteContainerGroupDefinitionInput,
-  DeleteFleetInput as Schemas_DeleteFleetInput,
-  DeleteFleetLocationsInput as Schemas_DeleteFleetLocationsInput,
-  DeleteFleetLocationsOutput as Schemas_DeleteFleetLocationsOutput,
-  DeleteGameServerGroupInput as Schemas_DeleteGameServerGroupInput,
-  DeleteGameServerGroupOutput as Schemas_DeleteGameServerGroupOutput,
-  DeleteGameSessionQueueInput as Schemas_DeleteGameSessionQueueInput,
-  DeleteLocationInput as Schemas_DeleteLocationInput,
-  DeleteMatchmakingConfigurationInput as Schemas_DeleteMatchmakingConfigurationInput,
-  DeleteMatchmakingRuleSetInput as Schemas_DeleteMatchmakingRuleSetInput,
-  DeleteScalingPolicyInput as Schemas_DeleteScalingPolicyInput,
-  DeleteScriptInput as Schemas_DeleteScriptInput,
-  DeleteVpcPeeringAuthorizationInput as Schemas_DeleteVpcPeeringAuthorizationInput,
-  DeleteVpcPeeringConnectionInput as Schemas_DeleteVpcPeeringConnectionInput,
-  DeregisterComputeInput as Schemas_DeregisterComputeInput,
-  DeregisterGameServerInput as Schemas_DeregisterGameServerInput,
-  DescribeAliasInput as Schemas_DescribeAliasInput,
-  DescribeAliasOutput as Schemas_DescribeAliasOutput,
-  DescribeBuildInput as Schemas_DescribeBuildInput,
-  DescribeBuildOutput as Schemas_DescribeBuildOutput,
-  DescribeComputeInput as Schemas_DescribeComputeInput,
-  DescribeComputeOutput as Schemas_DescribeComputeOutput,
-  DescribeContainerFleetInput as Schemas_DescribeContainerFleetInput,
-  DescribeContainerFleetOutput as Schemas_DescribeContainerFleetOutput,
-  DescribeContainerGroupDefinitionInput as Schemas_DescribeContainerGroupDefinitionInput,
-  DescribeContainerGroupDefinitionOutput as Schemas_DescribeContainerGroupDefinitionOutput,
-  DescribeContainerGroupPortMappingsInput as Schemas_DescribeContainerGroupPortMappingsInput,
-  DescribeContainerGroupPortMappingsOutput as Schemas_DescribeContainerGroupPortMappingsOutput,
-  DescribeEC2InstanceLimitsInput as Schemas_DescribeEC2InstanceLimitsInput,
-  DescribeEC2InstanceLimitsOutput as Schemas_DescribeEC2InstanceLimitsOutput,
-  DescribeFleetAttributesInput as Schemas_DescribeFleetAttributesInput,
-  DescribeFleetAttributesOutput as Schemas_DescribeFleetAttributesOutput,
-  DescribeFleetCapacityInput as Schemas_DescribeFleetCapacityInput,
-  DescribeFleetCapacityOutput as Schemas_DescribeFleetCapacityOutput,
-  DescribeFleetDeploymentInput as Schemas_DescribeFleetDeploymentInput,
-  DescribeFleetDeploymentOutput as Schemas_DescribeFleetDeploymentOutput,
-  DescribeFleetEventsInput as Schemas_DescribeFleetEventsInput,
-  DescribeFleetEventsOutput as Schemas_DescribeFleetEventsOutput,
-  DescribeFleetLocationAttributesInput as Schemas_DescribeFleetLocationAttributesInput,
-  DescribeFleetLocationAttributesOutput as Schemas_DescribeFleetLocationAttributesOutput,
-  DescribeFleetLocationCapacityInput as Schemas_DescribeFleetLocationCapacityInput,
-  DescribeFleetLocationCapacityOutput as Schemas_DescribeFleetLocationCapacityOutput,
-  DescribeFleetLocationUtilizationInput as Schemas_DescribeFleetLocationUtilizationInput,
-  DescribeFleetLocationUtilizationOutput as Schemas_DescribeFleetLocationUtilizationOutput,
-  DescribeFleetPortSettingsInput as Schemas_DescribeFleetPortSettingsInput,
-  DescribeFleetPortSettingsOutput as Schemas_DescribeFleetPortSettingsOutput,
-  DescribeFleetUtilizationInput as Schemas_DescribeFleetUtilizationInput,
-  DescribeFleetUtilizationOutput as Schemas_DescribeFleetUtilizationOutput,
-  DescribeGameServerGroupInput as Schemas_DescribeGameServerGroupInput,
-  DescribeGameServerGroupOutput as Schemas_DescribeGameServerGroupOutput,
-  DescribeGameServerInput as Schemas_DescribeGameServerInput,
-  DescribeGameServerInstancesInput as Schemas_DescribeGameServerInstancesInput,
-  DescribeGameServerInstancesOutput as Schemas_DescribeGameServerInstancesOutput,
-  DescribeGameServerOutput as Schemas_DescribeGameServerOutput,
-  DescribeGameSessionDetailsInput as Schemas_DescribeGameSessionDetailsInput,
-  DescribeGameSessionDetailsOutput as Schemas_DescribeGameSessionDetailsOutput,
-  DescribeGameSessionPlacementInput as Schemas_DescribeGameSessionPlacementInput,
-  DescribeGameSessionPlacementOutput as Schemas_DescribeGameSessionPlacementOutput,
-  DescribeGameSessionQueuesInput as Schemas_DescribeGameSessionQueuesInput,
-  DescribeGameSessionQueuesOutput as Schemas_DescribeGameSessionQueuesOutput,
-  DescribeGameSessionsInput as Schemas_DescribeGameSessionsInput,
-  DescribeGameSessionsOutput as Schemas_DescribeGameSessionsOutput,
-  DescribeInstancesInput as Schemas_DescribeInstancesInput,
-  DescribeInstancesOutput as Schemas_DescribeInstancesOutput,
-  DescribeMatchmakingConfigurationsInput as Schemas_DescribeMatchmakingConfigurationsInput,
-  DescribeMatchmakingConfigurationsOutput as Schemas_DescribeMatchmakingConfigurationsOutput,
-  DescribeMatchmakingInput as Schemas_DescribeMatchmakingInput,
-  DescribeMatchmakingOutput as Schemas_DescribeMatchmakingOutput,
-  DescribeMatchmakingRuleSetsInput as Schemas_DescribeMatchmakingRuleSetsInput,
-  DescribeMatchmakingRuleSetsOutput as Schemas_DescribeMatchmakingRuleSetsOutput,
-  DescribePlayerSessionsInput as Schemas_DescribePlayerSessionsInput,
-  DescribePlayerSessionsOutput as Schemas_DescribePlayerSessionsOutput,
-  DescribeRuntimeConfigurationInput as Schemas_DescribeRuntimeConfigurationInput,
-  DescribeRuntimeConfigurationOutput as Schemas_DescribeRuntimeConfigurationOutput,
-  DescribeScalingPoliciesInput as Schemas_DescribeScalingPoliciesInput,
-  DescribeScalingPoliciesOutput as Schemas_DescribeScalingPoliciesOutput,
-  DescribeScriptInput as Schemas_DescribeScriptInput,
-  DescribeScriptOutput as Schemas_DescribeScriptOutput,
-  DescribeVpcPeeringAuthorizationsInput as Schemas_DescribeVpcPeeringAuthorizationsInput,
-  DescribeVpcPeeringAuthorizationsOutput as Schemas_DescribeVpcPeeringAuthorizationsOutput,
-  DescribeVpcPeeringConnectionsInput as Schemas_DescribeVpcPeeringConnectionsInput,
-  DescribeVpcPeeringConnectionsOutput as Schemas_DescribeVpcPeeringConnectionsOutput,
-  FleetCapacityExceededException as Schemas_FleetCapacityExceededException,
-  GameSessionFullException as Schemas_GameSessionFullException,
-  GetComputeAccessInput as Schemas_GetComputeAccessInput,
-  GetComputeAccessOutput as Schemas_GetComputeAccessOutput,
-  GetComputeAuthTokenInput as Schemas_GetComputeAuthTokenInput,
-  GetComputeAuthTokenOutput as Schemas_GetComputeAuthTokenOutput,
-  GetGameSessionLogUrlInput as Schemas_GetGameSessionLogUrlInput,
-  GetGameSessionLogUrlOutput as Schemas_GetGameSessionLogUrlOutput,
-  GetInstanceAccessInput as Schemas_GetInstanceAccessInput,
-  GetInstanceAccessOutput as Schemas_GetInstanceAccessOutput,
-  GetPlayerConnectionDetailsInput as Schemas_GetPlayerConnectionDetailsInput,
-  GetPlayerConnectionDetailsOutput as Schemas_GetPlayerConnectionDetailsOutput,
-  IdempotentParameterMismatchException as Schemas_IdempotentParameterMismatchException,
-  InternalServiceException as Schemas_InternalServiceException,
-  InvalidFleetStatusException as Schemas_InvalidFleetStatusException,
-  InvalidGameSessionStatusException as Schemas_InvalidGameSessionStatusException,
-  InvalidRequestException as Schemas_InvalidRequestException,
-  LimitExceededException as Schemas_LimitExceededException,
-  ListAliasesInput as Schemas_ListAliasesInput,
-  ListAliasesOutput as Schemas_ListAliasesOutput,
-  ListBuildsInput as Schemas_ListBuildsInput,
-  ListBuildsOutput as Schemas_ListBuildsOutput,
-  ListComputeInput as Schemas_ListComputeInput,
-  ListComputeOutput as Schemas_ListComputeOutput,
-  ListContainerFleetsInput as Schemas_ListContainerFleetsInput,
-  ListContainerFleetsOutput as Schemas_ListContainerFleetsOutput,
-  ListContainerGroupDefinitionsInput as Schemas_ListContainerGroupDefinitionsInput,
-  ListContainerGroupDefinitionsOutput as Schemas_ListContainerGroupDefinitionsOutput,
-  ListContainerGroupDefinitionVersionsInput as Schemas_ListContainerGroupDefinitionVersionsInput,
-  ListContainerGroupDefinitionVersionsOutput as Schemas_ListContainerGroupDefinitionVersionsOutput,
-  ListFleetDeploymentsInput as Schemas_ListFleetDeploymentsInput,
-  ListFleetDeploymentsOutput as Schemas_ListFleetDeploymentsOutput,
-  ListFleetsInput as Schemas_ListFleetsInput,
-  ListFleetsOutput as Schemas_ListFleetsOutput,
-  ListGameServerGroupsInput as Schemas_ListGameServerGroupsInput,
-  ListGameServerGroupsOutput as Schemas_ListGameServerGroupsOutput,
-  ListGameServersInput as Schemas_ListGameServersInput,
-  ListGameServersOutput as Schemas_ListGameServersOutput,
-  ListLocationsInput as Schemas_ListLocationsInput,
-  ListLocationsOutput as Schemas_ListLocationsOutput,
-  ListScriptsInput as Schemas_ListScriptsInput,
-  ListScriptsOutput as Schemas_ListScriptsOutput,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  NotFoundException as Schemas_NotFoundException,
-  NotReadyException as Schemas_NotReadyException,
-  OutOfCapacityException as Schemas_OutOfCapacityException,
-  PutScalingPolicyInput as Schemas_PutScalingPolicyInput,
-  PutScalingPolicyOutput as Schemas_PutScalingPolicyOutput,
-  RegisterComputeInput as Schemas_RegisterComputeInput,
-  RegisterComputeOutput as Schemas_RegisterComputeOutput,
-  RegisterGameServerInput as Schemas_RegisterGameServerInput,
-  RegisterGameServerOutput as Schemas_RegisterGameServerOutput,
-  RequestUploadCredentialsInput as Schemas_RequestUploadCredentialsInput,
-  RequestUploadCredentialsOutput as Schemas_RequestUploadCredentialsOutput,
-  ResolveAliasInput as Schemas_ResolveAliasInput,
-  ResolveAliasOutput as Schemas_ResolveAliasOutput,
-  ResumeGameServerGroupInput as Schemas_ResumeGameServerGroupInput,
-  ResumeGameServerGroupOutput as Schemas_ResumeGameServerGroupOutput,
-  SearchGameSessionsInput as Schemas_SearchGameSessionsInput,
-  SearchGameSessionsOutput as Schemas_SearchGameSessionsOutput,
-  StartFleetActionsInput as Schemas_StartFleetActionsInput,
-  StartFleetActionsOutput as Schemas_StartFleetActionsOutput,
-  StartGameSessionPlacementInput as Schemas_StartGameSessionPlacementInput,
-  StartGameSessionPlacementOutput as Schemas_StartGameSessionPlacementOutput,
-  StartMatchBackfillInput as Schemas_StartMatchBackfillInput,
-  StartMatchBackfillOutput as Schemas_StartMatchBackfillOutput,
-  StartMatchmakingInput as Schemas_StartMatchmakingInput,
-  StartMatchmakingOutput as Schemas_StartMatchmakingOutput,
-  StopFleetActionsInput as Schemas_StopFleetActionsInput,
-  StopFleetActionsOutput as Schemas_StopFleetActionsOutput,
-  StopGameSessionPlacementInput as Schemas_StopGameSessionPlacementInput,
-  StopGameSessionPlacementOutput as Schemas_StopGameSessionPlacementOutput,
-  StopMatchmakingInput as Schemas_StopMatchmakingInput,
-  SuspendGameServerGroupInput as Schemas_SuspendGameServerGroupInput,
-  SuspendGameServerGroupOutput as Schemas_SuspendGameServerGroupOutput,
-  TaggingFailedException as Schemas_TaggingFailedException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  TerminalRoutingStrategyException as Schemas_TerminalRoutingStrategyException,
-  TerminateGameSessionInput as Schemas_TerminateGameSessionInput,
-  TerminateGameSessionOutput as Schemas_TerminateGameSessionOutput,
-  UnauthorizedException as Schemas_UnauthorizedException,
-  UnsupportedRegionException as Schemas_UnsupportedRegionException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateAliasInput as Schemas_UpdateAliasInput,
-  UpdateAliasOutput as Schemas_UpdateAliasOutput,
-  UpdateBuildInput as Schemas_UpdateBuildInput,
-  UpdateBuildOutput as Schemas_UpdateBuildOutput,
-  UpdateContainerFleetInput as Schemas_UpdateContainerFleetInput,
-  UpdateContainerFleetOutput as Schemas_UpdateContainerFleetOutput,
-  UpdateContainerGroupDefinitionInput as Schemas_UpdateContainerGroupDefinitionInput,
-  UpdateContainerGroupDefinitionOutput as Schemas_UpdateContainerGroupDefinitionOutput,
-  UpdateFleetAttributesInput as Schemas_UpdateFleetAttributesInput,
-  UpdateFleetAttributesOutput as Schemas_UpdateFleetAttributesOutput,
-  UpdateFleetCapacityInput as Schemas_UpdateFleetCapacityInput,
-  UpdateFleetCapacityOutput as Schemas_UpdateFleetCapacityOutput,
-  UpdateFleetPortSettingsInput as Schemas_UpdateFleetPortSettingsInput,
-  UpdateFleetPortSettingsOutput as Schemas_UpdateFleetPortSettingsOutput,
-  UpdateGameServerGroupInput as Schemas_UpdateGameServerGroupInput,
-  UpdateGameServerGroupOutput as Schemas_UpdateGameServerGroupOutput,
-  UpdateGameServerInput as Schemas_UpdateGameServerInput,
-  UpdateGameServerOutput as Schemas_UpdateGameServerOutput,
-  UpdateGameSessionInput as Schemas_UpdateGameSessionInput,
-  UpdateGameSessionOutput as Schemas_UpdateGameSessionOutput,
-  UpdateGameSessionQueueInput as Schemas_UpdateGameSessionQueueInput,
-  UpdateGameSessionQueueOutput as Schemas_UpdateGameSessionQueueOutput,
-  UpdateMatchmakingConfigurationInput as Schemas_UpdateMatchmakingConfigurationInput,
-  UpdateMatchmakingConfigurationOutput as Schemas_UpdateMatchmakingConfigurationOutput,
-  UpdateRuntimeConfigurationInput as Schemas_UpdateRuntimeConfigurationInput,
-  UpdateRuntimeConfigurationOutput as Schemas_UpdateRuntimeConfigurationOutput,
-  UpdateScriptInput as Schemas_UpdateScriptInput,
-  UpdateScriptOutput as Schemas_UpdateScriptOutput,
-  ValidateMatchmakingRuleSetInput as Schemas_ValidateMatchmakingRuleSetInput,
-  ValidateMatchmakingRuleSetOutput as Schemas_ValidateMatchmakingRuleSetOutput,
+  AcceptMatchInput,
+  ClaimGameServerInput,
+  ClaimGameServerOutput,
+  ConflictException,
+  CreateAliasInput,
+  CreateAliasOutput,
+  CreateBuildInput,
+  CreateBuildOutput,
+  CreateContainerFleetInput,
+  CreateContainerFleetOutput,
+  CreateContainerGroupDefinitionInput,
+  CreateContainerGroupDefinitionOutput,
+  CreateFleetInput,
+  CreateFleetLocationsInput,
+  CreateFleetLocationsOutput,
+  CreateFleetOutput,
+  CreateGameServerGroupInput,
+  CreateGameServerGroupOutput,
+  CreateGameSessionInput,
+  CreateGameSessionOutput,
+  CreateGameSessionQueueInput,
+  CreateGameSessionQueueOutput,
+  CreateLocationInput,
+  CreateLocationOutput,
+  CreateMatchmakingConfigurationInput,
+  CreateMatchmakingConfigurationOutput,
+  CreateMatchmakingRuleSetInput,
+  CreateMatchmakingRuleSetOutput,
+  CreatePlayerSessionInput,
+  CreatePlayerSessionOutput,
+  CreatePlayerSessionsInput,
+  CreatePlayerSessionsOutput,
+  CreateScriptInput,
+  CreateScriptOutput,
+  CreateVpcPeeringAuthorizationInput,
+  CreateVpcPeeringAuthorizationOutput,
+  CreateVpcPeeringConnectionInput,
+  DeleteAliasInput,
+  DeleteBuildInput,
+  DeleteContainerFleetInput,
+  DeleteContainerGroupDefinitionInput,
+  DeleteFleetInput,
+  DeleteFleetLocationsInput,
+  DeleteFleetLocationsOutput,
+  DeleteGameServerGroupInput,
+  DeleteGameServerGroupOutput,
+  DeleteGameSessionQueueInput,
+  DeleteLocationInput,
+  DeleteMatchmakingConfigurationInput,
+  DeleteMatchmakingRuleSetInput,
+  DeleteScalingPolicyInput,
+  DeleteScriptInput,
+  DeleteVpcPeeringAuthorizationInput,
+  DeleteVpcPeeringConnectionInput,
+  DeregisterComputeInput,
+  DeregisterGameServerInput,
+  DescribeAliasInput,
+  DescribeAliasOutput,
+  DescribeBuildInput,
+  DescribeBuildOutput,
+  DescribeComputeInput,
+  DescribeComputeOutput,
+  DescribeContainerFleetInput,
+  DescribeContainerFleetOutput,
+  DescribeContainerGroupDefinitionInput,
+  DescribeContainerGroupDefinitionOutput,
+  DescribeContainerGroupPortMappingsInput,
+  DescribeContainerGroupPortMappingsOutput,
+  DescribeEC2InstanceLimitsInput,
+  DescribeEC2InstanceLimitsOutput,
+  DescribeFleetAttributesInput,
+  DescribeFleetAttributesOutput,
+  DescribeFleetCapacityInput,
+  DescribeFleetCapacityOutput,
+  DescribeFleetDeploymentInput,
+  DescribeFleetDeploymentOutput,
+  DescribeFleetEventsInput,
+  DescribeFleetEventsOutput,
+  DescribeFleetLocationAttributesInput,
+  DescribeFleetLocationAttributesOutput,
+  DescribeFleetLocationCapacityInput,
+  DescribeFleetLocationCapacityOutput,
+  DescribeFleetLocationUtilizationInput,
+  DescribeFleetLocationUtilizationOutput,
+  DescribeFleetPortSettingsInput,
+  DescribeFleetPortSettingsOutput,
+  DescribeFleetUtilizationInput,
+  DescribeFleetUtilizationOutput,
+  DescribeGameServerGroupInput,
+  DescribeGameServerGroupOutput,
+  DescribeGameServerInput,
+  DescribeGameServerInstancesInput,
+  DescribeGameServerInstancesOutput,
+  DescribeGameServerOutput,
+  DescribeGameSessionDetailsInput,
+  DescribeGameSessionDetailsOutput,
+  DescribeGameSessionPlacementInput,
+  DescribeGameSessionPlacementOutput,
+  DescribeGameSessionQueuesInput,
+  DescribeGameSessionQueuesOutput,
+  DescribeGameSessionsInput,
+  DescribeGameSessionsOutput,
+  DescribeInstancesInput,
+  DescribeInstancesOutput,
+  DescribeMatchmakingConfigurationsInput,
+  DescribeMatchmakingConfigurationsOutput,
+  DescribeMatchmakingInput,
+  DescribeMatchmakingOutput,
+  DescribeMatchmakingRuleSetsInput,
+  DescribeMatchmakingRuleSetsOutput,
+  DescribePlayerSessionsInput,
+  DescribePlayerSessionsOutput,
+  DescribeRuntimeConfigurationInput,
+  DescribeRuntimeConfigurationOutput,
+  DescribeScalingPoliciesInput,
+  DescribeScalingPoliciesOutput,
+  DescribeScriptInput,
+  DescribeScriptOutput,
+  DescribeVpcPeeringAuthorizationsInput,
+  DescribeVpcPeeringAuthorizationsOutput,
+  DescribeVpcPeeringConnectionsInput,
+  DescribeVpcPeeringConnectionsOutput,
+  FleetCapacityExceededException,
+  GameSessionFullException,
+  GetComputeAccessInput,
+  GetComputeAccessOutput,
+  GetComputeAuthTokenInput,
+  GetComputeAuthTokenOutput,
+  GetGameSessionLogUrlInput,
+  GetGameSessionLogUrlOutput,
+  GetInstanceAccessInput,
+  GetInstanceAccessOutput,
+  GetPlayerConnectionDetailsInput,
+  GetPlayerConnectionDetailsOutput,
+  IdempotentParameterMismatchException,
+  InternalServiceException,
+  InvalidFleetStatusException,
+  InvalidGameSessionStatusException,
+  InvalidRequestException,
+  LimitExceededException,
+  ListAliasesInput,
+  ListAliasesOutput,
+  ListBuildsInput,
+  ListBuildsOutput,
+  ListComputeInput,
+  ListComputeOutput,
+  ListContainerFleetsInput,
+  ListContainerFleetsOutput,
+  ListContainerGroupDefinitionsInput,
+  ListContainerGroupDefinitionsOutput,
+  ListContainerGroupDefinitionVersionsInput,
+  ListContainerGroupDefinitionVersionsOutput,
+  ListFleetDeploymentsInput,
+  ListFleetDeploymentsOutput,
+  ListFleetsInput,
+  ListFleetsOutput,
+  ListGameServerGroupsInput,
+  ListGameServerGroupsOutput,
+  ListGameServersInput,
+  ListGameServersOutput,
+  ListLocationsInput,
+  ListLocationsOutput,
+  ListScriptsInput,
+  ListScriptsOutput,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  NotFoundException,
+  NotReadyException,
+  OutOfCapacityException,
+  PutScalingPolicyInput,
+  PutScalingPolicyOutput,
+  RegisterComputeInput,
+  RegisterComputeOutput,
+  RegisterGameServerInput,
+  RegisterGameServerOutput,
+  RequestUploadCredentialsInput,
+  RequestUploadCredentialsOutput,
+  ResolveAliasInput,
+  ResolveAliasOutput,
+  ResumeGameServerGroupInput,
+  ResumeGameServerGroupOutput,
+  SearchGameSessionsInput,
+  SearchGameSessionsOutput,
+  StartFleetActionsInput,
+  StartFleetActionsOutput,
+  StartGameSessionPlacementInput,
+  StartGameSessionPlacementOutput,
+  StartMatchBackfillInput,
+  StartMatchBackfillOutput,
+  StartMatchmakingInput,
+  StartMatchmakingOutput,
+  StopFleetActionsInput,
+  StopFleetActionsOutput,
+  StopGameSessionPlacementInput,
+  StopGameSessionPlacementOutput,
+  StopMatchmakingInput,
+  SuspendGameServerGroupInput,
+  SuspendGameServerGroupOutput,
+  TaggingFailedException,
+  TagResourceRequest,
+  TerminalRoutingStrategyException,
+  TerminateGameSessionInput,
+  TerminateGameSessionOutput,
+  UnauthorizedException,
+  UnsupportedRegionException,
+  UntagResourceRequest,
+  UpdateAliasInput,
+  UpdateAliasOutput,
+  UpdateBuildInput,
+  UpdateBuildOutput,
+  UpdateContainerFleetInput,
+  UpdateContainerFleetOutput,
+  UpdateContainerGroupDefinitionInput,
+  UpdateContainerGroupDefinitionOutput,
+  UpdateFleetAttributesInput,
+  UpdateFleetAttributesOutput,
+  UpdateFleetCapacityInput,
+  UpdateFleetCapacityOutput,
+  UpdateFleetPortSettingsInput,
+  UpdateFleetPortSettingsOutput,
+  UpdateGameServerGroupInput,
+  UpdateGameServerGroupOutput,
+  UpdateGameServerInput,
+  UpdateGameServerOutput,
+  UpdateGameSessionInput,
+  UpdateGameSessionOutput,
+  UpdateGameSessionQueueInput,
+  UpdateGameSessionQueueOutput,
+  UpdateMatchmakingConfigurationInput,
+  UpdateMatchmakingConfigurationOutput,
+  UpdateRuntimeConfigurationInput,
+  UpdateRuntimeConfigurationOutput,
+  UpdateScriptInput,
+  UpdateScriptOutput,
+  ValidateMatchmakingRuleSetInput,
+  ValidateMatchmakingRuleSetOutput,
 } from "./schemas.js";
 
 export const gameLiftService: AwsServiceDefinition = {
@@ -375,97 +375,97 @@ export const gameLiftService: AwsServiceDefinition = {
 const gameLiftErrorInvalidRequestException = {
   name: "InvalidRequestException",
   retryable: null,
-  schema: Schemas_InvalidRequestException,
+  schema: InvalidRequestException,
 };
 
 const gameLiftErrorNotFoundException = {
   name: "NotFoundException",
   retryable: null,
-  schema: Schemas_NotFoundException,
+  schema: NotFoundException,
 };
 
 const gameLiftErrorUnsupportedRegionException = {
   name: "UnsupportedRegionException",
   retryable: null,
-  schema: Schemas_UnsupportedRegionException,
+  schema: UnsupportedRegionException,
 };
 
 const gameLiftErrorInternalServiceException = {
   name: "InternalServiceException",
   retryable: null,
-  schema: Schemas_InternalServiceException,
+  schema: InternalServiceException,
 };
 
 const gameLiftErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const gameLiftErrorOutOfCapacityException = {
   name: "OutOfCapacityException",
   retryable: null,
-  schema: Schemas_OutOfCapacityException,
+  schema: OutOfCapacityException,
 };
 
 const gameLiftErrorUnauthorizedException = {
   name: "UnauthorizedException",
   retryable: null,
-  schema: Schemas_UnauthorizedException,
+  schema: UnauthorizedException,
 };
 
 const gameLiftErrorLimitExceededException = {
   name: "LimitExceededException",
   retryable: null,
-  schema: Schemas_LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const gameLiftErrorTaggingFailedException = {
   name: "TaggingFailedException",
   retryable: null,
-  schema: Schemas_TaggingFailedException,
+  schema: TaggingFailedException,
 };
 
 const gameLiftErrorNotReadyException = {
   name: "NotReadyException",
   retryable: null,
-  schema: Schemas_NotReadyException,
+  schema: NotReadyException,
 };
 
 const gameLiftErrorInvalidFleetStatusException = {
   name: "InvalidFleetStatusException",
   retryable: null,
-  schema: Schemas_InvalidFleetStatusException,
+  schema: InvalidFleetStatusException,
 };
 
 const gameLiftErrorFleetCapacityExceededException = {
   name: "FleetCapacityExceededException",
   retryable: null,
-  schema: Schemas_FleetCapacityExceededException,
+  schema: FleetCapacityExceededException,
 };
 
 const gameLiftErrorIdempotentParameterMismatchException = {
   name: "IdempotentParameterMismatchException",
   retryable: null,
-  schema: Schemas_IdempotentParameterMismatchException,
+  schema: IdempotentParameterMismatchException,
 };
 
 const gameLiftErrorTerminalRoutingStrategyException = {
   name: "TerminalRoutingStrategyException",
   retryable: null,
-  schema: Schemas_TerminalRoutingStrategyException,
+  schema: TerminalRoutingStrategyException,
 };
 
 const gameLiftErrorGameSessionFullException = {
   name: "GameSessionFullException",
   retryable: null,
-  schema: Schemas_GameSessionFullException,
+  schema: GameSessionFullException,
 };
 
 const gameLiftErrorInvalidGameSessionStatusException = {
   name: "InvalidGameSessionStatusException",
   retryable: null,
-  schema: Schemas_InvalidGameSessionStatusException,
+  schema: InvalidGameSessionStatusException,
 };
 
 const acceptMatchOperation = () =>
@@ -478,13 +478,13 @@ const acceptMatchOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_AcceptMatchInput.pipe(
-        HttpApiSchema_asJson({
+      payload: AcceptMatchInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_AcceptMatchInput,
+    input: AcceptMatchInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       gameLiftErrorInvalidRequestException,
@@ -504,14 +504,14 @@ const claimGameServerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ClaimGameServerInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ClaimGameServerInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ClaimGameServerInput,
-    output: Schemas_ClaimGameServerOutput,
+    input: ClaimGameServerInput,
+    output: ClaimGameServerOutput,
     errors: [
       gameLiftErrorConflictException,
       gameLiftErrorInvalidRequestException,
@@ -532,14 +532,14 @@ const createAliasOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateAliasInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateAliasInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateAliasInput,
-    output: Schemas_CreateAliasOutput,
+    input: CreateAliasInput,
+    output: CreateAliasOutput,
     errors: [
       gameLiftErrorConflictException,
       gameLiftErrorInvalidRequestException,
@@ -560,14 +560,14 @@ const createBuildOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateBuildInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateBuildInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateBuildInput,
-    output: Schemas_CreateBuildOutput,
+    input: CreateBuildInput,
+    output: CreateBuildOutput,
     errors: [
       gameLiftErrorConflictException,
       gameLiftErrorInvalidRequestException,
@@ -587,14 +587,14 @@ const createContainerFleetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateContainerFleetInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateContainerFleetInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateContainerFleetInput,
-    output: Schemas_CreateContainerFleetOutput,
+    input: CreateContainerFleetInput,
+    output: CreateContainerFleetOutput,
     errors: [
       gameLiftErrorConflictException,
       gameLiftErrorInvalidRequestException,
@@ -616,14 +616,14 @@ const createContainerGroupDefinitionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateContainerGroupDefinitionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateContainerGroupDefinitionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateContainerGroupDefinitionInput,
-    output: Schemas_CreateContainerGroupDefinitionOutput,
+    input: CreateContainerGroupDefinitionInput,
+    output: CreateContainerGroupDefinitionOutput,
     errors: [
       gameLiftErrorConflictException,
       gameLiftErrorInvalidRequestException,
@@ -645,14 +645,14 @@ const createFleetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateFleetInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateFleetInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateFleetInput,
-    output: Schemas_CreateFleetOutput,
+    input: CreateFleetInput,
+    output: CreateFleetOutput,
     errors: [
       gameLiftErrorConflictException,
       gameLiftErrorInvalidRequestException,
@@ -676,14 +676,14 @@ const createFleetLocationsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateFleetLocationsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateFleetLocationsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateFleetLocationsInput,
-    output: Schemas_CreateFleetLocationsOutput,
+    input: CreateFleetLocationsInput,
+    output: CreateFleetLocationsOutput,
     errors: [
       gameLiftErrorConflictException,
       gameLiftErrorInvalidFleetStatusException,
@@ -707,14 +707,14 @@ const createGameServerGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateGameServerGroupInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateGameServerGroupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateGameServerGroupInput,
-    output: Schemas_CreateGameServerGroupOutput,
+    input: CreateGameServerGroupInput,
+    output: CreateGameServerGroupOutput,
     errors: [
       gameLiftErrorConflictException,
       gameLiftErrorInvalidRequestException,
@@ -734,14 +734,14 @@ const createGameSessionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateGameSessionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateGameSessionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateGameSessionInput,
-    output: Schemas_CreateGameSessionOutput,
+    input: CreateGameSessionInput,
+    output: CreateGameSessionOutput,
     errors: [
       gameLiftErrorConflictException,
       gameLiftErrorFleetCapacityExceededException,
@@ -767,14 +767,14 @@ const createGameSessionQueueOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateGameSessionQueueInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateGameSessionQueueInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateGameSessionQueueInput,
-    output: Schemas_CreateGameSessionQueueOutput,
+    input: CreateGameSessionQueueInput,
+    output: CreateGameSessionQueueOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorLimitExceededException,
@@ -795,14 +795,14 @@ const createLocationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateLocationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateLocationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateLocationInput,
-    output: Schemas_CreateLocationOutput,
+    input: CreateLocationInput,
+    output: CreateLocationOutput,
     errors: [
       gameLiftErrorConflictException,
       gameLiftErrorInvalidRequestException,
@@ -824,14 +824,14 @@ const createMatchmakingConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateMatchmakingConfigurationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateMatchmakingConfigurationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateMatchmakingConfigurationInput,
-    output: Schemas_CreateMatchmakingConfigurationOutput,
+    input: CreateMatchmakingConfigurationInput,
+    output: CreateMatchmakingConfigurationOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorLimitExceededException,
@@ -852,14 +852,14 @@ const createMatchmakingRuleSetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateMatchmakingRuleSetInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateMatchmakingRuleSetInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateMatchmakingRuleSetInput,
-    output: Schemas_CreateMatchmakingRuleSetOutput,
+    input: CreateMatchmakingRuleSetInput,
+    output: CreateMatchmakingRuleSetOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorLimitExceededException,
@@ -879,14 +879,14 @@ const createPlayerSessionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreatePlayerSessionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreatePlayerSessionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreatePlayerSessionInput,
-    output: Schemas_CreatePlayerSessionOutput,
+    input: CreatePlayerSessionInput,
+    output: CreatePlayerSessionOutput,
     errors: [
       gameLiftErrorGameSessionFullException,
       gameLiftErrorInvalidGameSessionStatusException,
@@ -908,14 +908,14 @@ const createPlayerSessionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreatePlayerSessionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreatePlayerSessionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreatePlayerSessionsInput,
-    output: Schemas_CreatePlayerSessionsOutput,
+    input: CreatePlayerSessionsInput,
+    output: CreatePlayerSessionsOutput,
     errors: [
       gameLiftErrorGameSessionFullException,
       gameLiftErrorInvalidGameSessionStatusException,
@@ -937,14 +937,14 @@ const createScriptOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateScriptInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateScriptInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateScriptInput,
-    output: Schemas_CreateScriptOutput,
+    input: CreateScriptInput,
+    output: CreateScriptOutput,
     errors: [
       gameLiftErrorConflictException,
       gameLiftErrorInvalidRequestException,
@@ -964,14 +964,14 @@ const createVpcPeeringAuthorizationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateVpcPeeringAuthorizationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateVpcPeeringAuthorizationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateVpcPeeringAuthorizationInput,
-    output: Schemas_CreateVpcPeeringAuthorizationOutput,
+    input: CreateVpcPeeringAuthorizationInput,
+    output: CreateVpcPeeringAuthorizationOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -990,13 +990,13 @@ const createVpcPeeringConnectionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_CreateVpcPeeringConnectionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateVpcPeeringConnectionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_CreateVpcPeeringConnectionInput,
+    input: CreateVpcPeeringConnectionInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       gameLiftErrorInvalidRequestException,
@@ -1016,13 +1016,13 @@ const deleteAliasOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteAliasInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteAliasInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteAliasInput,
+    input: DeleteAliasInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       gameLiftErrorInvalidRequestException,
@@ -1043,13 +1043,13 @@ const deleteBuildOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteBuildInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteBuildInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteBuildInput,
+    input: DeleteBuildInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       gameLiftErrorInvalidRequestException,
@@ -1070,13 +1070,13 @@ const deleteContainerFleetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteContainerFleetInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteContainerFleetInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteContainerFleetInput,
+    input: DeleteContainerFleetInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       gameLiftErrorInvalidRequestException,
@@ -1098,13 +1098,13 @@ const deleteContainerGroupDefinitionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteContainerGroupDefinitionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteContainerGroupDefinitionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteContainerGroupDefinitionInput,
+    input: DeleteContainerGroupDefinitionInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       gameLiftErrorInvalidRequestException,
@@ -1126,13 +1126,13 @@ const deleteFleetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteFleetInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteFleetInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteFleetInput,
+    input: DeleteFleetInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       gameLiftErrorInvalidFleetStatusException,
@@ -1154,14 +1154,14 @@ const deleteFleetLocationsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteFleetLocationsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteFleetLocationsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteFleetLocationsInput,
-    output: Schemas_DeleteFleetLocationsOutput,
+    input: DeleteFleetLocationsInput,
+    output: DeleteFleetLocationsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -1181,14 +1181,14 @@ const deleteGameServerGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteGameServerGroupInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteGameServerGroupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteGameServerGroupInput,
-    output: Schemas_DeleteGameServerGroupOutput,
+    input: DeleteGameServerGroupInput,
+    output: DeleteGameServerGroupOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -1207,13 +1207,13 @@ const deleteGameSessionQueueOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteGameSessionQueueInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteGameSessionQueueInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteGameSessionQueueInput,
+    input: DeleteGameSessionQueueInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       gameLiftErrorInvalidRequestException,
@@ -1234,13 +1234,13 @@ const deleteLocationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteLocationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteLocationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteLocationInput,
+    input: DeleteLocationInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       gameLiftErrorInvalidRequestException,
@@ -1261,13 +1261,13 @@ const deleteMatchmakingConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteMatchmakingConfigurationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteMatchmakingConfigurationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteMatchmakingConfigurationInput,
+    input: DeleteMatchmakingConfigurationInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       gameLiftErrorInvalidRequestException,
@@ -1288,13 +1288,13 @@ const deleteMatchmakingRuleSetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteMatchmakingRuleSetInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteMatchmakingRuleSetInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteMatchmakingRuleSetInput,
+    input: DeleteMatchmakingRuleSetInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       gameLiftErrorInvalidRequestException,
@@ -1315,13 +1315,13 @@ const deleteScalingPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteScalingPolicyInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteScalingPolicyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteScalingPolicyInput,
+    input: DeleteScalingPolicyInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       gameLiftErrorInvalidRequestException,
@@ -1342,13 +1342,13 @@ const deleteScriptOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteScriptInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteScriptInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteScriptInput,
+    input: DeleteScriptInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       gameLiftErrorInvalidRequestException,
@@ -1369,13 +1369,13 @@ const deleteVpcPeeringAuthorizationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteVpcPeeringAuthorizationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteVpcPeeringAuthorizationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteVpcPeeringAuthorizationInput,
+    input: DeleteVpcPeeringAuthorizationInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       gameLiftErrorInvalidRequestException,
@@ -1395,13 +1395,13 @@ const deleteVpcPeeringConnectionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeleteVpcPeeringConnectionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteVpcPeeringConnectionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeleteVpcPeeringConnectionInput,
+    input: DeleteVpcPeeringConnectionInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       gameLiftErrorInvalidRequestException,
@@ -1421,13 +1421,13 @@ const deregisterComputeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeregisterComputeInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeregisterComputeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeregisterComputeInput,
+    input: DeregisterComputeInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       gameLiftErrorInvalidRequestException,
@@ -1448,13 +1448,13 @@ const deregisterGameServerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DeregisterGameServerInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DeregisterGameServerInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DeregisterGameServerInput,
+    input: DeregisterGameServerInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       gameLiftErrorInvalidRequestException,
@@ -1474,14 +1474,14 @@ const describeAliasOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeAliasInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeAliasInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeAliasInput,
-    output: Schemas_DescribeAliasOutput,
+    input: DescribeAliasInput,
+    output: DescribeAliasOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -1500,14 +1500,14 @@ const describeBuildOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeBuildInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeBuildInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeBuildInput,
-    output: Schemas_DescribeBuildOutput,
+    input: DescribeBuildInput,
+    output: DescribeBuildOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -1526,14 +1526,14 @@ const describeComputeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeComputeInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeComputeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeComputeInput,
-    output: Schemas_DescribeComputeOutput,
+    input: DescribeComputeInput,
+    output: DescribeComputeOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -1553,14 +1553,14 @@ const describeContainerFleetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeContainerFleetInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeContainerFleetInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeContainerFleetInput,
-    output: Schemas_DescribeContainerFleetOutput,
+    input: DescribeContainerFleetInput,
+    output: DescribeContainerFleetOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -1580,14 +1580,14 @@ const describeContainerGroupDefinitionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeContainerGroupDefinitionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeContainerGroupDefinitionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeContainerGroupDefinitionInput,
-    output: Schemas_DescribeContainerGroupDefinitionOutput,
+    input: DescribeContainerGroupDefinitionInput,
+    output: DescribeContainerGroupDefinitionOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -1607,14 +1607,14 @@ const describeContainerGroupPortMappingsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeContainerGroupPortMappingsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeContainerGroupPortMappingsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeContainerGroupPortMappingsInput,
-    output: Schemas_DescribeContainerGroupPortMappingsOutput,
+    input: DescribeContainerGroupPortMappingsInput,
+    output: DescribeContainerGroupPortMappingsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorLimitExceededException,
@@ -1635,14 +1635,14 @@ const describeEC2InstanceLimitsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeEC2InstanceLimitsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeEC2InstanceLimitsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeEC2InstanceLimitsInput,
-    output: Schemas_DescribeEC2InstanceLimitsOutput,
+    input: DescribeEC2InstanceLimitsInput,
+    output: DescribeEC2InstanceLimitsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorUnauthorizedException,
@@ -1665,14 +1665,14 @@ const describeFleetAttributesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeFleetAttributesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeFleetAttributesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeFleetAttributesInput,
-    output: Schemas_DescribeFleetAttributesOutput,
+    input: DescribeFleetAttributesInput,
+    output: DescribeFleetAttributesOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -1695,14 +1695,14 @@ const describeFleetCapacityOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeFleetCapacityInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeFleetCapacityInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeFleetCapacityInput,
-    output: Schemas_DescribeFleetCapacityOutput,
+    input: DescribeFleetCapacityInput,
+    output: DescribeFleetCapacityOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -1722,14 +1722,14 @@ const describeFleetDeploymentOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeFleetDeploymentInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeFleetDeploymentInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeFleetDeploymentInput,
-    output: Schemas_DescribeFleetDeploymentOutput,
+    input: DescribeFleetDeploymentInput,
+    output: DescribeFleetDeploymentOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -1753,14 +1753,14 @@ const describeFleetEventsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeFleetEventsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeFleetEventsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeFleetEventsInput,
-    output: Schemas_DescribeFleetEventsOutput,
+    input: DescribeFleetEventsInput,
+    output: DescribeFleetEventsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -1784,14 +1784,14 @@ const describeFleetLocationAttributesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeFleetLocationAttributesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeFleetLocationAttributesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeFleetLocationAttributesInput,
-    output: Schemas_DescribeFleetLocationAttributesOutput,
+    input: DescribeFleetLocationAttributesInput,
+    output: DescribeFleetLocationAttributesOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -1811,14 +1811,14 @@ const describeFleetLocationCapacityOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeFleetLocationCapacityInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeFleetLocationCapacityInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeFleetLocationCapacityInput,
-    output: Schemas_DescribeFleetLocationCapacityOutput,
+    input: DescribeFleetLocationCapacityInput,
+    output: DescribeFleetLocationCapacityOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -1838,14 +1838,14 @@ const describeFleetLocationUtilizationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeFleetLocationUtilizationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeFleetLocationUtilizationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeFleetLocationUtilizationInput,
-    output: Schemas_DescribeFleetLocationUtilizationOutput,
+    input: DescribeFleetLocationUtilizationInput,
+    output: DescribeFleetLocationUtilizationOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -1865,14 +1865,14 @@ const describeFleetPortSettingsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeFleetPortSettingsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeFleetPortSettingsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeFleetPortSettingsInput,
-    output: Schemas_DescribeFleetPortSettingsOutput,
+    input: DescribeFleetPortSettingsInput,
+    output: DescribeFleetPortSettingsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -1896,14 +1896,14 @@ const describeFleetUtilizationOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeFleetUtilizationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeFleetUtilizationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeFleetUtilizationInput,
-    output: Schemas_DescribeFleetUtilizationOutput,
+    input: DescribeFleetUtilizationInput,
+    output: DescribeFleetUtilizationOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -1922,14 +1922,14 @@ const describeGameServerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeGameServerInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeGameServerInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeGameServerInput,
-    output: Schemas_DescribeGameServerOutput,
+    input: DescribeGameServerInput,
+    output: DescribeGameServerOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -1948,14 +1948,14 @@ const describeGameServerGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeGameServerGroupInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeGameServerGroupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeGameServerGroupInput,
-    output: Schemas_DescribeGameServerGroupOutput,
+    input: DescribeGameServerGroupInput,
+    output: DescribeGameServerGroupOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -1978,14 +1978,14 @@ const describeGameServerInstancesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeGameServerInstancesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeGameServerInstancesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeGameServerInstancesInput,
-    output: Schemas_DescribeGameServerInstancesOutput,
+    input: DescribeGameServerInstancesInput,
+    output: DescribeGameServerInstancesOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -2008,14 +2008,14 @@ const describeGameSessionDetailsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeGameSessionDetailsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeGameSessionDetailsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeGameSessionDetailsInput,
-    output: Schemas_DescribeGameSessionDetailsOutput,
+    input: DescribeGameSessionDetailsInput,
+    output: DescribeGameSessionDetailsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -2036,14 +2036,14 @@ const describeGameSessionPlacementOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeGameSessionPlacementInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeGameSessionPlacementInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeGameSessionPlacementInput,
-    output: Schemas_DescribeGameSessionPlacementOutput,
+    input: DescribeGameSessionPlacementInput,
+    output: DescribeGameSessionPlacementOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -2066,14 +2066,14 @@ const describeGameSessionQueuesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeGameSessionQueuesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeGameSessionQueuesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeGameSessionQueuesInput,
-    output: Schemas_DescribeGameSessionQueuesOutput,
+    input: DescribeGameSessionQueuesInput,
+    output: DescribeGameSessionQueuesOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -2096,14 +2096,14 @@ const describeGameSessionsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeGameSessionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeGameSessionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeGameSessionsInput,
-    output: Schemas_DescribeGameSessionsOutput,
+    input: DescribeGameSessionsInput,
+    output: DescribeGameSessionsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -2128,14 +2128,14 @@ const describeInstancesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeInstancesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeInstancesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeInstancesInput,
-    output: Schemas_DescribeInstancesOutput,
+    input: DescribeInstancesInput,
+    output: DescribeInstancesOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -2155,14 +2155,14 @@ const describeMatchmakingOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeMatchmakingInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeMatchmakingInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeMatchmakingInput,
-    output: Schemas_DescribeMatchmakingOutput,
+    input: DescribeMatchmakingInput,
+    output: DescribeMatchmakingOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorUnsupportedRegionException,
@@ -2184,14 +2184,14 @@ const describeMatchmakingConfigurationsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeMatchmakingConfigurationsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeMatchmakingConfigurationsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeMatchmakingConfigurationsInput,
-    output: Schemas_DescribeMatchmakingConfigurationsOutput,
+    input: DescribeMatchmakingConfigurationsInput,
+    output: DescribeMatchmakingConfigurationsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorUnsupportedRegionException,
@@ -2213,14 +2213,14 @@ const describeMatchmakingRuleSetsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeMatchmakingRuleSetsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeMatchmakingRuleSetsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeMatchmakingRuleSetsInput,
-    output: Schemas_DescribeMatchmakingRuleSetsOutput,
+    input: DescribeMatchmakingRuleSetsInput,
+    output: DescribeMatchmakingRuleSetsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -2243,14 +2243,14 @@ const describePlayerSessionsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribePlayerSessionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribePlayerSessionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribePlayerSessionsInput,
-    output: Schemas_DescribePlayerSessionsOutput,
+    input: DescribePlayerSessionsInput,
+    output: DescribePlayerSessionsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -2269,14 +2269,14 @@ const describeRuntimeConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeRuntimeConfigurationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeRuntimeConfigurationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeRuntimeConfigurationInput,
-    output: Schemas_DescribeRuntimeConfigurationOutput,
+    input: DescribeRuntimeConfigurationInput,
+    output: DescribeRuntimeConfigurationOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -2299,14 +2299,14 @@ const describeScalingPoliciesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_DescribeScalingPoliciesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeScalingPoliciesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeScalingPoliciesInput,
-    output: Schemas_DescribeScalingPoliciesOutput,
+    input: DescribeScalingPoliciesInput,
+    output: DescribeScalingPoliciesOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -2326,14 +2326,14 @@ const describeScriptOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeScriptInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeScriptInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeScriptInput,
-    output: Schemas_DescribeScriptOutput,
+    input: DescribeScriptInput,
+    output: DescribeScriptOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -2352,14 +2352,14 @@ const describeVpcPeeringAuthorizationsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeVpcPeeringAuthorizationsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeVpcPeeringAuthorizationsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeVpcPeeringAuthorizationsInput,
-    output: Schemas_DescribeVpcPeeringAuthorizationsOutput,
+    input: DescribeVpcPeeringAuthorizationsInput,
+    output: DescribeVpcPeeringAuthorizationsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorUnauthorizedException,
@@ -2377,14 +2377,14 @@ const describeVpcPeeringConnectionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_DescribeVpcPeeringConnectionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeVpcPeeringConnectionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_DescribeVpcPeeringConnectionsInput,
-    output: Schemas_DescribeVpcPeeringConnectionsOutput,
+    input: DescribeVpcPeeringConnectionsInput,
+    output: DescribeVpcPeeringConnectionsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -2403,14 +2403,14 @@ const getComputeAccessOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetComputeAccessInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetComputeAccessInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetComputeAccessInput,
-    output: Schemas_GetComputeAccessOutput,
+    input: GetComputeAccessInput,
+    output: GetComputeAccessOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -2430,14 +2430,14 @@ const getComputeAuthTokenOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetComputeAuthTokenInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetComputeAuthTokenInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetComputeAuthTokenInput,
-    output: Schemas_GetComputeAuthTokenOutput,
+    input: GetComputeAuthTokenInput,
+    output: GetComputeAuthTokenOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -2457,14 +2457,14 @@ const getGameSessionLogUrlOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetGameSessionLogUrlInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetGameSessionLogUrlInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetGameSessionLogUrlInput,
-    output: Schemas_GetGameSessionLogUrlOutput,
+    input: GetGameSessionLogUrlInput,
+    output: GetGameSessionLogUrlOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -2483,14 +2483,14 @@ const getInstanceAccessOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetInstanceAccessInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetInstanceAccessInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetInstanceAccessInput,
-    output: Schemas_GetInstanceAccessOutput,
+    input: GetInstanceAccessInput,
+    output: GetInstanceAccessOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -2509,14 +2509,14 @@ const getPlayerConnectionDetailsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_GetPlayerConnectionDetailsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: GetPlayerConnectionDetailsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_GetPlayerConnectionDetailsInput,
-    output: Schemas_GetPlayerConnectionDetailsOutput,
+    input: GetPlayerConnectionDetailsInput,
+    output: GetPlayerConnectionDetailsOutput,
     errors: [
       gameLiftErrorInvalidGameSessionStatusException,
       gameLiftErrorInvalidRequestException,
@@ -2542,14 +2542,14 @@ const listAliasesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListAliasesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAliasesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListAliasesInput,
-    output: Schemas_ListAliasesOutput,
+    input: ListAliasesInput,
+    output: ListAliasesOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorUnauthorizedException,
@@ -2571,14 +2571,14 @@ const listBuildsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListBuildsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListBuildsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListBuildsInput,
-    output: Schemas_ListBuildsOutput,
+    input: ListBuildsInput,
+    output: ListBuildsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorUnauthorizedException,
@@ -2600,14 +2600,14 @@ const listComputeOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListComputeInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListComputeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListComputeInput,
-    output: Schemas_ListComputeOutput,
+    input: ListComputeInput,
+    output: ListComputeOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorUnauthorizedException,
@@ -2630,14 +2630,14 @@ const listContainerFleetsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListContainerFleetsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListContainerFleetsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListContainerFleetsInput,
-    output: Schemas_ListContainerFleetsOutput,
+    input: ListContainerFleetsInput,
+    output: ListContainerFleetsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorUnauthorizedException,
@@ -2660,14 +2660,14 @@ const listContainerGroupDefinitionVersionsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListContainerGroupDefinitionVersionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListContainerGroupDefinitionVersionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListContainerGroupDefinitionVersionsInput,
-    output: Schemas_ListContainerGroupDefinitionVersionsOutput,
+    input: ListContainerGroupDefinitionVersionsInput,
+    output: ListContainerGroupDefinitionVersionsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -2691,14 +2691,14 @@ const listContainerGroupDefinitionsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListContainerGroupDefinitionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListContainerGroupDefinitionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListContainerGroupDefinitionsInput,
-    output: Schemas_ListContainerGroupDefinitionsOutput,
+    input: ListContainerGroupDefinitionsInput,
+    output: ListContainerGroupDefinitionsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorUnauthorizedException,
@@ -2721,14 +2721,14 @@ const listFleetDeploymentsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListFleetDeploymentsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListFleetDeploymentsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListFleetDeploymentsInput,
-    output: Schemas_ListFleetDeploymentsOutput,
+    input: ListFleetDeploymentsInput,
+    output: ListFleetDeploymentsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -2752,14 +2752,14 @@ const listFleetsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListFleetsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListFleetsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListFleetsInput,
-    output: Schemas_ListFleetsOutput,
+    input: ListFleetsInput,
+    output: ListFleetsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -2782,14 +2782,14 @@ const listGameServerGroupsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListGameServerGroupsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListGameServerGroupsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListGameServerGroupsInput,
-    output: Schemas_ListGameServerGroupsOutput,
+    input: ListGameServerGroupsInput,
+    output: ListGameServerGroupsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorUnauthorizedException,
@@ -2811,14 +2811,14 @@ const listGameServersOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListGameServersInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListGameServersInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListGameServersInput,
-    output: Schemas_ListGameServersOutput,
+    input: ListGameServersInput,
+    output: ListGameServersOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorUnauthorizedException,
@@ -2840,14 +2840,14 @@ const listLocationsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListLocationsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListLocationsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListLocationsInput,
-    output: Schemas_ListLocationsOutput,
+    input: ListLocationsInput,
+    output: ListLocationsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorUnauthorizedException,
@@ -2869,14 +2869,14 @@ const listScriptsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_ListScriptsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ListScriptsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListScriptsInput,
-    output: Schemas_ListScriptsOutput,
+    input: ListScriptsInput,
+    output: ListScriptsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorUnauthorizedException,
@@ -2894,14 +2894,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -2921,14 +2921,14 @@ const putScalingPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_PutScalingPolicyInput.pipe(
-        HttpApiSchema_asJson({
+      payload: PutScalingPolicyInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_PutScalingPolicyInput,
-    output: Schemas_PutScalingPolicyOutput,
+    input: PutScalingPolicyInput,
+    output: PutScalingPolicyOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -2948,14 +2948,14 @@ const registerComputeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RegisterComputeInput.pipe(
-        HttpApiSchema_asJson({
+      payload: RegisterComputeInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RegisterComputeInput,
-    output: Schemas_RegisterComputeOutput,
+    input: RegisterComputeInput,
+    output: RegisterComputeOutput,
     errors: [
       gameLiftErrorConflictException,
       gameLiftErrorInvalidRequestException,
@@ -2977,14 +2977,14 @@ const registerGameServerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RegisterGameServerInput.pipe(
-        HttpApiSchema_asJson({
+      payload: RegisterGameServerInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RegisterGameServerInput,
-    output: Schemas_RegisterGameServerOutput,
+    input: RegisterGameServerInput,
+    output: RegisterGameServerOutput,
     errors: [
       gameLiftErrorConflictException,
       gameLiftErrorInvalidRequestException,
@@ -3004,14 +3004,14 @@ const requestUploadCredentialsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_RequestUploadCredentialsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: RequestUploadCredentialsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_RequestUploadCredentialsInput,
-    output: Schemas_RequestUploadCredentialsOutput,
+    input: RequestUploadCredentialsInput,
+    output: RequestUploadCredentialsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -3030,14 +3030,14 @@ const resolveAliasOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ResolveAliasInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ResolveAliasInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ResolveAliasInput,
-    output: Schemas_ResolveAliasOutput,
+    input: ResolveAliasInput,
+    output: ResolveAliasOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -3057,14 +3057,14 @@ const resumeGameServerGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ResumeGameServerGroupInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ResumeGameServerGroupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ResumeGameServerGroupInput,
-    output: Schemas_ResumeGameServerGroupOutput,
+    input: ResumeGameServerGroupInput,
+    output: ResumeGameServerGroupOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -3087,14 +3087,14 @@ const searchGameSessionsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas_SearchGameSessionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: SearchGameSessionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_SearchGameSessionsInput,
-    output: Schemas_SearchGameSessionsOutput,
+    input: SearchGameSessionsInput,
+    output: SearchGameSessionsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -3115,14 +3115,14 @@ const startFleetActionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartFleetActionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: StartFleetActionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartFleetActionsInput,
-    output: Schemas_StartFleetActionsOutput,
+    input: StartFleetActionsInput,
+    output: StartFleetActionsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -3142,14 +3142,14 @@ const startGameSessionPlacementOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartGameSessionPlacementInput.pipe(
-        HttpApiSchema_asJson({
+      payload: StartGameSessionPlacementInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartGameSessionPlacementInput,
-    output: Schemas_StartGameSessionPlacementOutput,
+    input: StartGameSessionPlacementInput,
+    output: StartGameSessionPlacementOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -3169,14 +3169,14 @@ const startMatchBackfillOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartMatchBackfillInput.pipe(
-        HttpApiSchema_asJson({
+      payload: StartMatchBackfillInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartMatchBackfillInput,
-    output: Schemas_StartMatchBackfillOutput,
+    input: StartMatchBackfillInput,
+    output: StartMatchBackfillOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -3195,14 +3195,14 @@ const startMatchmakingOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StartMatchmakingInput.pipe(
-        HttpApiSchema_asJson({
+      payload: StartMatchmakingInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StartMatchmakingInput,
-    output: Schemas_StartMatchmakingOutput,
+    input: StartMatchmakingInput,
+    output: StartMatchmakingOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -3221,14 +3221,14 @@ const stopFleetActionsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StopFleetActionsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: StopFleetActionsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StopFleetActionsInput,
-    output: Schemas_StopFleetActionsOutput,
+    input: StopFleetActionsInput,
+    output: StopFleetActionsOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -3248,14 +3248,14 @@ const stopGameSessionPlacementOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StopGameSessionPlacementInput.pipe(
-        HttpApiSchema_asJson({
+      payload: StopGameSessionPlacementInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StopGameSessionPlacementInput,
-    output: Schemas_StopGameSessionPlacementOutput,
+    input: StopGameSessionPlacementInput,
+    output: StopGameSessionPlacementOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -3274,13 +3274,13 @@ const stopMatchmakingOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_StopMatchmakingInput.pipe(
-        HttpApiSchema_asJson({
+      payload: StopMatchmakingInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_StopMatchmakingInput,
+    input: StopMatchmakingInput,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       gameLiftErrorInvalidRequestException,
@@ -3300,14 +3300,14 @@ const suspendGameServerGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_SuspendGameServerGroupInput.pipe(
-        HttpApiSchema_asJson({
+      payload: SuspendGameServerGroupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_SuspendGameServerGroupInput,
-    output: Schemas_SuspendGameServerGroupOutput,
+    input: SuspendGameServerGroupInput,
+    output: SuspendGameServerGroupOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -3326,13 +3326,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       gameLiftErrorInvalidRequestException,
@@ -3353,14 +3353,14 @@ const terminateGameSessionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_TerminateGameSessionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: TerminateGameSessionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_TerminateGameSessionInput,
-    output: Schemas_TerminateGameSessionOutput,
+    input: TerminateGameSessionInput,
+    output: TerminateGameSessionOutput,
     errors: [
       gameLiftErrorInvalidGameSessionStatusException,
       gameLiftErrorInvalidRequestException,
@@ -3381,13 +3381,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       gameLiftErrorInvalidRequestException,
@@ -3408,14 +3408,14 @@ const updateAliasOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateAliasInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateAliasInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateAliasInput,
-    output: Schemas_UpdateAliasOutput,
+    input: UpdateAliasInput,
+    output: UpdateAliasOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -3434,14 +3434,14 @@ const updateBuildOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateBuildInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateBuildInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateBuildInput,
-    output: Schemas_UpdateBuildOutput,
+    input: UpdateBuildInput,
+    output: UpdateBuildOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -3460,14 +3460,14 @@ const updateContainerFleetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateContainerFleetInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateContainerFleetInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateContainerFleetInput,
-    output: Schemas_UpdateContainerFleetOutput,
+    input: UpdateContainerFleetInput,
+    output: UpdateContainerFleetOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorLimitExceededException,
@@ -3489,14 +3489,14 @@ const updateContainerGroupDefinitionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateContainerGroupDefinitionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateContainerGroupDefinitionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateContainerGroupDefinitionInput,
-    output: Schemas_UpdateContainerGroupDefinitionOutput,
+    input: UpdateContainerGroupDefinitionInput,
+    output: UpdateContainerGroupDefinitionOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorLimitExceededException,
@@ -3517,14 +3517,14 @@ const updateFleetAttributesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateFleetAttributesInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateFleetAttributesInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateFleetAttributesInput,
-    output: Schemas_UpdateFleetAttributesOutput,
+    input: UpdateFleetAttributesInput,
+    output: UpdateFleetAttributesOutput,
     errors: [
       gameLiftErrorConflictException,
       gameLiftErrorInvalidFleetStatusException,
@@ -3546,14 +3546,14 @@ const updateFleetCapacityOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateFleetCapacityInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateFleetCapacityInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateFleetCapacityInput,
-    output: Schemas_UpdateFleetCapacityOutput,
+    input: UpdateFleetCapacityInput,
+    output: UpdateFleetCapacityOutput,
     errors: [
       gameLiftErrorConflictException,
       gameLiftErrorInvalidFleetStatusException,
@@ -3576,14 +3576,14 @@ const updateFleetPortSettingsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateFleetPortSettingsInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateFleetPortSettingsInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateFleetPortSettingsInput,
-    output: Schemas_UpdateFleetPortSettingsOutput,
+    input: UpdateFleetPortSettingsInput,
+    output: UpdateFleetPortSettingsOutput,
     errors: [
       gameLiftErrorConflictException,
       gameLiftErrorInvalidFleetStatusException,
@@ -3605,14 +3605,14 @@ const updateGameServerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateGameServerInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateGameServerInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateGameServerInput,
-    output: Schemas_UpdateGameServerOutput,
+    input: UpdateGameServerInput,
+    output: UpdateGameServerOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -3631,14 +3631,14 @@ const updateGameServerGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateGameServerGroupInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateGameServerGroupInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateGameServerGroupInput,
-    output: Schemas_UpdateGameServerGroupOutput,
+    input: UpdateGameServerGroupInput,
+    output: UpdateGameServerGroupOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -3657,14 +3657,14 @@ const updateGameSessionOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateGameSessionInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateGameSessionInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateGameSessionInput,
-    output: Schemas_UpdateGameSessionOutput,
+    input: UpdateGameSessionInput,
+    output: UpdateGameSessionOutput,
     errors: [
       gameLiftErrorConflictException,
       gameLiftErrorInvalidGameSessionStatusException,
@@ -3686,14 +3686,14 @@ const updateGameSessionQueueOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateGameSessionQueueInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateGameSessionQueueInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateGameSessionQueueInput,
-    output: Schemas_UpdateGameSessionQueueOutput,
+    input: UpdateGameSessionQueueInput,
+    output: UpdateGameSessionQueueOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -3712,14 +3712,14 @@ const updateMatchmakingConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateMatchmakingConfigurationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateMatchmakingConfigurationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateMatchmakingConfigurationInput,
-    output: Schemas_UpdateMatchmakingConfigurationOutput,
+    input: UpdateMatchmakingConfigurationInput,
+    output: UpdateMatchmakingConfigurationOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -3738,14 +3738,14 @@ const updateRuntimeConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateRuntimeConfigurationInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateRuntimeConfigurationInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateRuntimeConfigurationInput,
-    output: Schemas_UpdateRuntimeConfigurationOutput,
+    input: UpdateRuntimeConfigurationInput,
+    output: UpdateRuntimeConfigurationOutput,
     errors: [
       gameLiftErrorInvalidFleetStatusException,
       gameLiftErrorInvalidRequestException,
@@ -3766,14 +3766,14 @@ const updateScriptOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_UpdateScriptInput.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateScriptInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_UpdateScriptInput,
-    output: Schemas_UpdateScriptOutput,
+    input: UpdateScriptInput,
+    output: UpdateScriptOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorNotFoundException,
@@ -3792,14 +3792,14 @@ const validateMatchmakingRuleSetOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas_ValidateMatchmakingRuleSetInput.pipe(
-        HttpApiSchema_asJson({
+      payload: ValidateMatchmakingRuleSetInput.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas_ValidateMatchmakingRuleSetInput,
-    output: Schemas_ValidateMatchmakingRuleSetOutput,
+    input: ValidateMatchmakingRuleSetInput,
+    output: ValidateMatchmakingRuleSetOutput,
     errors: [
       gameLiftErrorInvalidRequestException,
       gameLiftErrorUnsupportedRegionException,
@@ -3809,37 +3809,37 @@ const validateMatchmakingRuleSetOperation = () =>
 
 /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
 export const makeAcceptMatch = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(acceptMatchOperation()),
   );
 
 /** This API works with the following fleet types: EC2 (FleetIQ) */
 export const makeClaimGameServer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(claimGameServerOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeCreateAlias = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(createAliasOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere */
 export const makeCreateBuild = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(createBuildOperation()),
   );
 
 /** This API works with the following fleet types: Container */
 export const makeCreateContainerFleet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(createContainerFleetOperation()),
   );
 
 /** This API works with the following fleet types: Container */
 export const makeCreateContainerGroupDefinition = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(
       createContainerGroupDefinitionOperation(),
     ),
@@ -3847,43 +3847,43 @@ export const makeCreateContainerGroupDefinition = () =>
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeCreateFleet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(createFleetOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeCreateFleetLocations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(createFleetLocationsOperation()),
   );
 
 /** This API works with the following fleet types: EC2 (FleetIQ) */
 export const makeCreateGameServerGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(createGameServerGroupOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeCreateGameSession = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(createGameSessionOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeCreateGameSessionQueue = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(createGameSessionQueueOperation()),
   );
 
 /** This API works with the following fleet types: Anywhere */
 export const makeCreateLocation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(createLocationOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeCreateMatchmakingConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(
       createMatchmakingConfigurationOperation(),
     ),
@@ -3891,31 +3891,31 @@ export const makeCreateMatchmakingConfiguration = () =>
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeCreateMatchmakingRuleSet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(createMatchmakingRuleSetOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeCreatePlayerSession = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(createPlayerSessionOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeCreatePlayerSessions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(createPlayerSessionsOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere */
 export const makeCreateScript = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(createScriptOperation()),
   );
 
 /** This API works with the following fleet types: EC2 */
 export const makeCreateVpcPeeringAuthorization = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(
       createVpcPeeringAuthorizationOperation(),
     ),
@@ -3923,31 +3923,31 @@ export const makeCreateVpcPeeringAuthorization = () =>
 
 /** This API works with the following fleet types: EC2 Success means AWS accepted the request. */
 export const makeCreateVpcPeeringConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(createVpcPeeringConnectionOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
 export const makeDeleteAlias = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(deleteAliasOperation()),
   );
 
 /** This API works with the following fleet types: EC2 Success means AWS accepted the request. */
 export const makeDeleteBuild = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(deleteBuildOperation()),
   );
 
 /** This API works with the following fleet types: Container Success means AWS accepted the request. */
 export const makeDeleteContainerFleet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(deleteContainerFleetOperation()),
   );
 
 /** This API works with the following fleet types: Container Success means AWS accepted the request. */
 export const makeDeleteContainerGroupDefinition = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(
       deleteContainerGroupDefinitionOperation(),
     ),
@@ -3955,37 +3955,37 @@ export const makeDeleteContainerGroupDefinition = () =>
 
 /** This API works with the following fleet types: EC2, Anywhere Success means AWS accepted the request. */
 export const makeDeleteFleet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(deleteFleetOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeDeleteFleetLocations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(deleteFleetLocationsOperation()),
   );
 
 /** This API works with the following fleet types: EC2 (FleetIQ) */
 export const makeDeleteGameServerGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(deleteGameServerGroupOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
 export const makeDeleteGameSessionQueue = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(deleteGameSessionQueueOperation()),
   );
 
 /** This API works with the following fleet types: Anywhere Success means AWS accepted the request. */
 export const makeDeleteLocation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(deleteLocationOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
 export const makeDeleteMatchmakingConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(
       deleteMatchmakingConfigurationOperation(),
     ),
@@ -3993,25 +3993,25 @@ export const makeDeleteMatchmakingConfiguration = () =>
 
 /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
 export const makeDeleteMatchmakingRuleSet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(deleteMatchmakingRuleSetOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Container Success means AWS accepted the request. */
 export const makeDeleteScalingPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(deleteScalingPolicyOperation()),
   );
 
 /** This API works with the following fleet types: EC2 Success means AWS accepted the request. */
 export const makeDeleteScript = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(deleteScriptOperation()),
   );
 
 /** This API works with the following fleet types: EC2 Success means AWS accepted the request. */
 export const makeDeleteVpcPeeringAuthorization = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(
       deleteVpcPeeringAuthorizationOperation(),
     ),
@@ -4019,49 +4019,49 @@ export const makeDeleteVpcPeeringAuthorization = () =>
 
 /** This API works with the following fleet types: EC2 Success means AWS accepted the request. */
 export const makeDeleteVpcPeeringConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(deleteVpcPeeringConnectionOperation()),
   );
 
 /** This API works with the following fleet types: Anywhere Success means AWS accepted the request. */
 export const makeDeregisterCompute = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(deregisterComputeOperation()),
   );
 
 /** This API works with the following fleet types: EC2 (FleetIQ) Success means AWS accepted the request. */
 export const makeDeregisterGameServer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(deregisterGameServerOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeDescribeAlias = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeAliasOperation()),
   );
 
 /** This API works with the following fleet types: EC2 */
 export const makeDescribeBuild = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeBuildOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeDescribeCompute = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeComputeOperation()),
   );
 
 /** This API works with the following fleet types: Container */
 export const makeDescribeContainerFleet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeContainerFleetOperation()),
   );
 
 /** This API works with the following fleet types: Container */
 export const makeDescribeContainerGroupDefinition = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(
       describeContainerGroupDefinitionOperation(),
     ),
@@ -4069,7 +4069,7 @@ export const makeDescribeContainerGroupDefinition = () =>
 
 /** This API works with the following fleet types: Container */
 export const makeDescribeContainerGroupPortMappings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(
       describeContainerGroupPortMappingsOperation(),
     ),
@@ -4077,37 +4077,37 @@ export const makeDescribeContainerGroupPortMappings = () =>
 
 /** This API works with the following fleet types: EC2 */
 export const makeDescribeEC2InstanceLimits = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeEC2InstanceLimitsOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere This call returns one page. Use describeFleetAttributesPages to read subsequent pages. */
 export const makeDescribeFleetAttributes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeFleetAttributesOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Container This call returns one page. Use describeFleetCapacityPages to read subsequent pages. */
 export const makeDescribeFleetCapacity = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeFleetCapacityOperation()),
   );
 
 /** This API works with the following fleet types: Container */
 export const makeDescribeFleetDeployment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeFleetDeploymentOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describeFleetEventsPages to read subsequent pages. */
 export const makeDescribeFleetEvents = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeFleetEventsOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describeFleetLocationAttributesPages to read subsequent pages. */
 export const makeDescribeFleetLocationAttributes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(
       describeFleetLocationAttributesOperation(),
     ),
@@ -4115,7 +4115,7 @@ export const makeDescribeFleetLocationAttributes = () =>
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeDescribeFleetLocationCapacity = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(
       describeFleetLocationCapacityOperation(),
     ),
@@ -4123,7 +4123,7 @@ export const makeDescribeFleetLocationCapacity = () =>
 
 /** This API works with the following fleet types: EC2, Anywhere */
 export const makeDescribeFleetLocationUtilization = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(
       describeFleetLocationUtilizationOperation(),
     ),
@@ -4131,73 +4131,73 @@ export const makeDescribeFleetLocationUtilization = () =>
 
 /** This API works with the following fleet types: EC2 */
 export const makeDescribeFleetPortSettings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeFleetPortSettingsOperation()),
   );
 
 /** This API works with the following fleet types: EC2 This call returns one page. Use describeFleetUtilizationPages to read subsequent pages. */
 export const makeDescribeFleetUtilization = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeFleetUtilizationOperation()),
   );
 
 /** This API works with the following fleet types: EC2 (FleetIQ) */
 export const makeDescribeGameServer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeGameServerOperation()),
   );
 
 /** This API works with the following fleet types: EC2 (FleetIQ) */
 export const makeDescribeGameServerGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeGameServerGroupOperation()),
   );
 
 /** This API works with the following fleet types: EC2 (FleetIQ) This call returns one page. Use describeGameServerInstancesPages to read subsequent pages. */
 export const makeDescribeGameServerInstances = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeGameServerInstancesOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describeGameSessionDetailsPages to read subsequent pages. */
 export const makeDescribeGameSessionDetails = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeGameSessionDetailsOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeDescribeGameSessionPlacement = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeGameSessionPlacementOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describeGameSessionQueuesPages to read subsequent pages. */
 export const makeDescribeGameSessionQueues = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeGameSessionQueuesOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describeGameSessionsPages to read subsequent pages. */
 export const makeDescribeGameSessions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeGameSessionsOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Container This call returns one page. Use describeInstancesPages to read subsequent pages. */
 export const makeDescribeInstances = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeInstancesOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeDescribeMatchmaking = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeMatchmakingOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describeMatchmakingConfigurationsPages to read subsequent pages. */
 export const makeDescribeMatchmakingConfigurations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(
       describeMatchmakingConfigurationsOperation(),
     ),
@@ -4205,37 +4205,37 @@ export const makeDescribeMatchmakingConfigurations = () =>
 
 /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describeMatchmakingRuleSetsPages to read subsequent pages. */
 export const makeDescribeMatchmakingRuleSets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeMatchmakingRuleSetsOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describePlayerSessionsPages to read subsequent pages. */
 export const makeDescribePlayerSessions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describePlayerSessionsOperation()),
   );
 
 /** This API works with the following fleet types: EC2 */
 export const makeDescribeRuntimeConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeRuntimeConfigurationOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Container This call returns one page. Use describeScalingPoliciesPages to read subsequent pages. */
 export const makeDescribeScalingPolicies = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeScalingPoliciesOperation()),
   );
 
 /** This API works with the following fleet types: EC2 */
 export const makeDescribeScript = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(describeScriptOperation()),
   );
 
 /** This API works with the following fleet types: EC2 */
 export const makeDescribeVpcPeeringAuthorizations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(
       describeVpcPeeringAuthorizationsOperation(),
     ),
@@ -4243,7 +4243,7 @@ export const makeDescribeVpcPeeringAuthorizations = () =>
 
 /** This API works with the following fleet types: EC2 */
 export const makeDescribeVpcPeeringConnections = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(
       describeVpcPeeringConnectionsOperation(),
     ),
@@ -4251,61 +4251,61 @@ export const makeDescribeVpcPeeringConnections = () =>
 
 /** This API works with the following fleet types: EC2, Container */
 export const makeGetComputeAccess = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(getComputeAccessOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeGetComputeAuthToken = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(getComputeAuthTokenOperation()),
   );
 
 /** This API works with the following fleet types: EC2 */
 export const makeGetGameSessionLogUrl = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(getGameSessionLogUrlOperation()),
   );
 
 /** This API works with the following fleet types: EC2 */
 export const makeGetInstanceAccess = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(getInstanceAccessOperation()),
   );
 
 /** This API works with the following fleet types: EC2 (server SDK 5.x or later), Container */
 export const makeGetPlayerConnectionDetails = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(getPlayerConnectionDetailsOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use listAliasesPages to read subsequent pages. */
 export const makeListAliases = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(listAliasesOperation()),
   );
 
 /** This API works with the following fleet types: EC2 This call returns one page. Use listBuildsPages to read subsequent pages. */
 export const makeListBuilds = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(listBuildsOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use listComputePages to read subsequent pages. */
 export const makeListCompute = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(listComputeOperation()),
   );
 
 /** This API works with the following fleet types: Container This call returns one page. Use listContainerFleetsPages to read subsequent pages. */
 export const makeListContainerFleets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(listContainerFleetsOperation()),
   );
 
 /** This API works with the following fleet types: Container This call returns one page. Use listContainerGroupDefinitionVersionsPages to read subsequent pages. */
 export const makeListContainerGroupDefinitionVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(
       listContainerGroupDefinitionVersionsOperation(),
     ),
@@ -4313,7 +4313,7 @@ export const makeListContainerGroupDefinitionVersions = () =>
 
 /** This API works with the following fleet types: Container This call returns one page. Use listContainerGroupDefinitionsPages to read subsequent pages. */
 export const makeListContainerGroupDefinitions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(
       listContainerGroupDefinitionsOperation(),
     ),
@@ -4321,175 +4321,175 @@ export const makeListContainerGroupDefinitions = () =>
 
 /** This API works with the following fleet types: Container This call returns one page. Use listFleetDeploymentsPages to read subsequent pages. */
 export const makeListFleetDeployments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(listFleetDeploymentsOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use listFleetsPages to read subsequent pages. */
 export const makeListFleets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(listFleetsOperation()),
   );
 
 /** This API works with the following fleet types: EC2 (FleetIQ) This call returns one page. Use listGameServerGroupsPages to read subsequent pages. */
 export const makeListGameServerGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(listGameServerGroupsOperation()),
   );
 
 /** This API works with the following fleet types: EC2 (FleetIQ) This call returns one page. Use listGameServersPages to read subsequent pages. */
 export const makeListGameServers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(listGameServersOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use listLocationsPages to read subsequent pages. */
 export const makeListLocations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(listLocationsOperation()),
   );
 
 /** This API works with the following fleet types: EC2 This call returns one page. Use listScriptsPages to read subsequent pages. */
 export const makeListScripts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(listScriptsOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(listTagsForResourceOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Container */
 export const makePutScalingPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(putScalingPolicyOperation()),
   );
 
 /** This API works with the following fleet types: Anywhere */
 export const makeRegisterCompute = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(registerComputeOperation()),
   );
 
 /** This API works with the following fleet types: EC2 (FleetIQ) */
 export const makeRegisterGameServer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(registerGameServerOperation()),
   );
 
 /** This API works with the following fleet types: EC2 */
 export const makeRequestUploadCredentials = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(requestUploadCredentialsOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeResolveAlias = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(resolveAliasOperation()),
   );
 
 /** This API works with the following fleet types: EC2 (FleetIQ) */
 export const makeResumeGameServerGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(resumeGameServerGroupOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use searchGameSessionsPages to read subsequent pages. */
 export const makeSearchGameSessions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(searchGameSessionsOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Container */
 export const makeStartFleetActions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(startFleetActionsOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeStartGameSessionPlacement = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(startGameSessionPlacementOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeStartMatchBackfill = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(startMatchBackfillOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeStartMatchmaking = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(startMatchmakingOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Container */
 export const makeStopFleetActions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(stopFleetActionsOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeStopGameSessionPlacement = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(stopGameSessionPlacementOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
 export const makeStopMatchmaking = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(stopMatchmakingOperation()),
   );
 
 /** This API works with the following fleet types: EC2 (FleetIQ) */
 export const makeSuspendGameServerGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(suspendGameServerGroupOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(tagResourceOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeTerminateGameSession = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(terminateGameSessionOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(untagResourceOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeUpdateAlias = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(updateAliasOperation()),
   );
 
 /** This API works with the following fleet types: EC2 */
 export const makeUpdateBuild = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(updateBuildOperation()),
   );
 
 /** This API works with the following fleet types: Container */
 export const makeUpdateContainerFleet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(updateContainerFleetOperation()),
   );
 
 /** This API works with the following fleet types: Container */
 export const makeUpdateContainerGroupDefinition = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(
       updateContainerGroupDefinitionOperation(),
     ),
@@ -4497,49 +4497,49 @@ export const makeUpdateContainerGroupDefinition = () =>
 
 /** This API works with the following fleet types: EC2, Anywhere */
 export const makeUpdateFleetAttributes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(updateFleetAttributesOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Container */
 export const makeUpdateFleetCapacity = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(updateFleetCapacityOperation()),
   );
 
 /** This API works with the following fleet types: EC2 */
 export const makeUpdateFleetPortSettings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(updateFleetPortSettingsOperation()),
   );
 
 /** This API works with the following fleet types: EC2 (FleetIQ) */
 export const makeUpdateGameServer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(updateGameServerOperation()),
   );
 
 /** This API works with the following fleet types: EC2 (FleetIQ) */
 export const makeUpdateGameServerGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(updateGameServerGroupOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeUpdateGameSession = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(updateGameSessionOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeUpdateGameSessionQueue = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(updateGameSessionQueueOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeUpdateMatchmakingConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(
       updateMatchmakingConfigurationOperation(),
     ),
@@ -4547,508 +4547,493 @@ export const makeUpdateMatchmakingConfiguration = () =>
 
 /** This API works with the following fleet types: EC2 */
 export const makeUpdateRuntimeConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(updateRuntimeConfigurationOperation()),
   );
 
 /** This API works with the following fleet types: EC2 */
 export const makeUpdateScript = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(updateScriptOperation()),
   );
 
 /** This API works with the following fleet types: EC2, Anywhere, Container */
 export const makeValidateMatchmakingRuleSet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftService)(validateMatchmakingRuleSetOperation()),
   );
 
 /** The makeGameLiftClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeGameLiftClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(gameLiftService);
-    const bindOperationPages = aws.bindOperationPages(gameLiftService);
-    const describeFleetAttributesOperationDefinition =
-      describeFleetAttributesOperation();
-    const describeFleetCapacityOperationDefinition =
-      describeFleetCapacityOperation();
-    const describeFleetEventsOperationDefinition =
-      describeFleetEventsOperation();
-    const describeFleetLocationAttributesOperationDefinition =
-      describeFleetLocationAttributesOperation();
-    const describeFleetUtilizationOperationDefinition =
-      describeFleetUtilizationOperation();
-    const describeGameServerInstancesOperationDefinition =
-      describeGameServerInstancesOperation();
-    const describeGameSessionDetailsOperationDefinition =
-      describeGameSessionDetailsOperation();
-    const describeGameSessionQueuesOperationDefinition =
-      describeGameSessionQueuesOperation();
-    const describeGameSessionsOperationDefinition =
-      describeGameSessionsOperation();
-    const describeInstancesOperationDefinition = describeInstancesOperation();
-    const describeMatchmakingConfigurationsOperationDefinition =
-      describeMatchmakingConfigurationsOperation();
-    const describeMatchmakingRuleSetsOperationDefinition =
-      describeMatchmakingRuleSetsOperation();
-    const describePlayerSessionsOperationDefinition =
-      describePlayerSessionsOperation();
-    const describeScalingPoliciesOperationDefinition =
-      describeScalingPoliciesOperation();
-    const listAliasesOperationDefinition = listAliasesOperation();
-    const listBuildsOperationDefinition = listBuildsOperation();
-    const listComputeOperationDefinition = listComputeOperation();
-    const listContainerFleetsOperationDefinition =
-      listContainerFleetsOperation();
-    const listContainerGroupDefinitionVersionsOperationDefinition =
-      listContainerGroupDefinitionVersionsOperation();
-    const listContainerGroupDefinitionsOperationDefinition =
-      listContainerGroupDefinitionsOperation();
-    const listFleetDeploymentsOperationDefinition =
-      listFleetDeploymentsOperation();
-    const listFleetsOperationDefinition = listFleetsOperation();
-    const listGameServerGroupsOperationDefinition =
-      listGameServerGroupsOperation();
-    const listGameServersOperationDefinition = listGameServersOperation();
-    const listLocationsOperationDefinition = listLocationsOperation();
-    const listScriptsOperationDefinition = listScriptsOperation();
-    const searchGameSessionsOperationDefinition = searchGameSessionsOperation();
-    return {
-      /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
-      acceptMatch: bindOperation(acceptMatchOperation()),
-      /** This API works with the following fleet types: EC2 (FleetIQ) */
-      claimGameServer: bindOperation(claimGameServerOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      createAlias: bindOperation(createAliasOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere */
-      createBuild: bindOperation(createBuildOperation()),
-      /** This API works with the following fleet types: Container */
-      createContainerFleet: bindOperation(createContainerFleetOperation()),
-      /** This API works with the following fleet types: Container */
-      createContainerGroupDefinition: bindOperation(
-        createContainerGroupDefinitionOperation(),
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      createFleet: bindOperation(createFleetOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      createFleetLocations: bindOperation(createFleetLocationsOperation()),
-      /** This API works with the following fleet types: EC2 (FleetIQ) */
-      createGameServerGroup: bindOperation(createGameServerGroupOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      createGameSession: bindOperation(createGameSessionOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      createGameSessionQueue: bindOperation(createGameSessionQueueOperation()),
-      /** This API works with the following fleet types: Anywhere */
-      createLocation: bindOperation(createLocationOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      createMatchmakingConfiguration: bindOperation(
-        createMatchmakingConfigurationOperation(),
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      createMatchmakingRuleSet: bindOperation(
-        createMatchmakingRuleSetOperation(),
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      createPlayerSession: bindOperation(createPlayerSessionOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      createPlayerSessions: bindOperation(createPlayerSessionsOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere */
-      createScript: bindOperation(createScriptOperation()),
-      /** This API works with the following fleet types: EC2 */
-      createVpcPeeringAuthorization: bindOperation(
-        createVpcPeeringAuthorizationOperation(),
-      ),
-      /** This API works with the following fleet types: EC2 Success means AWS accepted the request. */
-      createVpcPeeringConnection: bindOperation(
-        createVpcPeeringConnectionOperation(),
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
-      deleteAlias: bindOperation(deleteAliasOperation()),
-      /** This API works with the following fleet types: EC2 Success means AWS accepted the request. */
-      deleteBuild: bindOperation(deleteBuildOperation()),
-      /** This API works with the following fleet types: Container Success means AWS accepted the request. */
-      deleteContainerFleet: bindOperation(deleteContainerFleetOperation()),
-      /** This API works with the following fleet types: Container Success means AWS accepted the request. */
-      deleteContainerGroupDefinition: bindOperation(
-        deleteContainerGroupDefinitionOperation(),
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere Success means AWS accepted the request. */
-      deleteFleet: bindOperation(deleteFleetOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      deleteFleetLocations: bindOperation(deleteFleetLocationsOperation()),
-      /** This API works with the following fleet types: EC2 (FleetIQ) */
-      deleteGameServerGroup: bindOperation(deleteGameServerGroupOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
-      deleteGameSessionQueue: bindOperation(deleteGameSessionQueueOperation()),
-      /** This API works with the following fleet types: Anywhere Success means AWS accepted the request. */
-      deleteLocation: bindOperation(deleteLocationOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
-      deleteMatchmakingConfiguration: bindOperation(
-        deleteMatchmakingConfigurationOperation(),
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
-      deleteMatchmakingRuleSet: bindOperation(
-        deleteMatchmakingRuleSetOperation(),
-      ),
-      /** This API works with the following fleet types: EC2, Container Success means AWS accepted the request. */
-      deleteScalingPolicy: bindOperation(deleteScalingPolicyOperation()),
-      /** This API works with the following fleet types: EC2 Success means AWS accepted the request. */
-      deleteScript: bindOperation(deleteScriptOperation()),
-      /** This API works with the following fleet types: EC2 Success means AWS accepted the request. */
-      deleteVpcPeeringAuthorization: bindOperation(
-        deleteVpcPeeringAuthorizationOperation(),
-      ),
-      /** This API works with the following fleet types: EC2 Success means AWS accepted the request. */
-      deleteVpcPeeringConnection: bindOperation(
-        deleteVpcPeeringConnectionOperation(),
-      ),
-      /** This API works with the following fleet types: Anywhere Success means AWS accepted the request. */
-      deregisterCompute: bindOperation(deregisterComputeOperation()),
-      /** This API works with the following fleet types: EC2 (FleetIQ) Success means AWS accepted the request. */
-      deregisterGameServer: bindOperation(deregisterGameServerOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      describeAlias: bindOperation(describeAliasOperation()),
-      /** This API works with the following fleet types: EC2 */
-      describeBuild: bindOperation(describeBuildOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      describeCompute: bindOperation(describeComputeOperation()),
-      /** This API works with the following fleet types: Container */
-      describeContainerFleet: bindOperation(describeContainerFleetOperation()),
-      /** This API works with the following fleet types: Container */
-      describeContainerGroupDefinition: bindOperation(
-        describeContainerGroupDefinitionOperation(),
-      ),
-      /** This API works with the following fleet types: Container */
-      describeContainerGroupPortMappings: bindOperation(
-        describeContainerGroupPortMappingsOperation(),
-      ),
-      /** This API works with the following fleet types: EC2 */
-      describeEC2InstanceLimits: bindOperation(
-        describeEC2InstanceLimitsOperation(),
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere This call returns one page. Use describeFleetAttributesPages to read subsequent pages. */
-      describeFleetAttributes: bindOperation(
-        describeFleetAttributesOperationDefinition,
-      ),
-      /** This API works with the following fleet types: EC2, Container This call returns one page. Use describeFleetCapacityPages to read subsequent pages. */
-      describeFleetCapacity: bindOperation(
-        describeFleetCapacityOperationDefinition,
-      ),
-      /** This API works with the following fleet types: Container */
-      describeFleetDeployment: bindOperation(
-        describeFleetDeploymentOperation(),
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describeFleetEventsPages to read subsequent pages. */
-      describeFleetEvents: bindOperation(
-        describeFleetEventsOperationDefinition,
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describeFleetLocationAttributesPages to read subsequent pages. */
-      describeFleetLocationAttributes: bindOperation(
-        describeFleetLocationAttributesOperationDefinition,
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      describeFleetLocationCapacity: bindOperation(
-        describeFleetLocationCapacityOperation(),
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere */
-      describeFleetLocationUtilization: bindOperation(
-        describeFleetLocationUtilizationOperation(),
-      ),
-      /** This API works with the following fleet types: EC2 */
-      describeFleetPortSettings: bindOperation(
-        describeFleetPortSettingsOperation(),
-      ),
-      /** This API works with the following fleet types: EC2 This call returns one page. Use describeFleetUtilizationPages to read subsequent pages. */
-      describeFleetUtilization: bindOperation(
-        describeFleetUtilizationOperationDefinition,
-      ),
-      /** This API works with the following fleet types: EC2 (FleetIQ) */
-      describeGameServer: bindOperation(describeGameServerOperation()),
-      /** This API works with the following fleet types: EC2 (FleetIQ) */
-      describeGameServerGroup: bindOperation(
-        describeGameServerGroupOperation(),
-      ),
-      /** This API works with the following fleet types: EC2 (FleetIQ) This call returns one page. Use describeGameServerInstancesPages to read subsequent pages. */
-      describeGameServerInstances: bindOperation(
-        describeGameServerInstancesOperationDefinition,
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describeGameSessionDetailsPages to read subsequent pages. */
-      describeGameSessionDetails: bindOperation(
-        describeGameSessionDetailsOperationDefinition,
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      describeGameSessionPlacement: bindOperation(
-        describeGameSessionPlacementOperation(),
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describeGameSessionQueuesPages to read subsequent pages. */
-      describeGameSessionQueues: bindOperation(
-        describeGameSessionQueuesOperationDefinition,
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describeGameSessionsPages to read subsequent pages. */
-      describeGameSessions: bindOperation(
-        describeGameSessionsOperationDefinition,
-      ),
-      /** This API works with the following fleet types: EC2, Container This call returns one page. Use describeInstancesPages to read subsequent pages. */
-      describeInstances: bindOperation(describeInstancesOperationDefinition),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      describeMatchmaking: bindOperation(describeMatchmakingOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describeMatchmakingConfigurationsPages to read subsequent pages. */
-      describeMatchmakingConfigurations: bindOperation(
-        describeMatchmakingConfigurationsOperationDefinition,
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describeMatchmakingRuleSetsPages to read subsequent pages. */
-      describeMatchmakingRuleSets: bindOperation(
-        describeMatchmakingRuleSetsOperationDefinition,
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describePlayerSessionsPages to read subsequent pages. */
-      describePlayerSessions: bindOperation(
-        describePlayerSessionsOperationDefinition,
-      ),
-      /** This API works with the following fleet types: EC2 */
-      describeRuntimeConfiguration: bindOperation(
-        describeRuntimeConfigurationOperation(),
-      ),
-      /** This API works with the following fleet types: EC2, Container This call returns one page. Use describeScalingPoliciesPages to read subsequent pages. */
-      describeScalingPolicies: bindOperation(
-        describeScalingPoliciesOperationDefinition,
-      ),
-      /** This API works with the following fleet types: EC2 */
-      describeScript: bindOperation(describeScriptOperation()),
-      /** This API works with the following fleet types: EC2 */
-      describeVpcPeeringAuthorizations: bindOperation(
-        describeVpcPeeringAuthorizationsOperation(),
-      ),
-      /** This API works with the following fleet types: EC2 */
-      describeVpcPeeringConnections: bindOperation(
-        describeVpcPeeringConnectionsOperation(),
-      ),
-      /** This API works with the following fleet types: EC2, Container */
-      getComputeAccess: bindOperation(getComputeAccessOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      getComputeAuthToken: bindOperation(getComputeAuthTokenOperation()),
-      /** This API works with the following fleet types: EC2 */
-      getGameSessionLogUrl: bindOperation(getGameSessionLogUrlOperation()),
-      /** This API works with the following fleet types: EC2 */
-      getInstanceAccess: bindOperation(getInstanceAccessOperation()),
-      /** This API works with the following fleet types: EC2 (server SDK 5.x or later), Container */
-      getPlayerConnectionDetails: bindOperation(
-        getPlayerConnectionDetailsOperation(),
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use listAliasesPages to read subsequent pages. */
-      listAliases: bindOperation(listAliasesOperationDefinition),
-      /** This API works with the following fleet types: EC2 This call returns one page. Use listBuildsPages to read subsequent pages. */
-      listBuilds: bindOperation(listBuildsOperationDefinition),
-      /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use listComputePages to read subsequent pages. */
-      listCompute: bindOperation(listComputeOperationDefinition),
-      /** This API works with the following fleet types: Container This call returns one page. Use listContainerFleetsPages to read subsequent pages. */
-      listContainerFleets: bindOperation(
-        listContainerFleetsOperationDefinition,
-      ),
-      /** This API works with the following fleet types: Container This call returns one page. Use listContainerGroupDefinitionVersionsPages to read subsequent pages. */
-      listContainerGroupDefinitionVersions: bindOperation(
-        listContainerGroupDefinitionVersionsOperationDefinition,
-      ),
-      /** This API works with the following fleet types: Container This call returns one page. Use listContainerGroupDefinitionsPages to read subsequent pages. */
-      listContainerGroupDefinitions: bindOperation(
-        listContainerGroupDefinitionsOperationDefinition,
-      ),
-      /** This API works with the following fleet types: Container This call returns one page. Use listFleetDeploymentsPages to read subsequent pages. */
-      listFleetDeployments: bindOperation(
-        listFleetDeploymentsOperationDefinition,
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use listFleetsPages to read subsequent pages. */
-      listFleets: bindOperation(listFleetsOperationDefinition),
-      /** This API works with the following fleet types: EC2 (FleetIQ) This call returns one page. Use listGameServerGroupsPages to read subsequent pages. */
-      listGameServerGroups: bindOperation(
-        listGameServerGroupsOperationDefinition,
-      ),
-      /** This API works with the following fleet types: EC2 (FleetIQ) This call returns one page. Use listGameServersPages to read subsequent pages. */
-      listGameServers: bindOperation(listGameServersOperationDefinition),
-      /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use listLocationsPages to read subsequent pages. */
-      listLocations: bindOperation(listLocationsOperationDefinition),
-      /** This API works with the following fleet types: EC2 This call returns one page. Use listScriptsPages to read subsequent pages. */
-      listScripts: bindOperation(listScriptsOperationDefinition),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** This API works with the following fleet types: EC2, Container */
-      putScalingPolicy: bindOperation(putScalingPolicyOperation()),
-      /** This API works with the following fleet types: Anywhere */
-      registerCompute: bindOperation(registerComputeOperation()),
-      /** This API works with the following fleet types: EC2 (FleetIQ) */
-      registerGameServer: bindOperation(registerGameServerOperation()),
-      /** This API works with the following fleet types: EC2 */
-      requestUploadCredentials: bindOperation(
-        requestUploadCredentialsOperation(),
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      resolveAlias: bindOperation(resolveAliasOperation()),
-      /** This API works with the following fleet types: EC2 (FleetIQ) */
-      resumeGameServerGroup: bindOperation(resumeGameServerGroupOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use searchGameSessionsPages to read subsequent pages. */
-      searchGameSessions: bindOperation(searchGameSessionsOperationDefinition),
-      /** This API works with the following fleet types: EC2, Container */
-      startFleetActions: bindOperation(startFleetActionsOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      startGameSessionPlacement: bindOperation(
-        startGameSessionPlacementOperation(),
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      startMatchBackfill: bindOperation(startMatchBackfillOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      startMatchmaking: bindOperation(startMatchmakingOperation()),
-      /** This API works with the following fleet types: EC2, Container */
-      stopFleetActions: bindOperation(stopFleetActionsOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      stopGameSessionPlacement: bindOperation(
-        stopGameSessionPlacementOperation(),
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
-      stopMatchmaking: bindOperation(stopMatchmakingOperation()),
-      /** This API works with the following fleet types: EC2 (FleetIQ) */
-      suspendGameServerGroup: bindOperation(suspendGameServerGroupOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      terminateGameSession: bindOperation(terminateGameSessionOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      updateAlias: bindOperation(updateAliasOperation()),
-      /** This API works with the following fleet types: EC2 */
-      updateBuild: bindOperation(updateBuildOperation()),
-      /** This API works with the following fleet types: Container */
-      updateContainerFleet: bindOperation(updateContainerFleetOperation()),
-      /** This API works with the following fleet types: Container */
-      updateContainerGroupDefinition: bindOperation(
-        updateContainerGroupDefinitionOperation(),
-      ),
-      /** This API works with the following fleet types: EC2, Anywhere */
-      updateFleetAttributes: bindOperation(updateFleetAttributesOperation()),
-      /** This API works with the following fleet types: EC2, Container */
-      updateFleetCapacity: bindOperation(updateFleetCapacityOperation()),
-      /** This API works with the following fleet types: EC2 */
-      updateFleetPortSettings: bindOperation(
-        updateFleetPortSettingsOperation(),
-      ),
-      /** This API works with the following fleet types: EC2 (FleetIQ) */
-      updateGameServer: bindOperation(updateGameServerOperation()),
-      /** This API works with the following fleet types: EC2 (FleetIQ) */
-      updateGameServerGroup: bindOperation(updateGameServerGroupOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      updateGameSession: bindOperation(updateGameSessionOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      updateGameSessionQueue: bindOperation(updateGameSessionQueueOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      updateMatchmakingConfiguration: bindOperation(
-        updateMatchmakingConfigurationOperation(),
-      ),
-      /** This API works with the following fleet types: EC2 */
-      updateRuntimeConfiguration: bindOperation(
-        updateRuntimeConfigurationOperation(),
-      ),
-      /** This API works with the following fleet types: EC2 */
-      updateScript: bindOperation(updateScriptOperation()),
-      /** This API works with the following fleet types: EC2, Anywhere, Container */
-      validateMatchmakingRuleSet: bindOperation(
-        validateMatchmakingRuleSetOperation(),
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeFleetAttributesPages: bindOperationPages(
-        describeFleetAttributesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeFleetCapacityPages: bindOperationPages(
-        describeFleetCapacityOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeFleetEventsPages: bindOperationPages(
-        describeFleetEventsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeFleetLocationAttributesPages: bindOperationPages(
-        describeFleetLocationAttributesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeFleetUtilizationPages: bindOperationPages(
-        describeFleetUtilizationOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeGameServerInstancesPages: bindOperationPages(
-        describeGameServerInstancesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeGameSessionDetailsPages: bindOperationPages(
-        describeGameSessionDetailsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeGameSessionQueuesPages: bindOperationPages(
-        describeGameSessionQueuesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeGameSessionsPages: bindOperationPages(
-        describeGameSessionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeInstancesPages: bindOperationPages(
-        describeInstancesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeMatchmakingConfigurationsPages: bindOperationPages(
-        describeMatchmakingConfigurationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeMatchmakingRuleSetsPages: bindOperationPages(
-        describeMatchmakingRuleSetsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describePlayerSessionsPages: bindOperationPages(
-        describePlayerSessionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      describeScalingPoliciesPages: bindOperationPages(
-        describeScalingPoliciesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAliasesPages: bindOperationPages(listAliasesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listBuildsPages: bindOperationPages(listBuildsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listComputePages: bindOperationPages(listComputeOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listContainerFleetsPages: bindOperationPages(
-        listContainerFleetsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listContainerGroupDefinitionVersionsPages: bindOperationPages(
-        listContainerGroupDefinitionVersionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listContainerGroupDefinitionsPages: bindOperationPages(
-        listContainerGroupDefinitionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listFleetDeploymentsPages: bindOperationPages(
-        listFleetDeploymentsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listFleetsPages: bindOperationPages(listFleetsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listGameServerGroupsPages: bindOperationPages(
-        listGameServerGroupsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listGameServersPages: bindOperationPages(
-        listGameServersOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listLocationsPages: bindOperationPages(listLocationsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listScriptsPages: bindOperationPages(listScriptsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      searchGameSessionsPages: bindOperationPages(
-        searchGameSessionsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeGameLiftClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(gameLiftService);
+  const bindOperationPages = aws.bindOperationPages(gameLiftService);
+  const describeFleetAttributesOperationDefinition =
+    describeFleetAttributesOperation();
+  const describeFleetCapacityOperationDefinition =
+    describeFleetCapacityOperation();
+  const describeFleetEventsOperationDefinition = describeFleetEventsOperation();
+  const describeFleetLocationAttributesOperationDefinition =
+    describeFleetLocationAttributesOperation();
+  const describeFleetUtilizationOperationDefinition =
+    describeFleetUtilizationOperation();
+  const describeGameServerInstancesOperationDefinition =
+    describeGameServerInstancesOperation();
+  const describeGameSessionDetailsOperationDefinition =
+    describeGameSessionDetailsOperation();
+  const describeGameSessionQueuesOperationDefinition =
+    describeGameSessionQueuesOperation();
+  const describeGameSessionsOperationDefinition =
+    describeGameSessionsOperation();
+  const describeInstancesOperationDefinition = describeInstancesOperation();
+  const describeMatchmakingConfigurationsOperationDefinition =
+    describeMatchmakingConfigurationsOperation();
+  const describeMatchmakingRuleSetsOperationDefinition =
+    describeMatchmakingRuleSetsOperation();
+  const describePlayerSessionsOperationDefinition =
+    describePlayerSessionsOperation();
+  const describeScalingPoliciesOperationDefinition =
+    describeScalingPoliciesOperation();
+  const listAliasesOperationDefinition = listAliasesOperation();
+  const listBuildsOperationDefinition = listBuildsOperation();
+  const listComputeOperationDefinition = listComputeOperation();
+  const listContainerFleetsOperationDefinition = listContainerFleetsOperation();
+  const listContainerGroupDefinitionVersionsOperationDefinition =
+    listContainerGroupDefinitionVersionsOperation();
+  const listContainerGroupDefinitionsOperationDefinition =
+    listContainerGroupDefinitionsOperation();
+  const listFleetDeploymentsOperationDefinition =
+    listFleetDeploymentsOperation();
+  const listFleetsOperationDefinition = listFleetsOperation();
+  const listGameServerGroupsOperationDefinition =
+    listGameServerGroupsOperation();
+  const listGameServersOperationDefinition = listGameServersOperation();
+  const listLocationsOperationDefinition = listLocationsOperation();
+  const listScriptsOperationDefinition = listScriptsOperation();
+  const searchGameSessionsOperationDefinition = searchGameSessionsOperation();
+  return {
+    /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
+    acceptMatch: bindOperation(acceptMatchOperation()),
+    /** This API works with the following fleet types: EC2 (FleetIQ) */
+    claimGameServer: bindOperation(claimGameServerOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    createAlias: bindOperation(createAliasOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere */
+    createBuild: bindOperation(createBuildOperation()),
+    /** This API works with the following fleet types: Container */
+    createContainerFleet: bindOperation(createContainerFleetOperation()),
+    /** This API works with the following fleet types: Container */
+    createContainerGroupDefinition: bindOperation(
+      createContainerGroupDefinitionOperation(),
+    ),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    createFleet: bindOperation(createFleetOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    createFleetLocations: bindOperation(createFleetLocationsOperation()),
+    /** This API works with the following fleet types: EC2 (FleetIQ) */
+    createGameServerGroup: bindOperation(createGameServerGroupOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    createGameSession: bindOperation(createGameSessionOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    createGameSessionQueue: bindOperation(createGameSessionQueueOperation()),
+    /** This API works with the following fleet types: Anywhere */
+    createLocation: bindOperation(createLocationOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    createMatchmakingConfiguration: bindOperation(
+      createMatchmakingConfigurationOperation(),
+    ),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    createMatchmakingRuleSet: bindOperation(
+      createMatchmakingRuleSetOperation(),
+    ),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    createPlayerSession: bindOperation(createPlayerSessionOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    createPlayerSessions: bindOperation(createPlayerSessionsOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere */
+    createScript: bindOperation(createScriptOperation()),
+    /** This API works with the following fleet types: EC2 */
+    createVpcPeeringAuthorization: bindOperation(
+      createVpcPeeringAuthorizationOperation(),
+    ),
+    /** This API works with the following fleet types: EC2 Success means AWS accepted the request. */
+    createVpcPeeringConnection: bindOperation(
+      createVpcPeeringConnectionOperation(),
+    ),
+    /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
+    deleteAlias: bindOperation(deleteAliasOperation()),
+    /** This API works with the following fleet types: EC2 Success means AWS accepted the request. */
+    deleteBuild: bindOperation(deleteBuildOperation()),
+    /** This API works with the following fleet types: Container Success means AWS accepted the request. */
+    deleteContainerFleet: bindOperation(deleteContainerFleetOperation()),
+    /** This API works with the following fleet types: Container Success means AWS accepted the request. */
+    deleteContainerGroupDefinition: bindOperation(
+      deleteContainerGroupDefinitionOperation(),
+    ),
+    /** This API works with the following fleet types: EC2, Anywhere Success means AWS accepted the request. */
+    deleteFleet: bindOperation(deleteFleetOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    deleteFleetLocations: bindOperation(deleteFleetLocationsOperation()),
+    /** This API works with the following fleet types: EC2 (FleetIQ) */
+    deleteGameServerGroup: bindOperation(deleteGameServerGroupOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
+    deleteGameSessionQueue: bindOperation(deleteGameSessionQueueOperation()),
+    /** This API works with the following fleet types: Anywhere Success means AWS accepted the request. */
+    deleteLocation: bindOperation(deleteLocationOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
+    deleteMatchmakingConfiguration: bindOperation(
+      deleteMatchmakingConfigurationOperation(),
+    ),
+    /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
+    deleteMatchmakingRuleSet: bindOperation(
+      deleteMatchmakingRuleSetOperation(),
+    ),
+    /** This API works with the following fleet types: EC2, Container Success means AWS accepted the request. */
+    deleteScalingPolicy: bindOperation(deleteScalingPolicyOperation()),
+    /** This API works with the following fleet types: EC2 Success means AWS accepted the request. */
+    deleteScript: bindOperation(deleteScriptOperation()),
+    /** This API works with the following fleet types: EC2 Success means AWS accepted the request. */
+    deleteVpcPeeringAuthorization: bindOperation(
+      deleteVpcPeeringAuthorizationOperation(),
+    ),
+    /** This API works with the following fleet types: EC2 Success means AWS accepted the request. */
+    deleteVpcPeeringConnection: bindOperation(
+      deleteVpcPeeringConnectionOperation(),
+    ),
+    /** This API works with the following fleet types: Anywhere Success means AWS accepted the request. */
+    deregisterCompute: bindOperation(deregisterComputeOperation()),
+    /** This API works with the following fleet types: EC2 (FleetIQ) Success means AWS accepted the request. */
+    deregisterGameServer: bindOperation(deregisterGameServerOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    describeAlias: bindOperation(describeAliasOperation()),
+    /** This API works with the following fleet types: EC2 */
+    describeBuild: bindOperation(describeBuildOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    describeCompute: bindOperation(describeComputeOperation()),
+    /** This API works with the following fleet types: Container */
+    describeContainerFleet: bindOperation(describeContainerFleetOperation()),
+    /** This API works with the following fleet types: Container */
+    describeContainerGroupDefinition: bindOperation(
+      describeContainerGroupDefinitionOperation(),
+    ),
+    /** This API works with the following fleet types: Container */
+    describeContainerGroupPortMappings: bindOperation(
+      describeContainerGroupPortMappingsOperation(),
+    ),
+    /** This API works with the following fleet types: EC2 */
+    describeEC2InstanceLimits: bindOperation(
+      describeEC2InstanceLimitsOperation(),
+    ),
+    /** This API works with the following fleet types: EC2, Anywhere This call returns one page. Use describeFleetAttributesPages to read subsequent pages. */
+    describeFleetAttributes: bindOperation(
+      describeFleetAttributesOperationDefinition,
+    ),
+    /** This API works with the following fleet types: EC2, Container This call returns one page. Use describeFleetCapacityPages to read subsequent pages. */
+    describeFleetCapacity: bindOperation(
+      describeFleetCapacityOperationDefinition,
+    ),
+    /** This API works with the following fleet types: Container */
+    describeFleetDeployment: bindOperation(describeFleetDeploymentOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describeFleetEventsPages to read subsequent pages. */
+    describeFleetEvents: bindOperation(describeFleetEventsOperationDefinition),
+    /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describeFleetLocationAttributesPages to read subsequent pages. */
+    describeFleetLocationAttributes: bindOperation(
+      describeFleetLocationAttributesOperationDefinition,
+    ),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    describeFleetLocationCapacity: bindOperation(
+      describeFleetLocationCapacityOperation(),
+    ),
+    /** This API works with the following fleet types: EC2, Anywhere */
+    describeFleetLocationUtilization: bindOperation(
+      describeFleetLocationUtilizationOperation(),
+    ),
+    /** This API works with the following fleet types: EC2 */
+    describeFleetPortSettings: bindOperation(
+      describeFleetPortSettingsOperation(),
+    ),
+    /** This API works with the following fleet types: EC2 This call returns one page. Use describeFleetUtilizationPages to read subsequent pages. */
+    describeFleetUtilization: bindOperation(
+      describeFleetUtilizationOperationDefinition,
+    ),
+    /** This API works with the following fleet types: EC2 (FleetIQ) */
+    describeGameServer: bindOperation(describeGameServerOperation()),
+    /** This API works with the following fleet types: EC2 (FleetIQ) */
+    describeGameServerGroup: bindOperation(describeGameServerGroupOperation()),
+    /** This API works with the following fleet types: EC2 (FleetIQ) This call returns one page. Use describeGameServerInstancesPages to read subsequent pages. */
+    describeGameServerInstances: bindOperation(
+      describeGameServerInstancesOperationDefinition,
+    ),
+    /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describeGameSessionDetailsPages to read subsequent pages. */
+    describeGameSessionDetails: bindOperation(
+      describeGameSessionDetailsOperationDefinition,
+    ),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    describeGameSessionPlacement: bindOperation(
+      describeGameSessionPlacementOperation(),
+    ),
+    /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describeGameSessionQueuesPages to read subsequent pages. */
+    describeGameSessionQueues: bindOperation(
+      describeGameSessionQueuesOperationDefinition,
+    ),
+    /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describeGameSessionsPages to read subsequent pages. */
+    describeGameSessions: bindOperation(
+      describeGameSessionsOperationDefinition,
+    ),
+    /** This API works with the following fleet types: EC2, Container This call returns one page. Use describeInstancesPages to read subsequent pages. */
+    describeInstances: bindOperation(describeInstancesOperationDefinition),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    describeMatchmaking: bindOperation(describeMatchmakingOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describeMatchmakingConfigurationsPages to read subsequent pages. */
+    describeMatchmakingConfigurations: bindOperation(
+      describeMatchmakingConfigurationsOperationDefinition,
+    ),
+    /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describeMatchmakingRuleSetsPages to read subsequent pages. */
+    describeMatchmakingRuleSets: bindOperation(
+      describeMatchmakingRuleSetsOperationDefinition,
+    ),
+    /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use describePlayerSessionsPages to read subsequent pages. */
+    describePlayerSessions: bindOperation(
+      describePlayerSessionsOperationDefinition,
+    ),
+    /** This API works with the following fleet types: EC2 */
+    describeRuntimeConfiguration: bindOperation(
+      describeRuntimeConfigurationOperation(),
+    ),
+    /** This API works with the following fleet types: EC2, Container This call returns one page. Use describeScalingPoliciesPages to read subsequent pages. */
+    describeScalingPolicies: bindOperation(
+      describeScalingPoliciesOperationDefinition,
+    ),
+    /** This API works with the following fleet types: EC2 */
+    describeScript: bindOperation(describeScriptOperation()),
+    /** This API works with the following fleet types: EC2 */
+    describeVpcPeeringAuthorizations: bindOperation(
+      describeVpcPeeringAuthorizationsOperation(),
+    ),
+    /** This API works with the following fleet types: EC2 */
+    describeVpcPeeringConnections: bindOperation(
+      describeVpcPeeringConnectionsOperation(),
+    ),
+    /** This API works with the following fleet types: EC2, Container */
+    getComputeAccess: bindOperation(getComputeAccessOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    getComputeAuthToken: bindOperation(getComputeAuthTokenOperation()),
+    /** This API works with the following fleet types: EC2 */
+    getGameSessionLogUrl: bindOperation(getGameSessionLogUrlOperation()),
+    /** This API works with the following fleet types: EC2 */
+    getInstanceAccess: bindOperation(getInstanceAccessOperation()),
+    /** This API works with the following fleet types: EC2 (server SDK 5.x or later), Container */
+    getPlayerConnectionDetails: bindOperation(
+      getPlayerConnectionDetailsOperation(),
+    ),
+    /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use listAliasesPages to read subsequent pages. */
+    listAliases: bindOperation(listAliasesOperationDefinition),
+    /** This API works with the following fleet types: EC2 This call returns one page. Use listBuildsPages to read subsequent pages. */
+    listBuilds: bindOperation(listBuildsOperationDefinition),
+    /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use listComputePages to read subsequent pages. */
+    listCompute: bindOperation(listComputeOperationDefinition),
+    /** This API works with the following fleet types: Container This call returns one page. Use listContainerFleetsPages to read subsequent pages. */
+    listContainerFleets: bindOperation(listContainerFleetsOperationDefinition),
+    /** This API works with the following fleet types: Container This call returns one page. Use listContainerGroupDefinitionVersionsPages to read subsequent pages. */
+    listContainerGroupDefinitionVersions: bindOperation(
+      listContainerGroupDefinitionVersionsOperationDefinition,
+    ),
+    /** This API works with the following fleet types: Container This call returns one page. Use listContainerGroupDefinitionsPages to read subsequent pages. */
+    listContainerGroupDefinitions: bindOperation(
+      listContainerGroupDefinitionsOperationDefinition,
+    ),
+    /** This API works with the following fleet types: Container This call returns one page. Use listFleetDeploymentsPages to read subsequent pages. */
+    listFleetDeployments: bindOperation(
+      listFleetDeploymentsOperationDefinition,
+    ),
+    /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use listFleetsPages to read subsequent pages. */
+    listFleets: bindOperation(listFleetsOperationDefinition),
+    /** This API works with the following fleet types: EC2 (FleetIQ) This call returns one page. Use listGameServerGroupsPages to read subsequent pages. */
+    listGameServerGroups: bindOperation(
+      listGameServerGroupsOperationDefinition,
+    ),
+    /** This API works with the following fleet types: EC2 (FleetIQ) This call returns one page. Use listGameServersPages to read subsequent pages. */
+    listGameServers: bindOperation(listGameServersOperationDefinition),
+    /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use listLocationsPages to read subsequent pages. */
+    listLocations: bindOperation(listLocationsOperationDefinition),
+    /** This API works with the following fleet types: EC2 This call returns one page. Use listScriptsPages to read subsequent pages. */
+    listScripts: bindOperation(listScriptsOperationDefinition),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** This API works with the following fleet types: EC2, Container */
+    putScalingPolicy: bindOperation(putScalingPolicyOperation()),
+    /** This API works with the following fleet types: Anywhere */
+    registerCompute: bindOperation(registerComputeOperation()),
+    /** This API works with the following fleet types: EC2 (FleetIQ) */
+    registerGameServer: bindOperation(registerGameServerOperation()),
+    /** This API works with the following fleet types: EC2 */
+    requestUploadCredentials: bindOperation(
+      requestUploadCredentialsOperation(),
+    ),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    resolveAlias: bindOperation(resolveAliasOperation()),
+    /** This API works with the following fleet types: EC2 (FleetIQ) */
+    resumeGameServerGroup: bindOperation(resumeGameServerGroupOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container This call returns one page. Use searchGameSessionsPages to read subsequent pages. */
+    searchGameSessions: bindOperation(searchGameSessionsOperationDefinition),
+    /** This API works with the following fleet types: EC2, Container */
+    startFleetActions: bindOperation(startFleetActionsOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    startGameSessionPlacement: bindOperation(
+      startGameSessionPlacementOperation(),
+    ),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    startMatchBackfill: bindOperation(startMatchBackfillOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    startMatchmaking: bindOperation(startMatchmakingOperation()),
+    /** This API works with the following fleet types: EC2, Container */
+    stopFleetActions: bindOperation(stopFleetActionsOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    stopGameSessionPlacement: bindOperation(
+      stopGameSessionPlacementOperation(),
+    ),
+    /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
+    stopMatchmaking: bindOperation(stopMatchmakingOperation()),
+    /** This API works with the following fleet types: EC2 (FleetIQ) */
+    suspendGameServerGroup: bindOperation(suspendGameServerGroupOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    terminateGameSession: bindOperation(terminateGameSessionOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    updateAlias: bindOperation(updateAliasOperation()),
+    /** This API works with the following fleet types: EC2 */
+    updateBuild: bindOperation(updateBuildOperation()),
+    /** This API works with the following fleet types: Container */
+    updateContainerFleet: bindOperation(updateContainerFleetOperation()),
+    /** This API works with the following fleet types: Container */
+    updateContainerGroupDefinition: bindOperation(
+      updateContainerGroupDefinitionOperation(),
+    ),
+    /** This API works with the following fleet types: EC2, Anywhere */
+    updateFleetAttributes: bindOperation(updateFleetAttributesOperation()),
+    /** This API works with the following fleet types: EC2, Container */
+    updateFleetCapacity: bindOperation(updateFleetCapacityOperation()),
+    /** This API works with the following fleet types: EC2 */
+    updateFleetPortSettings: bindOperation(updateFleetPortSettingsOperation()),
+    /** This API works with the following fleet types: EC2 (FleetIQ) */
+    updateGameServer: bindOperation(updateGameServerOperation()),
+    /** This API works with the following fleet types: EC2 (FleetIQ) */
+    updateGameServerGroup: bindOperation(updateGameServerGroupOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    updateGameSession: bindOperation(updateGameSessionOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    updateGameSessionQueue: bindOperation(updateGameSessionQueueOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    updateMatchmakingConfiguration: bindOperation(
+      updateMatchmakingConfigurationOperation(),
+    ),
+    /** This API works with the following fleet types: EC2 */
+    updateRuntimeConfiguration: bindOperation(
+      updateRuntimeConfigurationOperation(),
+    ),
+    /** This API works with the following fleet types: EC2 */
+    updateScript: bindOperation(updateScriptOperation()),
+    /** This API works with the following fleet types: EC2, Anywhere, Container */
+    validateMatchmakingRuleSet: bindOperation(
+      validateMatchmakingRuleSetOperation(),
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeFleetAttributesPages: bindOperationPages(
+      describeFleetAttributesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeFleetCapacityPages: bindOperationPages(
+      describeFleetCapacityOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeFleetEventsPages: bindOperationPages(
+      describeFleetEventsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeFleetLocationAttributesPages: bindOperationPages(
+      describeFleetLocationAttributesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeFleetUtilizationPages: bindOperationPages(
+      describeFleetUtilizationOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeGameServerInstancesPages: bindOperationPages(
+      describeGameServerInstancesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeGameSessionDetailsPages: bindOperationPages(
+      describeGameSessionDetailsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeGameSessionQueuesPages: bindOperationPages(
+      describeGameSessionQueuesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeGameSessionsPages: bindOperationPages(
+      describeGameSessionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeInstancesPages: bindOperationPages(
+      describeInstancesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeMatchmakingConfigurationsPages: bindOperationPages(
+      describeMatchmakingConfigurationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeMatchmakingRuleSetsPages: bindOperationPages(
+      describeMatchmakingRuleSetsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describePlayerSessionsPages: bindOperationPages(
+      describePlayerSessionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    describeScalingPoliciesPages: bindOperationPages(
+      describeScalingPoliciesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAliasesPages: bindOperationPages(listAliasesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBuildsPages: bindOperationPages(listBuildsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listComputePages: bindOperationPages(listComputeOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listContainerFleetsPages: bindOperationPages(
+      listContainerFleetsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listContainerGroupDefinitionVersionsPages: bindOperationPages(
+      listContainerGroupDefinitionVersionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listContainerGroupDefinitionsPages: bindOperationPages(
+      listContainerGroupDefinitionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listFleetDeploymentsPages: bindOperationPages(
+      listFleetDeploymentsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listFleetsPages: bindOperationPages(listFleetsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listGameServerGroupsPages: bindOperationPages(
+      listGameServerGroupsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listGameServersPages: bindOperationPages(
+      listGameServersOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listLocationsPages: bindOperationPages(listLocationsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listScriptsPages: bindOperationPages(listScriptsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchGameSessionsPages: bindOperationPages(
+      searchGameSessionsOperationDefinition,
+    ),
+  };
+});

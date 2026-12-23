@@ -4,21 +4,22 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  Json,
+  optionalKey,
   Array as Schema_Array,
+  Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  Json as Schema_Json,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   String as Schema_String,
-  Struct as Schema_Struct,
+  Struct,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 export const ScanSbomResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sbom: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Json.annotate({ expected: "JSON value" })),
+  Struct({
+    sbom: optionalKey(
+      optionalRestJsonMember(Json.annotate({ expected: "JSON value" })),
     ),
   }),
 );
@@ -26,7 +27,7 @@ export const ScanSbomResponseContent = /* @__PURE__ */ initializeSchema(() =>
 export type ScanSbomResponseContent = typeof ScanSbomResponseContent.Type;
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
   }),
 );
@@ -34,9 +35,9 @@ export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
 export type AccessDeniedException = typeof AccessDeniedException.Type;
 
 export const ThrottlingException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
-    retryAfterSeconds: Schema_optionalKey(
+    retryAfterSeconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }),
@@ -64,7 +65,7 @@ export const ValidationExceptionReason = /* @__PURE__ */ initializeSchema(() =>
 export type ValidationExceptionReason = typeof ValidationExceptionReason.Type;
 
 export const ValidationExceptionField = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
     message: Schema_String,
   }).annotate({ identifier: "ValidationExceptionField" }),
@@ -73,19 +74,22 @@ export const ValidationExceptionField = /* @__PURE__ */ initializeSchema(() =>
 export type ValidationExceptionField = typeof ValidationExceptionField.Type;
 
 export const ScanSbomRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sbom: Schema_Json.annotate({ expected: "JSON value" }),
-    outputFormat: Schema_optionalKey(optionalRestJsonMember(OutputFormat)),
+  Struct({
+    sbom: Json.annotate({ expected: "JSON value" }),
+    outputFormat: optionalKey(optionalRestJsonMember(OutputFormat)),
+    truncated: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    scanDuplicates: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    useVendorAdvisories: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }),
 );
 
 export type ScanSbomRequest = typeof ScanSbomRequest.Type;
 
 export const InternalServerException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
     reason: InternalServerExceptionReason,
-    retryAfterSeconds: Schema_optionalKey(
+    retryAfterSeconds: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }),
@@ -94,10 +98,10 @@ export const InternalServerException = /* @__PURE__ */ initializeSchema(() =>
 export type InternalServerException = typeof InternalServerException.Type;
 
 export const ValidationException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
     reason: ValidationExceptionReason,
-    fields: Schema_optionalKey(
+    fields: optionalKey(
       optionalRestJsonMember(Schema_Array(ValidationExceptionField)),
     ),
   }),

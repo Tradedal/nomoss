@@ -2,8 +2,8 @@
   "serviceName": "Drs",
   "smithy": {
     "specification": "refs/aws-api-models/models/drs/service/2020-02-26/drs-2020-02-26.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "556c94701dc28ad74950467ce293454eed95341b5be7f7aaaab43097c11e7b05",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "006bae9041ac407cd998d4ab2b5ae83ca339ca3ab0b7cd3931dbc0e5fd80f2be",
     "serviceId": "com.amazonaws.drs#ElasticDisasterRecoveryService"
   }
 }

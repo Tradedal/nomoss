@@ -57,6 +57,7 @@ import {
   Stripepayment_method_options_upi,
   Stripepayment_method_options_us_bank_account_mandate_options,
   Stripepayment_method_options_wechat_pay,
+  Stripepayment_method_options_wero,
   Stripepayment_method_options_zip,
 } from "./paymentMethodOptions.js";
 import {
@@ -422,33 +423,23 @@ export const Stripepayment_intent_next_action_pix_display_qr_code =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
       Schema.Struct({
-        data: Schema.optionalKey(
-          Schema.String.annotate({
-            description:
-              "The raw data string used to generate QR code, it should be used together with QR code library.",
-          }).check(Schema.isMaxCodePoints(5000)),
-        ),
-        expires_at: Schema.optionalKey(
-          Schema.Number.annotate({
-            description: "The date (unix timestamp) when the PIX expires.",
-          }).check(Schema.isInt()),
-        ),
-        hosted_instructions_url: Schema.optionalKey(
-          Schema.String.annotate({
-            description:
-              "The URL to the hosted pix instructions page, which allows customers to view the pix QR code.",
-          }).check(Schema.isMaxCodePoints(5000)),
-        ),
-        image_url_png: Schema.optionalKey(
-          Schema.String.annotate({
-            description: "The image_url_png string used to render png QR code",
-          }).check(Schema.isMaxCodePoints(5000)),
-        ),
-        image_url_svg: Schema.optionalKey(
-          Schema.String.annotate({
-            description: "The image_url_svg string used to render svg QR code",
-          }).check(Schema.isMaxCodePoints(5000)),
-        ),
+        data: Schema.String.annotate({
+          description:
+            "The raw data string used to generate QR code, it should be used together with QR code library.",
+        }).check(Schema.isMaxCodePoints(5000)),
+        expires_at: Schema.Number.annotate({
+          description: "The date (unix timestamp) when the PIX expires.",
+        }).check(Schema.isInt()),
+        hosted_instructions_url: Schema.String.annotate({
+          description:
+            "The URL to the hosted pix instructions page, which allows customers to view the pix QR code.",
+        }).check(Schema.isMaxCodePoints(5000)),
+        image_url_png: Schema.String.annotate({
+          description: "The image_url_png string used to render png QR code",
+        }).check(Schema.isMaxCodePoints(5000)),
+        image_url_svg: Schema.String.annotate({
+          description: "The image_url_svg string used to render svg QR code",
+        }).check(Schema.isMaxCodePoints(5000)),
       }),
       [
         Schema.Record(
@@ -542,7 +533,7 @@ export const Stripepayment_intent_next_action_verify_with_microdeposits =
       Schema.Struct({
         arrival_date: Schema.Number.annotate({
           description:
-            "The timestamp when the microdeposits are expected to land.",
+            "The timestamp when the microdeposits are expected to land. Null for instant microdeposits.",
           format: "unix-time",
         }).check(Schema.isInt()),
         hosted_verification_url: Schema.String.annotate({
@@ -1815,7 +1806,7 @@ export const Stripepayment_intent_amount_details_line_item: Schema.Codec<Stripep
       ).annotate({
         identifier: "Stripepayment_intent_amount_details_line_item",
         title: "PaymentIntent LineItem",
-        description: "",
+        description: "A line item of a given PaymentIntent.",
       }),
   );
 export type Stripepayment_intent_amount_details_line_item = {
@@ -1996,7 +1987,7 @@ export const Stripepayment_intent_payment_method_options_card: Schema.Codec<Stri
                 Schema.Literal("visa"),
               ]).annotate({
                 description:
-                  "Selected network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can be only set confirm-time.",
+                  "Requested network to process this payment intent on. Depends on the available networks of the card attached to the payment intent. Can only be set at confirm-time. Adhered on a best-effort basis and doesn\u2019t guarantee that the payment will process on the requested network.",
               }),
               Schema.Null,
             ]),
@@ -2696,6 +2687,12 @@ export const Stripepayment_intent_payment_method_options: Schema.Codec<Stripepay
               Stripepayment_intent_type_specific_payment_method_options_client,
             ]),
           ),
+          wero: Schema.optionalKey(
+            Schema.Union([
+              Stripepayment_method_options_wero,
+              Stripepayment_intent_type_specific_payment_method_options_client,
+            ]),
+          ),
           zip: Schema.optionalKey(
             Schema.Union([
               Stripepayment_method_options_zip,
@@ -2886,6 +2883,9 @@ export type Stripepayment_intent_payment_method_options = {
     | Stripepayment_intent_type_specific_payment_method_options_client;
   readonly wechat_pay?:
     | Stripepayment_method_options_wechat_pay
+    | Stripepayment_intent_type_specific_payment_method_options_client;
+  readonly wero?:
+    | Stripepayment_method_options_wero
     | Stripepayment_intent_type_specific_payment_method_options_client;
   readonly zip?:
     | Stripepayment_method_options_zip
@@ -3338,6 +3338,7 @@ export const Stripepayment_intent: Schema.Codec<Stripepayment_intent> =
                   Schema.Literal("upi"),
                   Schema.Literal("us_bank_account"),
                   Schema.Literal("wechat_pay"),
+                  Schema.Literal("wero"),
                   Schema.Literal("zip"),
                 ]),
               ).annotate({
@@ -3380,7 +3381,7 @@ export const Stripepayment_intent: Schema.Codec<Stripepayment_intent> =
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           managed_payments: Schema.optionalKey(
             Schema.Union([
@@ -3567,7 +3568,7 @@ export const Stripepayment_intent: Schema.Codec<Stripepayment_intent> =
             Schema.Literal("succeeded"),
           ]).annotate({
             description:
-              "Status of this PaymentIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `requires_capture`, `canceled`, or `succeeded`. Read more about each PaymentIntent [status](https://docs.stripe.com/payments/intents#intent-statuses).",
+              "Status of this PaymentIntent, one of `requires_payment_method`, `requires_confirmation`, `requires_action`, `processing`, `requires_capture`, `canceled`, or `succeeded`. Read more about each PaymentIntent [status](https://docs.stripe.com/payments/paymentintents/lifecycle#lifecycle).",
           }),
           transfer_data: Schema.optionalKey(
             Schema.Union([
@@ -3801,6 +3802,7 @@ export type Stripepayment_intent = {
         | "upi"
         | "us_bank_account"
         | "wechat_pay"
+        | "wero"
         | "zip"
       >
     | typeof Schema.Null.Type;

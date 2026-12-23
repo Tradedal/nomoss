@@ -30,7 +30,7 @@ export type StripeOutboundPaymentPropsSchemaInputResourceInputProperties = {
           } & { readonly [x: string]: Schema.Json };
         } & { readonly [x: string]: Schema.Json };
         readonly preferred_networks?: globalThis.ReadonlyArray<
-          "ach" | "fedwire" | "fps" | "rtp" | "sepa" | "swift"
+          "ach" | "fedwire" | "fps" | "rtp" | "sepa" | "sepa_instant" | "swift"
         >;
       } & { readonly [x: string]: Schema.Json };
     } & { readonly [x: string]: Schema.Json };
@@ -49,7 +49,7 @@ export const StripeOutboundPaymentPropsSchemaInputResourceInputProperties =
           }),
           value: Schema.Number.annotate({
             description:
-              "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+              "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
           }).check(Schema.isInt().annotate({ expected: "an integer" })),
         }),
         [
@@ -121,7 +121,7 @@ export const StripeOutboundPaymentPropsSchemaInputResourceInputProperties =
       statement_descriptor: Schema.optionalKey(
         Schema.String.annotate({
           description:
-            "The description that appears on the receiving end for an OutboundPayment (for example, on a bank statement). Must be between 3 and 22 characters long for most destinations (500 for FinancialAccount destinations), and not contain profanity.",
+            "The description that appears on the receiving end for an OutboundPayment (for example, on a bank statement). Must be between 3 and 22 characters long for most payout methods (500 for FinancialAccount payout methods), and not contain profanity.",
         }),
       ),
       to: Schema.StructWithRest(
@@ -129,7 +129,7 @@ export const StripeOutboundPaymentPropsSchemaInputResourceInputProperties =
           currency: Schema.optionalKey(
             Schema.String.annotate({
               description:
-                "Describes the currency to send to the recipient.\nIf included, this currency must match a currency supported by the destination.\nCan be omitted in the following cases:\n- destination only supports one currency\n- destination supports multiple currencies and one matches `from.currency`\n- destination supports multiple currencies and one matches `amount.currency`\nWhen both `from.currency` and `amount.currency` are supported, Stripe selects `from.currency` to minimize currency conversion.",
+                "Describes the currency to send to the recipient.\nIf included, this currency must match a currency supported by the payout method.\nCan be omitted in the following cases:\n- payout method only supports one currency\n- payout method supports multiple currencies and one matches `from.currency`\n- payout method supports multiple currencies and one matches `amount.currency`\nWhen both `from.currency` and `amount.currency` are supported, Stripe selects `from.currency` to minimize currency conversion.",
             }),
           ),
           payout_method: Schema.optionalKey(
@@ -197,6 +197,7 @@ export const StripeOutboundPaymentPropsSchemaInputResourceInputProperties =
                             "fps",
                             "rtp",
                             "sepa",
+                            "sepa_instant",
                             "swift",
                           ]),
                         ).annotate({

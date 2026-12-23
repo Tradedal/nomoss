@@ -291,9 +291,13 @@ export type StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_46 =
 
 export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives =
   Schema.Union([
-    Schema.Number.annotate({ format: "unix-time" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
+    Schema.Number.annotate({ format: "unix-time" })
+      .check(Schema.isInt().annotate({ expected: "an integer" }))
+      .check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     Schema.Literal(""),
   ]);
 export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_1 =
@@ -309,9 +313,13 @@ export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_2 =
   ]);
 export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_3 =
   Schema.Union([
-    Schema.Number.annotate({ format: "unix-time" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
+    Schema.Number.annotate({ format: "unix-time" })
+      .check(Schema.isInt().annotate({ expected: "an integer" }))
+      .check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     Schema.Literal(""),
   ]);
 export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_4 =
@@ -338,9 +346,13 @@ export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_7 =
   Schema.Literals(["", "merchant_rejected", "successful"]);
 export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_8 =
   Schema.Union([
-    Schema.Number.annotate({ format: "unix-time" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
+    Schema.Number.annotate({ format: "unix-time" })
+      .check(Schema.isInt().annotate({ expected: "an integer" }))
+      .check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     Schema.Literal(""),
   ]);
 export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_9 =
@@ -372,9 +384,13 @@ export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_11 =
   ]);
 export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_12 =
   Schema.Union([
-    Schema.Number.annotate({ format: "unix-time" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
+    Schema.Number.annotate({ format: "unix-time" })
+      .check(Schema.isInt().annotate({ expected: "an integer" }))
+      .check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     Schema.Literal(""),
   ]);
 export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_13 =
@@ -390,9 +406,13 @@ export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_14 =
   Schema.Literals(["", "merchant_rejected", "successful"]);
 export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_15 =
   Schema.Union([
-    Schema.Number.annotate({ format: "unix-time" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
+    Schema.Number.annotate({ format: "unix-time" })
+      .check(Schema.isInt().annotate({ expected: "an integer" }))
+      .check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     Schema.Literal(""),
   ]);
 export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_16 =
@@ -406,9 +426,13 @@ export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_16 =
   ]);
 export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_17 =
   Schema.Union([
-    Schema.Number.annotate({ format: "unix-time" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
+    Schema.Number.annotate({ format: "unix-time" })
+      .check(Schema.isInt().annotate({ expected: "an integer" }))
+      .check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     Schema.Literal(""),
   ]);
 export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_18 =
@@ -464,9 +488,13 @@ export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_24 =
   ]);
 export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_25 =
   Schema.Union([
-    Schema.Number.annotate({ format: "unix-time" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
+    Schema.Number.annotate({ format: "unix-time" })
+      .check(Schema.isInt().annotate({ expected: "an integer" }))
+      .check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     Schema.Literal(""),
   ]);
 export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_26 =
@@ -489,9 +517,13 @@ export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_27 =
   ]);
 export const StripeIssuingDisputePropsSchemaInputResourceInputAlternatives_28 =
   Schema.Union([
-    Schema.Number.annotate({ format: "unix-time" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-    ),
+    Schema.Number.annotate({ format: "unix-time" })
+      .check(Schema.isInt().annotate({ expected: "an integer" }))
+      .check(
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     Schema.Literal(""),
   ]);
 export const StripeIssuingDisputePropsSchemaInputResourceInputItems =
@@ -505,7 +537,14 @@ export const StripeIssuingDisputePropsSchemaInputResourceInputItems =
     description: "Specifies which fields in the response should be expanded.",
   });
 export const StripeIssuingDisputePropsSchemaInputResourceInputProperties =
-  Schema.Record(Schema.String, Schema.String).annotate({
+  Schema.Record(
+    Schema.String,
+    Schema.String.check(
+      Schema.isMaxCodePoints(500).annotate({
+        expected: "a string with at most 500 code points",
+      }),
+    ),
+  ).annotate({
     description:
       "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
   });

@@ -1,17 +1,4 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
-import type { StripeTerminalReaderPropsEntity } from "../resourceInputs/StripeTerminalReaderPropsEntitySchema.js";
-import type { StripeTerminalReaderProps } from "../resourceInputs/StripeTerminalReaderPropsSchema.js";
-import {
-  type StripeTerminalReaderOutputs,
-  StripeTerminalReaderOutputsSchema,
-} from "../resourceOutputs.js";
 import type {
   GetTerminalReadersReaderInput,
   GetTerminalReadersReaderOutput,
@@ -25,6 +12,19 @@ import {
   PostTerminalReadersReaderOperation,
   type PostTerminalReadersReaderOutput,
 } from "@nomoss/stripe-sdk/terminalReaders";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { StripeTerminalReaderPropsEntity } from "../resourceInputs/StripeTerminalReaderPropsEntitySchema.js";
+import type { StripeTerminalReaderProps } from "../resourceInputs/StripeTerminalReaderPropsSchema.js";
+import {
+  type StripeTerminalReaderOutputs,
+  StripeTerminalReaderOutputsSchema,
+} from "../resourceOutputs.js";
 
 /**
  * The projectStripeTerminalReaderOutputs function selects values to save

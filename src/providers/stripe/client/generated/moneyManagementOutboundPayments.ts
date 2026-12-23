@@ -33,6 +33,7 @@ import {
   Stripev2_error_from_balance_unsupported_currency,
   Stripev2_error_from_financial_account_not_found,
   Stripev2_error_fx_quote_expired,
+  Stripev2_error_hitl_confirmation_required,
   Stripev2_error_idempotency_conflict,
   Stripev2_error_idempotency_error,
   Stripev2_error_incompatible_delivery_options,
@@ -51,6 +52,7 @@ import {
   Stripev2_error_outbound_flow_unsupported_country,
   Stripev2_error_outbound_flow_unsupported_currency,
   Stripev2_error_outbound_payment_already_canceled,
+  Stripev2_error_outbound_payment_amount_limit_exceeded,
   Stripev2_error_outbound_payment_cannot_be_processed,
   Stripev2_error_outbound_payment_check_recipient_name_too_long,
   Stripev2_error_outbound_payment_ineligible_recipient_address,
@@ -91,6 +93,7 @@ import {
   Stripev2_error_storer_capability_not_active,
   Stripev2_error_submission_not_supported,
   Stripev2_error_to_recipient_not_found,
+  Stripev2_error_transaction_limit_exceeded,
   Stripev2_error_unsupported_currency,
   Stripev2_error_unsupported_operation_with_managed_financial_account,
   Stripev2_error_unsupported_parameter_delivery_options,
@@ -169,7 +172,7 @@ export const PostV2MoneyManagementOutboundPaymentsInput =
           }),
           value: Schema.Number.annotate({
             description:
-              "A non-negative integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
+              "An integer amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).",
           }).check(Schema.isInt()),
         }),
         [
@@ -244,7 +247,7 @@ export const PostV2MoneyManagementOutboundPaymentsInput =
       statement_descriptor: Schema.optionalKey(
         Schema.String.annotate({
           description:
-            "The description that appears on the receiving end for an OutboundPayment (for example, on a bank statement). Must be between 3 and 22 characters long for most destinations (500 for FinancialAccount destinations), and not contain profanity.",
+            "The description that appears on the receiving end for an OutboundPayment (for example, on a bank statement). Must be between 3 and 22 characters long for most payout methods (500 for FinancialAccount payout methods), and not contain profanity.",
         }),
       ),
       to: Schema.StructWithRest(
@@ -252,7 +255,7 @@ export const PostV2MoneyManagementOutboundPaymentsInput =
           currency: Schema.optionalKey(
             Schema.String.annotate({
               description:
-                "Describes the currency to send to the recipient.\nIf included, this currency must match a currency supported by the destination.\nCan be omitted in the following cases:\n- destination only supports one currency\n- destination supports multiple currencies and one matches `from.currency`\n- destination supports multiple currencies and one matches `amount.currency`\nWhen both `from.currency` and `amount.currency` are supported, Stripe selects `from.currency` to minimize currency conversion.",
+                "Describes the currency to send to the recipient.\nIf included, this currency must match a currency supported by the payout method.\nCan be omitted in the following cases:\n- payout method only supports one currency\n- payout method supports multiple currencies and one matches `from.currency`\n- payout method supports multiple currencies and one matches `amount.currency`\nWhen both `from.currency` and `amount.currency` are supported, Stripe selects `from.currency` to minimize currency conversion.",
             }),
           ),
           payout_method: Schema.optionalKey(
@@ -320,6 +323,7 @@ export const PostV2MoneyManagementOutboundPaymentsInput =
                             Schema.Literal("fps"),
                             Schema.Literal("rtp"),
                             Schema.Literal("sepa"),
+                            Schema.Literal("sepa_instant"),
                             Schema.Literal("swift"),
                           ]),
                         ).annotate({
@@ -478,6 +482,7 @@ export const PostV2MoneyManagementOutboundPaymentsError =
         Stripev2_error_from_balance_unsupported_currency,
         Stripev2_error_from_financial_account_not_found,
         Stripev2_error_fx_quote_expired,
+        Stripev2_error_hitl_confirmation_required,
         Stripev2_error_idempotency_conflict,
         Stripev2_error_idempotency_error,
         Stripev2_error_incompatible_delivery_options,
@@ -492,6 +497,7 @@ export const PostV2MoneyManagementOutboundPaymentsError =
         Stripev2_error_outbound_flow_from_closed_financial_account_unsupported,
         Stripev2_error_outbound_flow_unsupported_country,
         Stripev2_error_outbound_flow_unsupported_currency,
+        Stripev2_error_outbound_payment_amount_limit_exceeded,
         Stripev2_error_outbound_payment_cannot_be_processed,
         Stripev2_error_outbound_payment_check_recipient_name_too_long,
         Stripev2_error_outbound_payment_ineligible_recipient_address,
@@ -531,6 +537,7 @@ export const PostV2MoneyManagementOutboundPaymentsError =
         Stripev2_error_storer_capability_not_active,
         Stripev2_error_submission_not_supported,
         Stripev2_error_to_recipient_not_found,
+        Stripev2_error_transaction_limit_exceeded,
         Stripev2_error_unsupported_currency,
         Stripev2_error_unsupported_operation_with_managed_financial_account,
         Stripev2_error_unsupported_parameter_delivery_options,

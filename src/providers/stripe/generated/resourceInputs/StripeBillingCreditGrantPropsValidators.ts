@@ -33,7 +33,15 @@ export const StripeBillingCreditGrantPropsSchemaInputResourceInputProperties =
         Schema.StructWithRest(
           Schema.Struct({
             currency: Schema.String.annotate({ format: "currency" }),
-            value: Schema.Int,
+            value: Schema.Int.check(
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+            ).check(
+              Schema.isLessThanOrEqualTo(999999999999).annotate({
+                expected: "a value less than or equal to 999999999999",
+              }),
+            ),
           }),
           [
             Schema.Record(
@@ -116,7 +124,14 @@ export const StripeBillingCreditGrantPropsSchemaInputResourceInputItems =
     description: "Specifies which fields in the response should be expanded.",
   });
 export const StripeBillingCreditGrantPropsSchemaInputResourceInputProperties_2 =
-  Schema.Record(Schema.String, Schema.String).annotate({
+  Schema.Record(
+    Schema.String,
+    Schema.String.check(
+      Schema.isMaxCodePoints(500).annotate({
+        expected: "a string with at most 500 code points",
+      }),
+    ),
+  ).annotate({
     description:
       "Set of key-value pairs that you can attach to an object. You can use this to store additional information about the object (for example, cost basis) in a structured format.",
   });

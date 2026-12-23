@@ -2,8 +2,8 @@
   "serviceName": "CodeConnections",
   "smithy": {
     "specification": "refs/aws-api-models/models/codeconnections/service/2023-12-01/codeconnections-2023-12-01.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "0c83ac4120362169395bb4d893a56c010bba49ceecd849782b93a4b1963615ca",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "cb62b78f190011cb202dca0ce621e15f206acb4ea21ac49c11ae5553e9e430a1",
     "serviceId": "com.amazonaws.codeconnections#CodeConnections_20231201"
   }
 }

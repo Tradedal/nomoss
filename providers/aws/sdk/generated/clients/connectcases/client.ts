@@ -3,88 +3,95 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  BatchGetCaseRuleRequest as Schemas_BatchGetCaseRuleRequest,
-  BatchGetCaseRuleResponseContent as Schemas_BatchGetCaseRuleResponseContent,
-  BatchGetFieldRequest as Schemas_BatchGetFieldRequest,
-  BatchGetFieldResponseContent as Schemas_BatchGetFieldResponseContent,
-  BatchPutFieldOptionsRequest as Schemas_BatchPutFieldOptionsRequest,
-  BatchPutFieldOptionsResponseContent as Schemas_BatchPutFieldOptionsResponseContent,
-  ConflictException as Schemas_ConflictException,
-  CreateCaseRequest as Schemas_CreateCaseRequest,
-  CreateCaseResponseContent as Schemas_CreateCaseResponseContent,
-  CreateCaseRuleRequest as Schemas_CreateCaseRuleRequest,
-  CreateCaseRuleResponseContent as Schemas_CreateCaseRuleResponseContent,
-  CreateDomainRequest as Schemas_CreateDomainRequest,
-  CreateDomainResponseContent as Schemas_CreateDomainResponseContent,
-  CreateFieldRequest as Schemas_CreateFieldRequest,
-  CreateFieldResponseContent as Schemas_CreateFieldResponseContent,
-  CreateLayoutRequest as Schemas_CreateLayoutRequest,
-  CreateLayoutResponseContent as Schemas_CreateLayoutResponseContent,
-  CreateRelatedItemRequest as Schemas_CreateRelatedItemRequest,
-  CreateRelatedItemResponseContent as Schemas_CreateRelatedItemResponseContent,
-  CreateTemplateRequest as Schemas_CreateTemplateRequest,
-  CreateTemplateResponseContent as Schemas_CreateTemplateResponseContent,
-  DeleteCaseRequest as Schemas_DeleteCaseRequest,
-  DeleteCaseRuleRequest as Schemas_DeleteCaseRuleRequest,
-  DeleteDomainRequest as Schemas_DeleteDomainRequest,
-  DeleteFieldRequest as Schemas_DeleteFieldRequest,
-  DeleteLayoutRequest as Schemas_DeleteLayoutRequest,
-  DeleteRelatedItemRequest as Schemas_DeleteRelatedItemRequest,
-  DeleteTemplateRequest as Schemas_DeleteTemplateRequest,
-  GetCaseAuditEventsRequest as Schemas_GetCaseAuditEventsRequest,
-  GetCaseAuditEventsResponseContent as Schemas_GetCaseAuditEventsResponseContent,
-  GetCaseEventConfigurationRequest as Schemas_GetCaseEventConfigurationRequest,
-  GetCaseEventConfigurationResponseContent as Schemas_GetCaseEventConfigurationResponseContent,
-  GetCaseRequest as Schemas_GetCaseRequest,
-  GetCaseResponseContent as Schemas_GetCaseResponseContent,
-  GetDomainRequest as Schemas_GetDomainRequest,
-  GetDomainResponseContent as Schemas_GetDomainResponseContent,
-  GetLayoutRequest as Schemas_GetLayoutRequest,
-  GetLayoutResponseContent as Schemas_GetLayoutResponseContent,
-  GetTemplateRequest as Schemas_GetTemplateRequest,
-  GetTemplateResponseContent as Schemas_GetTemplateResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListCaseRulesRequest as Schemas_ListCaseRulesRequest,
-  ListCaseRulesResponseContent as Schemas_ListCaseRulesResponseContent,
-  ListCasesForContactRequest as Schemas_ListCasesForContactRequest,
-  ListCasesForContactResponseContent as Schemas_ListCasesForContactResponseContent,
-  ListDomainsRequest as Schemas_ListDomainsRequest,
-  ListDomainsResponseContent as Schemas_ListDomainsResponseContent,
-  ListFieldOptionsRequest as Schemas_ListFieldOptionsRequest,
-  ListFieldOptionsResponseContent as Schemas_ListFieldOptionsResponseContent,
-  ListFieldsRequest as Schemas_ListFieldsRequest,
-  ListFieldsResponseContent as Schemas_ListFieldsResponseContent,
-  ListLayoutsRequest as Schemas_ListLayoutsRequest,
-  ListLayoutsResponseContent as Schemas_ListLayoutsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ListTemplatesRequest as Schemas_ListTemplatesRequest,
-  ListTemplatesResponseContent as Schemas_ListTemplatesResponseContent,
-  PutCaseEventConfigurationRequest as Schemas_PutCaseEventConfigurationRequest,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  SearchAllRelatedItemsRequest as Schemas_SearchAllRelatedItemsRequest,
-  SearchAllRelatedItemsResponseContent as Schemas_SearchAllRelatedItemsResponseContent,
-  SearchCasesRequest as Schemas_SearchCasesRequest,
-  SearchCasesResponseContent as Schemas_SearchCasesResponseContent,
-  SearchRelatedItemsRequest as Schemas_SearchRelatedItemsRequest,
-  SearchRelatedItemsResponseContent as Schemas_SearchRelatedItemsResponseContent,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateCaseRequest as Schemas_UpdateCaseRequest,
-  UpdateCaseRuleRequest as Schemas_UpdateCaseRuleRequest,
-  UpdateFieldRequest as Schemas_UpdateFieldRequest,
-  UpdateLayoutRequest as Schemas_UpdateLayoutRequest,
-  UpdateRelatedItemRequest as Schemas_UpdateRelatedItemRequest,
-  UpdateRelatedItemResponseContent as Schemas_UpdateRelatedItemResponseContent,
-  UpdateTemplateRequest as Schemas_UpdateTemplateRequest,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  BatchCreateRelatedItemRequest,
+  BatchCreateRelatedItemResponseContent,
+  BatchGetCaseRuleRequest,
+  BatchGetCaseRuleResponseContent,
+  BatchGetFieldRequest,
+  BatchGetFieldResponseContent,
+  BatchPutFieldOptionsRequest,
+  BatchPutFieldOptionsResponseContent,
+  BatchUpdateCaseRequest,
+  BatchUpdateCaseResponseContent,
+  ConflictException,
+  CreateCaseRequest,
+  CreateCaseResponseContent,
+  CreateCaseRuleRequest,
+  CreateCaseRuleResponseContent,
+  CreateDomainRequest,
+  CreateDomainResponseContent,
+  CreateFieldRequest,
+  CreateFieldResponseContent,
+  CreateLayoutRequest,
+  CreateLayoutResponseContent,
+  CreateRelatedItemRequest,
+  CreateRelatedItemResponseContent,
+  CreateTemplateRequest,
+  CreateTemplateResponseContent,
+  DeleteCaseRequest,
+  DeleteCaseRuleRequest,
+  DeleteDomainRequest,
+  DeleteFieldRequest,
+  DeleteLayoutRequest,
+  DeleteRelatedItemRequest,
+  DeleteTemplateRequest,
+  GetCaseAuditEventsRequest,
+  GetCaseAuditEventsResponseContent,
+  GetCaseEventConfigurationRequest,
+  GetCaseEventConfigurationResponseContent,
+  GetCaseRequest,
+  GetCaseResponseContent,
+  GetDomainRequest,
+  GetDomainResponseContent,
+  GetLayoutRequest,
+  GetLayoutResponseContent,
+  GetMergeCasesStatusRequest,
+  GetMergeCasesStatusResponseContent,
+  GetTemplateRequest,
+  GetTemplateResponseContent,
+  InternalServerException,
+  ListCaseRulesRequest,
+  ListCaseRulesResponseContent,
+  ListCasesForContactRequest,
+  ListCasesForContactResponseContent,
+  ListDomainsRequest,
+  ListDomainsResponseContent,
+  ListFieldOptionsRequest,
+  ListFieldOptionsResponseContent,
+  ListFieldsRequest,
+  ListFieldsResponseContent,
+  ListLayoutsRequest,
+  ListLayoutsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  ListTemplatesRequest,
+  ListTemplatesResponseContent,
+  PutCaseEventConfigurationRequest,
+  ResourceNotFoundException,
+  SearchAllRelatedItemsRequest,
+  SearchAllRelatedItemsResponseContent,
+  SearchCasesRequest,
+  SearchCasesResponseContent,
+  SearchRelatedItemsRequest,
+  SearchRelatedItemsResponseContent,
+  ServiceQuotaExceededException,
+  StartMergeCasesRequest,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateCaseRequest,
+  UpdateCaseRuleRequest,
+  UpdateFieldRequest,
+  UpdateLayoutRequest,
+  UpdateRelatedItemRequest,
+  UpdateRelatedItemResponseContent,
+  UpdateTemplateRequest,
+  ValidationException,
 } from "./schemas.js";
 
 export const connectCasesService: AwsServiceDefinition = {
@@ -217,44 +224,71 @@ export const connectCasesService: AwsServiceDefinition = {
 const connectCasesErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
-};
-
-const connectCasesErrorInternalServerException = {
-  name: "InternalServerException",
-  retryable: {},
-  schema: Schemas_InternalServerException,
-};
-
-const connectCasesErrorResourceNotFoundException = {
-  name: "ResourceNotFoundException",
-  retryable: null,
-  schema: Schemas_ResourceNotFoundException,
-};
-
-const connectCasesErrorThrottlingException = {
-  name: "ThrottlingException",
-  retryable: {},
-  schema: Schemas_ThrottlingException,
-};
-
-const connectCasesErrorValidationException = {
-  name: "ValidationException",
-  retryable: null,
-  schema: Schemas_ValidationException,
-};
-
-const connectCasesErrorServiceQuotaExceededException = {
-  name: "ServiceQuotaExceededException",
-  retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: AccessDeniedException,
 };
 
 const connectCasesErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
+
+const connectCasesErrorInternalServerException = {
+  name: "InternalServerException",
+  retryable: {},
+  schema: InternalServerException,
+};
+
+const connectCasesErrorResourceNotFoundException = {
+  name: "ResourceNotFoundException",
+  retryable: null,
+  schema: ResourceNotFoundException,
+};
+
+const connectCasesErrorServiceQuotaExceededException = {
+  name: "ServiceQuotaExceededException",
+  retryable: null,
+  schema: ServiceQuotaExceededException,
+};
+
+const connectCasesErrorThrottlingException = {
+  name: "ThrottlingException",
+  retryable: {},
+  schema: ThrottlingException,
+};
+
+const connectCasesErrorValidationException = {
+  name: "ValidationException",
+  retryable: null,
+  schema: ValidationException,
+};
+
+const batchCreateRelatedItemOperation = () =>
+  ({
+    name: "BatchCreateRelatedItem",
+    method: "POST",
+    path: "/cases:batchCreateRelatedItem",
+    idempotencyTokens: ["clientToken"],
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: BatchCreateRelatedItemRequest.mapFields(
+        pick(["cases", "performedBy", "clientToken", "domainId", "content"]),
+      ),
+    },
+    input: BatchCreateRelatedItemRequest,
+    output: BatchCreateRelatedItemResponseContent,
+    errors: [
+      connectCasesErrorAccessDeniedException,
+      connectCasesErrorConflictException,
+      connectCasesErrorInternalServerException,
+      connectCasesErrorResourceNotFoundException,
+      connectCasesErrorServiceQuotaExceededException,
+      connectCasesErrorThrottlingException,
+      connectCasesErrorValidationException,
+    ],
+  }) as const;
 
 const batchGetCaseRuleOperation = () =>
   ({
@@ -265,15 +299,11 @@ const batchGetCaseRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_BatchGetCaseRuleRequest.mapFields(
-        FxStruct_pick(["domainId"]),
-      ),
-      payload: Schemas_BatchGetCaseRuleRequest.mapFields(
-        FxStruct_pick(["caseRules"]),
-      ),
+      params: BatchGetCaseRuleRequest.mapFields(pick(["domainId"])),
+      payload: BatchGetCaseRuleRequest.mapFields(pick(["caseRules"])),
     },
-    input: Schemas_BatchGetCaseRuleRequest,
-    output: Schemas_BatchGetCaseRuleResponseContent,
+    input: BatchGetCaseRuleRequest,
+    output: BatchGetCaseRuleResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
@@ -292,15 +322,11 @@ const batchGetFieldOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_BatchGetFieldRequest.mapFields(
-        FxStruct_pick(["domainId"]),
-      ),
-      payload: Schemas_BatchGetFieldRequest.mapFields(
-        FxStruct_pick(["fields"]),
-      ),
+      params: BatchGetFieldRequest.mapFields(pick(["domainId"])),
+      payload: BatchGetFieldRequest.mapFields(pick(["fields"])),
     },
-    input: Schemas_BatchGetFieldRequest,
-    output: Schemas_BatchGetFieldResponseContent,
+    input: BatchGetFieldRequest,
+    output: BatchGetFieldResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
@@ -319,20 +345,53 @@ const batchPutFieldOptionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_BatchPutFieldOptionsRequest.mapFields(
-        FxStruct_pick(["domainId", "fieldId"]),
+      params: BatchPutFieldOptionsRequest.mapFields(
+        pick(["domainId", "fieldId"]),
       ),
-      payload: Schemas_BatchPutFieldOptionsRequest.mapFields(
-        FxStruct_pick(["options"]),
-      ),
+      payload: BatchPutFieldOptionsRequest.mapFields(pick(["options"])),
     },
-    input: Schemas_BatchPutFieldOptionsRequest,
-    output: Schemas_BatchPutFieldOptionsResponseContent,
+    input: BatchPutFieldOptionsRequest,
+    output: BatchPutFieldOptionsResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
       connectCasesErrorResourceNotFoundException,
       connectCasesErrorServiceQuotaExceededException,
+      connectCasesErrorThrottlingException,
+      connectCasesErrorValidationException,
+    ],
+  }) as const;
+
+const batchUpdateCaseOperation = () =>
+  ({
+    name: "BatchUpdateCase",
+    method: "PUT",
+    path: "/cases:batchUpdateCase",
+    idempotencyTokens: ["clientToken"],
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: BatchUpdateCaseRequest.mapFields(
+        pick([
+          "cases",
+          "performedBy",
+          "clientToken",
+          "customerId",
+          "fields",
+          "title",
+          "domainId",
+          "status",
+        ]),
+      ),
+    },
+    input: BatchUpdateCaseRequest,
+    output: BatchUpdateCaseResponseContent,
+    errors: [
+      connectCasesErrorAccessDeniedException,
+      connectCasesErrorConflictException,
+      connectCasesErrorInternalServerException,
+      connectCasesErrorResourceNotFoundException,
       connectCasesErrorThrottlingException,
       connectCasesErrorValidationException,
     ],
@@ -348,19 +407,23 @@ const createCaseOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateCaseRequest.mapFields(FxStruct_pick(["domainId"])),
-      payload: Schemas_CreateCaseRequest.mapFields(
-        FxStruct_pick([
+      params: CreateCaseRequest.mapFields(pick(["domainId"])),
+      payload: CreateCaseRequest.mapFields(
+        pick([
           "performedBy",
+          "templateName",
           "clientToken",
+          "customerId",
           "templateId",
           "fields",
+          "title",
           "tags",
+          "status",
         ]),
       ),
     },
-    input: Schemas_CreateCaseRequest,
-    output: Schemas_CreateCaseResponseContent,
+    input: CreateCaseRequest,
+    output: CreateCaseResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorConflictException,
@@ -380,15 +443,13 @@ const createCaseRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateCaseRuleRequest.mapFields(
-        FxStruct_pick(["domainId"]),
-      ),
-      payload: Schemas_CreateCaseRuleRequest.mapFields(
-        FxStruct_pick(["name", "description", "rule"]),
+      params: CreateCaseRuleRequest.mapFields(pick(["domainId"])),
+      payload: CreateCaseRuleRequest.mapFields(
+        pick(["name", "description", "rule"]),
       ),
     },
-    input: Schemas_CreateCaseRuleRequest,
-    output: Schemas_CreateCaseRuleResponseContent,
+    input: CreateCaseRuleRequest,
+    output: CreateCaseRuleResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorConflictException,
@@ -409,10 +470,10 @@ const createDomainOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateDomainRequest.mapFields(FxStruct_pick(["name"])),
+      payload: CreateDomainRequest.mapFields(pick(["name"])),
     },
-    input: Schemas_CreateDomainRequest,
-    output: Schemas_CreateDomainResponseContent,
+    input: CreateDomainRequest,
+    output: CreateDomainResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorConflictException,
@@ -432,13 +493,13 @@ const createFieldOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateFieldRequest.mapFields(FxStruct_pick(["domainId"])),
-      payload: Schemas_CreateFieldRequest.mapFields(
-        FxStruct_pick(["name", "description", "attributes", "type"]),
+      params: CreateFieldRequest.mapFields(pick(["domainId"])),
+      payload: CreateFieldRequest.mapFields(
+        pick(["name", "description", "attributes", "type"]),
       ),
     },
-    input: Schemas_CreateFieldRequest,
-    output: Schemas_CreateFieldResponseContent,
+    input: CreateFieldRequest,
+    output: CreateFieldResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorConflictException,
@@ -459,15 +520,11 @@ const createLayoutOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateLayoutRequest.mapFields(
-        FxStruct_pick(["domainId"]),
-      ),
-      payload: Schemas_CreateLayoutRequest.mapFields(
-        FxStruct_pick(["name", "content"]),
-      ),
+      params: CreateLayoutRequest.mapFields(pick(["domainId"])),
+      payload: CreateLayoutRequest.mapFields(pick(["name", "content"])),
     },
-    input: Schemas_CreateLayoutRequest,
-    output: Schemas_CreateLayoutResponseContent,
+    input: CreateLayoutRequest,
+    output: CreateLayoutResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorConflictException,
@@ -488,17 +545,17 @@ const createRelatedItemOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateRelatedItemRequest.mapFields(
-        FxStruct_pick(["caseId", "domainId"]),
-      ),
-      payload: Schemas_CreateRelatedItemRequest.mapFields(
-        FxStruct_pick(["performedBy", "type", "content"]),
+      params: CreateRelatedItemRequest.mapFields(pick(["caseId", "domainId"])),
+      query: CreateRelatedItemRequest.mapFields(pick(["identifierType"])),
+      payload: CreateRelatedItemRequest.mapFields(
+        pick(["performedBy", "type", "content"]),
       ),
     },
-    input: Schemas_CreateRelatedItemRequest,
-    output: Schemas_CreateRelatedItemResponseContent,
+    input: CreateRelatedItemRequest,
+    output: CreateRelatedItemResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
+      connectCasesErrorConflictException,
       connectCasesErrorInternalServerException,
       connectCasesErrorResourceNotFoundException,
       connectCasesErrorServiceQuotaExceededException,
@@ -516,11 +573,9 @@ const createTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateTemplateRequest.mapFields(
-        FxStruct_pick(["domainId"]),
-      ),
-      payload: Schemas_CreateTemplateRequest.mapFields(
-        FxStruct_pick([
+      params: CreateTemplateRequest.mapFields(pick(["domainId"])),
+      payload: CreateTemplateRequest.mapFields(
+        pick([
           "tagPropagationConfigurations",
           "layoutConfiguration",
           "requiredFields",
@@ -531,8 +586,8 @@ const createTemplateOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateTemplateRequest,
-    output: Schemas_CreateTemplateResponseContent,
+    input: CreateTemplateRequest,
+    output: CreateTemplateResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorConflictException,
@@ -553,14 +608,14 @@ const deleteCaseOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteCaseRequest.mapFields(
-        FxStruct_pick(["caseId", "domainId"]),
-      ),
+      params: DeleteCaseRequest.mapFields(pick(["caseId", "domainId"])),
+      query: DeleteCaseRequest.mapFields(pick(["identifierType"])),
     },
-    input: Schemas_DeleteCaseRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteCaseRequest,
+    output: Empty(200),
     errors: [
       connectCasesErrorAccessDeniedException,
+      connectCasesErrorConflictException,
       connectCasesErrorInternalServerException,
       connectCasesErrorResourceNotFoundException,
       connectCasesErrorThrottlingException,
@@ -577,12 +632,11 @@ const deleteCaseRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteCaseRuleRequest.mapFields(
-        FxStruct_pick(["caseRuleId", "domainId"]),
-      ),
+      params: DeleteCaseRuleRequest.mapFields(pick(["caseRuleId", "domainId"])),
+      query: DeleteCaseRuleRequest.mapFields(pick(["identifierType"])),
     },
-    input: Schemas_DeleteCaseRuleRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteCaseRuleRequest,
+    output: Empty(200),
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorConflictException,
@@ -601,12 +655,10 @@ const deleteDomainOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteDomainRequest.mapFields(
-        FxStruct_pick(["domainId"]),
-      ),
+      params: DeleteDomainRequest.mapFields(pick(["domainId"])),
     },
-    input: Schemas_DeleteDomainRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteDomainRequest,
+    output: Empty(200),
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorConflictException,
@@ -626,12 +678,11 @@ const deleteFieldOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteFieldRequest.mapFields(
-        FxStruct_pick(["domainId", "fieldId"]),
-      ),
+      params: DeleteFieldRequest.mapFields(pick(["domainId", "fieldId"])),
+      query: DeleteFieldRequest.mapFields(pick(["identifierType"])),
     },
-    input: Schemas_DeleteFieldRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteFieldRequest,
+    output: Empty(200),
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorConflictException,
@@ -652,12 +703,11 @@ const deleteLayoutOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteLayoutRequest.mapFields(
-        FxStruct_pick(["layoutId", "domainId"]),
-      ),
+      params: DeleteLayoutRequest.mapFields(pick(["layoutId", "domainId"])),
+      query: DeleteLayoutRequest.mapFields(pick(["identifierType"])),
     },
-    input: Schemas_DeleteLayoutRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteLayoutRequest,
+    output: Empty(200),
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorConflictException,
@@ -677,14 +727,16 @@ const deleteRelatedItemOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteRelatedItemRequest.mapFields(
-        FxStruct_pick(["relatedItemId", "caseId", "domainId"]),
+      params: DeleteRelatedItemRequest.mapFields(
+        pick(["relatedItemId", "caseId", "domainId"]),
       ),
+      query: DeleteRelatedItemRequest.mapFields(pick(["identifierType"])),
     },
-    input: Schemas_DeleteRelatedItemRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteRelatedItemRequest,
+    output: Empty(200),
     errors: [
       connectCasesErrorAccessDeniedException,
+      connectCasesErrorConflictException,
       connectCasesErrorInternalServerException,
       connectCasesErrorResourceNotFoundException,
       connectCasesErrorThrottlingException,
@@ -701,12 +753,11 @@ const deleteTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteTemplateRequest.mapFields(
-        FxStruct_pick(["templateId", "domainId"]),
-      ),
+      params: DeleteTemplateRequest.mapFields(pick(["templateId", "domainId"])),
+      query: DeleteTemplateRequest.mapFields(pick(["identifierType"])),
     },
-    input: Schemas_DeleteTemplateRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteTemplateRequest,
+    output: Empty(200),
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorConflictException,
@@ -730,15 +781,12 @@ const getCaseOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetCaseRequest.mapFields(
-        FxStruct_pick(["caseId", "domainId"]),
-      ),
-      payload: Schemas_GetCaseRequest.mapFields(
-        FxStruct_pick(["nextToken", "fields"]),
-      ),
+      params: GetCaseRequest.mapFields(pick(["caseId", "domainId"])),
+      query: GetCaseRequest.mapFields(pick(["identifierType"])),
+      payload: GetCaseRequest.mapFields(pick(["nextToken", "fields"])),
     },
-    input: Schemas_GetCaseRequest,
-    output: Schemas_GetCaseResponseContent,
+    input: GetCaseRequest,
+    output: GetCaseResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
@@ -761,15 +809,13 @@ const getCaseAuditEventsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetCaseAuditEventsRequest.mapFields(
-        FxStruct_pick(["caseId", "domainId"]),
-      ),
-      payload: Schemas_GetCaseAuditEventsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      params: GetCaseAuditEventsRequest.mapFields(pick(["caseId", "domainId"])),
+      payload: GetCaseAuditEventsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_GetCaseAuditEventsRequest,
-    output: Schemas_GetCaseAuditEventsResponseContent,
+    input: GetCaseAuditEventsRequest,
+    output: GetCaseAuditEventsResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
@@ -788,12 +834,10 @@ const getCaseEventConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetCaseEventConfigurationRequest.mapFields(
-        FxStruct_pick(["domainId"]),
-      ),
+      params: GetCaseEventConfigurationRequest.mapFields(pick(["domainId"])),
     },
-    input: Schemas_GetCaseEventConfigurationRequest,
-    output: Schemas_GetCaseEventConfigurationResponseContent,
+    input: GetCaseEventConfigurationRequest,
+    output: GetCaseEventConfigurationResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
@@ -812,10 +856,10 @@ const getDomainOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetDomainRequest.mapFields(FxStruct_pick(["domainId"])),
+      params: GetDomainRequest.mapFields(pick(["domainId"])),
     },
-    input: Schemas_GetDomainRequest,
-    output: Schemas_GetDomainResponseContent,
+    input: GetDomainRequest,
+    output: GetDomainResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
@@ -834,12 +878,35 @@ const getLayoutOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetLayoutRequest.mapFields(
-        FxStruct_pick(["layoutId", "domainId"]),
+      params: GetLayoutRequest.mapFields(pick(["layoutId", "domainId"])),
+      query: GetLayoutRequest.mapFields(pick(["identifierType"])),
+    },
+    input: GetLayoutRequest,
+    output: GetLayoutResponseContent,
+    errors: [
+      connectCasesErrorAccessDeniedException,
+      connectCasesErrorInternalServerException,
+      connectCasesErrorResourceNotFoundException,
+      connectCasesErrorThrottlingException,
+      connectCasesErrorValidationException,
+    ],
+  }) as const;
+
+const getMergeCasesStatusOperation = () =>
+  ({
+    name: "GetMergeCasesStatus",
+    method: "POST",
+    path: "/domains/:domainId/cases/:caseId/merge-status",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetMergeCasesStatusRequest.mapFields(
+        pick(["caseId", "domainId"]),
       ),
     },
-    input: Schemas_GetLayoutRequest,
-    output: Schemas_GetLayoutResponseContent,
+    input: GetMergeCasesStatusRequest,
+    output: GetMergeCasesStatusResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
@@ -858,12 +925,11 @@ const getTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetTemplateRequest.mapFields(
-        FxStruct_pick(["templateId", "domainId"]),
-      ),
+      params: GetTemplateRequest.mapFields(pick(["templateId", "domainId"])),
+      query: GetTemplateRequest.mapFields(pick(["identifierType"])),
     },
-    input: Schemas_GetTemplateRequest,
-    output: Schemas_GetTemplateResponseContent,
+    input: GetTemplateRequest,
+    output: GetTemplateResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
@@ -886,15 +952,11 @@ const listCaseRulesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListCaseRulesRequest.mapFields(
-        FxStruct_pick(["domainId"]),
-      ),
-      query: Schemas_ListCaseRulesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
-      ),
+      params: ListCaseRulesRequest.mapFields(pick(["domainId"])),
+      query: ListCaseRulesRequest.mapFields(pick(["maxResults", "nextToken"])),
     },
-    input: Schemas_ListCaseRulesRequest,
-    output: Schemas_ListCaseRulesResponseContent,
+    input: ListCaseRulesRequest,
+    output: ListCaseRulesResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
@@ -917,15 +979,13 @@ const listCasesForContactOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListCasesForContactRequest.mapFields(
-        FxStruct_pick(["domainId"]),
-      ),
-      payload: Schemas_ListCasesForContactRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "contactArn"]),
+      params: ListCasesForContactRequest.mapFields(pick(["domainId"])),
+      payload: ListCasesForContactRequest.mapFields(
+        pick(["maxResults", "nextToken", "contactArn"]),
       ),
     },
-    input: Schemas_ListCasesForContactRequest,
-    output: Schemas_ListCasesForContactResponseContent,
+    input: ListCasesForContactRequest,
+    output: ListCasesForContactResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
@@ -948,12 +1008,10 @@ const listDomainsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListDomainsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
-      ),
+      query: ListDomainsRequest.mapFields(pick(["maxResults", "nextToken"])),
     },
-    input: Schemas_ListDomainsRequest,
-    output: Schemas_ListDomainsResponseContent,
+    input: ListDomainsRequest,
+    output: ListDomainsResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
@@ -975,15 +1033,13 @@ const listFieldOptionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListFieldOptionsRequest.mapFields(
-        FxStruct_pick(["domainId", "fieldId"]),
-      ),
-      query: Schemas_ListFieldOptionsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "values"]),
+      params: ListFieldOptionsRequest.mapFields(pick(["domainId", "fieldId"])),
+      query: ListFieldOptionsRequest.mapFields(
+        pick(["maxResults", "nextToken", "values"]),
       ),
     },
-    input: Schemas_ListFieldOptionsRequest,
-    output: Schemas_ListFieldOptionsResponseContent,
+    input: ListFieldOptionsRequest,
+    output: ListFieldOptionsResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
@@ -1006,13 +1062,11 @@ const listFieldsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListFieldsRequest.mapFields(FxStruct_pick(["domainId"])),
-      query: Schemas_ListFieldsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
-      ),
+      params: ListFieldsRequest.mapFields(pick(["domainId"])),
+      query: ListFieldsRequest.mapFields(pick(["maxResults", "nextToken"])),
     },
-    input: Schemas_ListFieldsRequest,
-    output: Schemas_ListFieldsResponseContent,
+    input: ListFieldsRequest,
+    output: ListFieldsResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
@@ -1035,13 +1089,11 @@ const listLayoutsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListLayoutsRequest.mapFields(FxStruct_pick(["domainId"])),
-      query: Schemas_ListLayoutsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
-      ),
+      params: ListLayoutsRequest.mapFields(pick(["domainId"])),
+      query: ListLayoutsRequest.mapFields(pick(["maxResults", "nextToken"])),
     },
-    input: Schemas_ListLayoutsRequest,
-    output: Schemas_ListLayoutsResponseContent,
+    input: ListLayoutsRequest,
+    output: ListLayoutsResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
@@ -1060,12 +1112,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["arn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["arn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
@@ -1088,15 +1138,13 @@ const listTemplatesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTemplatesRequest.mapFields(
-        FxStruct_pick(["domainId"]),
-      ),
-      query: Schemas_ListTemplatesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "status"]),
+      params: ListTemplatesRequest.mapFields(pick(["domainId"])),
+      query: ListTemplatesRequest.mapFields(
+        pick(["maxResults", "nextToken", "status"]),
       ),
     },
-    input: Schemas_ListTemplatesRequest,
-    output: Schemas_ListTemplatesResponseContent,
+    input: ListTemplatesRequest,
+    output: ListTemplatesResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
@@ -1115,15 +1163,13 @@ const putCaseEventConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutCaseEventConfigurationRequest.mapFields(
-        FxStruct_pick(["domainId"]),
-      ),
-      payload: Schemas_PutCaseEventConfigurationRequest.mapFields(
-        FxStruct_pick(["eventBridge"]),
+      params: PutCaseEventConfigurationRequest.mapFields(pick(["domainId"])),
+      payload: PutCaseEventConfigurationRequest.mapFields(
+        pick(["eventBridge"]),
       ),
     },
-    input: Schemas_PutCaseEventConfigurationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: PutCaseEventConfigurationRequest,
+    output: Empty(200),
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorConflictException,
@@ -1147,15 +1193,13 @@ const searchAllRelatedItemsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_SearchAllRelatedItemsRequest.mapFields(
-        FxStruct_pick(["domainId"]),
-      ),
-      payload: Schemas_SearchAllRelatedItemsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "filters", "sorts"]),
+      params: SearchAllRelatedItemsRequest.mapFields(pick(["domainId"])),
+      payload: SearchAllRelatedItemsRequest.mapFields(
+        pick(["maxResults", "nextToken", "filters", "sorts"]),
       ),
     },
-    input: Schemas_SearchAllRelatedItemsRequest,
-    output: Schemas_SearchAllRelatedItemsResponseContent,
+    input: SearchAllRelatedItemsRequest,
+    output: SearchAllRelatedItemsResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
@@ -1178,9 +1222,9 @@ const searchCasesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_SearchCasesRequest.mapFields(FxStruct_pick(["domainId"])),
-      payload: Schemas_SearchCasesRequest.mapFields(
-        FxStruct_pick([
+      params: SearchCasesRequest.mapFields(pick(["domainId"])),
+      payload: SearchCasesRequest.mapFields(
+        pick([
           "filter",
           "searchTerm",
           "maxResults",
@@ -1190,8 +1234,8 @@ const searchCasesOperation = () =>
         ]),
       ),
     },
-    input: Schemas_SearchCasesRequest,
-    output: Schemas_SearchCasesResponseContent,
+    input: SearchCasesRequest,
+    output: SearchCasesResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
@@ -1214,19 +1258,50 @@ const searchRelatedItemsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_SearchRelatedItemsRequest.mapFields(
-        FxStruct_pick(["caseId", "domainId"]),
-      ),
-      payload: Schemas_SearchRelatedItemsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "filters"]),
+      params: SearchRelatedItemsRequest.mapFields(pick(["caseId", "domainId"])),
+      query: SearchRelatedItemsRequest.mapFields(pick(["identifierType"])),
+      payload: SearchRelatedItemsRequest.mapFields(
+        pick(["maxResults", "nextToken", "filters"]),
       ),
     },
-    input: Schemas_SearchRelatedItemsRequest,
-    output: Schemas_SearchRelatedItemsResponseContent,
+    input: SearchRelatedItemsRequest,
+    output: SearchRelatedItemsResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
       connectCasesErrorResourceNotFoundException,
+      connectCasesErrorThrottlingException,
+      connectCasesErrorValidationException,
+    ],
+  }) as const;
+
+const startMergeCasesOperation = () =>
+  ({
+    name: "StartMergeCases",
+    method: "POST",
+    path: "/domains/:domainId/cases/:caseId/merge",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: StartMergeCasesRequest.mapFields(pick(["caseId", "domainId"])),
+      payload: StartMergeCasesRequest.mapFields(
+        pick([
+          "performedBy",
+          "secondaryCaseIds",
+          "fieldsConfiguration",
+          "relatedItemsConfiguration",
+        ]),
+      ),
+    },
+    input: StartMergeCasesRequest,
+    output: Empty(200),
+    errors: [
+      connectCasesErrorAccessDeniedException,
+      connectCasesErrorConflictException,
+      connectCasesErrorInternalServerException,
+      connectCasesErrorResourceNotFoundException,
+      connectCasesErrorServiceQuotaExceededException,
       connectCasesErrorThrottlingException,
       connectCasesErrorValidationException,
     ],
@@ -1241,11 +1316,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["arn"])),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["arn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
@@ -1264,11 +1339,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["arn"])),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["arn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorInternalServerException,
@@ -1287,17 +1362,17 @@ const updateCaseOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateCaseRequest.mapFields(
-        FxStruct_pick(["caseId", "domainId"]),
-      ),
-      payload: Schemas_UpdateCaseRequest.mapFields(
-        FxStruct_pick(["performedBy", "fields"]),
+      params: UpdateCaseRequest.mapFields(pick(["caseId", "domainId"])),
+      query: UpdateCaseRequest.mapFields(pick(["identifierType"])),
+      payload: UpdateCaseRequest.mapFields(
+        pick(["performedBy", "customerId", "fields", "title", "status"]),
       ),
     },
-    input: Schemas_UpdateCaseRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateCaseRequest,
+    output: Empty(200),
     errors: [
       connectCasesErrorAccessDeniedException,
+      connectCasesErrorConflictException,
       connectCasesErrorInternalServerException,
       connectCasesErrorResourceNotFoundException,
       connectCasesErrorThrottlingException,
@@ -1314,15 +1389,14 @@ const updateCaseRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateCaseRuleRequest.mapFields(
-        FxStruct_pick(["caseRuleId", "domainId"]),
-      ),
-      payload: Schemas_UpdateCaseRuleRequest.mapFields(
-        FxStruct_pick(["name", "description", "rule"]),
+      params: UpdateCaseRuleRequest.mapFields(pick(["caseRuleId", "domainId"])),
+      query: UpdateCaseRuleRequest.mapFields(pick(["identifierType"])),
+      payload: UpdateCaseRuleRequest.mapFields(
+        pick(["name", "description", "rule"]),
       ),
     },
-    input: Schemas_UpdateCaseRuleRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateCaseRuleRequest,
+    output: Empty(200),
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorConflictException,
@@ -1343,15 +1417,14 @@ const updateFieldOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateFieldRequest.mapFields(
-        FxStruct_pick(["domainId", "fieldId"]),
-      ),
-      payload: Schemas_UpdateFieldRequest.mapFields(
-        FxStruct_pick(["name", "description", "attributes"]),
+      params: UpdateFieldRequest.mapFields(pick(["domainId", "fieldId"])),
+      query: UpdateFieldRequest.mapFields(pick(["identifierType"])),
+      payload: UpdateFieldRequest.mapFields(
+        pick(["name", "description", "attributes"]),
       ),
     },
-    input: Schemas_UpdateFieldRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateFieldRequest,
+    output: Empty(200),
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorConflictException,
@@ -1371,15 +1444,12 @@ const updateLayoutOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateLayoutRequest.mapFields(
-        FxStruct_pick(["layoutId", "domainId"]),
-      ),
-      payload: Schemas_UpdateLayoutRequest.mapFields(
-        FxStruct_pick(["name", "content"]),
-      ),
+      params: UpdateLayoutRequest.mapFields(pick(["layoutId", "domainId"])),
+      query: UpdateLayoutRequest.mapFields(pick(["identifierType"])),
+      payload: UpdateLayoutRequest.mapFields(pick(["name", "content"])),
     },
-    input: Schemas_UpdateLayoutRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateLayoutRequest,
+    output: Empty(200),
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorConflictException,
@@ -1400,17 +1470,19 @@ const updateRelatedItemOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateRelatedItemRequest.mapFields(
-        FxStruct_pick(["relatedItemId", "caseId", "domainId"]),
+      params: UpdateRelatedItemRequest.mapFields(
+        pick(["relatedItemId", "caseId", "domainId"]),
       ),
-      payload: Schemas_UpdateRelatedItemRequest.mapFields(
-        FxStruct_pick(["performedBy", "content"]),
+      query: UpdateRelatedItemRequest.mapFields(pick(["identifierType"])),
+      payload: UpdateRelatedItemRequest.mapFields(
+        pick(["performedBy", "content"]),
       ),
     },
-    input: Schemas_UpdateRelatedItemRequest,
-    output: Schemas_UpdateRelatedItemResponseContent,
+    input: UpdateRelatedItemRequest,
+    output: UpdateRelatedItemResponseContent,
     errors: [
       connectCasesErrorAccessDeniedException,
+      connectCasesErrorConflictException,
       connectCasesErrorInternalServerException,
       connectCasesErrorResourceNotFoundException,
       connectCasesErrorServiceQuotaExceededException,
@@ -1428,11 +1500,10 @@ const updateTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateTemplateRequest.mapFields(
-        FxStruct_pick(["templateId", "domainId"]),
-      ),
-      payload: Schemas_UpdateTemplateRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateTemplateRequest.mapFields(pick(["templateId", "domainId"])),
+      query: UpdateTemplateRequest.mapFields(pick(["identifierType"])),
+      payload: UpdateTemplateRequest.mapFields(
+        pick([
           "tagPropagationConfigurations",
           "layoutConfiguration",
           "requiredFields",
@@ -1443,8 +1514,8 @@ const updateTemplateOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateTemplateRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateTemplateRequest,
+    output: Empty(200),
     errors: [
       connectCasesErrorAccessDeniedException,
       connectCasesErrorConflictException,
@@ -1456,123 +1527,135 @@ const updateTemplateOperation = () =>
     ],
   }) as const;
 
-/** Gets a batch of case rules. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template. */
+/** Creates a comment and associates it with multiple cases in a single request. All cases must belong to the same domain. This operation supports only the Comment related item type. */
+export const makeBatchCreateRelatedItem = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(connectCasesService)(batchCreateRelatedItemOperation()),
+  );
+
+/** Gets a batch of case rules. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template. */
 export const makeBatchGetCaseRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(batchGetCaseRuleOperation()),
   );
 
 /** Returns the description for the list of fields in the request parameters. */
 export const makeBatchGetField = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(batchGetFieldOperation()),
   );
 
 /** Creates and updates a set of field options for a single select field in a Cases domain. */
 export const makeBatchPutFieldOptions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(batchPutFieldOptionsOperation()),
   );
 
-/** If you provide a value for PerformedBy.UserArn you must also have connect:DescribeUser permission on the User ARN resource that you provide */
+/** Updates fields on multiple cases in a single request. All cases must belong to the same domain. Set the title, status, and customer ID through the top-level title, status, and customerId parameters, and set other fields through the fields array. */
+export const makeBatchUpdateCase = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(connectCasesService)(batchUpdateCaseOperation()),
+  );
+
+/** If you provide a value for PerformedBy.UserArn, you must also have the connect:DescribeUser permission on the user ARN that you provide. */
 export const makeCreateCase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(createCaseOperation()),
   );
 
-/** Creates a new case rule. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template. */
+/** Creates a new case rule. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template. */
 export const makeCreateCaseRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(createCaseRuleOperation()),
   );
 
-/** Creates a domain, which is a container for all case data, such as cases, fields, templates and layouts. Each Amazon Connect instance can be associated with only one Cases domain. */
+/** Creates a domain, which is a container for all case data, such as cases, fields, templates and layouts. Each Connect Customer instance can be associated with only one Cases domain. */
 export const makeCreateDomain = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(createDomainOperation()),
   );
 
 /** Creates a field in the Cases domain. This field is used to define the case object model (that is, defines what data can be captured on cases) in a Cases domain. */
 export const makeCreateField = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(createFieldOperation()),
   );
 
 /** Creates a layout in the Cases domain. Layouts define the following configuration in the top section and More Info tab of the Cases user interface: */
 export const makeCreateLayout = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(createLayoutOperation()),
   );
 
 /** Creates a related item (comments, tasks, and contacts) and associates it with a case. */
 export const makeCreateRelatedItem = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(createRelatedItemOperation()),
   );
 
 /** Creates a template in the Cases domain. This template is used to define the case object model (that is, to define what data can be captured on cases) in a Cases domain. A template must have a unique name within a domain, and it must reference existing field IDs and layout IDs. Additionally, multiple fields with same IDs are not allowed within the same Template. A template can be either Active or Inactive, as indicated by its status. Inactive templates cannot be used to create cases. */
 export const makeCreateTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(createTemplateOperation()),
   );
 
 /** The DeleteCase API permanently deletes a case and all its associated resources from the cases data store. After a successful deletion, you cannot: Success means AWS accepted the request. */
 export const makeDeleteCase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(deleteCaseOperation()),
   );
 
-/** Deletes a case rule. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template. Success means AWS accepted the request. */
+/** Deletes a case rule. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template. Success means AWS accepted the request. */
 export const makeDeleteCaseRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(deleteCaseRuleOperation()),
   );
 
 /** Deletes a Cases domain. Success means AWS accepted the request. */
 export const makeDeleteDomain = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(deleteDomainOperation()),
   );
 
-/** Deletes a field from a cases template. Success means AWS accepted the request. */
+/** Deletes a field from a Cases template. Success means AWS accepted the request. */
 export const makeDeleteField = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(deleteFieldOperation()),
   );
 
-/** Deletes a layout from a cases template. You can delete up to 100 layouts per domain. Success means AWS accepted the request. */
+/** Deletes a layout from a Cases template. You can delete up to 100 layouts per domain. Success means AWS accepted the request. */
 export const makeDeleteLayout = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(deleteLayoutOperation()),
   );
 
 /** Deletes the related item resource under a case. Success means AWS accepted the request. */
 export const makeDeleteRelatedItem = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(deleteRelatedItemOperation()),
   );
 
-/** Deletes a cases template. You can delete up to 100 templates per domain. Success means AWS accepted the request. */
+/** Deletes a Cases template. You can delete up to 100 templates per domain. Success means AWS accepted the request. */
 export const makeDeleteTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(deleteTemplateOperation()),
   );
 
 /** Returns information about a specific case if it exists. This call returns one page. Use getCasePages to read subsequent pages. */
 export const makeGetCase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(getCaseOperation()),
   );
 
 /** Returns the audit history about a specific case if it exists. This call returns one page. Use getCaseAuditEventsPages to read subsequent pages. */
 export const makeGetCaseAuditEvents = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(getCaseAuditEventsOperation()),
   );
 
 /** Returns the case event publishing configuration. */
 export const makeGetCaseEventConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(
       getCaseEventConfigurationOperation(),
     ),
@@ -1580,73 +1663,79 @@ export const makeGetCaseEventConfiguration = () =>
 
 /** Returns information about a specific domain if it exists. */
 export const makeGetDomain = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(getDomainOperation()),
   );
 
 /** Returns the details for the requested layout. */
 export const makeGetLayout = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(getLayoutOperation()),
+  );
+
+/** Returns the merge status of a case. Use this operation to track a merge that you started with StartMergeCases, or to check whether a case is part of a merge before you modify it. */
+export const makeGetMergeCasesStatus = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(connectCasesService)(getMergeCasesStatusOperation()),
   );
 
 /** Returns the details for the requested template. Other template APIs are: */
 export const makeGetTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(getTemplateOperation()),
   );
 
-/** Lists all case rules in a Cases domain. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template. This call returns one page. Use listCaseRulesPages to read subsequent pages. */
+/** Lists all case rules in a Cases domain. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template. This call returns one page. Use listCaseRulesPages to read subsequent pages. */
 export const makeListCaseRules = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(listCaseRulesOperation()),
   );
 
 /** Lists cases for a given contact. This call returns one page. Use listCasesForContactPages to read subsequent pages. */
 export const makeListCasesForContact = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(listCasesForContactOperation()),
   );
 
 /** Lists all cases domains in the Amazon Web Services account. Each list item is a condensed summary object of the domain. This call returns one page. Use listDomainsPages to read subsequent pages. */
 export const makeListDomains = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(listDomainsOperation()),
   );
 
 /** Lists all of the field options for a field identifier in the domain. This call returns one page. Use listFieldOptionsPages to read subsequent pages. */
 export const makeListFieldOptions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(listFieldOptionsOperation()),
   );
 
 /** Lists all fields in a Cases domain. This call returns one page. Use listFieldsPages to read subsequent pages. */
 export const makeListFields = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(listFieldsOperation()),
   );
 
 /** Lists all layouts in the given cases domain. Each list item is a condensed summary object of the layout. This call returns one page. Use listLayoutsPages to read subsequent pages. */
 export const makeListLayouts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(listLayoutsOperation()),
   );
 
 /** Lists tags for a resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(listTagsForResourceOperation()),
   );
 
 /** Lists all of the templates in a Cases domain. Each list item is a condensed summary object of the template. This call returns one page. Use listTemplatesPages to read subsequent pages. */
 export const makeListTemplates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(listTemplatesOperation()),
   );
 
-/** Adds case event publishing configuration. For a complete list of fields you can add to the event message, see Create case fields in the Amazon Connect Administrator Guide Success means AWS accepted the request. */
+/** Adds case event publishing configuration. For a complete list of fields you can add to the event message, see Create case fields in the Connect Customer Administrator Guide. Success means AWS accepted the request. */
 export const makePutCaseEventConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(
       putCaseEventConfigurationOperation(),
     ),
@@ -1654,219 +1743,227 @@ export const makePutCaseEventConfiguration = () =>
 
 /** Searches for related items across all cases within a domain. This is a global search operation that returns related items from multiple cases, unlike the case-specific SearchRelatedItems API. This call returns one page. Use searchAllRelatedItemsPages to read subsequent pages. */
 export const makeSearchAllRelatedItems = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(searchAllRelatedItemsOperation()),
   );
 
 /** Searches for cases within their associated Cases domain. Search results are returned as a paginated list of abridged case documents. This call returns one page. Use searchCasesPages to read subsequent pages. */
 export const makeSearchCases = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(searchCasesOperation()),
   );
 
 /** Searches for related items that are associated with a case. This call returns one page. Use searchRelatedItemsPages to read subsequent pages. */
 export const makeSearchRelatedItems = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(searchRelatedItemsOperation()),
+  );
+
+/** Merges a secondary case into a primary case. The primary case, which you specify in the request URI, remains active. Both cases must belong to the same domain. Success means AWS accepted the request. */
+export const makeStartMergeCases = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(connectCasesService)(startMergeCasesOperation()),
   );
 
 /** Adds tags to a resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(tagResourceOperation()),
   );
 
 /** Untags a resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(untagResourceOperation()),
   );
 
-/** If you provide a value for PerformedBy.UserArn you must also have connect:DescribeUser permission on the User ARN resource that you provide Success means AWS accepted the request. */
+/** If you provide a value for PerformedBy.UserArn, you must also have the connect:DescribeUser permission on the user ARN that you provide. Success means AWS accepted the request. */
 export const makeUpdateCase = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(updateCaseOperation()),
   );
 
-/** Updates a case rule. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template. Success means AWS accepted the request. */
+/** Updates a case rule. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template. Success means AWS accepted the request. */
 export const makeUpdateCaseRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(updateCaseRuleOperation()),
   );
 
 /** Updates the properties of an existing field. Success means AWS accepted the request. */
 export const makeUpdateField = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(updateFieldOperation()),
   );
 
 /** Updates the attributes of an existing layout. Success means AWS accepted the request. */
 export const makeUpdateLayout = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(updateLayoutOperation()),
   );
 
 /** Updates the content of a related item associated with a case. The following related item types are supported: */
 export const makeUpdateRelatedItem = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(updateRelatedItemOperation()),
   );
 
 /** Updates the attributes of an existing template. The template attributes that can be modified include name, description, layoutConfiguration, requiredFields, and status. At least one of these attributes must not be null. If a null value is provided for a given attribute, that attribute is ignored and its current value is preserved. Success means AWS accepted the request. */
 export const makeUpdateTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(connectCasesService)(updateTemplateOperation()),
   );
 
 /** The makeConnectCasesClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeConnectCasesClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(connectCasesService);
-    const bindOperationPages = aws.bindOperationPages(connectCasesService);
-    const getCaseOperationDefinition = getCaseOperation();
-    const getCaseAuditEventsOperationDefinition = getCaseAuditEventsOperation();
-    const listCaseRulesOperationDefinition = listCaseRulesOperation();
-    const listCasesForContactOperationDefinition =
-      listCasesForContactOperation();
-    const listDomainsOperationDefinition = listDomainsOperation();
-    const listFieldOptionsOperationDefinition = listFieldOptionsOperation();
-    const listFieldsOperationDefinition = listFieldsOperation();
-    const listLayoutsOperationDefinition = listLayoutsOperation();
-    const listTemplatesOperationDefinition = listTemplatesOperation();
-    const searchAllRelatedItemsOperationDefinition =
-      searchAllRelatedItemsOperation();
-    const searchCasesOperationDefinition = searchCasesOperation();
-    const searchRelatedItemsOperationDefinition = searchRelatedItemsOperation();
-    return {
-      /** Gets a batch of case rules. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template. */
-      batchGetCaseRule: bindOperation(batchGetCaseRuleOperation()),
-      /** Returns the description for the list of fields in the request parameters. */
-      batchGetField: bindOperation(batchGetFieldOperation()),
-      /** Creates and updates a set of field options for a single select field in a Cases domain. */
-      batchPutFieldOptions: bindOperation(batchPutFieldOptionsOperation()),
-      /** If you provide a value for PerformedBy.UserArn you must also have connect:DescribeUser permission on the User ARN resource that you provide */
-      createCase: bindOperation(createCaseOperation()),
-      /** Creates a new case rule. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template. */
-      createCaseRule: bindOperation(createCaseRuleOperation()),
-      /** Creates a domain, which is a container for all case data, such as cases, fields, templates and layouts. Each Amazon Connect instance can be associated with only one Cases domain. */
-      createDomain: bindOperation(createDomainOperation()),
-      /** Creates a field in the Cases domain. This field is used to define the case object model (that is, defines what data can be captured on cases) in a Cases domain. */
-      createField: bindOperation(createFieldOperation()),
-      /** Creates a layout in the Cases domain. Layouts define the following configuration in the top section and More Info tab of the Cases user interface: */
-      createLayout: bindOperation(createLayoutOperation()),
-      /** Creates a related item (comments, tasks, and contacts) and associates it with a case. */
-      createRelatedItem: bindOperation(createRelatedItemOperation()),
-      /** Creates a template in the Cases domain. This template is used to define the case object model (that is, to define what data can be captured on cases) in a Cases domain. A template must have a unique name within a domain, and it must reference existing field IDs and layout IDs. Additionally, multiple fields with same IDs are not allowed within the same Template. A template can be either Active or Inactive, as indicated by its status. Inactive templates cannot be used to create cases. */
-      createTemplate: bindOperation(createTemplateOperation()),
-      /** The DeleteCase API permanently deletes a case and all its associated resources from the cases data store. After a successful deletion, you cannot: Success means AWS accepted the request. */
-      deleteCase: bindOperation(deleteCaseOperation()),
-      /** Deletes a case rule. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template. Success means AWS accepted the request. */
-      deleteCaseRule: bindOperation(deleteCaseRuleOperation()),
-      /** Deletes a Cases domain. Success means AWS accepted the request. */
-      deleteDomain: bindOperation(deleteDomainOperation()),
-      /** Deletes a field from a cases template. Success means AWS accepted the request. */
-      deleteField: bindOperation(deleteFieldOperation()),
-      /** Deletes a layout from a cases template. You can delete up to 100 layouts per domain. Success means AWS accepted the request. */
-      deleteLayout: bindOperation(deleteLayoutOperation()),
-      /** Deletes the related item resource under a case. Success means AWS accepted the request. */
-      deleteRelatedItem: bindOperation(deleteRelatedItemOperation()),
-      /** Deletes a cases template. You can delete up to 100 templates per domain. Success means AWS accepted the request. */
-      deleteTemplate: bindOperation(deleteTemplateOperation()),
-      /** Returns information about a specific case if it exists. This call returns one page. Use getCasePages to read subsequent pages. */
-      getCase: bindOperation(getCaseOperationDefinition),
-      /** Returns the audit history about a specific case if it exists. This call returns one page. Use getCaseAuditEventsPages to read subsequent pages. */
-      getCaseAuditEvents: bindOperation(getCaseAuditEventsOperationDefinition),
-      /** Returns the case event publishing configuration. */
-      getCaseEventConfiguration: bindOperation(
-        getCaseEventConfigurationOperation(),
-      ),
-      /** Returns information about a specific domain if it exists. */
-      getDomain: bindOperation(getDomainOperation()),
-      /** Returns the details for the requested layout. */
-      getLayout: bindOperation(getLayoutOperation()),
-      /** Returns the details for the requested template. Other template APIs are: */
-      getTemplate: bindOperation(getTemplateOperation()),
-      /** Lists all case rules in a Cases domain. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template. This call returns one page. Use listCaseRulesPages to read subsequent pages. */
-      listCaseRules: bindOperation(listCaseRulesOperationDefinition),
-      /** Lists cases for a given contact. This call returns one page. Use listCasesForContactPages to read subsequent pages. */
-      listCasesForContact: bindOperation(
-        listCasesForContactOperationDefinition,
-      ),
-      /** Lists all cases domains in the Amazon Web Services account. Each list item is a condensed summary object of the domain. This call returns one page. Use listDomainsPages to read subsequent pages. */
-      listDomains: bindOperation(listDomainsOperationDefinition),
-      /** Lists all of the field options for a field identifier in the domain. This call returns one page. Use listFieldOptionsPages to read subsequent pages. */
-      listFieldOptions: bindOperation(listFieldOptionsOperationDefinition),
-      /** Lists all fields in a Cases domain. This call returns one page. Use listFieldsPages to read subsequent pages. */
-      listFields: bindOperation(listFieldsOperationDefinition),
-      /** Lists all layouts in the given cases domain. Each list item is a condensed summary object of the layout. This call returns one page. Use listLayoutsPages to read subsequent pages. */
-      listLayouts: bindOperation(listLayoutsOperationDefinition),
-      /** Lists tags for a resource. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Lists all of the templates in a Cases domain. Each list item is a condensed summary object of the template. This call returns one page. Use listTemplatesPages to read subsequent pages. */
-      listTemplates: bindOperation(listTemplatesOperationDefinition),
-      /** Adds case event publishing configuration. For a complete list of fields you can add to the event message, see Create case fields in the Amazon Connect Administrator Guide Success means AWS accepted the request. */
-      putCaseEventConfiguration: bindOperation(
-        putCaseEventConfigurationOperation(),
-      ),
-      /** Searches for related items across all cases within a domain. This is a global search operation that returns related items from multiple cases, unlike the case-specific SearchRelatedItems API. This call returns one page. Use searchAllRelatedItemsPages to read subsequent pages. */
-      searchAllRelatedItems: bindOperation(
-        searchAllRelatedItemsOperationDefinition,
-      ),
-      /** Searches for cases within their associated Cases domain. Search results are returned as a paginated list of abridged case documents. This call returns one page. Use searchCasesPages to read subsequent pages. */
-      searchCases: bindOperation(searchCasesOperationDefinition),
-      /** Searches for related items that are associated with a case. This call returns one page. Use searchRelatedItemsPages to read subsequent pages. */
-      searchRelatedItems: bindOperation(searchRelatedItemsOperationDefinition),
-      /** Adds tags to a resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Untags a resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** If you provide a value for PerformedBy.UserArn you must also have connect:DescribeUser permission on the User ARN resource that you provide Success means AWS accepted the request. */
-      updateCase: bindOperation(updateCaseOperation()),
-      /** Updates a case rule. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template. Success means AWS accepted the request. */
-      updateCaseRule: bindOperation(updateCaseRuleOperation()),
-      /** Updates the properties of an existing field. Success means AWS accepted the request. */
-      updateField: bindOperation(updateFieldOperation()),
-      /** Updates the attributes of an existing layout. Success means AWS accepted the request. */
-      updateLayout: bindOperation(updateLayoutOperation()),
-      /** Updates the content of a related item associated with a case. The following related item types are supported: */
-      updateRelatedItem: bindOperation(updateRelatedItemOperation()),
-      /** Updates the attributes of an existing template. The template attributes that can be modified include name, description, layoutConfiguration, requiredFields, and status. At least one of these attributes must not be null. If a null value is provided for a given attribute, that attribute is ignored and its current value is preserved. Success means AWS accepted the request. */
-      updateTemplate: bindOperation(updateTemplateOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getCasePages: bindOperationPages(getCaseOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getCaseAuditEventsPages: bindOperationPages(
-        getCaseAuditEventsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCaseRulesPages: bindOperationPages(listCaseRulesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCasesForContactPages: bindOperationPages(
-        listCasesForContactOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDomainsPages: bindOperationPages(listDomainsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listFieldOptionsPages: bindOperationPages(
-        listFieldOptionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listFieldsPages: bindOperationPages(listFieldsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listLayoutsPages: bindOperationPages(listLayoutsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTemplatesPages: bindOperationPages(listTemplatesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      searchAllRelatedItemsPages: bindOperationPages(
-        searchAllRelatedItemsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      searchCasesPages: bindOperationPages(searchCasesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      searchRelatedItemsPages: bindOperationPages(
-        searchRelatedItemsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeConnectCasesClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(connectCasesService);
+  const bindOperationPages = aws.bindOperationPages(connectCasesService);
+  const getCaseOperationDefinition = getCaseOperation();
+  const getCaseAuditEventsOperationDefinition = getCaseAuditEventsOperation();
+  const listCaseRulesOperationDefinition = listCaseRulesOperation();
+  const listCasesForContactOperationDefinition = listCasesForContactOperation();
+  const listDomainsOperationDefinition = listDomainsOperation();
+  const listFieldOptionsOperationDefinition = listFieldOptionsOperation();
+  const listFieldsOperationDefinition = listFieldsOperation();
+  const listLayoutsOperationDefinition = listLayoutsOperation();
+  const listTemplatesOperationDefinition = listTemplatesOperation();
+  const searchAllRelatedItemsOperationDefinition =
+    searchAllRelatedItemsOperation();
+  const searchCasesOperationDefinition = searchCasesOperation();
+  const searchRelatedItemsOperationDefinition = searchRelatedItemsOperation();
+  return {
+    /** Creates a comment and associates it with multiple cases in a single request. All cases must belong to the same domain. This operation supports only the Comment related item type. */
+    batchCreateRelatedItem: bindOperation(batchCreateRelatedItemOperation()),
+    /** Gets a batch of case rules. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template. */
+    batchGetCaseRule: bindOperation(batchGetCaseRuleOperation()),
+    /** Returns the description for the list of fields in the request parameters. */
+    batchGetField: bindOperation(batchGetFieldOperation()),
+    /** Creates and updates a set of field options for a single select field in a Cases domain. */
+    batchPutFieldOptions: bindOperation(batchPutFieldOptionsOperation()),
+    /** Updates fields on multiple cases in a single request. All cases must belong to the same domain. Set the title, status, and customer ID through the top-level title, status, and customerId parameters, and set other fields through the fields array. */
+    batchUpdateCase: bindOperation(batchUpdateCaseOperation()),
+    /** If you provide a value for PerformedBy.UserArn, you must also have the connect:DescribeUser permission on the user ARN that you provide. */
+    createCase: bindOperation(createCaseOperation()),
+    /** Creates a new case rule. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template. */
+    createCaseRule: bindOperation(createCaseRuleOperation()),
+    /** Creates a domain, which is a container for all case data, such as cases, fields, templates and layouts. Each Connect Customer instance can be associated with only one Cases domain. */
+    createDomain: bindOperation(createDomainOperation()),
+    /** Creates a field in the Cases domain. This field is used to define the case object model (that is, defines what data can be captured on cases) in a Cases domain. */
+    createField: bindOperation(createFieldOperation()),
+    /** Creates a layout in the Cases domain. Layouts define the following configuration in the top section and More Info tab of the Cases user interface: */
+    createLayout: bindOperation(createLayoutOperation()),
+    /** Creates a related item (comments, tasks, and contacts) and associates it with a case. */
+    createRelatedItem: bindOperation(createRelatedItemOperation()),
+    /** Creates a template in the Cases domain. This template is used to define the case object model (that is, to define what data can be captured on cases) in a Cases domain. A template must have a unique name within a domain, and it must reference existing field IDs and layout IDs. Additionally, multiple fields with same IDs are not allowed within the same Template. A template can be either Active or Inactive, as indicated by its status. Inactive templates cannot be used to create cases. */
+    createTemplate: bindOperation(createTemplateOperation()),
+    /** The DeleteCase API permanently deletes a case and all its associated resources from the cases data store. After a successful deletion, you cannot: Success means AWS accepted the request. */
+    deleteCase: bindOperation(deleteCaseOperation()),
+    /** Deletes a case rule. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template. Success means AWS accepted the request. */
+    deleteCaseRule: bindOperation(deleteCaseRuleOperation()),
+    /** Deletes a Cases domain. Success means AWS accepted the request. */
+    deleteDomain: bindOperation(deleteDomainOperation()),
+    /** Deletes a field from a Cases template. Success means AWS accepted the request. */
+    deleteField: bindOperation(deleteFieldOperation()),
+    /** Deletes a layout from a Cases template. You can delete up to 100 layouts per domain. Success means AWS accepted the request. */
+    deleteLayout: bindOperation(deleteLayoutOperation()),
+    /** Deletes the related item resource under a case. Success means AWS accepted the request. */
+    deleteRelatedItem: bindOperation(deleteRelatedItemOperation()),
+    /** Deletes a Cases template. You can delete up to 100 templates per domain. Success means AWS accepted the request. */
+    deleteTemplate: bindOperation(deleteTemplateOperation()),
+    /** Returns information about a specific case if it exists. This call returns one page. Use getCasePages to read subsequent pages. */
+    getCase: bindOperation(getCaseOperationDefinition),
+    /** Returns the audit history about a specific case if it exists. This call returns one page. Use getCaseAuditEventsPages to read subsequent pages. */
+    getCaseAuditEvents: bindOperation(getCaseAuditEventsOperationDefinition),
+    /** Returns the case event publishing configuration. */
+    getCaseEventConfiguration: bindOperation(
+      getCaseEventConfigurationOperation(),
+    ),
+    /** Returns information about a specific domain if it exists. */
+    getDomain: bindOperation(getDomainOperation()),
+    /** Returns the details for the requested layout. */
+    getLayout: bindOperation(getLayoutOperation()),
+    /** Returns the merge status of a case. Use this operation to track a merge that you started with StartMergeCases, or to check whether a case is part of a merge before you modify it. */
+    getMergeCasesStatus: bindOperation(getMergeCasesStatusOperation()),
+    /** Returns the details for the requested template. Other template APIs are: */
+    getTemplate: bindOperation(getTemplateOperation()),
+    /** Lists all case rules in a Cases domain. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template. This call returns one page. Use listCaseRulesPages to read subsequent pages. */
+    listCaseRules: bindOperation(listCaseRulesOperationDefinition),
+    /** Lists cases for a given contact. This call returns one page. Use listCasesForContactPages to read subsequent pages. */
+    listCasesForContact: bindOperation(listCasesForContactOperationDefinition),
+    /** Lists all cases domains in the Amazon Web Services account. Each list item is a condensed summary object of the domain. This call returns one page. Use listDomainsPages to read subsequent pages. */
+    listDomains: bindOperation(listDomainsOperationDefinition),
+    /** Lists all of the field options for a field identifier in the domain. This call returns one page. Use listFieldOptionsPages to read subsequent pages. */
+    listFieldOptions: bindOperation(listFieldOptionsOperationDefinition),
+    /** Lists all fields in a Cases domain. This call returns one page. Use listFieldsPages to read subsequent pages. */
+    listFields: bindOperation(listFieldsOperationDefinition),
+    /** Lists all layouts in the given cases domain. Each list item is a condensed summary object of the layout. This call returns one page. Use listLayoutsPages to read subsequent pages. */
+    listLayouts: bindOperation(listLayoutsOperationDefinition),
+    /** Lists tags for a resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Lists all of the templates in a Cases domain. Each list item is a condensed summary object of the template. This call returns one page. Use listTemplatesPages to read subsequent pages. */
+    listTemplates: bindOperation(listTemplatesOperationDefinition),
+    /** Adds case event publishing configuration. For a complete list of fields you can add to the event message, see Create case fields in the Connect Customer Administrator Guide. Success means AWS accepted the request. */
+    putCaseEventConfiguration: bindOperation(
+      putCaseEventConfigurationOperation(),
+    ),
+    /** Searches for related items across all cases within a domain. This is a global search operation that returns related items from multiple cases, unlike the case-specific SearchRelatedItems API. This call returns one page. Use searchAllRelatedItemsPages to read subsequent pages. */
+    searchAllRelatedItems: bindOperation(
+      searchAllRelatedItemsOperationDefinition,
+    ),
+    /** Searches for cases within their associated Cases domain. Search results are returned as a paginated list of abridged case documents. This call returns one page. Use searchCasesPages to read subsequent pages. */
+    searchCases: bindOperation(searchCasesOperationDefinition),
+    /** Searches for related items that are associated with a case. This call returns one page. Use searchRelatedItemsPages to read subsequent pages. */
+    searchRelatedItems: bindOperation(searchRelatedItemsOperationDefinition),
+    /** Merges a secondary case into a primary case. The primary case, which you specify in the request URI, remains active. Both cases must belong to the same domain. Success means AWS accepted the request. */
+    startMergeCases: bindOperation(startMergeCasesOperation()),
+    /** Adds tags to a resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Untags a resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** If you provide a value for PerformedBy.UserArn, you must also have the connect:DescribeUser permission on the user ARN that you provide. Success means AWS accepted the request. */
+    updateCase: bindOperation(updateCaseOperation()),
+    /** Updates a case rule. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template. Success means AWS accepted the request. */
+    updateCaseRule: bindOperation(updateCaseRuleOperation()),
+    /** Updates the properties of an existing field. Success means AWS accepted the request. */
+    updateField: bindOperation(updateFieldOperation()),
+    /** Updates the attributes of an existing layout. Success means AWS accepted the request. */
+    updateLayout: bindOperation(updateLayoutOperation()),
+    /** Updates the content of a related item associated with a case. The following related item types are supported: */
+    updateRelatedItem: bindOperation(updateRelatedItemOperation()),
+    /** Updates the attributes of an existing template. The template attributes that can be modified include name, description, layoutConfiguration, requiredFields, and status. At least one of these attributes must not be null. If a null value is provided for a given attribute, that attribute is ignored and its current value is preserved. Success means AWS accepted the request. */
+    updateTemplate: bindOperation(updateTemplateOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getCasePages: bindOperationPages(getCaseOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getCaseAuditEventsPages: bindOperationPages(
+      getCaseAuditEventsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCaseRulesPages: bindOperationPages(listCaseRulesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCasesForContactPages: bindOperationPages(
+      listCasesForContactOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDomainsPages: bindOperationPages(listDomainsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listFieldOptionsPages: bindOperationPages(
+      listFieldOptionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listFieldsPages: bindOperationPages(listFieldsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listLayoutsPages: bindOperationPages(listLayoutsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTemplatesPages: bindOperationPages(listTemplatesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchAllRelatedItemsPages: bindOperationPages(
+      searchAllRelatedItemsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchCasesPages: bindOperationPages(searchCasesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchRelatedItemsPages: bindOperationPages(
+      searchRelatedItemsOperationDefinition,
+    ),
+  };
+});

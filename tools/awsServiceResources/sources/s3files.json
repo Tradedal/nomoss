@@ -2,8 +2,8 @@
   "serviceName": "S3Files",
   "smithy": {
     "specification": "refs/aws-api-models/models/s3files/service/2025-05-05/s3files-2025-05-05.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "93636c8ed96c91b0f2d82a943015b221a9bee46df8440e2c9d94533ad7f11b71",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "91f9d0967cb58a0feea27ee31db99b4fdc09a5badfdfa554bbc9280ea7c8aaf1",
     "serviceId": "com.amazonaws.s3files#S3Files",
     "corrections": [
       {

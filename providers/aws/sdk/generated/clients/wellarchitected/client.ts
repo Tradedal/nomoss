@@ -3,184 +3,212 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { encodeKeys as FxSchema_encodeKeys } from "effect/Schema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { encodeKeys } from "effect/Schema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  AssociateLensesInput as Schemas_AssociateLensesInput,
-  AssociateProfilesInput as Schemas_AssociateProfilesInput,
-  ConflictException as Schemas_ConflictException,
-  CreateAgentContextRequest as Schemas_CreateAgentContextRequest,
-  CreateAgentContextResponseContent as Schemas_CreateAgentContextResponseContent,
-  CreateAgentGoalRequest as Schemas_CreateAgentGoalRequest,
-  CreateAgentGoalResponseContent as Schemas_CreateAgentGoalResponseContent,
-  CreateAgentProfileRequest as Schemas_CreateAgentProfileRequest,
-  CreateAgentProfileResponseContent as Schemas_CreateAgentProfileResponseContent,
-  CreateLensShareInput as Schemas_CreateLensShareInput,
-  CreateLensShareResponseContent as Schemas_CreateLensShareResponseContent,
-  CreateLensVersionInput as Schemas_CreateLensVersionInput,
-  CreateLensVersionResponseContent as Schemas_CreateLensVersionResponseContent,
-  CreateMilestoneInput as Schemas_CreateMilestoneInput,
-  CreateMilestoneResponseContent as Schemas_CreateMilestoneResponseContent,
-  CreateProfileInput as Schemas_CreateProfileInput,
-  CreateProfileResponseContent as Schemas_CreateProfileResponseContent,
-  CreateProfileShareInput as Schemas_CreateProfileShareInput,
-  CreateProfileShareResponseContent as Schemas_CreateProfileShareResponseContent,
-  CreateReviewTemplateInput as Schemas_CreateReviewTemplateInput,
-  CreateReviewTemplateResponseContent as Schemas_CreateReviewTemplateResponseContent,
-  CreateTemplateShareInput as Schemas_CreateTemplateShareInput,
-  CreateTemplateShareResponseContent as Schemas_CreateTemplateShareResponseContent,
-  CreateWorkloadInput as Schemas_CreateWorkloadInput,
-  CreateWorkloadResponseContent as Schemas_CreateWorkloadResponseContent,
-  CreateWorkloadShareInput as Schemas_CreateWorkloadShareInput,
-  CreateWorkloadShareResponseContent as Schemas_CreateWorkloadShareResponseContent,
-  DeleteAgentContextRequest as Schemas_DeleteAgentContextRequest,
-  DeleteAgentGoalRequest as Schemas_DeleteAgentGoalRequest,
-  DeleteAgentProfileRequest as Schemas_DeleteAgentProfileRequest,
-  DeleteLensInput as Schemas_DeleteLensInput,
-  DeleteLensShareInput as Schemas_DeleteLensShareInput,
-  DeleteProfileInput as Schemas_DeleteProfileInput,
-  DeleteProfileShareInput as Schemas_DeleteProfileShareInput,
-  DeleteReviewTemplateInput as Schemas_DeleteReviewTemplateInput,
-  DeleteTemplateShareInput as Schemas_DeleteTemplateShareInput,
-  DeleteWorkloadInput as Schemas_DeleteWorkloadInput,
-  DeleteWorkloadShareInput as Schemas_DeleteWorkloadShareInput,
-  DisassociateLensesInput as Schemas_DisassociateLensesInput,
-  DisassociateProfilesInput as Schemas_DisassociateProfilesInput,
-  ExportLensInput as Schemas_ExportLensInput,
-  ExportLensResponseContent as Schemas_ExportLensResponseContent,
-  GetAgentContextRequest as Schemas_GetAgentContextRequest,
-  GetAgentContextResponseContent as Schemas_GetAgentContextResponseContent,
-  GetAgentGoalRequest as Schemas_GetAgentGoalRequest,
-  GetAgentGoalResponseContent as Schemas_GetAgentGoalResponseContent,
-  GetAgentProfileRequest as Schemas_GetAgentProfileRequest,
-  GetAgentProfileResponseContent as Schemas_GetAgentProfileResponseContent,
-  GetAgentRecommendationGenerationRequest as Schemas_GetAgentRecommendationGenerationRequest,
-  GetAgentRecommendationGenerationResponseContent as Schemas_GetAgentRecommendationGenerationResponseContent,
-  GetAgentRecommendationRequest as Schemas_GetAgentRecommendationRequest,
-  GetAgentRecommendationResponseContent as Schemas_GetAgentRecommendationResponseContent,
-  GetAnswerInput as Schemas_GetAnswerInput,
-  GetAnswerResponseContent as Schemas_GetAnswerResponseContent,
-  GetConsolidatedReportInput as Schemas_GetConsolidatedReportInput,
-  GetConsolidatedReportResponseContent as Schemas_GetConsolidatedReportResponseContent,
-  GetGlobalSettingsResponseContent as Schemas_GetGlobalSettingsResponseContent,
-  GetLensInput as Schemas_GetLensInput,
-  GetLensResponseContent as Schemas_GetLensResponseContent,
-  GetLensReviewInput as Schemas_GetLensReviewInput,
-  GetLensReviewReportInput as Schemas_GetLensReviewReportInput,
-  GetLensReviewReportResponseContent as Schemas_GetLensReviewReportResponseContent,
-  GetLensReviewResponseContent as Schemas_GetLensReviewResponseContent,
-  GetLensVersionDifferenceInput as Schemas_GetLensVersionDifferenceInput,
-  GetLensVersionDifferenceResponseContent as Schemas_GetLensVersionDifferenceResponseContent,
-  GetMilestoneInput as Schemas_GetMilestoneInput,
-  GetMilestoneResponseContent as Schemas_GetMilestoneResponseContent,
-  GetProfileInput as Schemas_GetProfileInput,
-  GetProfileResponseContent as Schemas_GetProfileResponseContent,
-  GetProfileTemplateInput as Schemas_GetProfileTemplateInput,
-  GetProfileTemplateResponseContent as Schemas_GetProfileTemplateResponseContent,
-  GetReviewTemplateAnswerInput as Schemas_GetReviewTemplateAnswerInput,
-  GetReviewTemplateAnswerResponseContent as Schemas_GetReviewTemplateAnswerResponseContent,
-  GetReviewTemplateInput as Schemas_GetReviewTemplateInput,
-  GetReviewTemplateLensReviewInput as Schemas_GetReviewTemplateLensReviewInput,
-  GetReviewTemplateLensReviewResponseContent as Schemas_GetReviewTemplateLensReviewResponseContent,
-  GetReviewTemplateResponseContent as Schemas_GetReviewTemplateResponseContent,
-  GetWorkloadInput as Schemas_GetWorkloadInput,
-  GetWorkloadResponseContent as Schemas_GetWorkloadResponseContent,
-  ImportLensInput as Schemas_ImportLensInput,
-  ImportLensResponseContent as Schemas_ImportLensResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListAgentContextsRequest as Schemas_ListAgentContextsRequest,
-  ListAgentContextsResponseContent as Schemas_ListAgentContextsResponseContent,
-  ListAgentGoalsRequest as Schemas_ListAgentGoalsRequest,
-  ListAgentGoalsResponseContent as Schemas_ListAgentGoalsResponseContent,
-  ListAgentProfilesRequest as Schemas_ListAgentProfilesRequest,
-  ListAgentProfilesResponseContent as Schemas_ListAgentProfilesResponseContent,
-  ListAgentRecommendationGenerationsRequest as Schemas_ListAgentRecommendationGenerationsRequest,
-  ListAgentRecommendationGenerationsResponseContent as Schemas_ListAgentRecommendationGenerationsResponseContent,
-  ListAgentRecommendationItemsRequest as Schemas_ListAgentRecommendationItemsRequest,
-  ListAgentRecommendationItemsResponseContent as Schemas_ListAgentRecommendationItemsResponseContent,
-  ListAgentRecommendationsRequest as Schemas_ListAgentRecommendationsRequest,
-  ListAgentRecommendationsResponseContent as Schemas_ListAgentRecommendationsResponseContent,
-  ListAnswersInput as Schemas_ListAnswersInput,
-  ListAnswersResponseContent as Schemas_ListAnswersResponseContent,
-  ListCheckDetailsInput as Schemas_ListCheckDetailsInput,
-  ListCheckDetailsResponseContent as Schemas_ListCheckDetailsResponseContent,
-  ListCheckSummariesInput as Schemas_ListCheckSummariesInput,
-  ListCheckSummariesResponseContent as Schemas_ListCheckSummariesResponseContent,
-  ListLensesInput as Schemas_ListLensesInput,
-  ListLensesResponseContent as Schemas_ListLensesResponseContent,
-  ListLensReviewImprovementsInput as Schemas_ListLensReviewImprovementsInput,
-  ListLensReviewImprovementsResponseContent as Schemas_ListLensReviewImprovementsResponseContent,
-  ListLensReviewsInput as Schemas_ListLensReviewsInput,
-  ListLensReviewsResponseContent as Schemas_ListLensReviewsResponseContent,
-  ListLensSharesInput as Schemas_ListLensSharesInput,
-  ListLensSharesResponseContent as Schemas_ListLensSharesResponseContent,
-  ListMilestonesInput as Schemas_ListMilestonesInput,
-  ListMilestonesResponseContent as Schemas_ListMilestonesResponseContent,
-  ListNotificationsInput as Schemas_ListNotificationsInput,
-  ListNotificationsResponseContent as Schemas_ListNotificationsResponseContent,
-  ListProfileNotificationsInput as Schemas_ListProfileNotificationsInput,
-  ListProfileNotificationsResponseContent as Schemas_ListProfileNotificationsResponseContent,
-  ListProfileSharesInput as Schemas_ListProfileSharesInput,
-  ListProfileSharesResponseContent as Schemas_ListProfileSharesResponseContent,
-  ListProfilesInput as Schemas_ListProfilesInput,
-  ListProfilesResponseContent as Schemas_ListProfilesResponseContent,
-  ListReviewTemplateAnswersInput as Schemas_ListReviewTemplateAnswersInput,
-  ListReviewTemplateAnswersResponseContent as Schemas_ListReviewTemplateAnswersResponseContent,
-  ListReviewTemplatesInput as Schemas_ListReviewTemplatesInput,
-  ListReviewTemplatesResponseContent as Schemas_ListReviewTemplatesResponseContent,
-  ListShareInvitationsInput as Schemas_ListShareInvitationsInput,
-  ListShareInvitationsResponseContent as Schemas_ListShareInvitationsResponseContent,
-  ListTagsForResourceInput as Schemas_ListTagsForResourceInput,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ListTemplateSharesInput as Schemas_ListTemplateSharesInput,
-  ListTemplateSharesResponseContent as Schemas_ListTemplateSharesResponseContent,
-  ListWorkloadSharesInput as Schemas_ListWorkloadSharesInput,
-  ListWorkloadSharesResponseContent as Schemas_ListWorkloadSharesResponseContent,
-  ListWorkloadsInput as Schemas_ListWorkloadsInput,
-  ListWorkloadsResponseContent as Schemas_ListWorkloadsResponseContent,
-  PutAgentRecommendationFeedbackRequest as Schemas_PutAgentRecommendationFeedbackRequest,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  StartAgentRecommendationGenerationRequest as Schemas_StartAgentRecommendationGenerationRequest,
-  StartAgentRecommendationGenerationResponseContent as Schemas_StartAgentRecommendationGenerationResponseContent,
-  TagResourceInput as Schemas_TagResourceInput,
-  ThrottlingException as Schemas_ThrottlingException,
-  Unit as Schemas_Unit,
-  UntagResourceInput as Schemas_UntagResourceInput,
-  UpdateAgentContextRequest as Schemas_UpdateAgentContextRequest,
-  UpdateAgentContextResponseContent as Schemas_UpdateAgentContextResponseContent,
-  UpdateAgentGoalRequest as Schemas_UpdateAgentGoalRequest,
-  UpdateAgentGoalResponseContent as Schemas_UpdateAgentGoalResponseContent,
-  UpdateAgentProfileRequest as Schemas_UpdateAgentProfileRequest,
-  UpdateAgentProfileResponseContent as Schemas_UpdateAgentProfileResponseContent,
-  UpdateAgentRecommendationStatusRequest as Schemas_UpdateAgentRecommendationStatusRequest,
-  UpdateAnswerInput as Schemas_UpdateAnswerInput,
-  UpdateAnswerResponseContent as Schemas_UpdateAnswerResponseContent,
-  UpdateGlobalSettingsInput as Schemas_UpdateGlobalSettingsInput,
-  UpdateIntegrationInput as Schemas_UpdateIntegrationInput,
-  UpdateLensReviewInput as Schemas_UpdateLensReviewInput,
-  UpdateLensReviewResponseContent as Schemas_UpdateLensReviewResponseContent,
-  UpdateProfileInput as Schemas_UpdateProfileInput,
-  UpdateProfileResponseContent as Schemas_UpdateProfileResponseContent,
-  UpdateReviewTemplateAnswerInput as Schemas_UpdateReviewTemplateAnswerInput,
-  UpdateReviewTemplateAnswerResponseContent as Schemas_UpdateReviewTemplateAnswerResponseContent,
-  UpdateReviewTemplateInput as Schemas_UpdateReviewTemplateInput,
-  UpdateReviewTemplateLensReviewInput as Schemas_UpdateReviewTemplateLensReviewInput,
-  UpdateReviewTemplateLensReviewResponseContent as Schemas_UpdateReviewTemplateLensReviewResponseContent,
-  UpdateReviewTemplateResponseContent as Schemas_UpdateReviewTemplateResponseContent,
-  UpdateShareInvitationInput as Schemas_UpdateShareInvitationInput,
-  UpdateShareInvitationResponseContent as Schemas_UpdateShareInvitationResponseContent,
-  UpdateWorkloadInput as Schemas_UpdateWorkloadInput,
-  UpdateWorkloadResponseContent as Schemas_UpdateWorkloadResponseContent,
-  UpdateWorkloadShareInput as Schemas_UpdateWorkloadShareInput,
-  UpdateWorkloadShareResponseContent as Schemas_UpdateWorkloadShareResponseContent,
-  UpgradeLensReviewInput as Schemas_UpgradeLensReviewInput,
-  UpgradeProfileVersionInput as Schemas_UpgradeProfileVersionInput,
-  UpgradeReviewTemplateLensReviewInput as Schemas_UpgradeReviewTemplateLensReviewInput,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  AssociateLensesInput,
+  AssociateProfilesInput,
+  ConflictException,
+  CreateAgentBasicProfileRequest,
+  CreateAgentBasicProfileResponseContent,
+  CreateAgentContextRequest,
+  CreateAgentContextResponseContent,
+  CreateAgentGoalRequest,
+  CreateAgentGoalResponseContent,
+  CreateAgentOrganizationalProfileRequest,
+  CreateAgentOrganizationalProfileResponseContent,
+  CreateAgentOrganizationalReportRequest,
+  CreateAgentOrganizationalReportResponseContent,
+  CreateAgentProfileRequest,
+  CreateAgentProfileResponseContent,
+  CreateLensShareInput,
+  CreateLensShareResponseContent,
+  CreateLensVersionInput,
+  CreateLensVersionResponseContent,
+  CreateMilestoneInput,
+  CreateMilestoneResponseContent,
+  CreateProfileInput,
+  CreateProfileResponseContent,
+  CreateProfileShareInput,
+  CreateProfileShareResponseContent,
+  CreateReviewTemplateInput,
+  CreateReviewTemplateResponseContent,
+  CreateTemplateShareInput,
+  CreateTemplateShareResponseContent,
+  CreateWorkloadInput,
+  CreateWorkloadResponseContent,
+  CreateWorkloadShareInput,
+  CreateWorkloadShareResponseContent,
+  DeleteAgentContextRequest,
+  DeleteAgentGoalRequest,
+  DeleteAgentOrganizationalReportRequest,
+  DeleteAgentProfilePolicyRequest,
+  DeleteAgentProfileRequest,
+  DeleteAgentRecommendationPolicyRequest,
+  DeleteLensInput,
+  DeleteLensShareInput,
+  DeleteProfileInput,
+  DeleteProfileShareInput,
+  DeleteReviewTemplateInput,
+  DeleteTemplateShareInput,
+  DeleteWorkloadInput,
+  DeleteWorkloadShareInput,
+  DisassociateLensesInput,
+  DisassociateProfilesInput,
+  ExportLensInput,
+  ExportLensResponseContent,
+  GetAgentContextRequest,
+  GetAgentContextResponseContent,
+  GetAgentGoalRequest,
+  GetAgentGoalResponseContent,
+  GetAgentOrganizationalReportDataRequest,
+  GetAgentOrganizationalReportDataResponseContent,
+  GetAgentOrganizationalReportRequest,
+  GetAgentOrganizationalReportResponseContent,
+  GetAgentPreferencesRequest,
+  GetAgentPreferencesResponseContent,
+  GetAgentProfilePolicyRequest,
+  GetAgentProfilePolicyResponseContent,
+  GetAgentProfileRequest,
+  GetAgentProfileResponseContent,
+  GetAgentRecommendationGenerationRequest,
+  GetAgentRecommendationGenerationResponseContent,
+  GetAgentRecommendationPolicyRequest,
+  GetAgentRecommendationPolicyResponseContent,
+  GetAgentRecommendationRequest,
+  GetAgentRecommendationResponseContent,
+  GetAnswerInput,
+  GetAnswerResponseContent,
+  GetConsolidatedReportInput,
+  GetConsolidatedReportResponseContent,
+  GetGlobalSettingsResponseContent,
+  GetLensInput,
+  GetLensResponseContent,
+  GetLensReviewInput,
+  GetLensReviewReportInput,
+  GetLensReviewReportResponseContent,
+  GetLensReviewResponseContent,
+  GetLensVersionDifferenceInput,
+  GetLensVersionDifferenceResponseContent,
+  GetMilestoneInput,
+  GetMilestoneResponseContent,
+  GetProfileInput,
+  GetProfileResponseContent,
+  GetProfileTemplateInput,
+  GetProfileTemplateResponseContent,
+  GetReviewTemplateAnswerInput,
+  GetReviewTemplateAnswerResponseContent,
+  GetReviewTemplateInput,
+  GetReviewTemplateLensReviewInput,
+  GetReviewTemplateLensReviewResponseContent,
+  GetReviewTemplateResponseContent,
+  GetWorkloadInput,
+  GetWorkloadResponseContent,
+  ImportLensInput,
+  ImportLensResponseContent,
+  InternalServerException,
+  ListAgentContextsRequest,
+  ListAgentContextsResponseContent,
+  ListAgentGoalsRequest,
+  ListAgentGoalsResponseContent,
+  ListAgentOrganizationalReportsRequest,
+  ListAgentOrganizationalReportsResponseContent,
+  ListAgentProfilesRequest,
+  ListAgentProfilesResponseContent,
+  ListAgentRecommendationGenerationsRequest,
+  ListAgentRecommendationGenerationsResponseContent,
+  ListAgentRecommendationItemsRequest,
+  ListAgentRecommendationItemsResponseContent,
+  ListAgentRecommendationsRequest,
+  ListAgentRecommendationsResponseContent,
+  ListAnswersInput,
+  ListAnswersResponseContent,
+  ListCheckDetailsInput,
+  ListCheckDetailsResponseContent,
+  ListCheckSummariesInput,
+  ListCheckSummariesResponseContent,
+  ListLensesInput,
+  ListLensesResponseContent,
+  ListLensReviewImprovementsInput,
+  ListLensReviewImprovementsResponseContent,
+  ListLensReviewsInput,
+  ListLensReviewsResponseContent,
+  ListLensSharesInput,
+  ListLensSharesResponseContent,
+  ListMilestonesInput,
+  ListMilestonesResponseContent,
+  ListNotificationsInput,
+  ListNotificationsResponseContent,
+  ListProfileNotificationsInput,
+  ListProfileNotificationsResponseContent,
+  ListProfileSharesInput,
+  ListProfileSharesResponseContent,
+  ListProfilesInput,
+  ListProfilesResponseContent,
+  ListReviewTemplateAnswersInput,
+  ListReviewTemplateAnswersResponseContent,
+  ListReviewTemplatesInput,
+  ListReviewTemplatesResponseContent,
+  ListShareInvitationsInput,
+  ListShareInvitationsResponseContent,
+  ListTagsForResourceInput,
+  ListTagsForResourceResponseContent,
+  ListTemplateSharesInput,
+  ListTemplateSharesResponseContent,
+  ListWorkloadSharesInput,
+  ListWorkloadSharesResponseContent,
+  ListWorkloadsInput,
+  ListWorkloadsResponseContent,
+  PutAgentPreferencesRequest,
+  PutAgentProfilePolicyRequest,
+  PutAgentRecommendationFeedbackRequest,
+  PutAgentRecommendationPolicyRequest,
+  ResourceNotFoundException,
+  SendAgentOrganizationalReportDataToS3Request,
+  SendAgentOrganizationalReportDataToS3ResponseContent,
+  ServiceQuotaExceededException,
+  StartAgentRecommendationGenerationRequest,
+  StartAgentRecommendationGenerationResponseContent,
+  TagResourceInput,
+  ThrottlingException,
+  Unit,
+  UntagResourceInput,
+  UpdateAgentContextRequest,
+  UpdateAgentContextResponseContent,
+  UpdateAgentGoalRequest,
+  UpdateAgentGoalResponseContent,
+  UpdateAgentOrganizationalProfileRequest,
+  UpdateAgentOrganizationalProfileResponseContent,
+  UpdateAgentProfileRequest,
+  UpdateAgentProfileResponseContent,
+  UpdateAgentRecommendationStatusRequest,
+  UpdateAnswerInput,
+  UpdateAnswerResponseContent,
+  UpdateGlobalSettingsInput,
+  UpdateIntegrationInput,
+  UpdateLensReviewInput,
+  UpdateLensReviewResponseContent,
+  UpdateProfileInput,
+  UpdateProfileResponseContent,
+  UpdateReviewTemplateAnswerInput,
+  UpdateReviewTemplateAnswerResponseContent,
+  UpdateReviewTemplateInput,
+  UpdateReviewTemplateLensReviewInput,
+  UpdateReviewTemplateLensReviewResponseContent,
+  UpdateReviewTemplateResponseContent,
+  UpdateShareInvitationInput,
+  UpdateShareInvitationResponseContent,
+  UpdateWorkloadInput,
+  UpdateWorkloadResponseContent,
+  UpdateWorkloadShareInput,
+  UpdateWorkloadShareResponseContent,
+  UpgradeLensReviewInput,
+  UpgradeProfileVersionInput,
+  UpgradeReviewTemplateLensReviewInput,
+  ValidationException,
 } from "./schemas.js";
 
 export const wellArchitectedService: AwsServiceDefinition = {
@@ -387,27 +415,44 @@ export const wellArchitectedService: AwsServiceDefinition = {
     },
     {
       operations: [
+        "CreateAgentBasicProfile",
         "CreateAgentContext",
         "CreateAgentGoal",
+        "CreateAgentOrganizationalProfile",
+        "CreateAgentOrganizationalReport",
         "CreateAgentProfile",
         "DeleteAgentContext",
         "DeleteAgentGoal",
+        "DeleteAgentOrganizationalReport",
         "DeleteAgentProfile",
+        "DeleteAgentProfilePolicy",
+        "DeleteAgentRecommendationPolicy",
         "GetAgentContext",
         "GetAgentGoal",
+        "GetAgentOrganizationalReport",
+        "GetAgentOrganizationalReportData",
+        "GetAgentPreferences",
         "GetAgentProfile",
+        "GetAgentProfilePolicy",
         "GetAgentRecommendation",
         "GetAgentRecommendationGeneration",
+        "GetAgentRecommendationPolicy",
         "ListAgentContexts",
         "ListAgentGoals",
+        "ListAgentOrganizationalReports",
         "ListAgentProfiles",
         "ListAgentRecommendationGenerations",
         "ListAgentRecommendationItems",
         "ListAgentRecommendations",
+        "PutAgentPreferences",
+        "PutAgentProfilePolicy",
         "PutAgentRecommendationFeedback",
+        "PutAgentRecommendationPolicy",
+        "SendAgentOrganizationalReportDataToS3",
         "StartAgentRecommendationGeneration",
         "UpdateAgentContext",
         "UpdateAgentGoal",
+        "UpdateAgentOrganizationalProfile",
         "UpdateAgentProfile",
         "UpdateAgentRecommendationStatus",
       ],
@@ -538,43 +583,43 @@ export const wellArchitectedService: AwsServiceDefinition = {
 const wellArchitectedErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const wellArchitectedErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const wellArchitectedErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const wellArchitectedErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const wellArchitectedErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const wellArchitectedErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const wellArchitectedErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const associateLensesOperation = () =>
@@ -586,15 +631,11 @@ const associateLensesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_AssociateLensesInput.mapFields(
-        FxStruct_pick(["WorkloadId"]),
-      ),
-      payload: Schemas_AssociateLensesInput.mapFields(
-        FxStruct_pick(["LensAliases"]),
-      ),
+      params: AssociateLensesInput.mapFields(pick(["WorkloadId"])),
+      payload: AssociateLensesInput.mapFields(pick(["LensAliases"])),
     },
-    input: Schemas_AssociateLensesInput,
-    output: HttpApiSchema_Empty(200),
+    input: AssociateLensesInput,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -614,20 +655,39 @@ const associateProfilesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_AssociateProfilesInput.mapFields(
-        FxStruct_pick(["WorkloadId"]),
-      ),
-      payload: Schemas_AssociateProfilesInput.mapFields(
-        FxStruct_pick(["ProfileArns"]),
-      ),
+      params: AssociateProfilesInput.mapFields(pick(["WorkloadId"])),
+      payload: AssociateProfilesInput.mapFields(pick(["ProfileArns"])),
     },
-    input: Schemas_AssociateProfilesInput,
-    output: HttpApiSchema_Empty(200),
+    input: AssociateProfilesInput,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
       wellArchitectedErrorInternalServerException,
       wellArchitectedErrorResourceNotFoundException,
+      wellArchitectedErrorThrottlingException,
+      wellArchitectedErrorValidationException,
+    ],
+  }) as const;
+
+const createAgentBasicProfileOperation = () =>
+  ({
+    name: "CreateAgentBasicProfile",
+    method: "POST",
+    path: "/api/v1/agent-basic-profile",
+    rest: {
+      status: 201,
+    },
+    requestFields: {
+      payload: CreateAgentBasicProfileRequest.mapFields(pick(["tags"])),
+    },
+    input: CreateAgentBasicProfileRequest,
+    output: CreateAgentBasicProfileResponseContent,
+    errors: [
+      wellArchitectedErrorAccessDeniedException,
+      wellArchitectedErrorConflictException,
+      wellArchitectedErrorInternalServerException,
+      wellArchitectedErrorServiceQuotaExceededException,
       wellArchitectedErrorThrottlingException,
       wellArchitectedErrorValidationException,
     ],
@@ -643,15 +703,13 @@ const createAgentContextOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateAgentContextRequest.mapFields(
-        FxStruct_pick(["profileArn"]),
-      ),
-      payload: Schemas_CreateAgentContextRequest.mapFields(
-        FxStruct_pick(["clientToken", "contextType", "title", "content"]),
+      params: CreateAgentContextRequest.mapFields(pick(["profileArn"])),
+      payload: CreateAgentContextRequest.mapFields(
+        pick(["clientToken", "contextType", "title", "content"]),
       ),
     },
-    input: Schemas_CreateAgentContextRequest,
-    output: Schemas_CreateAgentContextResponseContent,
+    input: CreateAgentContextRequest,
+    output: CreateAgentContextResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -673,20 +731,81 @@ const createAgentGoalOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateAgentGoalRequest.mapFields(
-        FxStruct_pick(["profileArn"]),
-      ),
-      payload: Schemas_CreateAgentGoalRequest.mapFields(
-        FxStruct_pick(["pillars", "clientToken", "description", "title"]),
+      params: CreateAgentGoalRequest.mapFields(pick(["profileArn"])),
+      payload: CreateAgentGoalRequest.mapFields(
+        pick(["pillars", "clientToken", "description", "title"]),
       ),
     },
-    input: Schemas_CreateAgentGoalRequest,
-    output: Schemas_CreateAgentGoalResponseContent,
+    input: CreateAgentGoalRequest,
+    output: CreateAgentGoalResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
       wellArchitectedErrorInternalServerException,
       wellArchitectedErrorResourceNotFoundException,
+      wellArchitectedErrorServiceQuotaExceededException,
+      wellArchitectedErrorThrottlingException,
+      wellArchitectedErrorValidationException,
+    ],
+  }) as const;
+
+const createAgentOrganizationalProfileOperation = () =>
+  ({
+    name: "CreateAgentOrganizationalProfile",
+    method: "POST",
+    path: "/api/v1/agent-organizational-profiles",
+    idempotencyTokens: ["clientToken"],
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: CreateAgentOrganizationalProfileRequest.mapFields(
+        pick([
+          "pillars",
+          "businessOverview",
+          "organizationalAggregationConfiguration",
+          "displayName",
+          "clientToken",
+          "name",
+          "description",
+          "deletionProtection",
+          "tags",
+        ]),
+      ),
+    },
+    input: CreateAgentOrganizationalProfileRequest,
+    output: CreateAgentOrganizationalProfileResponseContent,
+    errors: [
+      wellArchitectedErrorAccessDeniedException,
+      wellArchitectedErrorConflictException,
+      wellArchitectedErrorInternalServerException,
+      wellArchitectedErrorResourceNotFoundException,
+      wellArchitectedErrorServiceQuotaExceededException,
+      wellArchitectedErrorThrottlingException,
+      wellArchitectedErrorValidationException,
+    ],
+  }) as const;
+
+const createAgentOrganizationalReportOperation = () =>
+  ({
+    name: "CreateAgentOrganizationalReport",
+    method: "POST",
+    path: "/api/v1/agent-organizational-reports",
+    idempotencyTokens: ["clientToken"],
+    rest: {
+      status: 202,
+    },
+    requestFields: {
+      payload: CreateAgentOrganizationalReportRequest.mapFields(
+        pick(["clientToken", "label", "filters"]),
+      ),
+    },
+    input: CreateAgentOrganizationalReportRequest,
+    output: CreateAgentOrganizationalReportResponseContent,
+    errors: [
+      wellArchitectedErrorAccessDeniedException,
+      wellArchitectedErrorConflictException,
+      wellArchitectedErrorInternalServerException,
       wellArchitectedErrorServiceQuotaExceededException,
       wellArchitectedErrorThrottlingException,
       wellArchitectedErrorValidationException,
@@ -703,8 +822,8 @@ const createAgentProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateAgentProfileRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateAgentProfileRequest.mapFields(
+        pick([
           "pillars",
           "businessOverview",
           "executionRoleArn",
@@ -718,8 +837,8 @@ const createAgentProfileOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateAgentProfileRequest,
-    output: Schemas_CreateAgentProfileResponseContent,
+    input: CreateAgentProfileRequest,
+    output: CreateAgentProfileResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -740,15 +859,13 @@ const createLensShareOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateLensShareInput.mapFields(
-        FxStruct_pick(["LensAlias"]),
-      ),
-      payload: Schemas_CreateLensShareInput.mapFields(
-        FxStruct_pick(["ClientRequestToken", "SharedWith"]),
+      params: CreateLensShareInput.mapFields(pick(["LensAlias"])),
+      payload: CreateLensShareInput.mapFields(
+        pick(["ClientRequestToken", "SharedWith"]),
       ),
     },
-    input: Schemas_CreateLensShareInput,
-    output: Schemas_CreateLensShareResponseContent,
+    input: CreateLensShareInput,
+    output: CreateLensShareResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -770,15 +887,13 @@ const createLensVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateLensVersionInput.mapFields(
-        FxStruct_pick(["LensAlias"]),
-      ),
-      payload: Schemas_CreateLensVersionInput.mapFields(
-        FxStruct_pick(["IsMajorVersion", "LensVersion", "ClientRequestToken"]),
+      params: CreateLensVersionInput.mapFields(pick(["LensAlias"])),
+      payload: CreateLensVersionInput.mapFields(
+        pick(["IsMajorVersion", "LensVersion", "ClientRequestToken"]),
       ),
     },
-    input: Schemas_CreateLensVersionInput,
-    output: Schemas_CreateLensVersionResponseContent,
+    input: CreateLensVersionInput,
+    output: CreateLensVersionResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -800,15 +915,13 @@ const createMilestoneOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateMilestoneInput.mapFields(
-        FxStruct_pick(["WorkloadId"]),
-      ),
-      payload: Schemas_CreateMilestoneInput.mapFields(
-        FxStruct_pick(["ClientRequestToken", "MilestoneName"]),
+      params: CreateMilestoneInput.mapFields(pick(["WorkloadId"])),
+      payload: CreateMilestoneInput.mapFields(
+        pick(["ClientRequestToken", "MilestoneName"]),
       ),
     },
-    input: Schemas_CreateMilestoneInput,
-    output: Schemas_CreateMilestoneResponseContent,
+    input: CreateMilestoneInput,
+    output: CreateMilestoneResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -830,8 +943,8 @@ const createProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateProfileInput.mapFields(
-        FxStruct_pick([
+      payload: CreateProfileInput.mapFields(
+        pick([
           "ClientRequestToken",
           "ProfileQuestions",
           "ProfileDescription",
@@ -840,8 +953,8 @@ const createProfileOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateProfileInput,
-    output: Schemas_CreateProfileResponseContent,
+    input: CreateProfileInput,
+    output: CreateProfileResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -862,15 +975,13 @@ const createProfileShareOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateProfileShareInput.mapFields(
-        FxStruct_pick(["ProfileArn"]),
-      ),
-      payload: Schemas_CreateProfileShareInput.mapFields(
-        FxStruct_pick(["ClientRequestToken", "SharedWith"]),
+      params: CreateProfileShareInput.mapFields(pick(["ProfileArn"])),
+      payload: CreateProfileShareInput.mapFields(
+        pick(["ClientRequestToken", "SharedWith"]),
       ),
     },
-    input: Schemas_CreateProfileShareInput,
-    output: Schemas_CreateProfileShareResponseContent,
+    input: CreateProfileShareInput,
+    output: CreateProfileShareResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -892,8 +1003,8 @@ const createReviewTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateReviewTemplateInput.mapFields(
-        FxStruct_pick([
+      payload: CreateReviewTemplateInput.mapFields(
+        pick([
           "ClientRequestToken",
           "Description",
           "TemplateName",
@@ -903,8 +1014,8 @@ const createReviewTemplateOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateReviewTemplateInput,
-    output: Schemas_CreateReviewTemplateResponseContent,
+    input: CreateReviewTemplateInput,
+    output: CreateReviewTemplateResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -926,15 +1037,13 @@ const createTemplateShareOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateTemplateShareInput.mapFields(
-        FxStruct_pick(["TemplateArn"]),
-      ),
-      payload: Schemas_CreateTemplateShareInput.mapFields(
-        FxStruct_pick(["ClientRequestToken", "SharedWith"]),
+      params: CreateTemplateShareInput.mapFields(pick(["TemplateArn"])),
+      payload: CreateTemplateShareInput.mapFields(
+        pick(["ClientRequestToken", "SharedWith"]),
       ),
     },
-    input: Schemas_CreateTemplateShareInput,
-    output: Schemas_CreateTemplateShareResponseContent,
+    input: CreateTemplateShareInput,
+    output: CreateTemplateShareResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -956,8 +1065,8 @@ const createWorkloadOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateWorkloadInput.mapFields(
-        FxStruct_pick([
+      payload: CreateWorkloadInput.mapFields(
+        pick([
           "ArchitecturalDesign",
           "Description",
           "ReviewOwner",
@@ -981,8 +1090,8 @@ const createWorkloadOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateWorkloadInput,
-    output: Schemas_CreateWorkloadResponseContent,
+    input: CreateWorkloadInput,
+    output: CreateWorkloadResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -1004,15 +1113,13 @@ const createWorkloadShareOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateWorkloadShareInput.mapFields(
-        FxStruct_pick(["WorkloadId"]),
-      ),
-      payload: Schemas_CreateWorkloadShareInput.mapFields(
-        FxStruct_pick(["ClientRequestToken", "SharedWith", "PermissionType"]),
+      params: CreateWorkloadShareInput.mapFields(pick(["WorkloadId"])),
+      payload: CreateWorkloadShareInput.mapFields(
+        pick(["ClientRequestToken", "SharedWith", "PermissionType"]),
       ),
     },
-    input: Schemas_CreateWorkloadShareInput,
-    output: Schemas_CreateWorkloadShareResponseContent,
+    input: CreateWorkloadShareInput,
+    output: CreateWorkloadShareResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -1033,12 +1140,10 @@ const deleteAgentContextOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteAgentContextRequest.mapFields(
-        FxStruct_pick(["profileArn", "id"]),
-      ),
+      params: DeleteAgentContextRequest.mapFields(pick(["profileArn", "id"])),
     },
-    input: Schemas_DeleteAgentContextRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteAgentContextRequest,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1057,12 +1162,34 @@ const deleteAgentGoalOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteAgentGoalRequest.mapFields(
-        FxStruct_pick(["profileArn", "id"]),
+      params: DeleteAgentGoalRequest.mapFields(pick(["profileArn", "id"])),
+    },
+    input: DeleteAgentGoalRequest,
+    output: Empty(200),
+    errors: [
+      wellArchitectedErrorAccessDeniedException,
+      wellArchitectedErrorInternalServerException,
+      wellArchitectedErrorResourceNotFoundException,
+      wellArchitectedErrorThrottlingException,
+      wellArchitectedErrorValidationException,
+    ],
+  }) as const;
+
+const deleteAgentOrganizationalReportOperation = () =>
+  ({
+    name: "DeleteAgentOrganizationalReport",
+    method: "DELETE",
+    path: "/api/v1/agent-organizational-reports/:reportId",
+    rest: {
+      status: 204,
+    },
+    requestFields: {
+      params: DeleteAgentOrganizationalReportRequest.mapFields(
+        pick(["reportId"]),
       ),
     },
-    input: Schemas_DeleteAgentGoalRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteAgentOrganizationalReportRequest,
+    output: Empty(204),
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1081,15 +1208,59 @@ const deleteAgentProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteAgentProfileRequest.mapFields(
-        FxStruct_pick(["profileArn"]),
-      ),
+      params: DeleteAgentProfileRequest.mapFields(pick(["profileArn"])),
     },
-    input: Schemas_DeleteAgentProfileRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteAgentProfileRequest,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
+      wellArchitectedErrorInternalServerException,
+      wellArchitectedErrorResourceNotFoundException,
+      wellArchitectedErrorThrottlingException,
+      wellArchitectedErrorValidationException,
+    ],
+  }) as const;
+
+const deleteAgentProfilePolicyOperation = () =>
+  ({
+    name: "DeleteAgentProfilePolicy",
+    method: "DELETE",
+    path: "/api/v1/agent-profiles/:profileArn/policy",
+    rest: {
+      status: 204,
+    },
+    requestFields: {
+      params: DeleteAgentProfilePolicyRequest.mapFields(pick(["profileArn"])),
+    },
+    input: DeleteAgentProfilePolicyRequest,
+    output: Empty(204),
+    errors: [
+      wellArchitectedErrorAccessDeniedException,
+      wellArchitectedErrorInternalServerException,
+      wellArchitectedErrorResourceNotFoundException,
+      wellArchitectedErrorThrottlingException,
+      wellArchitectedErrorValidationException,
+    ],
+  }) as const;
+
+const deleteAgentRecommendationPolicyOperation = () =>
+  ({
+    name: "DeleteAgentRecommendationPolicy",
+    method: "DELETE",
+    path: "/api/v1/agent-recommendations/:recommendationArn/policy",
+    rest: {
+      status: 204,
+    },
+    requestFields: {
+      params: DeleteAgentRecommendationPolicyRequest.mapFields(
+        pick(["recommendationArn"]),
+      ),
+    },
+    input: DeleteAgentRecommendationPolicyRequest,
+    output: Empty(204),
+    errors: [
+      wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
       wellArchitectedErrorResourceNotFoundException,
       wellArchitectedErrorThrottlingException,
@@ -1107,13 +1278,13 @@ const deleteLensOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteLensInput.mapFields(FxStruct_pick(["LensAlias"])),
-      query: Schemas_DeleteLensInput.mapFields(
-        FxStruct_pick(["ClientRequestToken", "LensStatus"]),
+      params: DeleteLensInput.mapFields(pick(["LensAlias"])),
+      query: DeleteLensInput.mapFields(
+        pick(["ClientRequestToken", "LensStatus"]),
       ),
     },
-    input: Schemas_DeleteLensInput,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteLensInput,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -1134,15 +1305,11 @@ const deleteLensShareOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteLensShareInput.mapFields(
-        FxStruct_pick(["ShareId", "LensAlias"]),
-      ),
-      query: Schemas_DeleteLensShareInput.mapFields(
-        FxStruct_pick(["ClientRequestToken"]),
-      ),
+      params: DeleteLensShareInput.mapFields(pick(["ShareId", "LensAlias"])),
+      query: DeleteLensShareInput.mapFields(pick(["ClientRequestToken"])),
     },
-    input: Schemas_DeleteLensShareInput,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteLensShareInput,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -1163,15 +1330,11 @@ const deleteProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteProfileInput.mapFields(
-        FxStruct_pick(["ProfileArn"]),
-      ),
-      query: Schemas_DeleteProfileInput.mapFields(
-        FxStruct_pick(["ClientRequestToken"]),
-      ),
+      params: DeleteProfileInput.mapFields(pick(["ProfileArn"])),
+      query: DeleteProfileInput.mapFields(pick(["ClientRequestToken"])),
     },
-    input: Schemas_DeleteProfileInput,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteProfileInput,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -1192,15 +1355,13 @@ const deleteProfileShareOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteProfileShareInput.mapFields(
-        FxStruct_pick(["ShareId", "ProfileArn"]),
+      params: DeleteProfileShareInput.mapFields(
+        pick(["ShareId", "ProfileArn"]),
       ),
-      query: Schemas_DeleteProfileShareInput.mapFields(
-        FxStruct_pick(["ClientRequestToken"]),
-      ),
+      query: DeleteProfileShareInput.mapFields(pick(["ClientRequestToken"])),
     },
-    input: Schemas_DeleteProfileShareInput,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteProfileShareInput,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -1221,15 +1382,11 @@ const deleteReviewTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteReviewTemplateInput.mapFields(
-        FxStruct_pick(["TemplateArn"]),
-      ),
-      query: Schemas_DeleteReviewTemplateInput.mapFields(
-        FxStruct_pick(["ClientRequestToken"]),
-      ),
+      params: DeleteReviewTemplateInput.mapFields(pick(["TemplateArn"])),
+      query: DeleteReviewTemplateInput.mapFields(pick(["ClientRequestToken"])),
     },
-    input: Schemas_DeleteReviewTemplateInput,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteReviewTemplateInput,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -1250,15 +1407,13 @@ const deleteTemplateShareOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteTemplateShareInput.mapFields(
-        FxStruct_pick(["TemplateArn", "ShareId"]),
+      params: DeleteTemplateShareInput.mapFields(
+        pick(["TemplateArn", "ShareId"]),
       ),
-      query: Schemas_DeleteTemplateShareInput.mapFields(
-        FxStruct_pick(["ClientRequestToken"]),
-      ),
+      query: DeleteTemplateShareInput.mapFields(pick(["ClientRequestToken"])),
     },
-    input: Schemas_DeleteTemplateShareInput,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteTemplateShareInput,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -1279,15 +1434,11 @@ const deleteWorkloadOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteWorkloadInput.mapFields(
-        FxStruct_pick(["WorkloadId"]),
-      ),
-      query: Schemas_DeleteWorkloadInput.mapFields(
-        FxStruct_pick(["ClientRequestToken"]),
-      ),
+      params: DeleteWorkloadInput.mapFields(pick(["WorkloadId"])),
+      query: DeleteWorkloadInput.mapFields(pick(["ClientRequestToken"])),
     },
-    input: Schemas_DeleteWorkloadInput,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteWorkloadInput,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -1308,15 +1459,13 @@ const deleteWorkloadShareOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteWorkloadShareInput.mapFields(
-        FxStruct_pick(["ShareId", "WorkloadId"]),
+      params: DeleteWorkloadShareInput.mapFields(
+        pick(["ShareId", "WorkloadId"]),
       ),
-      query: Schemas_DeleteWorkloadShareInput.mapFields(
-        FxStruct_pick(["ClientRequestToken"]),
-      ),
+      query: DeleteWorkloadShareInput.mapFields(pick(["ClientRequestToken"])),
     },
-    input: Schemas_DeleteWorkloadShareInput,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteWorkloadShareInput,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -1336,15 +1485,11 @@ const disassociateLensesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DisassociateLensesInput.mapFields(
-        FxStruct_pick(["WorkloadId"]),
-      ),
-      payload: Schemas_DisassociateLensesInput.mapFields(
-        FxStruct_pick(["LensAliases"]),
-      ),
+      params: DisassociateLensesInput.mapFields(pick(["WorkloadId"])),
+      payload: DisassociateLensesInput.mapFields(pick(["LensAliases"])),
     },
-    input: Schemas_DisassociateLensesInput,
-    output: HttpApiSchema_Empty(200),
+    input: DisassociateLensesInput,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -1364,15 +1509,11 @@ const disassociateProfilesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DisassociateProfilesInput.mapFields(
-        FxStruct_pick(["WorkloadId"]),
-      ),
-      payload: Schemas_DisassociateProfilesInput.mapFields(
-        FxStruct_pick(["ProfileArns"]),
-      ),
+      params: DisassociateProfilesInput.mapFields(pick(["WorkloadId"])),
+      payload: DisassociateProfilesInput.mapFields(pick(["ProfileArns"])),
     },
-    input: Schemas_DisassociateProfilesInput,
-    output: HttpApiSchema_Empty(200),
+    input: DisassociateProfilesInput,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -1392,11 +1533,11 @@ const exportLensOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ExportLensInput.mapFields(FxStruct_pick(["LensAlias"])),
-      query: Schemas_ExportLensInput.mapFields(FxStruct_pick(["LensVersion"])),
+      params: ExportLensInput.mapFields(pick(["LensAlias"])),
+      query: ExportLensInput.mapFields(pick(["LensVersion"])),
     },
-    input: Schemas_ExportLensInput,
-    output: Schemas_ExportLensResponseContent,
+    input: ExportLensInput,
+    output: ExportLensResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1415,12 +1556,10 @@ const getAgentContextOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAgentContextRequest.mapFields(
-        FxStruct_pick(["profileArn", "id"]),
-      ),
+      params: GetAgentContextRequest.mapFields(pick(["profileArn", "id"])),
     },
-    input: Schemas_GetAgentContextRequest,
-    output: Schemas_GetAgentContextResponseContent,
+    input: GetAgentContextRequest,
+    output: GetAgentContextResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1439,16 +1578,82 @@ const getAgentGoalOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAgentGoalRequest.mapFields(
-        FxStruct_pick(["profileArn", "id"]),
-      ),
+      params: GetAgentGoalRequest.mapFields(pick(["profileArn", "id"])),
     },
-    input: Schemas_GetAgentGoalRequest,
-    output: Schemas_GetAgentGoalResponseContent,
+    input: GetAgentGoalRequest,
+    output: GetAgentGoalResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
       wellArchitectedErrorResourceNotFoundException,
+      wellArchitectedErrorThrottlingException,
+      wellArchitectedErrorValidationException,
+    ],
+  }) as const;
+
+const getAgentOrganizationalReportOperation = () =>
+  ({
+    name: "GetAgentOrganizationalReport",
+    method: "GET",
+    path: "/api/v1/agent-organizational-reports/:reportId",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetAgentOrganizationalReportRequest.mapFields(pick(["reportId"])),
+    },
+    input: GetAgentOrganizationalReportRequest,
+    output: GetAgentOrganizationalReportResponseContent,
+    errors: [
+      wellArchitectedErrorAccessDeniedException,
+      wellArchitectedErrorInternalServerException,
+      wellArchitectedErrorResourceNotFoundException,
+      wellArchitectedErrorThrottlingException,
+      wellArchitectedErrorValidationException,
+    ],
+  }) as const;
+
+const getAgentOrganizationalReportDataOperation = () =>
+  ({
+    name: "GetAgentOrganizationalReportData",
+    method: "GET",
+    path: "/api/v1/agent-organizational-reports/:reportId/data",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetAgentOrganizationalReportDataRequest.mapFields(
+        pick(["reportId"]),
+      ),
+      query: GetAgentOrganizationalReportDataRequest.mapFields(
+        pick(["format"]),
+      ),
+    },
+    input: GetAgentOrganizationalReportDataRequest,
+    output: GetAgentOrganizationalReportDataResponseContent,
+    errors: [
+      wellArchitectedErrorAccessDeniedException,
+      wellArchitectedErrorInternalServerException,
+      wellArchitectedErrorResourceNotFoundException,
+      wellArchitectedErrorThrottlingException,
+      wellArchitectedErrorValidationException,
+    ],
+  }) as const;
+
+const getAgentPreferencesOperation = () =>
+  ({
+    name: "GetAgentPreferences",
+    method: "GET",
+    path: "/api/v1/agent-preferences",
+    rest: {
+      status: 200,
+    },
+    requestFields: {},
+    input: GetAgentPreferencesRequest,
+    output: GetAgentPreferencesResponseContent,
+    errors: [
+      wellArchitectedErrorAccessDeniedException,
+      wellArchitectedErrorInternalServerException,
       wellArchitectedErrorThrottlingException,
       wellArchitectedErrorValidationException,
     ],
@@ -1463,12 +1668,32 @@ const getAgentProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAgentProfileRequest.mapFields(
-        FxStruct_pick(["profileArn"]),
-      ),
+      params: GetAgentProfileRequest.mapFields(pick(["profileArn"])),
     },
-    input: Schemas_GetAgentProfileRequest,
-    output: Schemas_GetAgentProfileResponseContent,
+    input: GetAgentProfileRequest,
+    output: GetAgentProfileResponseContent,
+    errors: [
+      wellArchitectedErrorAccessDeniedException,
+      wellArchitectedErrorInternalServerException,
+      wellArchitectedErrorResourceNotFoundException,
+      wellArchitectedErrorThrottlingException,
+      wellArchitectedErrorValidationException,
+    ],
+  }) as const;
+
+const getAgentProfilePolicyOperation = () =>
+  ({
+    name: "GetAgentProfilePolicy",
+    method: "GET",
+    path: "/api/v1/agent-profiles/:profileArn/policy",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetAgentProfilePolicyRequest.mapFields(pick(["profileArn"])),
+    },
+    input: GetAgentProfilePolicyRequest,
+    output: GetAgentProfilePolicyResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1487,15 +1712,13 @@ const getAgentRecommendationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAgentRecommendationRequest.mapFields(
-        FxStruct_pick(["recommendationArn"]),
+      params: GetAgentRecommendationRequest.mapFields(
+        pick(["recommendationArn"]),
       ),
-      query: Schemas_GetAgentRecommendationRequest.mapFields(
-        FxStruct_pick(["remediationType"]),
-      ),
+      query: GetAgentRecommendationRequest.mapFields(pick(["remediationType"])),
     },
-    input: Schemas_GetAgentRecommendationRequest,
-    output: Schemas_GetAgentRecommendationResponseContent,
+    input: GetAgentRecommendationRequest,
+    output: GetAgentRecommendationResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1514,12 +1737,36 @@ const getAgentRecommendationGenerationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAgentRecommendationGenerationRequest.mapFields(
-        FxStruct_pick(["generationId", "profileArn"]),
+      params: GetAgentRecommendationGenerationRequest.mapFields(
+        pick(["generationId", "profileArn"]),
       ),
     },
-    input: Schemas_GetAgentRecommendationGenerationRequest,
-    output: Schemas_GetAgentRecommendationGenerationResponseContent,
+    input: GetAgentRecommendationGenerationRequest,
+    output: GetAgentRecommendationGenerationResponseContent,
+    errors: [
+      wellArchitectedErrorAccessDeniedException,
+      wellArchitectedErrorInternalServerException,
+      wellArchitectedErrorResourceNotFoundException,
+      wellArchitectedErrorThrottlingException,
+      wellArchitectedErrorValidationException,
+    ],
+  }) as const;
+
+const getAgentRecommendationPolicyOperation = () =>
+  ({
+    name: "GetAgentRecommendationPolicy",
+    method: "GET",
+    path: "/api/v1/agent-recommendations/:recommendationArn/policy",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetAgentRecommendationPolicyRequest.mapFields(
+        pick(["recommendationArn"]),
+      ),
+    },
+    input: GetAgentRecommendationPolicyRequest,
+    output: GetAgentRecommendationPolicyResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1538,15 +1785,13 @@ const getAnswerOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAnswerInput.mapFields(
-        FxStruct_pick(["WorkloadId", "QuestionId", "LensAlias"]),
+      params: GetAnswerInput.mapFields(
+        pick(["WorkloadId", "QuestionId", "LensAlias"]),
       ),
-      query: Schemas_GetAnswerInput.mapFields(
-        FxStruct_pick(["MilestoneNumber"]),
-      ),
+      query: GetAnswerInput.mapFields(pick(["MilestoneNumber"])),
     },
-    input: Schemas_GetAnswerInput,
-    output: Schemas_GetAnswerResponseContent,
+    input: GetAnswerInput,
+    output: GetAnswerResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1569,17 +1814,12 @@ const getConsolidatedReportOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_GetConsolidatedReportInput.mapFields(
-        FxStruct_pick([
-          "Format",
-          "NextToken",
-          "IncludeSharedResources",
-          "MaxResults",
-        ]),
+      query: GetConsolidatedReportInput.mapFields(
+        pick(["Format", "NextToken", "IncludeSharedResources", "MaxResults"]),
       ),
     },
-    input: Schemas_GetConsolidatedReportInput,
-    output: Schemas_GetConsolidatedReportResponseContent,
+    input: GetConsolidatedReportInput,
+    output: GetConsolidatedReportResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -1598,8 +1838,8 @@ const getGlobalSettingsOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas_Unit,
-    output: Schemas_GetGlobalSettingsResponseContent,
+    input: Unit,
+    output: GetGlobalSettingsResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1617,11 +1857,11 @@ const getLensOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetLensInput.mapFields(FxStruct_pick(["LensAlias"])),
-      query: Schemas_GetLensInput.mapFields(FxStruct_pick(["LensVersion"])),
+      params: GetLensInput.mapFields(pick(["LensAlias"])),
+      query: GetLensInput.mapFields(pick(["LensVersion"])),
     },
-    input: Schemas_GetLensInput,
-    output: Schemas_GetLensResponseContent,
+    input: GetLensInput,
+    output: GetLensResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1640,15 +1880,11 @@ const getLensReviewOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetLensReviewInput.mapFields(
-        FxStruct_pick(["WorkloadId", "LensAlias"]),
-      ),
-      query: Schemas_GetLensReviewInput.mapFields(
-        FxStruct_pick(["MilestoneNumber"]),
-      ),
+      params: GetLensReviewInput.mapFields(pick(["WorkloadId", "LensAlias"])),
+      query: GetLensReviewInput.mapFields(pick(["MilestoneNumber"])),
     },
-    input: Schemas_GetLensReviewInput,
-    output: Schemas_GetLensReviewResponseContent,
+    input: GetLensReviewInput,
+    output: GetLensReviewResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1667,15 +1903,13 @@ const getLensReviewReportOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetLensReviewReportInput.mapFields(
-        FxStruct_pick(["WorkloadId", "LensAlias"]),
+      params: GetLensReviewReportInput.mapFields(
+        pick(["WorkloadId", "LensAlias"]),
       ),
-      query: Schemas_GetLensReviewReportInput.mapFields(
-        FxStruct_pick(["MilestoneNumber"]),
-      ),
+      query: GetLensReviewReportInput.mapFields(pick(["MilestoneNumber"])),
     },
-    input: Schemas_GetLensReviewReportInput,
-    output: Schemas_GetLensReviewReportResponseContent,
+    input: GetLensReviewReportInput,
+    output: GetLensReviewReportResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1694,15 +1928,13 @@ const getLensVersionDifferenceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetLensVersionDifferenceInput.mapFields(
-        FxStruct_pick(["LensAlias"]),
-      ),
-      query: Schemas_GetLensVersionDifferenceInput.mapFields(
-        FxStruct_pick(["BaseLensVersion", "TargetLensVersion"]),
+      params: GetLensVersionDifferenceInput.mapFields(pick(["LensAlias"])),
+      query: GetLensVersionDifferenceInput.mapFields(
+        pick(["BaseLensVersion", "TargetLensVersion"]),
       ),
     },
-    input: Schemas_GetLensVersionDifferenceInput,
-    output: Schemas_GetLensVersionDifferenceResponseContent,
+    input: GetLensVersionDifferenceInput,
+    output: GetLensVersionDifferenceResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1721,12 +1953,12 @@ const getMilestoneOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetMilestoneInput.mapFields(
-        FxStruct_pick(["WorkloadId", "MilestoneNumber"]),
+      params: GetMilestoneInput.mapFields(
+        pick(["WorkloadId", "MilestoneNumber"]),
       ),
     },
-    input: Schemas_GetMilestoneInput,
-    output: Schemas_GetMilestoneResponseContent,
+    input: GetMilestoneInput,
+    output: GetMilestoneResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1745,13 +1977,11 @@ const getProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetProfileInput.mapFields(FxStruct_pick(["ProfileArn"])),
-      query: Schemas_GetProfileInput.mapFields(
-        FxStruct_pick(["ProfileVersion"]),
-      ),
+      params: GetProfileInput.mapFields(pick(["ProfileArn"])),
+      query: GetProfileInput.mapFields(pick(["ProfileVersion"])),
     },
-    input: Schemas_GetProfileInput,
-    output: Schemas_GetProfileResponseContent,
+    input: GetProfileInput,
+    output: GetProfileResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1770,8 +2000,8 @@ const getProfileTemplateOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas_GetProfileTemplateInput,
-    output: Schemas_GetProfileTemplateResponseContent,
+    input: GetProfileTemplateInput,
+    output: GetProfileTemplateResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1790,12 +2020,10 @@ const getReviewTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetReviewTemplateInput.mapFields(
-        FxStruct_pick(["TemplateArn"]),
-      ),
+      params: GetReviewTemplateInput.mapFields(pick(["TemplateArn"])),
     },
-    input: Schemas_GetReviewTemplateInput,
-    output: Schemas_GetReviewTemplateResponseContent,
+    input: GetReviewTemplateInput,
+    output: GetReviewTemplateResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1814,12 +2042,12 @@ const getReviewTemplateAnswerOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetReviewTemplateAnswerInput.mapFields(
-        FxStruct_pick(["TemplateArn", "QuestionId", "LensAlias"]),
+      params: GetReviewTemplateAnswerInput.mapFields(
+        pick(["TemplateArn", "QuestionId", "LensAlias"]),
       ),
     },
-    input: Schemas_GetReviewTemplateAnswerInput,
-    output: Schemas_GetReviewTemplateAnswerResponseContent,
+    input: GetReviewTemplateAnswerInput,
+    output: GetReviewTemplateAnswerResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1838,12 +2066,12 @@ const getReviewTemplateLensReviewOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetReviewTemplateLensReviewInput.mapFields(
-        FxStruct_pick(["TemplateArn", "LensAlias"]),
+      params: GetReviewTemplateLensReviewInput.mapFields(
+        pick(["TemplateArn", "LensAlias"]),
       ),
     },
-    input: Schemas_GetReviewTemplateLensReviewInput,
-    output: Schemas_GetReviewTemplateLensReviewResponseContent,
+    input: GetReviewTemplateLensReviewInput,
+    output: GetReviewTemplateLensReviewResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1862,10 +2090,10 @@ const getWorkloadOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetWorkloadInput.mapFields(FxStruct_pick(["WorkloadId"])),
+      params: GetWorkloadInput.mapFields(pick(["WorkloadId"])),
     },
-    input: Schemas_GetWorkloadInput,
-    output: Schemas_GetWorkloadResponseContent,
+    input: GetWorkloadInput,
+    output: GetWorkloadResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1885,17 +2113,12 @@ const importLensOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ImportLensInput.mapFields(
-        FxStruct_pick([
-          "ClientRequestToken",
-          "LensAlias",
-          "JSONString",
-          "Tags",
-        ]),
+      payload: ImportLensInput.mapFields(
+        pick(["ClientRequestToken", "LensAlias", "JSONString", "Tags"]),
       ),
     },
-    input: Schemas_ImportLensInput,
-    output: Schemas_ImportLensResponseContent,
+    input: ImportLensInput,
+    output: ImportLensResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -1920,15 +2143,13 @@ const listAgentContextsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAgentContextsRequest.mapFields(
-        FxStruct_pick(["profileArn"]),
-      ),
-      query: Schemas_ListAgentContextsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      params: ListAgentContextsRequest.mapFields(pick(["profileArn"])),
+      query: ListAgentContextsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListAgentContextsRequest,
-    output: Schemas_ListAgentContextsResponseContent,
+    input: ListAgentContextsRequest,
+    output: ListAgentContextsResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1950,15 +2171,38 @@ const listAgentGoalsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAgentGoalsRequest.mapFields(
-        FxStruct_pick(["profileArn"]),
-      ),
-      query: Schemas_ListAgentGoalsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      params: ListAgentGoalsRequest.mapFields(pick(["profileArn"])),
+      query: ListAgentGoalsRequest.mapFields(pick(["maxResults", "nextToken"])),
+    },
+    input: ListAgentGoalsRequest,
+    output: ListAgentGoalsResponseContent,
+    errors: [
+      wellArchitectedErrorAccessDeniedException,
+      wellArchitectedErrorInternalServerException,
+      wellArchitectedErrorThrottlingException,
+      wellArchitectedErrorValidationException,
+    ],
+  }) as const;
+
+const listAgentOrganizationalReportsOperation = () =>
+  ({
+    name: "ListAgentOrganizationalReports",
+    method: "GET",
+    path: "/api/v1/agent-organizational-reports",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      query: ListAgentOrganizationalReportsRequest.mapFields(
+        pick(["maxResults", "nextToken", "state"]),
       ),
     },
-    input: Schemas_ListAgentGoalsRequest,
-    output: Schemas_ListAgentGoalsResponseContent,
+    input: ListAgentOrganizationalReportsRequest,
+    output: ListAgentOrganizationalReportsResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -1980,12 +2224,12 @@ const listAgentProfilesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListAgentProfilesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListAgentProfilesRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListAgentProfilesRequest,
-    output: Schemas_ListAgentProfilesResponseContent,
+    input: ListAgentProfilesRequest,
+    output: ListAgentProfilesResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2007,21 +2251,21 @@ const listAgentRecommendationGenerationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAgentRecommendationGenerationsRequest.mapFields(
-        FxStruct_pick(["profileArn"]),
+      params: ListAgentRecommendationGenerationsRequest.mapFields(
+        pick(["profileArn"]),
       ),
-      query: Schemas_ListAgentRecommendationGenerationsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "recommendationType"]),
+      query: ListAgentRecommendationGenerationsRequest.mapFields(
+        pick(["maxResults", "nextToken", "recommendationType"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           maxResults: "MaxResults",
           nextToken: "NextToken",
           recommendationType: "RecommendationType",
         }),
       ),
     },
-    input: Schemas_ListAgentRecommendationGenerationsRequest,
-    output: Schemas_ListAgentRecommendationGenerationsResponseContent,
+    input: ListAgentRecommendationGenerationsRequest,
+    output: ListAgentRecommendationGenerationsResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2044,15 +2288,15 @@ const listAgentRecommendationItemsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAgentRecommendationItemsRequest.mapFields(
-        FxStruct_pick(["recommendationArn"]),
+      params: ListAgentRecommendationItemsRequest.mapFields(
+        pick(["recommendationArn"]),
       ),
-      query: Schemas_ListAgentRecommendationItemsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "type"]),
+      query: ListAgentRecommendationItemsRequest.mapFields(
+        pick(["maxResults", "nextToken", "type"]),
       ),
     },
-    input: Schemas_ListAgentRecommendationItemsRequest,
-    output: Schemas_ListAgentRecommendationItemsResponseContent,
+    input: ListAgentRecommendationItemsRequest,
+    output: ListAgentRecommendationItemsResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2075,15 +2319,13 @@ const listAgentRecommendationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAgentRecommendationsRequest.mapFields(
-        FxStruct_pick(["profileArn"]),
-      ),
-      query: Schemas_ListAgentRecommendationsRequest.mapFields(
-        FxStruct_pick(["pillar", "maxResults", "nextToken", "state"]),
+      params: ListAgentRecommendationsRequest.mapFields(pick(["profileArn"])),
+      query: ListAgentRecommendationsRequest.mapFields(
+        pick(["pillar", "maxResults", "nextToken", "state"]),
       ),
     },
-    input: Schemas_ListAgentRecommendationsRequest,
-    output: Schemas_ListAgentRecommendationsResponseContent,
+    input: ListAgentRecommendationsRequest,
+    output: ListAgentRecommendationsResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2106,11 +2348,9 @@ const listAnswersOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAnswersInput.mapFields(
-        FxStruct_pick(["WorkloadId", "LensAlias"]),
-      ),
-      query: Schemas_ListAnswersInput.mapFields(
-        FxStruct_pick([
+      params: ListAnswersInput.mapFields(pick(["WorkloadId", "LensAlias"])),
+      query: ListAnswersInput.mapFields(
+        pick([
           "QuestionPriority",
           "PillarId",
           "NextToken",
@@ -2119,8 +2359,8 @@ const listAnswersOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListAnswersInput,
-    output: Schemas_ListAnswersResponseContent,
+    input: ListAnswersInput,
+    output: ListAnswersResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2143,11 +2383,9 @@ const listCheckDetailsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListCheckDetailsInput.mapFields(
-        FxStruct_pick(["WorkloadId"]),
-      ),
-      payload: Schemas_ListCheckDetailsInput.mapFields(
-        FxStruct_pick([
+      params: ListCheckDetailsInput.mapFields(pick(["WorkloadId"])),
+      payload: ListCheckDetailsInput.mapFields(
+        pick([
           "PillarId",
           "NextToken",
           "QuestionId",
@@ -2157,8 +2395,8 @@ const listCheckDetailsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListCheckDetailsInput,
-    output: Schemas_ListCheckDetailsResponseContent,
+    input: ListCheckDetailsInput,
+    output: ListCheckDetailsResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2181,11 +2419,9 @@ const listCheckSummariesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListCheckSummariesInput.mapFields(
-        FxStruct_pick(["WorkloadId"]),
-      ),
-      payload: Schemas_ListCheckSummariesInput.mapFields(
-        FxStruct_pick([
+      params: ListCheckSummariesInput.mapFields(pick(["WorkloadId"])),
+      payload: ListCheckSummariesInput.mapFields(
+        pick([
           "PillarId",
           "NextToken",
           "QuestionId",
@@ -2195,8 +2431,8 @@ const listCheckSummariesOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListCheckSummariesInput,
-    output: Schemas_ListCheckSummariesResponseContent,
+    input: ListCheckSummariesInput,
+    output: ListCheckSummariesResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2219,11 +2455,11 @@ const listLensReviewImprovementsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListLensReviewImprovementsInput.mapFields(
-        FxStruct_pick(["WorkloadId", "LensAlias"]),
+      params: ListLensReviewImprovementsInput.mapFields(
+        pick(["WorkloadId", "LensAlias"]),
       ),
-      query: Schemas_ListLensReviewImprovementsInput.mapFields(
-        FxStruct_pick([
+      query: ListLensReviewImprovementsInput.mapFields(
+        pick([
           "QuestionPriority",
           "PillarId",
           "NextToken",
@@ -2232,8 +2468,8 @@ const listLensReviewImprovementsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListLensReviewImprovementsInput,
-    output: Schemas_ListLensReviewImprovementsResponseContent,
+    input: ListLensReviewImprovementsInput,
+    output: ListLensReviewImprovementsResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2256,15 +2492,13 @@ const listLensReviewsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListLensReviewsInput.mapFields(
-        FxStruct_pick(["WorkloadId"]),
-      ),
-      query: Schemas_ListLensReviewsInput.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults", "MilestoneNumber"]),
+      params: ListLensReviewsInput.mapFields(pick(["WorkloadId"])),
+      query: ListLensReviewsInput.mapFields(
+        pick(["NextToken", "MaxResults", "MilestoneNumber"]),
       ),
     },
-    input: Schemas_ListLensReviewsInput,
-    output: Schemas_ListLensReviewsResponseContent,
+    input: ListLensReviewsInput,
+    output: ListLensReviewsResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2287,20 +2521,13 @@ const listLensSharesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListLensSharesInput.mapFields(
-        FxStruct_pick(["LensAlias"]),
-      ),
-      query: Schemas_ListLensSharesInput.mapFields(
-        FxStruct_pick([
-          "SharedWithPrefix",
-          "Status",
-          "NextToken",
-          "MaxResults",
-        ]),
+      params: ListLensSharesInput.mapFields(pick(["LensAlias"])),
+      query: ListLensSharesInput.mapFields(
+        pick(["SharedWithPrefix", "Status", "NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListLensSharesInput,
-    output: Schemas_ListLensSharesResponseContent,
+    input: ListLensSharesInput,
+    output: ListLensSharesResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2323,18 +2550,12 @@ const listLensesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListLensesInput.mapFields(
-        FxStruct_pick([
-          "NextToken",
-          "LensName",
-          "MaxResults",
-          "LensType",
-          "LensStatus",
-        ]),
+      query: ListLensesInput.mapFields(
+        pick(["NextToken", "LensName", "MaxResults", "LensType", "LensStatus"]),
       ),
     },
-    input: Schemas_ListLensesInput,
-    output: Schemas_ListLensesResponseContent,
+    input: ListLensesInput,
+    output: ListLensesResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2356,15 +2577,11 @@ const listMilestonesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListMilestonesInput.mapFields(
-        FxStruct_pick(["WorkloadId"]),
-      ),
-      payload: Schemas_ListMilestonesInput.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
-      ),
+      params: ListMilestonesInput.mapFields(pick(["WorkloadId"])),
+      payload: ListMilestonesInput.mapFields(pick(["NextToken", "MaxResults"])),
     },
-    input: Schemas_ListMilestonesInput,
-    output: Schemas_ListMilestonesResponseContent,
+    input: ListMilestonesInput,
+    output: ListMilestonesResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2387,12 +2604,12 @@ const listNotificationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListNotificationsInput.mapFields(
-        FxStruct_pick(["ResourceArn", "NextToken", "WorkloadId", "MaxResults"]),
+      payload: ListNotificationsInput.mapFields(
+        pick(["ResourceArn", "NextToken", "WorkloadId", "MaxResults"]),
       ),
     },
-    input: Schemas_ListNotificationsInput,
-    output: Schemas_ListNotificationsResponseContent,
+    input: ListNotificationsInput,
+    output: ListNotificationsResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2414,12 +2631,12 @@ const listProfileNotificationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListProfileNotificationsInput.mapFields(
-        FxStruct_pick(["NextToken", "WorkloadId", "MaxResults"]),
+      query: ListProfileNotificationsInput.mapFields(
+        pick(["NextToken", "WorkloadId", "MaxResults"]),
       ),
     },
-    input: Schemas_ListProfileNotificationsInput,
-    output: Schemas_ListProfileNotificationsResponseContent,
+    input: ListProfileNotificationsInput,
+    output: ListProfileNotificationsResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2441,20 +2658,13 @@ const listProfileSharesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListProfileSharesInput.mapFields(
-        FxStruct_pick(["ProfileArn"]),
-      ),
-      query: Schemas_ListProfileSharesInput.mapFields(
-        FxStruct_pick([
-          "SharedWithPrefix",
-          "Status",
-          "NextToken",
-          "MaxResults",
-        ]),
+      params: ListProfileSharesInput.mapFields(pick(["ProfileArn"])),
+      query: ListProfileSharesInput.mapFields(
+        pick(["SharedWithPrefix", "Status", "NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListProfileSharesInput,
-    output: Schemas_ListProfileSharesResponseContent,
+    input: ListProfileSharesInput,
+    output: ListProfileSharesResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2477,8 +2687,8 @@ const listProfilesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListProfilesInput.mapFields(
-        FxStruct_pick([
+      query: ListProfilesInput.mapFields(
+        pick([
           "NextToken",
           "ProfileNamePrefix",
           "MaxResults",
@@ -2486,8 +2696,8 @@ const listProfilesOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListProfilesInput,
-    output: Schemas_ListProfilesResponseContent,
+    input: ListProfilesInput,
+    output: ListProfilesResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2509,15 +2719,15 @@ const listReviewTemplateAnswersOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListReviewTemplateAnswersInput.mapFields(
-        FxStruct_pick(["TemplateArn", "LensAlias"]),
+      params: ListReviewTemplateAnswersInput.mapFields(
+        pick(["TemplateArn", "LensAlias"]),
       ),
-      query: Schemas_ListReviewTemplateAnswersInput.mapFields(
-        FxStruct_pick(["PillarId", "NextToken", "MaxResults"]),
+      query: ListReviewTemplateAnswersInput.mapFields(
+        pick(["PillarId", "NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListReviewTemplateAnswersInput,
-    output: Schemas_ListReviewTemplateAnswersResponseContent,
+    input: ListReviewTemplateAnswersInput,
+    output: ListReviewTemplateAnswersResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2540,12 +2750,12 @@ const listReviewTemplatesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListReviewTemplatesInput.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListReviewTemplatesInput.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListReviewTemplatesInput,
-    output: Schemas_ListReviewTemplatesResponseContent,
+    input: ListReviewTemplatesInput,
+    output: ListReviewTemplatesResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2567,8 +2777,8 @@ const listShareInvitationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListShareInvitationsInput.mapFields(
-        FxStruct_pick([
+      query: ListShareInvitationsInput.mapFields(
+        pick([
           "LensNamePrefix",
           "NextToken",
           "ProfileNamePrefix",
@@ -2579,8 +2789,8 @@ const listShareInvitationsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListShareInvitationsInput,
-    output: Schemas_ListShareInvitationsResponseContent,
+    input: ListShareInvitationsInput,
+    output: ListShareInvitationsResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2598,12 +2808,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceInput.mapFields(
-        FxStruct_pick(["WorkloadArn"]),
-      ),
+      params: ListTagsForResourceInput.mapFields(pick(["WorkloadArn"])),
     },
-    input: Schemas_ListTagsForResourceInput,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceInput,
+    output: ListTagsForResourceResponseContent,
     errors: [
       wellArchitectedErrorInternalServerException,
       wellArchitectedErrorResourceNotFoundException,
@@ -2623,20 +2831,13 @@ const listTemplateSharesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTemplateSharesInput.mapFields(
-        FxStruct_pick(["TemplateArn"]),
-      ),
-      query: Schemas_ListTemplateSharesInput.mapFields(
-        FxStruct_pick([
-          "SharedWithPrefix",
-          "Status",
-          "NextToken",
-          "MaxResults",
-        ]),
+      params: ListTemplateSharesInput.mapFields(pick(["TemplateArn"])),
+      query: ListTemplateSharesInput.mapFields(
+        pick(["SharedWithPrefix", "Status", "NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListTemplateSharesInput,
-    output: Schemas_ListTemplateSharesResponseContent,
+    input: ListTemplateSharesInput,
+    output: ListTemplateSharesResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2659,20 +2860,13 @@ const listWorkloadSharesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListWorkloadSharesInput.mapFields(
-        FxStruct_pick(["WorkloadId"]),
-      ),
-      query: Schemas_ListWorkloadSharesInput.mapFields(
-        FxStruct_pick([
-          "SharedWithPrefix",
-          "Status",
-          "NextToken",
-          "MaxResults",
-        ]),
+      params: ListWorkloadSharesInput.mapFields(pick(["WorkloadId"])),
+      query: ListWorkloadSharesInput.mapFields(
+        pick(["SharedWithPrefix", "Status", "NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListWorkloadSharesInput,
-    output: Schemas_ListWorkloadSharesResponseContent,
+    input: ListWorkloadSharesInput,
+    output: ListWorkloadSharesResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2695,15 +2889,60 @@ const listWorkloadsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListWorkloadsInput.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults", "WorkloadNamePrefix"]),
+      payload: ListWorkloadsInput.mapFields(
+        pick(["NextToken", "MaxResults", "WorkloadNamePrefix"]),
       ),
     },
-    input: Schemas_ListWorkloadsInput,
-    output: Schemas_ListWorkloadsResponseContent,
+    input: ListWorkloadsInput,
+    output: ListWorkloadsResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
+      wellArchitectedErrorThrottlingException,
+      wellArchitectedErrorValidationException,
+    ],
+  }) as const;
+
+const putAgentPreferencesOperation = () =>
+  ({
+    name: "PutAgentPreferences",
+    method: "PUT",
+    path: "/api/v1/agent-preferences",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: PutAgentPreferencesRequest.mapFields(pick(["preferences"])),
+    },
+    input: PutAgentPreferencesRequest,
+    output: Empty(200),
+    errors: [
+      wellArchitectedErrorAccessDeniedException,
+      wellArchitectedErrorConflictException,
+      wellArchitectedErrorInternalServerException,
+      wellArchitectedErrorThrottlingException,
+      wellArchitectedErrorValidationException,
+    ],
+  }) as const;
+
+const putAgentProfilePolicyOperation = () =>
+  ({
+    name: "PutAgentProfilePolicy",
+    method: "PUT",
+    path: "/api/v1/agent-profiles/:profileArn/policy",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: PutAgentProfilePolicyRequest.mapFields(pick(["profileArn"])),
+      payload: PutAgentProfilePolicyRequest.mapFields(pick(["policy"])),
+    },
+    input: PutAgentProfilePolicyRequest,
+    output: Empty(200),
+    errors: [
+      wellArchitectedErrorAccessDeniedException,
+      wellArchitectedErrorInternalServerException,
+      wellArchitectedErrorResourceNotFoundException,
       wellArchitectedErrorThrottlingException,
       wellArchitectedErrorValidationException,
     ],
@@ -2718,15 +2957,67 @@ const putAgentRecommendationFeedbackOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutAgentRecommendationFeedbackRequest.mapFields(
-        FxStruct_pick(["recommendationArn"]),
+      params: PutAgentRecommendationFeedbackRequest.mapFields(
+        pick(["recommendationArn"]),
       ),
-      payload: Schemas_PutAgentRecommendationFeedbackRequest.mapFields(
-        FxStruct_pick(["comments", "feedbackCategory", "type"]),
+      payload: PutAgentRecommendationFeedbackRequest.mapFields(
+        pick(["comments", "feedbackCategory", "type"]),
       ),
     },
-    input: Schemas_PutAgentRecommendationFeedbackRequest,
-    output: HttpApiSchema_Empty(200),
+    input: PutAgentRecommendationFeedbackRequest,
+    output: Empty(200),
+    errors: [
+      wellArchitectedErrorAccessDeniedException,
+      wellArchitectedErrorInternalServerException,
+      wellArchitectedErrorResourceNotFoundException,
+      wellArchitectedErrorThrottlingException,
+      wellArchitectedErrorValidationException,
+    ],
+  }) as const;
+
+const putAgentRecommendationPolicyOperation = () =>
+  ({
+    name: "PutAgentRecommendationPolicy",
+    method: "PUT",
+    path: "/api/v1/agent-recommendations/:recommendationArn/policy",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: PutAgentRecommendationPolicyRequest.mapFields(
+        pick(["recommendationArn"]),
+      ),
+      payload: PutAgentRecommendationPolicyRequest.mapFields(pick(["policy"])),
+    },
+    input: PutAgentRecommendationPolicyRequest,
+    output: Empty(200),
+    errors: [
+      wellArchitectedErrorAccessDeniedException,
+      wellArchitectedErrorInternalServerException,
+      wellArchitectedErrorResourceNotFoundException,
+      wellArchitectedErrorThrottlingException,
+      wellArchitectedErrorValidationException,
+    ],
+  }) as const;
+
+const sendAgentOrganizationalReportDataToS3Operation = () =>
+  ({
+    name: "SendAgentOrganizationalReportDataToS3",
+    method: "POST",
+    path: "/api/v1/agent-organizational-reports/:reportId/send-to-s3",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: SendAgentOrganizationalReportDataToS3Request.mapFields(
+        pick(["reportId"]),
+      ),
+      payload: SendAgentOrganizationalReportDataToS3Request.mapFields(
+        pick(["bucketArn", "objectKey", "format"]),
+      ),
+    },
+    input: SendAgentOrganizationalReportDataToS3Request,
+    output: SendAgentOrganizationalReportDataToS3ResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2745,15 +3036,15 @@ const startAgentRecommendationGenerationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StartAgentRecommendationGenerationRequest.mapFields(
-        FxStruct_pick(["profileArn"]),
+      params: StartAgentRecommendationGenerationRequest.mapFields(
+        pick(["profileArn"]),
       ),
-      payload: Schemas_StartAgentRecommendationGenerationRequest.mapFields(
-        FxStruct_pick(["types", "scope", "name", "additionalContext"]),
+      payload: StartAgentRecommendationGenerationRequest.mapFields(
+        pick(["types", "scope", "name", "additionalContext"]),
       ),
     },
-    input: Schemas_StartAgentRecommendationGenerationRequest,
-    output: Schemas_StartAgentRecommendationGenerationResponseContent,
+    input: StartAgentRecommendationGenerationRequest,
+    output: StartAgentRecommendationGenerationResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -2773,13 +3064,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceInput.mapFields(
-        FxStruct_pick(["WorkloadArn"]),
-      ),
-      payload: Schemas_TagResourceInput.mapFields(FxStruct_pick(["Tags"])),
+      params: TagResourceInput.mapFields(pick(["WorkloadArn"])),
+      payload: TagResourceInput.mapFields(pick(["Tags"])),
     },
-    input: Schemas_TagResourceInput,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceInput,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorInternalServerException,
       wellArchitectedErrorResourceNotFoundException,
@@ -2795,19 +3084,15 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceInput.mapFields(
-        FxStruct_pick(["WorkloadArn"]),
-      ),
-      query: Schemas_UntagResourceInput.mapFields(
-        FxStruct_pick(["TagKeys"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: UntagResourceInput.mapFields(pick(["WorkloadArn"])),
+      query: UntagResourceInput.mapFields(pick(["TagKeys"])).pipe(
+        encodeKeys({
           TagKeys: "tagKeys",
         }),
       ),
     },
-    input: Schemas_UntagResourceInput,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceInput,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorInternalServerException,
       wellArchitectedErrorResourceNotFoundException,
@@ -2824,15 +3109,13 @@ const updateAgentContextOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateAgentContextRequest.mapFields(
-        FxStruct_pick(["profileArn", "id"]),
-      ),
-      payload: Schemas_UpdateAgentContextRequest.mapFields(
-        FxStruct_pick(["clientToken", "title", "content"]),
+      params: UpdateAgentContextRequest.mapFields(pick(["profileArn", "id"])),
+      payload: UpdateAgentContextRequest.mapFields(
+        pick(["clientToken", "title", "content"]),
       ),
     },
-    input: Schemas_UpdateAgentContextRequest,
-    output: Schemas_UpdateAgentContextResponseContent,
+    input: UpdateAgentContextRequest,
+    output: UpdateAgentContextResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2852,15 +3135,49 @@ const updateAgentGoalOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateAgentGoalRequest.mapFields(
-        FxStruct_pick(["profileArn", "id"]),
-      ),
-      payload: Schemas_UpdateAgentGoalRequest.mapFields(
-        FxStruct_pick(["pillars", "clientToken", "description", "title"]),
+      params: UpdateAgentGoalRequest.mapFields(pick(["profileArn", "id"])),
+      payload: UpdateAgentGoalRequest.mapFields(
+        pick(["pillars", "clientToken", "description", "title"]),
       ),
     },
-    input: Schemas_UpdateAgentGoalRequest,
-    output: Schemas_UpdateAgentGoalResponseContent,
+    input: UpdateAgentGoalRequest,
+    output: UpdateAgentGoalResponseContent,
+    errors: [
+      wellArchitectedErrorAccessDeniedException,
+      wellArchitectedErrorInternalServerException,
+      wellArchitectedErrorResourceNotFoundException,
+      wellArchitectedErrorThrottlingException,
+      wellArchitectedErrorValidationException,
+    ],
+  }) as const;
+
+const updateAgentOrganizationalProfileOperation = () =>
+  ({
+    name: "UpdateAgentOrganizationalProfile",
+    method: "PUT",
+    path: "/api/v1/agent-organizational-profiles/:profileArn",
+    idempotencyTokens: ["clientToken"],
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: UpdateAgentOrganizationalProfileRequest.mapFields(
+        pick(["profileArn"]),
+      ),
+      payload: UpdateAgentOrganizationalProfileRequest.mapFields(
+        pick([
+          "pillars",
+          "businessOverview",
+          "organizationalAggregationConfiguration",
+          "clientToken",
+          "displayName",
+          "description",
+          "deletionProtection",
+        ]),
+      ),
+    },
+    input: UpdateAgentOrganizationalProfileRequest,
+    output: UpdateAgentOrganizationalProfileResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2880,11 +3197,9 @@ const updateAgentProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateAgentProfileRequest.mapFields(
-        FxStruct_pick(["profileArn"]),
-      ),
-      payload: Schemas_UpdateAgentProfileRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateAgentProfileRequest.mapFields(pick(["profileArn"])),
+      payload: UpdateAgentProfileRequest.mapFields(
+        pick([
           "pillars",
           "executionRoleArn",
           "businessOverview",
@@ -2896,12 +3211,13 @@ const updateAgentProfileOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateAgentProfileRequest,
-    output: Schemas_UpdateAgentProfileResponseContent,
+    input: UpdateAgentProfileRequest,
+    output: UpdateAgentProfileResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
       wellArchitectedErrorResourceNotFoundException,
+      wellArchitectedErrorServiceQuotaExceededException,
       wellArchitectedErrorThrottlingException,
       wellArchitectedErrorValidationException,
     ],
@@ -2916,15 +3232,15 @@ const updateAgentRecommendationStatusOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateAgentRecommendationStatusRequest.mapFields(
-        FxStruct_pick(["recommendationArn"]),
+      params: UpdateAgentRecommendationStatusRequest.mapFields(
+        pick(["recommendationArn"]),
       ),
-      payload: Schemas_UpdateAgentRecommendationStatusRequest.mapFields(
-        FxStruct_pick(["updateReason", "status"]),
+      payload: UpdateAgentRecommendationStatusRequest.mapFields(
+        pick(["updateReason", "status"]),
       ),
     },
-    input: Schemas_UpdateAgentRecommendationStatusRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateAgentRecommendationStatusRequest,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorInternalServerException,
@@ -2943,11 +3259,11 @@ const updateAnswerOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateAnswerInput.mapFields(
-        FxStruct_pick(["WorkloadId", "QuestionId", "LensAlias"]),
+      params: UpdateAnswerInput.mapFields(
+        pick(["WorkloadId", "QuestionId", "LensAlias"]),
       ),
-      payload: Schemas_UpdateAnswerInput.mapFields(
-        FxStruct_pick([
+      payload: UpdateAnswerInput.mapFields(
+        pick([
           "SelectedChoices",
           "ChoiceUpdates",
           "IsApplicable",
@@ -2956,8 +3272,8 @@ const updateAnswerOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateAnswerInput,
-    output: Schemas_UpdateAnswerResponseContent,
+    input: UpdateAnswerInput,
+    output: UpdateAnswerResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -2977,16 +3293,16 @@ const updateGlobalSettingsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateGlobalSettingsInput.mapFields(
-        FxStruct_pick([
+      payload: UpdateGlobalSettingsInput.mapFields(
+        pick([
           "DiscoveryIntegrationStatus",
           "JiraConfiguration",
           "OrganizationSharingStatus",
         ]),
       ),
     },
-    input: Schemas_UpdateGlobalSettingsInput,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateGlobalSettingsInput,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -3006,15 +3322,13 @@ const updateIntegrationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateIntegrationInput.mapFields(
-        FxStruct_pick(["WorkloadId"]),
-      ),
-      payload: Schemas_UpdateIntegrationInput.mapFields(
-        FxStruct_pick(["ClientRequestToken", "IntegratingService"]),
+      params: UpdateIntegrationInput.mapFields(pick(["WorkloadId"])),
+      payload: UpdateIntegrationInput.mapFields(
+        pick(["ClientRequestToken", "IntegratingService"]),
       ),
     },
-    input: Schemas_UpdateIntegrationInput,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateIntegrationInput,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -3034,15 +3348,15 @@ const updateLensReviewOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateLensReviewInput.mapFields(
-        FxStruct_pick(["WorkloadId", "LensAlias"]),
+      params: UpdateLensReviewInput.mapFields(
+        pick(["WorkloadId", "LensAlias"]),
       ),
-      payload: Schemas_UpdateLensReviewInput.mapFields(
-        FxStruct_pick(["LensNotes", "JiraConfiguration", "PillarNotes"]),
+      payload: UpdateLensReviewInput.mapFields(
+        pick(["LensNotes", "JiraConfiguration", "PillarNotes"]),
       ),
     },
-    input: Schemas_UpdateLensReviewInput,
-    output: Schemas_UpdateLensReviewResponseContent,
+    input: UpdateLensReviewInput,
+    output: UpdateLensReviewResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -3062,15 +3376,13 @@ const updateProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateProfileInput.mapFields(
-        FxStruct_pick(["ProfileArn"]),
-      ),
-      payload: Schemas_UpdateProfileInput.mapFields(
-        FxStruct_pick(["ProfileQuestions", "ProfileDescription"]),
+      params: UpdateProfileInput.mapFields(pick(["ProfileArn"])),
+      payload: UpdateProfileInput.mapFields(
+        pick(["ProfileQuestions", "ProfileDescription"]),
       ),
     },
-    input: Schemas_UpdateProfileInput,
-    output: Schemas_UpdateProfileResponseContent,
+    input: UpdateProfileInput,
+    output: UpdateProfileResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -3090,11 +3402,9 @@ const updateReviewTemplateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateReviewTemplateInput.mapFields(
-        FxStruct_pick(["TemplateArn"]),
-      ),
-      payload: Schemas_UpdateReviewTemplateInput.mapFields(
-        FxStruct_pick([
+      params: UpdateReviewTemplateInput.mapFields(pick(["TemplateArn"])),
+      payload: UpdateReviewTemplateInput.mapFields(
+        pick([
           "LensesToAssociate",
           "Description",
           "LensesToDisassociate",
@@ -3103,8 +3413,8 @@ const updateReviewTemplateOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateReviewTemplateInput,
-    output: Schemas_UpdateReviewTemplateResponseContent,
+    input: UpdateReviewTemplateInput,
+    output: UpdateReviewTemplateResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -3124,11 +3434,11 @@ const updateReviewTemplateAnswerOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateReviewTemplateAnswerInput.mapFields(
-        FxStruct_pick(["TemplateArn", "QuestionId", "LensAlias"]),
+      params: UpdateReviewTemplateAnswerInput.mapFields(
+        pick(["TemplateArn", "QuestionId", "LensAlias"]),
       ),
-      payload: Schemas_UpdateReviewTemplateAnswerInput.mapFields(
-        FxStruct_pick([
+      payload: UpdateReviewTemplateAnswerInput.mapFields(
+        pick([
           "SelectedChoices",
           "ChoiceUpdates",
           "IsApplicable",
@@ -3137,8 +3447,8 @@ const updateReviewTemplateAnswerOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateReviewTemplateAnswerInput,
-    output: Schemas_UpdateReviewTemplateAnswerResponseContent,
+    input: UpdateReviewTemplateAnswerInput,
+    output: UpdateReviewTemplateAnswerResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -3158,15 +3468,15 @@ const updateReviewTemplateLensReviewOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateReviewTemplateLensReviewInput.mapFields(
-        FxStruct_pick(["TemplateArn", "LensAlias"]),
+      params: UpdateReviewTemplateLensReviewInput.mapFields(
+        pick(["TemplateArn", "LensAlias"]),
       ),
-      payload: Schemas_UpdateReviewTemplateLensReviewInput.mapFields(
-        FxStruct_pick(["LensNotes", "PillarNotes"]),
+      payload: UpdateReviewTemplateLensReviewInput.mapFields(
+        pick(["LensNotes", "PillarNotes"]),
       ),
     },
-    input: Schemas_UpdateReviewTemplateLensReviewInput,
-    output: Schemas_UpdateReviewTemplateLensReviewResponseContent,
+    input: UpdateReviewTemplateLensReviewInput,
+    output: UpdateReviewTemplateLensReviewResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -3186,15 +3496,13 @@ const updateShareInvitationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateShareInvitationInput.mapFields(
-        FxStruct_pick(["ShareInvitationId"]),
-      ),
-      payload: Schemas_UpdateShareInvitationInput.mapFields(
-        FxStruct_pick(["ShareInvitationAction"]),
+      params: UpdateShareInvitationInput.mapFields(pick(["ShareInvitationId"])),
+      payload: UpdateShareInvitationInput.mapFields(
+        pick(["ShareInvitationAction"]),
       ),
     },
-    input: Schemas_UpdateShareInvitationInput,
-    output: Schemas_UpdateShareInvitationResponseContent,
+    input: UpdateShareInvitationInput,
+    output: UpdateShareInvitationResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -3214,11 +3522,9 @@ const updateWorkloadOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateWorkloadInput.mapFields(
-        FxStruct_pick(["WorkloadId"]),
-      ),
-      payload: Schemas_UpdateWorkloadInput.mapFields(
-        FxStruct_pick([
+      params: UpdateWorkloadInput.mapFields(pick(["WorkloadId"])),
+      payload: UpdateWorkloadInput.mapFields(
+        pick([
           "ArchitecturalDesign",
           "Description",
           "ReviewOwner",
@@ -3239,8 +3545,8 @@ const updateWorkloadOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateWorkloadInput,
-    output: Schemas_UpdateWorkloadResponseContent,
+    input: UpdateWorkloadInput,
+    output: UpdateWorkloadResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -3260,15 +3566,13 @@ const updateWorkloadShareOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateWorkloadShareInput.mapFields(
-        FxStruct_pick(["ShareId", "WorkloadId"]),
+      params: UpdateWorkloadShareInput.mapFields(
+        pick(["ShareId", "WorkloadId"]),
       ),
-      payload: Schemas_UpdateWorkloadShareInput.mapFields(
-        FxStruct_pick(["PermissionType"]),
-      ),
+      payload: UpdateWorkloadShareInput.mapFields(pick(["PermissionType"])),
     },
-    input: Schemas_UpdateWorkloadShareInput,
-    output: Schemas_UpdateWorkloadShareResponseContent,
+    input: UpdateWorkloadShareInput,
+    output: UpdateWorkloadShareResponseContent,
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -3288,15 +3592,15 @@ const upgradeLensReviewOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpgradeLensReviewInput.mapFields(
-        FxStruct_pick(["WorkloadId", "LensAlias"]),
+      params: UpgradeLensReviewInput.mapFields(
+        pick(["WorkloadId", "LensAlias"]),
       ),
-      payload: Schemas_UpgradeLensReviewInput.mapFields(
-        FxStruct_pick(["ClientRequestToken", "MilestoneName"]),
+      payload: UpgradeLensReviewInput.mapFields(
+        pick(["ClientRequestToken", "MilestoneName"]),
       ),
     },
-    input: Schemas_UpgradeLensReviewInput,
-    output: HttpApiSchema_Empty(200),
+    input: UpgradeLensReviewInput,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -3318,15 +3622,15 @@ const upgradeProfileVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpgradeProfileVersionInput.mapFields(
-        FxStruct_pick(["WorkloadId", "ProfileArn"]),
+      params: UpgradeProfileVersionInput.mapFields(
+        pick(["WorkloadId", "ProfileArn"]),
       ),
-      payload: Schemas_UpgradeProfileVersionInput.mapFields(
-        FxStruct_pick(["ClientRequestToken", "MilestoneName"]),
+      payload: UpgradeProfileVersionInput.mapFields(
+        pick(["ClientRequestToken", "MilestoneName"]),
       ),
     },
-    input: Schemas_UpgradeProfileVersionInput,
-    output: HttpApiSchema_Empty(200),
+    input: UpgradeProfileVersionInput,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -3347,15 +3651,15 @@ const upgradeReviewTemplateLensReviewOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpgradeReviewTemplateLensReviewInput.mapFields(
-        FxStruct_pick(["TemplateArn", "LensAlias"]),
+      params: UpgradeReviewTemplateLensReviewInput.mapFields(
+        pick(["TemplateArn", "LensAlias"]),
       ),
-      payload: Schemas_UpgradeReviewTemplateLensReviewInput.mapFields(
-        FxStruct_pick(["ClientRequestToken"]),
+      payload: UpgradeReviewTemplateLensReviewInput.mapFields(
+        pick(["ClientRequestToken"]),
       ),
     },
-    input: Schemas_UpgradeReviewTemplateLensReviewInput,
-    output: HttpApiSchema_Empty(200),
+    input: UpgradeReviewTemplateLensReviewInput,
+    output: Empty(200),
     errors: [
       wellArchitectedErrorAccessDeniedException,
       wellArchitectedErrorConflictException,
@@ -3368,245 +3672,329 @@ const upgradeReviewTemplateLensReviewOperation = () =>
 
 /** Associate a lens to a workload. Success means AWS accepted the request. */
 export const makeAssociateLenses = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(associateLensesOperation()),
   );
 
 /** Associate a profile with a workload. Success means AWS accepted the request. */
 export const makeAssociateProfiles = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(associateProfilesOperation()),
+  );
+
+/** Creates a Basic profile for the calling account. No configuration input is required because the account and region are inferred from the caller. The profile uses the reserved name basic. This operation is idempotent. Calling it twice returns the same ARN. Each account can have at most one Basic profile. */
+export const makeCreateAgentBasicProfile = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(wellArchitectedService)(
+      createAgentBasicProfileOperation(),
+    ),
   );
 
 /** Creates a context associated with an optimization profile. Contexts provide application and environment information used during recommendation generation. */
 export const makeCreateAgentContext = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(createAgentContextOperation()),
   );
 
 /** Creates an optimization goal associated with a profile. Goals define specific targets and objectives for the optimization process. */
 export const makeCreateAgentGoal = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(createAgentGoalOperation()),
+  );
+
+/** Creates an Organizational Profile for use with AWS Organizations integration. Organizational Profiles are scoped to an AWS Organization and do not require an execution role or aggregation configuration. The organization is inferred from the caller's identity. */
+export const makeCreateAgentOrganizationalProfile = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(wellArchitectedService)(
+      createAgentOrganizationalProfileOperation(),
+    ),
+  );
+
+/** Creates an Organizational Report, which is an asynchronously-materialized, point-in-time snapshot of recommendations across all Agent Profiles within the caller's AWS Organization. You can optionally narrow the scope with filters. The operation is idempotent on the caller-supplied clientToken. The AWS Organization the report belongs to is inferred from the caller's authorization context. Reports are retained for 90 days from creation, after which they are automatically deleted. Use DeleteAgentOrganizationalReport to delete a report earlier. */
+export const makeCreateAgentOrganizationalReport = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(wellArchitectedService)(
+      createAgentOrganizationalReportOperation(),
+    ),
   );
 
 /** Creates an optimization profile that defines the scope and configuration for generating recommendations. A profile specifies the execution role, target pillars, and aggregation settings for analyzing your Amazon Web Services resources. */
 export const makeCreateAgentProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(createAgentProfileOperation()),
   );
 
 /** Create a lens share. */
 export const makeCreateLensShare = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(createLensShareOperation()),
   );
 
 /** Create a new lens version. */
 export const makeCreateLensVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(createLensVersionOperation()),
   );
 
 /** Create a milestone for an existing workload. */
 export const makeCreateMilestone = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(createMilestoneOperation()),
   );
 
 /** Create a profile. */
 export const makeCreateProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(createProfileOperation()),
   );
 
 /** Create a profile share. */
 export const makeCreateProfileShare = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(createProfileShareOperation()),
   );
 
 /** Create a review template. */
 export const makeCreateReviewTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(createReviewTemplateOperation()),
   );
 
 /** Create a review template share. */
 export const makeCreateTemplateShare = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(createTemplateShareOperation()),
   );
 
 /** Create a new workload. */
 export const makeCreateWorkload = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(createWorkloadOperation()),
   );
 
 /** Create a workload share. */
 export const makeCreateWorkloadShare = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(createWorkloadShareOperation()),
   );
 
 /** Deletes a context associated with a profile. Success means AWS accepted the request. */
 export const makeDeleteAgentContext = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(deleteAgentContextOperation()),
   );
 
 /** Deletes an optimization goal from a profile. Success means AWS accepted the request. */
 export const makeDeleteAgentGoal = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(deleteAgentGoalOperation()),
+  );
+
+/** Deletes an Organizational Report and its associated artifacts. The operation is idempotent, so repeated calls for a report that has already been deleted return success. Success means AWS accepted the request. */
+export const makeDeleteAgentOrganizationalReport = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(wellArchitectedService)(
+      deleteAgentOrganizationalReportOperation(),
+    ),
   );
 
 /** Deletes an optimization profile and its associated configuration. This action cannot be undone. Success means AWS accepted the request. */
 export const makeDeleteAgentProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(deleteAgentProfileOperation()),
+  );
+
+/** Removes the resource-based policy from an Agent Profile. This revokes all cross-account access previously granted by the policy. Only the profile owner can call this operation. Success means AWS accepted the request. */
+export const makeDeleteAgentProfilePolicy = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(wellArchitectedService)(
+      deleteAgentProfilePolicyOperation(),
+    ),
+  );
+
+/** Removes the resource-based policy from an individual Agent Recommendation. This revokes all cross-account access previously granted by the policy. The recommendation owner or any principal with profile write access on the parent profile can call this operation. Success means AWS accepted the request. */
+export const makeDeleteAgentRecommendationPolicy = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(wellArchitectedService)(
+      deleteAgentRecommendationPolicyOperation(),
+    ),
   );
 
 /** Delete an existing lens. Success means AWS accepted the request. */
 export const makeDeleteLens = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(deleteLensOperation()),
   );
 
 /** Delete a lens share. Success means AWS accepted the request. */
 export const makeDeleteLensShare = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(deleteLensShareOperation()),
   );
 
 /** Delete a profile. Success means AWS accepted the request. */
 export const makeDeleteProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(deleteProfileOperation()),
   );
 
 /** Delete a profile share. Success means AWS accepted the request. */
 export const makeDeleteProfileShare = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(deleteProfileShareOperation()),
   );
 
 /** Delete a review template. Success means AWS accepted the request. */
 export const makeDeleteReviewTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(deleteReviewTemplateOperation()),
   );
 
 /** Delete a review template share. Success means AWS accepted the request. */
 export const makeDeleteTemplateShare = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(deleteTemplateShareOperation()),
   );
 
 /** Delete an existing workload. Success means AWS accepted the request. */
 export const makeDeleteWorkload = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(deleteWorkloadOperation()),
   );
 
 /** Delete a workload share. Success means AWS accepted the request. */
 export const makeDeleteWorkloadShare = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(deleteWorkloadShareOperation()),
   );
 
 /** Disassociate a lens from a workload. Success means AWS accepted the request. */
 export const makeDisassociateLenses = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(disassociateLensesOperation()),
   );
 
 /** Disassociate a profile from a workload. Success means AWS accepted the request. */
 export const makeDisassociateProfiles = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(disassociateProfilesOperation()),
   );
 
 /** Export an existing lens. */
 export const makeExportLens = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(exportLensOperation()),
   );
 
 /** Retrieves detailed information about a specific context associated with a profile. */
 export const makeGetAgentContext = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(getAgentContextOperation()),
   );
 
 /** Retrieves detailed information about a specific optimization goal. */
 export const makeGetAgentGoal = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(getAgentGoalOperation()),
+  );
+
+/** Retrieves metadata and current state for a single Organizational Report. The coverageSummary is populated once the report reaches COMPLETED and is absent for reports still in progress or in a failed state. */
+export const makeGetAgentOrganizationalReport = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(wellArchitectedService)(
+      getAgentOrganizationalReportOperation(),
+    ),
+  );
+
+/** Retrieves the data artifact for a completed Organizational Report as a short-lived presigned S3 URL. The response contains the URL in downloadUrl and its expiration in expiresAt. To have the service write the artifact directly into a caller-owned bucket instead, use SendAgentOrganizationalReportDataToS3. */
+export const makeGetAgentOrganizationalReportData = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(wellArchitectedService)(
+      getAgentOrganizationalReportDataOperation(),
+    ),
+  );
+
+/** Returns the caller's complete set of Well-Architected Agent preferences with their current states. */
+export const makeGetAgentPreferences = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(wellArchitectedService)(getAgentPreferencesOperation()),
   );
 
 /** Retrieves detailed information about an optimization profile, including its configuration and metadata. */
 export const makeGetAgentProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(getAgentProfileOperation()),
   );
 
-/** Retrieves detailed information about a specific optimization recommendation, including its impact analysis, content, and implementation guidance. */
+/** Retrieves the resource-based policy attached to an Agent Profile. Only the profile owner can call this operation. */
+export const makeGetAgentProfilePolicy = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(wellArchitectedService)(getAgentProfilePolicyOperation()),
+  );
+
+/** Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it. */
 export const makeGetAgentRecommendation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(
       getAgentRecommendationOperation(),
     ),
   );
 
-/** Retrieves information about a recommendation generation process, including its status, progress, and results. Recommendation generation is asynchronous: poll this operation until status reaches a terminal value of COMPLETED (results are ready) or ERROR (see errorDetails). Intermediate values are QUEUED and IN_PROGRESS. */
+/** Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it. */
 export const makeGetAgentRecommendationGeneration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(
       getAgentRecommendationGenerationOperation(),
     ),
   );
 
+/** Retrieves the resource-based policy attached to an individual Agent Recommendation. The recommendation owner or any principal with profile write access on the parent profile can call this operation. */
+export const makeGetAgentRecommendationPolicy = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(wellArchitectedService)(
+      getAgentRecommendationPolicyOperation(),
+    ),
+  );
+
 /** Get the answer to a specific question in a workload review. */
 export const makeGetAnswer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(getAnswerOperation()),
   );
 
 /** Get a consolidated report of your workloads. This call returns one page. Use getConsolidatedReportPages to read subsequent pages. */
 export const makeGetConsolidatedReport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(getConsolidatedReportOperation()),
   );
 
 /** Global settings for all workloads. */
 export const makeGetGlobalSettings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(getGlobalSettingsOperation()),
   );
 
 /** Get an existing lens. */
 export const makeGetLens = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(getLensOperation()),
   );
 
 /** Get lens review. */
 export const makeGetLensReview = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(getLensReviewOperation()),
   );
 
 /** Get lens review report. */
 export const makeGetLensReviewReport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(getLensReviewReportOperation()),
   );
 
 /** Get lens version differences. */
 export const makeGetLensVersionDifference = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(
       getLensVersionDifferenceOperation(),
     ),
@@ -3614,31 +4002,31 @@ export const makeGetLensVersionDifference = () =>
 
 /** Get a milestone for an existing workload. */
 export const makeGetMilestone = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(getMilestoneOperation()),
   );
 
 /** Get profile information. */
 export const makeGetProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(getProfileOperation()),
   );
 
 /** Get profile template. */
 export const makeGetProfileTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(getProfileTemplateOperation()),
   );
 
 /** Get review template. */
 export const makeGetReviewTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(getReviewTemplateOperation()),
   );
 
 /** Get review template answer. */
 export const makeGetReviewTemplateAnswer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(
       getReviewTemplateAnswerOperation(),
     ),
@@ -3646,7 +4034,7 @@ export const makeGetReviewTemplateAnswer = () =>
 
 /** Get a lens review associated with a review template. */
 export const makeGetReviewTemplateLensReview = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(
       getReviewTemplateLensReviewOperation(),
     ),
@@ -3654,53 +4042,61 @@ export const makeGetReviewTemplateLensReview = () =>
 
 /** Get an existing workload. */
 export const makeGetWorkload = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(getWorkloadOperation()),
   );
 
 /** Import a new custom lens or update an existing custom lens. */
 export const makeImportLens = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(importLensOperation()),
   );
 
 /** Lists contexts associated with a profile. This call returns one page. Use listAgentContextsPages to read subsequent pages. */
 export const makeListAgentContexts = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(listAgentContextsOperation()),
   );
 
 /** Lists optimization goals associated with a specified profile. Goals define specific targets and objectives for the optimization process. This call returns one page. Use listAgentGoalsPages to read subsequent pages. */
 export const makeListAgentGoals = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(listAgentGoalsOperation()),
+  );
+
+/** Lists Organizational Reports owned by the caller's account within the caller's AWS Organization, ordered by most recently created first. Supports pagination and an optional state filter. This call returns one page. Use listAgentOrganizationalReportsPages to read subsequent pages. */
+export const makeListAgentOrganizationalReports = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(wellArchitectedService)(
+      listAgentOrganizationalReportsOperation(),
+    ),
   );
 
 /** Lists optimization profiles in your account. Profiles define the scope and configuration for generating optimization recommendations. This call returns one page. Use listAgentProfilesPages to read subsequent pages. */
 export const makeListAgentProfiles = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(listAgentProfilesOperation()),
   );
 
-/** Lists recommendation generation processes for a specified profile. This call returns one page. Use listAgentRecommendationGenerationsPages to read subsequent pages. */
+/** Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it. This call returns one page. Use listAgentRecommendationGenerationsPages to read subsequent pages. */
 export const makeListAgentRecommendationGenerations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(
       listAgentRecommendationGenerationsOperation(),
     ),
   );
 
-/** Lists recommendation items for a specific recommendation. Recommendation items provide detailed information about individual optimization opportunities. This call returns one page. Use listAgentRecommendationItemsPages to read subsequent pages. */
+/** Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it. This call returns one page. Use listAgentRecommendationItemsPages to read subsequent pages. */
 export const makeListAgentRecommendationItems = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(
       listAgentRecommendationItemsOperation(),
     ),
   );
 
-/** Lists active optimization recommendations for a specified profile with optional filtering by state. This call returns one page. Use listAgentRecommendationsPages to read subsequent pages. */
+/** Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it. This call returns one page. Use listAgentRecommendationsPages to read subsequent pages. */
 export const makeListAgentRecommendations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(
       listAgentRecommendationsOperation(),
     ),
@@ -3708,25 +4104,25 @@ export const makeListAgentRecommendations = () =>
 
 /** List of answers for a particular workload and lens. This call returns one page. Use listAnswersPages to read subsequent pages. */
 export const makeListAnswers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(listAnswersOperation()),
   );
 
 /** List of Trusted Advisor check details by account related to the workload. This call returns one page. Use listCheckDetailsPages to read subsequent pages. */
 export const makeListCheckDetails = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(listCheckDetailsOperation()),
   );
 
 /** List of Trusted Advisor checks summarized for all accounts related to the workload. This call returns one page. Use listCheckSummariesPages to read subsequent pages. */
 export const makeListCheckSummaries = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(listCheckSummariesOperation()),
   );
 
 /** List the improvements of a particular lens review. This call returns one page. Use listLensReviewImprovementsPages to read subsequent pages. */
 export const makeListLensReviewImprovements = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(
       listLensReviewImprovementsOperation(),
     ),
@@ -3734,37 +4130,37 @@ export const makeListLensReviewImprovements = () =>
 
 /** List lens reviews for a particular workload. This call returns one page. Use listLensReviewsPages to read subsequent pages. */
 export const makeListLensReviews = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(listLensReviewsOperation()),
   );
 
 /** List the lens shares associated with the lens. This call returns one page. Use listLensSharesPages to read subsequent pages. */
 export const makeListLensShares = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(listLensSharesOperation()),
   );
 
 /** List the available lenses. This call returns one page. Use listLensesPages to read subsequent pages. */
 export const makeListLenses = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(listLensesOperation()),
   );
 
 /** List all milestones for an existing workload. This call returns one page. Use listMilestonesPages to read subsequent pages. */
 export const makeListMilestones = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(listMilestonesOperation()),
   );
 
 /** List lens notifications. This call returns one page. Use listNotificationsPages to read subsequent pages. */
 export const makeListNotifications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(listNotificationsOperation()),
   );
 
 /** List profile notifications. This call returns one page. Use listProfileNotificationsPages to read subsequent pages. */
 export const makeListProfileNotifications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(
       listProfileNotificationsOperation(),
     ),
@@ -3772,19 +4168,19 @@ export const makeListProfileNotifications = () =>
 
 /** List profile shares. This call returns one page. Use listProfileSharesPages to read subsequent pages. */
 export const makeListProfileShares = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(listProfileSharesOperation()),
   );
 
 /** List profiles. This call returns one page. Use listProfilesPages to read subsequent pages. */
 export const makeListProfiles = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(listProfilesOperation()),
   );
 
 /** List the answers of a review template. This call returns one page. Use listReviewTemplateAnswersPages to read subsequent pages. */
 export const makeListReviewTemplateAnswers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(
       listReviewTemplateAnswersOperation(),
     ),
@@ -3792,51 +4188,79 @@ export const makeListReviewTemplateAnswers = () =>
 
 /** List review templates. This call returns one page. Use listReviewTemplatesPages to read subsequent pages. */
 export const makeListReviewTemplates = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(listReviewTemplatesOperation()),
   );
 
 /** List the share invitations. This call returns one page. Use listShareInvitationsPages to read subsequent pages. */
 export const makeListShareInvitations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(listShareInvitationsOperation()),
   );
 
 /** List the tags for a resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(listTagsForResourceOperation()),
   );
 
 /** List review template shares. This call returns one page. Use listTemplateSharesPages to read subsequent pages. */
 export const makeListTemplateShares = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(listTemplateSharesOperation()),
   );
 
 /** List the workload shares associated with the workload. This call returns one page. Use listWorkloadSharesPages to read subsequent pages. */
 export const makeListWorkloadShares = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(listWorkloadSharesOperation()),
   );
 
 /** Paginated list of workloads. This call returns one page. Use listWorkloadsPages to read subsequent pages. */
 export const makeListWorkloads = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(listWorkloadsOperation()),
+  );
+
+/** Creates or replaces the caller's Well-Architected Agent preferences. Each supplied update sets the desired state of one preference. Preferences not named in the request are left unchanged. Enabling or disabling is performed synchronously, so a failure to reach the requested state is returned as a modeled exception rather than a FAILED status. On success the operation returns an empty response. Call GetAgentPreferences to read the resulting state. The account the preferences belong to is inferred from the caller's authorization context. Success means AWS accepted the request. */
+export const makePutAgentPreferences = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(wellArchitectedService)(putAgentPreferencesOperation()),
+  );
+
+/** Attaches or replaces a resource-based policy on an Agent Profile. The policy controls cross-account access to the profile and its child resources such as recommendations, goals, and contexts. Only the profile owner can call this operation. The policy must be valid IAM JSON with Allow-only statements and no negation condition operators. Success means AWS accepted the request. */
+export const makePutAgentProfilePolicy = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(wellArchitectedService)(putAgentProfilePolicyOperation()),
   );
 
 /** Submits user feedback on a recommendation to help improve future optimization suggestions and track implementation outcomes. Success means AWS accepted the request. */
 export const makePutAgentRecommendationFeedback = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(
       putAgentRecommendationFeedbackOperation(),
     ),
   );
 
-/** Initiates a new recommendation generation process for the specified optimization profile. This asynchronous operation analyzes your Amazon Web Services resources and generates optimization recommendations based on the configured pillars and scope. Use GetAgentRecommendationGeneration to check status. */
+/** Attaches or replaces a resource-based policy on an individual Agent Recommendation. The policy controls cross-account access to the recommendation and its child resources such as items and remediations. The recommendation owner or any principal with profile write access on the parent profile can call this operation. The policy must be valid IAM JSON with Allow-only statements and no negation condition operators. Success means AWS accepted the request. */
+export const makePutAgentRecommendationPolicy = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(wellArchitectedService)(
+      putAgentRecommendationPolicyOperation(),
+    ),
+  );
+
+/** Writes the data artifact for a completed Organizational Report directly into a caller-owned S3 bucket. The artifact is written in the requested format to the supplied bucketArn and objectKey, and the resulting S3 location is returned in deliveredTo. This operation creates an S3 object and should not be retried indiscriminately. To download the artifact through a short-lived presigned URL instead, use GetAgentOrganizationalReportData. */
+export const makeSendAgentOrganizationalReportDataToS3 = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(wellArchitectedService)(
+      sendAgentOrganizationalReportDataToS3Operation(),
+    ),
+  );
+
+/** Starts a recommendation generation process for the specified agent profile. This asynchronous operation returns immediately. Use GetAgentRecommendationGeneration to check the status of the generation. */
 export const makeStartAgentRecommendationGeneration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(
       startAgentRecommendationGenerationOperation(),
     ),
@@ -3844,37 +4268,45 @@ export const makeStartAgentRecommendationGeneration = () =>
 
 /** Adds one or more tags to the specified resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(tagResourceOperation()),
   );
 
 /** Deletes specified tags from a resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(untagResourceOperation()),
   );
 
 /** Updates an existing context associated with a profile. */
 export const makeUpdateAgentContext = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(updateAgentContextOperation()),
   );
 
 /** Updates the pillars and title of an existing goal associated with a profile. */
 export const makeUpdateAgentGoal = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(updateAgentGoalOperation()),
   );
 
-/** Updates an existing optimization profile's configuration, including its pillars, execution role, and aggregation settings. */
+/** Updates an Organizational Profile. Organizational Profiles are specific to Profiles created using AWS Organizations integration. Include only the fields you want to change; any field you omit from the request keeps its current value. */
+export const makeUpdateAgentOrganizationalProfile = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(wellArchitectedService)(
+      updateAgentOrganizationalProfileOperation(),
+    ),
+  );
+
+/** Updates an existing optimization profile's configuration, including its pillars, execution role, and aggregation settings. Include only the fields you want to change. Any field you omit from the request keeps its current value, so you do not need to retrieve the profile first and resend the fields you are not changing. */
 export const makeUpdateAgentProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(updateAgentProfileOperation()),
   );
 
 /** Updates the status of a recommendation to track its progress through the implementation lifecycle. Success means AWS accepted the request. */
 export const makeUpdateAgentRecommendationStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(
       updateAgentRecommendationStatusOperation(),
     ),
@@ -3882,43 +4314,43 @@ export const makeUpdateAgentRecommendationStatus = () =>
 
 /** Update the answer to a specific question in a workload review. */
 export const makeUpdateAnswer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(updateAnswerOperation()),
   );
 
 /** Update whether the Amazon Web Services account is opted into organization sharing and discovery integration features. Success means AWS accepted the request. */
 export const makeUpdateGlobalSettings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(updateGlobalSettingsOperation()),
   );
 
 /** Update integration features. Success means AWS accepted the request. */
 export const makeUpdateIntegration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(updateIntegrationOperation()),
   );
 
 /** Update lens review for a particular workload. */
 export const makeUpdateLensReview = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(updateLensReviewOperation()),
   );
 
 /** Update a profile. */
 export const makeUpdateProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(updateProfileOperation()),
   );
 
 /** Update a review template. */
 export const makeUpdateReviewTemplate = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(updateReviewTemplateOperation()),
   );
 
 /** Update a review template answer. */
 export const makeUpdateReviewTemplateAnswer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(
       updateReviewTemplateAnswerOperation(),
     ),
@@ -3926,7 +4358,7 @@ export const makeUpdateReviewTemplateAnswer = () =>
 
 /** Update a lens review associated with a review template. */
 export const makeUpdateReviewTemplateLensReview = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(
       updateReviewTemplateLensReviewOperation(),
     ),
@@ -3934,44 +4366,44 @@ export const makeUpdateReviewTemplateLensReview = () =>
 
 /** Update a workload or custom lens share invitation. */
 export const makeUpdateShareInvitation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(updateShareInvitationOperation()),
   );
 
 /** Update an existing workload. */
 export const makeUpdateWorkload = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(updateWorkloadOperation()),
   );
 
 /** Update a workload share. */
 export const makeUpdateWorkloadShare = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(updateWorkloadShareOperation()),
   );
 
 /** Upgrade lens review for a particular workload. Success means AWS accepted the request. */
 export const makeUpgradeLensReview = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(upgradeLensReviewOperation()),
   );
 
 /** Upgrade a profile. Success means AWS accepted the request. */
 export const makeUpgradeProfileVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(upgradeProfileVersionOperation()),
   );
 
 /** Upgrade the lens review of a review template. Success means AWS accepted the request. */
 export const makeUpgradeReviewTemplateLensReview = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(wellArchitectedService)(
       upgradeReviewTemplateLensReviewOperation(),
     ),
   );
 
 /** The makeWellArchitectedClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeWellArchitectedClient = /* @__PURE__ */ FxEffect_map(
+export const makeWellArchitectedClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(wellArchitectedService);
@@ -3980,6 +4412,8 @@ export const makeWellArchitectedClient = /* @__PURE__ */ FxEffect_map(
       getConsolidatedReportOperation();
     const listAgentContextsOperationDefinition = listAgentContextsOperation();
     const listAgentGoalsOperationDefinition = listAgentGoalsOperation();
+    const listAgentOrganizationalReportsOperationDefinition =
+      listAgentOrganizationalReportsOperation();
     const listAgentProfilesOperationDefinition = listAgentProfilesOperation();
     const listAgentRecommendationGenerationsOperationDefinition =
       listAgentRecommendationGenerationsOperation();
@@ -4015,10 +4449,22 @@ export const makeWellArchitectedClient = /* @__PURE__ */ FxEffect_map(
       associateLenses: bindOperation(associateLensesOperation()),
       /** Associate a profile with a workload. Success means AWS accepted the request. */
       associateProfiles: bindOperation(associateProfilesOperation()),
+      /** Creates a Basic profile for the calling account. No configuration input is required because the account and region are inferred from the caller. The profile uses the reserved name basic. This operation is idempotent. Calling it twice returns the same ARN. Each account can have at most one Basic profile. */
+      createAgentBasicProfile: bindOperation(
+        createAgentBasicProfileOperation(),
+      ),
       /** Creates a context associated with an optimization profile. Contexts provide application and environment information used during recommendation generation. */
       createAgentContext: bindOperation(createAgentContextOperation()),
       /** Creates an optimization goal associated with a profile. Goals define specific targets and objectives for the optimization process. */
       createAgentGoal: bindOperation(createAgentGoalOperation()),
+      /** Creates an Organizational Profile for use with AWS Organizations integration. Organizational Profiles are scoped to an AWS Organization and do not require an execution role or aggregation configuration. The organization is inferred from the caller's identity. */
+      createAgentOrganizationalProfile: bindOperation(
+        createAgentOrganizationalProfileOperation(),
+      ),
+      /** Creates an Organizational Report, which is an asynchronously-materialized, point-in-time snapshot of recommendations across all Agent Profiles within the caller's AWS Organization. You can optionally narrow the scope with filters. The operation is idempotent on the caller-supplied clientToken. The AWS Organization the report belongs to is inferred from the caller's authorization context. Reports are retained for 90 days from creation, after which they are automatically deleted. Use DeleteAgentOrganizationalReport to delete a report earlier. */
+      createAgentOrganizationalReport: bindOperation(
+        createAgentOrganizationalReportOperation(),
+      ),
       /** Creates an optimization profile that defines the scope and configuration for generating recommendations. A profile specifies the execution role, target pillars, and aggregation settings for analyzing your Amazon Web Services resources. */
       createAgentProfile: bindOperation(createAgentProfileOperation()),
       /** Create a lens share. */
@@ -4043,8 +4489,20 @@ export const makeWellArchitectedClient = /* @__PURE__ */ FxEffect_map(
       deleteAgentContext: bindOperation(deleteAgentContextOperation()),
       /** Deletes an optimization goal from a profile. Success means AWS accepted the request. */
       deleteAgentGoal: bindOperation(deleteAgentGoalOperation()),
+      /** Deletes an Organizational Report and its associated artifacts. The operation is idempotent, so repeated calls for a report that has already been deleted return success. Success means AWS accepted the request. */
+      deleteAgentOrganizationalReport: bindOperation(
+        deleteAgentOrganizationalReportOperation(),
+      ),
       /** Deletes an optimization profile and its associated configuration. This action cannot be undone. Success means AWS accepted the request. */
       deleteAgentProfile: bindOperation(deleteAgentProfileOperation()),
+      /** Removes the resource-based policy from an Agent Profile. This revokes all cross-account access previously granted by the policy. Only the profile owner can call this operation. Success means AWS accepted the request. */
+      deleteAgentProfilePolicy: bindOperation(
+        deleteAgentProfilePolicyOperation(),
+      ),
+      /** Removes the resource-based policy from an individual Agent Recommendation. This revokes all cross-account access previously granted by the policy. The recommendation owner or any principal with profile write access on the parent profile can call this operation. Success means AWS accepted the request. */
+      deleteAgentRecommendationPolicy: bindOperation(
+        deleteAgentRecommendationPolicyOperation(),
+      ),
       /** Delete an existing lens. Success means AWS accepted the request. */
       deleteLens: bindOperation(deleteLensOperation()),
       /** Delete a lens share. Success means AWS accepted the request. */
@@ -4071,13 +4529,29 @@ export const makeWellArchitectedClient = /* @__PURE__ */ FxEffect_map(
       getAgentContext: bindOperation(getAgentContextOperation()),
       /** Retrieves detailed information about a specific optimization goal. */
       getAgentGoal: bindOperation(getAgentGoalOperation()),
+      /** Retrieves metadata and current state for a single Organizational Report. The coverageSummary is populated once the report reaches COMPLETED and is absent for reports still in progress or in a failed state. */
+      getAgentOrganizationalReport: bindOperation(
+        getAgentOrganizationalReportOperation(),
+      ),
+      /** Retrieves the data artifact for a completed Organizational Report as a short-lived presigned S3 URL. The response contains the URL in downloadUrl and its expiration in expiresAt. To have the service write the artifact directly into a caller-owned bucket instead, use SendAgentOrganizationalReportDataToS3. */
+      getAgentOrganizationalReportData: bindOperation(
+        getAgentOrganizationalReportDataOperation(),
+      ),
+      /** Returns the caller's complete set of Well-Architected Agent preferences with their current states. */
+      getAgentPreferences: bindOperation(getAgentPreferencesOperation()),
       /** Retrieves detailed information about an optimization profile, including its configuration and metadata. */
       getAgentProfile: bindOperation(getAgentProfileOperation()),
-      /** Retrieves detailed information about a specific optimization recommendation, including its impact analysis, content, and implementation guidance. */
+      /** Retrieves the resource-based policy attached to an Agent Profile. Only the profile owner can call this operation. */
+      getAgentProfilePolicy: bindOperation(getAgentProfilePolicyOperation()),
+      /** Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it. */
       getAgentRecommendation: bindOperation(getAgentRecommendationOperation()),
-      /** Retrieves information about a recommendation generation process, including its status, progress, and results. Recommendation generation is asynchronous: poll this operation until status reaches a terminal value of COMPLETED (results are ready) or ERROR (see errorDetails). Intermediate values are QUEUED and IN_PROGRESS. */
+      /** Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it. */
       getAgentRecommendationGeneration: bindOperation(
         getAgentRecommendationGenerationOperation(),
+      ),
+      /** Retrieves the resource-based policy attached to an individual Agent Recommendation. The recommendation owner or any principal with profile write access on the parent profile can call this operation. */
+      getAgentRecommendationPolicy: bindOperation(
+        getAgentRecommendationPolicyOperation(),
       ),
       /** Get the answer to a specific question in a workload review. */
       getAnswer: bindOperation(getAnswerOperation()),
@@ -4121,17 +4595,21 @@ export const makeWellArchitectedClient = /* @__PURE__ */ FxEffect_map(
       listAgentContexts: bindOperation(listAgentContextsOperationDefinition),
       /** Lists optimization goals associated with a specified profile. Goals define specific targets and objectives for the optimization process. This call returns one page. Use listAgentGoalsPages to read subsequent pages. */
       listAgentGoals: bindOperation(listAgentGoalsOperationDefinition),
+      /** Lists Organizational Reports owned by the caller's account within the caller's AWS Organization, ordered by most recently created first. Supports pagination and an optional state filter. This call returns one page. Use listAgentOrganizationalReportsPages to read subsequent pages. */
+      listAgentOrganizationalReports: bindOperation(
+        listAgentOrganizationalReportsOperationDefinition,
+      ),
       /** Lists optimization profiles in your account. Profiles define the scope and configuration for generating optimization recommendations. This call returns one page. Use listAgentProfilesPages to read subsequent pages. */
       listAgentProfiles: bindOperation(listAgentProfilesOperationDefinition),
-      /** Lists recommendation generation processes for a specified profile. This call returns one page. Use listAgentRecommendationGenerationsPages to read subsequent pages. */
+      /** Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it. This call returns one page. Use listAgentRecommendationGenerationsPages to read subsequent pages. */
       listAgentRecommendationGenerations: bindOperation(
         listAgentRecommendationGenerationsOperationDefinition,
       ),
-      /** Lists recommendation items for a specific recommendation. Recommendation items provide detailed information about individual optimization opportunities. This call returns one page. Use listAgentRecommendationItemsPages to read subsequent pages. */
+      /** Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it. This call returns one page. Use listAgentRecommendationItemsPages to read subsequent pages. */
       listAgentRecommendationItems: bindOperation(
         listAgentRecommendationItemsOperationDefinition,
       ),
-      /** Lists active optimization recommendations for a specified profile with optional filtering by state. This call returns one page. Use listAgentRecommendationsPages to read subsequent pages. */
+      /** Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it. This call returns one page. Use listAgentRecommendationsPages to read subsequent pages. */
       listAgentRecommendations: bindOperation(
         listAgentRecommendationsOperationDefinition,
       ),
@@ -4183,11 +4661,23 @@ export const makeWellArchitectedClient = /* @__PURE__ */ FxEffect_map(
       listWorkloadShares: bindOperation(listWorkloadSharesOperationDefinition),
       /** Paginated list of workloads. This call returns one page. Use listWorkloadsPages to read subsequent pages. */
       listWorkloads: bindOperation(listWorkloadsOperationDefinition),
+      /** Creates or replaces the caller's Well-Architected Agent preferences. Each supplied update sets the desired state of one preference. Preferences not named in the request are left unchanged. Enabling or disabling is performed synchronously, so a failure to reach the requested state is returned as a modeled exception rather than a FAILED status. On success the operation returns an empty response. Call GetAgentPreferences to read the resulting state. The account the preferences belong to is inferred from the caller's authorization context. Success means AWS accepted the request. */
+      putAgentPreferences: bindOperation(putAgentPreferencesOperation()),
+      /** Attaches or replaces a resource-based policy on an Agent Profile. The policy controls cross-account access to the profile and its child resources such as recommendations, goals, and contexts. Only the profile owner can call this operation. The policy must be valid IAM JSON with Allow-only statements and no negation condition operators. Success means AWS accepted the request. */
+      putAgentProfilePolicy: bindOperation(putAgentProfilePolicyOperation()),
       /** Submits user feedback on a recommendation to help improve future optimization suggestions and track implementation outcomes. Success means AWS accepted the request. */
       putAgentRecommendationFeedback: bindOperation(
         putAgentRecommendationFeedbackOperation(),
       ),
-      /** Initiates a new recommendation generation process for the specified optimization profile. This asynchronous operation analyzes your Amazon Web Services resources and generates optimization recommendations based on the configured pillars and scope. Use GetAgentRecommendationGeneration to check status. */
+      /** Attaches or replaces a resource-based policy on an individual Agent Recommendation. The policy controls cross-account access to the recommendation and its child resources such as items and remediations. The recommendation owner or any principal with profile write access on the parent profile can call this operation. The policy must be valid IAM JSON with Allow-only statements and no negation condition operators. Success means AWS accepted the request. */
+      putAgentRecommendationPolicy: bindOperation(
+        putAgentRecommendationPolicyOperation(),
+      ),
+      /** Writes the data artifact for a completed Organizational Report directly into a caller-owned S3 bucket. The artifact is written in the requested format to the supplied bucketArn and objectKey, and the resulting S3 location is returned in deliveredTo. This operation creates an S3 object and should not be retried indiscriminately. To download the artifact through a short-lived presigned URL instead, use GetAgentOrganizationalReportData. */
+      sendAgentOrganizationalReportDataToS3: bindOperation(
+        sendAgentOrganizationalReportDataToS3Operation(),
+      ),
+      /** Starts a recommendation generation process for the specified agent profile. This asynchronous operation returns immediately. Use GetAgentRecommendationGeneration to check the status of the generation. */
       startAgentRecommendationGeneration: bindOperation(
         startAgentRecommendationGenerationOperation(),
       ),
@@ -4199,7 +4689,11 @@ export const makeWellArchitectedClient = /* @__PURE__ */ FxEffect_map(
       updateAgentContext: bindOperation(updateAgentContextOperation()),
       /** Updates the pillars and title of an existing goal associated with a profile. */
       updateAgentGoal: bindOperation(updateAgentGoalOperation()),
-      /** Updates an existing optimization profile's configuration, including its pillars, execution role, and aggregation settings. */
+      /** Updates an Organizational Profile. Organizational Profiles are specific to Profiles created using AWS Organizations integration. Include only the fields you want to change; any field you omit from the request keeps its current value. */
+      updateAgentOrganizationalProfile: bindOperation(
+        updateAgentOrganizationalProfileOperation(),
+      ),
+      /** Updates an existing optimization profile's configuration, including its pillars, execution role, and aggregation settings. Include only the fields you want to change. Any field you omit from the request keeps its current value, so you do not need to retrieve the profile first and resend the fields you are not changing. */
       updateAgentProfile: bindOperation(updateAgentProfileOperation()),
       /** Updates the status of a recommendation to track its progress through the implementation lifecycle. Success means AWS accepted the request. */
       updateAgentRecommendationStatus: bindOperation(
@@ -4250,6 +4744,10 @@ export const makeWellArchitectedClient = /* @__PURE__ */ FxEffect_map(
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listAgentGoalsPages: bindOperationPages(
         listAgentGoalsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listAgentOrganizationalReportsPages: bindOperationPages(
+        listAgentOrganizationalReportsOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listAgentProfilesPages: bindOperationPages(

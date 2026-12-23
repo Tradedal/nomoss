@@ -1,9 +1,341 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
+import {
+  AccessDeniedException,
+  AddCustomAttributesRequest,
+  AddUserPoolClientSecretRequest,
+  AddUserPoolClientSecretResponse,
+  AdminAddUserToGroupRequest,
+  AdminConfirmSignUpRequest,
+  AdminCreateUserRequest,
+  AdminCreateUserResponse,
+  AdminDeleteSoftwareTokenRequest,
+  AdminDeleteUserAttributesRequest,
+  AdminDeleteUserRequest,
+  AdminDisableProviderForUserRequest,
+  AdminDisableUserRequest,
+  AdminEnableUserRequest,
+  AdminForgetDeviceRequest,
+  AdminGetDeviceRequest,
+  AdminGetDeviceResponse,
+  AdminGetUserAuthFactorsRequest,
+  AdminGetUserAuthFactorsResponse,
+  AdminGetUserRequest,
+  AdminGetUserResponse,
+  AdminInitiateAuthRequest,
+  AdminInitiateAuthResponse,
+  AdminLinkProviderForUserRequest,
+  AdminListDevicesRequest,
+  AdminListDevicesResponse,
+  AdminListGroupsForUserRequest,
+  AdminListGroupsForUserResponse,
+  AdminListUserAuthEventsRequest,
+  AdminListUserAuthEventsResponse,
+  AdminListUserSessionsRequest,
+  AdminListUserSessionsResponse,
+  AdminRemoveUserFromGroupRequest,
+  AdminResetUserPasswordRequest,
+  AdminRespondToAuthChallengeRequest,
+  AdminRespondToAuthChallengeResponse,
+  AdminRevokeUserSessionRequest,
+  AdminSetUserMFAPreferenceRequest,
+  AdminSetUserPasswordRequest,
+  AdminSetUserSettingsRequest,
+  AdminUpdateAuthEventFeedbackRequest,
+  AdminUpdateDeviceStatusRequest,
+  AdminUpdateUserAttributesRequest,
+  AdminUserGlobalSignOutRequest,
+  AliasExistsException,
+  AssociateManagedLoginBrandingRequest,
+  AssociateManagedLoginBrandingResponse,
+  AssociateSoftwareTokenRequest,
+  AssociateSoftwareTokenResponse,
+  AssociateTermsRequest,
+  AssociateTermsResponse,
+  CachedCIMDURLDoesNotExistException,
+  CancelPointInTimeRecoveryRequest,
+  CancelPointInTimeRecoveryResponse,
+  ChangePasswordRequest,
+  CodeDeliveryFailureException,
+  CodeMismatchException,
+  CompleteWebAuthnRegistrationRequest,
+  ConcurrentModificationException,
+  ConfirmDeviceRequest,
+  ConfirmDeviceResponse,
+  ConfirmForgotPasswordRequest,
+  ConfirmSignUpRequest,
+  ConfirmSignUpResponse,
+  CreateCIMDPolicyRequest,
+  CreateCIMDPolicyResponse,
+  CreateGroupRequest,
+  CreateGroupResponse,
+  CreateIdentityProviderRequest,
+  CreateIdentityProviderResponse,
+  CreateManagedLoginBrandingRequest,
+  CreateManagedLoginBrandingResponse,
+  CreateResourceServerRequest,
+  CreateResourceServerResponse,
+  CreateTermsRequest,
+  CreateTermsResponse,
+  CreateUserImportJobRequest,
+  CreateUserImportJobResponse,
+  CreateUserPoolClientRequest,
+  CreateUserPoolClientResponse,
+  CreateUserPoolDomainRequest,
+  CreateUserPoolDomainResponse,
+  CreateUserPoolReplicaRequest,
+  CreateUserPoolReplicaResponse,
+  CreateUserPoolRequest,
+  CreateUserPoolResponse,
+  DeleteCIMDPolicyRequest,
+  DeleteGroupRequest,
+  DeleteIdentityProviderRequest,
+  DeleteManagedLoginBrandingRequest,
+  DeleteResourceServerRequest,
+  DeleteTermsRequest,
+  DeleteUserAttributesRequest,
+  DeleteUserPoolClientRequest,
+  DeleteUserPoolClientSecretRequest,
+  DeleteUserPoolDomainRequest,
+  DeleteUserPoolReplicaRequest,
+  DeleteUserPoolReplicaResponse,
+  DeleteUserPoolRequest,
+  DeleteUserRequest,
+  DeleteWebAuthnCredentialRequest,
+  DescribeCIMDPolicyRequest,
+  DescribeCIMDPolicyResponse,
+  DescribeIdentityProviderRequest,
+  DescribeIdentityProviderResponse,
+  DescribeManagedLoginBrandingByClientRequest,
+  DescribeManagedLoginBrandingByClientResponse,
+  DescribeManagedLoginBrandingRequest,
+  DescribeManagedLoginBrandingResponse,
+  DescribePointInTimeRecoveryRequest,
+  DescribePointInTimeRecoveryResponse,
+  DescribeResourceServerRequest,
+  DescribeResourceServerResponse,
+  DescribeRiskConfigurationRequest,
+  DescribeRiskConfigurationResponse,
+  DescribeTermsByClientRequest,
+  DescribeTermsByClientResponse,
+  DescribeTermsRequest,
+  DescribeTermsResponse,
+  DescribeUserImportJobRequest,
+  DescribeUserImportJobResponse,
+  DescribeUserPoolClientRequest,
+  DescribeUserPoolClientResponse,
+  DescribeUserPoolDomainRequest,
+  DescribeUserPoolDomainResponse,
+  DescribeUserPoolRequest,
+  DescribeUserPoolResponse,
+  DeviceKeyExistsException,
+  DisassociateManagedLoginBrandingRequest,
+  DisassociateTermsRequest,
+  DuplicateProviderException,
+  EnableSoftwareTokenMFAException,
+  ExpiredCodeException,
+  FeatureUnavailableInTierException,
+  ForbiddenException,
+  ForgetDeviceRequest,
+  ForgotPasswordRequest,
+  ForgotPasswordResponse,
+  GetClientTokenRequest,
+  GetClientTokenResponse,
+  GetCSVHeaderRequest,
+  GetCSVHeaderResponse,
+  GetDerivedTokenRequest,
+  GetDerivedTokenResponse,
+  GetDeviceRequest,
+  GetDeviceResponse,
+  GetGroupRequest,
+  GetGroupResponse,
+  GetIdentityProviderByIdentifierRequest,
+  GetIdentityProviderByIdentifierResponse,
+  GetLogDeliveryConfigurationRequest,
+  GetLogDeliveryConfigurationResponse,
+  GetProvisionedLimitRequest,
+  GetProvisionedLimitResponse,
+  GetSigningCertificateRequest,
+  GetSigningCertificateResponse,
+  GetTokensFromRefreshTokenRequest,
+  GetTokensFromRefreshTokenResponse,
+  GetUICustomizationRequest,
+  GetUICustomizationResponse,
+  GetUserAttributeVerificationCodeRequest,
+  GetUserAttributeVerificationCodeResponse,
+  GetUserAuthFactorsRequest,
+  GetUserAuthFactorsResponse,
+  GetUserPoolClientSessionConfigurationRequest,
+  GetUserPoolClientSessionConfigurationResponse,
+  GetUserPoolMfaConfigRequest,
+  GetUserPoolMfaConfigResponse,
+  GetUserPoolSessionConfigurationRequest,
+  GetUserPoolSessionConfigurationResponse,
+  GetUserRequest,
+  GetUserResponse,
+  GlobalSignOutRequest,
+  GroupExistsException,
+  InitiateAuthRequest,
+  InitiateAuthResponse,
+  InitiatePointInTimeRecoveryRequest,
+  InitiatePointInTimeRecoveryResponse,
+  InternalErrorException,
+  InternalServerException,
+  InvalidEmailRoleAccessPolicyException,
+  InvalidLambdaResponseException,
+  InvalidOAuthFlowException,
+  InvalidParameterException,
+  InvalidPasswordException,
+  InvalidSmsRoleAccessPolicyException,
+  InvalidSmsRoleTrustRelationshipException,
+  InvalidUserPoolConfigurationException,
+  LimitExceededException,
+  ListCIMDPoliciesRequest,
+  ListCIMDPoliciesResponse,
+  ListClientMetadataURLsRequest,
+  ListClientMetadataURLsResponse,
+  ListDevicesRequest,
+  ListDevicesResponse,
+  ListGroupsRequest,
+  ListGroupsResponse,
+  ListIdentityProvidersRequest,
+  ListIdentityProvidersResponse,
+  ListManagedLoginBrandingAssociationsRequest,
+  ListManagedLoginBrandingAssociationsResponse,
+  ListManagedLoginBrandingsRequest,
+  ListManagedLoginBrandingsResponse,
+  ListPointInTimeRecoveriesRequest,
+  ListPointInTimeRecoveriesResponse,
+  ListResourceServersRequest,
+  ListResourceServersResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  ListTermsAssociationsRequest,
+  ListTermsAssociationsResponse,
+  ListTermsRequest,
+  ListTermsResponse,
+  ListUserImportJobsRequest,
+  ListUserImportJobsResponse,
+  ListUserPoolClientSecretsRequest,
+  ListUserPoolClientSecretsResponse,
+  ListUserPoolClientsRequest,
+  ListUserPoolClientsResponse,
+  ListUserPoolReplicasRequest,
+  ListUserPoolReplicasResponse,
+  ListUserPoolsRequest,
+  ListUserPoolsResponse,
+  ListUserSessionsRequest,
+  ListUserSessionsResponse,
+  ListUsersInGroupRequest,
+  ListUsersInGroupResponse,
+  ListUsersRequest,
+  ListUsersResponse,
+  ListWebAuthnCredentialsRequest,
+  ListWebAuthnCredentialsResponse,
+  ManagedLoginBrandingExistsException,
+  MFAMethodNotFoundException,
+  NotAuthorizedException,
+  OperationNotEnabledException,
+  PasswordHistoryPolicyViolationException,
+  PasswordResetRequiredException,
+  PreconditionNotMetException,
+  RefreshTokenReuseException,
+  ResendConfirmationCodeRequest,
+  ResendConfirmationCodeResponse,
+  ResourceNotFoundException,
+  RespondToAuthChallengeRequest,
+  RespondToAuthChallengeResponse,
+  RevokeTokenRequest,
+  RevokeUserSessionRequest,
+  ScopeDoesNotExistException,
+  ServiceQuotaExceededException,
+  SetLogDeliveryConfigurationRequest,
+  SetLogDeliveryConfigurationResponse,
+  SetRiskConfigurationRequest,
+  SetRiskConfigurationResponse,
+  SetUICustomizationRequest,
+  SetUICustomizationResponse,
+  SetUserMFAPreferenceRequest,
+  SetUserPoolClientSessionConfigurationRequest,
+  SetUserPoolClientSessionConfigurationResponse,
+  SetUserPoolMfaConfigRequest,
+  SetUserPoolMfaConfigResponse,
+  SetUserPoolSessionConfigurationRequest,
+  SetUserPoolSessionConfigurationResponse,
+  SetUserSettingsRequest,
+  SignUpRequest,
+  SignUpResponse,
+  SoftwareTokenMFANotFoundException,
+  StartPointInTimeRecoveryRequest,
+  StartPointInTimeRecoveryResponse,
+  StartUserImportJobRequest,
+  StartUserImportJobResponse,
+  StartWebAuthnRegistrationRequest,
+  StartWebAuthnRegistrationResponse,
+  StopUserImportJobRequest,
+  StopUserImportJobResponse,
+  TagResourceRequest,
+  TermsExistsException,
+  TierChangeNotAllowedException,
+  TooManyFailedAttemptsException,
+  TooManyRequestsException,
+  UnauthorizedException,
+  UnexpectedLambdaException,
+  UnsupportedIdentityProviderException,
+  UnsupportedOperationException,
+  UnsupportedTokenTypeException,
+  UnsupportedUserStateException,
+  UntagResourceRequest,
+  UpdateAuthEventFeedbackRequest,
+  UpdateCIMDPolicyRequest,
+  UpdateCIMDPolicyResponse,
+  UpdateClientMetadataURLStateRequest,
+  UpdateDeviceStatusRequest,
+  UpdateGroupRequest,
+  UpdateGroupResponse,
+  UpdateIdentityProviderRequest,
+  UpdateIdentityProviderResponse,
+  UpdateManagedLoginBrandingRequest,
+  UpdateManagedLoginBrandingResponse,
+  UpdateProvisionedLimitRequest,
+  UpdateProvisionedLimitResponse,
+  UpdateResourceServerRequest,
+  UpdateResourceServerResponse,
+  UpdateTermsRequest,
+  UpdateTermsResponse,
+  UpdateUserAttributesRequest,
+  UpdateUserAttributesResponse,
+  UpdateUserPoolClientRequest,
+  UpdateUserPoolClientResponse,
+  UpdateUserPoolDomainRequest,
+  UpdateUserPoolDomainResponse,
+  UpdateUserPoolReplicaRequest,
+  UpdateUserPoolReplicaResponse,
+  UpdateUserPoolRequest,
+  UserImportInProgressException,
+  UserLambdaValidationException,
+  UserNotConfirmedException,
+  UserNotFoundException,
+  UsernameExistsException,
+  UserPoolAddOnNotEnabledException,
+  UserPoolTaggingException,
+  VerifySoftwareTokenRequest,
+  VerifySoftwareTokenResponse,
+  VerifyUserAttributeRequest,
+  WebAuthnChallengeNotFoundException,
+  WebAuthnClientMismatchException,
+  WebAuthnConfigurationMissingException,
+  WebAuthnCredentialNotSupportedException,
+  WebAuthnNotEnabledException,
+  WebAuthnOriginNotAllowedException,
+  WebAuthnRelyingPartyMismatchException,
+} from "./schemas.js";
 
 export const cognitoIdentityProviderService: AwsServiceDefinition = {
   service:
@@ -144,355 +476,361 @@ export const cognitoIdentityProviderService: AwsServiceDefinition = {
 const cognitoIdentityProviderErrorInvalidParameterException = {
   name: "InvalidParameterException",
   retryable: null,
-  schema: Schemas.InvalidParameterException,
+  schema: InvalidParameterException,
 };
 
 const cognitoIdentityProviderErrorOperationNotEnabledException = {
   name: "OperationNotEnabledException",
   retryable: null,
-  schema: Schemas.OperationNotEnabledException,
+  schema: OperationNotEnabledException,
 };
 
 const cognitoIdentityProviderErrorUserImportInProgressException = {
   name: "UserImportInProgressException",
   retryable: null,
-  schema: Schemas.UserImportInProgressException,
+  schema: UserImportInProgressException,
 };
 
 const cognitoIdentityProviderErrorNotAuthorizedException = {
   name: "NotAuthorizedException",
   retryable: null,
-  schema: Schemas.NotAuthorizedException,
+  schema: NotAuthorizedException,
 };
 
 const cognitoIdentityProviderErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas.ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const cognitoIdentityProviderErrorTooManyRequestsException = {
   name: "TooManyRequestsException",
   retryable: null,
-  schema: Schemas.TooManyRequestsException,
+  schema: TooManyRequestsException,
 };
 
 const cognitoIdentityProviderErrorInternalErrorException = {
   name: "InternalErrorException",
   retryable: null,
-  schema: Schemas.InternalErrorException,
+  schema: InternalErrorException,
 };
 
 const cognitoIdentityProviderErrorLimitExceededException = {
   name: "LimitExceededException",
   retryable: null,
-  schema: Schemas.LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const cognitoIdentityProviderErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas.AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const cognitoIdentityProviderErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas.InternalServerException,
+  schema: InternalServerException,
 };
 
 const cognitoIdentityProviderErrorUserNotFoundException = {
   name: "UserNotFoundException",
   retryable: null,
-  schema: Schemas.UserNotFoundException,
+  schema: UserNotFoundException,
 };
 
 const cognitoIdentityProviderErrorInvalidLambdaResponseException = {
   name: "InvalidLambdaResponseException",
   retryable: null,
-  schema: Schemas.InvalidLambdaResponseException,
+  schema: InvalidLambdaResponseException,
 };
 
 const cognitoIdentityProviderErrorTooManyFailedAttemptsException = {
   name: "TooManyFailedAttemptsException",
   retryable: null,
-  schema: Schemas.TooManyFailedAttemptsException,
+  schema: TooManyFailedAttemptsException,
 };
 
 const cognitoIdentityProviderErrorUnexpectedLambdaException = {
   name: "UnexpectedLambdaException",
   retryable: null,
-  schema: Schemas.UnexpectedLambdaException,
+  schema: UnexpectedLambdaException,
 };
 
 const cognitoIdentityProviderErrorUserLambdaValidationException = {
   name: "UserLambdaValidationException",
   retryable: null,
-  schema: Schemas.UserLambdaValidationException,
+  schema: UserLambdaValidationException,
 };
 
 const cognitoIdentityProviderErrorCodeDeliveryFailureException = {
   name: "CodeDeliveryFailureException",
   retryable: null,
-  schema: Schemas.CodeDeliveryFailureException,
+  schema: CodeDeliveryFailureException,
 };
 
 const cognitoIdentityProviderErrorInvalidPasswordException = {
   name: "InvalidPasswordException",
   retryable: null,
-  schema: Schemas.InvalidPasswordException,
+  schema: InvalidPasswordException,
 };
 
 const cognitoIdentityProviderErrorInvalidSmsRoleAccessPolicyException = {
   name: "InvalidSmsRoleAccessPolicyException",
   retryable: null,
-  schema: Schemas.InvalidSmsRoleAccessPolicyException,
+  schema: InvalidSmsRoleAccessPolicyException,
 };
 
 const cognitoIdentityProviderErrorInvalidSmsRoleTrustRelationshipException = {
   name: "InvalidSmsRoleTrustRelationshipException",
   retryable: null,
-  schema: Schemas.InvalidSmsRoleTrustRelationshipException,
+  schema: InvalidSmsRoleTrustRelationshipException,
 };
 
 const cognitoIdentityProviderErrorPreconditionNotMetException = {
   name: "PreconditionNotMetException",
   retryable: null,
-  schema: Schemas.PreconditionNotMetException,
+  schema: PreconditionNotMetException,
 };
 
 const cognitoIdentityProviderErrorUnsupportedUserStateException = {
   name: "UnsupportedUserStateException",
   retryable: null,
-  schema: Schemas.UnsupportedUserStateException,
+  schema: UnsupportedUserStateException,
 };
 
 const cognitoIdentityProviderErrorUsernameExistsException = {
   name: "UsernameExistsException",
   retryable: null,
-  schema: Schemas.UsernameExistsException,
+  schema: UsernameExistsException,
 };
 
 const cognitoIdentityProviderErrorUserNotConfirmedException = {
   name: "UserNotConfirmedException",
   retryable: null,
-  schema: Schemas.UserNotConfirmedException,
+  schema: UserNotConfirmedException,
 };
 
 const cognitoIdentityProviderErrorAliasExistsException = {
   name: "AliasExistsException",
   retryable: null,
-  schema: Schemas.AliasExistsException,
+  schema: AliasExistsException,
 };
 
 const cognitoIdentityProviderErrorInvalidUserPoolConfigurationException = {
   name: "InvalidUserPoolConfigurationException",
   retryable: null,
-  schema: Schemas.InvalidUserPoolConfigurationException,
+  schema: InvalidUserPoolConfigurationException,
 };
 
 const cognitoIdentityProviderErrorInvalidEmailRoleAccessPolicyException = {
   name: "InvalidEmailRoleAccessPolicyException",
   retryable: null,
-  schema: Schemas.InvalidEmailRoleAccessPolicyException,
+  schema: InvalidEmailRoleAccessPolicyException,
 };
 
 const cognitoIdentityProviderErrorMFAMethodNotFoundException = {
   name: "MFAMethodNotFoundException",
   retryable: null,
-  schema: Schemas.MFAMethodNotFoundException,
+  schema: MFAMethodNotFoundException,
 };
 
 const cognitoIdentityProviderErrorPasswordResetRequiredException = {
   name: "PasswordResetRequiredException",
   retryable: null,
-  schema: Schemas.PasswordResetRequiredException,
+  schema: PasswordResetRequiredException,
 };
 
 const cognitoIdentityProviderErrorUnsupportedOperationException = {
   name: "UnsupportedOperationException",
   retryable: null,
-  schema: Schemas.UnsupportedOperationException,
+  schema: UnsupportedOperationException,
 };
 
 const cognitoIdentityProviderErrorFeatureUnavailableInTierException = {
   name: "FeatureUnavailableInTierException",
   retryable: null,
-  schema: Schemas.FeatureUnavailableInTierException,
+  schema: FeatureUnavailableInTierException,
 };
 
 const cognitoIdentityProviderErrorUserPoolAddOnNotEnabledException = {
   name: "UserPoolAddOnNotEnabledException",
   retryable: null,
-  schema: Schemas.UserPoolAddOnNotEnabledException,
+  schema: UserPoolAddOnNotEnabledException,
 };
 
 const cognitoIdentityProviderErrorCodeMismatchException = {
   name: "CodeMismatchException",
   retryable: null,
-  schema: Schemas.CodeMismatchException,
+  schema: CodeMismatchException,
 };
 
 const cognitoIdentityProviderErrorExpiredCodeException = {
   name: "ExpiredCodeException",
   retryable: null,
-  schema: Schemas.ExpiredCodeException,
+  schema: ExpiredCodeException,
 };
 
 const cognitoIdentityProviderErrorPasswordHistoryPolicyViolationException = {
   name: "PasswordHistoryPolicyViolationException",
   retryable: null,
-  schema: Schemas.PasswordHistoryPolicyViolationException,
+  schema: PasswordHistoryPolicyViolationException,
 };
 
 const cognitoIdentityProviderErrorSoftwareTokenMFANotFoundException = {
   name: "SoftwareTokenMFANotFoundException",
   retryable: null,
-  schema: Schemas.SoftwareTokenMFANotFoundException,
+  schema: SoftwareTokenMFANotFoundException,
 };
 
 const cognitoIdentityProviderErrorConcurrentModificationException = {
   name: "ConcurrentModificationException",
   retryable: null,
-  schema: Schemas.ConcurrentModificationException,
+  schema: ConcurrentModificationException,
 };
 
 const cognitoIdentityProviderErrorForbiddenException = {
   name: "ForbiddenException",
   retryable: null,
-  schema: Schemas.ForbiddenException,
+  schema: ForbiddenException,
 };
 
 const cognitoIdentityProviderErrorWebAuthnChallengeNotFoundException = {
   name: "WebAuthnChallengeNotFoundException",
   retryable: null,
-  schema: Schemas.WebAuthnChallengeNotFoundException,
+  schema: WebAuthnChallengeNotFoundException,
 };
 
 const cognitoIdentityProviderErrorWebAuthnClientMismatchException = {
   name: "WebAuthnClientMismatchException",
   retryable: null,
-  schema: Schemas.WebAuthnClientMismatchException,
+  schema: WebAuthnClientMismatchException,
 };
 
 const cognitoIdentityProviderErrorWebAuthnCredentialNotSupportedException = {
   name: "WebAuthnCredentialNotSupportedException",
   retryable: null,
-  schema: Schemas.WebAuthnCredentialNotSupportedException,
+  schema: WebAuthnCredentialNotSupportedException,
 };
 
 const cognitoIdentityProviderErrorWebAuthnNotEnabledException = {
   name: "WebAuthnNotEnabledException",
   retryable: null,
-  schema: Schemas.WebAuthnNotEnabledException,
+  schema: WebAuthnNotEnabledException,
 };
 
 const cognitoIdentityProviderErrorWebAuthnOriginNotAllowedException = {
   name: "WebAuthnOriginNotAllowedException",
   retryable: null,
-  schema: Schemas.WebAuthnOriginNotAllowedException,
+  schema: WebAuthnOriginNotAllowedException,
 };
 
 const cognitoIdentityProviderErrorWebAuthnRelyingPartyMismatchException = {
   name: "WebAuthnRelyingPartyMismatchException",
   retryable: null,
-  schema: Schemas.WebAuthnRelyingPartyMismatchException,
+  schema: WebAuthnRelyingPartyMismatchException,
 };
 
 const cognitoIdentityProviderErrorDeviceKeyExistsException = {
   name: "DeviceKeyExistsException",
   retryable: null,
-  schema: Schemas.DeviceKeyExistsException,
+  schema: DeviceKeyExistsException,
 };
 
 const cognitoIdentityProviderErrorGroupExistsException = {
   name: "GroupExistsException",
   retryable: null,
-  schema: Schemas.GroupExistsException,
+  schema: GroupExistsException,
 };
 
 const cognitoIdentityProviderErrorDuplicateProviderException = {
   name: "DuplicateProviderException",
   retryable: null,
-  schema: Schemas.DuplicateProviderException,
+  schema: DuplicateProviderException,
 };
 
 const cognitoIdentityProviderErrorManagedLoginBrandingExistsException = {
   name: "ManagedLoginBrandingExistsException",
   retryable: null,
-  schema: Schemas.ManagedLoginBrandingExistsException,
+  schema: ManagedLoginBrandingExistsException,
 };
 
 const cognitoIdentityProviderErrorTermsExistsException = {
   name: "TermsExistsException",
   retryable: null,
-  schema: Schemas.TermsExistsException,
+  schema: TermsExistsException,
 };
 
 const cognitoIdentityProviderErrorUserPoolTaggingException = {
   name: "UserPoolTaggingException",
   retryable: null,
-  schema: Schemas.UserPoolTaggingException,
+  schema: UserPoolTaggingException,
 };
 
 const cognitoIdentityProviderErrorTierChangeNotAllowedException = {
   name: "TierChangeNotAllowedException",
   retryable: null,
-  schema: Schemas.TierChangeNotAllowedException,
+  schema: TierChangeNotAllowedException,
 };
 
 const cognitoIdentityProviderErrorInvalidOAuthFlowException = {
   name: "InvalidOAuthFlowException",
   retryable: null,
-  schema: Schemas.InvalidOAuthFlowException,
+  schema: InvalidOAuthFlowException,
 };
 
 const cognitoIdentityProviderErrorScopeDoesNotExistException = {
   name: "ScopeDoesNotExistException",
   retryable: null,
-  schema: Schemas.ScopeDoesNotExistException,
+  schema: ScopeDoesNotExistException,
 };
 
 const cognitoIdentityProviderErrorUnsupportedIdentityProviderException = {
   name: "UnsupportedIdentityProviderException",
   retryable: null,
-  schema: Schemas.UnsupportedIdentityProviderException,
+  schema: UnsupportedIdentityProviderException,
 };
 
 const cognitoIdentityProviderErrorRefreshTokenReuseException = {
   name: "RefreshTokenReuseException",
   retryable: null,
-  schema: Schemas.RefreshTokenReuseException,
+  schema: RefreshTokenReuseException,
 };
 
 const cognitoIdentityProviderErrorUnsupportedTokenTypeException = {
   name: "UnsupportedTokenTypeException",
   retryable: null,
-  schema: Schemas.UnsupportedTokenTypeException,
+  schema: UnsupportedTokenTypeException,
 };
 
 const cognitoIdentityProviderErrorUnauthorizedException = {
   name: "UnauthorizedException",
   retryable: null,
-  schema: Schemas.UnauthorizedException,
+  schema: UnauthorizedException,
 };
 
 const cognitoIdentityProviderErrorWebAuthnConfigurationMissingException = {
   name: "WebAuthnConfigurationMissingException",
   retryable: null,
-  schema: Schemas.WebAuthnConfigurationMissingException,
+  schema: WebAuthnConfigurationMissingException,
+};
+
+const cognitoIdentityProviderErrorCachedCIMDURLDoesNotExistException = {
+  name: "CachedCIMDURLDoesNotExistException",
+  retryable: null,
+  schema: CachedCIMDURLDoesNotExistException,
 };
 
 const cognitoIdentityProviderErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas.ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const cognitoIdentityProviderErrorEnableSoftwareTokenMFAException = {
   name: "EnableSoftwareTokenMFAException",
   retryable: null,
-  schema: Schemas.EnableSoftwareTokenMFAException,
+  schema: EnableSoftwareTokenMFAException,
 };
 
 const addCustomAttributesOperation = () =>
@@ -505,13 +843,13 @@ const addCustomAttributesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AddCustomAttributesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AddCustomAttributesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AddCustomAttributesRequest,
+    input: AddCustomAttributesRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -535,14 +873,14 @@ const addUserPoolClientSecretOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AddUserPoolClientSecretRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AddUserPoolClientSecretRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AddUserPoolClientSecretRequest,
-    output: Schemas.AddUserPoolClientSecretResponse,
+    input: AddUserPoolClientSecretRequest,
+    output: AddUserPoolClientSecretResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorLimitExceededException,
@@ -563,13 +901,13 @@ const adminAddUserToGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminAddUserToGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminAddUserToGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminAddUserToGroupRequest,
+    input: AdminAddUserToGroupRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -592,13 +930,13 @@ const adminConfirmSignUpOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminConfirmSignUpRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminConfirmSignUpRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminConfirmSignUpRequest,
+    input: AdminConfirmSignUpRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidLambdaResponseException,
@@ -626,14 +964,14 @@ const adminCreateUserOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminCreateUserRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminCreateUserRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminCreateUserRequest,
-    output: Schemas.AdminCreateUserResponse,
+    input: AdminCreateUserRequest,
+    output: AdminCreateUserResponse,
     errors: [
       cognitoIdentityProviderErrorCodeDeliveryFailureException,
       cognitoIdentityProviderErrorInvalidLambdaResponseException,
@@ -666,13 +1004,13 @@ const adminDeleteSoftwareTokenOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminDeleteSoftwareTokenRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminDeleteSoftwareTokenRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminDeleteSoftwareTokenRequest,
+    input: AdminDeleteSoftwareTokenRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -696,13 +1034,13 @@ const adminDeleteUserOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminDeleteUserRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminDeleteUserRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminDeleteUserRequest,
+    input: AdminDeleteUserRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -726,13 +1064,13 @@ const adminDeleteUserAttributesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminDeleteUserAttributesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminDeleteUserAttributesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminDeleteUserAttributesRequest,
+    input: AdminDeleteUserAttributesRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -756,13 +1094,13 @@ const adminDisableProviderForUserOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminDisableProviderForUserRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminDisableProviderForUserRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminDisableProviderForUserRequest,
+    input: AdminDisableProviderForUserRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorAliasExistsException,
@@ -786,13 +1124,13 @@ const adminDisableUserOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminDisableUserRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminDisableUserRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminDisableUserRequest,
+    input: AdminDisableUserRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -815,13 +1153,13 @@ const adminEnableUserOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminEnableUserRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminEnableUserRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminEnableUserRequest,
+    input: AdminEnableUserRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -844,13 +1182,13 @@ const adminForgetDeviceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminForgetDeviceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminForgetDeviceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminForgetDeviceRequest,
+    input: AdminForgetDeviceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -874,14 +1212,14 @@ const adminGetDeviceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminGetDeviceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminGetDeviceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminGetDeviceRequest,
-    output: Schemas.AdminGetDeviceResponse,
+    input: AdminGetDeviceRequest,
+    output: AdminGetDeviceResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorInvalidUserPoolConfigurationException,
@@ -903,14 +1241,14 @@ const adminGetUserOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminGetUserRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminGetUserRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminGetUserRequest,
-    output: Schemas.AdminGetUserResponse,
+    input: AdminGetUserRequest,
+    output: AdminGetUserResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -933,14 +1271,14 @@ const adminGetUserAuthFactorsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminGetUserAuthFactorsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminGetUserAuthFactorsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminGetUserAuthFactorsRequest,
-    output: Schemas.AdminGetUserAuthFactorsResponse,
+    input: AdminGetUserAuthFactorsRequest,
+    output: AdminGetUserAuthFactorsResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -962,14 +1300,14 @@ const adminInitiateAuthOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminInitiateAuthRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminInitiateAuthRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminInitiateAuthRequest,
-    output: Schemas.AdminInitiateAuthResponse,
+    input: AdminInitiateAuthRequest,
+    output: AdminInitiateAuthResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidEmailRoleAccessPolicyException,
       cognitoIdentityProviderErrorInvalidLambdaResponseException,
@@ -1004,13 +1342,13 @@ const adminLinkProviderForUserOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminLinkProviderForUserRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminLinkProviderForUserRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminLinkProviderForUserRequest,
+    input: AdminLinkProviderForUserRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorAliasExistsException,
@@ -1035,14 +1373,14 @@ const adminListDevicesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminListDevicesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminListDevicesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminListDevicesRequest,
-    output: Schemas.AdminListDevicesResponse,
+    input: AdminListDevicesRequest,
+    output: AdminListDevicesResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorInvalidUserPoolConfigurationException,
@@ -1069,14 +1407,14 @@ const adminListGroupsForUserOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.AdminListGroupsForUserRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminListGroupsForUserRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminListGroupsForUserRequest,
-    output: Schemas.AdminListGroupsForUserResponse,
+    input: AdminListGroupsForUserRequest,
+    output: AdminListGroupsForUserResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -1103,18 +1441,47 @@ const adminListUserAuthEventsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.AdminListUserAuthEventsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminListUserAuthEventsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminListUserAuthEventsRequest,
-    output: Schemas.AdminListUserAuthEventsResponse,
+    input: AdminListUserAuthEventsRequest,
+    output: AdminListUserAuthEventsResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
       cognitoIdentityProviderErrorUserPoolAddOnNotEnabledException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorUserNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const adminListUserSessionsOperation = () =>
+  ({
+    name: "AdminListUserSessions",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSCognitoIdentityProviderService.AdminListUserSessions",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: AdminListUserSessionsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: AdminListUserSessionsRequest,
+    output: AdminListUserSessionsResponse,
+    errors: [
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
       cognitoIdentityProviderErrorNotAuthorizedException,
       cognitoIdentityProviderErrorResourceNotFoundException,
       cognitoIdentityProviderErrorUserNotFoundException,
@@ -1134,13 +1501,13 @@ const adminRemoveUserFromGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminRemoveUserFromGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminRemoveUserFromGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminRemoveUserFromGroupRequest,
+    input: AdminRemoveUserFromGroupRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -1164,13 +1531,13 @@ const adminResetUserPasswordOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminResetUserPasswordRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminResetUserPasswordRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminResetUserPasswordRequest,
+    input: AdminResetUserPasswordRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidEmailRoleAccessPolicyException,
@@ -1201,14 +1568,14 @@ const adminRespondToAuthChallengeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminRespondToAuthChallengeRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminRespondToAuthChallengeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminRespondToAuthChallengeRequest,
-    output: Schemas.AdminRespondToAuthChallengeResponse,
+    input: AdminRespondToAuthChallengeRequest,
+    output: AdminRespondToAuthChallengeResponse,
     errors: [
       cognitoIdentityProviderErrorAliasExistsException,
       cognitoIdentityProviderErrorCodeMismatchException,
@@ -1236,6 +1603,36 @@ const adminRespondToAuthChallengeOperation = () =>
     ],
   }) as const;
 
+const adminRevokeUserSessionOperation = () =>
+  ({
+    name: "AdminRevokeUserSession",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "AWSCognitoIdentityProviderService.AdminRevokeUserSession",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: AdminRevokeUserSessionRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: AdminRevokeUserSessionRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorUserNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
 const adminSetUserMFAPreferenceOperation = () =>
   ({
     name: "AdminSetUserMFAPreference",
@@ -1247,13 +1644,13 @@ const adminSetUserMFAPreferenceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminSetUserMFAPreferenceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminSetUserMFAPreferenceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminSetUserMFAPreferenceRequest,
+    input: AdminSetUserMFAPreferenceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -1277,13 +1674,13 @@ const adminSetUserPasswordOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminSetUserPasswordRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminSetUserPasswordRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminSetUserPasswordRequest,
+    input: AdminSetUserPasswordRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -1308,13 +1705,13 @@ const adminSetUserSettingsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminSetUserSettingsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminSetUserSettingsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminSetUserSettingsRequest,
+    input: AdminSetUserSettingsRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -1337,13 +1734,13 @@ const adminUpdateAuthEventFeedbackOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminUpdateAuthEventFeedbackRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminUpdateAuthEventFeedbackRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminUpdateAuthEventFeedbackRequest,
+    input: AdminUpdateAuthEventFeedbackRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -1368,13 +1765,13 @@ const adminUpdateDeviceStatusOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminUpdateDeviceStatusRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminUpdateDeviceStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminUpdateDeviceStatusRequest,
+    input: AdminUpdateDeviceStatusRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -1399,13 +1796,13 @@ const adminUpdateUserAttributesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminUpdateUserAttributesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminUpdateUserAttributesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminUpdateUserAttributesRequest,
+    input: AdminUpdateUserAttributesRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorAliasExistsException,
@@ -1436,13 +1833,13 @@ const adminUserGlobalSignOutOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AdminUserGlobalSignOutRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AdminUserGlobalSignOutRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AdminUserGlobalSignOutRequest,
+    input: AdminUserGlobalSignOutRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -1450,6 +1847,36 @@ const adminUserGlobalSignOutOperation = () =>
       cognitoIdentityProviderErrorNotAuthorizedException,
       cognitoIdentityProviderErrorResourceNotFoundException,
       cognitoIdentityProviderErrorUserNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const associateManagedLoginBrandingOperation = () =>
+  ({
+    name: "AssociateManagedLoginBranding",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "AWSCognitoIdentityProviderService.AssociateManagedLoginBranding",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: AssociateManagedLoginBrandingRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: AssociateManagedLoginBrandingRequest,
+    output: AssociateManagedLoginBrandingResponse,
+    errors: [
+      cognitoIdentityProviderErrorConcurrentModificationException,
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
       cognitoIdentityProviderErrorTooManyRequestsException,
       cognitoIdentityProviderErrorInternalErrorException,
     ],
@@ -1467,14 +1894,14 @@ const associateSoftwareTokenOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AssociateSoftwareTokenRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AssociateSoftwareTokenRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AssociateSoftwareTokenRequest,
-    output: Schemas.AssociateSoftwareTokenResponse,
+    input: AssociateSoftwareTokenRequest,
+    output: AssociateSoftwareTokenResponse,
     errors: [
       cognitoIdentityProviderErrorConcurrentModificationException,
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -1483,6 +1910,66 @@ const associateSoftwareTokenOperation = () =>
       cognitoIdentityProviderErrorForbiddenException,
       cognitoIdentityProviderErrorNotAuthorizedException,
       cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const associateTermsOperation = () =>
+  ({
+    name: "AssociateTerms",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSCognitoIdentityProviderService.AssociateTerms",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: AssociateTermsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: AssociateTermsRequest,
+    output: AssociateTermsResponse,
+    errors: [
+      cognitoIdentityProviderErrorConcurrentModificationException,
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const cancelPointInTimeRecoveryOperation = () =>
+  ({
+    name: "CancelPointInTimeRecovery",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "AWSCognitoIdentityProviderService.CancelPointInTimeRecovery",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: CancelPointInTimeRecoveryRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: CancelPointInTimeRecoveryRequest,
+    output: CancelPointInTimeRecoveryResponse,
+    errors: [
+      cognitoIdentityProviderErrorConcurrentModificationException,
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorFeatureUnavailableInTierException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
       cognitoIdentityProviderErrorInternalErrorException,
     ],
   }) as const;
@@ -1498,13 +1985,13 @@ const changePasswordOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ChangePasswordRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ChangePasswordRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ChangePasswordRequest,
+    input: ChangePasswordRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -1535,13 +2022,13 @@ const completeWebAuthnRegistrationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CompleteWebAuthnRegistrationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CompleteWebAuthnRegistrationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CompleteWebAuthnRegistrationRequest,
+    input: CompleteWebAuthnRegistrationRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -1572,14 +2059,14 @@ const confirmDeviceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ConfirmDeviceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ConfirmDeviceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ConfirmDeviceRequest,
-    output: Schemas.ConfirmDeviceResponse,
+    input: ConfirmDeviceRequest,
+    output: ConfirmDeviceResponse,
     errors: [
       cognitoIdentityProviderErrorDeviceKeyExistsException,
       cognitoIdentityProviderErrorInvalidLambdaResponseException,
@@ -1610,13 +2097,13 @@ const confirmForgotPasswordOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ConfirmForgotPasswordRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ConfirmForgotPasswordRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ConfirmForgotPasswordRequest,
+    input: ConfirmForgotPasswordRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorCodeMismatchException,
@@ -1651,14 +2138,14 @@ const confirmSignUpOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ConfirmSignUpRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ConfirmSignUpRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ConfirmSignUpRequest,
-    output: Schemas.ConfirmSignUpResponse,
+    input: ConfirmSignUpRequest,
+    output: ConfirmSignUpResponse,
     errors: [
       cognitoIdentityProviderErrorAliasExistsException,
       cognitoIdentityProviderErrorCodeMismatchException,
@@ -1679,6 +2166,37 @@ const confirmSignUpOperation = () =>
     ],
   }) as const;
 
+const createCIMDPolicyOperation = () =>
+  ({
+    name: "CreateCIMDPolicy",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSCognitoIdentityProviderService.CreateCIMDPolicy",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: CreateCIMDPolicyRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: CreateCIMDPolicyRequest,
+    output: CreateCIMDPolicyResponse,
+    errors: [
+      cognitoIdentityProviderErrorConcurrentModificationException,
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorLimitExceededException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorFeatureUnavailableInTierException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
 const createGroupOperation = () =>
   ({
     name: "CreateGroup",
@@ -1689,14 +2207,14 @@ const createGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateGroupRequest,
-    output: Schemas.CreateGroupResponse,
+    input: CreateGroupRequest,
+    output: CreateGroupResponse,
     errors: [
       cognitoIdentityProviderErrorGroupExistsException,
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -1720,14 +2238,14 @@ const createIdentityProviderOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateIdentityProviderRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateIdentityProviderRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateIdentityProviderRequest,
-    output: Schemas.CreateIdentityProviderResponse,
+    input: CreateIdentityProviderRequest,
+    output: CreateIdentityProviderResponse,
     errors: [
       cognitoIdentityProviderErrorDuplicateProviderException,
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -1750,14 +2268,14 @@ const createManagedLoginBrandingOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateManagedLoginBrandingRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateManagedLoginBrandingRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateManagedLoginBrandingRequest,
-    output: Schemas.CreateManagedLoginBrandingResponse,
+    input: CreateManagedLoginBrandingRequest,
+    output: CreateManagedLoginBrandingResponse,
     errors: [
       cognitoIdentityProviderErrorConcurrentModificationException,
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -1781,14 +2299,14 @@ const createResourceServerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateResourceServerRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateResourceServerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateResourceServerRequest,
-    output: Schemas.CreateResourceServerResponse,
+    input: CreateResourceServerRequest,
+    output: CreateResourceServerResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorLimitExceededException,
@@ -1810,14 +2328,14 @@ const createTermsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateTermsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateTermsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateTermsRequest,
-    output: Schemas.CreateTermsResponse,
+    input: CreateTermsRequest,
+    output: CreateTermsResponse,
     errors: [
       cognitoIdentityProviderErrorConcurrentModificationException,
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -1841,14 +2359,14 @@ const createUserImportJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateUserImportJobRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateUserImportJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateUserImportJobRequest,
-    output: Schemas.CreateUserImportJobResponse,
+    input: CreateUserImportJobRequest,
+    output: CreateUserImportJobResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorLimitExceededException,
@@ -1871,14 +2389,14 @@ const createUserPoolOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateUserPoolRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateUserPoolRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateUserPoolRequest,
-    output: Schemas.CreateUserPoolResponse,
+    input: CreateUserPoolRequest,
+    output: CreateUserPoolResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidEmailRoleAccessPolicyException,
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -1904,14 +2422,14 @@ const createUserPoolClientOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateUserPoolClientRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateUserPoolClientRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateUserPoolClientRequest,
-    output: Schemas.CreateUserPoolClientResponse,
+    input: CreateUserPoolClientRequest,
+    output: CreateUserPoolClientResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidOAuthFlowException,
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -1936,14 +2454,14 @@ const createUserPoolDomainOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateUserPoolDomainRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateUserPoolDomainRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateUserPoolDomainRequest,
-    output: Schemas.CreateUserPoolDomainResponse,
+    input: CreateUserPoolDomainRequest,
+    output: CreateUserPoolDomainResponse,
     errors: [
       cognitoIdentityProviderErrorConcurrentModificationException,
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -1966,20 +2484,49 @@ const createUserPoolReplicaOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateUserPoolReplicaRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateUserPoolReplicaRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateUserPoolReplicaRequest,
-    output: Schemas.CreateUserPoolReplicaResponse,
+    input: CreateUserPoolReplicaRequest,
+    output: CreateUserPoolReplicaResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorLimitExceededException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
       cognitoIdentityProviderErrorUserPoolTaggingException,
       cognitoIdentityProviderErrorFeatureUnavailableInTierException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const deleteCIMDPolicyOperation = () =>
+  ({
+    name: "DeleteCIMDPolicy",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSCognitoIdentityProviderService.DeleteCIMDPolicy",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DeleteCIMDPolicyRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DeleteCIMDPolicyRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      cognitoIdentityProviderErrorConcurrentModificationException,
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
       cognitoIdentityProviderErrorNotAuthorizedException,
       cognitoIdentityProviderErrorResourceNotFoundException,
       cognitoIdentityProviderErrorTooManyRequestsException,
@@ -1997,13 +2544,13 @@ const deleteGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteGroupRequest,
+    input: DeleteGroupRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -2026,13 +2573,13 @@ const deleteIdentityProviderOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteIdentityProviderRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteIdentityProviderRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteIdentityProviderRequest,
+    input: DeleteIdentityProviderRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorConcurrentModificationException,
@@ -2056,13 +2603,13 @@ const deleteManagedLoginBrandingOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteManagedLoginBrandingRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteManagedLoginBrandingRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteManagedLoginBrandingRequest,
+    input: DeleteManagedLoginBrandingRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorConcurrentModificationException,
@@ -2085,13 +2632,13 @@ const deleteResourceServerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteResourceServerRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteResourceServerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteResourceServerRequest,
+    input: DeleteResourceServerRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -2113,13 +2660,13 @@ const deleteTermsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteTermsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteTermsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteTermsRequest,
+    input: DeleteTermsRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorConcurrentModificationException,
@@ -2143,13 +2690,13 @@ const deleteUserOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteUserRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteUserRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteUserRequest,
+    input: DeleteUserRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -2176,13 +2723,13 @@ const deleteUserAttributesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteUserAttributesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteUserAttributesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteUserAttributesRequest,
+    input: DeleteUserAttributesRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -2208,13 +2755,13 @@ const deleteUserPoolOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteUserPoolRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteUserPoolRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteUserPoolRequest,
+    input: DeleteUserPoolRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -2237,13 +2784,13 @@ const deleteUserPoolClientOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteUserPoolClientRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteUserPoolClientRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteUserPoolClientRequest,
+    input: DeleteUserPoolClientRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorConcurrentModificationException,
@@ -2267,13 +2814,13 @@ const deleteUserPoolClientSecretOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteUserPoolClientSecretRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteUserPoolClientSecretRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteUserPoolClientSecretRequest,
+    input: DeleteUserPoolClientSecretRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -2294,13 +2841,13 @@ const deleteUserPoolDomainOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteUserPoolDomainRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteUserPoolDomainRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteUserPoolDomainRequest,
+    input: DeleteUserPoolDomainRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorConcurrentModificationException,
@@ -2322,14 +2869,14 @@ const deleteUserPoolReplicaOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteUserPoolReplicaRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteUserPoolReplicaRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteUserPoolReplicaRequest,
-    output: Schemas.DeleteUserPoolReplicaResponse,
+    input: DeleteUserPoolReplicaRequest,
+    output: DeleteUserPoolReplicaResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -2352,13 +2899,13 @@ const deleteWebAuthnCredentialOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteWebAuthnCredentialRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteWebAuthnCredentialRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteWebAuthnCredentialRequest,
+    input: DeleteWebAuthnCredentialRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -2366,6 +2913,33 @@ const deleteWebAuthnCredentialOperation = () =>
       cognitoIdentityProviderErrorOperationNotEnabledException,
       cognitoIdentityProviderErrorPasswordResetRequiredException,
       cognitoIdentityProviderErrorForbiddenException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const describeCIMDPolicyOperation = () =>
+  ({
+    name: "DescribeCIMDPolicy",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSCognitoIdentityProviderService.DescribeCIMDPolicy",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DescribeCIMDPolicyRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DescribeCIMDPolicyRequest,
+    output: DescribeCIMDPolicyResponse,
+    errors: [
+      cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorNotAuthorizedException,
       cognitoIdentityProviderErrorResourceNotFoundException,
       cognitoIdentityProviderErrorTooManyRequestsException,
@@ -2384,14 +2958,14 @@ const describeIdentityProviderOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeIdentityProviderRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeIdentityProviderRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeIdentityProviderRequest,
-    output: Schemas.DescribeIdentityProviderResponse,
+    input: DescribeIdentityProviderRequest,
+    output: DescribeIdentityProviderResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorNotAuthorizedException,
@@ -2412,14 +2986,14 @@ const describeManagedLoginBrandingOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeManagedLoginBrandingRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeManagedLoginBrandingRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeManagedLoginBrandingRequest,
-    output: Schemas.DescribeManagedLoginBrandingResponse,
+    input: DescribeManagedLoginBrandingRequest,
+    output: DescribeManagedLoginBrandingResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -2441,17 +3015,47 @@ const describeManagedLoginBrandingByClientOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeManagedLoginBrandingByClientRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeManagedLoginBrandingByClientRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeManagedLoginBrandingByClientRequest,
-    output: Schemas.DescribeManagedLoginBrandingByClientResponse,
+    input: DescribeManagedLoginBrandingByClientRequest,
+    output: DescribeManagedLoginBrandingByClientResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const describePointInTimeRecoveryOperation = () =>
+  ({
+    name: "DescribePointInTimeRecovery",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "AWSCognitoIdentityProviderService.DescribePointInTimeRecovery",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DescribePointInTimeRecoveryRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DescribePointInTimeRecoveryRequest,
+    output: DescribePointInTimeRecoveryResponse,
+    errors: [
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorFeatureUnavailableInTierException,
       cognitoIdentityProviderErrorNotAuthorizedException,
       cognitoIdentityProviderErrorResourceNotFoundException,
       cognitoIdentityProviderErrorTooManyRequestsException,
@@ -2470,14 +3074,14 @@ const describeResourceServerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeResourceServerRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeResourceServerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeResourceServerRequest,
-    output: Schemas.DescribeResourceServerResponse,
+    input: DescribeResourceServerRequest,
+    output: DescribeResourceServerResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -2499,14 +3103,14 @@ const describeRiskConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeRiskConfigurationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeRiskConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeRiskConfigurationRequest,
-    output: Schemas.DescribeRiskConfigurationResponse,
+    input: DescribeRiskConfigurationRequest,
+    output: DescribeRiskConfigurationResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -2528,14 +3132,14 @@ const describeTermsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeTermsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeTermsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeTermsRequest,
-    output: Schemas.DescribeTermsResponse,
+    input: DescribeTermsRequest,
+    output: DescribeTermsResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -2556,14 +3160,14 @@ const describeTermsByClientOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeTermsByClientRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeTermsByClientRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeTermsByClientRequest,
-    output: Schemas.DescribeTermsByClientResponse,
+    input: DescribeTermsByClientRequest,
+    output: DescribeTermsByClientResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -2584,14 +3188,14 @@ const describeUserImportJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeUserImportJobRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeUserImportJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeUserImportJobRequest,
-    output: Schemas.DescribeUserImportJobResponse,
+    input: DescribeUserImportJobRequest,
+    output: DescribeUserImportJobResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -2612,14 +3216,14 @@ const describeUserPoolOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeUserPoolRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeUserPoolRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeUserPoolRequest,
-    output: Schemas.DescribeUserPoolResponse,
+    input: DescribeUserPoolRequest,
+    output: DescribeUserPoolResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -2642,14 +3246,14 @@ const describeUserPoolClientOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeUserPoolClientRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeUserPoolClientRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeUserPoolClientRequest,
-    output: Schemas.DescribeUserPoolClientResponse,
+    input: DescribeUserPoolClientRequest,
+    output: DescribeUserPoolClientResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -2671,19 +3275,78 @@ const describeUserPoolDomainOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DescribeUserPoolDomainRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DescribeUserPoolDomainRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DescribeUserPoolDomainRequest,
-    output: Schemas.DescribeUserPoolDomainResponse,
+    input: DescribeUserPoolDomainRequest,
+    output: DescribeUserPoolDomainResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
       cognitoIdentityProviderErrorNotAuthorizedException,
       cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const disassociateManagedLoginBrandingOperation = () =>
+  ({
+    name: "DisassociateManagedLoginBranding",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "AWSCognitoIdentityProviderService.DisassociateManagedLoginBranding",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DisassociateManagedLoginBrandingRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DisassociateManagedLoginBrandingRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      cognitoIdentityProviderErrorConcurrentModificationException,
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const disassociateTermsOperation = () =>
+  ({
+    name: "DisassociateTerms",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSCognitoIdentityProviderService.DisassociateTerms",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: DisassociateTermsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: DisassociateTermsRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      cognitoIdentityProviderErrorConcurrentModificationException,
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
       cognitoIdentityProviderErrorInternalErrorException,
     ],
   }) as const;
@@ -2699,13 +3362,13 @@ const forgetDeviceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ForgetDeviceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ForgetDeviceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ForgetDeviceRequest,
+    input: ForgetDeviceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -2733,14 +3396,14 @@ const forgotPasswordOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ForgotPasswordRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ForgotPasswordRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ForgotPasswordRequest,
-    output: Schemas.ForgotPasswordResponse,
+    input: ForgotPasswordRequest,
+    output: ForgotPasswordResponse,
     errors: [
       cognitoIdentityProviderErrorCodeDeliveryFailureException,
       cognitoIdentityProviderErrorInvalidEmailRoleAccessPolicyException,
@@ -2771,14 +3434,14 @@ const getCSVHeaderOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetCSVHeaderRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetCSVHeaderRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetCSVHeaderRequest,
-    output: Schemas.GetCSVHeaderResponse,
+    input: GetCSVHeaderRequest,
+    output: GetCSVHeaderResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -2799,20 +3462,53 @@ const getClientTokenOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetClientTokenRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetClientTokenRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetClientTokenRequest,
-    output: Schemas.GetClientTokenResponse,
+    input: GetClientTokenRequest,
+    output: GetClientTokenResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
       cognitoIdentityProviderErrorForbiddenException,
       cognitoIdentityProviderErrorNotAuthorizedException,
       cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const getDerivedTokenOperation = () =>
+  ({
+    name: "GetDerivedToken",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSCognitoIdentityProviderService.GetDerivedToken",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: GetDerivedTokenRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: GetDerivedTokenRequest,
+    output: GetDerivedTokenResponse,
+    errors: [
+      cognitoIdentityProviderErrorInvalidLambdaResponseException,
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorUnexpectedLambdaException,
+      cognitoIdentityProviderErrorUserLambdaValidationException,
+      cognitoIdentityProviderErrorForbiddenException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorUserNotFoundException,
       cognitoIdentityProviderErrorTooManyRequestsException,
       cognitoIdentityProviderErrorInternalErrorException,
     ],
@@ -2829,14 +3525,14 @@ const getDeviceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetDeviceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetDeviceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetDeviceRequest,
-    output: Schemas.GetDeviceResponse,
+    input: GetDeviceRequest,
+    output: GetDeviceResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorInvalidUserPoolConfigurationException,
@@ -2862,14 +3558,14 @@ const getGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetGroupRequest,
-    output: Schemas.GetGroupResponse,
+    input: GetGroupRequest,
+    output: GetGroupResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -2891,14 +3587,14 @@ const getIdentityProviderByIdentifierOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetIdentityProviderByIdentifierRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetIdentityProviderByIdentifierRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetIdentityProviderByIdentifierRequest,
-    output: Schemas.GetIdentityProviderByIdentifierResponse,
+    input: GetIdentityProviderByIdentifierRequest,
+    output: GetIdentityProviderByIdentifierResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorNotAuthorizedException,
@@ -2919,14 +3615,14 @@ const getLogDeliveryConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetLogDeliveryConfigurationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetLogDeliveryConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetLogDeliveryConfigurationRequest,
-    output: Schemas.GetLogDeliveryConfigurationResponse,
+    input: GetLogDeliveryConfigurationRequest,
+    output: GetLogDeliveryConfigurationResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorNotAuthorizedException,
@@ -2946,14 +3642,14 @@ const getProvisionedLimitOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetProvisionedLimitRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetProvisionedLimitRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetProvisionedLimitRequest,
-    output: Schemas.GetProvisionedLimitResponse,
+    input: GetProvisionedLimitRequest,
+    output: GetProvisionedLimitResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorNotAuthorizedException,
@@ -2973,14 +3669,14 @@ const getSigningCertificateOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetSigningCertificateRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetSigningCertificateRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetSigningCertificateRequest,
-    output: Schemas.GetSigningCertificateResponse,
+    input: GetSigningCertificateRequest,
+    output: GetSigningCertificateResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -3001,14 +3697,14 @@ const getTokensFromRefreshTokenOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetTokensFromRefreshTokenRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetTokensFromRefreshTokenRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetTokensFromRefreshTokenRequest,
-    output: Schemas.GetTokensFromRefreshTokenResponse,
+    input: GetTokensFromRefreshTokenRequest,
+    output: GetTokensFromRefreshTokenResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidLambdaResponseException,
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -3035,14 +3731,14 @@ const getUICustomizationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetUICustomizationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetUICustomizationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetUICustomizationRequest,
-    output: Schemas.GetUICustomizationResponse,
+    input: GetUICustomizationRequest,
+    output: GetUICustomizationResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -3064,14 +3760,14 @@ const getUserOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetUserRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetUserRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetUserRequest,
-    output: Schemas.GetUserResponse,
+    input: GetUserRequest,
+    output: GetUserResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -3098,14 +3794,14 @@ const getUserAttributeVerificationCodeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetUserAttributeVerificationCodeRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetUserAttributeVerificationCodeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetUserAttributeVerificationCodeRequest,
-    output: Schemas.GetUserAttributeVerificationCodeResponse,
+    input: GetUserAttributeVerificationCodeRequest,
+    output: GetUserAttributeVerificationCodeResponse,
     errors: [
       cognitoIdentityProviderErrorCodeDeliveryFailureException,
       cognitoIdentityProviderErrorInvalidEmailRoleAccessPolicyException,
@@ -3139,14 +3835,14 @@ const getUserAuthFactorsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetUserAuthFactorsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetUserAuthFactorsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetUserAuthFactorsRequest,
-    output: Schemas.GetUserAuthFactorsResponse,
+    input: GetUserAuthFactorsRequest,
+    output: GetUserAuthFactorsResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -3156,6 +3852,35 @@ const getUserAuthFactorsOperation = () =>
       cognitoIdentityProviderErrorNotAuthorizedException,
       cognitoIdentityProviderErrorResourceNotFoundException,
       cognitoIdentityProviderErrorUserNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const getUserPoolClientSessionConfigurationOperation = () =>
+  ({
+    name: "GetUserPoolClientSessionConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "AWSCognitoIdentityProviderService.GetUserPoolClientSessionConfiguration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: GetUserPoolClientSessionConfigurationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: GetUserPoolClientSessionConfigurationRequest,
+    output: GetUserPoolClientSessionConfigurationResponse,
+    errors: [
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
       cognitoIdentityProviderErrorTooManyRequestsException,
       cognitoIdentityProviderErrorInternalErrorException,
     ],
@@ -3171,16 +3896,45 @@ const getUserPoolMfaConfigOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetUserPoolMfaConfigRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetUserPoolMfaConfigRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetUserPoolMfaConfigRequest,
-    output: Schemas.GetUserPoolMfaConfigResponse,
+    input: GetUserPoolMfaConfigRequest,
+    output: GetUserPoolMfaConfigResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const getUserPoolSessionConfigurationOperation = () =>
+  ({
+    name: "GetUserPoolSessionConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "AWSCognitoIdentityProviderService.GetUserPoolSessionConfiguration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: GetUserPoolSessionConfigurationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: GetUserPoolSessionConfigurationRequest,
+    output: GetUserPoolSessionConfigurationResponse,
+    errors: [
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
       cognitoIdentityProviderErrorNotAuthorizedException,
       cognitoIdentityProviderErrorResourceNotFoundException,
       cognitoIdentityProviderErrorTooManyRequestsException,
@@ -3199,13 +3953,13 @@ const globalSignOutOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GlobalSignOutRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GlobalSignOutRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GlobalSignOutRequest,
+    input: GlobalSignOutRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -3231,14 +3985,14 @@ const initiateAuthOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.InitiateAuthRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: InitiateAuthRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.InitiateAuthRequest,
-    output: Schemas.InitiateAuthResponse,
+    input: InitiateAuthRequest,
+    output: InitiateAuthResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidEmailRoleAccessPolicyException,
       cognitoIdentityProviderErrorInvalidLambdaResponseException,
@@ -3262,6 +4016,101 @@ const initiateAuthOperation = () =>
     ],
   }) as const;
 
+const initiatePointInTimeRecoveryOperation = () =>
+  ({
+    name: "InitiatePointInTimeRecovery",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "AWSCognitoIdentityProviderService.InitiatePointInTimeRecovery",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: InitiatePointInTimeRecoveryRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: InitiatePointInTimeRecoveryRequest,
+    output: InitiatePointInTimeRecoveryResponse,
+    errors: [
+      cognitoIdentityProviderErrorConcurrentModificationException,
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorLimitExceededException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorFeatureUnavailableInTierException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const listCIMDPoliciesOperation = () =>
+  ({
+    name: "ListCIMDPolicies",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSCognitoIdentityProviderService.ListCIMDPolicies",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListCIMDPoliciesRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListCIMDPoliciesRequest,
+    output: ListCIMDPoliciesResponse,
+    errors: [
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const listClientMetadataURLsOperation = () =>
+  ({
+    name: "ListClientMetadataURLs",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "AWSCognitoIdentityProviderService.ListClientMetadataURLs",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListClientMetadataURLsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListClientMetadataURLsRequest,
+    output: ListClientMetadataURLsResponse,
+    errors: [
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
 const listDevicesOperation = () =>
   ({
     name: "ListDevices",
@@ -3273,14 +4122,14 @@ const listDevicesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListDevicesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListDevicesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListDevicesRequest,
-    output: Schemas.ListDevicesResponse,
+    input: ListDevicesRequest,
+    output: ListDevicesResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorInvalidUserPoolConfigurationException,
@@ -3310,14 +4159,14 @@ const listGroupsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListGroupsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListGroupsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListGroupsRequest,
-    output: Schemas.ListGroupsResponse,
+    input: ListGroupsRequest,
+    output: ListGroupsResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -3342,16 +4191,104 @@ const listIdentityProvidersOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListIdentityProvidersRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListIdentityProvidersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListIdentityProvidersRequest,
-    output: Schemas.ListIdentityProvidersResponse,
+    input: ListIdentityProvidersRequest,
+    output: ListIdentityProvidersResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const listManagedLoginBrandingAssociationsOperation = () =>
+  ({
+    name: "ListManagedLoginBrandingAssociations",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "AWSCognitoIdentityProviderService.ListManagedLoginBrandingAssociations",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: ListManagedLoginBrandingAssociationsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListManagedLoginBrandingAssociationsRequest,
+    output: ListManagedLoginBrandingAssociationsResponse,
+    errors: [
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const listManagedLoginBrandingsOperation = () =>
+  ({
+    name: "ListManagedLoginBrandings",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "AWSCognitoIdentityProviderService.ListManagedLoginBrandings",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: ListManagedLoginBrandingsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListManagedLoginBrandingsRequest,
+    output: ListManagedLoginBrandingsResponse,
+    errors: [
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const listPointInTimeRecoveriesOperation = () =>
+  ({
+    name: "ListPointInTimeRecoveries",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "AWSCognitoIdentityProviderService.ListPointInTimeRecoveries",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: ListPointInTimeRecoveriesRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListPointInTimeRecoveriesRequest,
+    output: ListPointInTimeRecoveriesResponse,
+    errors: [
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorFeatureUnavailableInTierException,
       cognitoIdentityProviderErrorNotAuthorizedException,
       cognitoIdentityProviderErrorResourceNotFoundException,
       cognitoIdentityProviderErrorTooManyRequestsException,
@@ -3373,14 +4310,14 @@ const listResourceServersOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListResourceServersRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListResourceServersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListResourceServersRequest,
-    output: Schemas.ListResourceServersResponse,
+    input: ListResourceServersRequest,
+    output: ListResourceServersResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -3401,14 +4338,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListTagsForResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListTagsForResourceRequest,
-    output: Schemas.ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -3429,14 +4366,42 @@ const listTermsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListTermsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTermsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListTermsRequest,
-    output: Schemas.ListTermsResponse,
+    input: ListTermsRequest,
+    output: ListTermsResponse,
+    errors: [
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const listTermsAssociationsOperation = () =>
+  ({
+    name: "ListTermsAssociations",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSCognitoIdentityProviderService.ListTermsAssociations",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: ListTermsAssociationsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListTermsAssociationsRequest,
+    output: ListTermsAssociationsResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -3457,14 +4422,14 @@ const listUserImportJobsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListUserImportJobsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListUserImportJobsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListUserImportJobsRequest,
-    output: Schemas.ListUserImportJobsResponse,
+    input: ListUserImportJobsRequest,
+    output: ListUserImportJobsResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -3486,14 +4451,14 @@ const listUserPoolClientSecretsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListUserPoolClientSecretsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListUserPoolClientSecretsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListUserPoolClientSecretsRequest,
-    output: Schemas.ListUserPoolClientSecretsResponse,
+    input: ListUserPoolClientSecretsRequest,
+    output: ListUserPoolClientSecretsResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorLimitExceededException,
@@ -3517,14 +4482,14 @@ const listUserPoolClientsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListUserPoolClientsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListUserPoolClientsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListUserPoolClientsRequest,
-    output: Schemas.ListUserPoolClientsResponse,
+    input: ListUserPoolClientsRequest,
+    output: ListUserPoolClientsResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -3545,14 +4510,14 @@ const listUserPoolReplicasOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListUserPoolReplicasRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListUserPoolReplicasRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListUserPoolReplicasRequest,
-    output: Schemas.ListUserPoolReplicasResponse,
+    input: ListUserPoolReplicasRequest,
+    output: ListUserPoolReplicasResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -3577,17 +4542,50 @@ const listUserPoolsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListUserPoolsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListUserPoolsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListUserPoolsRequest,
-    output: Schemas.ListUserPoolsResponse,
+    input: ListUserPoolsRequest,
+    output: ListUserPoolsResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const listUserSessionsOperation = () =>
+  ({
+    name: "ListUserSessions",
+    unsigned: true,
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSCognitoIdentityProviderService.ListUserSessions",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: ListUserSessionsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListUserSessionsRequest,
+    output: ListUserSessionsResponse,
+    errors: [
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorPasswordResetRequiredException,
+      cognitoIdentityProviderErrorUserNotConfirmedException,
+      cognitoIdentityProviderErrorForbiddenException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorUserNotFoundException,
       cognitoIdentityProviderErrorTooManyRequestsException,
       cognitoIdentityProviderErrorInternalErrorException,
     ],
@@ -3607,14 +4605,14 @@ const listUsersOperation = () =>
       outputToken: "PaginationToken",
     },
     requestFields: {
-      payload: Schemas.ListUsersRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListUsersRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListUsersRequest,
-    output: Schemas.ListUsersResponse,
+    input: ListUsersRequest,
+    output: ListUsersResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -3639,14 +4637,14 @@ const listUsersInGroupOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListUsersInGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListUsersInGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListUsersInGroupRequest,
-    output: Schemas.ListUsersInGroupResponse,
+    input: ListUsersInGroupRequest,
+    output: ListUsersInGroupResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -3669,14 +4667,14 @@ const listWebAuthnCredentialsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ListWebAuthnCredentialsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListWebAuthnCredentialsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListWebAuthnCredentialsRequest,
-    output: Schemas.ListWebAuthnCredentialsResponse,
+    input: ListWebAuthnCredentialsRequest,
+    output: ListWebAuthnCredentialsResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorLimitExceededException,
@@ -3701,14 +4699,14 @@ const resendConfirmationCodeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ResendConfirmationCodeRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ResendConfirmationCodeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ResendConfirmationCodeRequest,
-    output: Schemas.ResendConfirmationCodeResponse,
+    input: ResendConfirmationCodeRequest,
+    output: ResendConfirmationCodeResponse,
     errors: [
       cognitoIdentityProviderErrorCodeDeliveryFailureException,
       cognitoIdentityProviderErrorInvalidEmailRoleAccessPolicyException,
@@ -3741,14 +4739,14 @@ const respondToAuthChallengeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RespondToAuthChallengeRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: RespondToAuthChallengeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RespondToAuthChallengeRequest,
-    output: Schemas.RespondToAuthChallengeResponse,
+    input: RespondToAuthChallengeRequest,
+    output: RespondToAuthChallengeResponse,
     errors: [
       cognitoIdentityProviderErrorAliasExistsException,
       cognitoIdentityProviderErrorCodeMismatchException,
@@ -3788,13 +4786,13 @@ const revokeTokenOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.RevokeTokenRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: RevokeTokenRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.RevokeTokenRequest,
+    input: RevokeTokenRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -3803,6 +4801,39 @@ const revokeTokenOperation = () =>
       cognitoIdentityProviderErrorUnsupportedTokenTypeException,
       cognitoIdentityProviderErrorUnauthorizedException,
       cognitoIdentityProviderErrorForbiddenException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const revokeUserSessionOperation = () =>
+  ({
+    name: "RevokeUserSession",
+    unsigned: true,
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSCognitoIdentityProviderService.RevokeUserSession",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: RevokeUserSessionRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: RevokeUserSessionRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorPasswordResetRequiredException,
+      cognitoIdentityProviderErrorUserNotConfirmedException,
+      cognitoIdentityProviderErrorForbiddenException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorUserNotFoundException,
       cognitoIdentityProviderErrorTooManyRequestsException,
       cognitoIdentityProviderErrorInternalErrorException,
     ],
@@ -3819,14 +4850,14 @@ const setLogDeliveryConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.SetLogDeliveryConfigurationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: SetLogDeliveryConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.SetLogDeliveryConfigurationRequest,
-    output: Schemas.SetLogDeliveryConfigurationResponse,
+    input: SetLogDeliveryConfigurationRequest,
+    output: SetLogDeliveryConfigurationResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorFeatureUnavailableInTierException,
@@ -3847,14 +4878,14 @@ const setRiskConfigurationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.SetRiskConfigurationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: SetRiskConfigurationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.SetRiskConfigurationRequest,
-    output: Schemas.SetRiskConfigurationResponse,
+    input: SetRiskConfigurationRequest,
+    output: SetRiskConfigurationResponse,
     errors: [
       cognitoIdentityProviderErrorCodeDeliveryFailureException,
       cognitoIdentityProviderErrorInvalidEmailRoleAccessPolicyException,
@@ -3878,14 +4909,14 @@ const setUICustomizationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.SetUICustomizationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: SetUICustomizationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.SetUICustomizationRequest,
-    output: Schemas.SetUICustomizationResponse,
+    input: SetUICustomizationRequest,
+    output: SetUICustomizationResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -3907,13 +4938,13 @@ const setUserMFAPreferenceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.SetUserMFAPreferenceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: SetUserMFAPreferenceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.SetUserMFAPreferenceRequest,
+    input: SetUserMFAPreferenceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -3928,6 +4959,37 @@ const setUserMFAPreferenceOperation = () =>
     ],
   }) as const;
 
+const setUserPoolClientSessionConfigurationOperation = () =>
+  ({
+    name: "SetUserPoolClientSessionConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "AWSCognitoIdentityProviderService.SetUserPoolClientSessionConfiguration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: SetUserPoolClientSessionConfigurationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: SetUserPoolClientSessionConfigurationRequest,
+    output: SetUserPoolClientSessionConfigurationResponse,
+    errors: [
+      cognitoIdentityProviderErrorConcurrentModificationException,
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorFeatureUnavailableInTierException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
 const setUserPoolMfaConfigOperation = () =>
   ({
     name: "SetUserPoolMfaConfig",
@@ -3938,19 +5000,50 @@ const setUserPoolMfaConfigOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.SetUserPoolMfaConfigRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: SetUserPoolMfaConfigRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.SetUserPoolMfaConfigRequest,
-    output: Schemas.SetUserPoolMfaConfigResponse,
+    input: SetUserPoolMfaConfigRequest,
+    output: SetUserPoolMfaConfigResponse,
     errors: [
       cognitoIdentityProviderErrorConcurrentModificationException,
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorInvalidSmsRoleAccessPolicyException,
       cognitoIdentityProviderErrorInvalidSmsRoleTrustRelationshipException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorFeatureUnavailableInTierException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const setUserPoolSessionConfigurationOperation = () =>
+  ({
+    name: "SetUserPoolSessionConfiguration",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "AWSCognitoIdentityProviderService.SetUserPoolSessionConfiguration",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: SetUserPoolSessionConfigurationRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: SetUserPoolSessionConfigurationRequest,
+    output: SetUserPoolSessionConfigurationResponse,
+    errors: [
+      cognitoIdentityProviderErrorConcurrentModificationException,
+      cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
       cognitoIdentityProviderErrorFeatureUnavailableInTierException,
       cognitoIdentityProviderErrorNotAuthorizedException,
@@ -3971,13 +5064,13 @@ const setUserSettingsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.SetUserSettingsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: SetUserSettingsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.SetUserSettingsRequest,
+    input: SetUserSettingsRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -4003,14 +5096,14 @@ const signUpOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.SignUpRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: SignUpRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.SignUpRequest,
-    output: Schemas.SignUpResponse,
+    input: SignUpRequest,
+    output: SignUpResponse,
     errors: [
       cognitoIdentityProviderErrorCodeDeliveryFailureException,
       cognitoIdentityProviderErrorInvalidEmailRoleAccessPolicyException,
@@ -4032,6 +5125,37 @@ const signUpOperation = () =>
     ],
   }) as const;
 
+const startPointInTimeRecoveryOperation = () =>
+  ({
+    name: "StartPointInTimeRecovery",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "AWSCognitoIdentityProviderService.StartPointInTimeRecovery",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: StartPointInTimeRecoveryRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: StartPointInTimeRecoveryRequest,
+    output: StartPointInTimeRecoveryResponse,
+    errors: [
+      cognitoIdentityProviderErrorConcurrentModificationException,
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorFeatureUnavailableInTierException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
 const startUserImportJobOperation = () =>
   ({
     name: "StartUserImportJob",
@@ -4042,14 +5166,14 @@ const startUserImportJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StartUserImportJobRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: StartUserImportJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StartUserImportJobRequest,
-    output: Schemas.StartUserImportJobResponse,
+    input: StartUserImportJobRequest,
+    output: StartUserImportJobResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -4073,14 +5197,14 @@ const startWebAuthnRegistrationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StartWebAuthnRegistrationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: StartWebAuthnRegistrationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StartWebAuthnRegistrationRequest,
-    output: Schemas.StartWebAuthnRegistrationResponse,
+    input: StartWebAuthnRegistrationRequest,
+    output: StartWebAuthnRegistrationResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorLimitExceededException,
@@ -4105,14 +5229,14 @@ const stopUserImportJobOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.StopUserImportJobRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: StopUserImportJobRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.StopUserImportJobRequest,
-    output: Schemas.StopUserImportJobResponse,
+    input: StopUserImportJobRequest,
+    output: StopUserImportJobResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -4134,13 +5258,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.TagResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -4162,13 +5286,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UntagResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -4192,13 +5316,13 @@ const updateAuthEventFeedbackOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateAuthEventFeedbackRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateAuthEventFeedbackRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateAuthEventFeedbackRequest,
+    input: UpdateAuthEventFeedbackRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -4207,6 +5331,68 @@ const updateAuthEventFeedbackOperation = () =>
       cognitoIdentityProviderErrorNotAuthorizedException,
       cognitoIdentityProviderErrorResourceNotFoundException,
       cognitoIdentityProviderErrorUserNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const updateCIMDPolicyOperation = () =>
+  ({
+    name: "UpdateCIMDPolicy",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "AWSCognitoIdentityProviderService.UpdateCIMDPolicy",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: UpdateCIMDPolicyRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: UpdateCIMDPolicyRequest,
+    output: UpdateCIMDPolicyResponse,
+    errors: [
+      cognitoIdentityProviderErrorConcurrentModificationException,
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorLimitExceededException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorFeatureUnavailableInTierException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
+      cognitoIdentityProviderErrorTooManyRequestsException,
+      cognitoIdentityProviderErrorInternalErrorException,
+    ],
+  }) as const;
+
+const updateClientMetadataURLStateOperation = () =>
+  ({
+    name: "UpdateClientMetadataURLState",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target":
+        "AWSCognitoIdentityProviderService.UpdateClientMetadataURLState",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    requestFields: {
+      payload: UpdateClientMetadataURLStateRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: UpdateClientMetadataURLStateRequest,
+    output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
+    errors: [
+      cognitoIdentityProviderErrorInvalidParameterException,
+      cognitoIdentityProviderErrorOperationNotEnabledException,
+      cognitoIdentityProviderErrorFeatureUnavailableInTierException,
+      cognitoIdentityProviderErrorNotAuthorizedException,
+      cognitoIdentityProviderErrorCachedCIMDURLDoesNotExistException,
+      cognitoIdentityProviderErrorResourceNotFoundException,
       cognitoIdentityProviderErrorTooManyRequestsException,
       cognitoIdentityProviderErrorInternalErrorException,
     ],
@@ -4223,13 +5409,13 @@ const updateDeviceStatusOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateDeviceStatusRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateDeviceStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateDeviceStatusRequest,
+    input: UpdateDeviceStatusRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -4256,14 +5442,14 @@ const updateGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateGroupRequest,
-    output: Schemas.UpdateGroupResponse,
+    input: UpdateGroupRequest,
+    output: UpdateGroupResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -4285,14 +5471,14 @@ const updateIdentityProviderOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateIdentityProviderRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateIdentityProviderRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateIdentityProviderRequest,
-    output: Schemas.UpdateIdentityProviderResponse,
+    input: UpdateIdentityProviderRequest,
+    output: UpdateIdentityProviderResponse,
     errors: [
       cognitoIdentityProviderErrorConcurrentModificationException,
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -4315,14 +5501,14 @@ const updateManagedLoginBrandingOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateManagedLoginBrandingRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateManagedLoginBrandingRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateManagedLoginBrandingRequest,
-    output: Schemas.UpdateManagedLoginBrandingResponse,
+    input: UpdateManagedLoginBrandingRequest,
+    output: UpdateManagedLoginBrandingResponse,
     errors: [
       cognitoIdentityProviderErrorConcurrentModificationException,
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -4345,14 +5531,14 @@ const updateProvisionedLimitOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateProvisionedLimitRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateProvisionedLimitRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateProvisionedLimitRequest,
-    output: Schemas.UpdateProvisionedLimitResponse,
+    input: UpdateProvisionedLimitRequest,
+    output: UpdateProvisionedLimitResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorServiceQuotaExceededException,
@@ -4373,14 +5559,14 @@ const updateResourceServerOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateResourceServerRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateResourceServerRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateResourceServerRequest,
-    output: Schemas.UpdateResourceServerResponse,
+    input: UpdateResourceServerRequest,
+    output: UpdateResourceServerResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -4401,14 +5587,14 @@ const updateTermsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateTermsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateTermsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateTermsRequest,
-    output: Schemas.UpdateTermsResponse,
+    input: UpdateTermsRequest,
+    output: UpdateTermsResponse,
     errors: [
       cognitoIdentityProviderErrorConcurrentModificationException,
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -4432,14 +5618,14 @@ const updateUserAttributesOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateUserAttributesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateUserAttributesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateUserAttributesRequest,
-    output: Schemas.UpdateUserAttributesResponse,
+    input: UpdateUserAttributesRequest,
+    output: UpdateUserAttributesResponse,
     errors: [
       cognitoIdentityProviderErrorAliasExistsException,
       cognitoIdentityProviderErrorCodeDeliveryFailureException,
@@ -4474,13 +5660,13 @@ const updateUserPoolOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateUserPoolRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateUserPoolRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateUserPoolRequest,
+    input: UpdateUserPoolRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorConcurrentModificationException,
@@ -4510,14 +5696,14 @@ const updateUserPoolClientOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateUserPoolClientRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateUserPoolClientRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateUserPoolClientRequest,
-    output: Schemas.UpdateUserPoolClientResponse,
+    input: UpdateUserPoolClientRequest,
+    output: UpdateUserPoolClientResponse,
     errors: [
       cognitoIdentityProviderErrorConcurrentModificationException,
       cognitoIdentityProviderErrorInvalidOAuthFlowException,
@@ -4542,14 +5728,14 @@ const updateUserPoolDomainOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateUserPoolDomainRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateUserPoolDomainRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateUserPoolDomainRequest,
-    output: Schemas.UpdateUserPoolDomainResponse,
+    input: UpdateUserPoolDomainRequest,
+    output: UpdateUserPoolDomainResponse,
     errors: [
       cognitoIdentityProviderErrorConcurrentModificationException,
       cognitoIdentityProviderErrorInvalidParameterException,
@@ -4572,14 +5758,14 @@ const updateUserPoolReplicaOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateUserPoolReplicaRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateUserPoolReplicaRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateUserPoolReplicaRequest,
-    output: Schemas.UpdateUserPoolReplicaResponse,
+    input: UpdateUserPoolReplicaRequest,
+    output: UpdateUserPoolReplicaResponse,
     errors: [
       cognitoIdentityProviderErrorInvalidParameterException,
       cognitoIdentityProviderErrorOperationNotEnabledException,
@@ -4601,14 +5787,14 @@ const verifySoftwareTokenOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.VerifySoftwareTokenRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: VerifySoftwareTokenRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.VerifySoftwareTokenRequest,
-    output: Schemas.VerifySoftwareTokenResponse,
+    input: VerifySoftwareTokenRequest,
+    output: VerifySoftwareTokenResponse,
     errors: [
       cognitoIdentityProviderErrorCodeMismatchException,
       cognitoIdentityProviderErrorEnableSoftwareTokenMFAException,
@@ -4638,13 +5824,13 @@ const verifyUserAttributeOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.VerifyUserAttributeRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: VerifyUserAttributeRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.VerifyUserAttributeRequest,
+    input: VerifyUserAttributeRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
       cognitoIdentityProviderErrorAliasExistsException,
@@ -4666,7 +5852,7 @@ const verifyUserAttributeOperation = () =>
 
 /** Adds additional user attributes to the user pool schema. Custom attributes can be mutable or immutable and have a custom: or dev: prefix. For more information, see Custom attributes. Success means AWS accepted the request. */
 export const makeAddCustomAttributes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       addCustomAttributesOperation(),
     ),
@@ -4674,7 +5860,7 @@ export const makeAddCustomAttributes = () =>
 
 /** Creates a new client secret for an existing confidential user pool app client. Supports up to 2 active secrets per app client for zero-downtime credential rotation workflows. */
 export const makeAddUserPoolClientSecret = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       addUserPoolClientSecretOperation(),
     ),
@@ -4682,7 +5868,7 @@ export const makeAddUserPoolClientSecret = () =>
 
 /** Adds a user to a group. A user who is in a group can present a preferred-role claim to an identity pool, and populates a cognito:groups claim to their access and identity tokens. Success means AWS accepted the request. */
 export const makeAdminAddUserToGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminAddUserToGroupOperation(),
     ),
@@ -4690,7 +5876,7 @@ export const makeAdminAddUserToGroup = () =>
 
 /** Confirms user sign-up as an administrator. Success means AWS accepted the request. */
 export const makeAdminConfirmSignUp = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminConfirmSignUpOperation(),
     ),
@@ -4698,7 +5884,7 @@ export const makeAdminConfirmSignUp = () =>
 
 /** Creates a new user in the specified user pool. */
 export const makeAdminCreateUser = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminCreateUserOperation(),
     ),
@@ -4706,7 +5892,7 @@ export const makeAdminCreateUser = () =>
 
 /** Deletes a user's registered time-based one-time password (TOTP) multi-factor authentication (MFA) factor, also known as a software token. After this operation, the user can no longer sign in with TOTP MFA, and can register a new TOTP factor with AssociateSoftwareToken. Use this operation when a user loses access to their TOTP-generating device, for example, a lost or reset phone, and needs to register a new one. Success means AWS accepted the request. */
 export const makeAdminDeleteSoftwareToken = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminDeleteSoftwareTokenOperation(),
     ),
@@ -4714,7 +5900,7 @@ export const makeAdminDeleteSoftwareToken = () =>
 
 /** Deletes a user profile in your user pool. Success means AWS accepted the request. */
 export const makeAdminDeleteUser = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminDeleteUserOperation(),
     ),
@@ -4722,7 +5908,7 @@ export const makeAdminDeleteUser = () =>
 
 /** Deletes attribute values from a user. This operation doesn't affect tokens for existing user sessions. The next ID token that the user receives will no longer have the deleted attributes. Success means AWS accepted the request. */
 export const makeAdminDeleteUserAttributes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminDeleteUserAttributesOperation(),
     ),
@@ -4730,7 +5916,7 @@ export const makeAdminDeleteUserAttributes = () =>
 
 /** Prevents the user from signing in with the specified external (SAML or social) identity provider (IdP). If the user that you want to deactivate is a Amazon Cognito user pools native username + password user, they can't use their password to sign in. If the user to deactivate is a linked external IdP user, any link between that user and an existing user is removed. When the external user signs in again, and the user is no longer attached to the previously linked DestinationUser, the user must create a new user account. Success means AWS accepted the request. */
 export const makeAdminDisableProviderForUser = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminDisableProviderForUserOperation(),
     ),
@@ -4738,7 +5924,7 @@ export const makeAdminDisableProviderForUser = () =>
 
 /** Deactivates a user profile and revokes all access tokens for the user. A deactivated user can't sign in, but still appears in the responses to ListUsers API requests. Success means AWS accepted the request. */
 export const makeAdminDisableUser = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminDisableUserOperation(),
     ),
@@ -4746,7 +5932,7 @@ export const makeAdminDisableUser = () =>
 
 /** Activates sign-in for a user profile that previously had sign-in access disabled. Success means AWS accepted the request. */
 export const makeAdminEnableUser = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminEnableUserOperation(),
     ),
@@ -4754,7 +5940,7 @@ export const makeAdminEnableUser = () =>
 
 /** Forgets, or deletes, a remembered device from a user's profile. After you forget the device, the user can no longer complete device authentication with that device and when applicable, must submit MFA codes again. For more information, see Working with devices. Success means AWS accepted the request. */
 export const makeAdminForgetDevice = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminForgetDeviceOperation(),
     ),
@@ -4762,7 +5948,7 @@ export const makeAdminForgetDevice = () =>
 
 /** Given the device key, returns details for a user's device. For more information, see Working with devices. */
 export const makeAdminGetDevice = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminGetDeviceOperation(),
     ),
@@ -4770,13 +5956,13 @@ export const makeAdminGetDevice = () =>
 
 /** Given a username, returns details about a user profile in a user pool. You can specify alias attributes in the Username request parameter. */
 export const makeAdminGetUser = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(adminGetUserOperation()),
   );
 
 /** Lists the authentication options for a user in a user pool. Returns the following: */
 export const makeAdminGetUserAuthFactors = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminGetUserAuthFactorsOperation(),
     ),
@@ -4784,7 +5970,7 @@ export const makeAdminGetUserAuthFactors = () =>
 
 /** Starts sign-in for applications with a server-side component, for example a traditional web application. This operation specifies the authentication flow that you'd like to begin. The authentication flow that you specify must be supported in your app client configuration. For more information about authentication flows, see Authentication flows. */
 export const makeAdminInitiateAuth = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminInitiateAuthOperation(),
     ),
@@ -4792,7 +5978,7 @@ export const makeAdminInitiateAuth = () =>
 
 /** Links an existing user account in a user pool, or DestinationUser, to an identity from an external IdP, or SourceUser, based on a specified attribute name and value from the external IdP. Success means AWS accepted the request. */
 export const makeAdminLinkProviderForUser = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminLinkProviderForUserOperation(),
     ),
@@ -4800,7 +5986,7 @@ export const makeAdminLinkProviderForUser = () =>
 
 /** Lists a user's registered devices. Remembered devices are used in authentication services where you offer a "Remember me" option for users who you want to permit to sign in without MFA from a trusted device. Users can bypass MFA while your application performs device SRP authentication on the back end. For more information, see Working with devices. */
 export const makeAdminListDevices = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminListDevicesOperation(),
     ),
@@ -4808,7 +5994,7 @@ export const makeAdminListDevices = () =>
 
 /** Lists the groups that a user belongs to. User pool groups are identifiers that you can reference from the contents of ID and access tokens, and set preferred IAM roles for identity-pool authentication. For more information, see Adding groups to a user pool. This call returns one page. Use adminListGroupsForUserPages to read subsequent pages. */
 export const makeAdminListGroupsForUser = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminListGroupsForUserOperation(),
     ),
@@ -4816,15 +6002,23 @@ export const makeAdminListGroupsForUser = () =>
 
 /** Requests a history of user activity and any risks detected as part of Amazon Cognito threat protection. For more information, see Viewing user event history. This call returns one page. Use adminListUserAuthEventsPages to read subsequent pages. */
 export const makeAdminListUserAuthEvents = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminListUserAuthEventsOperation(),
     ),
   );
 
+/** Lists the active sessions for a specified user as an administrator. The response includes both token sessions and SSO sessions. Only active sessions are returned; revoked and expired sessions aren't included. Amazon Cognito returns all of a user's sessions in a single page of up to 125 sessions. The results are eventually consistent, and new sessions are typically included within a few seconds. */
+export const makeAdminListUserSessions = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      adminListUserSessionsOperation(),
+    ),
+  );
+
 /** Given a username and a group name, removes them from the group. User pool groups are identifiers that you can reference from the contents of ID and access tokens, and set preferred IAM roles for identity-pool authentication. For more information, see Adding groups to a user pool. Success means AWS accepted the request. */
 export const makeAdminRemoveUserFromGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminRemoveUserFromGroupOperation(),
     ),
@@ -4832,7 +6026,7 @@ export const makeAdminRemoveUserFromGroup = () =>
 
 /** Begins the password reset process. Sets the requested user’s account into a RESET_REQUIRED status, and sends them a password-reset code. Your user pool also sends the user a notification with a reset code and the information that their password has been reset. At sign-in, your application or the managed login session receives a challenge to complete the reset by confirming the code and setting a new password. Success means AWS accepted the request. */
 export const makeAdminResetUserPassword = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminResetUserPasswordOperation(),
     ),
@@ -4840,15 +6034,23 @@ export const makeAdminResetUserPassword = () =>
 
 /** Some API operations in a user pool generate a challenge, like a prompt for an MFA code, for device authentication that bypasses MFA, or for a custom authentication challenge. An AdminRespondToAuthChallenge API request provides the answer to that challenge, like a code or a secure remote password (SRP). The parameters of a response to an authentication challenge vary with the type of challenge. */
 export const makeAdminRespondToAuthChallenge = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminRespondToAuthChallengeOperation(),
     ),
   );
 
+/** Revokes a specific user session as an administrator. Amazon Cognito revokes all refresh and access tokens that are associated with the session and deletes the session record. You can revoke either a token session or an SSO session, and you can optionally cascade the revocation to linked sessions. Success means AWS accepted the request. */
+export const makeAdminRevokeUserSession = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      adminRevokeUserSessionOperation(),
+    ),
+  );
+
 /** Sets the user's multi-factor authentication (MFA) preference, including which MFA options are activated, and if any are preferred. Only one factor can be set as preferred. The preferred MFA factor will be used to authenticate a user if multiple factors are activated. If multiple options are activated and no preference is set, a challenge to choose an MFA option will be returned during sign-in. Success means AWS accepted the request. */
 export const makeAdminSetUserMFAPreference = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminSetUserMFAPreferenceOperation(),
     ),
@@ -4856,7 +6058,7 @@ export const makeAdminSetUserMFAPreference = () =>
 
 /** Sets the specified user's password in a user pool. This operation administratively sets a temporary or permanent password for a user. With this operation, you can bypass self-service password changes and permit immediate sign-in with the password that you set. To do this, set Permanent to true. Success means AWS accepted the request. */
 export const makeAdminSetUserPassword = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminSetUserPasswordOperation(),
     ),
@@ -4864,7 +6066,7 @@ export const makeAdminSetUserPassword = () =>
 
 /** This action is no longer supported. You can use it to configure only SMS MFA. You can't use it to configure time-based one-time password (TOTP) software token MFA. Success means AWS accepted the request. */
 export const makeAdminSetUserSettings = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminSetUserSettingsOperation(),
     ),
@@ -4872,7 +6074,7 @@ export const makeAdminSetUserSettings = () =>
 
 /** Provides the feedback for an authentication event generated by threat protection features. Your response indicates that you think that the event either was from a valid user or was an unwanted authentication attempt. This feedback improves the risk evaluation decision for the user pool as part of Amazon Cognito threat protection. To activate this setting, your user pool must be on the Plus tier. Success means AWS accepted the request. */
 export const makeAdminUpdateAuthEventFeedback = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminUpdateAuthEventFeedbackOperation(),
     ),
@@ -4880,7 +6082,7 @@ export const makeAdminUpdateAuthEventFeedback = () =>
 
 /** Updates the status of a user's device so that it is marked as remembered or not remembered for the purpose of device authentication. Device authentication is a "remember me" mechanism that silently completes sign-in from trusted devices with a device key instead of a user-provided MFA code. This operation changes the status of a device without deleting it, so you can enable it again later. For more information about device authentication, see Working with devices. Success means AWS accepted the request. */
 export const makeAdminUpdateDeviceStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminUpdateDeviceStatusOperation(),
     ),
@@ -4888,7 +6090,7 @@ export const makeAdminUpdateDeviceStatus = () =>
 
 /** Updates the specified user's attributes. To delete an attribute from your user, submit the attribute in your API request with a blank value. Success means AWS accepted the request. */
 export const makeAdminUpdateUserAttributes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminUpdateUserAttributesOperation(),
     ),
@@ -4896,23 +6098,47 @@ export const makeAdminUpdateUserAttributes = () =>
 
 /** Invalidates the identity, access, and refresh tokens that Amazon Cognito issued to a user. Call this operation with your administrative credentials when your user signs out of your app. This results in the following behavior. Success means AWS accepted the request. */
 export const makeAdminUserGlobalSignOut = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       adminUserGlobalSignOutOperation(),
     ),
   );
 
+/** Assigns an Amazon Cognito managed login branding style to an app client. The app client then displays that style in managed login. You can assign one style to multiple app clients and reuse a single style across your user pool. */
+export const makeAssociateManagedLoginBranding = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      associateManagedLoginBrandingOperation(),
+    ),
+  );
+
 /** Begins setup of time-based one-time password (TOTP) multi-factor authentication (MFA) for a user, with a unique private key that Amazon Cognito generates and returns in the API response. You can authorize an AssociateSoftwareToken request with either the user's access token, or a session string from a challenge response that you received from Amazon Cognito. */
 export const makeAssociateSoftwareToken = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       associateSoftwareTokenOperation(),
     ),
   );
 
+/** Assigns a set of Amazon Cognito terms documents to an app client. The app client then displays links to those documents in the sign-up page of managed login. You can assign one set of terms documents to multiple app clients and reuse a single set across your user pool. */
+export const makeAssociateTerms = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      associateTermsOperation(),
+    ),
+  );
+
+/** Cancels a point-in-time recovery of a user pool before Amazon Cognito applies any changes. You can cancel a recovery when its status is PREVIEW_GENERATING or PREVIEW_GENERATED. When you cancel a recovery, Amazon Cognito discards the recovery preview, resumes write operations in the user pool, and sets the status of the recovery to PREVIEW_CANCELLED. Your user pool data doesn't change. */
+export const makeCancelPointInTimeRecovery = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      cancelPointInTimeRecoveryOperation(),
+    ),
+  );
+
 /** Changes the password for the currently signed-in user. Success means AWS accepted the request. */
 export const makeChangePassword = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       changePasswordOperation(),
     ),
@@ -4920,7 +6146,7 @@ export const makeChangePassword = () =>
 
 /** Completes registration of a passkey authenticator for the currently signed-in user. Success means AWS accepted the request. */
 export const makeCompleteWebAuthnRegistration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       completeWebAuthnRegistrationOperation(),
     ),
@@ -4928,13 +6154,13 @@ export const makeCompleteWebAuthnRegistration = () =>
 
 /** Confirms a device that a user wants to remember. A remembered device is a "Remember me on this device" option for user pools that perform authentication with the device key of a trusted device in the back end, instead of a user-provided MFA code. For more information about device authentication, see Working with user devices in your user pool. */
 export const makeConfirmDevice = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(confirmDeviceOperation()),
   );
 
 /** This public API operation accepts a confirmation code that Amazon Cognito sent to a user and accepts a new password for that user. Success means AWS accepted the request. */
 export const makeConfirmForgotPassword = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       confirmForgotPasswordOperation(),
     ),
@@ -4942,27 +6168,35 @@ export const makeConfirmForgotPassword = () =>
 
 /** Confirms the account of a new user. This public API operation submits a code that Amazon Cognito sent to your user when they signed up in your user pool. After your user enters their code, they confirm ownership of the email address or phone number that they provided, and their user account becomes active. Depending on your user pool configuration, your users will receive their confirmation code in an email or SMS message. */
 export const makeConfirmSignUp = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(confirmSignUpOperation()),
+  );
+
+/** Creates a Client ID Metadata Document (CIMD) policy for an app client. With a CIMD policy, OAuth clients can identify themselves to your user pool with an HTTPS URL as their client ID. Amazon Cognito retrieves the client metadata document from that URL and accepts the client only when the URL matches one of the URL patterns in the policy. */
+export const makeCreateCIMDPolicy = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      createCIMDPolicyOperation(),
+    ),
   );
 
 /** Creates a new group in the specified user pool. For more information about user pool groups, see Adding groups to a user pool. */
 export const makeCreateGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(createGroupOperation()),
   );
 
 /** Adds a configuration and trust relationship between a third-party identity provider (IdP) and a user pool. Amazon Cognito accepts sign-in with third-party identity providers through managed login and OIDC relying-party libraries. For more information, see Third-party IdP sign-in. */
 export const makeCreateIdentityProvider = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       createIdentityProviderOperation(),
     ),
   );
 
-/** Creates a new set of branding settings for a user pool style and associates it with an app client. This operation is the programmatic option for the creation of a new style in the branding editor. */
+/** Creates a new set of branding settings for a user pool style in Amazon Cognito. This operation programmatically creates a new style in the branding editor. */
 export const makeCreateManagedLoginBranding = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       createManagedLoginBrandingOperation(),
     ),
@@ -4970,21 +6204,21 @@ export const makeCreateManagedLoginBranding = () =>
 
 /** Creates a new OAuth2.0 resource server and defines custom scopes within it. Resource servers are associated with custom scopes and machine-to-machine (M2M) authorization. For more information, see Access control with resource servers. */
 export const makeCreateResourceServer = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       createResourceServerOperation(),
     ),
   );
 
-/** Creates terms documents for the requested app client. When Terms and conditions and Privacy policy documents are configured, the app client displays links to them in the sign-up page of managed login for the app client. */
+/** Creates terms documents in an Amazon Cognito user pool. When Terms and conditions and Privacy policy documents are configured, an app client that is assigned them displays links to them in the sign-up page of managed login for the app client. */
 export const makeCreateTerms = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(createTermsOperation()),
   );
 
 /** Creates a user import job. You can import users into user pools from a comma-separated values (CSV) file without adding Amazon Cognito MAU costs to your Amazon Web Services bill. */
 export const makeCreateUserImportJob = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       createUserImportJobOperation(),
     ),
@@ -4992,7 +6226,7 @@ export const makeCreateUserImportJob = () =>
 
 /** Creates a new Amazon Cognito user pool. This operation sets basic and advanced configuration options. */
 export const makeCreateUserPool = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       createUserPoolOperation(),
     ),
@@ -5000,7 +6234,7 @@ export const makeCreateUserPool = () =>
 
 /** Creates an app client in a user pool. This operation sets basic and advanced configuration options. */
 export const makeCreateUserPoolClient = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       createUserPoolClientOperation(),
     ),
@@ -5008,7 +6242,7 @@ export const makeCreateUserPoolClient = () =>
 
 /** A user pool domain hosts managed login, an authorization server and web server for authentication in your application. This operation creates a new user pool prefix domain or custom domain and sets the managed login branding version. Set the branding version to 1 for hosted UI (classic) or 2 for managed login. When you choose a custom domain, you must provide an SSL certificate in the US East (N. Virginia) Amazon Web Services Region in your request. */
 export const makeCreateUserPoolDomain = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       createUserPoolDomainOperation(),
     ),
@@ -5016,21 +6250,29 @@ export const makeCreateUserPoolDomain = () =>
 
 /** Creates a replica of an existing user pool in a specified Amazon Web Services Region. The replica enables multi-region replication for high availability and disaster recovery. To create a replica, you must have permissions to create user pools in the target Region. */
 export const makeCreateUserPoolReplica = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       createUserPoolReplicaOperation(),
     ),
   );
 
+/** Deletes a Client ID Metadata Document (CIMD) policy. Success means AWS accepted the request. */
+export const makeDeleteCIMDPolicy = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      deleteCIMDPolicyOperation(),
+    ),
+  );
+
 /** Deletes a group from the specified user pool. When you delete a group, that group no longer contributes to users' cognito:preferred_group or cognito:groups claims, and no longer influence access-control decision that are based on group membership. For more information about user pool groups, see Adding groups to a user pool. Success means AWS accepted the request. */
 export const makeDeleteGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(deleteGroupOperation()),
   );
 
 /** Deletes a user pool identity provider (IdP). After you delete an IdP, users can no longer sign in to your user pool through that IdP. For more information about user pool IdPs, see Third-party IdP sign-in. Success means AWS accepted the request. */
 export const makeDeleteIdentityProvider = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       deleteIdentityProviderOperation(),
     ),
@@ -5038,7 +6280,7 @@ export const makeDeleteIdentityProvider = () =>
 
 /** Deletes a managed login branding style. When you delete a style, you delete the branding association for an app client. When an app client doesn't have a style assigned, your managed login pages for that app client are nonfunctional until you create a new style or switch the domain branding version. Success means AWS accepted the request. */
 export const makeDeleteManagedLoginBranding = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       deleteManagedLoginBrandingOperation(),
     ),
@@ -5046,7 +6288,7 @@ export const makeDeleteManagedLoginBranding = () =>
 
 /** Deletes a resource server. After you delete a resource server, users can no longer generate access tokens with scopes that are associate with that resource server. Success means AWS accepted the request. */
 export const makeDeleteResourceServer = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       deleteResourceServerOperation(),
     ),
@@ -5054,19 +6296,19 @@ export const makeDeleteResourceServer = () =>
 
 /** Deletes the terms documents with the requested ID from your app client. Success means AWS accepted the request. */
 export const makeDeleteTerms = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(deleteTermsOperation()),
   );
 
 /** Deletes the profile of the currently signed-in user. A deleted user profile can no longer be used to sign in and can't be restored. Success means AWS accepted the request. */
 export const makeDeleteUser = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(deleteUserOperation()),
   );
 
 /** Deletes attributes from the currently signed-in user. For example, your application can submit a request to this operation when a user wants to remove their birthdate attribute value. Success means AWS accepted the request. */
 export const makeDeleteUserAttributes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       deleteUserAttributesOperation(),
     ),
@@ -5074,7 +6316,7 @@ export const makeDeleteUserAttributes = () =>
 
 /** Deletes a user pool. After you delete a user pool, users can no longer sign in to any associated applications. Success means AWS accepted the request. */
 export const makeDeleteUserPool = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       deleteUserPoolOperation(),
     ),
@@ -5082,7 +6324,7 @@ export const makeDeleteUserPool = () =>
 
 /** Deletes a user pool app client. After you delete an app client, users can no longer sign in to the associated application. Success means AWS accepted the request. */
 export const makeDeleteUserPoolClient = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       deleteUserPoolClientOperation(),
     ),
@@ -5090,7 +6332,7 @@ export const makeDeleteUserPoolClient = () =>
 
 /** Deletes a specific client secret from a user pool app client. You cannot delete the last remaining secret for an app client. Success means AWS accepted the request. */
 export const makeDeleteUserPoolClientSecret = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       deleteUserPoolClientSecretOperation(),
     ),
@@ -5098,7 +6340,7 @@ export const makeDeleteUserPoolClientSecret = () =>
 
 /** Given a user pool ID and domain identifier, deletes a user pool domain. After you delete a user pool domain, your managed login pages and authorization server are no longer available. Success means AWS accepted the request. */
 export const makeDeleteUserPoolDomain = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       deleteUserPoolDomainOperation(),
     ),
@@ -5106,7 +6348,7 @@ export const makeDeleteUserPoolDomain = () =>
 
 /** Deletes a secondary replica user pool. You can only delete replicas that are in the INACTIVE status. This operation must be called from the primary Region. */
 export const makeDeleteUserPoolReplica = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       deleteUserPoolReplicaOperation(),
     ),
@@ -5114,15 +6356,23 @@ export const makeDeleteUserPoolReplica = () =>
 
 /** Deletes a registered passkey, or WebAuthn, authenticator for the currently signed-in user. Success means AWS accepted the request. */
 export const makeDeleteWebAuthnCredential = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       deleteWebAuthnCredentialOperation(),
     ),
   );
 
+/** Returns the configuration of a Client ID Metadata Document (CIMD) policy. */
+export const makeDescribeCIMDPolicy = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      describeCIMDPolicyOperation(),
+    ),
+  );
+
 /** Given a user pool ID and identity provider (IdP) name, returns details about the IdP. */
 export const makeDescribeIdentityProvider = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       describeIdentityProviderOperation(),
     ),
@@ -5130,7 +6380,7 @@ export const makeDescribeIdentityProvider = () =>
 
 /** Given the ID of a managed login branding style, returns detailed information about the style. */
 export const makeDescribeManagedLoginBranding = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       describeManagedLoginBrandingOperation(),
     ),
@@ -5138,15 +6388,23 @@ export const makeDescribeManagedLoginBranding = () =>
 
 /** Given the ID of a user pool app client, returns detailed information about the style assigned to the app client. */
 export const makeDescribeManagedLoginBrandingByClient = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       describeManagedLoginBrandingByClientOperation(),
     ),
   );
 
+/** Returns details about a point-in-time recovery of a user pool, including its status and the point in time that it restores the user pool to. After Amazon Cognito generates the recovery preview, the response also includes the number of entities that the recovery creates, updates, and deletes. Review the preview before you apply the recovery with a request or discard it with a request. */
+export const makeDescribePointInTimeRecovery = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      describePointInTimeRecoveryOperation(),
+    ),
+  );
+
 /** Describes a resource server. For more information about resource servers, see Access control with resource servers. */
 export const makeDescribeResourceServer = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       describeResourceServerOperation(),
     ),
@@ -5154,7 +6412,7 @@ export const makeDescribeResourceServer = () =>
 
 /** Given an app client or user pool ID where threat protection is configured, describes the risk configuration. This operation returns details about adaptive authentication, compromised credentials, and IP-address allow- and denylists. For more information about threat protection, see Threat protection. */
 export const makeDescribeRiskConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       describeRiskConfigurationOperation(),
     ),
@@ -5162,13 +6420,13 @@ export const makeDescribeRiskConfiguration = () =>
 
 /** Returns details for the requested terms documents ID. For more information, see Terms documents. */
 export const makeDescribeTerms = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(describeTermsOperation()),
   );
 
 /** Returns details for the terms documents that are associated with an app client, identified by the app client ID, user pool ID, and terms name. For more information, see Terms documents. */
 export const makeDescribeTermsByClient = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       describeTermsByClientOperation(),
     ),
@@ -5176,7 +6434,7 @@ export const makeDescribeTermsByClient = () =>
 
 /** Describes a user import job. For more information about user CSV import, see Importing users from a CSV file. */
 export const makeDescribeUserImportJob = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       describeUserImportJobOperation(),
     ),
@@ -5184,7 +6442,7 @@ export const makeDescribeUserImportJob = () =>
 
 /** Given a user pool ID, returns configuration information. This operation is useful when you want to inspect an existing user pool and programmatically replicate the configuration to another user pool. */
 export const makeDescribeUserPool = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       describeUserPoolOperation(),
     ),
@@ -5192,7 +6450,7 @@ export const makeDescribeUserPool = () =>
 
 /** Given an app client ID, returns configuration information. This operation is useful when you want to inspect an existing app client and programmatically replicate the configuration to another app client. For more information about app clients, see App clients. */
 export const makeDescribeUserPoolClient = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       describeUserPoolClientOperation(),
     ),
@@ -5200,21 +6458,37 @@ export const makeDescribeUserPoolClient = () =>
 
 /** Given a user pool domain name, returns information about the domain configuration. */
 export const makeDescribeUserPoolDomain = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       describeUserPoolDomainOperation(),
     ),
   );
 
+/** Removes the assignment of a managed login branding style from an app client. The app client then displays the default Amazon Cognito style in managed login. Success means AWS accepted the request. */
+export const makeDisassociateManagedLoginBranding = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      disassociateManagedLoginBrandingOperation(),
+    ),
+  );
+
+/** Removes the assignment of a set of terms documents from an app client. The sign-up page of managed login for the app client stops displaying links to those documents. Success means AWS accepted the request. */
+export const makeDisassociateTerms = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      disassociateTermsOperation(),
+    ),
+  );
+
 /** Given a device key, deletes a remembered device as the currently signed-in user. For more information about device authentication, see Working with user devices in your user pool. Success means AWS accepted the request. */
 export const makeForgetDevice = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(forgetDeviceOperation()),
   );
 
 /** Sends a password-reset confirmation code to the email address or phone number of the requested username. The message delivery method is determined by the user's available attributes and the AccountRecoverySetting configuration of the user pool. */
 export const makeForgotPassword = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       forgotPasswordOperation(),
     ),
@@ -5222,33 +6496,41 @@ export const makeForgotPassword = () =>
 
 /** Given a user pool ID, generates a comma-separated value (CSV) list populated with available user attributes in the user pool. This list is the header for the CSV file that determines the users in a user import job. Save the content of CSVHeader in the response as a .csv file and populate it with the usernames and attributes of users that you want to import. For more information about CSV user import, see Importing users from a CSV file. */
 export const makeGetCSVHeader = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(getCSVHeaderOperation()),
   );
 
 /** Issues an access token for machine-to-machine (M2M) authorization. Your app client provides its client ID and secret, and receives an access token that authorizes requests to your resource servers. */
 export const makeGetClientToken = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       getClientTokenOperation(),
     ),
   );
 
+/** Exchanges an existing token for a new token that is scoped and audience-bound for a specific downstream service, following the OAuth 2.0 Token Exchange grant type. For more information about the OAuth 2.0 Token Exchange grant type, see RFC 8693 - OAuth 2.0 Token Exchange on the IETF website. Present a SubjectToken, the credential that you already hold, to receive a new token appropriate for calling a specific resource server or audience. */
+export const makeGetDerivedToken = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      getDerivedTokenOperation(),
+    ),
+  );
+
 /** Given a device key, returns information about a remembered device for the current user. For more information about device authentication, see Working with user devices in your user pool. */
 export const makeGetDevice = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(getDeviceOperation()),
   );
 
 /** Given a user pool ID and a group name, returns information about the user group. */
 export const makeGetGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(getGroupOperation()),
   );
 
 /** Given the identifier of an identity provider (IdP), for example examplecorp, returns information about the user pool configuration for that IdP. For more information about IdPs, see Third-party IdP sign-in. */
 export const makeGetIdentityProviderByIdentifier = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       getIdentityProviderByIdentifierOperation(),
     ),
@@ -5256,7 +6538,7 @@ export const makeGetIdentityProviderByIdentifier = () =>
 
 /** Given a user pool ID, returns the logging configuration. User pools can export message-delivery error and threat-protection activity logs to external Amazon Web Services services. For more information, see Exporting user pool logs. */
 export const makeGetLogDeliveryConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       getLogDeliveryConfigurationOperation(),
     ),
@@ -5264,7 +6546,7 @@ export const makeGetLogDeliveryConfiguration = () =>
 
 /** Returns the current provisioned limit for a specific API category. */
 export const makeGetProvisionedLimit = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       getProvisionedLimitOperation(),
     ),
@@ -5272,7 +6554,7 @@ export const makeGetProvisionedLimit = () =>
 
 /** Given a user pool ID, returns the signing certificate for SAML 2.0 federation. */
 export const makeGetSigningCertificate = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       getSigningCertificateOperation(),
     ),
@@ -5280,7 +6562,7 @@ export const makeGetSigningCertificate = () =>
 
 /** Given a refresh token, issues new ID, access, and optionally refresh tokens for the user who owns the submitted token. This operation issues a new refresh token and invalidates the original refresh token after an optional grace period when refresh token rotation is enabled. If refresh token rotation is disabled, issues new ID and access tokens only. */
 export const makeGetTokensFromRefreshToken = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       getTokensFromRefreshTokenOperation(),
     ),
@@ -5288,7 +6570,7 @@ export const makeGetTokensFromRefreshToken = () =>
 
 /** Given a user pool ID or app client, returns information about classic hosted UI branding that you applied, if any. Returns user-pool level branding information if no app client branding is applied, or if you don't specify an app client ID. Returns an empty object if you haven't applied hosted UI branding to either the client or the user pool. For more information, see Hosted UI (classic) branding. */
 export const makeGetUICustomization = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       getUICustomizationOperation(),
     ),
@@ -5296,13 +6578,13 @@ export const makeGetUICustomization = () =>
 
 /** Gets user attributes and and MFA settings for the currently signed-in user. */
 export const makeGetUser = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(getUserOperation()),
   );
 
 /** Given an attribute name, sends a user attribute verification code for the specified attribute name to the currently signed-in user. */
 export const makeGetUserAttributeVerificationCode = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       getUserAttributeVerificationCodeOperation(),
     ),
@@ -5310,55 +6592,119 @@ export const makeGetUserAttributeVerificationCode = () =>
 
 /** Lists the authentication options for the currently signed-in user. Returns the following: */
 export const makeGetUserAuthFactors = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       getUserAuthFactorsOperation(),
     ),
   );
 
+/** Retrieves the session configuration for a user pool app client. If you have never called SetUserPoolClientSessionConfiguration for the app client, this operation returns the default SSO session maximum validity of 60 minutes. */
+export const makeGetUserPoolClientSessionConfiguration = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      getUserPoolClientSessionConfigurationOperation(),
+    ),
+  );
+
 /** Given a user pool ID, returns configuration for sign-in with WebAuthn authenticators and for multi-factor authentication (MFA). This operation describes the following: */
 export const makeGetUserPoolMfaConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       getUserPoolMfaConfigOperation(),
     ),
   );
 
+/** Retrieves the session tracking configuration for a user pool, including whether session tracking is enabled and the pool-wide maximum number of active token sessions for each user. If you have never called SetUserPoolSessionConfiguration for the user pool, this operation returns the default values: UserSessionTracking as DISABLED and a MaxPerUser value of 20. */
+export const makeGetUserPoolSessionConfiguration = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      getUserPoolSessionConfigurationOperation(),
+    ),
+  );
+
 /** Invalidates the identity, access, and refresh tokens that Amazon Cognito issued to a user. Call this operation when your user signs out of your app. This results in the following behavior. Success means AWS accepted the request. */
 export const makeGlobalSignOut = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(globalSignOutOperation()),
   );
 
 /** Declares an authentication flow and initiates sign-in for a user in the Amazon Cognito user directory. Amazon Cognito might respond with an additional challenge or an AuthenticationResult that contains the outcome of a successful authentication. You can't sign in a user with a federated IdP with InitiateAuth. For more information, see Authentication. */
 export const makeInitiateAuth = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(initiateAuthOperation()),
+  );
+
+/** Initiates a point-in-time recovery of a user pool to a time in the past that you specify. This operation is the first step of a recovery and doesn't change your user pool data. Amazon Cognito pauses write operations in the user pool and generates a recovery preview, which might not be available immediately. The preview shows the number of entities that the recovery creates, updates, and deletes. To check the status of the recovery and review the preview, make a request. When the status is PREVIEW_GENERATED, apply the recovery with a request or discard it with a request. The time that it takes to generate the recovery preview doesn't depend on the size of your user pool. */
+export const makeInitiatePointInTimeRecovery = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      initiatePointInTimeRecoveryOperation(),
+    ),
+  );
+
+/** Lists the Client ID Metadata Document (CIMD) policies in a user pool. This call returns one page. Use listCIMDPoliciesPages to read subsequent pages. */
+export const makeListCIMDPolicies = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      listCIMDPoliciesOperation(),
+    ),
+  );
+
+/** Lists the client ID metadata document URLs that Amazon Cognito has received for a Client ID Metadata Document (CIMD) policy, with the cache state of each URL. This call returns one page. Use listClientMetadataURLsPages to read subsequent pages. */
+export const makeListClientMetadataURLs = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      listClientMetadataURLsOperation(),
+    ),
   );
 
 /** Lists the devices that Amazon Cognito has registered to the currently signed-in user. For more information about device authentication, see Working with user devices in your user pool. */
 export const makeListDevices = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(listDevicesOperation()),
   );
 
 /** Given a user pool ID, returns user pool groups and their details. This call returns one page. Use listGroupsPages to read subsequent pages. */
 export const makeListGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(listGroupsOperation()),
   );
 
 /** Given a user pool ID, returns information about configured identity providers (IdPs). For more information about IdPs, see Third-party IdP sign-in. This call returns one page. Use listIdentityProvidersPages to read subsequent pages. */
 export const makeListIdentityProviders = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       listIdentityProvidersOperation(),
     ),
   );
 
+/** Returns the app clients that display a managed login branding style. Results are paginated. To retrieve additional results, present the pagination token from the response in a new request with the same parameters. */
+export const makeListManagedLoginBrandingAssociations = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      listManagedLoginBrandingAssociationsOperation(),
+    ),
+  );
+
+/** Returns the managed login branding styles in a user pool, with a summary of each. Results are paginated. To retrieve additional results, present the pagination token from the response in a new request with the same parameters. */
+export const makeListManagedLoginBrandings = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      listManagedLoginBrandingsOperation(),
+    ),
+  );
+
+/** Lists the point-in-time recoveries of a user pool, including the active recovery and past recoveries. The response lists the most recent recoveries first and doesn't include recovery previews. To get the recovery preview of a recovery, make a request. */
+export const makeListPointInTimeRecoveries = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      listPointInTimeRecoveriesOperation(),
+    ),
+  );
+
 /** Given a user pool ID, returns all resource servers and their details. For more information about resource servers, see Access control with resource servers. This call returns one page. Use listResourceServersPages to read subsequent pages. */
 export const makeListResourceServers = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       listResourceServersOperation(),
     ),
@@ -5366,7 +6712,7 @@ export const makeListResourceServers = () =>
 
 /** Lists the tags that are assigned to an Amazon Cognito user pool. For more information, see Tagging resources. */
 export const makeListTagsForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       listTagsForResourceOperation(),
     ),
@@ -5374,13 +6720,21 @@ export const makeListTagsForResource = () =>
 
 /** Returns details about all terms documents for the requested user pool. */
 export const makeListTerms = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(listTermsOperation()),
+  );
+
+/** Returns the app clients that display a set of terms documents. Results are paginated. To retrieve additional results, present the pagination token from the response in a new request with the same parameters. */
+export const makeListTermsAssociations = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      listTermsAssociationsOperation(),
+    ),
   );
 
 /** Given a user pool ID, returns user import jobs and their details. Import jobs are retained in user pool configuration so that you can stage, stop, start, review, and delete them. For more information about user import, see Importing users from a CSV file. */
 export const makeListUserImportJobs = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       listUserImportJobsOperation(),
     ),
@@ -5388,7 +6742,7 @@ export const makeListUserImportJobs = () =>
 
 /** Lists all client secrets associated with a user pool app client. Returns metadata about the secrets. The response does not include pagination tokens as there are only 2 secrets at any given time and we return both with every ListUserPoolClientSecrets call. For security reasons, the response never reveals the actual secret value in ClientSecretValue. */
 export const makeListUserPoolClientSecrets = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       listUserPoolClientSecretsOperation(),
     ),
@@ -5396,7 +6750,7 @@ export const makeListUserPoolClientSecrets = () =>
 
 /** Given a user pool ID, lists app clients. App clients are sets of rules for the access that you want a user pool to grant to one application. For more information, see App clients. This call returns one page. Use listUserPoolClientsPages to read subsequent pages. */
 export const makeListUserPoolClients = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       listUserPoolClientsOperation(),
     ),
@@ -5404,7 +6758,7 @@ export const makeListUserPoolClients = () =>
 
 /** Lists all replicas for a user pool, including both primary and secondary replicas. We recommend using pagination to ensure that the operation returns quickly and successfully. */
 export const makeListUserPoolReplicas = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       listUserPoolReplicasOperation(),
     ),
@@ -5412,19 +6766,27 @@ export const makeListUserPoolReplicas = () =>
 
 /** Lists user pools and their details in the current Amazon Web Services account. This call returns one page. Use listUserPoolsPages to read subsequent pages. */
 export const makeListUserPools = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(listUserPoolsOperation()),
+  );
+
+/** Lists the active sessions for the currently signed-in user. Amazon Cognito authorizes this operation with the user's access token and returns all of the user's active sessions across every app client in the user pool, including both token sessions and SSO sessions. The IsCurrentSession field identifies the session that the calling access token belongs to. The results are eventually consistent, and new sessions are typically included within a few seconds. */
+export const makeListUserSessions = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      listUserSessionsOperation(),
+    ),
   );
 
 /** Given a user pool ID, returns a list of users and their basic details in a user pool. This call returns one page. Use listUsersPages to read subsequent pages. */
 export const makeListUsers = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(listUsersOperation()),
   );
 
 /** Given a user pool ID and a group name, returns a list of users in the group. For more information about user pool groups, see Adding groups to a user pool. This call returns one page. Use listUsersInGroupPages to read subsequent pages. */
 export const makeListUsersInGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       listUsersInGroupOperation(),
     ),
@@ -5432,7 +6794,7 @@ export const makeListUsersInGroup = () =>
 
 /** Generates a list of the currently signed-in user's registered passkey, or WebAuthn, credentials. */
 export const makeListWebAuthnCredentials = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       listWebAuthnCredentialsOperation(),
     ),
@@ -5440,7 +6802,7 @@ export const makeListWebAuthnCredentials = () =>
 
 /** Resends the code that confirms a new account for a user who has signed up in your user pool. Amazon Cognito sends confirmation codes to the user attribute in the AutoVerifiedAttributes property of your user pool. When you prompt new users for the confirmation code, include a "Resend code" option that generates a call to this API operation. */
 export const makeResendConfirmationCode = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       resendConfirmationCodeOperation(),
     ),
@@ -5448,7 +6810,7 @@ export const makeResendConfirmationCode = () =>
 
 /** Some API operations in a user pool generate a challenge, like a prompt for an MFA code, for device authentication that bypasses MFA, or for a custom authentication challenge. A RespondToAuthChallenge API request provides the answer to that challenge, like a code or a secure remote password (SRP). The parameters of a response to an authentication challenge vary with the type of challenge. */
 export const makeRespondToAuthChallenge = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       respondToAuthChallengeOperation(),
     ),
@@ -5456,13 +6818,21 @@ export const makeRespondToAuthChallenge = () =>
 
 /** Revokes all of the access tokens generated by, and at the same time as, the specified refresh token. After a token is revoked, you can't use the revoked token to access Amazon Cognito user APIs, or to authorize access to your resource server. Success means AWS accepted the request. */
 export const makeRevokeToken = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(revokeTokenOperation()),
+  );
+
+/** Revokes a specific session for the currently signed-in user. Amazon Cognito authorizes this operation with the user's access token, revokes all refresh and access tokens that are associated with the session, and deletes the session record. You can't revoke the session that the calling access token belongs to. Success means AWS accepted the request. */
+export const makeRevokeUserSession = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      revokeUserSessionOperation(),
+    ),
   );
 
 /** Sets up or modifies the logging configuration of a user pool. User pools can export user notification logs and, when threat protection is active, user-activity logs. For more information, see Exporting user pool logs. */
 export const makeSetLogDeliveryConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       setLogDeliveryConfigurationOperation(),
     ),
@@ -5470,7 +6840,7 @@ export const makeSetLogDeliveryConfiguration = () =>
 
 /** Configures threat protection for a user pool or app client. Sets configuration for the following. */
 export const makeSetRiskConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       setRiskConfigurationOperation(),
     ),
@@ -5478,7 +6848,7 @@ export const makeSetRiskConfiguration = () =>
 
 /** Configures UI branding settings for domains with the hosted UI (classic) branding version. Your user pool must have a domain. Configure a domain with . */
 export const makeSetUICustomization = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       setUICustomizationOperation(),
     ),
@@ -5486,23 +6856,39 @@ export const makeSetUICustomization = () =>
 
 /** Set the user's multi-factor authentication (MFA) method preference, including which MFA factors are activated and if any are preferred. Only one factor can be set as preferred. The preferred MFA factor will be used to authenticate a user if multiple factors are activated. If multiple options are activated and no preference is set, a challenge to choose an MFA option will be returned during sign-in. If an MFA type is activated for a user, the user will be prompted for MFA during all sign-in attempts unless device tracking is turned on and the device has been trusted. If you want MFA to be applied selectively based on the assessed risk level of sign-in attempts, deactivate MFA for users and turn on Adaptive Authentication for the user pool. Success means AWS accepted the request. */
 export const makeSetUserMFAPreference = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       setUserMFAPreferenceOperation(),
     ),
   );
 
+/** Sets the session configuration for a user pool app client. The configurable client-level setting is the maximum validity period for silent reuse of an SSO session. This operation performs a full replacement of the client-level session configuration; every request parameter is required, and session tracking must be enabled for the user pool. The user pool must be in the Essentials or Plus tier. Otherwise, this operation returns a FeatureUnavailableInTierException. */
+export const makeSetUserPoolClientSessionConfiguration = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      setUserPoolClientSessionConfigurationOperation(),
+    ),
+  );
+
 /** Sets user pool multi-factor authentication (MFA) and passkey configuration. For more information about user pool MFA, see Adding MFA. For more information about WebAuthn passkeys see Authentication flows. */
 export const makeSetUserPoolMfaConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       setUserPoolMfaConfigOperation(),
     ),
   );
 
+/** Enables or disables session tracking for a user pool, and sets the pool-wide maximum number of active token sessions that each user can have. This operation performs a full replacement of the pool-level session configuration; every request parameter is required. The user pool must be in the Essentials or Plus tier. Otherwise, this operation returns a FeatureUnavailableInTierException. */
+export const makeSetUserPoolSessionConfiguration = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      setUserPoolSessionConfigurationOperation(),
+    ),
+  );
+
 /** This action is no longer supported. You can use it to configure only SMS MFA. You can't use it to configure time-based one-time password (TOTP) software token or email MFA. Success means AWS accepted the request. */
 export const makeSetUserSettings = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       setUserSettingsOperation(),
     ),
@@ -5510,13 +6896,21 @@ export const makeSetUserSettings = () =>
 
 /** Registers a user with an app client and requests a user name, password, and user attributes in the user pool. */
 export const makeSignUp = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(signUpOperation()),
+  );
+
+/** Applies a point-in-time recovery to a user pool. Before you start a recovery, review the recovery preview in the response to a request. You can start a recovery when its status is PREVIEW_GENERATED. */
+export const makeStartPointInTimeRecovery = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      startPointInTimeRecoveryOperation(),
+    ),
   );
 
 /** Instructs your user pool to start importing users from a CSV file that contains their usernames and attributes. For more information about importing users from a CSV file, see Importing users from a CSV file. */
 export const makeStartUserImportJob = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       startUserImportJobOperation(),
     ),
@@ -5524,7 +6918,7 @@ export const makeStartUserImportJob = () =>
 
 /** Requests credential creation options from your user pool for the currently signed-in user. Returns information about the user pool, the user profile, and authentication requirements. Users must provide this information in their request to enroll your application with their passkey provider. */
 export const makeStartWebAuthnRegistration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       startWebAuthnRegistrationOperation(),
     ),
@@ -5532,7 +6926,7 @@ export const makeStartWebAuthnRegistration = () =>
 
 /** Instructs your user pool to stop a running job that's importing users from a CSV file that contains their usernames and attributes. For more information about importing users from a CSV file, see Importing users from a CSV file. */
 export const makeStopUserImportJob = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       stopUserImportJobOperation(),
     ),
@@ -5540,27 +6934,43 @@ export const makeStopUserImportJob = () =>
 
 /** Assigns a set of tags to an Amazon Cognito user pool. A tag is a label that you can use to categorize and manage user pools in different ways, such as by purpose, owner, environment, or other criteria. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(tagResourceOperation()),
   );
 
 /** Given tag IDs that you previously assigned to a user pool, removes them. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(untagResourceOperation()),
   );
 
 /** Provides the feedback for an authentication event generated by threat protection features. The user's response indicates that you think that the event either was from a valid user or was an unwanted authentication attempt. This feedback improves the risk evaluation decision for the user pool as part of Amazon Cognito threat protection. To activate this setting, your user pool must be on the Plus tier. Success means AWS accepted the request. */
 export const makeUpdateAuthEventFeedback = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       updateAuthEventFeedbackOperation(),
     ),
   );
 
+/** Updates the configuration of a Client ID Metadata Document (CIMD) policy. */
+export const makeUpdateCIMDPolicy = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      updateCIMDPolicyOperation(),
+    ),
+  );
+
+/** Changes the cache state of a client metadata document URL for a Client ID Metadata Document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve the client metadata document again, or invalidate it to remove the cached document. Success means AWS accepted the request. */
+export const makeUpdateClientMetadataURLState = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(cognitoIdentityProviderService)(
+      updateClientMetadataURLStateOperation(),
+    ),
+  );
+
 /** Updates the status of a the currently signed-in user's device so that it is marked as remembered or not remembered for the purpose of device authentication. Device authentication is a "remember me" mechanism that silently completes sign-in from trusted devices with a device key instead of a user-provided MFA code. This operation changes the status of a device without deleting it, so you can enable it again later. For more information about device authentication, see Working with devices. Success means AWS accepted the request. */
 export const makeUpdateDeviceStatus = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       updateDeviceStatusOperation(),
     ),
@@ -5568,13 +6978,13 @@ export const makeUpdateDeviceStatus = () =>
 
 /** Given the name of a user pool group, updates any of the properties for precedence, IAM role, or description. For more information about user pool groups, see Adding groups to a user pool. */
 export const makeUpdateGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(updateGroupOperation()),
   );
 
 /** Modifies the configuration and trust relationship between a third-party identity provider (IdP) and a user pool. Amazon Cognito accepts sign-in with third-party identity providers through managed login and OIDC relying-party libraries. For more information, see Third-party IdP sign-in. */
 export const makeUpdateIdentityProvider = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       updateIdentityProviderOperation(),
     ),
@@ -5582,7 +6992,7 @@ export const makeUpdateIdentityProvider = () =>
 
 /** Configures the branding settings for a user pool style. This operation is the programmatic option for the configuration of a style in the branding editor. */
 export const makeUpdateManagedLoginBranding = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       updateManagedLoginBrandingOperation(),
     ),
@@ -5590,7 +7000,7 @@ export const makeUpdateManagedLoginBranding = () =>
 
 /** Sets the provisioned limit for a specific API category. The value must be between the default limit and your account-level maximum limit in Service Quotas. */
 export const makeUpdateProvisionedLimit = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       updateProvisionedLimitOperation(),
     ),
@@ -5598,7 +7008,7 @@ export const makeUpdateProvisionedLimit = () =>
 
 /** Updates the name and scopes of a resource server. All other fields are read-only. For more information about resource servers, see Access control with resource servers. */
 export const makeUpdateResourceServer = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       updateResourceServerOperation(),
     ),
@@ -5606,13 +7016,13 @@ export const makeUpdateResourceServer = () =>
 
 /** Modifies existing terms documents for the requested app client. When Terms and conditions and Privacy policy documents are configured, the app client displays links to them in the sign-up page of managed login for the app client. */
 export const makeUpdateTerms = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(updateTermsOperation()),
   );
 
 /** Updates the currently signed-in user's attributes. To delete an attribute from the user, submit the attribute in your API request with a blank value. */
 export const makeUpdateUserAttributes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       updateUserAttributesOperation(),
     ),
@@ -5620,7 +7030,7 @@ export const makeUpdateUserAttributes = () =>
 
 /** Updates the configuration of a user pool. To avoid setting parameters to Amazon Cognito defaults, construct this API request to pass the existing configuration of your user pool, modified to include the changes that you want to make. Success means AWS accepted the request. */
 export const makeUpdateUserPool = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       updateUserPoolOperation(),
     ),
@@ -5628,7 +7038,7 @@ export const makeUpdateUserPool = () =>
 
 /** Given a user pool app client ID, updates the configuration. To avoid setting parameters to Amazon Cognito defaults, construct this API request to pass the existing configuration of your app client, modified to include the changes that you want to make. */
 export const makeUpdateUserPoolClient = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       updateUserPoolClientOperation(),
     ),
@@ -5636,7 +7046,7 @@ export const makeUpdateUserPoolClient = () =>
 
 /** A user pool domain hosts managed login, an authorization server and web server for authentication in your application. This operation updates the branding version for user pool domains between 1 for hosted UI (classic) and 2 for managed login. It also updates the SSL certificate for user pool custom domains. */
 export const makeUpdateUserPoolDomain = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       updateUserPoolDomainOperation(),
     ),
@@ -5644,7 +7054,7 @@ export const makeUpdateUserPoolDomain = () =>
 
 /** Updates replica-specific settings for a user pool replica. You can modify the status to activate or deactivate the replica. This request can be made in both primary and secondary regions of the user pool. */
 export const makeUpdateUserPoolReplica = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       updateUserPoolReplicaOperation(),
     ),
@@ -5652,7 +7062,7 @@ export const makeUpdateUserPoolReplica = () =>
 
 /** Registers the current user's time-based one-time password (TOTP) authenticator with a code generated in their authenticator app from a private key that's supplied by your user pool. Marks the user's software token MFA status as "verified" if successful. The request takes an access token or a session string, but not both. */
 export const makeVerifySoftwareToken = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       verifySoftwareTokenOperation(),
     ),
@@ -5660,14 +7070,14 @@ export const makeVerifySoftwareToken = () =>
 
 /** Submits a verification code for a signed-in user who has added or changed a value of an auto-verified attribute. When successful, the user's attribute becomes verified and the attribute email_verified or phone_number_verified becomes true. Success means AWS accepted the request. */
 export const makeVerifyUserAttribute = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(cognitoIdentityProviderService)(
       verifyUserAttributeOperation(),
     ),
   );
 
 /** The makeCognitoIdentityProviderClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeCognitoIdentityProviderClient = /* @__PURE__ */ FxEffect.map(
+export const makeCognitoIdentityProviderClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(cognitoIdentityProviderService);
@@ -5678,6 +7088,9 @@ export const makeCognitoIdentityProviderClient = /* @__PURE__ */ FxEffect.map(
       adminListGroupsForUserOperation();
     const adminListUserAuthEventsOperationDefinition =
       adminListUserAuthEventsOperation();
+    const listCIMDPoliciesOperationDefinition = listCIMDPoliciesOperation();
+    const listClientMetadataURLsOperationDefinition =
+      listClientMetadataURLsOperation();
     const listGroupsOperationDefinition = listGroupsOperation();
     const listIdentityProvidersOperationDefinition =
       listIdentityProvidersOperation();
@@ -5745,6 +7158,8 @@ export const makeCognitoIdentityProviderClient = /* @__PURE__ */ FxEffect.map(
       adminListUserAuthEvents: bindOperation(
         adminListUserAuthEventsOperationDefinition,
       ),
+      /** Lists the active sessions for a specified user as an administrator. The response includes both token sessions and SSO sessions. Only active sessions are returned; revoked and expired sessions aren't included. Amazon Cognito returns all of a user's sessions in a single page of up to 125 sessions. The results are eventually consistent, and new sessions are typically included within a few seconds. */
+      adminListUserSessions: bindOperation(adminListUserSessionsOperation()),
       /** Given a username and a group name, removes them from the group. User pool groups are identifiers that you can reference from the contents of ID and access tokens, and set preferred IAM roles for identity-pool authentication. For more information, see Adding groups to a user pool. Success means AWS accepted the request. */
       adminRemoveUserFromGroup: bindOperation(
         adminRemoveUserFromGroupOperation(),
@@ -5755,6 +7170,8 @@ export const makeCognitoIdentityProviderClient = /* @__PURE__ */ FxEffect.map(
       adminRespondToAuthChallenge: bindOperation(
         adminRespondToAuthChallengeOperation(),
       ),
+      /** Revokes a specific user session as an administrator. Amazon Cognito revokes all refresh and access tokens that are associated with the session and deletes the session record. You can revoke either a token session or an SSO session, and you can optionally cascade the revocation to linked sessions. Success means AWS accepted the request. */
+      adminRevokeUserSession: bindOperation(adminRevokeUserSessionOperation()),
       /** Sets the user's multi-factor authentication (MFA) preference, including which MFA options are activated, and if any are preferred. Only one factor can be set as preferred. The preferred MFA factor will be used to authenticate a user if multiple factors are activated. If multiple options are activated and no preference is set, a challenge to choose an MFA option will be returned during sign-in. Success means AWS accepted the request. */
       adminSetUserMFAPreference: bindOperation(
         adminSetUserMFAPreferenceOperation(),
@@ -5777,8 +7194,18 @@ export const makeCognitoIdentityProviderClient = /* @__PURE__ */ FxEffect.map(
       ),
       /** Invalidates the identity, access, and refresh tokens that Amazon Cognito issued to a user. Call this operation with your administrative credentials when your user signs out of your app. This results in the following behavior. Success means AWS accepted the request. */
       adminUserGlobalSignOut: bindOperation(adminUserGlobalSignOutOperation()),
+      /** Assigns an Amazon Cognito managed login branding style to an app client. The app client then displays that style in managed login. You can assign one style to multiple app clients and reuse a single style across your user pool. */
+      associateManagedLoginBranding: bindOperation(
+        associateManagedLoginBrandingOperation(),
+      ),
       /** Begins setup of time-based one-time password (TOTP) multi-factor authentication (MFA) for a user, with a unique private key that Amazon Cognito generates and returns in the API response. You can authorize an AssociateSoftwareToken request with either the user's access token, or a session string from a challenge response that you received from Amazon Cognito. */
       associateSoftwareToken: bindOperation(associateSoftwareTokenOperation()),
+      /** Assigns a set of Amazon Cognito terms documents to an app client. The app client then displays links to those documents in the sign-up page of managed login. You can assign one set of terms documents to multiple app clients and reuse a single set across your user pool. */
+      associateTerms: bindOperation(associateTermsOperation()),
+      /** Cancels a point-in-time recovery of a user pool before Amazon Cognito applies any changes. You can cancel a recovery when its status is PREVIEW_GENERATING or PREVIEW_GENERATED. When you cancel a recovery, Amazon Cognito discards the recovery preview, resumes write operations in the user pool, and sets the status of the recovery to PREVIEW_CANCELLED. Your user pool data doesn't change. */
+      cancelPointInTimeRecovery: bindOperation(
+        cancelPointInTimeRecoveryOperation(),
+      ),
       /** Changes the password for the currently signed-in user. Success means AWS accepted the request. */
       changePassword: bindOperation(changePasswordOperation()),
       /** Completes registration of a passkey authenticator for the currently signed-in user. Success means AWS accepted the request. */
@@ -5791,17 +7218,19 @@ export const makeCognitoIdentityProviderClient = /* @__PURE__ */ FxEffect.map(
       confirmForgotPassword: bindOperation(confirmForgotPasswordOperation()),
       /** Confirms the account of a new user. This public API operation submits a code that Amazon Cognito sent to your user when they signed up in your user pool. After your user enters their code, they confirm ownership of the email address or phone number that they provided, and their user account becomes active. Depending on your user pool configuration, your users will receive their confirmation code in an email or SMS message. */
       confirmSignUp: bindOperation(confirmSignUpOperation()),
+      /** Creates a Client ID Metadata Document (CIMD) policy for an app client. With a CIMD policy, OAuth clients can identify themselves to your user pool with an HTTPS URL as their client ID. Amazon Cognito retrieves the client metadata document from that URL and accepts the client only when the URL matches one of the URL patterns in the policy. */
+      createCIMDPolicy: bindOperation(createCIMDPolicyOperation()),
       /** Creates a new group in the specified user pool. For more information about user pool groups, see Adding groups to a user pool. */
       createGroup: bindOperation(createGroupOperation()),
       /** Adds a configuration and trust relationship between a third-party identity provider (IdP) and a user pool. Amazon Cognito accepts sign-in with third-party identity providers through managed login and OIDC relying-party libraries. For more information, see Third-party IdP sign-in. */
       createIdentityProvider: bindOperation(createIdentityProviderOperation()),
-      /** Creates a new set of branding settings for a user pool style and associates it with an app client. This operation is the programmatic option for the creation of a new style in the branding editor. */
+      /** Creates a new set of branding settings for a user pool style in Amazon Cognito. This operation programmatically creates a new style in the branding editor. */
       createManagedLoginBranding: bindOperation(
         createManagedLoginBrandingOperation(),
       ),
       /** Creates a new OAuth2.0 resource server and defines custom scopes within it. Resource servers are associated with custom scopes and machine-to-machine (M2M) authorization. For more information, see Access control with resource servers. */
       createResourceServer: bindOperation(createResourceServerOperation()),
-      /** Creates terms documents for the requested app client. When Terms and conditions and Privacy policy documents are configured, the app client displays links to them in the sign-up page of managed login for the app client. */
+      /** Creates terms documents in an Amazon Cognito user pool. When Terms and conditions and Privacy policy documents are configured, an app client that is assigned them displays links to them in the sign-up page of managed login for the app client. */
       createTerms: bindOperation(createTermsOperation()),
       /** Creates a user import job. You can import users into user pools from a comma-separated values (CSV) file without adding Amazon Cognito MAU costs to your Amazon Web Services bill. */
       createUserImportJob: bindOperation(createUserImportJobOperation()),
@@ -5813,6 +7242,8 @@ export const makeCognitoIdentityProviderClient = /* @__PURE__ */ FxEffect.map(
       createUserPoolDomain: bindOperation(createUserPoolDomainOperation()),
       /** Creates a replica of an existing user pool in a specified Amazon Web Services Region. The replica enables multi-region replication for high availability and disaster recovery. To create a replica, you must have permissions to create user pools in the target Region. */
       createUserPoolReplica: bindOperation(createUserPoolReplicaOperation()),
+      /** Deletes a Client ID Metadata Document (CIMD) policy. Success means AWS accepted the request. */
+      deleteCIMDPolicy: bindOperation(deleteCIMDPolicyOperation()),
       /** Deletes a group from the specified user pool. When you delete a group, that group no longer contributes to users' cognito:preferred_group or cognito:groups claims, and no longer influence access-control decision that are based on group membership. For more information about user pool groups, see Adding groups to a user pool. Success means AWS accepted the request. */
       deleteGroup: bindOperation(deleteGroupOperation()),
       /** Deletes a user pool identity provider (IdP). After you delete an IdP, users can no longer sign in to your user pool through that IdP. For more information about user pool IdPs, see Third-party IdP sign-in. Success means AWS accepted the request. */
@@ -5845,6 +7276,8 @@ export const makeCognitoIdentityProviderClient = /* @__PURE__ */ FxEffect.map(
       deleteWebAuthnCredential: bindOperation(
         deleteWebAuthnCredentialOperation(),
       ),
+      /** Returns the configuration of a Client ID Metadata Document (CIMD) policy. */
+      describeCIMDPolicy: bindOperation(describeCIMDPolicyOperation()),
       /** Given a user pool ID and identity provider (IdP) name, returns details about the IdP. */
       describeIdentityProvider: bindOperation(
         describeIdentityProviderOperation(),
@@ -5856,6 +7289,10 @@ export const makeCognitoIdentityProviderClient = /* @__PURE__ */ FxEffect.map(
       /** Given the ID of a user pool app client, returns detailed information about the style assigned to the app client. */
       describeManagedLoginBrandingByClient: bindOperation(
         describeManagedLoginBrandingByClientOperation(),
+      ),
+      /** Returns details about a point-in-time recovery of a user pool, including its status and the point in time that it restores the user pool to. After Amazon Cognito generates the recovery preview, the response also includes the number of entities that the recovery creates, updates, and deletes. Review the preview before you apply the recovery with a request or discard it with a request. */
+      describePointInTimeRecovery: bindOperation(
+        describePointInTimeRecoveryOperation(),
       ),
       /** Describes a resource server. For more information about resource servers, see Access control with resource servers. */
       describeResourceServer: bindOperation(describeResourceServerOperation()),
@@ -5875,6 +7312,12 @@ export const makeCognitoIdentityProviderClient = /* @__PURE__ */ FxEffect.map(
       describeUserPoolClient: bindOperation(describeUserPoolClientOperation()),
       /** Given a user pool domain name, returns information about the domain configuration. */
       describeUserPoolDomain: bindOperation(describeUserPoolDomainOperation()),
+      /** Removes the assignment of a managed login branding style from an app client. The app client then displays the default Amazon Cognito style in managed login. Success means AWS accepted the request. */
+      disassociateManagedLoginBranding: bindOperation(
+        disassociateManagedLoginBrandingOperation(),
+      ),
+      /** Removes the assignment of a set of terms documents from an app client. The sign-up page of managed login for the app client stops displaying links to those documents. Success means AWS accepted the request. */
+      disassociateTerms: bindOperation(disassociateTermsOperation()),
       /** Given a device key, deletes a remembered device as the currently signed-in user. For more information about device authentication, see Working with user devices in your user pool. Success means AWS accepted the request. */
       forgetDevice: bindOperation(forgetDeviceOperation()),
       /** Sends a password-reset confirmation code to the email address or phone number of the requested username. The message delivery method is determined by the user's available attributes and the AccountRecoverySetting configuration of the user pool. */
@@ -5883,6 +7326,8 @@ export const makeCognitoIdentityProviderClient = /* @__PURE__ */ FxEffect.map(
       getCSVHeader: bindOperation(getCSVHeaderOperation()),
       /** Issues an access token for machine-to-machine (M2M) authorization. Your app client provides its client ID and secret, and receives an access token that authorizes requests to your resource servers. */
       getClientToken: bindOperation(getClientTokenOperation()),
+      /** Exchanges an existing token for a new token that is scoped and audience-bound for a specific downstream service, following the OAuth 2.0 Token Exchange grant type. For more information about the OAuth 2.0 Token Exchange grant type, see RFC 8693 - OAuth 2.0 Token Exchange on the IETF website. Present a SubjectToken, the credential that you already hold, to receive a new token appropriate for calling a specific resource server or audience. */
+      getDerivedToken: bindOperation(getDerivedTokenOperation()),
       /** Given a device key, returns information about a remembered device for the current user. For more information about device authentication, see Working with user devices in your user pool. */
       getDevice: bindOperation(getDeviceOperation()),
       /** Given a user pool ID and a group name, returns information about the user group. */
@@ -5913,12 +7358,30 @@ export const makeCognitoIdentityProviderClient = /* @__PURE__ */ FxEffect.map(
       ),
       /** Lists the authentication options for the currently signed-in user. Returns the following: */
       getUserAuthFactors: bindOperation(getUserAuthFactorsOperation()),
+      /** Retrieves the session configuration for a user pool app client. If you have never called SetUserPoolClientSessionConfiguration for the app client, this operation returns the default SSO session maximum validity of 60 minutes. */
+      getUserPoolClientSessionConfiguration: bindOperation(
+        getUserPoolClientSessionConfigurationOperation(),
+      ),
       /** Given a user pool ID, returns configuration for sign-in with WebAuthn authenticators and for multi-factor authentication (MFA). This operation describes the following: */
       getUserPoolMfaConfig: bindOperation(getUserPoolMfaConfigOperation()),
+      /** Retrieves the session tracking configuration for a user pool, including whether session tracking is enabled and the pool-wide maximum number of active token sessions for each user. If you have never called SetUserPoolSessionConfiguration for the user pool, this operation returns the default values: UserSessionTracking as DISABLED and a MaxPerUser value of 20. */
+      getUserPoolSessionConfiguration: bindOperation(
+        getUserPoolSessionConfigurationOperation(),
+      ),
       /** Invalidates the identity, access, and refresh tokens that Amazon Cognito issued to a user. Call this operation when your user signs out of your app. This results in the following behavior. Success means AWS accepted the request. */
       globalSignOut: bindOperation(globalSignOutOperation()),
       /** Declares an authentication flow and initiates sign-in for a user in the Amazon Cognito user directory. Amazon Cognito might respond with an additional challenge or an AuthenticationResult that contains the outcome of a successful authentication. You can't sign in a user with a federated IdP with InitiateAuth. For more information, see Authentication. */
       initiateAuth: bindOperation(initiateAuthOperation()),
+      /** Initiates a point-in-time recovery of a user pool to a time in the past that you specify. This operation is the first step of a recovery and doesn't change your user pool data. Amazon Cognito pauses write operations in the user pool and generates a recovery preview, which might not be available immediately. The preview shows the number of entities that the recovery creates, updates, and deletes. To check the status of the recovery and review the preview, make a request. When the status is PREVIEW_GENERATED, apply the recovery with a request or discard it with a request. The time that it takes to generate the recovery preview doesn't depend on the size of your user pool. */
+      initiatePointInTimeRecovery: bindOperation(
+        initiatePointInTimeRecoveryOperation(),
+      ),
+      /** Lists the Client ID Metadata Document (CIMD) policies in a user pool. This call returns one page. Use listCIMDPoliciesPages to read subsequent pages. */
+      listCIMDPolicies: bindOperation(listCIMDPoliciesOperationDefinition),
+      /** Lists the client ID metadata document URLs that Amazon Cognito has received for a Client ID Metadata Document (CIMD) policy, with the cache state of each URL. This call returns one page. Use listClientMetadataURLsPages to read subsequent pages. */
+      listClientMetadataURLs: bindOperation(
+        listClientMetadataURLsOperationDefinition,
+      ),
       /** Lists the devices that Amazon Cognito has registered to the currently signed-in user. For more information about device authentication, see Working with user devices in your user pool. */
       listDevices: bindOperation(listDevicesOperation()),
       /** Given a user pool ID, returns user pool groups and their details. This call returns one page. Use listGroupsPages to read subsequent pages. */
@@ -5926,6 +7389,18 @@ export const makeCognitoIdentityProviderClient = /* @__PURE__ */ FxEffect.map(
       /** Given a user pool ID, returns information about configured identity providers (IdPs). For more information about IdPs, see Third-party IdP sign-in. This call returns one page. Use listIdentityProvidersPages to read subsequent pages. */
       listIdentityProviders: bindOperation(
         listIdentityProvidersOperationDefinition,
+      ),
+      /** Returns the app clients that display a managed login branding style. Results are paginated. To retrieve additional results, present the pagination token from the response in a new request with the same parameters. */
+      listManagedLoginBrandingAssociations: bindOperation(
+        listManagedLoginBrandingAssociationsOperation(),
+      ),
+      /** Returns the managed login branding styles in a user pool, with a summary of each. Results are paginated. To retrieve additional results, present the pagination token from the response in a new request with the same parameters. */
+      listManagedLoginBrandings: bindOperation(
+        listManagedLoginBrandingsOperation(),
+      ),
+      /** Lists the point-in-time recoveries of a user pool, including the active recovery and past recoveries. The response lists the most recent recoveries first and doesn't include recovery previews. To get the recovery preview of a recovery, make a request. */
+      listPointInTimeRecoveries: bindOperation(
+        listPointInTimeRecoveriesOperation(),
       ),
       /** Given a user pool ID, returns all resource servers and their details. For more information about resource servers, see Access control with resource servers. This call returns one page. Use listResourceServersPages to read subsequent pages. */
       listResourceServers: bindOperation(
@@ -5935,6 +7410,8 @@ export const makeCognitoIdentityProviderClient = /* @__PURE__ */ FxEffect.map(
       listTagsForResource: bindOperation(listTagsForResourceOperation()),
       /** Returns details about all terms documents for the requested user pool. */
       listTerms: bindOperation(listTermsOperation()),
+      /** Returns the app clients that display a set of terms documents. Results are paginated. To retrieve additional results, present the pagination token from the response in a new request with the same parameters. */
+      listTermsAssociations: bindOperation(listTermsAssociationsOperation()),
       /** Given a user pool ID, returns user import jobs and their details. Import jobs are retained in user pool configuration so that you can stage, stop, start, review, and delete them. For more information about user import, see Importing users from a CSV file. */
       listUserImportJobs: bindOperation(listUserImportJobsOperation()),
       /** Lists all client secrets associated with a user pool app client. Returns metadata about the secrets. The response does not include pagination tokens as there are only 2 secrets at any given time and we return both with every ListUserPoolClientSecrets call. For security reasons, the response never reveals the actual secret value in ClientSecretValue. */
@@ -5949,6 +7426,8 @@ export const makeCognitoIdentityProviderClient = /* @__PURE__ */ FxEffect.map(
       listUserPoolReplicas: bindOperation(listUserPoolReplicasOperation()),
       /** Lists user pools and their details in the current Amazon Web Services account. This call returns one page. Use listUserPoolsPages to read subsequent pages. */
       listUserPools: bindOperation(listUserPoolsOperationDefinition),
+      /** Lists the active sessions for the currently signed-in user. Amazon Cognito authorizes this operation with the user's access token and returns all of the user's active sessions across every app client in the user pool, including both token sessions and SSO sessions. The IsCurrentSession field identifies the session that the calling access token belongs to. The results are eventually consistent, and new sessions are typically included within a few seconds. */
+      listUserSessions: bindOperation(listUserSessionsOperation()),
       /** Given a user pool ID, returns a list of users and their basic details in a user pool. This call returns one page. Use listUsersPages to read subsequent pages. */
       listUsers: bindOperation(listUsersOperationDefinition),
       /** Given a user pool ID and a group name, returns a list of users in the group. For more information about user pool groups, see Adding groups to a user pool. This call returns one page. Use listUsersInGroupPages to read subsequent pages. */
@@ -5963,6 +7442,8 @@ export const makeCognitoIdentityProviderClient = /* @__PURE__ */ FxEffect.map(
       respondToAuthChallenge: bindOperation(respondToAuthChallengeOperation()),
       /** Revokes all of the access tokens generated by, and at the same time as, the specified refresh token. After a token is revoked, you can't use the revoked token to access Amazon Cognito user APIs, or to authorize access to your resource server. Success means AWS accepted the request. */
       revokeToken: bindOperation(revokeTokenOperation()),
+      /** Revokes a specific session for the currently signed-in user. Amazon Cognito authorizes this operation with the user's access token, revokes all refresh and access tokens that are associated with the session, and deletes the session record. You can't revoke the session that the calling access token belongs to. Success means AWS accepted the request. */
+      revokeUserSession: bindOperation(revokeUserSessionOperation()),
       /** Sets up or modifies the logging configuration of a user pool. User pools can export user notification logs and, when threat protection is active, user-activity logs. For more information, see Exporting user pool logs. */
       setLogDeliveryConfiguration: bindOperation(
         setLogDeliveryConfigurationOperation(),
@@ -5973,12 +7454,24 @@ export const makeCognitoIdentityProviderClient = /* @__PURE__ */ FxEffect.map(
       setUICustomization: bindOperation(setUICustomizationOperation()),
       /** Set the user's multi-factor authentication (MFA) method preference, including which MFA factors are activated and if any are preferred. Only one factor can be set as preferred. The preferred MFA factor will be used to authenticate a user if multiple factors are activated. If multiple options are activated and no preference is set, a challenge to choose an MFA option will be returned during sign-in. If an MFA type is activated for a user, the user will be prompted for MFA during all sign-in attempts unless device tracking is turned on and the device has been trusted. If you want MFA to be applied selectively based on the assessed risk level of sign-in attempts, deactivate MFA for users and turn on Adaptive Authentication for the user pool. Success means AWS accepted the request. */
       setUserMFAPreference: bindOperation(setUserMFAPreferenceOperation()),
+      /** Sets the session configuration for a user pool app client. The configurable client-level setting is the maximum validity period for silent reuse of an SSO session. This operation performs a full replacement of the client-level session configuration; every request parameter is required, and session tracking must be enabled for the user pool. The user pool must be in the Essentials or Plus tier. Otherwise, this operation returns a FeatureUnavailableInTierException. */
+      setUserPoolClientSessionConfiguration: bindOperation(
+        setUserPoolClientSessionConfigurationOperation(),
+      ),
       /** Sets user pool multi-factor authentication (MFA) and passkey configuration. For more information about user pool MFA, see Adding MFA. For more information about WebAuthn passkeys see Authentication flows. */
       setUserPoolMfaConfig: bindOperation(setUserPoolMfaConfigOperation()),
+      /** Enables or disables session tracking for a user pool, and sets the pool-wide maximum number of active token sessions that each user can have. This operation performs a full replacement of the pool-level session configuration; every request parameter is required. The user pool must be in the Essentials or Plus tier. Otherwise, this operation returns a FeatureUnavailableInTierException. */
+      setUserPoolSessionConfiguration: bindOperation(
+        setUserPoolSessionConfigurationOperation(),
+      ),
       /** This action is no longer supported. You can use it to configure only SMS MFA. You can't use it to configure time-based one-time password (TOTP) software token or email MFA. Success means AWS accepted the request. */
       setUserSettings: bindOperation(setUserSettingsOperation()),
       /** Registers a user with an app client and requests a user name, password, and user attributes in the user pool. */
       signUp: bindOperation(signUpOperation()),
+      /** Applies a point-in-time recovery to a user pool. Before you start a recovery, review the recovery preview in the response to a request. You can start a recovery when its status is PREVIEW_GENERATED. */
+      startPointInTimeRecovery: bindOperation(
+        startPointInTimeRecoveryOperation(),
+      ),
       /** Instructs your user pool to start importing users from a CSV file that contains their usernames and attributes. For more information about importing users from a CSV file, see Importing users from a CSV file. */
       startUserImportJob: bindOperation(startUserImportJobOperation()),
       /** Requests credential creation options from your user pool for the currently signed-in user. Returns information about the user pool, the user profile, and authentication requirements. Users must provide this information in their request to enroll your application with their passkey provider. */
@@ -5994,6 +7487,12 @@ export const makeCognitoIdentityProviderClient = /* @__PURE__ */ FxEffect.map(
       /** Provides the feedback for an authentication event generated by threat protection features. The user's response indicates that you think that the event either was from a valid user or was an unwanted authentication attempt. This feedback improves the risk evaluation decision for the user pool as part of Amazon Cognito threat protection. To activate this setting, your user pool must be on the Plus tier. Success means AWS accepted the request. */
       updateAuthEventFeedback: bindOperation(
         updateAuthEventFeedbackOperation(),
+      ),
+      /** Updates the configuration of a Client ID Metadata Document (CIMD) policy. */
+      updateCIMDPolicy: bindOperation(updateCIMDPolicyOperation()),
+      /** Changes the cache state of a client metadata document URL for a Client ID Metadata Document (CIMD) policy. Refresh a URL to make Amazon Cognito retrieve the client metadata document again, or invalidate it to remove the cached document. Success means AWS accepted the request. */
+      updateClientMetadataURLState: bindOperation(
+        updateClientMetadataURLStateOperation(),
       ),
       /** Updates the status of a the currently signed-in user's device so that it is marked as remembered or not remembered for the purpose of device authentication. Device authentication is a "remember me" mechanism that silently completes sign-in from trusted devices with a device key instead of a user-provided MFA code. This operation changes the status of a device without deleting it, so you can enable it again later. For more information about device authentication, see Working with devices. Success means AWS accepted the request. */
       updateDeviceStatus: bindOperation(updateDeviceStatusOperation()),
@@ -6032,6 +7531,14 @@ export const makeCognitoIdentityProviderClient = /* @__PURE__ */ FxEffect.map(
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       adminListUserAuthEventsPages: bindOperationPages(
         adminListUserAuthEventsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listCIMDPoliciesPages: bindOperationPages(
+        listCIMDPoliciesOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listClientMetadataURLsPages: bindOperationPages(
+        listClientMetadataURLsOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listGroupsPages: bindOperationPages(listGroupsOperationDefinition),

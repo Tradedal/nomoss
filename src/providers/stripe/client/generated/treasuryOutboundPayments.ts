@@ -5,7 +5,7 @@ import type { StripeOperation } from "../stripeClientModel.js";
 import { stripeApiBaseUrl, stripeApiVersion } from "./configuration.js";
 import { Stripeerror } from "./models/common.js";
 import { Stripetreasury_outbound_payment } from "./models/treasury.js";
-import { schemaPattern_52 } from "./schemaPatterns.js";
+import { schemaPattern_56 } from "./schemaPatterns.js";
 
 const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
 export const GetTreasuryOutboundPaymentsInput =
@@ -62,7 +62,15 @@ export const PostTreasuryOutboundPaymentsInput =
     Schema.Struct({
       amount: Schema.Number.annotate({
         description: "Amount (in cents) to be transferred.",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+        Schema.isLessThanOrEqualTo(9999999999).annotate({
+          expected: "a value less than or equal to 9999999999",
+        }),
+      ),
       currency: Schema.String.annotate({
         description:
           "Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).",
@@ -127,7 +135,10 @@ export const PostTreasuryOutboundPaymentsInput =
                   ),
                   email: Schema.optionalKey(
                     Schema.Union([
-                      Schema.String.check(Schema.isMaxCodePoints(800)),
+                      Schema.String.check(
+                        Schema.isMinLength(1),
+                        Schema.isMaxCodePoints(800),
+                      ),
                       Schema.Literal(""),
                     ]),
                   ),
@@ -154,7 +165,10 @@ export const PostTreasuryOutboundPaymentsInput =
             ),
             financial_account: Schema.optionalKey(Schema.String),
             metadata: Schema.optionalKey(
-              Schema.Record(Schema.String, Schema.String),
+              Schema.Record(
+                Schema.String,
+                Schema.String.check(Schema.isMaxCodePoints(500)),
+              ),
             ),
             type: Schema.Union([
               Schema.Literal("financial_account"),
@@ -182,6 +196,9 @@ export const PostTreasuryOutboundPaymentsInput =
                     Schema.String.check(Schema.isMaxCodePoints(5000)),
                   ),
                   routing_number: Schema.optionalKey(
+                    Schema.String.check(Schema.isMaxCodePoints(5000)),
+                  ),
+                  token: Schema.optionalKey(
                     Schema.String.check(Schema.isMaxCodePoints(5000)),
                   ),
                 }),
@@ -246,7 +263,9 @@ export const PostTreasuryOutboundPaymentsInput =
       end_user_details: Schema.optionalKey(
         Schema.StructWithRest(
           Schema.Struct({
-            ip_address: Schema.optionalKey(Schema.String),
+            ip_address: Schema.optionalKey(
+              Schema.String.check(Schema.isMinCodePoints(2)),
+            ),
             present: Schema.Boolean,
           }),
           [
@@ -272,7 +291,10 @@ export const PostTreasuryOutboundPaymentsInput =
         description: "The FinancialAccount to pull funds from.",
       }),
       metadata: Schema.optionalKey(
-        Schema.Record(Schema.String, Schema.String).annotate({
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ).annotate({
           description:
             "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
         }),
@@ -331,7 +353,7 @@ export const GetTreasuryOutboundPaymentsOutput =
         }),
         url: Schema.String.annotate({
           description: "The URL where this list can be accessed.",
-        }).check(Schema.isMaxCodePoints(5000), schemaPattern_52),
+        }).check(Schema.isMaxCodePoints(5000), schemaPattern_56),
       }),
       [
         Schema.Record(

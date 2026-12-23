@@ -2,24 +2,44 @@
 // biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
 import { apply } from "effect/Function";
-import * as Schema from "effect/Schema";
+import {
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  isPropertyNames,
+  Literal,
+  optionalKey,
+  Array as Schema_Array,
+  Boolean as Schema_Boolean,
+  isFinite as Schema_isFinite,
+  Number as Schema_Number,
+  Record as Schema_Record,
+  String as Schema_String,
+  Struct,
+  Union,
+} from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[a-zA-Z0-9:/_-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9:/_-]+$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^cluster-[2-7a-zA-Z]{11,16}$", "u")),
+  isPattern(new globalThis.RegExp("^cluster-[2-7a-zA-Z]{11,16}$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^https:\\/\\/[a-zA-Z0-9.-]+$", "u")),
+  isPattern(new globalThis.RegExp("^https:\\/\\/[a-zA-Z0-9.-]+$", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(\\/[a-zA-Z0-9\\/_-]+\\/kms\\/xks\\/v\\d{1,2})$|^(\\/kms\\/xks\\/v\\d{1,2})$",
       "u",
@@ -28,7 +48,7 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^(com|eu)\\.amazonaws\\.vpce\\.([a-z]+-){2,3}\\d+\\.vpce-svc-[0-9a-z]+$",
       "u",
@@ -37,15 +57,15 @@ const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
+  isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[\\w+=,.@:/-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[\\w+=,.@:/-]+$", "u")),
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^([A-Za-z0-9\\-]+)\\.([A-Za-z0-9\\-]+)(\\.[A-Za-z0-9\\-]+)+$",
       "u",
@@ -54,45 +74,45 @@ const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp("^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$", "u"),
   ),
 );
 
 const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[a-zA-Z0-9-_.]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9-_.]+$", "u")),
 );
 
 const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[a-f0-9]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-f0-9]+$", "u")),
 );
 
 const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[\\u0020-\\u00FF]*$", "u")),
+  isPattern(new globalThis.RegExp("^[\\u0020-\\u00FF]*$", "u")),
 );
 
 const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[\\w]+$", "u")),
+  isPattern(new globalThis.RegExp("^[\\w]+$", "u")),
 );
 
 const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[a-zA-Z0-9:/_\\s.-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9:/_\\s.-]+$", "u")),
 );
 
 const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^([a-z]+-){2,3}\\d+$", "u")),
+  isPattern(new globalThis.RegExp("^([a-z]+-){2,3}\\d+$", "u")),
 );
 
 const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[A-Z2-7]+$", "u")),
+  isPattern(new globalThis.RegExp("^[A-Z2-7]+$", "u")),
 );
 
 const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^[a-zA-Z0-9\\/+=]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9\\/+=]+$", "u")),
 );
 
 const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[a-z0-9-]*:[a-z0-9-]+:[a-z0-9-]*:[0-9]{12}:.+$",
       "u",
@@ -101,8 +121,8 @@ const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export const InvalidArnException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    message: Schema.optionalKey(Schema.String),
+  Struct({
+    message: optionalKey(Schema_String),
   }),
 );
 
@@ -325,41 +345,27 @@ export const KMSInvalidMacException = InvalidArnException;
 export type KMSInvalidMacException = typeof KMSInvalidMacException.Type;
 
 export const KeyIdType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(2048).annotate({
-      identifier: "KeyIdType",
-      expected: "a string with at most 2048 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(2048).annotate({ identifier: "KeyIdType" }),
   ),
 );
 
 export type KeyIdType = typeof KeyIdType.Type;
 
 export const CustomKeyStoreIdType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(64).annotate({
-      identifier: "CustomKeyStoreIdType",
-      expected: "a string with at most 64 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(64).annotate({ identifier: "CustomKeyStoreIdType" }),
   ),
 );
 
 export type CustomKeyStoreIdType = typeof CustomKeyStoreIdType.Type;
 
 export const AliasNameType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256),
     schemaPattern.annotate({ identifier: "AliasNameType" }),
   ),
 );
@@ -367,27 +373,18 @@ export const AliasNameType = /* @__PURE__ */ initializeSchema(() =>
 export type AliasNameType = typeof AliasNameType.Type;
 
 export const CustomKeyStoreNameType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      identifier: "CustomKeyStoreNameType",
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256).annotate({ identifier: "CustomKeyStoreNameType" }),
   ),
 );
 
 export type CustomKeyStoreNameType = typeof CustomKeyStoreNameType.Type;
 
 export const CloudHsmClusterIdType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(19).annotate({
-      expected: "a string with at least 19 code points",
-    }),
-    Schema.isMaxCodePoints(24).annotate({
-      expected: "a string with at most 24 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(19),
+    isMaxCodePoints(24),
     schemaPattern_2.annotate({ identifier: "CloudHsmClusterIdType" }),
   ),
 );
@@ -395,13 +392,10 @@ export const CloudHsmClusterIdType = /* @__PURE__ */ initializeSchema(() =>
 export type CloudHsmClusterIdType = typeof CloudHsmClusterIdType.Type;
 
 export const TrustAnchorCertificateType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(5000).annotate({
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(5000).annotate({
       identifier: "TrustAnchorCertificateType",
-      expected: "a string with at most 5000 code points",
     }),
   ),
 );
@@ -409,36 +403,26 @@ export const TrustAnchorCertificateType = /* @__PURE__ */ initializeSchema(() =>
 export type TrustAnchorCertificateType = typeof TrustAnchorCertificateType.Type;
 
 export const KeyStorePasswordType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ format: "password" }).check(
-    Schema.isMinCodePoints(7).annotate({
-      expected: "a string with at least 7 code points",
-    }),
-    Schema.isMaxCodePoints(32).annotate({
-      identifier: "KeyStorePasswordType",
-      expected: "a string with at most 32 code points",
-    }),
+  Schema_String.annotate({ format: "password" }).check(
+    isMinCodePoints(7),
+    isMaxCodePoints(32).annotate({ identifier: "KeyStorePasswordType" }),
   ),
 );
 
 export type KeyStorePasswordType = typeof KeyStorePasswordType.Type;
 
 export const CustomKeyStoreType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("AWS_CLOUDHSM"),
-    Schema.Literal("EXTERNAL_KEY_STORE"),
-  ]).annotate({ identifier: "CustomKeyStoreType" }),
+  Union([Literal("AWS_CLOUDHSM"), Literal("EXTERNAL_KEY_STORE")]).annotate({
+    identifier: "CustomKeyStoreType",
+  }),
 );
 
 export type CustomKeyStoreType = typeof CustomKeyStoreType.Type;
 
 export const XksProxyUriEndpointType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(10).annotate({
-      expected: "a string with at least 10 code points",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(10),
+    isMaxCodePoints(128),
     schemaPattern_3.annotate({ identifier: "XksProxyUriEndpointType" }),
   ),
 );
@@ -446,13 +430,9 @@ export const XksProxyUriEndpointType = /* @__PURE__ */ initializeSchema(() =>
 export type XksProxyUriEndpointType = typeof XksProxyUriEndpointType.Type;
 
 export const XksProxyUriPathType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(10).annotate({
-      expected: "a string with at least 10 code points",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(10),
+    isMaxCodePoints(128),
     schemaPattern_4.annotate({ identifier: "XksProxyUriPathType" }),
   ),
 );
@@ -461,13 +441,9 @@ export type XksProxyUriPathType = typeof XksProxyUriPathType.Type;
 
 export const XksProxyVpcEndpointServiceNameType =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
+    Schema_String.check(
+      isMinCodePoints(20),
+      isMaxCodePoints(64),
       schemaPattern_5.annotate({
         identifier: "XksProxyVpcEndpointServiceNameType",
       }),
@@ -478,13 +454,9 @@ export type XksProxyVpcEndpointServiceNameType =
   typeof XksProxyVpcEndpointServiceNameType.Type;
 
 export const AccountIdType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(12).annotate({
-      expected: "a string with at least 12 code points",
-    }),
-    Schema.isMaxCodePoints(12).annotate({
-      expected: "a string with at most 12 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(12),
+    isMaxCodePoints(12),
     schemaPattern_6.annotate({ identifier: "AccountIdType" }),
   ),
 );
@@ -492,22 +464,17 @@ export const AccountIdType = /* @__PURE__ */ initializeSchema(() =>
 export type AccountIdType = typeof AccountIdType.Type;
 
 export const XksProxyConnectivityType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("PUBLIC_ENDPOINT"),
-    Schema.Literal("VPC_ENDPOINT_SERVICE"),
-  ]).annotate({ identifier: "XksProxyConnectivityType" }),
+  Union([Literal("PUBLIC_ENDPOINT"), Literal("VPC_ENDPOINT_SERVICE")]).annotate(
+    { identifier: "XksProxyConnectivityType" },
+  ),
 );
 
 export type XksProxyConnectivityType = typeof XksProxyConnectivityType.Type;
 
 export const PrincipalIdType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256),
     schemaPattern_7.annotate({ identifier: "PrincipalIdType" }),
   ),
 );
@@ -515,53 +482,44 @@ export const PrincipalIdType = /* @__PURE__ */ initializeSchema(() =>
 export type PrincipalIdType = typeof PrincipalIdType.Type;
 
 export const GrantOperation = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("Decrypt"),
-    Schema.Literal("Encrypt"),
-    Schema.Literal("GenerateDataKey"),
-    Schema.Literal("GenerateDataKeyWithoutPlaintext"),
-    Schema.Literal("ReEncryptFrom"),
-    Schema.Literal("ReEncryptTo"),
-    Schema.Literal("Sign"),
-    Schema.Literal("Verify"),
-    Schema.Literal("GetPublicKey"),
-    Schema.Literal("CreateGrant"),
-    Schema.Literal("RetireGrant"),
-    Schema.Literal("DescribeKey"),
-    Schema.Literal("GenerateDataKeyPair"),
-    Schema.Literal("GenerateDataKeyPairWithoutPlaintext"),
-    Schema.Literal("GenerateMac"),
-    Schema.Literal("VerifyMac"),
-    Schema.Literal("DeriveSharedSecret"),
-    Schema.Literal("Encapsulate"),
-    Schema.Literal("Decapsulate"),
+  Union([
+    Literal("Decrypt"),
+    Literal("Encrypt"),
+    Literal("GenerateDataKey"),
+    Literal("GenerateDataKeyWithoutPlaintext"),
+    Literal("ReEncryptFrom"),
+    Literal("ReEncryptTo"),
+    Literal("Sign"),
+    Literal("Verify"),
+    Literal("GetPublicKey"),
+    Literal("CreateGrant"),
+    Literal("RetireGrant"),
+    Literal("DescribeKey"),
+    Literal("GenerateDataKeyPair"),
+    Literal("GenerateDataKeyPairWithoutPlaintext"),
+    Literal("GenerateMac"),
+    Literal("VerifyMac"),
+    Literal("DeriveSharedSecret"),
+    Literal("Encapsulate"),
+    Literal("Decapsulate"),
   ]).annotate({ identifier: "GrantOperation" }),
 );
 
 export type GrantOperation = typeof GrantOperation.Type;
 
 export const GrantTokenType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(8192).annotate({
-      identifier: "GrantTokenType",
-      expected: "a string with at most 8192 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(8192).annotate({ identifier: "GrantTokenType" }),
   ),
 );
 
 export type GrantTokenType = typeof GrantTokenType.Type;
 
 export const GrantNameType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256),
     schemaPattern.annotate({ identifier: "GrantNameType" }),
   ),
 );
@@ -569,13 +527,9 @@ export const GrantNameType = /* @__PURE__ */ initializeSchema(() =>
 export type GrantNameType = typeof GrantNameType.Type;
 
 export const ServicePrincipalType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
     schemaPattern_8.annotate({ identifier: "ServicePrincipalType" }),
   ),
 );
@@ -583,27 +537,18 @@ export const ServicePrincipalType = /* @__PURE__ */ initializeSchema(() =>
 export type ServicePrincipalType = typeof ServicePrincipalType.Type;
 
 export const GrantIdType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      identifier: "GrantIdType",
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "GrantIdType" }),
   ),
 );
 
 export type GrantIdType = typeof GrantIdType.Type;
 
 export const PolicyType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(131072).annotate({
-      expected: "a string with at most 131072 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(131072),
     schemaPattern_9.annotate({ identifier: "PolicyType" }),
   ),
 );
@@ -611,97 +556,88 @@ export const PolicyType = /* @__PURE__ */ initializeSchema(() =>
 export type PolicyType = typeof PolicyType.Type;
 
 export const DescriptionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(8192).annotate({
-      identifier: "DescriptionType",
-      expected: "a string with at most 8192 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(8192).annotate({ identifier: "DescriptionType" }),
   ),
 );
 
 export type DescriptionType = typeof DescriptionType.Type;
 
 export const KeyUsageType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("SIGN_VERIFY"),
-    Schema.Literal("ENCRYPT_DECRYPT"),
-    Schema.Literal("GENERATE_VERIFY_MAC"),
-    Schema.Literal("KEY_AGREEMENT"),
-    Schema.Literal("ENCAPSULATE_DECAPSULATE"),
+  Union([
+    Literal("SIGN_VERIFY"),
+    Literal("ENCRYPT_DECRYPT"),
+    Literal("GENERATE_VERIFY_MAC"),
+    Literal("KEY_AGREEMENT"),
+    Literal("ENCAPSULATE_DECAPSULATE"),
   ]).annotate({ identifier: "KeyUsageType" }),
 );
 
 export type KeyUsageType = typeof KeyUsageType.Type;
 
 export const CustomerMasterKeySpec = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("RSA_2048"),
-    Schema.Literal("RSA_3072"),
-    Schema.Literal("RSA_4096"),
-    Schema.Literal("ECC_NIST_P256"),
-    Schema.Literal("ECC_NIST_P384"),
-    Schema.Literal("ECC_NIST_P521"),
-    Schema.Literal("ECC_SECG_P256K1"),
-    Schema.Literal("SYMMETRIC_DEFAULT"),
-    Schema.Literal("HMAC_224"),
-    Schema.Literal("HMAC_256"),
-    Schema.Literal("HMAC_384"),
-    Schema.Literal("HMAC_512"),
-    Schema.Literal("SM2"),
+  Union([
+    Literal("RSA_2048"),
+    Literal("RSA_3072"),
+    Literal("RSA_4096"),
+    Literal("ECC_NIST_P256"),
+    Literal("ECC_NIST_P384"),
+    Literal("ECC_NIST_P521"),
+    Literal("ECC_SECG_P256K1"),
+    Literal("SYMMETRIC_DEFAULT"),
+    Literal("HMAC_224"),
+    Literal("HMAC_256"),
+    Literal("HMAC_384"),
+    Literal("HMAC_512"),
+    Literal("SM2"),
   ]).annotate({ identifier: "CustomerMasterKeySpec" }),
 );
 
 export type CustomerMasterKeySpec = typeof CustomerMasterKeySpec.Type;
 
 export const KeySpec = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("RSA_2048"),
-    Schema.Literal("RSA_3072"),
-    Schema.Literal("RSA_4096"),
-    Schema.Literal("ECC_NIST_P256"),
-    Schema.Literal("ECC_NIST_P384"),
-    Schema.Literal("ECC_NIST_P521"),
-    Schema.Literal("ECC_SECG_P256K1"),
-    Schema.Literal("SYMMETRIC_DEFAULT"),
-    Schema.Literal("HMAC_224"),
-    Schema.Literal("HMAC_256"),
-    Schema.Literal("HMAC_384"),
-    Schema.Literal("HMAC_512"),
-    Schema.Literal("SM2"),
-    Schema.Literal("ML_DSA_44"),
-    Schema.Literal("ML_DSA_65"),
-    Schema.Literal("ML_DSA_87"),
-    Schema.Literal("ECC_NIST_EDWARDS25519"),
-    Schema.Literal("ML_KEM_512"),
-    Schema.Literal("ML_KEM_768"),
-    Schema.Literal("ML_KEM_1024"),
+  Union([
+    Literal("RSA_2048"),
+    Literal("RSA_3072"),
+    Literal("RSA_4096"),
+    Literal("ECC_NIST_P256"),
+    Literal("ECC_NIST_P384"),
+    Literal("ECC_NIST_P521"),
+    Literal("ECC_SECG_P256K1"),
+    Literal("SYMMETRIC_DEFAULT"),
+    Literal("HMAC_224"),
+    Literal("HMAC_256"),
+    Literal("HMAC_384"),
+    Literal("HMAC_512"),
+    Literal("SM2"),
+    Literal("ML_DSA_44"),
+    Literal("ML_DSA_65"),
+    Literal("ML_DSA_87"),
+    Literal("ECC_NIST_EDWARDS25519"),
+    Literal("ML_KEM_512"),
+    Literal("ML_KEM_768"),
+    Literal("ML_KEM_1024"),
   ]).annotate({ identifier: "KeySpec" }),
 );
 
 export type KeySpec = typeof KeySpec.Type;
 
 export const OriginType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("AWS_KMS"),
-    Schema.Literal("EXTERNAL"),
-    Schema.Literal("AWS_CLOUDHSM"),
-    Schema.Literal("EXTERNAL_KEY_STORE"),
+  Union([
+    Literal("AWS_KMS"),
+    Literal("EXTERNAL"),
+    Literal("AWS_CLOUDHSM"),
+    Literal("EXTERNAL_KEY_STORE"),
   ]).annotate({ identifier: "OriginType" }),
 );
 
 export type OriginType = typeof OriginType.Type;
 
 export const XksKeyIdType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
     schemaPattern_10.annotate({ identifier: "XksKeyIdType" }),
   ),
 );
@@ -709,44 +645,32 @@ export const XksKeyIdType = /* @__PURE__ */ initializeSchema(() =>
 export type XksKeyIdType = typeof XksKeyIdType.Type;
 
 export const CiphertextType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(6144).annotate({
-      identifier: "CiphertextType",
-      expected: "a string with at most 6144 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(6144).annotate({ identifier: "CiphertextType" }),
   ),
 );
 
 export type CiphertextType = typeof CiphertextType.Type;
 
 export const EncapsulationAlgorithmSpec = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("ML_KEM").annotate({
-    identifier: "EncapsulationAlgorithmSpec",
-  }),
+  Literal("ML_KEM").annotate({ identifier: "EncapsulationAlgorithmSpec" }),
 );
 
 export type EncapsulationAlgorithmSpec = typeof EncapsulationAlgorithmSpec.Type;
 
 export const PlaintextType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(4096).annotate({
-      identifier: "PlaintextType",
-      expected: "a string with at most 4096 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(4096).annotate({ identifier: "PlaintextType" }),
   ),
 );
 
 export type PlaintextType = typeof PlaintextType.Type;
 
 export const EncryptionContextType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.String).check(
-    Schema.isPropertyNames(Schema.String).annotate({
+  Schema_Record(Schema_String, Schema_String).check(
+    isPropertyNames(Schema_String).annotate({
       identifier: "EncryptionContextType",
       expected: "an object with property names matching the schema",
     }),
@@ -756,32 +680,26 @@ export const EncryptionContextType = /* @__PURE__ */ initializeSchema(() =>
 export type EncryptionContextType = typeof EncryptionContextType.Type;
 
 export const EncryptionAlgorithmSpec = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("SYMMETRIC_DEFAULT"),
-    Schema.Literal("RSAES_OAEP_SHA_1"),
-    Schema.Literal("RSAES_OAEP_SHA_256"),
-    Schema.Literal("SM2PKE"),
+  Union([
+    Literal("SYMMETRIC_DEFAULT"),
+    Literal("RSAES_OAEP_SHA_1"),
+    Literal("RSAES_OAEP_SHA_256"),
+    Literal("SM2PKE"),
   ]).annotate({ identifier: "EncryptionAlgorithmSpec" }),
 );
 
 export type EncryptionAlgorithmSpec = typeof EncryptionAlgorithmSpec.Type;
 
 export const DryRunModifierType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("IGNORE_CIPHERTEXT").annotate({
-    identifier: "DryRunModifierType",
-  }),
+  Literal("IGNORE_CIPHERTEXT").annotate({ identifier: "DryRunModifierType" }),
 );
 
 export type DryRunModifierType = typeof DryRunModifierType.Type;
 
 export const BackingKeyIdType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(64).annotate({
-      expected: "a string with at least 64 code points",
-    }),
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(64),
+    isMaxCodePoints(64),
     schemaPattern_11.annotate({ identifier: "BackingKeyIdType" }),
   ),
 );
@@ -789,13 +707,9 @@ export const BackingKeyIdType = /* @__PURE__ */ initializeSchema(() =>
 export type BackingKeyIdType = typeof BackingKeyIdType.Type;
 
 export const BackingKeyIdResponseType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(64).annotate({
-      expected: "a string with at most 64 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(64),
     schemaPattern_11.annotate({ identifier: "BackingKeyIdResponseType" }),
   ),
 );
@@ -803,33 +717,24 @@ export const BackingKeyIdResponseType = /* @__PURE__ */ initializeSchema(() =>
 export type BackingKeyIdResponseType = typeof BackingKeyIdResponseType.Type;
 
 export const KeyAgreementAlgorithmSpec = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("ECDH").annotate({ identifier: "KeyAgreementAlgorithmSpec" }),
+  Literal("ECDH").annotate({ identifier: "KeyAgreementAlgorithmSpec" }),
 );
 
 export type KeyAgreementAlgorithmSpec = typeof KeyAgreementAlgorithmSpec.Type;
 
 export const PublicKeyType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(8192).annotate({
-      identifier: "PublicKeyType",
-      expected: "a string with at most 8192 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(8192).annotate({ identifier: "PublicKeyType" }),
   ),
 );
 
 export type PublicKeyType = typeof PublicKeyType.Type;
 
 export const MarkerType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(1024).annotate({
-      expected: "a string with at most 1024 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(1024),
     schemaPattern_12.annotate({ identifier: "MarkerType" }),
   ),
 );
@@ -837,51 +742,50 @@ export const MarkerType = /* @__PURE__ */ initializeSchema(() =>
 export type MarkerType = typeof MarkerType.Type;
 
 export const DataKeySpec = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("AES_256"), Schema.Literal("AES_128")]).annotate(
-    { identifier: "DataKeySpec" },
-  ),
+  Union([Literal("AES_256"), Literal("AES_128")]).annotate({
+    identifier: "DataKeySpec",
+  }),
 );
 
 export type DataKeySpec = typeof DataKeySpec.Type;
 
 export const DataKeyPairSpec = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("RSA_2048"),
-    Schema.Literal("RSA_3072"),
-    Schema.Literal("RSA_4096"),
-    Schema.Literal("ECC_NIST_P256"),
-    Schema.Literal("ECC_NIST_P384"),
-    Schema.Literal("ECC_NIST_P521"),
-    Schema.Literal("ECC_SECG_P256K1"),
-    Schema.Literal("SM2"),
-    Schema.Literal("ECC_NIST_EDWARDS25519"),
-    Schema.Literal("ML_KEM_512"),
-    Schema.Literal("ML_KEM_768"),
-    Schema.Literal("ML_KEM_1024"),
+  Union([
+    Literal("RSA_2048"),
+    Literal("RSA_3072"),
+    Literal("RSA_4096"),
+    Literal("ECC_NIST_P256"),
+    Literal("ECC_NIST_P384"),
+    Literal("ECC_NIST_P521"),
+    Literal("ECC_SECG_P256K1"),
+    Literal("SM2"),
+    Literal("ECC_NIST_EDWARDS25519"),
+    Literal("ML_KEM_512"),
+    Literal("ML_KEM_768"),
+    Literal("ML_KEM_1024"),
+    Literal("ML_DSA_44"),
+    Literal("ML_DSA_65"),
+    Literal("ML_DSA_87"),
   ]).annotate({ identifier: "DataKeyPairSpec" }),
 );
 
 export type DataKeyPairSpec = typeof DataKeyPairSpec.Type;
 
 export const MacAlgorithmSpec = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("HMAC_SHA_224"),
-    Schema.Literal("HMAC_SHA_256"),
-    Schema.Literal("HMAC_SHA_384"),
-    Schema.Literal("HMAC_SHA_512"),
+  Union([
+    Literal("HMAC_SHA_224"),
+    Literal("HMAC_SHA_256"),
+    Literal("HMAC_SHA_384"),
+    Literal("HMAC_SHA_512"),
   ]).annotate({ identifier: "MacAlgorithmSpec" }),
 );
 
 export type MacAlgorithmSpec = typeof MacAlgorithmSpec.Type;
 
 export const PolicyNameType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
     schemaPattern_13.annotate({ identifier: "PolicyNameType" }),
   ),
 );
@@ -889,75 +793,71 @@ export const PolicyNameType = /* @__PURE__ */ initializeSchema(() =>
 export type PolicyNameType = typeof PolicyNameType.Type;
 
 export const AlgorithmSpec = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("RSAES_PKCS1_V1_5"),
-    Schema.Literal("RSAES_OAEP_SHA_1"),
-    Schema.Literal("RSAES_OAEP_SHA_256"),
-    Schema.Literal("RSA_AES_KEY_WRAP_SHA_1"),
-    Schema.Literal("RSA_AES_KEY_WRAP_SHA_256"),
-    Schema.Literal("SM2PKE"),
+  Union([
+    Literal("RSAES_PKCS1_V1_5"),
+    Literal("RSAES_OAEP_SHA_1"),
+    Literal("RSAES_OAEP_SHA_256"),
+    Literal("RSA_AES_KEY_WRAP_SHA_1"),
+    Literal("RSA_AES_KEY_WRAP_SHA_256"),
+    Literal("SM2PKE"),
   ]).annotate({ identifier: "AlgorithmSpec" }),
 );
 
 export type AlgorithmSpec = typeof AlgorithmSpec.Type;
 
 export const WrappingKeySpec = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("RSA_2048"),
-    Schema.Literal("RSA_3072"),
-    Schema.Literal("RSA_4096"),
-    Schema.Literal("SM2"),
+  Union([
+    Literal("RSA_2048"),
+    Literal("RSA_3072"),
+    Literal("RSA_4096"),
+    Literal("SM2"),
   ]).annotate({ identifier: "WrappingKeySpec" }),
 );
 
 export type WrappingKeySpec = typeof WrappingKeySpec.Type;
 
 export const SigningAlgorithmSpec = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("RSASSA_PSS_SHA_256"),
-    Schema.Literal("RSASSA_PSS_SHA_384"),
-    Schema.Literal("RSASSA_PSS_SHA_512"),
-    Schema.Literal("RSASSA_PKCS1_V1_5_SHA_256"),
-    Schema.Literal("RSASSA_PKCS1_V1_5_SHA_384"),
-    Schema.Literal("RSASSA_PKCS1_V1_5_SHA_512"),
-    Schema.Literal("ECDSA_SHA_256"),
-    Schema.Literal("ECDSA_SHA_384"),
-    Schema.Literal("ECDSA_SHA_512"),
-    Schema.Literal("SM2DSA"),
-    Schema.Literal("ML_DSA_SHAKE_256"),
-    Schema.Literal("ED25519_SHA_512"),
-    Schema.Literal("ED25519_PH_SHA_512"),
+  Union([
+    Literal("RSASSA_PSS_SHA_256"),
+    Literal("RSASSA_PSS_SHA_384"),
+    Literal("RSASSA_PSS_SHA_512"),
+    Literal("RSASSA_PKCS1_V1_5_SHA_256"),
+    Literal("RSASSA_PKCS1_V1_5_SHA_384"),
+    Literal("RSASSA_PKCS1_V1_5_SHA_512"),
+    Literal("ECDSA_SHA_256"),
+    Literal("ECDSA_SHA_384"),
+    Literal("ECDSA_SHA_512"),
+    Literal("SM2DSA"),
+    Literal("ML_DSA_SHAKE_256"),
+    Literal("ED25519_SHA_512"),
+    Literal("ED25519_PH_SHA_512"),
   ]).annotate({ identifier: "SigningAlgorithmSpec" }),
 );
 
 export type SigningAlgorithmSpec = typeof SigningAlgorithmSpec.Type;
 
 export const ExpirationModelType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("KEY_MATERIAL_EXPIRES"),
-    Schema.Literal("KEY_MATERIAL_DOES_NOT_EXPIRE"),
+  Union([
+    Literal("KEY_MATERIAL_EXPIRES"),
+    Literal("KEY_MATERIAL_DOES_NOT_EXPIRE"),
   ]).annotate({ identifier: "ExpirationModelType" }),
 );
 
 export type ExpirationModelType = typeof ExpirationModelType.Type;
 
 export const ImportType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("NEW_KEY_MATERIAL"),
-    Schema.Literal("EXISTING_KEY_MATERIAL"),
+  Union([
+    Literal("NEW_KEY_MATERIAL"),
+    Literal("EXISTING_KEY_MATERIAL"),
   ]).annotate({ identifier: "ImportType" }),
 );
 
 export type ImportType = typeof ImportType.Type;
 
 export const KeyMaterialDescriptionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(256),
     schemaPattern_14.annotate({ identifier: "KeyMaterialDescriptionType" }),
   ),
 );
@@ -965,22 +865,25 @@ export const KeyMaterialDescriptionType = /* @__PURE__ */ initializeSchema(() =>
 export type KeyMaterialDescriptionType = typeof KeyMaterialDescriptionType.Type;
 
 export const IncludeKeyMaterial = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ALL_KEY_MATERIAL"),
-    Schema.Literal("ROTATIONS_ONLY"),
-  ]).annotate({ identifier: "IncludeKeyMaterial" }),
+  Union([Literal("ALL_KEY_MATERIAL"), Literal("ROTATIONS_ONLY")]).annotate({
+    identifier: "IncludeKeyMaterial",
+  }),
 );
 
 export type IncludeKeyMaterial = typeof IncludeKeyMaterial.Type;
 
+export const ResourceOwnerType = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("SELF"), Literal("OTHER_ACCOUNTS_VIA_RAM")]).annotate({
+    identifier: "ResourceOwnerType",
+  }),
+);
+
+export type ResourceOwnerType = typeof ResourceOwnerType.Type;
+
 export const RegionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(32).annotate({
-      expected: "a string with at most 32 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(32),
     schemaPattern_15.annotate({ identifier: "RegionType" }),
   ),
 );
@@ -988,39 +891,35 @@ export const RegionType = /* @__PURE__ */ initializeSchema(() =>
 export type RegionType = typeof RegionType.Type;
 
 export const KeyState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("Creating"),
-    Schema.Literal("Enabled"),
-    Schema.Literal("Disabled"),
-    Schema.Literal("PendingDeletion"),
-    Schema.Literal("PendingImport"),
-    Schema.Literal("PendingReplicaDeletion"),
-    Schema.Literal("Unavailable"),
-    Schema.Literal("Updating"),
+  Union([
+    Literal("Creating"),
+    Literal("Enabled"),
+    Literal("Disabled"),
+    Literal("PendingDeletion"),
+    Literal("PendingImport"),
+    Literal("PendingReplicaDeletion"),
+    Literal("Unavailable"),
+    Literal("Updating"),
   ]).annotate({ identifier: "KeyState" }),
 );
 
 export type KeyState = typeof KeyState.Type;
 
 export const MessageType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("RAW"),
-    Schema.Literal("DIGEST"),
-    Schema.Literal("EXTERNAL_MU"),
+  Union([
+    Literal("RAW"),
+    Literal("DIGEST"),
+    Literal("EXTERNAL_MU"),
+    Literal("PRE_HASH"),
   ]).annotate({ identifier: "MessageType" }),
 );
 
 export type MessageType = typeof MessageType.Type;
 
 export const TagKeyType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      identifier: "TagKeyType",
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128).annotate({ identifier: "TagKeyType" }),
   ),
 );
 
@@ -1028,13 +927,9 @@ export type TagKeyType = typeof TagKeyType.Type;
 
 export const XksProxyAuthenticationAccessKeyIdType =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.String.annotate({ format: "password" }).check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-      Schema.isMaxCodePoints(30).annotate({
-        expected: "a string with at most 30 code points",
-      }),
+    Schema_String.annotate({ format: "password" }).check(
+      isMinCodePoints(20),
+      isMaxCodePoints(30),
       schemaPattern_16.annotate({
         identifier: "XksProxyAuthenticationAccessKeyIdType",
       }),
@@ -1046,13 +941,9 @@ export type XksProxyAuthenticationAccessKeyIdType =
 
 export const XksProxyAuthenticationRawSecretAccessKeyType =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.String.annotate({ format: "password" }).check(
-      Schema.isMinCodePoints(43).annotate({
-        expected: "a string with at least 43 code points",
-      }),
-      Schema.isMaxCodePoints(64).annotate({
-        expected: "a string with at most 64 code points",
-      }),
+    Schema_String.annotate({ format: "password" }).check(
+      isMinCodePoints(43),
+      isMaxCodePoints(64),
       schemaPattern_17.annotate({
         identifier: "XksProxyAuthenticationRawSecretAccessKeyType",
       }),
@@ -1064,13 +955,9 @@ export type XksProxyAuthenticationRawSecretAccessKeyType =
 
 export const GrantConstraintSourceArnType = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.String.check(
-      Schema.isMinCodePoints(20).annotate({
-        expected: "a string with at least 20 code points",
-      }),
-      Schema.isMaxCodePoints(512).annotate({
-        expected: "a string with at most 512 code points",
-      }),
+    Schema_String.check(
+      isMinCodePoints(20),
+      isMaxCodePoints(512),
       schemaPattern_18.annotate({ identifier: "GrantConstraintSourceArnType" }),
     ),
 );
@@ -1079,35 +966,25 @@ export type GrantConstraintSourceArnType =
   typeof GrantConstraintSourceArnType.Type;
 
 export const TagValueType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(0).annotate({
-      expected: "a string with at least 0 code points",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      identifier: "TagValueType",
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(256).annotate({ identifier: "TagValueType" }),
   ),
 );
 
 export type TagValueType = typeof TagValueType.Type;
 
 export const ArnType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-    Schema.isMaxCodePoints(2048).annotate({
-      identifier: "ArnType",
-      expected: "a string with at most 2048 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(20),
+    isMaxCodePoints(2048).annotate({ identifier: "ArnType" }),
   ),
 );
 
 export type ArnType = typeof ArnType.Type;
 
 export const KeyManagerType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("AWS"), Schema.Literal("CUSTOMER")]).annotate({
+  Union([Literal("AWS"), Literal("CUSTOMER")]).annotate({
     identifier: "KeyManagerType",
   }),
 );
@@ -1115,7 +992,7 @@ export const KeyManagerType = /* @__PURE__ */ initializeSchema(() =>
 export type KeyManagerType = typeof KeyManagerType.Type;
 
 export const KeyEncryptionMechanism = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("RSAES_OAEP_SHA_256").annotate({
+  Literal("RSAES_OAEP_SHA_256").annotate({
     identifier: "KeyEncryptionMechanism",
   }),
 );
@@ -1123,51 +1000,46 @@ export const KeyEncryptionMechanism = /* @__PURE__ */ initializeSchema(() =>
 export type KeyEncryptionMechanism = typeof KeyEncryptionMechanism.Type;
 
 export const AttestationDocumentType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(262144).annotate({
-      identifier: "AttestationDocumentType",
-      expected: "a string with at most 262144 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(262144).annotate({ identifier: "AttestationDocumentType" }),
   ),
 );
 
 export type AttestationDocumentType = typeof AttestationDocumentType.Type;
 
 export const ConnectionStateType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("CONNECTED"),
-    Schema.Literal("CONNECTING"),
-    Schema.Literal("FAILED"),
-    Schema.Literal("DISCONNECTED"),
-    Schema.Literal("DISCONNECTING"),
+  Union([
+    Literal("CONNECTED"),
+    Literal("CONNECTING"),
+    Literal("FAILED"),
+    Literal("DISCONNECTED"),
+    Literal("DISCONNECTING"),
   ]).annotate({ identifier: "ConnectionStateType" }),
 );
 
 export type ConnectionStateType = typeof ConnectionStateType.Type;
 
 export const ConnectionErrorCodeType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("INVALID_CREDENTIALS"),
-    Schema.Literal("CLUSTER_NOT_FOUND"),
-    Schema.Literal("NETWORK_ERRORS"),
-    Schema.Literal("INTERNAL_ERROR"),
-    Schema.Literal("INSUFFICIENT_CLOUDHSM_HSMS"),
-    Schema.Literal("USER_LOCKED_OUT"),
-    Schema.Literal("USER_NOT_FOUND"),
-    Schema.Literal("USER_LOGGED_IN"),
-    Schema.Literal("SUBNET_NOT_FOUND"),
-    Schema.Literal("INSUFFICIENT_FREE_ADDRESSES_IN_SUBNET"),
-    Schema.Literal("XKS_PROXY_ACCESS_DENIED"),
-    Schema.Literal("XKS_PROXY_NOT_REACHABLE"),
-    Schema.Literal("XKS_VPC_ENDPOINT_SERVICE_NOT_FOUND"),
-    Schema.Literal("XKS_PROXY_INVALID_RESPONSE"),
-    Schema.Literal("XKS_PROXY_INVALID_CONFIGURATION"),
-    Schema.Literal("XKS_VPC_ENDPOINT_SERVICE_INVALID_CONFIGURATION"),
-    Schema.Literal("XKS_PROXY_TIMED_OUT"),
-    Schema.Literal("XKS_PROXY_INVALID_TLS_CONFIGURATION"),
+  Union([
+    Literal("INVALID_CREDENTIALS"),
+    Literal("CLUSTER_NOT_FOUND"),
+    Literal("NETWORK_ERRORS"),
+    Literal("INTERNAL_ERROR"),
+    Literal("INSUFFICIENT_CLOUDHSM_HSMS"),
+    Literal("USER_LOCKED_OUT"),
+    Literal("USER_NOT_FOUND"),
+    Literal("USER_LOGGED_IN"),
+    Literal("SUBNET_NOT_FOUND"),
+    Literal("INSUFFICIENT_FREE_ADDRESSES_IN_SUBNET"),
+    Literal("XKS_PROXY_ACCESS_DENIED"),
+    Literal("XKS_PROXY_NOT_REACHABLE"),
+    Literal("XKS_VPC_ENDPOINT_SERVICE_NOT_FOUND"),
+    Literal("XKS_PROXY_INVALID_RESPONSE"),
+    Literal("XKS_PROXY_INVALID_CONFIGURATION"),
+    Literal("XKS_VPC_ENDPOINT_SERVICE_INVALID_CONFIGURATION"),
+    Literal("XKS_PROXY_TIMED_OUT"),
+    Literal("XKS_PROXY_INVALID_TLS_CONFIGURATION"),
   ]).annotate({ identifier: "ConnectionErrorCodeType" }),
 );
 
@@ -1175,21 +1047,21 @@ export type ConnectionErrorCodeType = typeof ConnectionErrorCodeType.Type;
 
 export const KeyLastUsageTrackingOperation = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("Decrypt"),
-      Schema.Literal("DeriveSharedSecret"),
-      Schema.Literal("Encrypt"),
-      Schema.Literal("GenerateDataKey"),
-      Schema.Literal("GenerateDataKeyPair"),
-      Schema.Literal("GenerateDataKeyPairWithoutPlaintext"),
-      Schema.Literal("GenerateDataKeyWithoutPlaintext"),
-      Schema.Literal("GenerateMac"),
-      Schema.Literal("ReEncrypt"),
-      Schema.Literal("Sign"),
-      Schema.Literal("Verify"),
-      Schema.Literal("VerifyMac"),
-      Schema.Literal("Encapsulate"),
-      Schema.Literal("Decapsulate"),
+    Union([
+      Literal("Decrypt"),
+      Literal("DeriveSharedSecret"),
+      Literal("Encrypt"),
+      Literal("GenerateDataKey"),
+      Literal("GenerateDataKeyPair"),
+      Literal("GenerateDataKeyPairWithoutPlaintext"),
+      Literal("GenerateDataKeyWithoutPlaintext"),
+      Literal("GenerateMac"),
+      Literal("ReEncrypt"),
+      Literal("Sign"),
+      Literal("Verify"),
+      Literal("VerifyMac"),
+      Literal("Encapsulate"),
+      Literal("Decapsulate"),
     ]).annotate({ identifier: "KeyLastUsageTrackingOperation" }),
 );
 
@@ -1197,44 +1069,42 @@ export type KeyLastUsageTrackingOperation =
   typeof KeyLastUsageTrackingOperation.Type;
 
 export const ImportState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("IMPORTED"),
-    Schema.Literal("PENDING_IMPORT"),
-  ]).annotate({ identifier: "ImportState" }),
+  Union([Literal("IMPORTED"), Literal("PENDING_IMPORT")]).annotate({
+    identifier: "ImportState",
+  }),
 );
 
 export type ImportState = typeof ImportState.Type;
 
 export const KeyMaterialState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("NON_CURRENT"),
-    Schema.Literal("CURRENT"),
-    Schema.Literal("PENDING_ROTATION"),
-    Schema.Literal("PENDING_MULTI_REGION_IMPORT_AND_ROTATION"),
+  Union([
+    Literal("NON_CURRENT"),
+    Literal("CURRENT"),
+    Literal("PENDING_ROTATION"),
+    Literal("PENDING_MULTI_REGION_IMPORT_AND_ROTATION"),
   ]).annotate({ identifier: "KeyMaterialState" }),
 );
 
 export type KeyMaterialState = typeof KeyMaterialState.Type;
 
 export const RotationType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("AUTOMATIC"),
-    Schema.Literal("ON_DEMAND"),
-  ]).annotate({ identifier: "RotationType" }),
+  Union([Literal("AUTOMATIC"), Literal("ON_DEMAND")]).annotate({
+    identifier: "RotationType",
+  }),
 );
 
 export type RotationType = typeof RotationType.Type;
 
 export const MultiRegionKeyType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("PRIMARY"), Schema.Literal("REPLICA")]).annotate(
-    { identifier: "MultiRegionKeyType" },
-  ),
+  Union([Literal("PRIMARY"), Literal("REPLICA")]).annotate({
+    identifier: "MultiRegionKeyType",
+  }),
 );
 
 export type MultiRegionKeyType = typeof MultiRegionKeyType.Type;
 
 export const CancelKeyDeletionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
   }),
 );
@@ -1242,8 +1112,8 @@ export const CancelKeyDeletionRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CancelKeyDeletionRequest = typeof CancelKeyDeletionRequest.Type;
 
 export const CancelKeyDeletionResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyId: Schema.optionalKey(KeyIdType),
+  Struct({
+    KeyId: optionalKey(KeyIdType),
   }),
 );
 
@@ -1262,15 +1132,15 @@ export const EnableKeyRequest = CancelKeyDeletionRequest;
 export type EnableKeyRequest = typeof EnableKeyRequest.Type;
 
 export const EnableKeyRotationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
-    RotationPeriodInDays: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(90).annotate({
+    RotationPeriodInDays: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(90).annotate({
           expected: "a value greater than or equal to 90",
         }),
-        Schema.isLessThanOrEqualTo(2560).annotate({
+        isLessThanOrEqualTo(2560).annotate({
           expected: "a value less than or equal to 2560",
         }),
       ),
@@ -1291,31 +1161,27 @@ export type GetKeyRotationStatusRequest =
 
 export const GetKeyRotationStatusResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      KeyRotationEnabled: Schema.optionalKey(
-        Schema.Boolean.annotate({ default: false }),
+    Struct({
+      KeyRotationEnabled: optionalKey(
+        Schema_Boolean.annotate({ default: false }),
       ),
-      KeyId: Schema.optionalKey(KeyIdType),
-      RotationPeriodInDays: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(90).annotate({
+      KeyId: optionalKey(KeyIdType),
+      RotationPeriodInDays: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(90).annotate({
             expected: "a value greater than or equal to 90",
           }),
-          Schema.isLessThanOrEqualTo(2560).annotate({
+          isLessThanOrEqualTo(2560).annotate({
             expected: "a value less than or equal to 2560",
           }),
         ),
       ),
-      NextRotationDate: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      NextRotationDate: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      OnDemandRotationStartDate: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      OnDemandRotationStartDate: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }),
 );
@@ -1332,15 +1198,15 @@ export const RotateKeyOnDemandResponse = CancelKeyDeletionResponse;
 export type RotateKeyOnDemandResponse = typeof RotateKeyOnDemandResponse.Type;
 
 export const ScheduleKeyDeletionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
-    PendingWindowInDays: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    PendingWindowInDays: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(365).annotate({
+        isLessThanOrEqualTo(365).annotate({
           expected: "a value less than or equal to 365",
         }),
       ),
@@ -1352,7 +1218,7 @@ export type ScheduleKeyDeletionRequest = typeof ScheduleKeyDeletionRequest.Type;
 
 export const ConnectCustomKeyStoreRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       CustomKeyStoreId: CustomKeyStoreIdType,
     }),
 );
@@ -1362,8 +1228,8 @@ export type ConnectCustomKeyStoreRequest =
 
 export const CreateCustomKeyStoreResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      CustomKeyStoreId: Schema.optionalKey(CustomKeyStoreIdType),
+    Struct({
+      CustomKeyStoreId: optionalKey(CustomKeyStoreIdType),
     }),
 );
 
@@ -1381,7 +1247,7 @@ export type DisconnectCustomKeyStoreRequest =
   typeof DisconnectCustomKeyStoreRequest.Type;
 
 export const CreateAliasRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     AliasName: AliasNameType,
     TargetKeyId: KeyIdType,
   }),
@@ -1390,7 +1256,7 @@ export const CreateAliasRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateAliasRequest = typeof CreateAliasRequest.Type;
 
 export const DeleteAliasRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     AliasName: AliasNameType,
   }),
 );
@@ -1402,17 +1268,10 @@ export const UpdateAliasRequest = CreateAliasRequest;
 export type UpdateAliasRequest = typeof UpdateAliasRequest.Type;
 
 export const DescribeKeyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
-    GrantTokens: Schema.optionalKey(
-      Schema.Array(GrantTokenType).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
+    GrantTokens: optionalKey(
+      Schema_Array(GrantTokenType).check(isMinLength(0), isMaxLength(10)),
     ),
   }),
 );
@@ -1424,30 +1283,30 @@ export const GetPublicKeyRequest = DescribeKeyRequest;
 export type GetPublicKeyRequest = typeof GetPublicKeyRequest.Type;
 
 export const CreateGrantResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    GrantToken: Schema.optionalKey(GrantTokenType),
-    GrantId: Schema.optionalKey(GrantIdType),
+  Struct({
+    GrantToken: optionalKey(GrantTokenType),
+    GrantId: optionalKey(GrantIdType),
   }),
 );
 
 export type CreateGrantResponse = typeof CreateGrantResponse.Type;
 
 export const RetireGrantRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    GrantToken: Schema.optionalKey(GrantTokenType),
-    KeyId: Schema.optionalKey(KeyIdType),
-    GrantId: Schema.optionalKey(GrantIdType),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    GrantToken: optionalKey(GrantTokenType),
+    KeyId: optionalKey(KeyIdType),
+    GrantId: optionalKey(GrantIdType),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
 export type RetireGrantRequest = typeof RetireGrantRequest.Type;
 
 export const RevokeGrantRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
     GrantId: GrantIdType,
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
@@ -1455,7 +1314,7 @@ export type RevokeGrantRequest = typeof RevokeGrantRequest.Type;
 
 export const UpdateKeyDescriptionRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       KeyId: KeyIdType,
       Description: DescriptionType,
     }),
@@ -1465,79 +1324,65 @@ export type UpdateKeyDescriptionRequest =
   typeof UpdateKeyDescriptionRequest.Type;
 
 export const XksKeyConfigurationType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Id: Schema.optionalKey(XksKeyIdType),
+  Struct({
+    Id: optionalKey(XksKeyIdType),
   }).annotate({ identifier: "XksKeyConfigurationType" }),
 );
 
 export type XksKeyConfigurationType = typeof XksKeyConfigurationType.Type;
 
 export const DecapsulateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
     SharedSecretCiphertextBlob: CiphertextType,
     EncapsulationAlgorithm: EncapsulationAlgorithmSpec,
-    GrantTokens: Schema.optionalKey(
-      Schema.Array(GrantTokenType).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
+    GrantTokens: optionalKey(
+      Schema_Array(GrantTokenType).check(isMinLength(0), isMaxLength(10)),
     ),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
 export type DecapsulateRequest = typeof DecapsulateRequest.Type;
 
 export const EncapsulateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
     EncapsulationAlgorithm: EncapsulationAlgorithmSpec,
-    GrantTokens: Schema.optionalKey(
-      Schema.Array(GrantTokenType).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
+    GrantTokens: optionalKey(
+      Schema_Array(GrantTokenType).check(isMinLength(0), isMaxLength(10)),
     ),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
 export type EncapsulateRequest = typeof EncapsulateRequest.Type;
 
 export const DecapsulateResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyId: Schema.optionalKey(KeyIdType),
-    SharedSecret: Schema.optionalKey(PlaintextType),
-    EncapsulationAlgorithm: Schema.optionalKey(EncapsulationAlgorithmSpec),
+  Struct({
+    KeyId: optionalKey(KeyIdType),
+    SharedSecret: optionalKey(PlaintextType),
+    EncapsulationAlgorithm: optionalKey(EncapsulationAlgorithmSpec),
   }),
 );
 
 export type DecapsulateResponse = typeof DecapsulateResponse.Type;
 
 export const EncapsulateResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyId: Schema.optionalKey(KeyIdType),
-    SharedSecret: Schema.optionalKey(PlaintextType),
-    SharedSecretCiphertextBlob: Schema.optionalKey(CiphertextType),
-    EncapsulationAlgorithm: Schema.optionalKey(EncapsulationAlgorithmSpec),
+  Struct({
+    KeyId: optionalKey(KeyIdType),
+    SharedSecret: optionalKey(PlaintextType),
+    SharedSecretCiphertextBlob: optionalKey(CiphertextType),
+    EncapsulationAlgorithm: optionalKey(EncapsulationAlgorithmSpec),
   }),
 );
 
 export type EncapsulateResponse = typeof EncapsulateResponse.Type;
 
 export const GenerateRandomResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Plaintext: Schema.optionalKey(PlaintextType),
-    CiphertextForRecipient: Schema.optionalKey(CiphertextType),
+  Struct({
+    Plaintext: optionalKey(PlaintextType),
+    CiphertextForRecipient: optionalKey(CiphertextType),
   }),
 );
 
@@ -1545,14 +1390,12 @@ export type GenerateRandomResponse = typeof GenerateRandomResponse.Type;
 
 export const GetParametersForImportResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      KeyId: Schema.optionalKey(KeyIdType),
-      ImportToken: Schema.optionalKey(CiphertextType),
-      PublicKey: Schema.optionalKey(PlaintextType),
-      ParametersValidTo: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Struct({
+      KeyId: optionalKey(KeyIdType),
+      ImportToken: optionalKey(CiphertextType),
+      PublicKey: optionalKey(PlaintextType),
+      ParametersValidTo: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }),
 );
@@ -1561,70 +1404,56 @@ export type GetParametersForImportResponse =
   typeof GetParametersForImportResponse.Type;
 
 export const EncryptRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
     Plaintext: PlaintextType,
-    EncryptionContext: Schema.optionalKey(EncryptionContextType),
-    GrantTokens: Schema.optionalKey(
-      Schema.Array(GrantTokenType).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
+    EncryptionContext: optionalKey(EncryptionContextType),
+    GrantTokens: optionalKey(
+      Schema_Array(GrantTokenType).check(isMinLength(0), isMaxLength(10)),
     ),
-    EncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    EncryptionAlgorithm: optionalKey(EncryptionAlgorithmSpec),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
 export type EncryptRequest = typeof EncryptRequest.Type;
 
 export const EncryptResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CiphertextBlob: Schema.optionalKey(CiphertextType),
-    KeyId: Schema.optionalKey(KeyIdType),
-    EncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
+  Struct({
+    CiphertextBlob: optionalKey(CiphertextType),
+    KeyId: optionalKey(KeyIdType),
+    EncryptionAlgorithm: optionalKey(EncryptionAlgorithmSpec),
   }),
 );
 
 export type EncryptResponse = typeof EncryptResponse.Type;
 
 export const ReEncryptRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CiphertextBlob: Schema.optionalKey(CiphertextType),
-    SourceEncryptionContext: Schema.optionalKey(EncryptionContextType),
-    SourceKeyId: Schema.optionalKey(KeyIdType),
+  Struct({
+    CiphertextBlob: optionalKey(CiphertextType),
+    SourceEncryptionContext: optionalKey(EncryptionContextType),
+    SourceKeyId: optionalKey(KeyIdType),
     DestinationKeyId: KeyIdType,
-    DestinationEncryptionContext: Schema.optionalKey(EncryptionContextType),
-    SourceEncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
-    DestinationEncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
-    GrantTokens: Schema.optionalKey(
-      Schema.Array(GrantTokenType).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
+    DestinationEncryptionContext: optionalKey(EncryptionContextType),
+    SourceEncryptionAlgorithm: optionalKey(EncryptionAlgorithmSpec),
+    DestinationEncryptionAlgorithm: optionalKey(EncryptionAlgorithmSpec),
+    GrantTokens: optionalKey(
+      Schema_Array(GrantTokenType).check(isMinLength(0), isMaxLength(10)),
     ),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    DryRunModifiers: Schema.optionalKey(Schema.Array(DryRunModifierType)),
+    DryRun: optionalKey(Schema_Boolean),
+    DryRunModifiers: optionalKey(Schema_Array(DryRunModifierType)),
   }),
 );
 
 export type ReEncryptRequest = typeof ReEncryptRequest.Type;
 
 export const DecryptResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyId: Schema.optionalKey(KeyIdType),
-    Plaintext: Schema.optionalKey(PlaintextType),
-    EncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
-    CiphertextForRecipient: Schema.optionalKey(CiphertextType),
-    KeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+  Struct({
+    KeyId: optionalKey(KeyIdType),
+    Plaintext: optionalKey(PlaintextType),
+    EncryptionAlgorithm: optionalKey(EncryptionAlgorithmSpec),
+    CiphertextForRecipient: optionalKey(CiphertextType),
+    KeyMaterialId: optionalKey(BackingKeyIdType),
   }),
 );
 
@@ -1632,9 +1461,9 @@ export type DecryptResponse = typeof DecryptResponse.Type;
 
 export const DeleteImportedKeyMaterialRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       KeyId: KeyIdType,
-      KeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+      KeyMaterialId: optionalKey(BackingKeyIdType),
     }),
   );
 
@@ -1642,12 +1471,12 @@ export type DeleteImportedKeyMaterialRequest =
   typeof DeleteImportedKeyMaterialRequest.Type;
 
 export const GenerateDataKeyResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CiphertextBlob: Schema.optionalKey(CiphertextType),
-    Plaintext: Schema.optionalKey(PlaintextType),
-    KeyId: Schema.optionalKey(KeyIdType),
-    CiphertextForRecipient: Schema.optionalKey(CiphertextType),
-    KeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+  Struct({
+    CiphertextBlob: optionalKey(CiphertextType),
+    Plaintext: optionalKey(PlaintextType),
+    KeyId: optionalKey(KeyIdType),
+    CiphertextForRecipient: optionalKey(CiphertextType),
+    KeyMaterialId: optionalKey(BackingKeyIdType),
   }),
 );
 
@@ -1655,10 +1484,10 @@ export type GenerateDataKeyResponse = typeof GenerateDataKeyResponse.Type;
 
 export const GenerateDataKeyWithoutPlaintextResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CiphertextBlob: Schema.optionalKey(CiphertextType),
-      KeyId: Schema.optionalKey(KeyIdType),
-      KeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+    Struct({
+      CiphertextBlob: optionalKey(CiphertextType),
+      KeyId: optionalKey(KeyIdType),
+      KeyMaterialId: optionalKey(BackingKeyIdType),
     }),
   );
 
@@ -1666,23 +1495,23 @@ export type GenerateDataKeyWithoutPlaintextResponse =
   typeof GenerateDataKeyWithoutPlaintextResponse.Type;
 
 export const ImportKeyMaterialResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyId: Schema.optionalKey(KeyIdType),
-    KeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+  Struct({
+    KeyId: optionalKey(KeyIdType),
+    KeyMaterialId: optionalKey(BackingKeyIdType),
   }),
 );
 
 export type ImportKeyMaterialResponse = typeof ImportKeyMaterialResponse.Type;
 
 export const ReEncryptResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CiphertextBlob: Schema.optionalKey(CiphertextType),
-    SourceKeyId: Schema.optionalKey(KeyIdType),
-    KeyId: Schema.optionalKey(KeyIdType),
-    SourceEncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
-    DestinationEncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
-    SourceKeyMaterialId: Schema.optionalKey(BackingKeyIdType),
-    DestinationKeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+  Struct({
+    CiphertextBlob: optionalKey(CiphertextType),
+    SourceKeyId: optionalKey(KeyIdType),
+    KeyId: optionalKey(KeyIdType),
+    SourceEncryptionAlgorithm: optionalKey(EncryptionAlgorithmSpec),
+    DestinationEncryptionAlgorithm: optionalKey(EncryptionAlgorithmSpec),
+    SourceKeyMaterialId: optionalKey(BackingKeyIdType),
+    DestinationKeyMaterialId: optionalKey(BackingKeyIdType),
   }),
 );
 
@@ -1690,9 +1519,9 @@ export type ReEncryptResponse = typeof ReEncryptResponse.Type;
 
 export const DeleteImportedKeyMaterialResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      KeyId: Schema.optionalKey(KeyIdType),
-      KeyMaterialId: Schema.optionalKey(BackingKeyIdResponseType),
+    Struct({
+      KeyId: optionalKey(KeyIdType),
+      KeyMaterialId: optionalKey(BackingKeyIdResponseType),
     }),
   );
 
@@ -1700,12 +1529,12 @@ export type DeleteImportedKeyMaterialResponse =
   typeof DeleteImportedKeyMaterialResponse.Type;
 
 export const DeriveSharedSecretResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyId: Schema.optionalKey(KeyIdType),
-    SharedSecret: Schema.optionalKey(PlaintextType),
-    CiphertextForRecipient: Schema.optionalKey(CiphertextType),
-    KeyAgreementAlgorithm: Schema.optionalKey(KeyAgreementAlgorithmSpec),
-    KeyOrigin: Schema.optionalKey(OriginType),
+  Struct({
+    KeyId: optionalKey(KeyIdType),
+    SharedSecret: optionalKey(PlaintextType),
+    CiphertextForRecipient: optionalKey(CiphertextType),
+    KeyAgreementAlgorithm: optionalKey(KeyAgreementAlgorithmSpec),
+    KeyOrigin: optionalKey(OriginType),
   }),
 );
 
@@ -1713,21 +1542,21 @@ export type DeriveSharedSecretResponse = typeof DeriveSharedSecretResponse.Type;
 
 export const DescribeCustomKeyStoresRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      CustomKeyStoreId: Schema.optionalKey(CustomKeyStoreIdType),
-      CustomKeyStoreName: Schema.optionalKey(CustomKeyStoreNameType),
-      Limit: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      CustomKeyStoreId: optionalKey(CustomKeyStoreIdType),
+      CustomKeyStoreName: optionalKey(CustomKeyStoreNameType),
+      Limit: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
       ),
-      Marker: Schema.optionalKey(MarkerType),
+      Marker: optionalKey(MarkerType),
     }),
 );
 
@@ -1735,107 +1564,88 @@ export type DescribeCustomKeyStoresRequest =
   typeof DescribeCustomKeyStoresRequest.Type;
 
 export const ListAliasesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyId: Schema.optionalKey(KeyIdType),
-    Limit: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    KeyId: optionalKey(KeyIdType),
+    Limit: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    Marker: Schema.optionalKey(MarkerType),
+    Marker: optionalKey(MarkerType),
   }),
 );
 
 export type ListAliasesRequest = typeof ListAliasesRequest.Type;
 
 export const ListGrantsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Limit: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    Limit: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    Marker: Schema.optionalKey(MarkerType),
+    Marker: optionalKey(MarkerType),
     KeyId: KeyIdType,
-    GrantId: Schema.optionalKey(GrantIdType),
-    GranteePrincipal: Schema.optionalKey(PrincipalIdType),
-    GranteeServicePrincipal: Schema.optionalKey(ServicePrincipalType),
+    GrantId: optionalKey(GrantIdType),
+    GranteePrincipal: optionalKey(PrincipalIdType),
+    GranteeServicePrincipal: optionalKey(ServicePrincipalType),
   }),
 );
 
 export type ListGrantsRequest = typeof ListGrantsRequest.Type;
 
 export const ListKeyPoliciesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
-    Limit: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    Limit: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    Marker: Schema.optionalKey(MarkerType),
+    Marker: optionalKey(MarkerType),
   }),
 );
 
 export type ListKeyPoliciesRequest = typeof ListKeyPoliciesRequest.Type;
-
-export const ListKeysRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Limit: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
-          expected: "a value greater than or equal to 1",
-        }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
-          expected: "a value less than or equal to 1000",
-        }),
-      ),
-    ),
-    Marker: Schema.optionalKey(MarkerType),
-  }),
-);
-
-export type ListKeysRequest = typeof ListKeysRequest.Type;
 
 export const ListResourceTagsRequest = ListKeyPoliciesRequest;
 
 export type ListResourceTagsRequest = typeof ListResourceTagsRequest.Type;
 
 export const ListRetirableGrantsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Limit: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    Limit: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    Marker: Schema.optionalKey(MarkerType),
-    RetiringPrincipal: Schema.optionalKey(PrincipalIdType),
-    RetiringServicePrincipal: Schema.optionalKey(ServicePrincipalType),
+    Marker: optionalKey(MarkerType),
+    RetiringPrincipal: optionalKey(PrincipalIdType),
+    RetiringServicePrincipal: optionalKey(ServicePrincipalType),
   }),
 );
 
@@ -1843,32 +1653,25 @@ export type ListRetirableGrantsRequest = typeof ListRetirableGrantsRequest.Type;
 
 export const GenerateDataKeyWithoutPlaintextRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       KeyId: KeyIdType,
-      EncryptionContext: Schema.optionalKey(EncryptionContextType),
-      KeySpec: Schema.optionalKey(DataKeySpec),
-      NumberOfBytes: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      EncryptionContext: optionalKey(EncryptionContextType),
+      KeySpec: optionalKey(DataKeySpec),
+      NumberOfBytes: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1024).annotate({
+          isLessThanOrEqualTo(1024).annotate({
             expected: "a value less than or equal to 1024",
           }),
         ),
       ),
-      GrantTokens: Schema.optionalKey(
-        Schema.Array(GrantTokenType).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(10).annotate({
-            expected: "a value with a length of at most 10",
-          }),
-        ),
+      GrantTokens: optionalKey(
+        Schema_Array(GrantTokenType).check(isMinLength(0), isMaxLength(10)),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1877,14 +1680,14 @@ export type GenerateDataKeyWithoutPlaintextRequest =
 
 export const GenerateDataKeyPairResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      PrivateKeyCiphertextBlob: Schema.optionalKey(CiphertextType),
-      PrivateKeyPlaintext: Schema.optionalKey(PlaintextType),
-      PublicKey: Schema.optionalKey(PublicKeyType),
-      KeyId: Schema.optionalKey(KeyIdType),
-      KeyPairSpec: Schema.optionalKey(DataKeyPairSpec),
-      CiphertextForRecipient: Schema.optionalKey(CiphertextType),
-      KeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+    Struct({
+      PrivateKeyCiphertextBlob: optionalKey(CiphertextType),
+      PrivateKeyPlaintext: optionalKey(PlaintextType),
+      PublicKey: optionalKey(PublicKeyType),
+      KeyId: optionalKey(KeyIdType),
+      KeyPairSpec: optionalKey(DataKeyPairSpec),
+      CiphertextForRecipient: optionalKey(CiphertextType),
+      KeyMaterialId: optionalKey(BackingKeyIdType),
     }),
 );
 
@@ -1893,21 +1696,14 @@ export type GenerateDataKeyPairResponse =
 
 export const GenerateDataKeyPairWithoutPlaintextRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      EncryptionContext: Schema.optionalKey(EncryptionContextType),
+    Struct({
+      EncryptionContext: optionalKey(EncryptionContextType),
       KeyId: KeyIdType,
       KeyPairSpec: DataKeyPairSpec,
-      GrantTokens: Schema.optionalKey(
-        Schema.Array(GrantTokenType).check(
-          Schema.isMinLength(0).annotate({
-            expected: "a value with a length of at least 0",
-          }),
-          Schema.isMaxLength(10).annotate({
-            expected: "a value with a length of at most 10",
-          }),
-        ),
+      GrantTokens: optionalKey(
+        Schema_Array(GrantTokenType).check(isMinLength(0), isMaxLength(10)),
       ),
-      DryRun: Schema.optionalKey(Schema.Boolean),
+      DryRun: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -1916,12 +1712,12 @@ export type GenerateDataKeyPairWithoutPlaintextRequest =
 
 export const GenerateDataKeyPairWithoutPlaintextResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      PrivateKeyCiphertextBlob: Schema.optionalKey(CiphertextType),
-      PublicKey: Schema.optionalKey(PublicKeyType),
-      KeyId: Schema.optionalKey(KeyIdType),
-      KeyPairSpec: Schema.optionalKey(DataKeyPairSpec),
-      KeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+    Struct({
+      PrivateKeyCiphertextBlob: optionalKey(CiphertextType),
+      PublicKey: optionalKey(PublicKeyType),
+      KeyId: optionalKey(KeyIdType),
+      KeyPairSpec: optionalKey(DataKeyPairSpec),
+      KeyMaterialId: optionalKey(BackingKeyIdType),
     }),
   );
 
@@ -1929,103 +1725,89 @@ export type GenerateDataKeyPairWithoutPlaintextResponse =
   typeof GenerateDataKeyPairWithoutPlaintextResponse.Type;
 
 export const GenerateMacRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Message: PlaintextType,
     KeyId: KeyIdType,
     MacAlgorithm: MacAlgorithmSpec,
-    GrantTokens: Schema.optionalKey(
-      Schema.Array(GrantTokenType).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
+    GrantTokens: optionalKey(
+      Schema_Array(GrantTokenType).check(isMinLength(0), isMaxLength(10)),
     ),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
 export type GenerateMacRequest = typeof GenerateMacRequest.Type;
 
 export const GenerateMacResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Mac: Schema.optionalKey(CiphertextType),
-    MacAlgorithm: Schema.optionalKey(MacAlgorithmSpec),
-    KeyId: Schema.optionalKey(KeyIdType),
+  Struct({
+    Mac: optionalKey(CiphertextType),
+    MacAlgorithm: optionalKey(MacAlgorithmSpec),
+    KeyId: optionalKey(KeyIdType),
   }),
 );
 
 export type GenerateMacResponse = typeof GenerateMacResponse.Type;
 
 export const VerifyMacRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Message: PlaintextType,
     KeyId: KeyIdType,
     MacAlgorithm: MacAlgorithmSpec,
     Mac: CiphertextType,
-    GrantTokens: Schema.optionalKey(
-      Schema.Array(GrantTokenType).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
+    GrantTokens: optionalKey(
+      Schema_Array(GrantTokenType).check(isMinLength(0), isMaxLength(10)),
     ),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
 export type VerifyMacRequest = typeof VerifyMacRequest.Type;
 
 export const VerifyMacResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyId: Schema.optionalKey(KeyIdType),
-    MacValid: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-    MacAlgorithm: Schema.optionalKey(MacAlgorithmSpec),
+  Struct({
+    KeyId: optionalKey(KeyIdType),
+    MacValid: optionalKey(Schema_Boolean.annotate({ default: false })),
+    MacAlgorithm: optionalKey(MacAlgorithmSpec),
   }),
 );
 
 export type VerifyMacResponse = typeof VerifyMacResponse.Type;
 
 export const GetKeyPolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
-    PolicyName: Schema.optionalKey(PolicyNameType),
+    PolicyName: optionalKey(PolicyNameType),
   }),
 );
 
 export type GetKeyPolicyRequest = typeof GetKeyPolicyRequest.Type;
 
 export const GetKeyPolicyResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Policy: Schema.optionalKey(PolicyType),
-    PolicyName: Schema.optionalKey(PolicyNameType),
+  Struct({
+    Policy: optionalKey(PolicyType),
+    PolicyName: optionalKey(PolicyNameType),
   }),
 );
 
 export type GetKeyPolicyResponse = typeof GetKeyPolicyResponse.Type;
 
 export const ListKeyPoliciesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    PolicyNames: Schema.optionalKey(Schema.Array(PolicyNameType)),
-    NextMarker: Schema.optionalKey(MarkerType),
-    Truncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+  Struct({
+    PolicyNames: optionalKey(Schema_Array(PolicyNameType)),
+    NextMarker: optionalKey(MarkerType),
+    Truncated: optionalKey(Schema_Boolean.annotate({ default: false })),
   }),
 );
 
 export type ListKeyPoliciesResponse = typeof ListKeyPoliciesResponse.Type;
 
 export const PutKeyPolicyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
-    PolicyName: Schema.optionalKey(PolicyNameType),
+    PolicyName: optionalKey(PolicyNameType),
     Policy: PolicyType,
-    BypassPolicyLockoutSafetyCheck: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
+    BypassPolicyLockoutSafetyCheck: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
   }),
 );
@@ -2034,7 +1816,7 @@ export type PutKeyPolicyRequest = typeof PutKeyPolicyRequest.Type;
 
 export const GetParametersForImportRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       KeyId: KeyIdType,
       WrappingAlgorithm: AlgorithmSpec,
       WrappingKeySpec: WrappingKeySpec,
@@ -2045,21 +1827,19 @@ export type GetParametersForImportRequest =
   typeof GetParametersForImportRequest.Type;
 
 export const GetPublicKeyResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyId: Schema.optionalKey(KeyIdType),
-    PublicKey: Schema.optionalKey(PublicKeyType),
-    CustomerMasterKeySpec: Schema.optionalKey(CustomerMasterKeySpec),
-    KeySpec: Schema.optionalKey(KeySpec),
-    KeyUsage: Schema.optionalKey(KeyUsageType),
-    EncryptionAlgorithms: Schema.optionalKey(
-      Schema.Array(EncryptionAlgorithmSpec),
+  Struct({
+    KeyId: optionalKey(KeyIdType),
+    PublicKey: optionalKey(PublicKeyType),
+    CustomerMasterKeySpec: optionalKey(CustomerMasterKeySpec),
+    KeySpec: optionalKey(KeySpec),
+    KeyUsage: optionalKey(KeyUsageType),
+    EncryptionAlgorithms: optionalKey(Schema_Array(EncryptionAlgorithmSpec)),
+    SigningAlgorithms: optionalKey(Schema_Array(SigningAlgorithmSpec)),
+    KeyAgreementAlgorithms: optionalKey(
+      Schema_Array(KeyAgreementAlgorithmSpec),
     ),
-    SigningAlgorithms: Schema.optionalKey(Schema.Array(SigningAlgorithmSpec)),
-    KeyAgreementAlgorithms: Schema.optionalKey(
-      Schema.Array(KeyAgreementAlgorithmSpec),
-    ),
-    EncapsulationAlgorithms: Schema.optionalKey(
-      Schema.Array(EncapsulationAlgorithmSpec),
+    EncapsulationAlgorithms: optionalKey(
+      Schema_Array(EncapsulationAlgorithmSpec),
     ),
   }),
 );
@@ -2067,69 +1847,87 @@ export const GetPublicKeyResponse = /* @__PURE__ */ initializeSchema(() =>
 export type GetPublicKeyResponse = typeof GetPublicKeyResponse.Type;
 
 export const SignResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyId: Schema.optionalKey(KeyIdType),
-    Signature: Schema.optionalKey(CiphertextType),
-    SigningAlgorithm: Schema.optionalKey(SigningAlgorithmSpec),
+  Struct({
+    KeyId: optionalKey(KeyIdType),
+    Signature: optionalKey(CiphertextType),
+    SigningAlgorithm: optionalKey(SigningAlgorithmSpec),
   }),
 );
 
 export type SignResponse = typeof SignResponse.Type;
 
 export const VerifyResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyId: Schema.optionalKey(KeyIdType),
-    SignatureValid: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
-    ),
-    SigningAlgorithm: Schema.optionalKey(SigningAlgorithmSpec),
+  Struct({
+    KeyId: optionalKey(KeyIdType),
+    SignatureValid: optionalKey(Schema_Boolean.annotate({ default: false })),
+    SigningAlgorithm: optionalKey(SigningAlgorithmSpec),
   }),
 );
 
 export type VerifyResponse = typeof VerifyResponse.Type;
 
 export const ImportKeyMaterialRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
     ImportToken: CiphertextType,
     EncryptedKeyMaterial: CiphertextType,
-    ValidTo: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    ValidTo: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ExpirationModel: Schema.optionalKey(ExpirationModelType),
-    ImportType: Schema.optionalKey(ImportType),
-    KeyMaterialDescription: Schema.optionalKey(KeyMaterialDescriptionType),
-    KeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+    ExpirationModel: optionalKey(ExpirationModelType),
+    ImportType: optionalKey(ImportType),
+    KeyMaterialDescription: optionalKey(KeyMaterialDescriptionType),
+    KeyMaterialId: optionalKey(BackingKeyIdType),
   }),
 );
 
 export type ImportKeyMaterialRequest = typeof ImportKeyMaterialRequest.Type;
 
 export const ListKeyRotationsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
-    IncludeKeyMaterial: Schema.optionalKey(IncludeKeyMaterial),
-    Limit: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    IncludeKeyMaterial: optionalKey(IncludeKeyMaterial),
+    Limit: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    Marker: Schema.optionalKey(MarkerType),
+    Marker: optionalKey(MarkerType),
   }),
 );
 
 export type ListKeyRotationsRequest = typeof ListKeyRotationsRequest.Type;
 
+export const ListKeysRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Limit: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        isLessThanOrEqualTo(1000).annotate({
+          expected: "a value less than or equal to 1000",
+        }),
+      ),
+    ),
+    Marker: optionalKey(MarkerType),
+    ResourceOwners: optionalKey(
+      Schema_Array(ResourceOwnerType).check(isMinLength(1), isMaxLength(2)),
+    ),
+  }),
+);
+
+export type ListKeysRequest = typeof ListKeysRequest.Type;
+
 export const UpdatePrimaryRegionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
     PrimaryRegion: RegionType,
   }),
@@ -2139,21 +1937,19 @@ export type UpdatePrimaryRegionRequest = typeof UpdatePrimaryRegionRequest.Type;
 
 export const ScheduleKeyDeletionResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      KeyId: Schema.optionalKey(KeyIdType),
-      DeletionDate: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Struct({
+      KeyId: optionalKey(KeyIdType),
+      DeletionDate: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      KeyState: Schema.optionalKey(KeyState),
-      PendingWindowInDays: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      KeyState: optionalKey(KeyState),
+      PendingWindowInDays: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(365).annotate({
+          isLessThanOrEqualTo(365).annotate({
             expected: "a value less than or equal to 365",
           }),
         ),
@@ -2165,69 +1961,53 @@ export type ScheduleKeyDeletionResponse =
   typeof ScheduleKeyDeletionResponse.Type;
 
 export const SignRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
     Message: PlaintextType,
-    MessageType: Schema.optionalKey(MessageType),
-    GrantTokens: Schema.optionalKey(
-      Schema.Array(GrantTokenType).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
+    MessageType: optionalKey(MessageType),
+    GrantTokens: optionalKey(
+      Schema_Array(GrantTokenType).check(isMinLength(0), isMaxLength(10)),
     ),
     SigningAlgorithm: SigningAlgorithmSpec,
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
 export type SignRequest = typeof SignRequest.Type;
 
 export const VerifyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
     Message: PlaintextType,
-    MessageType: Schema.optionalKey(MessageType),
+    MessageType: optionalKey(MessageType),
     Signature: CiphertextType,
     SigningAlgorithm: SigningAlgorithmSpec,
-    GrantTokens: Schema.optionalKey(
-      Schema.Array(GrantTokenType).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
+    GrantTokens: optionalKey(
+      Schema_Array(GrantTokenType).check(isMinLength(0), isMaxLength(10)),
     ),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
 export type VerifyRequest = typeof VerifyRequest.Type;
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
-    TagKeys: Schema.Array(TagKeyType),
+    TagKeys: Schema_Array(TagKeyType),
   }),
 );
 
 export type UntagResourceRequest = typeof UntagResourceRequest.Type;
 
 export const XksProxyConfigurationType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Connectivity: Schema.optionalKey(XksProxyConnectivityType),
-    AccessKeyId: Schema.optionalKey(XksProxyAuthenticationAccessKeyIdType),
-    UriEndpoint: Schema.optionalKey(XksProxyUriEndpointType),
-    UriPath: Schema.optionalKey(XksProxyUriPathType),
-    VpcEndpointServiceName: Schema.optionalKey(
-      XksProxyVpcEndpointServiceNameType,
-    ),
-    VpcEndpointServiceOwner: Schema.optionalKey(AccountIdType),
+  Struct({
+    Connectivity: optionalKey(XksProxyConnectivityType),
+    AccessKeyId: optionalKey(XksProxyAuthenticationAccessKeyIdType),
+    UriEndpoint: optionalKey(XksProxyUriEndpointType),
+    UriPath: optionalKey(XksProxyUriPathType),
+    VpcEndpointServiceName: optionalKey(XksProxyVpcEndpointServiceNameType),
+    VpcEndpointServiceOwner: optionalKey(AccountIdType),
   }).annotate({ identifier: "XksProxyConfigurationType" }),
 );
 
@@ -2235,7 +2015,7 @@ export type XksProxyConfigurationType = typeof XksProxyConfigurationType.Type;
 
 export const XksProxyAuthenticationCredentialType =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       AccessKeyId: XksProxyAuthenticationAccessKeyIdType,
       RawSecretAccessKey: XksProxyAuthenticationRawSecretAccessKeyType,
     }).annotate({ identifier: "XksProxyAuthenticationCredentialType" }),
@@ -2245,17 +2025,17 @@ export type XksProxyAuthenticationCredentialType =
   typeof XksProxyAuthenticationCredentialType.Type;
 
 export const GrantConstraints = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    EncryptionContextSubset: Schema.optionalKey(EncryptionContextType),
-    EncryptionContextEquals: Schema.optionalKey(EncryptionContextType),
-    SourceArn: Schema.optionalKey(GrantConstraintSourceArnType),
+  Struct({
+    EncryptionContextSubset: optionalKey(EncryptionContextType),
+    EncryptionContextEquals: optionalKey(EncryptionContextType),
+    SourceArn: optionalKey(GrantConstraintSourceArnType),
   }).annotate({ identifier: "GrantConstraints" }),
 );
 
 export type GrantConstraints = typeof GrantConstraints.Type;
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     TagKey: TagKeyType,
     TagValue: TagValueType,
   }).annotate({ identifier: "Tag" }),
@@ -2264,19 +2044,15 @@ export const Tag = /* @__PURE__ */ initializeSchema(() =>
 export type Tag = typeof Tag.Type;
 
 export const AliasListEntry = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AliasName: Schema.optionalKey(AliasNameType),
-    AliasArn: Schema.optionalKey(ArnType),
-    TargetKeyId: Schema.optionalKey(KeyIdType),
-    CreationDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    AliasName: optionalKey(AliasNameType),
+    AliasArn: optionalKey(ArnType),
+    TargetKeyId: optionalKey(KeyIdType),
+    CreationDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LastUpdatedDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    LastUpdatedDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "AliasListEntry" }),
 );
@@ -2284,86 +2060,78 @@ export const AliasListEntry = /* @__PURE__ */ initializeSchema(() =>
 export type AliasListEntry = typeof AliasListEntry.Type;
 
 export const KeyListEntry = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyId: Schema.optionalKey(KeyIdType),
-    KeyArn: Schema.optionalKey(ArnType),
+  Struct({
+    KeyId: optionalKey(KeyIdType),
+    KeyArn: optionalKey(ArnType),
   }).annotate({ identifier: "KeyListEntry" }),
 );
 
 export type KeyListEntry = typeof KeyListEntry.Type;
 
 export const MultiRegionKey = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Arn: Schema.optionalKey(ArnType),
-    Region: Schema.optionalKey(RegionType),
+  Struct({
+    Arn: optionalKey(ArnType),
+    Region: optionalKey(RegionType),
   }).annotate({ identifier: "MultiRegionKey" }),
 );
 
 export type MultiRegionKey = typeof MultiRegionKey.Type;
 
 export const RecipientInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyEncryptionAlgorithm: Schema.optionalKey(KeyEncryptionMechanism),
-    AttestationDocument: Schema.optionalKey(AttestationDocumentType),
+  Struct({
+    KeyEncryptionAlgorithm: optionalKey(KeyEncryptionMechanism),
+    AttestationDocument: optionalKey(AttestationDocumentType),
   }).annotate({ identifier: "RecipientInfo" }),
 );
 
 export type RecipientInfo = typeof RecipientInfo.Type;
 
 export const KeyLastUsageData = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Operation: Schema.optionalKey(KeyLastUsageTrackingOperation),
-    Timestamp: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    Operation: optionalKey(KeyLastUsageTrackingOperation),
+    Timestamp: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    CloudTrailEventId: Schema.optionalKey(Schema.String),
-    KmsRequestId: Schema.optionalKey(Schema.String),
+    CloudTrailEventId: optionalKey(Schema_String),
+    KmsRequestId: optionalKey(Schema_String),
   }).annotate({ identifier: "KeyLastUsageData" }),
 );
 
 export type KeyLastUsageData = typeof KeyLastUsageData.Type;
 
 export const RotationsListEntry = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyId: Schema.optionalKey(KeyIdType),
-    KeyMaterialId: Schema.optionalKey(BackingKeyIdType),
-    KeyMaterialDescription: Schema.optionalKey(KeyMaterialDescriptionType),
-    ImportState: Schema.optionalKey(ImportState),
-    KeyMaterialState: Schema.optionalKey(KeyMaterialState),
-    ExpirationModel: Schema.optionalKey(ExpirationModelType),
-    ValidTo: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    KeyId: optionalKey(KeyIdType),
+    KeyMaterialId: optionalKey(BackingKeyIdType),
+    KeyMaterialDescription: optionalKey(KeyMaterialDescriptionType),
+    ImportState: optionalKey(ImportState),
+    KeyMaterialState: optionalKey(KeyMaterialState),
+    ExpirationModel: optionalKey(ExpirationModelType),
+    ValidTo: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    RotationDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    RotationDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    RotationType: Schema.optionalKey(RotationType),
+    RotationType: optionalKey(RotationType),
   }).annotate({ identifier: "RotationsListEntry" }),
 );
 
 export type RotationsListEntry = typeof RotationsListEntry.Type;
 
 export const CustomKeyStoresListEntry = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CustomKeyStoreId: Schema.optionalKey(CustomKeyStoreIdType),
-    CustomKeyStoreName: Schema.optionalKey(CustomKeyStoreNameType),
-    CloudHsmClusterId: Schema.optionalKey(CloudHsmClusterIdType),
-    TrustAnchorCertificate: Schema.optionalKey(TrustAnchorCertificateType),
-    ConnectionState: Schema.optionalKey(ConnectionStateType),
-    ConnectionErrorCode: Schema.optionalKey(ConnectionErrorCodeType),
-    CreationDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    CustomKeyStoreId: optionalKey(CustomKeyStoreIdType),
+    CustomKeyStoreName: optionalKey(CustomKeyStoreNameType),
+    CloudHsmClusterId: optionalKey(CloudHsmClusterIdType),
+    TrustAnchorCertificate: optionalKey(TrustAnchorCertificateType),
+    ConnectionState: optionalKey(ConnectionStateType),
+    ConnectionErrorCode: optionalKey(ConnectionErrorCodeType),
+    CreationDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    CustomKeyStoreType: Schema.optionalKey(CustomKeyStoreType),
-    XksProxyConfiguration: Schema.optionalKey(XksProxyConfigurationType),
+    CustomKeyStoreType: optionalKey(CustomKeyStoreType),
+    XksProxyConfiguration: optionalKey(XksProxyConfigurationType),
   }).annotate({ identifier: "CustomKeyStoresListEntry" }),
 );
 
@@ -2371,22 +2139,22 @@ export type CustomKeyStoresListEntry = typeof CustomKeyStoresListEntry.Type;
 
 export const CreateCustomKeyStoreRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       CustomKeyStoreName: CustomKeyStoreNameType,
-      CloudHsmClusterId: Schema.optionalKey(CloudHsmClusterIdType),
-      TrustAnchorCertificate: Schema.optionalKey(TrustAnchorCertificateType),
-      KeyStorePassword: Schema.optionalKey(KeyStorePasswordType),
-      CustomKeyStoreType: Schema.optionalKey(CustomKeyStoreType),
-      XksProxyUriEndpoint: Schema.optionalKey(XksProxyUriEndpointType),
-      XksProxyUriPath: Schema.optionalKey(XksProxyUriPathType),
-      XksProxyVpcEndpointServiceName: Schema.optionalKey(
+      CloudHsmClusterId: optionalKey(CloudHsmClusterIdType),
+      TrustAnchorCertificate: optionalKey(TrustAnchorCertificateType),
+      KeyStorePassword: optionalKey(KeyStorePasswordType),
+      CustomKeyStoreType: optionalKey(CustomKeyStoreType),
+      XksProxyUriEndpoint: optionalKey(XksProxyUriEndpointType),
+      XksProxyUriPath: optionalKey(XksProxyUriPathType),
+      XksProxyVpcEndpointServiceName: optionalKey(
         XksProxyVpcEndpointServiceNameType,
       ),
-      XksProxyVpcEndpointServiceOwner: Schema.optionalKey(AccountIdType),
-      XksProxyAuthenticationCredential: Schema.optionalKey(
+      XksProxyVpcEndpointServiceOwner: optionalKey(AccountIdType),
+      XksProxyAuthenticationCredential: optionalKey(
         XksProxyAuthenticationCredentialType,
       ),
-      XksProxyConnectivity: Schema.optionalKey(XksProxyConnectivityType),
+      XksProxyConnectivity: optionalKey(XksProxyConnectivityType),
     }),
 );
 
@@ -2395,21 +2163,21 @@ export type CreateCustomKeyStoreRequest =
 
 export const UpdateCustomKeyStoreRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       CustomKeyStoreId: CustomKeyStoreIdType,
-      NewCustomKeyStoreName: Schema.optionalKey(CustomKeyStoreNameType),
-      KeyStorePassword: Schema.optionalKey(KeyStorePasswordType),
-      CloudHsmClusterId: Schema.optionalKey(CloudHsmClusterIdType),
-      XksProxyUriEndpoint: Schema.optionalKey(XksProxyUriEndpointType),
-      XksProxyUriPath: Schema.optionalKey(XksProxyUriPathType),
-      XksProxyVpcEndpointServiceName: Schema.optionalKey(
+      NewCustomKeyStoreName: optionalKey(CustomKeyStoreNameType),
+      KeyStorePassword: optionalKey(KeyStorePasswordType),
+      CloudHsmClusterId: optionalKey(CloudHsmClusterIdType),
+      XksProxyUriEndpoint: optionalKey(XksProxyUriEndpointType),
+      XksProxyUriPath: optionalKey(XksProxyUriPathType),
+      XksProxyVpcEndpointServiceName: optionalKey(
         XksProxyVpcEndpointServiceNameType,
       ),
-      XksProxyVpcEndpointServiceOwner: Schema.optionalKey(AccountIdType),
-      XksProxyAuthenticationCredential: Schema.optionalKey(
+      XksProxyVpcEndpointServiceOwner: optionalKey(AccountIdType),
+      XksProxyAuthenticationCredential: optionalKey(
         XksProxyAuthenticationCredentialType,
       ),
-      XksProxyConnectivity: Schema.optionalKey(XksProxyConnectivityType),
+      XksProxyConnectivity: optionalKey(XksProxyConnectivityType),
     }),
 );
 
@@ -2417,271 +2185,230 @@ export type UpdateCustomKeyStoreRequest =
   typeof UpdateCustomKeyStoreRequest.Type;
 
 export const CreateGrantRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
-    GranteePrincipal: Schema.optionalKey(PrincipalIdType),
-    RetiringPrincipal: Schema.optionalKey(PrincipalIdType),
-    Operations: Schema.Array(GrantOperation),
-    Constraints: Schema.optionalKey(GrantConstraints),
-    GrantTokens: Schema.optionalKey(
-      Schema.Array(GrantTokenType).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
+    GranteePrincipal: optionalKey(PrincipalIdType),
+    RetiringPrincipal: optionalKey(PrincipalIdType),
+    Operations: Schema_Array(GrantOperation),
+    Constraints: optionalKey(GrantConstraints),
+    GrantTokens: optionalKey(
+      Schema_Array(GrantTokenType).check(isMinLength(0), isMaxLength(10)),
     ),
-    Name: Schema.optionalKey(GrantNameType),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    GranteeServicePrincipal: Schema.optionalKey(ServicePrincipalType),
-    RetiringServicePrincipal: Schema.optionalKey(ServicePrincipalType),
+    Name: optionalKey(GrantNameType),
+    DryRun: optionalKey(Schema_Boolean),
+    GranteeServicePrincipal: optionalKey(ServicePrincipalType),
+    RetiringServicePrincipal: optionalKey(ServicePrincipalType),
   }),
 );
 
 export type CreateGrantRequest = typeof CreateGrantRequest.Type;
 
 export const GrantListEntry = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyId: Schema.optionalKey(KeyIdType),
-    GrantId: Schema.optionalKey(GrantIdType),
-    Name: Schema.optionalKey(GrantNameType),
-    CreationDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    KeyId: optionalKey(KeyIdType),
+    GrantId: optionalKey(GrantIdType),
+    Name: optionalKey(GrantNameType),
+    CreationDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    GranteePrincipal: Schema.optionalKey(PrincipalIdType),
-    RetiringPrincipal: Schema.optionalKey(PrincipalIdType),
-    IssuingAccount: Schema.optionalKey(PrincipalIdType),
-    Operations: Schema.optionalKey(Schema.Array(GrantOperation)),
-    Constraints: Schema.optionalKey(GrantConstraints),
-    GranteeServicePrincipal: Schema.optionalKey(ServicePrincipalType),
-    RetiringServicePrincipal: Schema.optionalKey(ServicePrincipalType),
+    GranteePrincipal: optionalKey(PrincipalIdType),
+    RetiringPrincipal: optionalKey(PrincipalIdType),
+    IssuingAccount: optionalKey(PrincipalIdType),
+    Operations: optionalKey(Schema_Array(GrantOperation)),
+    Constraints: optionalKey(GrantConstraints),
+    GranteeServicePrincipal: optionalKey(ServicePrincipalType),
+    RetiringServicePrincipal: optionalKey(ServicePrincipalType),
   }).annotate({ identifier: "GrantListEntry" }),
 );
 
 export type GrantListEntry = typeof GrantListEntry.Type;
 
 export const CreateKeyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Policy: Schema.optionalKey(PolicyType),
-    Description: Schema.optionalKey(DescriptionType),
-    KeyUsage: Schema.optionalKey(KeyUsageType),
-    CustomerMasterKeySpec: Schema.optionalKey(CustomerMasterKeySpec),
-    KeySpec: Schema.optionalKey(KeySpec),
-    Origin: Schema.optionalKey(OriginType),
-    CustomKeyStoreId: Schema.optionalKey(CustomKeyStoreIdType),
-    BypassPolicyLockoutSafetyCheck: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
+  Struct({
+    Policy: optionalKey(PolicyType),
+    Description: optionalKey(DescriptionType),
+    KeyUsage: optionalKey(KeyUsageType),
+    CustomerMasterKeySpec: optionalKey(CustomerMasterKeySpec),
+    KeySpec: optionalKey(KeySpec),
+    Origin: optionalKey(OriginType),
+    CustomKeyStoreId: optionalKey(CustomKeyStoreIdType),
+    BypassPolicyLockoutSafetyCheck: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
-    MultiRegion: Schema.optionalKey(Schema.Boolean),
-    XksKeyId: Schema.optionalKey(XksKeyIdType),
+    Tags: optionalKey(Schema_Array(Tag)),
+    MultiRegion: optionalKey(Schema_Boolean),
+    XksKeyId: optionalKey(XksKeyIdType),
   }),
 );
 
 export type CreateKeyRequest = typeof CreateKeyRequest.Type;
 
 export const ListResourceTagsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
-    NextMarker: Schema.optionalKey(MarkerType),
-    Truncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+  Struct({
+    Tags: optionalKey(Schema_Array(Tag)),
+    NextMarker: optionalKey(MarkerType),
+    Truncated: optionalKey(Schema_Boolean.annotate({ default: false })),
   }),
 );
 
 export type ListResourceTagsResponse = typeof ListResourceTagsResponse.Type;
 
 export const ReplicateKeyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
     ReplicaRegion: RegionType,
-    Policy: Schema.optionalKey(PolicyType),
-    BypassPolicyLockoutSafetyCheck: Schema.optionalKey(
-      Schema.Boolean.annotate({ default: false }),
+    Policy: optionalKey(PolicyType),
+    BypassPolicyLockoutSafetyCheck: optionalKey(
+      Schema_Boolean.annotate({ default: false }),
     ),
-    Description: Schema.optionalKey(DescriptionType),
-    Tags: Schema.optionalKey(Schema.Array(Tag)),
+    Description: optionalKey(DescriptionType),
+    Tags: optionalKey(Schema_Array(Tag)),
   }),
 );
 
 export type ReplicateKeyRequest = typeof ReplicateKeyRequest.Type;
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
-    Tags: Schema.Array(Tag),
+    Tags: Schema_Array(Tag),
   }),
 );
 
 export type TagResourceRequest = typeof TagResourceRequest.Type;
 
 export const ListAliasesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Aliases: Schema.optionalKey(Schema.Array(AliasListEntry)),
-    NextMarker: Schema.optionalKey(MarkerType),
-    Truncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+  Struct({
+    Aliases: optionalKey(Schema_Array(AliasListEntry)),
+    NextMarker: optionalKey(MarkerType),
+    Truncated: optionalKey(Schema_Boolean.annotate({ default: false })),
   }),
 );
 
 export type ListAliasesResponse = typeof ListAliasesResponse.Type;
 
 export const ListKeysResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Keys: Schema.optionalKey(Schema.Array(KeyListEntry)),
-    NextMarker: Schema.optionalKey(MarkerType),
-    Truncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+  Struct({
+    Keys: optionalKey(Schema_Array(KeyListEntry)),
+    NextMarker: optionalKey(MarkerType),
+    Truncated: optionalKey(Schema_Boolean.annotate({ default: false })),
   }),
 );
 
 export type ListKeysResponse = typeof ListKeysResponse.Type;
 
 export const MultiRegionConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    MultiRegionKeyType: Schema.optionalKey(MultiRegionKeyType),
-    PrimaryKey: Schema.optionalKey(MultiRegionKey),
-    ReplicaKeys: Schema.optionalKey(Schema.Array(MultiRegionKey)),
+  Struct({
+    MultiRegionKeyType: optionalKey(MultiRegionKeyType),
+    PrimaryKey: optionalKey(MultiRegionKey),
+    ReplicaKeys: optionalKey(Schema_Array(MultiRegionKey)),
   }).annotate({ identifier: "MultiRegionConfiguration" }),
 );
 
 export type MultiRegionConfiguration = typeof MultiRegionConfiguration.Type;
 
 export const DecryptRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CiphertextBlob: Schema.optionalKey(CiphertextType),
-    EncryptionContext: Schema.optionalKey(EncryptionContextType),
-    GrantTokens: Schema.optionalKey(
-      Schema.Array(GrantTokenType).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
+  Struct({
+    CiphertextBlob: optionalKey(CiphertextType),
+    EncryptionContext: optionalKey(EncryptionContextType),
+    GrantTokens: optionalKey(
+      Schema_Array(GrantTokenType).check(isMinLength(0), isMaxLength(10)),
     ),
-    KeyId: Schema.optionalKey(KeyIdType),
-    EncryptionAlgorithm: Schema.optionalKey(EncryptionAlgorithmSpec),
-    Recipient: Schema.optionalKey(RecipientInfo),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    DryRunModifiers: Schema.optionalKey(Schema.Array(DryRunModifierType)),
+    KeyId: optionalKey(KeyIdType),
+    EncryptionAlgorithm: optionalKey(EncryptionAlgorithmSpec),
+    Recipient: optionalKey(RecipientInfo),
+    DryRun: optionalKey(Schema_Boolean),
+    DryRunModifiers: optionalKey(Schema_Array(DryRunModifierType)),
   }),
 );
 
 export type DecryptRequest = typeof DecryptRequest.Type;
 
 export const DeriveSharedSecretRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
     KeyAgreementAlgorithm: KeyAgreementAlgorithmSpec,
     PublicKey: PublicKeyType,
-    GrantTokens: Schema.optionalKey(
-      Schema.Array(GrantTokenType).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
+    GrantTokens: optionalKey(
+      Schema_Array(GrantTokenType).check(isMinLength(0), isMaxLength(10)),
     ),
-    DryRun: Schema.optionalKey(Schema.Boolean),
-    Recipient: Schema.optionalKey(RecipientInfo),
+    DryRun: optionalKey(Schema_Boolean),
+    Recipient: optionalKey(RecipientInfo),
   }),
 );
 
 export type DeriveSharedSecretRequest = typeof DeriveSharedSecretRequest.Type;
 
 export const GenerateDataKeyRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     KeyId: KeyIdType,
-    EncryptionContext: Schema.optionalKey(EncryptionContextType),
-    NumberOfBytes: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    EncryptionContext: optionalKey(EncryptionContextType),
+    NumberOfBytes: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(1024).annotate({
+        isLessThanOrEqualTo(1024).annotate({
           expected: "a value less than or equal to 1024",
         }),
       ),
     ),
-    KeySpec: Schema.optionalKey(DataKeySpec),
-    GrantTokens: Schema.optionalKey(
-      Schema.Array(GrantTokenType).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
+    KeySpec: optionalKey(DataKeySpec),
+    GrantTokens: optionalKey(
+      Schema_Array(GrantTokenType).check(isMinLength(0), isMaxLength(10)),
     ),
-    Recipient: Schema.optionalKey(RecipientInfo),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    Recipient: optionalKey(RecipientInfo),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
 export type GenerateDataKeyRequest = typeof GenerateDataKeyRequest.Type;
 
 export const GenerateDataKeyPairRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    EncryptionContext: Schema.optionalKey(EncryptionContextType),
+  Struct({
+    EncryptionContext: optionalKey(EncryptionContextType),
     KeyId: KeyIdType,
     KeyPairSpec: DataKeyPairSpec,
-    GrantTokens: Schema.optionalKey(
-      Schema.Array(GrantTokenType).check(
-        Schema.isMinLength(0).annotate({
-          expected: "a value with a length of at least 0",
-        }),
-        Schema.isMaxLength(10).annotate({
-          expected: "a value with a length of at most 10",
-        }),
-      ),
+    GrantTokens: optionalKey(
+      Schema_Array(GrantTokenType).check(isMinLength(0), isMaxLength(10)),
     ),
-    Recipient: Schema.optionalKey(RecipientInfo),
-    DryRun: Schema.optionalKey(Schema.Boolean),
+    Recipient: optionalKey(RecipientInfo),
+    DryRun: optionalKey(Schema_Boolean),
   }),
 );
 
 export type GenerateDataKeyPairRequest = typeof GenerateDataKeyPairRequest.Type;
 
 export const GenerateRandomRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    NumberOfBytes: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    NumberOfBytes: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(1024).annotate({
+        isLessThanOrEqualTo(1024).annotate({
           expected: "a value less than or equal to 1024",
         }),
       ),
     ),
-    CustomKeyStoreId: Schema.optionalKey(CustomKeyStoreIdType),
-    Recipient: Schema.optionalKey(RecipientInfo),
+    CustomKeyStoreId: optionalKey(CustomKeyStoreIdType),
+    Recipient: optionalKey(RecipientInfo),
   }),
 );
 
 export type GenerateRandomRequest = typeof GenerateRandomRequest.Type;
 
 export const GetKeyLastUsageResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyId: Schema.optionalKey(KeyIdType),
-    KeyLastUsage: Schema.optionalKey(KeyLastUsageData),
-    TrackingStartDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    KeyId: optionalKey(KeyIdType),
+    KeyLastUsage: optionalKey(KeyLastUsageData),
+    TrackingStartDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    KeyCreationDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    KeyCreationDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }),
 );
@@ -2689,10 +2416,10 @@ export const GetKeyLastUsageResponse = /* @__PURE__ */ initializeSchema(() =>
 export type GetKeyLastUsageResponse = typeof GetKeyLastUsageResponse.Type;
 
 export const ListKeyRotationsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Rotations: Schema.optionalKey(Schema.Array(RotationsListEntry)),
-    NextMarker: Schema.optionalKey(MarkerType),
-    Truncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+  Struct({
+    Rotations: optionalKey(Schema_Array(RotationsListEntry)),
+    NextMarker: optionalKey(MarkerType),
+    Truncated: optionalKey(Schema_Boolean.annotate({ default: false })),
   }),
 );
 
@@ -2700,14 +2427,10 @@ export type ListKeyRotationsResponse = typeof ListKeyRotationsResponse.Type;
 
 export const DescribeCustomKeyStoresResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      CustomKeyStores: Schema.optionalKey(
-        Schema.Array(CustomKeyStoresListEntry),
-      ),
-      NextMarker: Schema.optionalKey(MarkerType),
-      Truncated: Schema.optionalKey(
-        Schema.Boolean.annotate({ default: false }),
-      ),
+    Struct({
+      CustomKeyStores: optionalKey(Schema_Array(CustomKeyStoresListEntry)),
+      NextMarker: optionalKey(MarkerType),
+      Truncated: optionalKey(Schema_Boolean.annotate({ default: false })),
     }),
 );
 
@@ -2715,80 +2438,72 @@ export type DescribeCustomKeyStoresResponse =
   typeof DescribeCustomKeyStoresResponse.Type;
 
 export const ListGrantsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Grants: Schema.optionalKey(Schema.Array(GrantListEntry)),
-    NextMarker: Schema.optionalKey(MarkerType),
-    Truncated: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
+  Struct({
+    Grants: optionalKey(Schema_Array(GrantListEntry)),
+    NextMarker: optionalKey(MarkerType),
+    Truncated: optionalKey(Schema_Boolean.annotate({ default: false })),
   }),
 );
 
 export type ListGrantsResponse = typeof ListGrantsResponse.Type;
 
 export const KeyMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AWSAccountId: Schema.optionalKey(Schema.String),
+  Struct({
+    AWSAccountId: optionalKey(Schema_String),
     KeyId: KeyIdType,
-    Arn: Schema.optionalKey(ArnType),
-    CreationDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    Arn: optionalKey(ArnType),
+    CreationDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Enabled: Schema.optionalKey(Schema.Boolean.annotate({ default: false })),
-    Description: Schema.optionalKey(DescriptionType),
-    KeyUsage: Schema.optionalKey(KeyUsageType),
-    KeyState: Schema.optionalKey(KeyState),
-    DeletionDate: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    Enabled: optionalKey(Schema_Boolean.annotate({ default: false })),
+    Description: optionalKey(DescriptionType),
+    KeyUsage: optionalKey(KeyUsageType),
+    KeyState: optionalKey(KeyState),
+    DeletionDate: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ValidTo: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    ValidTo: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Origin: Schema.optionalKey(OriginType),
-    CustomKeyStoreId: Schema.optionalKey(CustomKeyStoreIdType),
-    CloudHsmClusterId: Schema.optionalKey(CloudHsmClusterIdType),
-    ExpirationModel: Schema.optionalKey(ExpirationModelType),
-    KeyManager: Schema.optionalKey(KeyManagerType),
-    CustomerMasterKeySpec: Schema.optionalKey(CustomerMasterKeySpec),
-    KeySpec: Schema.optionalKey(KeySpec),
-    EncryptionAlgorithms: Schema.optionalKey(
-      Schema.Array(EncryptionAlgorithmSpec),
+    Origin: optionalKey(OriginType),
+    CustomKeyStoreId: optionalKey(CustomKeyStoreIdType),
+    CloudHsmClusterId: optionalKey(CloudHsmClusterIdType),
+    ExpirationModel: optionalKey(ExpirationModelType),
+    KeyManager: optionalKey(KeyManagerType),
+    CustomerMasterKeySpec: optionalKey(CustomerMasterKeySpec),
+    KeySpec: optionalKey(KeySpec),
+    EncryptionAlgorithms: optionalKey(Schema_Array(EncryptionAlgorithmSpec)),
+    SigningAlgorithms: optionalKey(Schema_Array(SigningAlgorithmSpec)),
+    KeyAgreementAlgorithms: optionalKey(
+      Schema_Array(KeyAgreementAlgorithmSpec),
     ),
-    SigningAlgorithms: Schema.optionalKey(Schema.Array(SigningAlgorithmSpec)),
-    KeyAgreementAlgorithms: Schema.optionalKey(
-      Schema.Array(KeyAgreementAlgorithmSpec),
+    EncapsulationAlgorithms: optionalKey(
+      Schema_Array(EncapsulationAlgorithmSpec),
     ),
-    EncapsulationAlgorithms: Schema.optionalKey(
-      Schema.Array(EncapsulationAlgorithmSpec),
-    ),
-    MultiRegion: Schema.optionalKey(Schema.Boolean),
-    MultiRegionConfiguration: Schema.optionalKey(MultiRegionConfiguration),
-    PendingDeletionWindowInDays: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    MultiRegion: optionalKey(Schema_Boolean),
+    MultiRegionConfiguration: optionalKey(MultiRegionConfiguration),
+    PendingDeletionWindowInDays: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(365).annotate({
+        isLessThanOrEqualTo(365).annotate({
           expected: "a value less than or equal to 365",
         }),
       ),
     ),
-    MacAlgorithms: Schema.optionalKey(Schema.Array(MacAlgorithmSpec)),
-    XksKeyConfiguration: Schema.optionalKey(XksKeyConfigurationType),
-    CurrentKeyMaterialId: Schema.optionalKey(BackingKeyIdType),
+    MacAlgorithms: optionalKey(Schema_Array(MacAlgorithmSpec)),
+    XksKeyConfiguration: optionalKey(XksKeyConfigurationType),
+    CurrentKeyMaterialId: optionalKey(BackingKeyIdType),
   }).annotate({ identifier: "KeyMetadata" }),
 );
 
 export type KeyMetadata = typeof KeyMetadata.Type;
 
 export const CreateKeyResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KeyMetadata: Schema.optionalKey(KeyMetadata),
+  Struct({
+    KeyMetadata: optionalKey(KeyMetadata),
   }),
 );
 
@@ -2799,10 +2514,10 @@ export const DescribeKeyResponse = CreateKeyResponse;
 export type DescribeKeyResponse = typeof DescribeKeyResponse.Type;
 
 export const ReplicateKeyResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ReplicaKeyMetadata: Schema.optionalKey(KeyMetadata),
-    ReplicaPolicy: Schema.optionalKey(PolicyType),
-    ReplicaTags: Schema.optionalKey(Schema.Array(Tag)),
+  Struct({
+    ReplicaKeyMetadata: optionalKey(KeyMetadata),
+    ReplicaPolicy: optionalKey(PolicyType),
+    ReplicaTags: optionalKey(Schema_Array(Tag)),
   }),
 );
 

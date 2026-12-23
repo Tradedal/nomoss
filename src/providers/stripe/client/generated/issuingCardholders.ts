@@ -29,7 +29,9 @@ export const GetIssuingCardholdersInput = /* @__PURE__ */ initializeSchema(() =>
         Schema.Number.check(Schema.isInt()),
       ]),
     ),
-    email: Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(800))),
+    email: Schema.optionalKey(
+      Schema.String.check(Schema.isMinLength(1), Schema.isMaxCodePoints(800)),
+    ),
     ending_before: Schema.optionalKey(
       Schema.String.check(Schema.isMaxCodePoints(5000)),
     ),
@@ -111,7 +113,7 @@ export const PostIssuingCardholdersInput = /* @__PURE__ */ initializeSchema(
       email: Schema.optionalKey(
         Schema.String.annotate({
           description: "The cardholder's email address.",
-        }).check(Schema.isMaxCodePoints(800)),
+        }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(800)),
       ),
       expand: Schema.optionalKey(
         Schema.Array(
@@ -133,9 +135,14 @@ export const PostIssuingCardholdersInput = /* @__PURE__ */ initializeSchema(
                         date: Schema.optionalKey(
                           Schema.Number.annotate({ format: "unix-time" }).check(
                             Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
                           ),
                         ),
-                        ip: Schema.optionalKey(Schema.String),
+                        ip: Schema.optionalKey(
+                          Schema.String.check(Schema.isMinCodePoints(2)),
+                        ),
                         user_agent: Schema.optionalKey(
                           Schema.Union([
                             Schema.String.check(Schema.isMaxCodePoints(5000)),
@@ -163,9 +170,30 @@ export const PostIssuingCardholdersInput = /* @__PURE__ */ initializeSchema(
             dob: Schema.optionalKey(
               Schema.StructWithRest(
                 Schema.Struct({
-                  day: Schema.Number.check(Schema.isInt()),
-                  month: Schema.Number.check(Schema.isInt()),
-                  year: Schema.Number.check(Schema.isInt()),
+                  day: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                    Schema.isLessThanOrEqualTo(31).annotate({
+                      expected: "a value less than or equal to 31",
+                    }),
+                  ),
+                  month: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                    Schema.isLessThanOrEqualTo(12).annotate({
+                      expected: "a value less than or equal to 12",
+                    }),
+                  ),
+                  year: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1900).annotate({
+                      expected: "a value greater than or equal to 1900",
+                    }),
+                  ),
                 }),
                 [
                   Schema.Record(
@@ -221,7 +249,10 @@ export const PostIssuingCardholdersInput = /* @__PURE__ */ initializeSchema(
         }),
       ),
       metadata: Schema.optionalKey(
-        Schema.Record(Schema.String, Schema.String).annotate({
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ).annotate({
           description:
             "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
         }),
@@ -969,7 +1000,12 @@ export const PostIssuingCardholdersInput = /* @__PURE__ */ initializeSchema(
               Schema.Array(
                 Schema.StructWithRest(
                   Schema.Struct({
-                    amount: Schema.Number.check(Schema.isInt()),
+                    amount: Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
                     categories: Schema.optionalKey(
                       Schema.Array(
                         Schema.Union([
@@ -1505,9 +1541,14 @@ export const PostIssuingCardholdersCardholderInput =
                         date: Schema.optionalKey(
                           Schema.Number.annotate({ format: "unix-time" }).check(
                             Schema.isInt(),
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
                           ),
                         ),
-                        ip: Schema.optionalKey(Schema.String),
+                        ip: Schema.optionalKey(
+                          Schema.String.check(Schema.isMinCodePoints(2)),
+                        ),
                         user_agent: Schema.optionalKey(
                           Schema.Union([
                             Schema.String.check(Schema.isMaxCodePoints(5000)),
@@ -1535,9 +1576,30 @@ export const PostIssuingCardholdersCardholderInput =
             dob: Schema.optionalKey(
               Schema.StructWithRest(
                 Schema.Struct({
-                  day: Schema.Number.check(Schema.isInt()),
-                  month: Schema.Number.check(Schema.isInt()),
-                  year: Schema.Number.check(Schema.isInt()),
+                  day: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                    Schema.isLessThanOrEqualTo(31).annotate({
+                      expected: "a value less than or equal to 31",
+                    }),
+                  ),
+                  month: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                    Schema.isLessThanOrEqualTo(12).annotate({
+                      expected: "a value less than or equal to 12",
+                    }),
+                  ),
+                  year: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1900).annotate({
+                      expected: "a value greater than or equal to 1900",
+                    }),
+                  ),
                 }),
                 [
                   Schema.Record(
@@ -1593,7 +1655,10 @@ export const PostIssuingCardholdersCardholderInput =
         }),
       ),
       metadata: Schema.optionalKey(
-        Schema.Record(Schema.String, Schema.String).annotate({
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ).annotate({
           description:
             "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
         }),
@@ -2337,7 +2402,12 @@ export const PostIssuingCardholdersCardholderInput =
               Schema.Array(
                 Schema.StructWithRest(
                   Schema.Struct({
-                    amount: Schema.Number.check(Schema.isInt()),
+                    amount: Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
                     categories: Schema.optionalKey(
                       Schema.Array(
                         Schema.Union([

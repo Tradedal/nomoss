@@ -2,8 +2,8 @@
   "serviceName": "PartnerCentralSelling",
   "smithy": {
     "specification": "refs/aws-api-models/models/partnercentral-selling/service/2022-07-26/partnercentral-selling-2022-07-26.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "5ad0cf41844f93c2f102c952eae18cfd6a9594a4afe8ac9473ee08972f891451",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "e55cd00d2186ad36ed080a10f36637a5860f690c93320f08399ca0540eb77da8",
     "serviceId": "com.amazonaws.partnercentralselling#AWSPartnerCentralSelling",
     "corrections": [
       {
@@ -778,6 +778,184 @@
           "com.amazonaws.partnercentralselling#UpdateOpportunityRequest",
           "members",
           "PartnerOpportunityIdentifier",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).{0,64}$",
+        "value": "^[\\s\\S]{0,64}$"
+      },
+      {
+        "id": "customeraccountdata-companyname-unicode-pattern",
+        "reason": "Include line breaks in the character count specified by the dotAll expression.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.partnercentralselling#CustomerAccountData",
+          "members",
+          "CompanyName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).{0,120}$",
+        "value": "^[\\s\\S]{0,120}$"
+      },
+      {
+        "id": "customeraccountdata-websiteurl-unicode-pattern",
+        "reason": "Include line breaks in the character count specified by the dotAll expression.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.partnercentralselling#CustomerAccountData",
+          "members",
+          "WebsiteUrl",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).{4,255}$",
+        "value": "^[\\s\\S]{4,255}$"
+      },
+      {
+        "id": "customeraccountdata-otherindustry-unicode-pattern",
+        "reason": "Include line breaks in the character count specified by the dotAll expression.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.partnercentralselling#CustomerAccountData",
+          "members",
+          "OtherIndustry",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).{0,255}$",
+        "value": "^[\\s\\S]{0,255}$"
+      },
+      {
+        "id": "customeraccountdata-parentcompanyname-unicode-pattern",
+        "reason": "Include line breaks in the character count specified by the dotAll expression.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.partnercentralselling#CustomerAccountData",
+          "members",
+          "ParentCompanyName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).{0,120}$",
+        "value": "^[\\s\\S]{0,120}$"
+      },
+      {
+        "id": "customeraccountdetailssummary-companyname-unicode-pattern",
+        "reason": "Include line breaks in the character count specified by the dotAll expression.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.partnercentralselling#CustomerAccountDetailsSummary",
+          "members",
+          "CompanyName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).{0,120}$",
+        "value": "^[\\s\\S]{0,120}$"
+      },
+      {
+        "id": "opportunitysearchaccount-companyname-unicode-pattern",
+        "reason": "Include line breaks in the character count specified by the dotAll expression.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.partnercentralselling#OpportunitySearchAccount",
+          "members",
+          "CompanyName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).{0,120}$",
+        "value": "^[\\s\\S]{0,120}$"
+      },
+      {
+        "id": "opportunitysearchlifecycle-nextsteps-unicode-pattern",
+        "reason": "Include line breaks in the character count specified by the dotAll expression.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.partnercentralselling#OpportunitySearchLifeCycle",
+          "members",
+          "NextSteps",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).{0,255}$",
+        "value": "^[\\s\\S]{0,255}$"
+      },
+      {
+        "id": "opportunitysearchproject-title-unicode-pattern",
+        "reason": "Include line breaks in the character count specified by the dotAll expression.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.partnercentralselling#OpportunitySearchProject",
+          "members",
+          "Title",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).{0,255}$",
+        "value": "^[\\s\\S]{0,255}$"
+      },
+      {
+        "id": "opportunitysearchsummary-partneropportunityidentifier-unicode-pattern",
+        "reason": "Include line breaks in the character count specified by the dotAll expression.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.partnercentralselling#OpportunitySearchSummary",
+          "members",
+          "PartnerOpportunityIdentifier",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).{0,64}$",
+        "value": "^[\\s\\S]{0,64}$"
+      },
+      {
+        "id": "opportunitysearchteammember-firstname-unicode-pattern",
+        "reason": "Include line breaks in the character count specified by the dotAll expression.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.partnercentralselling#OpportunitySearchTeamMember",
+          "members",
+          "FirstName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).{0,80}$",
+        "value": "^[\\s\\S]{0,80}$"
+      },
+      {
+        "id": "opportunitysearchteammember-lastname-unicode-pattern",
+        "reason": "Include line breaks in the character count specified by the dotAll expression.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.partnercentralselling#OpportunitySearchTeamMember",
+          "members",
+          "LastName",
+          "traits",
+          "smithy.api#pattern"
+        ],
+        "expected": "^(?s).{0,80}$",
+        "value": "^[\\s\\S]{0,80}$"
+      },
+      {
+        "id": "partneraccountidentifier-unicode-pattern",
+        "reason": "Include line breaks in the character count specified by the dotAll expression.",
+        "op": "replace",
+        "path": [
+          "shapes",
+          "com.amazonaws.partnercentralselling#PartnerAccountIdentifier",
           "traits",
           "smithy.api#pattern"
         ],

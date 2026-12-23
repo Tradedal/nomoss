@@ -126,7 +126,14 @@ export const StripeChargePropsSchemaInputResourceInputAlternatives =
         exp_month: Schema.Int,
         exp_year: Schema.Int,
         metadata: Schema.optionalKey(
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(
+              Schema.isMaxCodePoints(500).annotate({
+                expected: "a string with at most 500 code points",
+              }),
+            ),
+          ),
         ),
         name: Schema.optionalKey(
           Schema.String.check(
@@ -215,7 +222,14 @@ export const StripeChargePropsSchemaInputResourceInputItems = Schema.Array(
 });
 export const StripeChargePropsSchemaInputResourceInputAlternatives_2 =
   Schema.Union([
-    Schema.Record(Schema.String, Schema.String),
+    Schema.Record(
+      Schema.String,
+      Schema.String.check(
+        Schema.isMaxCodePoints(500).annotate({
+          expected: "a string with at most 500 code points",
+        }),
+      ),
+    ),
     Schema.Literal(""),
   ]).annotate({
     description:

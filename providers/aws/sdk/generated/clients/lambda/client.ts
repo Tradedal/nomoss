@@ -10,13 +10,268 @@ import {
   awsJsonPayloadText,
 } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as FxFunction from "effect/Function";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as FxSchema from "effect/Schema";
-import * as FxSchemaGetter from "effect/SchemaGetter";
-import * as FxStruct from "effect/Struct";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { flow } from "effect/Function";
+import {
+  asText,
+  Empty,
+  encodeToWithHeaders,
+  StreamUint8Array,
+  WithHeaders,
+} from "effect/http-api/HttpApiSchema";
+import {
+  encodeKeys,
+  encodeTo,
+  Uint8Array as FxSchema_Uint8Array,
+  Literal,
+  Struct,
+  toCodecStringTree,
+  toTaggedUnion,
+  Union,
+} from "effect/Schema";
+import { forbidden, transform } from "effect/SchemaGetter";
+import { assign, pick, renameKeys } from "effect/Struct";
+import {
+  AddLayerVersionPermissionRequest,
+  AddLayerVersionPermissionResponseContent,
+  AddPermissionRequest,
+  AddPermissionResponseContent,
+  AliasLimitExceededException,
+  CallbackTimeoutException,
+  CancelDurableExecutionJobRequest,
+  CancelDurableExecutionJobResponseContent,
+  CapacityProviderLimitExceededException,
+  CheckpointDurableExecutionRequest,
+  CheckpointDurableExecutionResponseContent,
+  CodeArtifactUserDeletedException,
+  CodeArtifactUserFailedException,
+  CodeArtifactUserPendingException,
+  CodeSigningConfigNotFoundException,
+  CodeStorageExceededException,
+  CodeVerificationFailedException,
+  CreateAliasRequest,
+  CreateAliasResponseContent,
+  CreateCapacityProviderRequest,
+  CreateCapacityProviderResponseContent,
+  CreateCodeSigningConfigRequest,
+  CreateCodeSigningConfigResponseContent,
+  CreateEventSourceMappingRequest,
+  CreateEventSourceMappingResponseContent,
+  CreateFunctionRequest,
+  CreateFunctionResponseContent,
+  CreateFunctionUrlConfigRequest,
+  CreateFunctionUrlConfigResponseContent,
+  CreateLayerRequest,
+  CreateLayerResponseContent,
+  DeleteAliasRequest,
+  DeleteCapacityProviderRequest,
+  DeleteCapacityProviderResponseContent,
+  DeleteCodeSigningConfigRequest,
+  DeleteDurableExecutionRequest,
+  DeleteDurableExecutionResponseContent,
+  DeleteEventSourceMappingRequest,
+  DeleteEventSourceMappingResponseContent,
+  DeleteFunctionCodeSigningConfigRequest,
+  DeleteFunctionConcurrencyRequest,
+  DeleteFunctionEventInvokeConfigRequest,
+  DeleteFunctionRequest,
+  DeleteFunctionResponse,
+  DeleteFunctionUrlConfigRequest,
+  DeleteLayerRequest,
+  DeleteLayerResponseContent,
+  DeleteLayerVersionRequest,
+  DeleteProvisionedConcurrencyConfigRequest,
+  DeleteResourcePolicyRequest,
+  DurableExecutionAlreadyStartedException,
+  EC2AccessDeniedException,
+  EC2ThrottledException,
+  EC2UnexpectedException,
+  EFSIOException,
+  EFSMountConnectivityException,
+  EFSMountFailureException,
+  EFSMountTimeoutException,
+  ENILimitReachedException,
+  ENINotReadyException,
+  FunctionVersionsPerCapacityProviderLimitExceededException,
+  GetAccountSettingsRequest,
+  GetAccountSettingsResponseContent,
+  GetAliasRequest,
+  GetAliasResponseContent,
+  GetCapacityProviderRequest,
+  GetCapacityProviderResponseContent,
+  GetCodeSigningConfigRequest,
+  GetCodeSigningConfigResponseContent,
+  GetDurableExecutionHistoryRequest,
+  GetDurableExecutionHistoryResponseContent,
+  GetDurableExecutionJobRequest,
+  GetDurableExecutionJobResponseContent,
+  GetDurableExecutionRequest,
+  GetDurableExecutionResponseContent,
+  GetDurableExecutionStateRequest,
+  GetDurableExecutionStateResponseContent,
+  GetEventSourceMappingRequest,
+  GetEventSourceMappingResponseContent,
+  GetFunctionCodeSigningConfigRequest,
+  GetFunctionCodeSigningConfigResponseContent,
+  GetFunctionConcurrencyRequest,
+  GetFunctionConcurrencyResponseContent,
+  GetFunctionConfigurationRequest,
+  GetFunctionConfigurationResponseContent,
+  GetFunctionEventInvokeConfigRequest,
+  GetFunctionEventInvokeConfigResponseContent,
+  GetFunctionRecursionConfigRequest,
+  GetFunctionRecursionConfigResponseContent,
+  GetFunctionRequest,
+  GetFunctionResponseContent,
+  GetFunctionScalingConfigRequest,
+  GetFunctionScalingConfigResponseContent,
+  GetFunctionUrlConfigRequest,
+  GetFunctionUrlConfigResponseContent,
+  GetLayerRequest,
+  GetLayerResponseContent,
+  GetLayerVersionByArnRequest,
+  GetLayerVersionByArnResponseContent,
+  GetLayerVersionPolicyRequest,
+  GetLayerVersionPolicyResponseContent,
+  GetLayerVersionRequest,
+  GetLayerVersionResponseContent,
+  GetPolicyRequest,
+  GetPolicyResponseContent,
+  GetProvisionedConcurrencyConfigRequest,
+  GetProvisionedConcurrencyConfigResponseContent,
+  GetResourcePolicyRequest,
+  GetResourcePolicyResponseContent,
+  GetRuntimeManagementConfigRequest,
+  GetRuntimeManagementConfigResponseContent,
+  InvalidCodeSignatureException,
+  InvalidParameterValueException,
+  InvalidRequestContentException,
+  InvalidRuntimeException,
+  InvalidSecurityGroupIDException,
+  InvalidSubnetIDException,
+  InvalidZipFileException,
+  InvocationRequest,
+  InvocationResponse,
+  InvokeAsyncRequest,
+  InvokeAsyncResponse,
+  InvokeWithResponseStreamCompleteEvent,
+  InvokeWithResponseStreamRequest,
+  InvokeWithResponseStreamResponse,
+  KMSAccessDeniedException,
+  KMSDisabledException,
+  KMSInvalidStateException,
+  KMSNotFoundException,
+  ListAliasesRequest,
+  ListAliasesResponseContent,
+  ListCapacityProvidersRequest,
+  ListCapacityProvidersResponseContent,
+  ListCodeSigningConfigsRequest,
+  ListCodeSigningConfigsResponseContent,
+  ListDurableExecutionJobsRequest,
+  ListDurableExecutionJobsResponseContent,
+  ListDurableExecutionsByFunctionRequest,
+  ListDurableExecutionsByFunctionResponseContent,
+  ListEventSourceMappingsRequest,
+  ListEventSourceMappingsResponseContent,
+  ListFunctionEventInvokeConfigsRequest,
+  ListFunctionEventInvokeConfigsResponseContent,
+  ListFunctionsByCodeSigningConfigRequest,
+  ListFunctionsByCodeSigningConfigResponseContent,
+  ListFunctionsRequest,
+  ListFunctionsResponseContent,
+  ListFunctionUrlConfigsRequest,
+  ListFunctionUrlConfigsResponseContent,
+  ListFunctionVersionsByCapacityProviderRequest,
+  ListFunctionVersionsByCapacityProviderResponseContent,
+  ListLayersRequest,
+  ListLayersResponseContent,
+  ListLayerVersionsRequest,
+  ListLayerVersionsResponseContent,
+  ListProvisionedConcurrencyConfigsRequest,
+  ListProvisionedConcurrencyConfigsResponseContent,
+  ListTagsRequest,
+  ListTagsResponseContent,
+  ListVersionsByFunctionRequest,
+  ListVersionsByFunctionResponseContent,
+  ModeNotSupportedException,
+  NoPublishedVersionException,
+  PauseDurableExecutionRequest,
+  PolicyLengthExceededException,
+  PreconditionFailedException,
+  ProvisionedConcurrencyConfigNotFoundException,
+  PublicPolicyException,
+  PublishLayerVersionRequest,
+  PublishLayerVersionResponseContent,
+  PublishVersionRequest,
+  PublishVersionResponseContent,
+  PutFunctionCodeSigningConfigRequest,
+  PutFunctionCodeSigningConfigResponseContent,
+  PutFunctionConcurrencyRequest,
+  PutFunctionConcurrencyResponseContent,
+  PutFunctionEventInvokeConfigRequest,
+  PutFunctionEventInvokeConfigResponseContent,
+  PutFunctionRecursionConfigRequest,
+  PutFunctionRecursionConfigResponseContent,
+  PutFunctionScalingConfigRequest,
+  PutFunctionScalingConfigResponseContent,
+  PutProvisionedConcurrencyConfigRequest,
+  PutProvisionedConcurrencyConfigResponseContent,
+  PutResourcePolicyRequest,
+  PutResourcePolicyResponseContent,
+  PutRuntimeManagementConfigRequest,
+  PutRuntimeManagementConfigResponseContent,
+  RecursiveInvocationException,
+  RemoveLayerVersionPermissionRequest,
+  RemovePermissionRequest,
+  RequestTooLargeException,
+  ResourceConflictException,
+  ResourceInUseException,
+  ResourceNotFoundException,
+  ResourceNotReadyException,
+  ResumeDurableExecutionRequest,
+  RuntimeAliasDeletedException,
+  RuntimeVersionDeletedException,
+  S3FilesMountConnectivityException,
+  S3FilesMountFailureException,
+  S3FilesMountTimeoutException,
+  SendDurableExecutionCallbackFailureRequest,
+  SendDurableExecutionCallbackHeartbeatRequest,
+  SendDurableExecutionCallbackSuccessRequest,
+  SerializedRequestEntityTooLargeException,
+  ServiceException,
+  ServiceQuotaExceededException,
+  SnapStartException,
+  SnapStartNotReadyException,
+  SnapStartRegenerationFailureException,
+  SnapStartTimeoutException,
+  StopDurableExecutionRequest,
+  StopDurableExecutionResponseContent,
+  StopDurableExecutionsByFunctionRequest,
+  StopDurableExecutionsByFunctionResponseContent,
+  SubnetIPAddressLimitReachedException,
+  TagResourceRequest,
+  TooManyRequestsException,
+  UnsupportedMediaTypeException,
+  UntagResourceRequest,
+  UpdateAliasRequest,
+  UpdateAliasResponseContent,
+  UpdateCapacityProviderRequest,
+  UpdateCapacityProviderResponseContent,
+  UpdateCodeSigningConfigRequest,
+  UpdateCodeSigningConfigResponseContent,
+  UpdateEventSourceMappingRequest,
+  UpdateEventSourceMappingResponseContent,
+  UpdateFunctionCodeRequest,
+  UpdateFunctionCodeResponseContent,
+  UpdateFunctionConfigurationRequest,
+  UpdateFunctionConfigurationResponseContent,
+  UpdateFunctionEventInvokeConfigRequest,
+  UpdateFunctionEventInvokeConfigResponseContent,
+  UpdateFunctionUrlConfigRequest,
+  UpdateFunctionUrlConfigResponseContent,
+  UpdateLayerRequest,
+  UpdateLayerResponseContent,
+} from "./schemas.js";
 
 export const lambdaService: AwsServiceDefinition = {
   service: "com.amazonaws.lambda#AWSGirApiService",
@@ -148,337 +403,349 @@ export const lambdaService: AwsServiceDefinition = {
 const lambdaErrorInvalidParameterValueException = {
   name: "InvalidParameterValueException",
   retryable: null,
-  schema: Schemas.InvalidParameterValueException,
+  schema: InvalidParameterValueException,
 };
 
 const lambdaErrorPolicyLengthExceededException = {
   name: "PolicyLengthExceededException",
   retryable: null,
-  schema: Schemas.PolicyLengthExceededException,
+  schema: PolicyLengthExceededException,
 };
 
 const lambdaErrorPreconditionFailedException = {
   name: "PreconditionFailedException",
   retryable: null,
-  schema: Schemas.PreconditionFailedException,
+  schema: PreconditionFailedException,
 };
 
 const lambdaErrorResourceConflictException = {
   name: "ResourceConflictException",
   retryable: null,
-  schema: Schemas.ResourceConflictException,
+  schema: ResourceConflictException,
 };
 
 const lambdaErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas.ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const lambdaErrorServiceException = {
   name: "ServiceException",
   retryable: null,
-  schema: Schemas.ServiceException,
+  schema: ServiceException,
 };
 
 const lambdaErrorTooManyRequestsException = {
   name: "TooManyRequestsException",
   retryable: null,
-  schema: Schemas.TooManyRequestsException,
+  schema: TooManyRequestsException,
 };
 
 const lambdaErrorPublicPolicyException = {
   name: "PublicPolicyException",
   retryable: null,
-  schema: Schemas.PublicPolicyException,
+  schema: PublicPolicyException,
 };
 
 const lambdaErrorKMSAccessDeniedException = {
   name: "KMSAccessDeniedException",
   retryable: null,
-  schema: Schemas.KMSAccessDeniedException,
+  schema: KMSAccessDeniedException,
 };
 
 const lambdaErrorKMSDisabledException = {
   name: "KMSDisabledException",
   retryable: null,
-  schema: Schemas.KMSDisabledException,
+  schema: KMSDisabledException,
 };
 
 const lambdaErrorKMSInvalidStateException = {
   name: "KMSInvalidStateException",
   retryable: null,
-  schema: Schemas.KMSInvalidStateException,
+  schema: KMSInvalidStateException,
 };
 
 const lambdaErrorKMSNotFoundException = {
   name: "KMSNotFoundException",
   retryable: null,
-  schema: Schemas.KMSNotFoundException,
+  schema: KMSNotFoundException,
 };
 
 const lambdaErrorAliasLimitExceededException = {
   name: "AliasLimitExceededException",
   retryable: null,
-  schema: Schemas.AliasLimitExceededException,
+  schema: AliasLimitExceededException,
 };
 
 const lambdaErrorCapacityProviderLimitExceededException = {
   name: "CapacityProviderLimitExceededException",
   retryable: null,
-  schema: Schemas.CapacityProviderLimitExceededException,
+  schema: CapacityProviderLimitExceededException,
 };
 
 const lambdaErrorCodeSigningConfigNotFoundException = {
   name: "CodeSigningConfigNotFoundException",
   retryable: null,
-  schema: Schemas.CodeSigningConfigNotFoundException,
+  schema: CodeSigningConfigNotFoundException,
 };
 
 const lambdaErrorCodeStorageExceededException = {
   name: "CodeStorageExceededException",
   retryable: null,
-  schema: Schemas.CodeStorageExceededException,
+  schema: CodeStorageExceededException,
 };
 
 const lambdaErrorCodeVerificationFailedException = {
   name: "CodeVerificationFailedException",
   retryable: null,
-  schema: Schemas.CodeVerificationFailedException,
+  schema: CodeVerificationFailedException,
 };
 
 const lambdaErrorFunctionVersionsPerCapacityProviderLimitExceededException = {
   name: "FunctionVersionsPerCapacityProviderLimitExceededException",
   retryable: null,
-  schema: Schemas.FunctionVersionsPerCapacityProviderLimitExceededException,
+  schema: FunctionVersionsPerCapacityProviderLimitExceededException,
 };
 
 const lambdaErrorInvalidCodeSignatureException = {
   name: "InvalidCodeSignatureException",
   retryable: null,
-  schema: Schemas.InvalidCodeSignatureException,
+  schema: InvalidCodeSignatureException,
 };
 
 const lambdaErrorResourceInUseException = {
   name: "ResourceInUseException",
   retryable: null,
-  schema: Schemas.ResourceInUseException,
+  schema: ResourceInUseException,
 };
 
 const lambdaErrorProvisionedConcurrencyConfigNotFoundException = {
   name: "ProvisionedConcurrencyConfigNotFoundException",
   retryable: null,
-  schema: Schemas.ProvisionedConcurrencyConfigNotFoundException,
+  schema: ProvisionedConcurrencyConfigNotFoundException,
 };
 
 const lambdaErrorCodeArtifactUserDeletedException = {
   name: "CodeArtifactUserDeletedException",
   retryable: null,
-  schema: Schemas.CodeArtifactUserDeletedException,
+  schema: CodeArtifactUserDeletedException,
 };
 
 const lambdaErrorCodeArtifactUserFailedException = {
   name: "CodeArtifactUserFailedException",
   retryable: null,
-  schema: Schemas.CodeArtifactUserFailedException,
+  schema: CodeArtifactUserFailedException,
 };
 
 const lambdaErrorCodeArtifactUserPendingException = {
   name: "CodeArtifactUserPendingException",
   retryable: null,
-  schema: Schemas.CodeArtifactUserPendingException,
+  schema: CodeArtifactUserPendingException,
 };
 
 const lambdaErrorDurableExecutionAlreadyStartedException = {
   name: "DurableExecutionAlreadyStartedException",
   retryable: null,
-  schema: Schemas.DurableExecutionAlreadyStartedException,
+  schema: DurableExecutionAlreadyStartedException,
 };
 
 const lambdaErrorEC2AccessDeniedException = {
   name: "EC2AccessDeniedException",
   retryable: null,
-  schema: Schemas.EC2AccessDeniedException,
+  schema: EC2AccessDeniedException,
 };
 
 const lambdaErrorEC2ThrottledException = {
   name: "EC2ThrottledException",
   retryable: null,
-  schema: Schemas.EC2ThrottledException,
+  schema: EC2ThrottledException,
 };
 
 const lambdaErrorEC2UnexpectedException = {
   name: "EC2UnexpectedException",
   retryable: null,
-  schema: Schemas.EC2UnexpectedException,
+  schema: EC2UnexpectedException,
 };
 
 const lambdaErrorEFSIOException = {
   name: "EFSIOException",
   retryable: null,
-  schema: Schemas.EFSIOException,
+  schema: EFSIOException,
 };
 
 const lambdaErrorEFSMountConnectivityException = {
   name: "EFSMountConnectivityException",
   retryable: null,
-  schema: Schemas.EFSMountConnectivityException,
+  schema: EFSMountConnectivityException,
 };
 
 const lambdaErrorEFSMountFailureException = {
   name: "EFSMountFailureException",
   retryable: null,
-  schema: Schemas.EFSMountFailureException,
+  schema: EFSMountFailureException,
 };
 
 const lambdaErrorEFSMountTimeoutException = {
   name: "EFSMountTimeoutException",
   retryable: null,
-  schema: Schemas.EFSMountTimeoutException,
+  schema: EFSMountTimeoutException,
 };
 
 const lambdaErrorENILimitReachedException = {
   name: "ENILimitReachedException",
   retryable: null,
-  schema: Schemas.ENILimitReachedException,
+  schema: ENILimitReachedException,
 };
 
 const lambdaErrorENINotReadyException = {
   name: "ENINotReadyException",
   retryable: null,
-  schema: Schemas.ENINotReadyException,
+  schema: ENINotReadyException,
 };
 
 const lambdaErrorInvalidRequestContentException = {
   name: "InvalidRequestContentException",
   retryable: null,
-  schema: Schemas.InvalidRequestContentException,
+  schema: InvalidRequestContentException,
 };
 
 const lambdaErrorInvalidRuntimeException = {
   name: "InvalidRuntimeException",
   retryable: null,
-  schema: Schemas.InvalidRuntimeException,
+  schema: InvalidRuntimeException,
 };
 
 const lambdaErrorInvalidSecurityGroupIDException = {
   name: "InvalidSecurityGroupIDException",
   retryable: null,
-  schema: Schemas.InvalidSecurityGroupIDException,
+  schema: InvalidSecurityGroupIDException,
 };
 
 const lambdaErrorInvalidSubnetIDException = {
   name: "InvalidSubnetIDException",
   retryable: null,
-  schema: Schemas.InvalidSubnetIDException,
+  schema: InvalidSubnetIDException,
 };
 
 const lambdaErrorInvalidZipFileException = {
   name: "InvalidZipFileException",
   retryable: null,
-  schema: Schemas.InvalidZipFileException,
+  schema: InvalidZipFileException,
 };
 
 const lambdaErrorModeNotSupportedException = {
   name: "ModeNotSupportedException",
   retryable: null,
-  schema: Schemas.ModeNotSupportedException,
+  schema: ModeNotSupportedException,
 };
 
 const lambdaErrorNoPublishedVersionException = {
   name: "NoPublishedVersionException",
   retryable: null,
-  schema: Schemas.NoPublishedVersionException,
+  schema: NoPublishedVersionException,
 };
 
 const lambdaErrorRecursiveInvocationException = {
   name: "RecursiveInvocationException",
   retryable: null,
-  schema: Schemas.RecursiveInvocationException,
+  schema: RecursiveInvocationException,
 };
 
 const lambdaErrorRequestTooLargeException = {
   name: "RequestTooLargeException",
   retryable: null,
-  schema: Schemas.RequestTooLargeException,
+  schema: RequestTooLargeException,
 };
 
 const lambdaErrorResourceNotReadyException = {
   name: "ResourceNotReadyException",
   retryable: null,
-  schema: Schemas.ResourceNotReadyException,
+  schema: ResourceNotReadyException,
+};
+
+const lambdaErrorRuntimeAliasDeletedException = {
+  name: "RuntimeAliasDeletedException",
+  retryable: null,
+  schema: RuntimeAliasDeletedException,
+};
+
+const lambdaErrorRuntimeVersionDeletedException = {
+  name: "RuntimeVersionDeletedException",
+  retryable: null,
+  schema: RuntimeVersionDeletedException,
 };
 
 const lambdaErrorS3FilesMountConnectivityException = {
   name: "S3FilesMountConnectivityException",
   retryable: null,
-  schema: Schemas.S3FilesMountConnectivityException,
+  schema: S3FilesMountConnectivityException,
 };
 
 const lambdaErrorS3FilesMountFailureException = {
   name: "S3FilesMountFailureException",
   retryable: null,
-  schema: Schemas.S3FilesMountFailureException,
+  schema: S3FilesMountFailureException,
 };
 
 const lambdaErrorS3FilesMountTimeoutException = {
   name: "S3FilesMountTimeoutException",
   retryable: null,
-  schema: Schemas.S3FilesMountTimeoutException,
+  schema: S3FilesMountTimeoutException,
 };
 
 const lambdaErrorSerializedRequestEntityTooLargeException = {
   name: "SerializedRequestEntityTooLargeException",
   retryable: null,
-  schema: Schemas.SerializedRequestEntityTooLargeException,
+  schema: SerializedRequestEntityTooLargeException,
 };
 
 const lambdaErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas.ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const lambdaErrorSnapStartException = {
   name: "SnapStartException",
   retryable: null,
-  schema: Schemas.SnapStartException,
+  schema: SnapStartException,
 };
 
 const lambdaErrorSnapStartNotReadyException = {
   name: "SnapStartNotReadyException",
   retryable: null,
-  schema: Schemas.SnapStartNotReadyException,
+  schema: SnapStartNotReadyException,
 };
 
 const lambdaErrorSnapStartRegenerationFailureException = {
   name: "SnapStartRegenerationFailureException",
   retryable: null,
-  schema: Schemas.SnapStartRegenerationFailureException,
+  schema: SnapStartRegenerationFailureException,
 };
 
 const lambdaErrorSnapStartTimeoutException = {
   name: "SnapStartTimeoutException",
   retryable: null,
-  schema: Schemas.SnapStartTimeoutException,
+  schema: SnapStartTimeoutException,
 };
 
 const lambdaErrorSubnetIPAddressLimitReachedException = {
   name: "SubnetIPAddressLimitReachedException",
   retryable: null,
-  schema: Schemas.SubnetIPAddressLimitReachedException,
+  schema: SubnetIPAddressLimitReachedException,
 };
 
 const lambdaErrorUnsupportedMediaTypeException = {
   name: "UnsupportedMediaTypeException",
   retryable: null,
-  schema: Schemas.UnsupportedMediaTypeException,
+  schema: UnsupportedMediaTypeException,
 };
 
 const lambdaErrorCallbackTimeoutException = {
   name: "CallbackTimeoutException",
   retryable: null,
-  schema: Schemas.CallbackTimeoutException,
+  schema: CallbackTimeoutException,
 };
 
 const addLayerVersionPermissionOperation = () =>
@@ -490,18 +757,16 @@ const addLayerVersionPermissionOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.AddLayerVersionPermissionRequest.mapFields(
-        FxStruct.pick(["LayerName", "VersionNumber"]),
+      params: AddLayerVersionPermissionRequest.mapFields(
+        pick(["LayerName", "VersionNumber"]),
       ),
-      query: Schemas.AddLayerVersionPermissionRequest.mapFields(
-        FxStruct.pick(["RevisionId"]),
-      ),
-      payload: Schemas.AddLayerVersionPermissionRequest.mapFields(
-        FxStruct.pick(["Action", "StatementId", "OrganizationId", "Principal"]),
+      query: AddLayerVersionPermissionRequest.mapFields(pick(["RevisionId"])),
+      payload: AddLayerVersionPermissionRequest.mapFields(
+        pick(["Action", "StatementId", "OrganizationId", "Principal"]),
       ),
     },
-    input: Schemas.AddLayerVersionPermissionRequest,
-    output: Schemas.AddLayerVersionPermissionResponseContent,
+    input: AddLayerVersionPermissionRequest,
+    output: AddLayerVersionPermissionResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorPolicyLengthExceededException,
@@ -522,14 +787,10 @@ const addPermissionOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.AddPermissionRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
-      query: Schemas.AddPermissionRequest.mapFields(
-        FxStruct.pick(["Qualifier"]),
-      ),
-      payload: Schemas.AddPermissionRequest.mapFields(
-        FxStruct.pick([
+      params: AddPermissionRequest.mapFields(pick(["FunctionName"])),
+      query: AddPermissionRequest.mapFields(pick(["Qualifier"])),
+      payload: AddPermissionRequest.mapFields(
+        pick([
           "Action",
           "InvokedViaFunctionUrl",
           "SourceArn",
@@ -543,13 +804,38 @@ const addPermissionOperation = () =>
         ]),
       ),
     },
-    input: Schemas.AddPermissionRequest,
-    output: Schemas.AddPermissionResponseContent,
+    input: AddPermissionRequest,
+    output: AddPermissionResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorPolicyLengthExceededException,
       lambdaErrorPreconditionFailedException,
       lambdaErrorPublicPolicyException,
+      lambdaErrorResourceConflictException,
+      lambdaErrorResourceNotFoundException,
+      lambdaErrorServiceException,
+      lambdaErrorTooManyRequestsException,
+    ],
+  }) as const;
+
+const cancelDurableExecutionJobOperation = () =>
+  ({
+    name: "CancelDurableExecutionJob",
+    method: "POST",
+    path: "/2025-12-01/functions/:FunctionName/durable-execution-jobs/cancel",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: CancelDurableExecutionJobRequest.mapFields(
+        pick(["FunctionName"]),
+      ),
+      query: CancelDurableExecutionJobRequest.mapFields(pick(["JobId"])),
+    },
+    input: CancelDurableExecutionJobRequest,
+    output: CancelDurableExecutionJobResponseContent,
+    errors: [
+      lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
       lambdaErrorResourceNotFoundException,
       lambdaErrorServiceException,
@@ -567,15 +853,15 @@ const checkpointDurableExecutionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CheckpointDurableExecutionRequest.mapFields(
-        FxStruct.pick(["DurableExecutionArn"]),
+      params: CheckpointDurableExecutionRequest.mapFields(
+        pick(["DurableExecutionArn"]),
       ),
-      payload: Schemas.CheckpointDurableExecutionRequest.mapFields(
-        FxStruct.pick(["Updates", "ClientToken", "CheckpointToken"]),
+      payload: CheckpointDurableExecutionRequest.mapFields(
+        pick(["Updates", "ClientToken", "CheckpointToken"]),
       ),
     },
-    input: Schemas.CheckpointDurableExecutionRequest,
-    output: Schemas.CheckpointDurableExecutionResponseContent,
+    input: CheckpointDurableExecutionRequest,
+    output: CheckpointDurableExecutionResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorKMSAccessDeniedException,
@@ -596,20 +882,13 @@ const createAliasOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.CreateAliasRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
-      payload: Schemas.CreateAliasRequest.mapFields(
-        FxStruct.pick([
-          "Description",
-          "FunctionVersion",
-          "RoutingConfig",
-          "Name",
-        ]),
+      params: CreateAliasRequest.mapFields(pick(["FunctionName"])),
+      payload: CreateAliasRequest.mapFields(
+        pick(["Description", "FunctionVersion", "RoutingConfig", "Name"]),
       ),
     },
-    input: Schemas.CreateAliasRequest,
-    output: Schemas.CreateAliasResponseContent,
+    input: CreateAliasRequest,
+    output: CreateAliasResponseContent,
     errors: [
       lambdaErrorAliasLimitExceededException,
       lambdaErrorInvalidParameterValueException,
@@ -629,8 +908,8 @@ const createCapacityProviderOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas.CreateCapacityProviderRequest.mapFields(
-        FxStruct.pick([
+      payload: CreateCapacityProviderRequest.mapFields(
+        pick([
           "CapacityProviderScalingConfig",
           "KmsKeyArn",
           "VpcConfig",
@@ -643,8 +922,8 @@ const createCapacityProviderOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateCapacityProviderRequest,
-    output: Schemas.CreateCapacityProviderResponseContent,
+    input: CreateCapacityProviderRequest,
+    output: CreateCapacityProviderResponseContent,
     errors: [
       lambdaErrorCapacityProviderLimitExceededException,
       lambdaErrorInvalidParameterValueException,
@@ -663,8 +942,8 @@ const createCodeSigningConfigOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas.CreateCodeSigningConfigRequest.mapFields(
-        FxStruct.pick([
+      payload: CreateCodeSigningConfigRequest.mapFields(
+        pick([
           "Description",
           "AllowedPublishers",
           "CodeSigningPolicies",
@@ -672,8 +951,8 @@ const createCodeSigningConfigOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateCodeSigningConfigRequest,
-    output: Schemas.CreateCodeSigningConfigResponseContent,
+    input: CreateCodeSigningConfigRequest,
+    output: CreateCodeSigningConfigResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorServiceException,
@@ -689,8 +968,8 @@ const createEventSourceMappingOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas.CreateEventSourceMappingRequest.mapFields(
-        FxStruct.pick([
+      payload: CreateEventSourceMappingRequest.mapFields(
+        pick([
           "StartingPosition",
           "SelfManagedEventSource",
           "ParallelizationFactor",
@@ -722,8 +1001,8 @@ const createEventSourceMappingOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateEventSourceMappingRequest,
-    output: Schemas.CreateEventSourceMappingResponseContent,
+    input: CreateEventSourceMappingRequest,
+    output: CreateEventSourceMappingResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
@@ -742,8 +1021,8 @@ const createFunctionOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas.CreateFunctionRequest.mapFields(
-        FxStruct.pick([
+      payload: CreateFunctionRequest.mapFields(
+        pick([
           "Description",
           "VpcConfig",
           "TracingConfig",
@@ -751,6 +1030,7 @@ const createFunctionOperation = () =>
           "SnapStart",
           "FunctionName",
           "FileSystemConfigs",
+          "AcceleratorConfig",
           "Runtime",
           "PackageType",
           "CodeSigningConfigArn",
@@ -769,14 +1049,15 @@ const createFunctionOperation = () =>
           "Role",
           "LoggingConfig",
           "Environment",
+          "RuntimeConfig",
           "EphemeralStorage",
           "PublishTo",
           "Architectures",
         ]),
       ),
     },
-    input: Schemas.CreateFunctionRequest,
-    output: Schemas.CreateFunctionResponseContent,
+    input: CreateFunctionRequest,
+    output: CreateFunctionResponseContent,
     errors: [
       lambdaErrorCodeSigningConfigNotFoundException,
       lambdaErrorCodeStorageExceededException,
@@ -800,22 +1081,41 @@ const createFunctionUrlConfigOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.CreateFunctionUrlConfigRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
-      query: Schemas.CreateFunctionUrlConfigRequest.mapFields(
-        FxStruct.pick(["Qualifier"]),
-      ),
-      payload: Schemas.CreateFunctionUrlConfigRequest.mapFields(
-        FxStruct.pick(["InvokeMode", "AuthType", "Cors"]),
+      params: CreateFunctionUrlConfigRequest.mapFields(pick(["FunctionName"])),
+      query: CreateFunctionUrlConfigRequest.mapFields(pick(["Qualifier"])),
+      payload: CreateFunctionUrlConfigRequest.mapFields(
+        pick(["InvokeMode", "AuthType", "Cors"]),
       ),
     },
-    input: Schemas.CreateFunctionUrlConfigRequest,
-    output: Schemas.CreateFunctionUrlConfigResponseContent,
+    input: CreateFunctionUrlConfigRequest,
+    output: CreateFunctionUrlConfigResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
       lambdaErrorResourceNotFoundException,
+      lambdaErrorServiceException,
+      lambdaErrorTooManyRequestsException,
+    ],
+  }) as const;
+
+const createLayerOperation = () =>
+  ({
+    name: "CreateLayer",
+    method: "POST",
+    path: "/2018-10-31/layers",
+    rest: {
+      status: 202,
+    },
+    requestFields: {
+      payload: CreateLayerRequest.mapFields(
+        pick(["Description", "LayerName", "Tags"]),
+      ),
+    },
+    input: CreateLayerRequest,
+    output: CreateLayerResponseContent,
+    errors: [
+      lambdaErrorInvalidParameterValueException,
+      lambdaErrorResourceConflictException,
       lambdaErrorServiceException,
       lambdaErrorTooManyRequestsException,
     ],
@@ -830,12 +1130,10 @@ const deleteAliasOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DeleteAliasRequest.mapFields(
-        FxStruct.pick(["FunctionName", "Name"]),
-      ),
+      params: DeleteAliasRequest.mapFields(pick(["FunctionName", "Name"])),
     },
-    input: Schemas.DeleteAliasRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteAliasRequest,
+    output: Empty(204),
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
@@ -854,12 +1152,12 @@ const deleteCapacityProviderOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.DeleteCapacityProviderRequest.mapFields(
-        FxStruct.pick(["CapacityProviderName"]),
+      params: DeleteCapacityProviderRequest.mapFields(
+        pick(["CapacityProviderName"]),
       ),
     },
-    input: Schemas.DeleteCapacityProviderRequest,
-    output: Schemas.DeleteCapacityProviderResponseContent,
+    input: DeleteCapacityProviderRequest,
+    output: DeleteCapacityProviderResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
@@ -878,17 +1176,41 @@ const deleteCodeSigningConfigOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DeleteCodeSigningConfigRequest.mapFields(
-        FxStruct.pick(["CodeSigningConfigArn"]),
+      params: DeleteCodeSigningConfigRequest.mapFields(
+        pick(["CodeSigningConfigArn"]),
       ),
     },
-    input: Schemas.DeleteCodeSigningConfigRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteCodeSigningConfigRequest,
+    output: Empty(204),
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
       lambdaErrorResourceNotFoundException,
       lambdaErrorServiceException,
+    ],
+  }) as const;
+
+const deleteDurableExecutionOperation = () =>
+  ({
+    name: "DeleteDurableExecution",
+    method: "DELETE",
+    path: "/2025-12-01/durable-executions/:DurableExecutionArn",
+    rest: {
+      status: 202,
+    },
+    requestFields: {
+      params: DeleteDurableExecutionRequest.mapFields(
+        pick(["DurableExecutionArn"]),
+      ),
+    },
+    input: DeleteDurableExecutionRequest,
+    output: DeleteDurableExecutionResponseContent,
+    errors: [
+      lambdaErrorInvalidParameterValueException,
+      lambdaErrorResourceConflictException,
+      lambdaErrorResourceNotFoundException,
+      lambdaErrorServiceException,
+      lambdaErrorTooManyRequestsException,
     ],
   }) as const;
 
@@ -901,12 +1223,10 @@ const deleteEventSourceMappingOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.DeleteEventSourceMappingRequest.mapFields(
-        FxStruct.pick(["UUID"]),
-      ),
+      params: DeleteEventSourceMappingRequest.mapFields(pick(["UUID"])),
     },
-    input: Schemas.DeleteEventSourceMappingRequest,
-    output: Schemas.DeleteEventSourceMappingResponseContent,
+    input: DeleteEventSourceMappingRequest,
+    output: DeleteEventSourceMappingResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
@@ -928,15 +1248,11 @@ const deleteFunctionOperation = () =>
       responseCodeOnly: true,
     },
     requestFields: {
-      params: Schemas.DeleteFunctionRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
-      query: Schemas.DeleteFunctionRequest.mapFields(
-        FxStruct.pick(["Qualifier"]),
-      ),
+      params: DeleteFunctionRequest.mapFields(pick(["FunctionName"])),
+      query: DeleteFunctionRequest.mapFields(pick(["Qualifier"])),
     },
-    input: Schemas.DeleteFunctionRequest,
-    output: Schemas.DeleteFunctionResponse,
+    input: DeleteFunctionRequest,
+    output: DeleteFunctionResponse,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
@@ -955,12 +1271,12 @@ const deleteFunctionCodeSigningConfigOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DeleteFunctionCodeSigningConfigRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
+      params: DeleteFunctionCodeSigningConfigRequest.mapFields(
+        pick(["FunctionName"]),
       ),
     },
-    input: Schemas.DeleteFunctionCodeSigningConfigRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteFunctionCodeSigningConfigRequest,
+    output: Empty(204),
     errors: [
       lambdaErrorCodeSigningConfigNotFoundException,
       lambdaErrorInvalidParameterValueException,
@@ -980,12 +1296,12 @@ const deleteFunctionConcurrencyOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DeleteFunctionConcurrencyRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
+      params: DeleteFunctionConcurrencyRequest.mapFields(
+        pick(["FunctionName"]),
       ),
     },
-    input: Schemas.DeleteFunctionConcurrencyRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteFunctionConcurrencyRequest,
+    output: Empty(204),
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
@@ -1004,15 +1320,15 @@ const deleteFunctionEventInvokeConfigOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DeleteFunctionEventInvokeConfigRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
+      params: DeleteFunctionEventInvokeConfigRequest.mapFields(
+        pick(["FunctionName"]),
       ),
-      query: Schemas.DeleteFunctionEventInvokeConfigRequest.mapFields(
-        FxStruct.pick(["Qualifier"]),
+      query: DeleteFunctionEventInvokeConfigRequest.mapFields(
+        pick(["Qualifier"]),
       ),
     },
-    input: Schemas.DeleteFunctionEventInvokeConfigRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteFunctionEventInvokeConfigRequest,
+    output: Empty(204),
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
@@ -1031,15 +1347,33 @@ const deleteFunctionUrlConfigOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DeleteFunctionUrlConfigRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
-      query: Schemas.DeleteFunctionUrlConfigRequest.mapFields(
-        FxStruct.pick(["Qualifier"]),
-      ),
+      params: DeleteFunctionUrlConfigRequest.mapFields(pick(["FunctionName"])),
+      query: DeleteFunctionUrlConfigRequest.mapFields(pick(["Qualifier"])),
     },
-    input: Schemas.DeleteFunctionUrlConfigRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteFunctionUrlConfigRequest,
+    output: Empty(204),
+    errors: [
+      lambdaErrorInvalidParameterValueException,
+      lambdaErrorResourceConflictException,
+      lambdaErrorResourceNotFoundException,
+      lambdaErrorServiceException,
+      lambdaErrorTooManyRequestsException,
+    ],
+  }) as const;
+
+const deleteLayerOperation = () =>
+  ({
+    name: "DeleteLayer",
+    method: "DELETE",
+    path: "/2018-10-31/layers/:LayerName",
+    rest: {
+      status: 202,
+    },
+    requestFields: {
+      params: DeleteLayerRequest.mapFields(pick(["LayerName"])),
+    },
+    input: DeleteLayerRequest,
+    output: DeleteLayerResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
@@ -1058,12 +1392,12 @@ const deleteLayerVersionOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DeleteLayerVersionRequest.mapFields(
-        FxStruct.pick(["LayerName", "VersionNumber"]),
+      params: DeleteLayerVersionRequest.mapFields(
+        pick(["LayerName", "VersionNumber"]),
       ),
     },
-    input: Schemas.DeleteLayerVersionRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteLayerVersionRequest,
+    output: Empty(204),
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -1081,15 +1415,15 @@ const deleteProvisionedConcurrencyConfigOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DeleteProvisionedConcurrencyConfigRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
+      params: DeleteProvisionedConcurrencyConfigRequest.mapFields(
+        pick(["FunctionName"]),
       ),
-      query: Schemas.DeleteProvisionedConcurrencyConfigRequest.mapFields(
-        FxStruct.pick(["Qualifier"]),
+      query: DeleteProvisionedConcurrencyConfigRequest.mapFields(
+        pick(["Qualifier"]),
       ),
     },
-    input: Schemas.DeleteProvisionedConcurrencyConfigRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteProvisionedConcurrencyConfigRequest,
+    output: Empty(204),
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
@@ -1108,15 +1442,11 @@ const deleteResourcePolicyOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.DeleteResourcePolicyRequest.mapFields(
-        FxStruct.pick(["ResourceArn"]),
-      ),
-      query: Schemas.DeleteResourcePolicyRequest.mapFields(
-        FxStruct.pick(["RevisionId"]),
-      ),
+      params: DeleteResourcePolicyRequest.mapFields(pick(["ResourceArn"])),
+      query: DeleteResourcePolicyRequest.mapFields(pick(["RevisionId"])),
     },
-    input: Schemas.DeleteResourcePolicyRequest,
-    output: HttpApiSchema.Empty(204),
+    input: DeleteResourcePolicyRequest,
+    output: Empty(204),
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorPreconditionFailedException,
@@ -1136,9 +1466,13 @@ const getAccountSettingsOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas.GetAccountSettingsRequest,
-    output: Schemas.GetAccountSettingsResponseContent,
-    errors: [lambdaErrorServiceException, lambdaErrorTooManyRequestsException],
+    input: GetAccountSettingsRequest,
+    output: GetAccountSettingsResponseContent,
+    errors: [
+      lambdaErrorInvalidParameterValueException,
+      lambdaErrorServiceException,
+      lambdaErrorTooManyRequestsException,
+    ],
   }) as const;
 
 const getAliasOperation = () =>
@@ -1150,12 +1484,10 @@ const getAliasOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetAliasRequest.mapFields(
-        FxStruct.pick(["FunctionName", "Name"]),
-      ),
+      params: GetAliasRequest.mapFields(pick(["FunctionName", "Name"])),
     },
-    input: Schemas.GetAliasRequest,
-    output: Schemas.GetAliasResponseContent,
+    input: GetAliasRequest,
+    output: GetAliasResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -1173,12 +1505,12 @@ const getCapacityProviderOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetCapacityProviderRequest.mapFields(
-        FxStruct.pick(["CapacityProviderName"]),
+      params: GetCapacityProviderRequest.mapFields(
+        pick(["CapacityProviderName"]),
       ),
     },
-    input: Schemas.GetCapacityProviderRequest,
-    output: Schemas.GetCapacityProviderResponseContent,
+    input: GetCapacityProviderRequest,
+    output: GetCapacityProviderResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -1196,12 +1528,12 @@ const getCodeSigningConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetCodeSigningConfigRequest.mapFields(
-        FxStruct.pick(["CodeSigningConfigArn"]),
+      params: GetCodeSigningConfigRequest.mapFields(
+        pick(["CodeSigningConfigArn"]),
       ),
     },
-    input: Schemas.GetCodeSigningConfigRequest,
-    output: Schemas.GetCodeSigningConfigResponseContent,
+    input: GetCodeSigningConfigRequest,
+    output: GetCodeSigningConfigResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -1218,15 +1550,15 @@ const getDurableExecutionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetDurableExecutionRequest.mapFields(
-        FxStruct.pick(["DurableExecutionArn"]),
+      params: GetDurableExecutionRequest.mapFields(
+        pick(["DurableExecutionArn"]),
       ),
-      query: Schemas.GetDurableExecutionRequest.mapFields(
-        FxStruct.pick(["IncludeExecutionData"]),
+      query: GetDurableExecutionRequest.mapFields(
+        pick(["IncludeExecutionData"]),
       ),
     },
-    input: Schemas.GetDurableExecutionRequest,
-    output: Schemas.GetDurableExecutionResponseContent,
+    input: GetDurableExecutionRequest,
+    output: GetDurableExecutionResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorKMSAccessDeniedException,
@@ -1252,26 +1584,43 @@ const getDurableExecutionHistoryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetDurableExecutionHistoryRequest.mapFields(
-        FxStruct.pick(["DurableExecutionArn"]),
+      params: GetDurableExecutionHistoryRequest.mapFields(
+        pick(["DurableExecutionArn"]),
       ),
-      query: Schemas.GetDurableExecutionHistoryRequest.mapFields(
-        FxStruct.pick([
-          "IncludeExecutionData",
-          "ReverseOrder",
-          "MaxItems",
-          "Marker",
-        ]),
+      query: GetDurableExecutionHistoryRequest.mapFields(
+        pick(["IncludeExecutionData", "ReverseOrder", "MaxItems", "Marker"]),
       ),
     },
-    input: Schemas.GetDurableExecutionHistoryRequest,
-    output: Schemas.GetDurableExecutionHistoryResponseContent,
+    input: GetDurableExecutionHistoryRequest,
+    output: GetDurableExecutionHistoryResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorKMSAccessDeniedException,
       lambdaErrorKMSDisabledException,
       lambdaErrorKMSInvalidStateException,
       lambdaErrorKMSNotFoundException,
+      lambdaErrorResourceNotFoundException,
+      lambdaErrorServiceException,
+      lambdaErrorTooManyRequestsException,
+    ],
+  }) as const;
+
+const getDurableExecutionJobOperation = () =>
+  ({
+    name: "GetDurableExecutionJob",
+    method: "GET",
+    path: "/2025-12-01/functions/:FunctionName/durable-execution-jobs/job",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetDurableExecutionJobRequest.mapFields(pick(["FunctionName"])),
+      query: GetDurableExecutionJobRequest.mapFields(pick(["JobId"])),
+    },
+    input: GetDurableExecutionJobRequest,
+    output: GetDurableExecutionJobResponseContent,
+    errors: [
+      lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
       lambdaErrorServiceException,
       lambdaErrorTooManyRequestsException,
@@ -1291,15 +1640,15 @@ const getDurableExecutionStateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetDurableExecutionStateRequest.mapFields(
-        FxStruct.pick(["DurableExecutionArn"]),
+      params: GetDurableExecutionStateRequest.mapFields(
+        pick(["DurableExecutionArn"]),
       ),
-      query: Schemas.GetDurableExecutionStateRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems", "CheckpointToken"]),
+      query: GetDurableExecutionStateRequest.mapFields(
+        pick(["Marker", "MaxItems", "CheckpointToken"]),
       ),
     },
-    input: Schemas.GetDurableExecutionStateRequest,
-    output: Schemas.GetDurableExecutionStateResponseContent,
+    input: GetDurableExecutionStateRequest,
+    output: GetDurableExecutionStateResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorKMSAccessDeniedException,
@@ -1320,12 +1669,10 @@ const getEventSourceMappingOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetEventSourceMappingRequest.mapFields(
-        FxStruct.pick(["UUID"]),
-      ),
+      params: GetEventSourceMappingRequest.mapFields(pick(["UUID"])),
     },
-    input: Schemas.GetEventSourceMappingRequest,
-    output: Schemas.GetEventSourceMappingResponseContent,
+    input: GetEventSourceMappingRequest,
+    output: GetEventSourceMappingResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -1343,13 +1690,11 @@ const getFunctionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetFunctionRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
-      query: Schemas.GetFunctionRequest.mapFields(FxStruct.pick(["Qualifier"])),
+      params: GetFunctionRequest.mapFields(pick(["FunctionName"])),
+      query: GetFunctionRequest.mapFields(pick(["Qualifier"])),
     },
-    input: Schemas.GetFunctionRequest,
-    output: Schemas.GetFunctionResponseContent,
+    input: GetFunctionRequest,
+    output: GetFunctionResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -1367,12 +1712,12 @@ const getFunctionCodeSigningConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetFunctionCodeSigningConfigRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
+      params: GetFunctionCodeSigningConfigRequest.mapFields(
+        pick(["FunctionName"]),
       ),
     },
-    input: Schemas.GetFunctionCodeSigningConfigRequest,
-    output: Schemas.GetFunctionCodeSigningConfigResponseContent,
+    input: GetFunctionCodeSigningConfigRequest,
+    output: GetFunctionCodeSigningConfigResponseContent,
     errors: [
       lambdaErrorCodeSigningConfigNotFoundException,
       lambdaErrorInvalidParameterValueException,
@@ -1391,12 +1736,10 @@ const getFunctionConcurrencyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetFunctionConcurrencyRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
+      params: GetFunctionConcurrencyRequest.mapFields(pick(["FunctionName"])),
     },
-    input: Schemas.GetFunctionConcurrencyRequest,
-    output: Schemas.GetFunctionConcurrencyResponseContent,
+    input: GetFunctionConcurrencyRequest,
+    output: GetFunctionConcurrencyResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -1414,15 +1757,11 @@ const getFunctionConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetFunctionConfigurationRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
-      query: Schemas.GetFunctionConfigurationRequest.mapFields(
-        FxStruct.pick(["Qualifier"]),
-      ),
+      params: GetFunctionConfigurationRequest.mapFields(pick(["FunctionName"])),
+      query: GetFunctionConfigurationRequest.mapFields(pick(["Qualifier"])),
     },
-    input: Schemas.GetFunctionConfigurationRequest,
-    output: Schemas.GetFunctionConfigurationResponseContent,
+    input: GetFunctionConfigurationRequest,
+    output: GetFunctionConfigurationResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -1440,15 +1779,13 @@ const getFunctionEventInvokeConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetFunctionEventInvokeConfigRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
+      params: GetFunctionEventInvokeConfigRequest.mapFields(
+        pick(["FunctionName"]),
       ),
-      query: Schemas.GetFunctionEventInvokeConfigRequest.mapFields(
-        FxStruct.pick(["Qualifier"]),
-      ),
+      query: GetFunctionEventInvokeConfigRequest.mapFields(pick(["Qualifier"])),
     },
-    input: Schemas.GetFunctionEventInvokeConfigRequest,
-    output: Schemas.GetFunctionEventInvokeConfigResponseContent,
+    input: GetFunctionEventInvokeConfigRequest,
+    output: GetFunctionEventInvokeConfigResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -1466,12 +1803,12 @@ const getFunctionRecursionConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetFunctionRecursionConfigRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
+      params: GetFunctionRecursionConfigRequest.mapFields(
+        pick(["FunctionName"]),
       ),
     },
-    input: Schemas.GetFunctionRecursionConfigRequest,
-    output: Schemas.GetFunctionRecursionConfigResponseContent,
+    input: GetFunctionRecursionConfigRequest,
+    output: GetFunctionRecursionConfigResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -1489,15 +1826,11 @@ const getFunctionScalingConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetFunctionScalingConfigRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
-      query: Schemas.GetFunctionScalingConfigRequest.mapFields(
-        FxStruct.pick(["Qualifier"]),
-      ),
+      params: GetFunctionScalingConfigRequest.mapFields(pick(["FunctionName"])),
+      query: GetFunctionScalingConfigRequest.mapFields(pick(["Qualifier"])),
     },
-    input: Schemas.GetFunctionScalingConfigRequest,
-    output: Schemas.GetFunctionScalingConfigResponseContent,
+    input: GetFunctionScalingConfigRequest,
+    output: GetFunctionScalingConfigResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -1515,15 +1848,32 @@ const getFunctionUrlConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetFunctionUrlConfigRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
-      query: Schemas.GetFunctionUrlConfigRequest.mapFields(
-        FxStruct.pick(["Qualifier"]),
-      ),
+      params: GetFunctionUrlConfigRequest.mapFields(pick(["FunctionName"])),
+      query: GetFunctionUrlConfigRequest.mapFields(pick(["Qualifier"])),
     },
-    input: Schemas.GetFunctionUrlConfigRequest,
-    output: Schemas.GetFunctionUrlConfigResponseContent,
+    input: GetFunctionUrlConfigRequest,
+    output: GetFunctionUrlConfigResponseContent,
+    errors: [
+      lambdaErrorInvalidParameterValueException,
+      lambdaErrorResourceNotFoundException,
+      lambdaErrorServiceException,
+      lambdaErrorTooManyRequestsException,
+    ],
+  }) as const;
+
+const getLayerOperation = () =>
+  ({
+    name: "GetLayer",
+    method: "GET",
+    path: "/2018-10-31/layers/:LayerName",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetLayerRequest.mapFields(pick(["LayerName"])),
+    },
+    input: GetLayerRequest,
+    output: GetLayerResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -1541,12 +1891,12 @@ const getLayerVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetLayerVersionRequest.mapFields(
-        FxStruct.pick(["LayerName", "VersionNumber"]),
+      params: GetLayerVersionRequest.mapFields(
+        pick(["LayerName", "VersionNumber"]),
       ),
     },
-    input: Schemas.GetLayerVersionRequest,
-    output: Schemas.GetLayerVersionResponseContent,
+    input: GetLayerVersionRequest,
+    output: GetLayerVersionResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -1564,12 +1914,10 @@ const getLayerVersionByArnOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.GetLayerVersionByArnRequest.mapFields(
-        FxStruct.pick(["Arn"]),
-      ),
+      query: GetLayerVersionByArnRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas.GetLayerVersionByArnRequest,
-    output: Schemas.GetLayerVersionByArnResponseContent,
+    input: GetLayerVersionByArnRequest,
+    output: GetLayerVersionByArnResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -1587,12 +1935,12 @@ const getLayerVersionPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetLayerVersionPolicyRequest.mapFields(
-        FxStruct.pick(["LayerName", "VersionNumber"]),
+      params: GetLayerVersionPolicyRequest.mapFields(
+        pick(["LayerName", "VersionNumber"]),
       ),
     },
-    input: Schemas.GetLayerVersionPolicyRequest,
-    output: Schemas.GetLayerVersionPolicyResponseContent,
+    input: GetLayerVersionPolicyRequest,
+    output: GetLayerVersionPolicyResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -1610,13 +1958,11 @@ const getPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetPolicyRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
-      query: Schemas.GetPolicyRequest.mapFields(FxStruct.pick(["Qualifier"])),
+      params: GetPolicyRequest.mapFields(pick(["FunctionName"])),
+      query: GetPolicyRequest.mapFields(pick(["Qualifier"])),
     },
-    input: Schemas.GetPolicyRequest,
-    output: Schemas.GetPolicyResponseContent,
+    input: GetPolicyRequest,
+    output: GetPolicyResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -1634,15 +1980,15 @@ const getProvisionedConcurrencyConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetProvisionedConcurrencyConfigRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
+      params: GetProvisionedConcurrencyConfigRequest.mapFields(
+        pick(["FunctionName"]),
       ),
-      query: Schemas.GetProvisionedConcurrencyConfigRequest.mapFields(
-        FxStruct.pick(["Qualifier"]),
+      query: GetProvisionedConcurrencyConfigRequest.mapFields(
+        pick(["Qualifier"]),
       ),
     },
-    input: Schemas.GetProvisionedConcurrencyConfigRequest,
-    output: Schemas.GetProvisionedConcurrencyConfigResponseContent,
+    input: GetProvisionedConcurrencyConfigRequest,
+    output: GetProvisionedConcurrencyConfigResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorProvisionedConcurrencyConfigNotFoundException,
@@ -1661,12 +2007,10 @@ const getResourcePolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetResourcePolicyRequest.mapFields(
-        FxStruct.pick(["ResourceArn"]),
-      ),
+      params: GetResourcePolicyRequest.mapFields(pick(["ResourceArn"])),
     },
-    input: Schemas.GetResourcePolicyRequest,
-    output: Schemas.GetResourcePolicyResponseContent,
+    input: GetResourcePolicyRequest,
+    output: GetResourcePolicyResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -1684,15 +2028,13 @@ const getRuntimeManagementConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.GetRuntimeManagementConfigRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
+      params: GetRuntimeManagementConfigRequest.mapFields(
+        pick(["FunctionName"]),
       ),
-      query: Schemas.GetRuntimeManagementConfigRequest.mapFields(
-        FxStruct.pick(["Qualifier"]),
-      ),
+      query: GetRuntimeManagementConfigRequest.mapFields(pick(["Qualifier"])),
     },
-    input: Schemas.GetRuntimeManagementConfigRequest,
-    output: Schemas.GetRuntimeManagementConfigResponseContent,
+    input: GetRuntimeManagementConfigRequest,
+    output: GetRuntimeManagementConfigResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -1711,12 +2053,10 @@ const invokeOperation = () =>
       responseCode: "StatusCode",
     },
     requestFields: {
-      params: Schemas.InvocationRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
-      query: Schemas.InvocationRequest.mapFields(FxStruct.pick(["Qualifier"])),
-      headers: Schemas.InvocationRequest.mapFields(
-        FxStruct.pick([
+      params: InvocationRequest.mapFields(pick(["FunctionName"])),
+      query: InvocationRequest.mapFields(pick(["Qualifier"])),
+      headers: InvocationRequest.mapFields(
+        pick([
           "DurableExecutionName",
           "TenantId",
           "ClientContext",
@@ -1724,7 +2064,7 @@ const invokeOperation = () =>
           "LogType",
         ]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           DurableExecutionName: "X-Amz-Durable-Execution-Name",
           TenantId: "X-Amz-Tenant-Id",
           ClientContext: "X-Amz-Client-Context",
@@ -1733,36 +2073,36 @@ const invokeOperation = () =>
         }),
       ),
       payload: awsHttpBlobRequest(
-        Schemas.InvocationRequest,
+        InvocationRequest,
         (value) => value.Payload,
         "application/octet-stream",
       ),
     },
-    input: Schemas.InvocationRequest,
-    output: Schemas.InvocationResponse.pipe(
-      HttpApiSchema.encodeToWithHeaders(
+    input: InvocationRequest,
+    output: InvocationResponse.pipe(
+      encodeToWithHeaders(
         {
           body: awsHttpBlobBody("Payload", "application/octet-stream"),
           headers: {
-            "x-amz-function-error": FxSchema.toCodecStringTree(
-              Schemas.InvocationResponse.fields.FunctionError,
+            "x-amz-function-error": toCodecStringTree(
+              InvocationResponse.fields.FunctionError,
             ),
-            "x-amz-log-result": FxSchema.toCodecStringTree(
-              Schemas.InvocationResponse.fields.LogResult,
+            "x-amz-log-result": toCodecStringTree(
+              InvocationResponse.fields.LogResult,
             ),
-            "x-amz-executed-version": FxSchema.toCodecStringTree(
-              Schemas.InvocationResponse.fields.ExecutedVersion,
+            "x-amz-executed-version": toCodecStringTree(
+              InvocationResponse.fields.ExecutedVersion,
             ),
-            "x-amz-durable-execution-arn": FxSchema.toCodecStringTree(
-              Schemas.InvocationResponse.fields.DurableExecutionArn,
+            "x-amz-durable-execution-arn": toCodecStringTree(
+              InvocationResponse.fields.DurableExecutionArn,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct.assign(
+            assign(
               response.body,
-              FxStruct.renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "x-amz-function-error": "FunctionError",
                 "x-amz-log-result": "LogResult",
                 "x-amz-executed-version": "ExecutedVersion",
@@ -1770,8 +2110,8 @@ const invokeOperation = () =>
               }),
             ),
           encode: (value) => ({
-            body: FxStruct.pick(value, ["Payload"]),
-            headers: FxStruct.renameKeys(value, {
+            body: pick(value, ["Payload"]),
+            headers: renameKeys(value, {
               FunctionError: "x-amz-function-error",
               LogResult: "x-amz-log-result",
               ExecutedVersion: "x-amz-executed-version",
@@ -1812,6 +2152,8 @@ const invokeOperation = () =>
       lambdaErrorResourceConflictException,
       lambdaErrorResourceNotFoundException,
       lambdaErrorResourceNotReadyException,
+      lambdaErrorRuntimeAliasDeletedException,
+      lambdaErrorRuntimeVersionDeletedException,
       lambdaErrorS3FilesMountConnectivityException,
       lambdaErrorS3FilesMountFailureException,
       lambdaErrorS3FilesMountTimeoutException,
@@ -1839,26 +2181,24 @@ const invokeAsyncOperation = () =>
       responseCodeOnly: true,
     },
     requestFields: {
-      params: Schemas.InvokeAsyncRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
+      params: InvokeAsyncRequest.mapFields(pick(["FunctionName"])),
       payload: awsHttpBlobRequest(
-        Schemas.InvokeAsyncRequest.mapFields(
-          FxStruct.assign({ InvokeArgs: FxSchema.Uint8Array }),
+        InvokeAsyncRequest.mapFields(
+          assign({ InvokeArgs: FxSchema_Uint8Array }),
         ),
         (value) => value.InvokeArgs,
         "application/octet-stream",
       ),
       streamPayload: {
         member: "InvokeArgs",
-        input: Schemas.InvokeAsyncRequest,
-        schema: HttpApiSchema.StreamUint8Array({
+        input: InvokeAsyncRequest,
+        schema: StreamUint8Array({
           contentType: "application/octet-stream",
         }),
       },
     },
-    input: Schemas.InvokeAsyncRequest,
-    output: Schemas.InvokeAsyncResponse,
+    input: InvokeAsyncRequest,
+    output: InvokeAsyncResponse,
     errors: [
       lambdaErrorEC2AccessDeniedException,
       lambdaErrorEC2ThrottledException,
@@ -1902,21 +2242,12 @@ const invokeWithResponseStreamOperation = () =>
       responseCode: "StatusCode",
     },
     requestFields: {
-      params: Schemas.InvokeWithResponseStreamRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
-      query: Schemas.InvokeWithResponseStreamRequest.mapFields(
-        FxStruct.pick(["Qualifier"]),
-      ),
-      headers: Schemas.InvokeWithResponseStreamRequest.mapFields(
-        FxStruct.pick([
-          "TenantId",
-          "ClientContext",
-          "LogType",
-          "InvocationType",
-        ]),
+      params: InvokeWithResponseStreamRequest.mapFields(pick(["FunctionName"])),
+      query: InvokeWithResponseStreamRequest.mapFields(pick(["Qualifier"])),
+      headers: InvokeWithResponseStreamRequest.mapFields(
+        pick(["TenantId", "ClientContext", "LogType", "InvocationType"]),
       ).pipe(
-        FxSchema.encodeKeys({
+        encodeKeys({
           TenantId: "X-Amz-Tenant-Id",
           ClientContext: "X-Amz-Client-Context",
           LogType: "X-Amz-Log-Type",
@@ -1924,21 +2255,21 @@ const invokeWithResponseStreamOperation = () =>
         }),
       ),
       payload: awsHttpBlobRequest(
-        Schemas.InvokeWithResponseStreamRequest,
+        InvokeWithResponseStreamRequest,
         (value) => value.Payload,
         "application/octet-stream",
       ),
     },
-    input: Schemas.InvokeWithResponseStreamRequest,
-    output: HttpApiSchema.WithHeaders(
-      HttpApiSchema.StreamUint8Array({
+    input: InvokeWithResponseStreamRequest,
+    output: WithHeaders(
+      StreamUint8Array({
         contentType: "application/vnd.amazon.eventstream",
       }),
-      FxSchema.toCodecStringTree(
-        Schemas.InvokeWithResponseStreamResponse.mapFields(
-          FxStruct.pick(["ExecutedVersion", "ResponseStreamContentType"]),
+      toCodecStringTree(
+        InvokeWithResponseStreamResponse.mapFields(
+          pick(["ExecutedVersion", "ResponseStreamContentType"]),
         ).pipe(
-          FxSchema.encodeKeys({
+          encodeKeys({
             ExecutedVersion: "x-amz-executed-version",
             ResponseStreamContentType: "content-type",
           }),
@@ -1973,6 +2304,8 @@ const invokeWithResponseStreamOperation = () =>
       lambdaErrorResourceConflictException,
       lambdaErrorResourceNotFoundException,
       lambdaErrorResourceNotReadyException,
+      lambdaErrorRuntimeAliasDeletedException,
+      lambdaErrorRuntimeVersionDeletedException,
       lambdaErrorS3FilesMountConnectivityException,
       lambdaErrorS3FilesMountFailureException,
       lambdaErrorS3FilesMountTimeoutException,
@@ -2002,15 +2335,13 @@ const listAliasesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListAliasesRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
-      query: Schemas.ListAliasesRequest.mapFields(
-        FxStruct.pick(["FunctionVersion", "Marker", "MaxItems"]),
+      params: ListAliasesRequest.mapFields(pick(["FunctionName"])),
+      query: ListAliasesRequest.mapFields(
+        pick(["FunctionVersion", "Marker", "MaxItems"]),
       ),
     },
-    input: Schemas.ListAliasesRequest,
-    output: Schemas.ListAliasesResponseContent,
+    input: ListAliasesRequest,
+    output: ListAliasesResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -2032,12 +2363,12 @@ const listCapacityProvidersOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListCapacityProvidersRequest.mapFields(
-        FxStruct.pick(["State", "Marker", "MaxItems"]),
+      query: ListCapacityProvidersRequest.mapFields(
+        pick(["State", "Marker", "MaxItems"]),
       ),
     },
-    input: Schemas.ListCapacityProvidersRequest,
-    output: Schemas.ListCapacityProvidersResponseContent,
+    input: ListCapacityProvidersRequest,
+    output: ListCapacityProvidersResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorServiceException,
@@ -2058,15 +2389,50 @@ const listCodeSigningConfigsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListCodeSigningConfigsRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      query: ListCodeSigningConfigsRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
-    input: Schemas.ListCodeSigningConfigsRequest,
-    output: Schemas.ListCodeSigningConfigsResponseContent,
+    input: ListCodeSigningConfigsRequest,
+    output: ListCodeSigningConfigsResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorServiceException,
+    ],
+  }) as const;
+
+const listDurableExecutionJobsOperation = () =>
+  ({
+    name: "ListDurableExecutionJobs",
+    method: "GET",
+    path: "/2025-12-01/functions/:FunctionName/durable-execution-jobs",
+    pagination: {
+      inputToken: "Marker",
+      outputToken: "NextMarker",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: ListDurableExecutionJobsRequest.mapFields(pick(["FunctionName"])),
+      query: ListDurableExecutionJobsRequest.mapFields(
+        pick([
+          "JobType",
+          "JobStatuses",
+          "DryRun",
+          "Qualifier",
+          "Marker",
+          "MaxItems",
+        ]),
+      ),
+    },
+    input: ListDurableExecutionJobsRequest,
+    output: ListDurableExecutionJobsResponseContent,
+    errors: [
+      lambdaErrorInvalidParameterValueException,
+      lambdaErrorResourceNotFoundException,
+      lambdaErrorServiceException,
+      lambdaErrorTooManyRequestsException,
     ],
   }) as const;
 
@@ -2083,11 +2449,11 @@ const listDurableExecutionsByFunctionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListDurableExecutionsByFunctionRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
+      params: ListDurableExecutionsByFunctionRequest.mapFields(
+        pick(["FunctionName"]),
       ),
-      query: Schemas.ListDurableExecutionsByFunctionRequest.mapFields(
-        FxStruct.pick([
+      query: ListDurableExecutionsByFunctionRequest.mapFields(
+        pick([
           "DurableExecutionName",
           "Statuses",
           "StartedAfter",
@@ -2099,8 +2465,8 @@ const listDurableExecutionsByFunctionOperation = () =>
         ]),
       ),
     },
-    input: Schemas.ListDurableExecutionsByFunctionRequest,
-    output: Schemas.ListDurableExecutionsByFunctionResponseContent,
+    input: ListDurableExecutionsByFunctionRequest,
+    output: ListDurableExecutionsByFunctionResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -2122,12 +2488,12 @@ const listEventSourceMappingsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListEventSourceMappingsRequest.mapFields(
-        FxStruct.pick(["FunctionName", "Marker", "MaxItems", "EventSourceArn"]),
+      query: ListEventSourceMappingsRequest.mapFields(
+        pick(["FunctionName", "Marker", "MaxItems", "EventSourceArn"]),
       ),
     },
-    input: Schemas.ListEventSourceMappingsRequest,
-    output: Schemas.ListEventSourceMappingsResponseContent,
+    input: ListEventSourceMappingsRequest,
+    output: ListEventSourceMappingsResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -2149,15 +2515,15 @@ const listFunctionEventInvokeConfigsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListFunctionEventInvokeConfigsRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
+      params: ListFunctionEventInvokeConfigsRequest.mapFields(
+        pick(["FunctionName"]),
       ),
-      query: Schemas.ListFunctionEventInvokeConfigsRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      query: ListFunctionEventInvokeConfigsRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
-    input: Schemas.ListFunctionEventInvokeConfigsRequest,
-    output: Schemas.ListFunctionEventInvokeConfigsResponseContent,
+    input: ListFunctionEventInvokeConfigsRequest,
+    output: ListFunctionEventInvokeConfigsResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -2179,15 +2545,13 @@ const listFunctionUrlConfigsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListFunctionUrlConfigsRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
-      query: Schemas.ListFunctionUrlConfigsRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      params: ListFunctionUrlConfigsRequest.mapFields(pick(["FunctionName"])),
+      query: ListFunctionUrlConfigsRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
-    input: Schemas.ListFunctionUrlConfigsRequest,
-    output: Schemas.ListFunctionUrlConfigsResponseContent,
+    input: ListFunctionUrlConfigsRequest,
+    output: ListFunctionUrlConfigsResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -2209,15 +2573,15 @@ const listFunctionVersionsByCapacityProviderOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListFunctionVersionsByCapacityProviderRequest.mapFields(
-        FxStruct.pick(["CapacityProviderName"]),
+      params: ListFunctionVersionsByCapacityProviderRequest.mapFields(
+        pick(["CapacityProviderName"]),
       ),
-      query: Schemas.ListFunctionVersionsByCapacityProviderRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      query: ListFunctionVersionsByCapacityProviderRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
-    input: Schemas.ListFunctionVersionsByCapacityProviderRequest,
-    output: Schemas.ListFunctionVersionsByCapacityProviderResponseContent,
+    input: ListFunctionVersionsByCapacityProviderRequest,
+    output: ListFunctionVersionsByCapacityProviderResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -2239,17 +2603,12 @@ const listFunctionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListFunctionsRequest.mapFields(
-        FxStruct.pick([
-          "MasterRegion",
-          "FunctionVersion",
-          "Marker",
-          "MaxItems",
-        ]),
+      query: ListFunctionsRequest.mapFields(
+        pick(["MasterRegion", "FunctionVersion", "Marker", "MaxItems"]),
       ),
     },
-    input: Schemas.ListFunctionsRequest,
-    output: Schemas.ListFunctionsResponseContent,
+    input: ListFunctionsRequest,
+    output: ListFunctionsResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorServiceException,
@@ -2270,15 +2629,15 @@ const listFunctionsByCodeSigningConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListFunctionsByCodeSigningConfigRequest.mapFields(
-        FxStruct.pick(["CodeSigningConfigArn"]),
+      params: ListFunctionsByCodeSigningConfigRequest.mapFields(
+        pick(["CodeSigningConfigArn"]),
       ),
-      query: Schemas.ListFunctionsByCodeSigningConfigRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      query: ListFunctionsByCodeSigningConfigRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
-    input: Schemas.ListFunctionsByCodeSigningConfigRequest,
-    output: Schemas.ListFunctionsByCodeSigningConfigResponseContent,
+    input: ListFunctionsByCodeSigningConfigRequest,
+    output: ListFunctionsByCodeSigningConfigResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -2299,11 +2658,9 @@ const listLayerVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListLayerVersionsRequest.mapFields(
-        FxStruct.pick(["LayerName"]),
-      ),
-      query: Schemas.ListLayerVersionsRequest.mapFields(
-        FxStruct.pick([
+      params: ListLayerVersionsRequest.mapFields(pick(["LayerName"])),
+      query: ListLayerVersionsRequest.mapFields(
+        pick([
           "CompatibleRuntime",
           "CompatibleArchitecture",
           "Marker",
@@ -2311,8 +2668,8 @@ const listLayerVersionsOperation = () =>
         ]),
       ),
     },
-    input: Schemas.ListLayerVersionsRequest,
-    output: Schemas.ListLayerVersionsResponseContent,
+    input: ListLayerVersionsRequest,
+    output: ListLayerVersionsResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -2334,8 +2691,9 @@ const listLayersOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListLayersRequest.mapFields(
-        FxStruct.pick([
+      query: ListLayersRequest.mapFields(
+        pick([
+          "States",
           "CompatibleRuntime",
           "CompatibleArchitecture",
           "Marker",
@@ -2343,8 +2701,8 @@ const listLayersOperation = () =>
         ]),
       ),
     },
-    input: Schemas.ListLayersRequest,
-    output: Schemas.ListLayersResponseContent,
+    input: ListLayersRequest,
+    output: ListLayersResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorServiceException,
@@ -2365,15 +2723,15 @@ const listProvisionedConcurrencyConfigsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListProvisionedConcurrencyConfigsRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
+      params: ListProvisionedConcurrencyConfigsRequest.mapFields(
+        pick(["FunctionName"]),
       ),
-      query: Schemas.ListProvisionedConcurrencyConfigsRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      query: ListProvisionedConcurrencyConfigsRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
-    input: Schemas.ListProvisionedConcurrencyConfigsRequest,
-    output: Schemas.ListProvisionedConcurrencyConfigsResponseContent,
+    input: ListProvisionedConcurrencyConfigsRequest,
+    output: ListProvisionedConcurrencyConfigsResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -2391,10 +2749,10 @@ const listTagsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListTagsRequest.mapFields(FxStruct.pick(["Resource"])),
+      params: ListTagsRequest.mapFields(pick(["Resource"])),
     },
-    input: Schemas.ListTagsRequest,
-    output: Schemas.ListTagsResponseContent,
+    input: ListTagsRequest,
+    output: ListTagsResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -2416,19 +2774,50 @@ const listVersionsByFunctionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListVersionsByFunctionRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
-      query: Schemas.ListVersionsByFunctionRequest.mapFields(
-        FxStruct.pick(["Marker", "MaxItems"]),
+      params: ListVersionsByFunctionRequest.mapFields(pick(["FunctionName"])),
+      query: ListVersionsByFunctionRequest.mapFields(
+        pick(["Marker", "MaxItems"]),
       ),
     },
-    input: Schemas.ListVersionsByFunctionRequest,
-    output: Schemas.ListVersionsByFunctionResponseContent,
+    input: ListVersionsByFunctionRequest,
+    output: ListVersionsByFunctionResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
       lambdaErrorServiceException,
+      lambdaErrorTooManyRequestsException,
+    ],
+  }) as const;
+
+const pauseDurableExecutionOperation = () =>
+  ({
+    name: "PauseDurableExecution",
+    method: "POST",
+    path: "/2025-12-01/durable-executions/:DurableExecutionArn/pause",
+    idempotencyTokens: ["ClientToken"],
+    rest: {
+      status: 202,
+    },
+    requestFields: {
+      params: PauseDurableExecutionRequest.mapFields(
+        pick(["DurableExecutionArn"]),
+      ),
+      payload: PauseDurableExecutionRequest.mapFields(
+        pick(["ExecutionTimeoutPaused", "ClientToken", "Reason"]),
+      ),
+    },
+    input: PauseDurableExecutionRequest,
+    output: Empty(202),
+    errors: [
+      lambdaErrorInvalidParameterValueException,
+      lambdaErrorKMSAccessDeniedException,
+      lambdaErrorKMSDisabledException,
+      lambdaErrorKMSInvalidStateException,
+      lambdaErrorKMSNotFoundException,
+      lambdaErrorResourceConflictException,
+      lambdaErrorResourceNotFoundException,
+      lambdaErrorServiceException,
+      lambdaErrorServiceQuotaExceededException,
       lambdaErrorTooManyRequestsException,
     ],
   }) as const;
@@ -2442,11 +2831,9 @@ const publishLayerVersionOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.PublishLayerVersionRequest.mapFields(
-        FxStruct.pick(["LayerName"]),
-      ),
-      payload: Schemas.PublishLayerVersionRequest.mapFields(
-        FxStruct.pick([
+      params: PublishLayerVersionRequest.mapFields(pick(["LayerName"])),
+      payload: PublishLayerVersionRequest.mapFields(
+        pick([
           "CompatibleRuntimes",
           "LicenseInfo",
           "Description",
@@ -2455,8 +2842,8 @@ const publishLayerVersionOperation = () =>
         ]),
       ),
     },
-    input: Schemas.PublishLayerVersionRequest,
-    output: Schemas.PublishLayerVersionResponseContent,
+    input: PublishLayerVersionRequest,
+    output: PublishLayerVersionResponseContent,
     errors: [
       lambdaErrorCodeStorageExceededException,
       lambdaErrorInvalidParameterValueException,
@@ -2475,15 +2862,13 @@ const publishVersionOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas.PublishVersionRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
-      payload: Schemas.PublishVersionRequest.mapFields(
-        FxStruct.pick(["Description", "CodeSha256", "PublishTo", "RevisionId"]),
+      params: PublishVersionRequest.mapFields(pick(["FunctionName"])),
+      payload: PublishVersionRequest.mapFields(
+        pick(["Description", "CodeSha256", "PublishTo", "RevisionId"]),
       ),
     },
-    input: Schemas.PublishVersionRequest,
-    output: Schemas.PublishVersionResponseContent,
+    input: PublishVersionRequest,
+    output: PublishVersionResponseContent,
     errors: [
       lambdaErrorCodeStorageExceededException,
       lambdaErrorFunctionVersionsPerCapacityProviderLimitExceededException,
@@ -2505,15 +2890,15 @@ const putFunctionCodeSigningConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.PutFunctionCodeSigningConfigRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
+      params: PutFunctionCodeSigningConfigRequest.mapFields(
+        pick(["FunctionName"]),
       ),
-      payload: Schemas.PutFunctionCodeSigningConfigRequest.mapFields(
-        FxStruct.pick(["CodeSigningConfigArn"]),
+      payload: PutFunctionCodeSigningConfigRequest.mapFields(
+        pick(["CodeSigningConfigArn"]),
       ),
     },
-    input: Schemas.PutFunctionCodeSigningConfigRequest,
-    output: Schemas.PutFunctionCodeSigningConfigResponseContent,
+    input: PutFunctionCodeSigningConfigRequest,
+    output: PutFunctionCodeSigningConfigResponseContent,
     errors: [
       lambdaErrorCodeSigningConfigNotFoundException,
       lambdaErrorInvalidParameterValueException,
@@ -2533,15 +2918,13 @@ const putFunctionConcurrencyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.PutFunctionConcurrencyRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
-      payload: Schemas.PutFunctionConcurrencyRequest.mapFields(
-        FxStruct.pick(["ReservedConcurrentExecutions"]),
+      params: PutFunctionConcurrencyRequest.mapFields(pick(["FunctionName"])),
+      payload: PutFunctionConcurrencyRequest.mapFields(
+        pick(["ReservedConcurrentExecutions"]),
       ),
     },
-    input: Schemas.PutFunctionConcurrencyRequest,
-    output: Schemas.PutFunctionConcurrencyResponseContent,
+    input: PutFunctionConcurrencyRequest,
+    output: PutFunctionConcurrencyResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
@@ -2560,22 +2943,20 @@ const putFunctionEventInvokeConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.PutFunctionEventInvokeConfigRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
+      params: PutFunctionEventInvokeConfigRequest.mapFields(
+        pick(["FunctionName"]),
       ),
-      query: Schemas.PutFunctionEventInvokeConfigRequest.mapFields(
-        FxStruct.pick(["Qualifier"]),
-      ),
-      payload: Schemas.PutFunctionEventInvokeConfigRequest.mapFields(
-        FxStruct.pick([
+      query: PutFunctionEventInvokeConfigRequest.mapFields(pick(["Qualifier"])),
+      payload: PutFunctionEventInvokeConfigRequest.mapFields(
+        pick([
           "MaximumRetryAttempts",
           "DestinationConfig",
           "MaximumEventAgeInSeconds",
         ]),
       ),
     },
-    input: Schemas.PutFunctionEventInvokeConfigRequest,
-    output: Schemas.PutFunctionEventInvokeConfigResponseContent,
+    input: PutFunctionEventInvokeConfigRequest,
+    output: PutFunctionEventInvokeConfigResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
@@ -2594,15 +2975,15 @@ const putFunctionRecursionConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.PutFunctionRecursionConfigRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
+      params: PutFunctionRecursionConfigRequest.mapFields(
+        pick(["FunctionName"]),
       ),
-      payload: Schemas.PutFunctionRecursionConfigRequest.mapFields(
-        FxStruct.pick(["RecursiveLoop"]),
+      payload: PutFunctionRecursionConfigRequest.mapFields(
+        pick(["RecursiveLoop"]),
       ),
     },
-    input: Schemas.PutFunctionRecursionConfigRequest,
-    output: Schemas.PutFunctionRecursionConfigResponseContent,
+    input: PutFunctionRecursionConfigRequest,
+    output: PutFunctionRecursionConfigResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
@@ -2621,18 +3002,14 @@ const putFunctionScalingConfigOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.PutFunctionScalingConfigRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
-      query: Schemas.PutFunctionScalingConfigRequest.mapFields(
-        FxStruct.pick(["Qualifier"]),
-      ),
-      payload: Schemas.PutFunctionScalingConfigRequest.mapFields(
-        FxStruct.pick(["FunctionScalingConfig"]),
+      params: PutFunctionScalingConfigRequest.mapFields(pick(["FunctionName"])),
+      query: PutFunctionScalingConfigRequest.mapFields(pick(["Qualifier"])),
+      payload: PutFunctionScalingConfigRequest.mapFields(
+        pick(["FunctionScalingConfig"]),
       ),
     },
-    input: Schemas.PutFunctionScalingConfigRequest,
-    output: Schemas.PutFunctionScalingConfigResponseContent,
+    input: PutFunctionScalingConfigRequest,
+    output: PutFunctionScalingConfigResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
@@ -2651,18 +3028,18 @@ const putProvisionedConcurrencyConfigOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.PutProvisionedConcurrencyConfigRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
+      params: PutProvisionedConcurrencyConfigRequest.mapFields(
+        pick(["FunctionName"]),
       ),
-      query: Schemas.PutProvisionedConcurrencyConfigRequest.mapFields(
-        FxStruct.pick(["Qualifier"]),
+      query: PutProvisionedConcurrencyConfigRequest.mapFields(
+        pick(["Qualifier"]),
       ),
-      payload: Schemas.PutProvisionedConcurrencyConfigRequest.mapFields(
-        FxStruct.pick(["ProvisionedConcurrentExecutions"]),
+      payload: PutProvisionedConcurrencyConfigRequest.mapFields(
+        pick(["ProvisionedConcurrentExecutions"]),
       ),
     },
-    input: Schemas.PutProvisionedConcurrencyConfigRequest,
-    output: Schemas.PutProvisionedConcurrencyConfigResponseContent,
+    input: PutProvisionedConcurrencyConfigRequest,
+    output: PutProvisionedConcurrencyConfigResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
@@ -2681,15 +3058,13 @@ const putResourcePolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.PutResourcePolicyRequest.mapFields(
-        FxStruct.pick(["ResourceArn"]),
-      ),
-      payload: Schemas.PutResourcePolicyRequest.mapFields(
-        FxStruct.pick(["Policy", "RevisionId"]),
+      params: PutResourcePolicyRequest.mapFields(pick(["ResourceArn"])),
+      payload: PutResourcePolicyRequest.mapFields(
+        pick(["Policy", "RevisionId"]),
       ),
     },
-    input: Schemas.PutResourcePolicyRequest,
-    output: Schemas.PutResourcePolicyResponseContent,
+    input: PutResourcePolicyRequest,
+    output: PutResourcePolicyResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorPolicyLengthExceededException,
@@ -2711,18 +3086,16 @@ const putRuntimeManagementConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.PutRuntimeManagementConfigRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
+      params: PutRuntimeManagementConfigRequest.mapFields(
+        pick(["FunctionName"]),
       ),
-      query: Schemas.PutRuntimeManagementConfigRequest.mapFields(
-        FxStruct.pick(["Qualifier"]),
-      ),
-      payload: Schemas.PutRuntimeManagementConfigRequest.mapFields(
-        FxStruct.pick(["UpdateRuntimeOn", "RuntimeVersionArn"]),
+      query: PutRuntimeManagementConfigRequest.mapFields(pick(["Qualifier"])),
+      payload: PutRuntimeManagementConfigRequest.mapFields(
+        pick(["UpdateRuntimeOn", "RuntimeVersionArn"]),
       ),
     },
-    input: Schemas.PutRuntimeManagementConfigRequest,
-    output: Schemas.PutRuntimeManagementConfigResponseContent,
+    input: PutRuntimeManagementConfigRequest,
+    output: PutRuntimeManagementConfigResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
@@ -2741,18 +3114,19 @@ const removeLayerVersionPermissionOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.RemoveLayerVersionPermissionRequest.mapFields(
-        FxStruct.pick(["LayerName", "StatementId", "VersionNumber"]),
+      params: RemoveLayerVersionPermissionRequest.mapFields(
+        pick(["LayerName", "StatementId", "VersionNumber"]),
       ),
-      query: Schemas.RemoveLayerVersionPermissionRequest.mapFields(
-        FxStruct.pick(["RevisionId"]),
+      query: RemoveLayerVersionPermissionRequest.mapFields(
+        pick(["RevisionId"]),
       ),
     },
-    input: Schemas.RemoveLayerVersionPermissionRequest,
-    output: HttpApiSchema.Empty(204),
+    input: RemoveLayerVersionPermissionRequest,
+    output: Empty(204),
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorPreconditionFailedException,
+      lambdaErrorResourceConflictException,
       lambdaErrorResourceNotFoundException,
       lambdaErrorServiceException,
       lambdaErrorTooManyRequestsException,
@@ -2768,19 +3142,52 @@ const removePermissionOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.RemovePermissionRequest.mapFields(
-        FxStruct.pick(["FunctionName", "StatementId"]),
+      params: RemovePermissionRequest.mapFields(
+        pick(["FunctionName", "StatementId"]),
       ),
-      query: Schemas.RemovePermissionRequest.mapFields(
-        FxStruct.pick(["Qualifier", "RevisionId"]),
+      query: RemovePermissionRequest.mapFields(
+        pick(["Qualifier", "RevisionId"]),
       ),
     },
-    input: Schemas.RemovePermissionRequest,
-    output: HttpApiSchema.Empty(204),
+    input: RemovePermissionRequest,
+    output: Empty(204),
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorPreconditionFailedException,
       lambdaErrorPublicPolicyException,
+      lambdaErrorResourceConflictException,
+      lambdaErrorResourceNotFoundException,
+      lambdaErrorServiceException,
+      lambdaErrorTooManyRequestsException,
+    ],
+  }) as const;
+
+const resumeDurableExecutionOperation = () =>
+  ({
+    name: "ResumeDurableExecution",
+    method: "POST",
+    path: "/2025-12-01/durable-executions/:DurableExecutionArn/resume",
+    idempotencyTokens: ["ClientToken"],
+    rest: {
+      status: 202,
+    },
+    requestFields: {
+      params: ResumeDurableExecutionRequest.mapFields(
+        pick(["DurableExecutionArn"]),
+      ),
+      payload: ResumeDurableExecutionRequest.mapFields(
+        pick(["ClientToken", "Reason"]),
+      ),
+    },
+    input: ResumeDurableExecutionRequest,
+    output: Empty(202),
+    errors: [
+      lambdaErrorInvalidParameterValueException,
+      lambdaErrorKMSAccessDeniedException,
+      lambdaErrorKMSDisabledException,
+      lambdaErrorKMSInvalidStateException,
+      lambdaErrorKMSNotFoundException,
+      lambdaErrorResourceConflictException,
       lambdaErrorResourceNotFoundException,
       lambdaErrorServiceException,
       lambdaErrorTooManyRequestsException,
@@ -2796,26 +3203,26 @@ const sendDurableExecutionCallbackFailureOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.SendDurableExecutionCallbackFailureRequest.mapFields(
-        FxStruct.pick(["CallbackId"]),
+      params: SendDurableExecutionCallbackFailureRequest.mapFields(
+        pick(["CallbackId"]),
       ),
-      payload: Schemas.SendDurableExecutionCallbackFailureRequest.pipe(
-        FxSchema.encodeTo(
+      payload: SendDurableExecutionCallbackFailureRequest.pipe(
+        encodeTo(
           awsJsonPayloadText(
-            Schemas.SendDurableExecutionCallbackFailureRequest.fields.Error,
+            SendDurableExecutionCallbackFailureRequest.fields.Error,
           ),
           {
-            encode: FxSchemaGetter.transform((value) => value.Error),
-            decode: FxSchemaGetter.forbidden(() => "Request encoder only"),
+            encode: transform((value) => value.Error),
+            decode: forbidden(() => "Request encoder only"),
           },
         ),
-        HttpApiSchema.asText({
+        asText({
           contentType: "application/json",
         }),
       ),
     },
-    input: Schemas.SendDurableExecutionCallbackFailureRequest,
-    output: HttpApiSchema.Empty(200),
+    input: SendDurableExecutionCallbackFailureRequest,
+    output: Empty(200),
     errors: [
       lambdaErrorCallbackTimeoutException,
       lambdaErrorInvalidParameterValueException,
@@ -2838,12 +3245,12 @@ const sendDurableExecutionCallbackHeartbeatOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.SendDurableExecutionCallbackHeartbeatRequest.mapFields(
-        FxStruct.pick(["CallbackId"]),
+      params: SendDurableExecutionCallbackHeartbeatRequest.mapFields(
+        pick(["CallbackId"]),
       ),
     },
-    input: Schemas.SendDurableExecutionCallbackHeartbeatRequest,
-    output: HttpApiSchema.Empty(200),
+    input: SendDurableExecutionCallbackHeartbeatRequest,
+    output: Empty(200),
     errors: [
       lambdaErrorCallbackTimeoutException,
       lambdaErrorInvalidParameterValueException,
@@ -2862,17 +3269,17 @@ const sendDurableExecutionCallbackSuccessOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.SendDurableExecutionCallbackSuccessRequest.mapFields(
-        FxStruct.pick(["CallbackId"]),
+      params: SendDurableExecutionCallbackSuccessRequest.mapFields(
+        pick(["CallbackId"]),
       ),
       payload: awsHttpBlobRequest(
-        Schemas.SendDurableExecutionCallbackSuccessRequest,
+        SendDurableExecutionCallbackSuccessRequest,
         (value) => value.Result,
         "application/octet-stream",
       ),
     },
-    input: Schemas.SendDurableExecutionCallbackSuccessRequest,
-    output: HttpApiSchema.Empty(200),
+    input: SendDurableExecutionCallbackSuccessRequest,
+    output: Empty(200),
     errors: [
       lambdaErrorCallbackTimeoutException,
       lambdaErrorInvalidParameterValueException,
@@ -2895,30 +3302,57 @@ const stopDurableExecutionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.StopDurableExecutionRequest.mapFields(
-        FxStruct.pick(["DurableExecutionArn"]),
+      params: StopDurableExecutionRequest.mapFields(
+        pick(["DurableExecutionArn"]),
       ),
-      payload: Schemas.StopDurableExecutionRequest.pipe(
-        FxSchema.encodeTo(
-          awsJsonPayloadText(Schemas.StopDurableExecutionRequest.fields.Error),
-          {
-            encode: FxSchemaGetter.transform((value) => value.Error),
-            decode: FxSchemaGetter.forbidden(() => "Request encoder only"),
-          },
-        ),
-        HttpApiSchema.asText({
+      payload: StopDurableExecutionRequest.pipe(
+        encodeTo(awsJsonPayloadText(StopDurableExecutionRequest.fields.Error), {
+          encode: transform((value) => value.Error),
+          decode: forbidden(() => "Request encoder only"),
+        }),
+        asText({
           contentType: "application/json",
         }),
       ),
     },
-    input: Schemas.StopDurableExecutionRequest,
-    output: Schemas.StopDurableExecutionResponseContent,
+    input: StopDurableExecutionRequest,
+    output: StopDurableExecutionResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorKMSAccessDeniedException,
       lambdaErrorKMSDisabledException,
       lambdaErrorKMSInvalidStateException,
       lambdaErrorKMSNotFoundException,
+      lambdaErrorResourceNotFoundException,
+      lambdaErrorServiceException,
+      lambdaErrorTooManyRequestsException,
+    ],
+  }) as const;
+
+const stopDurableExecutionsByFunctionOperation = () =>
+  ({
+    name: "StopDurableExecutionsByFunction",
+    method: "POST",
+    path: "/2025-12-01/functions/:FunctionName/durable-executions/stop",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: StopDurableExecutionsByFunctionRequest.mapFields(
+        pick(["FunctionName"]),
+      ),
+      query: StopDurableExecutionsByFunctionRequest.mapFields(
+        pick(["Qualifier"]),
+      ),
+      payload: StopDurableExecutionsByFunctionRequest.mapFields(
+        pick(["ExecutionStatuses", "DryRun", "StartedBefore", "StopReason"]),
+      ),
+    },
+    input: StopDurableExecutionsByFunctionRequest,
+    output: StopDurableExecutionsByFunctionResponseContent,
+    errors: [
+      lambdaErrorInvalidParameterValueException,
+      lambdaErrorResourceConflictException,
       lambdaErrorResourceNotFoundException,
       lambdaErrorServiceException,
       lambdaErrorTooManyRequestsException,
@@ -2934,11 +3368,11 @@ const tagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.TagResourceRequest.mapFields(FxStruct.pick(["Resource"])),
-      payload: Schemas.TagResourceRequest.mapFields(FxStruct.pick(["Tags"])),
+      params: TagResourceRequest.mapFields(pick(["Resource"])),
+      payload: TagResourceRequest.mapFields(pick(["Tags"])),
     },
-    input: Schemas.TagResourceRequest,
-    output: HttpApiSchema.Empty(204),
+    input: TagResourceRequest,
+    output: Empty(204),
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
@@ -2957,19 +3391,15 @@ const untagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas.UntagResourceRequest.mapFields(
-        FxStruct.pick(["Resource"]),
-      ),
-      query: Schemas.UntagResourceRequest.mapFields(
-        FxStruct.pick(["TagKeys"]),
-      ).pipe(
-        FxSchema.encodeKeys({
+      params: UntagResourceRequest.mapFields(pick(["Resource"])),
+      query: UntagResourceRequest.mapFields(pick(["TagKeys"])).pipe(
+        encodeKeys({
           TagKeys: "tagKeys",
         }),
       ),
     },
-    input: Schemas.UntagResourceRequest,
-    output: HttpApiSchema.Empty(204),
+    input: UntagResourceRequest,
+    output: Empty(204),
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
@@ -2988,20 +3418,13 @@ const updateAliasOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateAliasRequest.mapFields(
-        FxStruct.pick(["FunctionName", "Name"]),
-      ),
-      payload: Schemas.UpdateAliasRequest.mapFields(
-        FxStruct.pick([
-          "Description",
-          "FunctionVersion",
-          "RoutingConfig",
-          "RevisionId",
-        ]),
+      params: UpdateAliasRequest.mapFields(pick(["FunctionName", "Name"])),
+      payload: UpdateAliasRequest.mapFields(
+        pick(["Description", "FunctionVersion", "RoutingConfig", "RevisionId"]),
       ),
     },
-    input: Schemas.UpdateAliasRequest,
-    output: Schemas.UpdateAliasResponseContent,
+    input: UpdateAliasRequest,
+    output: UpdateAliasResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorPreconditionFailedException,
@@ -3021,19 +3444,19 @@ const updateCapacityProviderOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.UpdateCapacityProviderRequest.mapFields(
-        FxStruct.pick(["CapacityProviderName"]),
+      params: UpdateCapacityProviderRequest.mapFields(
+        pick(["CapacityProviderName"]),
       ),
-      payload: Schemas.UpdateCapacityProviderRequest.mapFields(
-        FxStruct.pick([
+      payload: UpdateCapacityProviderRequest.mapFields(
+        pick([
           "CapacityProviderScalingConfig",
           "PropagateTags",
           "TelemetryConfig",
         ]),
       ),
     },
-    input: Schemas.UpdateCapacityProviderRequest,
-    output: Schemas.UpdateCapacityProviderResponseContent,
+    input: UpdateCapacityProviderRequest,
+    output: UpdateCapacityProviderResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
@@ -3052,19 +3475,15 @@ const updateCodeSigningConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateCodeSigningConfigRequest.mapFields(
-        FxStruct.pick(["CodeSigningConfigArn"]),
+      params: UpdateCodeSigningConfigRequest.mapFields(
+        pick(["CodeSigningConfigArn"]),
       ),
-      payload: Schemas.UpdateCodeSigningConfigRequest.mapFields(
-        FxStruct.pick([
-          "Description",
-          "AllowedPublishers",
-          "CodeSigningPolicies",
-        ]),
+      payload: UpdateCodeSigningConfigRequest.mapFields(
+        pick(["Description", "AllowedPublishers", "CodeSigningPolicies"]),
       ),
     },
-    input: Schemas.UpdateCodeSigningConfigRequest,
-    output: Schemas.UpdateCodeSigningConfigResponseContent,
+    input: UpdateCodeSigningConfigRequest,
+    output: UpdateCodeSigningConfigResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceNotFoundException,
@@ -3081,11 +3500,9 @@ const updateEventSourceMappingOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas.UpdateEventSourceMappingRequest.mapFields(
-        FxStruct.pick(["UUID"]),
-      ),
-      payload: Schemas.UpdateEventSourceMappingRequest.mapFields(
-        FxStruct.pick([
+      params: UpdateEventSourceMappingRequest.mapFields(pick(["UUID"])),
+      payload: UpdateEventSourceMappingRequest.mapFields(
+        pick([
           "BatchSize",
           "KMSKeyArn",
           "MaximumRetryAttempts",
@@ -3110,8 +3527,8 @@ const updateEventSourceMappingOperation = () =>
         ]),
       ),
     },
-    input: Schemas.UpdateEventSourceMappingRequest,
-    output: Schemas.UpdateEventSourceMappingResponseContent,
+    input: UpdateEventSourceMappingRequest,
+    output: UpdateEventSourceMappingResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
@@ -3131,11 +3548,9 @@ const updateFunctionCodeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateFunctionCodeRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
-      payload: Schemas.UpdateFunctionCodeRequest.mapFields(
-        FxStruct.pick([
+      params: UpdateFunctionCodeRequest.mapFields(pick(["FunctionName"])),
+      payload: UpdateFunctionCodeRequest.mapFields(
+        pick([
           "S3ObjectVersion",
           "DryRun",
           "ImageUri",
@@ -3151,8 +3566,8 @@ const updateFunctionCodeOperation = () =>
         ]),
       ),
     },
-    input: Schemas.UpdateFunctionCodeRequest,
-    output: Schemas.UpdateFunctionCodeResponseContent,
+    input: UpdateFunctionCodeRequest,
+    output: UpdateFunctionCodeResponseContent,
     errors: [
       lambdaErrorCodeSigningConfigNotFoundException,
       lambdaErrorCodeStorageExceededException,
@@ -3176,11 +3591,11 @@ const updateFunctionConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateFunctionConfigurationRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
+      params: UpdateFunctionConfigurationRequest.mapFields(
+        pick(["FunctionName"]),
       ),
-      payload: Schemas.UpdateFunctionConfigurationRequest.mapFields(
-        FxStruct.pick([
+      payload: UpdateFunctionConfigurationRequest.mapFields(
+        pick([
           "ImageConfig",
           "MemorySize",
           "KMSKeyArn",
@@ -3196,16 +3611,18 @@ const updateFunctionConfigurationOperation = () =>
           "RevisionId",
           "Role",
           "FileSystemConfigs",
+          "AcceleratorConfig",
           "Runtime",
           "LoggingConfig",
           "Environment",
+          "RuntimeConfig",
           "EphemeralStorage",
           "Layers",
         ]),
       ),
     },
-    input: Schemas.UpdateFunctionConfigurationRequest,
-    output: Schemas.UpdateFunctionConfigurationResponseContent,
+    input: UpdateFunctionConfigurationRequest,
+    output: UpdateFunctionConfigurationResponseContent,
     errors: [
       lambdaErrorCodeSigningConfigNotFoundException,
       lambdaErrorCodeVerificationFailedException,
@@ -3228,22 +3645,22 @@ const updateFunctionEventInvokeConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateFunctionEventInvokeConfigRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
+      params: UpdateFunctionEventInvokeConfigRequest.mapFields(
+        pick(["FunctionName"]),
       ),
-      query: Schemas.UpdateFunctionEventInvokeConfigRequest.mapFields(
-        FxStruct.pick(["Qualifier"]),
+      query: UpdateFunctionEventInvokeConfigRequest.mapFields(
+        pick(["Qualifier"]),
       ),
-      payload: Schemas.UpdateFunctionEventInvokeConfigRequest.mapFields(
-        FxStruct.pick([
+      payload: UpdateFunctionEventInvokeConfigRequest.mapFields(
+        pick([
           "MaximumRetryAttempts",
           "DestinationConfig",
           "MaximumEventAgeInSeconds",
         ]),
       ),
     },
-    input: Schemas.UpdateFunctionEventInvokeConfigRequest,
-    output: Schemas.UpdateFunctionEventInvokeConfigResponseContent,
+    input: UpdateFunctionEventInvokeConfigRequest,
+    output: UpdateFunctionEventInvokeConfigResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
@@ -3262,18 +3679,37 @@ const updateFunctionUrlConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateFunctionUrlConfigRequest.mapFields(
-        FxStruct.pick(["FunctionName"]),
-      ),
-      query: Schemas.UpdateFunctionUrlConfigRequest.mapFields(
-        FxStruct.pick(["Qualifier"]),
-      ),
-      payload: Schemas.UpdateFunctionUrlConfigRequest.mapFields(
-        FxStruct.pick(["InvokeMode", "AuthType", "Cors"]),
+      params: UpdateFunctionUrlConfigRequest.mapFields(pick(["FunctionName"])),
+      query: UpdateFunctionUrlConfigRequest.mapFields(pick(["Qualifier"])),
+      payload: UpdateFunctionUrlConfigRequest.mapFields(
+        pick(["InvokeMode", "AuthType", "Cors"]),
       ),
     },
-    input: Schemas.UpdateFunctionUrlConfigRequest,
-    output: Schemas.UpdateFunctionUrlConfigResponseContent,
+    input: UpdateFunctionUrlConfigRequest,
+    output: UpdateFunctionUrlConfigResponseContent,
+    errors: [
+      lambdaErrorInvalidParameterValueException,
+      lambdaErrorResourceConflictException,
+      lambdaErrorResourceNotFoundException,
+      lambdaErrorServiceException,
+      lambdaErrorTooManyRequestsException,
+    ],
+  }) as const;
+
+const updateLayerOperation = () =>
+  ({
+    name: "UpdateLayer",
+    method: "PUT",
+    path: "/2018-10-31/layers/:LayerName",
+    rest: {
+      status: 202,
+    },
+    requestFields: {
+      params: UpdateLayerRequest.mapFields(pick(["LayerName"])),
+      payload: UpdateLayerRequest.mapFields(pick(["Description"])),
+    },
+    input: UpdateLayerRequest,
+    output: UpdateLayerResponseContent,
     errors: [
       lambdaErrorInvalidParameterValueException,
       lambdaErrorResourceConflictException,
@@ -3285,91 +3721,109 @@ const updateFunctionUrlConfigOperation = () =>
 
 /** Adds permissions to the resource-based policy of a version of an Lambda layer. Use this action to grant layer usage permission to other accounts. You can grant permission to a single account, all accounts in an organization, or all Amazon Web Services accounts. */
 export const makeAddLayerVersionPermission = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(addLayerVersionPermissionOperation()),
   );
 
 /** Grants a principal permission to use a function. You can apply the policy at the function level, or specify a qualifier to restrict access to a single version or alias. If you use a qualifier, the invoker must use the full Amazon Resource Name (ARN) of that version or alias to invoke the function. Note: Lambda does not support adding policies to version $LATEST. */
 export const makeAddPermission = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(addPermissionOperation()),
+  );
+
+/** Cancels a job. The job status changes to CANCELLING, and then to CANCELLED. If the job finishes before Lambda processes the cancellation, its status changes to COMPLETED, FAILED, or TIMED_OUT instead. Executions that the job already stopped stay stopped. */
+export const makeCancelDurableExecutionJob = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(lambdaService)(cancelDurableExecutionJobOperation()),
   );
 
 /** Saves the progress of a durable function execution during runtime. This API is used by the Lambda durable functions SDK to checkpoint completed steps and schedule asynchronous operations. You typically don't need to call this API directly as the SDK handles checkpointing automatically. */
 export const makeCheckpointDurableExecution = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(checkpointDurableExecutionOperation()),
   );
 
 /** Creates an alias for a Lambda Event Function version. Use aliases to provide clients with a function identifier that you can update to invoke a different version. */
 export const makeCreateAlias = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(createAliasOperation()),
   );
 
 /** Creates a capacity provider that manages compute resources for Lambda Event Functions */
 export const makeCreateCapacityProvider = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(createCapacityProviderOperation()),
   );
 
 /** Creates a code signing configuration. A code signing configuration defines a list of allowed signing profiles and defines the code-signing validation policy (action to be taken if deployment validation checks fail). */
 export const makeCreateCodeSigningConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(createCodeSigningConfigOperation()),
   );
 
 /** Creates a mapping between an event source and an Lambda Event Function. Lambda reads items from the event source and invokes the function. */
 export const makeCreateEventSourceMapping = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(createEventSourceMappingOperation()),
   );
 
 /** Creates a Lambda Event Function. To create a function, you need a deployment package and an execution role. The deployment package is a .zip file archive or container image that contains your function code. The execution role grants the function permission to use Amazon Web Services services, such as Amazon CloudWatch Logs for log streaming and X-Ray for request tracing. */
 export const makeCreateFunction = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(createFunctionOperation()),
   );
 
 /** Creates a Lambda function URL with the specified configuration parameters. A function URL is a dedicated HTTP(S) endpoint that you can use to invoke your function. */
 export const makeCreateFunctionUrlConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(createFunctionUrlConfigOperation()),
+  );
+
+/** Creates an Lambda layer resource. You can add a description and tags to the layer. You can use tags with attribute-based access control (ABAC) to control access to the layer and its versions. For more information, see Define permissions based on attributes with ABAC authorization. To add a version to the layer, use PublishLayerVersion. */
+export const makeCreateLayer = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(lambdaService)(createLayerOperation()),
   );
 
 /** Deletes a Lambda Event Function alias. Success means AWS accepted the request. */
 export const makeDeleteAlias = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(deleteAliasOperation()),
   );
 
 /** Deletes a capacity provider. You cannot delete a capacity provider that is currently being used by Lambda functions. */
 export const makeDeleteCapacityProvider = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(deleteCapacityProviderOperation()),
   );
 
 /** Deletes the code signing configuration. You can delete the code signing configuration only if no function is using it. Success means AWS accepted the request. */
 export const makeDeleteCodeSigningConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(deleteCodeSigningConfigOperation()),
+  );
+
+/** Deletes a completed Lambda durable execution and its data. The execution must be in a terminal state (SUCCEEDED, FAILED, STOPPED, or TIMED_OUT). Otherwise, this operation returns a ResourceConflictException. */
+export const makeDeleteDurableExecution = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(lambdaService)(deleteDurableExecutionOperation()),
   );
 
 /** Deletes an event source mapping. You can get the identifier of a mapping from the output of ListEventSourceMappings. */
 export const makeDeleteEventSourceMapping = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(deleteEventSourceMappingOperation()),
   );
 
 /** Deletes a Lambda Event Function. To delete a specific function version, use the Qualifier parameter. Otherwise, all versions and aliases are deleted. This doesn't require the user to have explicit permissions for DeleteAlias. */
 export const makeDeleteFunction = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(deleteFunctionOperation()),
   );
 
 /** Removes the code signing configuration from the function. Success means AWS accepted the request. */
 export const makeDeleteFunctionCodeSigningConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(
       deleteFunctionCodeSigningConfigOperation(),
     ),
@@ -3377,13 +3831,13 @@ export const makeDeleteFunctionCodeSigningConfig = () =>
 
 /** Removes a concurrent execution limit from a Lambda Event Function. Success means AWS accepted the request. */
 export const makeDeleteFunctionConcurrency = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(deleteFunctionConcurrencyOperation()),
   );
 
 /** Deletes the configuration for asynchronous invocation for a function, version, or alias. Success means AWS accepted the request. */
 export const makeDeleteFunctionEventInvokeConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(
       deleteFunctionEventInvokeConfigOperation(),
     ),
@@ -3391,19 +3845,25 @@ export const makeDeleteFunctionEventInvokeConfig = () =>
 
 /** Deletes a Lambda function URL. When you delete a function URL, you can't recover it. Creating a new function URL results in a different URL address. Success means AWS accepted the request. */
 export const makeDeleteFunctionUrlConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(deleteFunctionUrlConfigOperation()),
+  );
+
+/** Deletes an Lambda layer resource and all of its versions. Lambda also deletes the permissions of each version and the tags of the layer. */
+export const makeDeleteLayer = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(lambdaService)(deleteLayerOperation()),
   );
 
 /** Deletes a version of an Lambda layer. Deleted versions can no longer be viewed or added to functions. To avoid breaking functions, a copy of the version remains in Lambda until no functions refer to it. Success means AWS accepted the request. */
 export const makeDeleteLayerVersion = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(deleteLayerVersionOperation()),
   );
 
 /** Deletes the provisioned concurrency configuration for a function. Success means AWS accepted the request. */
 export const makeDeleteProvisionedConcurrencyConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(
       deleteProvisionedConcurrencyConfigOperation(),
     ),
@@ -3411,133 +3871,145 @@ export const makeDeleteProvisionedConcurrencyConfig = () =>
 
 /** Deletes a resource-based policy from a Lambda resource. Success means AWS accepted the request. */
 export const makeDeleteResourcePolicy = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(deleteResourcePolicyOperation()),
   );
 
 /** Retrieves details about your account's limits and usage in an Amazon Web Services Region. */
 export const makeGetAccountSettings = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getAccountSettingsOperation()),
   );
 
 /** Returns details about a Lambda Event Function alias. */
 export const makeGetAlias = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getAliasOperation()),
   );
 
 /** Retrieves information about a specific capacity provider, including its configuration, state, and associated resources. */
 export const makeGetCapacityProvider = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getCapacityProviderOperation()),
   );
 
 /** Returns information about the specified code signing configuration. */
 export const makeGetCodeSigningConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getCodeSigningConfigOperation()),
   );
 
 /** Retrieves detailed information about a specific durable execution, including its current status, input payload, result or error information, and execution metadata such as start time and usage statistics. */
 export const makeGetDurableExecution = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getDurableExecutionOperation()),
   );
 
 /** Retrieves the execution history for a durable execution, showing all the steps, callbacks, and events that occurred during the execution. This provides a detailed audit trail of the execution's progress over time. This call returns one page. Use getDurableExecutionHistoryPages to read subsequent pages. */
 export const makeGetDurableExecutionHistory = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getDurableExecutionHistoryOperation()),
+  );
+
+/** Returns details about a job, including its status. For a StopDurableExecutionsByFunction job, the response also includes the filters that you specified and how many executions the job has stopped. Lambda keeps a job for at least 90 days after it finishes. */
+export const makeGetDurableExecutionJob = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(lambdaService)(getDurableExecutionJobOperation()),
   );
 
 /** Retrieves the current execution state required for the replay process during durable function execution. This API is used by the Lambda durable functions SDK to get state information needed for replay. You typically don't need to call this API directly as the SDK handles state management automatically. This call returns one page. Use getDurableExecutionStatePages to read subsequent pages. */
 export const makeGetDurableExecutionState = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getDurableExecutionStateOperation()),
   );
 
 /** Returns details about an event source mapping. You can get the identifier of a mapping from the output of ListEventSourceMappings. */
 export const makeGetEventSourceMapping = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getEventSourceMappingOperation()),
   );
 
 /** Returns information about a Lambda Event Function or function version, with a link to download the deployment package that's valid for 10 minutes. If you specify a function version, only details that are specific to that version are returned. */
 export const makeGetFunction = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getFunctionOperation()),
   );
 
 /** Returns the code signing configuration for the specified function. */
 export const makeGetFunctionCodeSigningConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getFunctionCodeSigningConfigOperation()),
   );
 
 /** Returns details about the reserved concurrency configuration for a function. To set a concurrency limit for a function, use PutFunctionConcurrency. */
 export const makeGetFunctionConcurrency = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getFunctionConcurrencyOperation()),
   );
 
 /** Returns the version-specific settings of a Lambda Event Function or version. The output includes only options that can vary between versions of a function. To modify these settings, use UpdateFunctionConfiguration. */
 export const makeGetFunctionConfiguration = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getFunctionConfigurationOperation()),
   );
 
 /** Retrieves the configuration for asynchronous invocation for a function, version, or alias. */
 export const makeGetFunctionEventInvokeConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getFunctionEventInvokeConfigOperation()),
   );
 
 /** Returns your function's recursive loop detection configuration. */
 export const makeGetFunctionRecursionConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getFunctionRecursionConfigOperation()),
   );
 
 /** Retrieves the scaling configuration for a Lambda Managed Instances function. */
 export const makeGetFunctionScalingConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getFunctionScalingConfigOperation()),
   );
 
 /** Returns details about a Lambda function URL. */
 export const makeGetFunctionUrlConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getFunctionUrlConfigOperation()),
+  );
+
+/** Gets information about an Lambda layer resource, including its state and description. To get information about a version of the layer, use GetLayerVersion. */
+export const makeGetLayer = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(lambdaService)(getLayerOperation()),
   );
 
 /** Returns information about a version of an Lambda layer, with a link to download the layer archive that's valid for 10 minutes. */
 export const makeGetLayerVersion = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getLayerVersionOperation()),
   );
 
 /** Returns information about a version of an Lambda layer, with a link to download the layer archive that's valid for 10 minutes. */
 export const makeGetLayerVersionByArn = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getLayerVersionByArnOperation()),
   );
 
 /** Returns the permission policy for a version of an Lambda layer. For more information, see AddLayerVersionPermission. */
 export const makeGetLayerVersionPolicy = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getLayerVersionPolicyOperation()),
   );
 
 /** Returns the resource-based IAM policy for a function, version, or alias. */
 export const makeGetPolicy = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getPolicyOperation()),
   );
 
 /** Retrieves the provisioned concurrency configuration for a function's alias or version. */
 export const makeGetProvisionedConcurrencyConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(
       getProvisionedConcurrencyConfigOperation(),
     ),
@@ -3545,50 +4017,48 @@ export const makeGetProvisionedConcurrencyConfig = () =>
 
 /** Retrieves the resource-based policy attached to a Lambda resource. */
 export const makeGetResourcePolicy = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getResourcePolicyOperation()),
   );
 
 /** Retrieves the runtime management configuration for a function's version. If the runtime update mode is Manual, this includes the ARN of the runtime version and the runtime update mode. If the runtime update mode is Auto or Function update, this includes the runtime update mode and null is returned for the ARN. For more information, see Runtime updates. */
 export const makeGetRuntimeManagementConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(getRuntimeManagementConfigOperation()),
   );
 
 /** Invokes a Lambda Event Function. You can invoke a function synchronously (and wait for the response), or asynchronously. By default, Lambda invokes your function synchronously (i.e. theInvocationType is RequestResponse). To invoke a function asynchronously, set InvocationType to Event. Lambda passes the ClientContext object to your function for synchronous invocations only. */
 export const makeInvoke = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(invokeOperation()),
   );
 
 /** For asynchronous function invocation, use Invoke. */
 export const makeInvokeAsync = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(invokeAsyncOperation()),
   );
 
 /** Configure your Lambda Event Functions to stream response payloads back to clients. For more information, see Configuring a Lambda function to stream responses. The response includes metadata and an event stream. Keep the Effect scope open while reading the stream. */
 export const makeInvokeWithResponseStream = () =>
-  FxEffect.map(AwsClient, (aws) =>
-    FxFunction.flow(
+  map(AwsClient, (aws) =>
+    flow(
       aws.bindEventStreamResponseOperation(lambdaService)(
         invokeWithResponseStreamOperation(),
-        FxSchema.Union([
-          FxSchema.Struct({
-            eventType: FxSchema.Literal("InvokeComplete"),
-            payload: awsJsonEventPayload(
-              Schemas.InvokeWithResponseStreamCompleteEvent,
-            ),
+        Union([
+          Struct({
+            eventType: Literal("InvokeComplete"),
+            payload: awsJsonEventPayload(InvokeWithResponseStreamCompleteEvent),
           }),
-          FxSchema.Struct({
-            eventType: FxSchema.Literal("PayloadChunk"),
+          Struct({
+            eventType: Literal("PayloadChunk"),
             payload: awsHttpBlobBody("Payload"),
           }),
-        ]).pipe(FxSchema.toTaggedUnion("eventType")),
+        ]).pipe(toTaggedUnion("eventType")),
         readAwsEventStream,
       ),
-      FxEffect.map((response) =>
-        FxStruct.assign(response.headers, {
+      map((response) =>
+        assign(response.headers, {
           EventStream: response.body,
           StatusCode: response.status,
         }),
@@ -3598,25 +4068,31 @@ export const makeInvokeWithResponseStream = () =>
 
 /** Returns a list of aliases for a Lambda Event Function. This call returns one page. Use listAliasesPages to read subsequent pages. */
 export const makeListAliases = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(listAliasesOperation()),
   );
 
 /** Returns a list of capacity providers in your account. This call returns one page. Use listCapacityProvidersPages to read subsequent pages. */
 export const makeListCapacityProviders = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(listCapacityProvidersOperation()),
   );
 
 /** Returns a list of code signing configurations. A request returns up to 10,000 configurations per call. You can use the MaxItems parameter to return fewer configurations per call. This call returns one page. Use listCodeSigningConfigsPages to read subsequent pages. */
 export const makeListCodeSigningConfigs = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(listCodeSigningConfigsOperation()),
+  );
+
+/** Returns the jobs for a Lambda durable function, newest first. You can filter the results by job status, job type, and whether the job is a dry run. This call returns one page. Use listDurableExecutionJobsPages to read subsequent pages. */
+export const makeListDurableExecutionJobs = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(lambdaService)(listDurableExecutionJobsOperation()),
   );
 
 /** Returns a list of durable executions for a specified Lambda function. You can filter the results by execution name, status, and start time range. This API supports pagination for large result sets. This call returns one page. Use listDurableExecutionsByFunctionPages to read subsequent pages. */
 export const makeListDurableExecutionsByFunction = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(
       listDurableExecutionsByFunctionOperation(),
     ),
@@ -3624,25 +4100,25 @@ export const makeListDurableExecutionsByFunction = () =>
 
 /** Lists event source mappings. Specify an EventSourceArn to show only event source mappings for a single event source. This call returns one page. Use listEventSourceMappingsPages to read subsequent pages. */
 export const makeListEventSourceMappings = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(listEventSourceMappingsOperation()),
   );
 
 /** Retrieves a list of configurations for asynchronous invocation for a Lambda Event Function. To retrieve more configurations, use the Marker parameter. This call returns one page. Use listFunctionEventInvokeConfigsPages to read subsequent pages. */
 export const makeListFunctionEventInvokeConfigs = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(listFunctionEventInvokeConfigsOperation()),
   );
 
 /** Returns a list of Lambda function URLs for the specified function. This call returns one page. Use listFunctionUrlConfigsPages to read subsequent pages. */
 export const makeListFunctionUrlConfigs = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(listFunctionUrlConfigsOperation()),
   );
 
 /** Returns a list of function versions that are configured to use a specific capacity provider. This call returns one page. Use listFunctionVersionsByCapacityProviderPages to read subsequent pages. */
 export const makeListFunctionVersionsByCapacityProvider = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(
       listFunctionVersionsByCapacityProviderOperation(),
     ),
@@ -3650,13 +4126,13 @@ export const makeListFunctionVersionsByCapacityProvider = () =>
 
 /** Returns a list of Lambda Event Functions, with the version-specific configuration of each. Lambda returns up to 50 functions per call. This call returns one page. Use listFunctionsPages to read subsequent pages. */
 export const makeListFunctions = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(listFunctionsOperation()),
   );
 
 /** List the functions that use the specified code signing configuration. You can use this method prior to deleting a code signing configuration, to verify that no functions are using it. This call returns one page. Use listFunctionsByCodeSigningConfigPages to read subsequent pages. */
 export const makeListFunctionsByCodeSigningConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(
       listFunctionsByCodeSigningConfigOperation(),
     ),
@@ -3664,81 +4140,87 @@ export const makeListFunctionsByCodeSigningConfig = () =>
 
 /** Lists the versions of an Lambda layer. Versions that have been deleted aren't listed. Specify a runtime identifier to list only versions that indicate that they're compatible with that runtime. Specify a compatible architecture to include only layer versions that are compatible with that architecture. This call returns one page. Use listLayerVersionsPages to read subsequent pages. */
 export const makeListLayerVersions = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(listLayerVersionsOperation()),
   );
 
 /** Lists Lambda layers and shows information about the latest version of each. Specify a runtime identifier to list only layers that indicate that they're compatible with that runtime. Specify a compatible architecture to include only layers that are compatible with that instruction set architecture. This call returns one page. Use listLayersPages to read subsequent pages. */
 export const makeListLayers = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(listLayersOperation()),
   );
 
 /** Retrieves a list of provisioned concurrency configurations for a function. This call returns one page. Use listProvisionedConcurrencyConfigsPages to read subsequent pages. */
 export const makeListProvisionedConcurrencyConfigs = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(
       listProvisionedConcurrencyConfigsOperation(),
     ),
   );
 
-/** Returns a function, event source mapping, or code signing configuration's tags. You can also view function tags with GetFunction. */
+/** Returns the tags of a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer. You can also view function tags with GetFunction. */
 export const makeListTags = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(listTagsOperation()),
   );
 
 /** Returns a list of versions of a Lambda Event Function, with the version-specific configuration of each. Lambda returns up to 50 versions per call. This call returns one page. Use listVersionsByFunctionPages to read subsequent pages. */
 export const makeListVersionsByFunction = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(listVersionsByFunctionOperation()),
+  );
+
+/** Pauses a running durable execution. While an execution is paused, Lambda doesn't invoke your function, but pending operations such as waits and callbacks continue to complete. Success means AWS accepted the request. */
+export const makePauseDurableExecution = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(lambdaService)(pauseDurableExecutionOperation()),
   );
 
 /** Creates an Lambda layer from a ZIP archive. Each time you call PublishLayerVersion with the same layer name, a new version is created. */
 export const makePublishLayerVersion = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(publishLayerVersionOperation()),
   );
 
 /** Creates a version from the current code and configuration of a Lambda Event Function. Use versions to create a snapshot of your function code and configuration that doesn't change. */
 export const makePublishVersion = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(publishVersionOperation()),
   );
 
 /** Update the code signing configuration for the function. Changes to the code signing configuration take effect the next time a user tries to deploy a code package to the function. */
 export const makePutFunctionCodeSigningConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(putFunctionCodeSigningConfigOperation()),
   );
 
 /** Sets the maximum number of simultaneous executions for a Lambda Event Function, and reserves capacity for that concurrency level. */
 export const makePutFunctionConcurrency = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(putFunctionConcurrencyOperation()),
   );
 
 /** Configures options for asynchronous invocation on a function, version, or alias. If a configuration already exists for a function, version, or alias, this operation overwrites it. If you exclude any settings, they are removed. To set one option without affecting existing settings for other options, use UpdateFunctionEventInvokeConfig. */
 export const makePutFunctionEventInvokeConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(putFunctionEventInvokeConfigOperation()),
   );
 
 /** Sets the recursive loop detection configuration for a Lambda Event Function. */
 export const makePutFunctionRecursionConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(putFunctionRecursionConfigOperation()),
   );
 
 /** Sets the scaling configuration for a Lambda Managed Instances function. The scaling configuration defines the minimum and maximum number of execution environments that can be provisioned for the function, allowing you to control scaling behavior and resource allocation. */
 export const makePutFunctionScalingConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(putFunctionScalingConfigOperation()),
   );
 
 /** Adds a provisioned concurrency configuration to a function's alias or version. */
 export const makePutProvisionedConcurrencyConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(
       putProvisionedConcurrencyConfigOperation(),
     ),
@@ -3746,31 +4228,37 @@ export const makePutProvisionedConcurrencyConfig = () =>
 
 /** Adds a resource-based policy to a Lambda resource. Resource-based policies grant access to other Amazon Web Services accounts, organizations, or services. Resource-based policies apply to a single Lambda resource (for example, a function, function version, or function alias). */
 export const makePutResourcePolicy = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(putResourcePolicyOperation()),
   );
 
 /** Sets the runtime management configuration for a function's version. For more information, see Runtime updates. */
 export const makePutRuntimeManagementConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(putRuntimeManagementConfigOperation()),
   );
 
 /** Removes a statement from the permissions policy for a version of an Lambda layer. For more information, see AddLayerVersionPermission. Success means AWS accepted the request. */
 export const makeRemoveLayerVersionPermission = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(removeLayerVersionPermissionOperation()),
   );
 
 /** Revokes function-use permission from an Amazon Web Services service or another Amazon Web Services account. You can get the ID of the statement from the output of GetPolicy. Success means AWS accepted the request. */
 export const makeRemovePermission = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(removePermissionOperation()),
+  );
+
+/** Resumes a paused durable execution. If the pause interrupted an invocation, or an operation completed while the execution was paused, Lambda invokes your function. Otherwise, the execution continues to wait for its pending operations. Success means AWS accepted the request. */
+export const makeResumeDurableExecution = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(lambdaService)(resumeDurableExecutionOperation()),
   );
 
 /** Sends a failure response for a callback operation in a durable execution. Use this API when an external system cannot complete a callback operation successfully. Success means AWS accepted the request. */
 export const makeSendDurableExecutionCallbackFailure = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(
       sendDurableExecutionCallbackFailureOperation(),
     ),
@@ -3778,7 +4266,7 @@ export const makeSendDurableExecutionCallbackFailure = () =>
 
 /** Sends a heartbeat signal for a long-running callback operation to prevent timeout. Use this API to extend the callback timeout period while the external operation is still in progress. Success means AWS accepted the request. */
 export const makeSendDurableExecutionCallbackHeartbeat = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(
       sendDurableExecutionCallbackHeartbeatOperation(),
     ),
@@ -3786,69 +4274,77 @@ export const makeSendDurableExecutionCallbackHeartbeat = () =>
 
 /** Sends a successful completion response for a callback operation in a durable execution. Use this API when an external system has successfully completed a callback operation. Success means AWS accepted the request. */
 export const makeSendDurableExecutionCallbackSuccess = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(
       sendDurableExecutionCallbackSuccessOperation(),
     ),
   );
 
-/** Stops a running durable execution. The execution transitions to STOPPED status and cannot be resumed. Any in-progress operations are terminated. */
+/** Stops a running or paused durable execution. The execution transitions to STOPPED status and cannot be resumed. Any in-progress operations are terminated. */
 export const makeStopDurableExecution = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(stopDurableExecutionOperation()),
   );
 
-/** Adds tags to a function, event source mapping, or code signing configuration. Success means AWS accepted the request. */
+/** Starts a durable execution job that stops the durable executions of a Lambda durable function that match the filters. Stopped executions change to STOPPED and can't be resumed. You get a job ID back right away. To track the job, call GetDurableExecutionJob, and to stop it, call CancelDurableExecutionJob. */
+export const makeStopDurableExecutionsByFunction = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(lambdaService)(
+      stopDurableExecutionsByFunctionOperation(),
+    ),
+  );
+
+/** Adds tags to a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(tagResourceOperation()),
   );
 
-/** Removes tags from a function, event source mapping, or code signing configuration. Success means AWS accepted the request. */
+/** Removes tags from a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(untagResourceOperation()),
   );
 
 /** Updates the configuration of a Lambda Event Function alias. */
 export const makeUpdateAlias = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(updateAliasOperation()),
   );
 
 /** Updates the configuration of an existing capacity provider. */
 export const makeUpdateCapacityProvider = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(updateCapacityProviderOperation()),
   );
 
 /** Update the code signing configuration. Changes to the code signing configuration take effect the next time a user tries to deploy a code package to the function. */
 export const makeUpdateCodeSigningConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(updateCodeSigningConfigOperation()),
   );
 
 /** Updates an event source mapping. You can change the function that Lambda invokes, or pause invocation and resume later from the same location. */
 export const makeUpdateEventSourceMapping = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(updateEventSourceMappingOperation()),
   );
 
 /** Updates a Lambda Event Function's code. If code signing is enabled for the function, the code package must be signed by a trusted publisher. For more information, see Configuring code signing for Lambda. */
 export const makeUpdateFunctionCode = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(updateFunctionCodeOperation()),
   );
 
 /** Modifies the version-specific settings of a Lambda Event Function. */
 export const makeUpdateFunctionConfiguration = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(updateFunctionConfigurationOperation()),
   );
 
 /** Updates the configuration for asynchronous invocation for a function, version, or alias. */
 export const makeUpdateFunctionEventInvokeConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(
       updateFunctionEventInvokeConfigOperation(),
     ),
@@ -3856,396 +4352,419 @@ export const makeUpdateFunctionEventInvokeConfig = () =>
 
 /** Updates the configuration for a function URL of a Lambda Event Function. */
 export const makeUpdateFunctionUrlConfig = () =>
-  FxEffect.map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaService)(updateFunctionUrlConfigOperation()),
   );
 
+/** Updates the description of an Lambda layer resource. The layer must be in the Active state. To change the layer's tags, use TagResource. */
+export const makeUpdateLayer = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(lambdaService)(updateLayerOperation()),
+  );
+
 /** The makeLambdaClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeLambdaClient = /* @__PURE__ */ FxEffect.map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(lambdaService);
-    const bindEventStreamResponseOperation =
-      aws.bindEventStreamResponseOperation(lambdaService);
-    const bindOperationPages = aws.bindOperationPages(lambdaService);
-    const getDurableExecutionHistoryOperationDefinition =
-      getDurableExecutionHistoryOperation();
-    const getDurableExecutionStateOperationDefinition =
-      getDurableExecutionStateOperation();
-    const listAliasesOperationDefinition = listAliasesOperation();
-    const listCapacityProvidersOperationDefinition =
-      listCapacityProvidersOperation();
-    const listCodeSigningConfigsOperationDefinition =
-      listCodeSigningConfigsOperation();
-    const listDurableExecutionsByFunctionOperationDefinition =
-      listDurableExecutionsByFunctionOperation();
-    const listEventSourceMappingsOperationDefinition =
-      listEventSourceMappingsOperation();
-    const listFunctionEventInvokeConfigsOperationDefinition =
-      listFunctionEventInvokeConfigsOperation();
-    const listFunctionUrlConfigsOperationDefinition =
-      listFunctionUrlConfigsOperation();
-    const listFunctionVersionsByCapacityProviderOperationDefinition =
-      listFunctionVersionsByCapacityProviderOperation();
-    const listFunctionsOperationDefinition = listFunctionsOperation();
-    const listFunctionsByCodeSigningConfigOperationDefinition =
-      listFunctionsByCodeSigningConfigOperation();
-    const listLayerVersionsOperationDefinition = listLayerVersionsOperation();
-    const listLayersOperationDefinition = listLayersOperation();
-    const listProvisionedConcurrencyConfigsOperationDefinition =
-      listProvisionedConcurrencyConfigsOperation();
-    const listVersionsByFunctionOperationDefinition =
-      listVersionsByFunctionOperation();
-    return {
-      /** Adds permissions to the resource-based policy of a version of an Lambda layer. Use this action to grant layer usage permission to other accounts. You can grant permission to a single account, all accounts in an organization, or all Amazon Web Services accounts. */
-      addLayerVersionPermission: bindOperation(
-        addLayerVersionPermissionOperation(),
-      ),
-      /** Grants a principal permission to use a function. You can apply the policy at the function level, or specify a qualifier to restrict access to a single version or alias. If you use a qualifier, the invoker must use the full Amazon Resource Name (ARN) of that version or alias to invoke the function. Note: Lambda does not support adding policies to version $LATEST. */
-      addPermission: bindOperation(addPermissionOperation()),
-      /** Saves the progress of a durable function execution during runtime. This API is used by the Lambda durable functions SDK to checkpoint completed steps and schedule asynchronous operations. You typically don't need to call this API directly as the SDK handles checkpointing automatically. */
-      checkpointDurableExecution: bindOperation(
-        checkpointDurableExecutionOperation(),
-      ),
-      /** Creates an alias for a Lambda Event Function version. Use aliases to provide clients with a function identifier that you can update to invoke a different version. */
-      createAlias: bindOperation(createAliasOperation()),
-      /** Creates a capacity provider that manages compute resources for Lambda Event Functions */
-      createCapacityProvider: bindOperation(createCapacityProviderOperation()),
-      /** Creates a code signing configuration. A code signing configuration defines a list of allowed signing profiles and defines the code-signing validation policy (action to be taken if deployment validation checks fail). */
-      createCodeSigningConfig: bindOperation(
-        createCodeSigningConfigOperation(),
-      ),
-      /** Creates a mapping between an event source and an Lambda Event Function. Lambda reads items from the event source and invokes the function. */
-      createEventSourceMapping: bindOperation(
-        createEventSourceMappingOperation(),
-      ),
-      /** Creates a Lambda Event Function. To create a function, you need a deployment package and an execution role. The deployment package is a .zip file archive or container image that contains your function code. The execution role grants the function permission to use Amazon Web Services services, such as Amazon CloudWatch Logs for log streaming and X-Ray for request tracing. */
-      createFunction: bindOperation(createFunctionOperation()),
-      /** Creates a Lambda function URL with the specified configuration parameters. A function URL is a dedicated HTTP(S) endpoint that you can use to invoke your function. */
-      createFunctionUrlConfig: bindOperation(
-        createFunctionUrlConfigOperation(),
-      ),
-      /** Deletes a Lambda Event Function alias. Success means AWS accepted the request. */
-      deleteAlias: bindOperation(deleteAliasOperation()),
-      /** Deletes a capacity provider. You cannot delete a capacity provider that is currently being used by Lambda functions. */
-      deleteCapacityProvider: bindOperation(deleteCapacityProviderOperation()),
-      /** Deletes the code signing configuration. You can delete the code signing configuration only if no function is using it. Success means AWS accepted the request. */
-      deleteCodeSigningConfig: bindOperation(
-        deleteCodeSigningConfigOperation(),
-      ),
-      /** Deletes an event source mapping. You can get the identifier of a mapping from the output of ListEventSourceMappings. */
-      deleteEventSourceMapping: bindOperation(
-        deleteEventSourceMappingOperation(),
-      ),
-      /** Deletes a Lambda Event Function. To delete a specific function version, use the Qualifier parameter. Otherwise, all versions and aliases are deleted. This doesn't require the user to have explicit permissions for DeleteAlias. */
-      deleteFunction: bindOperation(deleteFunctionOperation()),
-      /** Removes the code signing configuration from the function. Success means AWS accepted the request. */
-      deleteFunctionCodeSigningConfig: bindOperation(
-        deleteFunctionCodeSigningConfigOperation(),
-      ),
-      /** Removes a concurrent execution limit from a Lambda Event Function. Success means AWS accepted the request. */
-      deleteFunctionConcurrency: bindOperation(
-        deleteFunctionConcurrencyOperation(),
-      ),
-      /** Deletes the configuration for asynchronous invocation for a function, version, or alias. Success means AWS accepted the request. */
-      deleteFunctionEventInvokeConfig: bindOperation(
-        deleteFunctionEventInvokeConfigOperation(),
-      ),
-      /** Deletes a Lambda function URL. When you delete a function URL, you can't recover it. Creating a new function URL results in a different URL address. Success means AWS accepted the request. */
-      deleteFunctionUrlConfig: bindOperation(
-        deleteFunctionUrlConfigOperation(),
-      ),
-      /** Deletes a version of an Lambda layer. Deleted versions can no longer be viewed or added to functions. To avoid breaking functions, a copy of the version remains in Lambda until no functions refer to it. Success means AWS accepted the request. */
-      deleteLayerVersion: bindOperation(deleteLayerVersionOperation()),
-      /** Deletes the provisioned concurrency configuration for a function. Success means AWS accepted the request. */
-      deleteProvisionedConcurrencyConfig: bindOperation(
-        deleteProvisionedConcurrencyConfigOperation(),
-      ),
-      /** Deletes a resource-based policy from a Lambda resource. Success means AWS accepted the request. */
-      deleteResourcePolicy: bindOperation(deleteResourcePolicyOperation()),
-      /** Retrieves details about your account's limits and usage in an Amazon Web Services Region. */
-      getAccountSettings: bindOperation(getAccountSettingsOperation()),
-      /** Returns details about a Lambda Event Function alias. */
-      getAlias: bindOperation(getAliasOperation()),
-      /** Retrieves information about a specific capacity provider, including its configuration, state, and associated resources. */
-      getCapacityProvider: bindOperation(getCapacityProviderOperation()),
-      /** Returns information about the specified code signing configuration. */
-      getCodeSigningConfig: bindOperation(getCodeSigningConfigOperation()),
-      /** Retrieves detailed information about a specific durable execution, including its current status, input payload, result or error information, and execution metadata such as start time and usage statistics. */
-      getDurableExecution: bindOperation(getDurableExecutionOperation()),
-      /** Retrieves the execution history for a durable execution, showing all the steps, callbacks, and events that occurred during the execution. This provides a detailed audit trail of the execution's progress over time. This call returns one page. Use getDurableExecutionHistoryPages to read subsequent pages. */
-      getDurableExecutionHistory: bindOperation(
-        getDurableExecutionHistoryOperationDefinition,
-      ),
-      /** Retrieves the current execution state required for the replay process during durable function execution. This API is used by the Lambda durable functions SDK to get state information needed for replay. You typically don't need to call this API directly as the SDK handles state management automatically. This call returns one page. Use getDurableExecutionStatePages to read subsequent pages. */
-      getDurableExecutionState: bindOperation(
-        getDurableExecutionStateOperationDefinition,
-      ),
-      /** Returns details about an event source mapping. You can get the identifier of a mapping from the output of ListEventSourceMappings. */
-      getEventSourceMapping: bindOperation(getEventSourceMappingOperation()),
-      /** Returns information about a Lambda Event Function or function version, with a link to download the deployment package that's valid for 10 minutes. If you specify a function version, only details that are specific to that version are returned. */
-      getFunction: bindOperation(getFunctionOperation()),
-      /** Returns the code signing configuration for the specified function. */
-      getFunctionCodeSigningConfig: bindOperation(
-        getFunctionCodeSigningConfigOperation(),
-      ),
-      /** Returns details about the reserved concurrency configuration for a function. To set a concurrency limit for a function, use PutFunctionConcurrency. */
-      getFunctionConcurrency: bindOperation(getFunctionConcurrencyOperation()),
-      /** Returns the version-specific settings of a Lambda Event Function or version. The output includes only options that can vary between versions of a function. To modify these settings, use UpdateFunctionConfiguration. */
-      getFunctionConfiguration: bindOperation(
-        getFunctionConfigurationOperation(),
-      ),
-      /** Retrieves the configuration for asynchronous invocation for a function, version, or alias. */
-      getFunctionEventInvokeConfig: bindOperation(
-        getFunctionEventInvokeConfigOperation(),
-      ),
-      /** Returns your function's recursive loop detection configuration. */
-      getFunctionRecursionConfig: bindOperation(
-        getFunctionRecursionConfigOperation(),
-      ),
-      /** Retrieves the scaling configuration for a Lambda Managed Instances function. */
-      getFunctionScalingConfig: bindOperation(
-        getFunctionScalingConfigOperation(),
-      ),
-      /** Returns details about a Lambda function URL. */
-      getFunctionUrlConfig: bindOperation(getFunctionUrlConfigOperation()),
-      /** Returns information about a version of an Lambda layer, with a link to download the layer archive that's valid for 10 minutes. */
-      getLayerVersion: bindOperation(getLayerVersionOperation()),
-      /** Returns information about a version of an Lambda layer, with a link to download the layer archive that's valid for 10 minutes. */
-      getLayerVersionByArn: bindOperation(getLayerVersionByArnOperation()),
-      /** Returns the permission policy for a version of an Lambda layer. For more information, see AddLayerVersionPermission. */
-      getLayerVersionPolicy: bindOperation(getLayerVersionPolicyOperation()),
-      /** Returns the resource-based IAM policy for a function, version, or alias. */
-      getPolicy: bindOperation(getPolicyOperation()),
-      /** Retrieves the provisioned concurrency configuration for a function's alias or version. */
-      getProvisionedConcurrencyConfig: bindOperation(
-        getProvisionedConcurrencyConfigOperation(),
-      ),
-      /** Retrieves the resource-based policy attached to a Lambda resource. */
-      getResourcePolicy: bindOperation(getResourcePolicyOperation()),
-      /** Retrieves the runtime management configuration for a function's version. If the runtime update mode is Manual, this includes the ARN of the runtime version and the runtime update mode. If the runtime update mode is Auto or Function update, this includes the runtime update mode and null is returned for the ARN. For more information, see Runtime updates. */
-      getRuntimeManagementConfig: bindOperation(
-        getRuntimeManagementConfigOperation(),
-      ),
-      /** Invokes a Lambda Event Function. You can invoke a function synchronously (and wait for the response), or asynchronously. By default, Lambda invokes your function synchronously (i.e. theInvocationType is RequestResponse). To invoke a function asynchronously, set InvocationType to Event. Lambda passes the ClientContext object to your function for synchronous invocations only. */
-      invoke: bindOperation(invokeOperation()),
-      /** For asynchronous function invocation, use Invoke. */
-      invokeAsync: bindOperation(invokeAsyncOperation()),
-      /** Configure your Lambda Event Functions to stream response payloads back to clients. For more information, see Configuring a Lambda function to stream responses. The response includes metadata and an event stream. Keep the Effect scope open while reading the stream. */
-      invokeWithResponseStream: FxFunction.flow(
-        bindEventStreamResponseOperation(
-          invokeWithResponseStreamOperation(),
-          FxSchema.Union([
-            FxSchema.Struct({
-              eventType: FxSchema.Literal("InvokeComplete"),
-              payload: awsJsonEventPayload(
-                Schemas.InvokeWithResponseStreamCompleteEvent,
-              ),
-            }),
-            FxSchema.Struct({
-              eventType: FxSchema.Literal("PayloadChunk"),
-              payload: awsHttpBlobBody("Payload"),
-            }),
-          ]).pipe(FxSchema.toTaggedUnion("eventType")),
-          readAwsEventStream,
-        ),
-        FxEffect.map((response) =>
-          FxStruct.assign(response.headers, {
-            EventStream: response.body,
-            StatusCode: response.status,
+export const makeLambdaClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(lambdaService);
+  const bindEventStreamResponseOperation =
+    aws.bindEventStreamResponseOperation(lambdaService);
+  const bindOperationPages = aws.bindOperationPages(lambdaService);
+  const getDurableExecutionHistoryOperationDefinition =
+    getDurableExecutionHistoryOperation();
+  const getDurableExecutionStateOperationDefinition =
+    getDurableExecutionStateOperation();
+  const listAliasesOperationDefinition = listAliasesOperation();
+  const listCapacityProvidersOperationDefinition =
+    listCapacityProvidersOperation();
+  const listCodeSigningConfigsOperationDefinition =
+    listCodeSigningConfigsOperation();
+  const listDurableExecutionJobsOperationDefinition =
+    listDurableExecutionJobsOperation();
+  const listDurableExecutionsByFunctionOperationDefinition =
+    listDurableExecutionsByFunctionOperation();
+  const listEventSourceMappingsOperationDefinition =
+    listEventSourceMappingsOperation();
+  const listFunctionEventInvokeConfigsOperationDefinition =
+    listFunctionEventInvokeConfigsOperation();
+  const listFunctionUrlConfigsOperationDefinition =
+    listFunctionUrlConfigsOperation();
+  const listFunctionVersionsByCapacityProviderOperationDefinition =
+    listFunctionVersionsByCapacityProviderOperation();
+  const listFunctionsOperationDefinition = listFunctionsOperation();
+  const listFunctionsByCodeSigningConfigOperationDefinition =
+    listFunctionsByCodeSigningConfigOperation();
+  const listLayerVersionsOperationDefinition = listLayerVersionsOperation();
+  const listLayersOperationDefinition = listLayersOperation();
+  const listProvisionedConcurrencyConfigsOperationDefinition =
+    listProvisionedConcurrencyConfigsOperation();
+  const listVersionsByFunctionOperationDefinition =
+    listVersionsByFunctionOperation();
+  return {
+    /** Adds permissions to the resource-based policy of a version of an Lambda layer. Use this action to grant layer usage permission to other accounts. You can grant permission to a single account, all accounts in an organization, or all Amazon Web Services accounts. */
+    addLayerVersionPermission: bindOperation(
+      addLayerVersionPermissionOperation(),
+    ),
+    /** Grants a principal permission to use a function. You can apply the policy at the function level, or specify a qualifier to restrict access to a single version or alias. If you use a qualifier, the invoker must use the full Amazon Resource Name (ARN) of that version or alias to invoke the function. Note: Lambda does not support adding policies to version $LATEST. */
+    addPermission: bindOperation(addPermissionOperation()),
+    /** Cancels a job. The job status changes to CANCELLING, and then to CANCELLED. If the job finishes before Lambda processes the cancellation, its status changes to COMPLETED, FAILED, or TIMED_OUT instead. Executions that the job already stopped stay stopped. */
+    cancelDurableExecutionJob: bindOperation(
+      cancelDurableExecutionJobOperation(),
+    ),
+    /** Saves the progress of a durable function execution during runtime. This API is used by the Lambda durable functions SDK to checkpoint completed steps and schedule asynchronous operations. You typically don't need to call this API directly as the SDK handles checkpointing automatically. */
+    checkpointDurableExecution: bindOperation(
+      checkpointDurableExecutionOperation(),
+    ),
+    /** Creates an alias for a Lambda Event Function version. Use aliases to provide clients with a function identifier that you can update to invoke a different version. */
+    createAlias: bindOperation(createAliasOperation()),
+    /** Creates a capacity provider that manages compute resources for Lambda Event Functions */
+    createCapacityProvider: bindOperation(createCapacityProviderOperation()),
+    /** Creates a code signing configuration. A code signing configuration defines a list of allowed signing profiles and defines the code-signing validation policy (action to be taken if deployment validation checks fail). */
+    createCodeSigningConfig: bindOperation(createCodeSigningConfigOperation()),
+    /** Creates a mapping between an event source and an Lambda Event Function. Lambda reads items from the event source and invokes the function. */
+    createEventSourceMapping: bindOperation(
+      createEventSourceMappingOperation(),
+    ),
+    /** Creates a Lambda Event Function. To create a function, you need a deployment package and an execution role. The deployment package is a .zip file archive or container image that contains your function code. The execution role grants the function permission to use Amazon Web Services services, such as Amazon CloudWatch Logs for log streaming and X-Ray for request tracing. */
+    createFunction: bindOperation(createFunctionOperation()),
+    /** Creates a Lambda function URL with the specified configuration parameters. A function URL is a dedicated HTTP(S) endpoint that you can use to invoke your function. */
+    createFunctionUrlConfig: bindOperation(createFunctionUrlConfigOperation()),
+    /** Creates an Lambda layer resource. You can add a description and tags to the layer. You can use tags with attribute-based access control (ABAC) to control access to the layer and its versions. For more information, see Define permissions based on attributes with ABAC authorization. To add a version to the layer, use PublishLayerVersion. */
+    createLayer: bindOperation(createLayerOperation()),
+    /** Deletes a Lambda Event Function alias. Success means AWS accepted the request. */
+    deleteAlias: bindOperation(deleteAliasOperation()),
+    /** Deletes a capacity provider. You cannot delete a capacity provider that is currently being used by Lambda functions. */
+    deleteCapacityProvider: bindOperation(deleteCapacityProviderOperation()),
+    /** Deletes the code signing configuration. You can delete the code signing configuration only if no function is using it. Success means AWS accepted the request. */
+    deleteCodeSigningConfig: bindOperation(deleteCodeSigningConfigOperation()),
+    /** Deletes a completed Lambda durable execution and its data. The execution must be in a terminal state (SUCCEEDED, FAILED, STOPPED, or TIMED_OUT). Otherwise, this operation returns a ResourceConflictException. */
+    deleteDurableExecution: bindOperation(deleteDurableExecutionOperation()),
+    /** Deletes an event source mapping. You can get the identifier of a mapping from the output of ListEventSourceMappings. */
+    deleteEventSourceMapping: bindOperation(
+      deleteEventSourceMappingOperation(),
+    ),
+    /** Deletes a Lambda Event Function. To delete a specific function version, use the Qualifier parameter. Otherwise, all versions and aliases are deleted. This doesn't require the user to have explicit permissions for DeleteAlias. */
+    deleteFunction: bindOperation(deleteFunctionOperation()),
+    /** Removes the code signing configuration from the function. Success means AWS accepted the request. */
+    deleteFunctionCodeSigningConfig: bindOperation(
+      deleteFunctionCodeSigningConfigOperation(),
+    ),
+    /** Removes a concurrent execution limit from a Lambda Event Function. Success means AWS accepted the request. */
+    deleteFunctionConcurrency: bindOperation(
+      deleteFunctionConcurrencyOperation(),
+    ),
+    /** Deletes the configuration for asynchronous invocation for a function, version, or alias. Success means AWS accepted the request. */
+    deleteFunctionEventInvokeConfig: bindOperation(
+      deleteFunctionEventInvokeConfigOperation(),
+    ),
+    /** Deletes a Lambda function URL. When you delete a function URL, you can't recover it. Creating a new function URL results in a different URL address. Success means AWS accepted the request. */
+    deleteFunctionUrlConfig: bindOperation(deleteFunctionUrlConfigOperation()),
+    /** Deletes an Lambda layer resource and all of its versions. Lambda also deletes the permissions of each version and the tags of the layer. */
+    deleteLayer: bindOperation(deleteLayerOperation()),
+    /** Deletes a version of an Lambda layer. Deleted versions can no longer be viewed or added to functions. To avoid breaking functions, a copy of the version remains in Lambda until no functions refer to it. Success means AWS accepted the request. */
+    deleteLayerVersion: bindOperation(deleteLayerVersionOperation()),
+    /** Deletes the provisioned concurrency configuration for a function. Success means AWS accepted the request. */
+    deleteProvisionedConcurrencyConfig: bindOperation(
+      deleteProvisionedConcurrencyConfigOperation(),
+    ),
+    /** Deletes a resource-based policy from a Lambda resource. Success means AWS accepted the request. */
+    deleteResourcePolicy: bindOperation(deleteResourcePolicyOperation()),
+    /** Retrieves details about your account's limits and usage in an Amazon Web Services Region. */
+    getAccountSettings: bindOperation(getAccountSettingsOperation()),
+    /** Returns details about a Lambda Event Function alias. */
+    getAlias: bindOperation(getAliasOperation()),
+    /** Retrieves information about a specific capacity provider, including its configuration, state, and associated resources. */
+    getCapacityProvider: bindOperation(getCapacityProviderOperation()),
+    /** Returns information about the specified code signing configuration. */
+    getCodeSigningConfig: bindOperation(getCodeSigningConfigOperation()),
+    /** Retrieves detailed information about a specific durable execution, including its current status, input payload, result or error information, and execution metadata such as start time and usage statistics. */
+    getDurableExecution: bindOperation(getDurableExecutionOperation()),
+    /** Retrieves the execution history for a durable execution, showing all the steps, callbacks, and events that occurred during the execution. This provides a detailed audit trail of the execution's progress over time. This call returns one page. Use getDurableExecutionHistoryPages to read subsequent pages. */
+    getDurableExecutionHistory: bindOperation(
+      getDurableExecutionHistoryOperationDefinition,
+    ),
+    /** Returns details about a job, including its status. For a StopDurableExecutionsByFunction job, the response also includes the filters that you specified and how many executions the job has stopped. Lambda keeps a job for at least 90 days after it finishes. */
+    getDurableExecutionJob: bindOperation(getDurableExecutionJobOperation()),
+    /** Retrieves the current execution state required for the replay process during durable function execution. This API is used by the Lambda durable functions SDK to get state information needed for replay. You typically don't need to call this API directly as the SDK handles state management automatically. This call returns one page. Use getDurableExecutionStatePages to read subsequent pages. */
+    getDurableExecutionState: bindOperation(
+      getDurableExecutionStateOperationDefinition,
+    ),
+    /** Returns details about an event source mapping. You can get the identifier of a mapping from the output of ListEventSourceMappings. */
+    getEventSourceMapping: bindOperation(getEventSourceMappingOperation()),
+    /** Returns information about a Lambda Event Function or function version, with a link to download the deployment package that's valid for 10 minutes. If you specify a function version, only details that are specific to that version are returned. */
+    getFunction: bindOperation(getFunctionOperation()),
+    /** Returns the code signing configuration for the specified function. */
+    getFunctionCodeSigningConfig: bindOperation(
+      getFunctionCodeSigningConfigOperation(),
+    ),
+    /** Returns details about the reserved concurrency configuration for a function. To set a concurrency limit for a function, use PutFunctionConcurrency. */
+    getFunctionConcurrency: bindOperation(getFunctionConcurrencyOperation()),
+    /** Returns the version-specific settings of a Lambda Event Function or version. The output includes only options that can vary between versions of a function. To modify these settings, use UpdateFunctionConfiguration. */
+    getFunctionConfiguration: bindOperation(
+      getFunctionConfigurationOperation(),
+    ),
+    /** Retrieves the configuration for asynchronous invocation for a function, version, or alias. */
+    getFunctionEventInvokeConfig: bindOperation(
+      getFunctionEventInvokeConfigOperation(),
+    ),
+    /** Returns your function's recursive loop detection configuration. */
+    getFunctionRecursionConfig: bindOperation(
+      getFunctionRecursionConfigOperation(),
+    ),
+    /** Retrieves the scaling configuration for a Lambda Managed Instances function. */
+    getFunctionScalingConfig: bindOperation(
+      getFunctionScalingConfigOperation(),
+    ),
+    /** Returns details about a Lambda function URL. */
+    getFunctionUrlConfig: bindOperation(getFunctionUrlConfigOperation()),
+    /** Gets information about an Lambda layer resource, including its state and description. To get information about a version of the layer, use GetLayerVersion. */
+    getLayer: bindOperation(getLayerOperation()),
+    /** Returns information about a version of an Lambda layer, with a link to download the layer archive that's valid for 10 minutes. */
+    getLayerVersion: bindOperation(getLayerVersionOperation()),
+    /** Returns information about a version of an Lambda layer, with a link to download the layer archive that's valid for 10 minutes. */
+    getLayerVersionByArn: bindOperation(getLayerVersionByArnOperation()),
+    /** Returns the permission policy for a version of an Lambda layer. For more information, see AddLayerVersionPermission. */
+    getLayerVersionPolicy: bindOperation(getLayerVersionPolicyOperation()),
+    /** Returns the resource-based IAM policy for a function, version, or alias. */
+    getPolicy: bindOperation(getPolicyOperation()),
+    /** Retrieves the provisioned concurrency configuration for a function's alias or version. */
+    getProvisionedConcurrencyConfig: bindOperation(
+      getProvisionedConcurrencyConfigOperation(),
+    ),
+    /** Retrieves the resource-based policy attached to a Lambda resource. */
+    getResourcePolicy: bindOperation(getResourcePolicyOperation()),
+    /** Retrieves the runtime management configuration for a function's version. If the runtime update mode is Manual, this includes the ARN of the runtime version and the runtime update mode. If the runtime update mode is Auto or Function update, this includes the runtime update mode and null is returned for the ARN. For more information, see Runtime updates. */
+    getRuntimeManagementConfig: bindOperation(
+      getRuntimeManagementConfigOperation(),
+    ),
+    /** Invokes a Lambda Event Function. You can invoke a function synchronously (and wait for the response), or asynchronously. By default, Lambda invokes your function synchronously (i.e. theInvocationType is RequestResponse). To invoke a function asynchronously, set InvocationType to Event. Lambda passes the ClientContext object to your function for synchronous invocations only. */
+    invoke: bindOperation(invokeOperation()),
+    /** For asynchronous function invocation, use Invoke. */
+    invokeAsync: bindOperation(invokeAsyncOperation()),
+    /** Configure your Lambda Event Functions to stream response payloads back to clients. For more information, see Configuring a Lambda function to stream responses. The response includes metadata and an event stream. Keep the Effect scope open while reading the stream. */
+    invokeWithResponseStream: flow(
+      bindEventStreamResponseOperation(
+        invokeWithResponseStreamOperation(),
+        Union([
+          Struct({
+            eventType: Literal("InvokeComplete"),
+            payload: awsJsonEventPayload(InvokeWithResponseStreamCompleteEvent),
           }),
-        ),
+          Struct({
+            eventType: Literal("PayloadChunk"),
+            payload: awsHttpBlobBody("Payload"),
+          }),
+        ]).pipe(toTaggedUnion("eventType")),
+        readAwsEventStream,
       ),
-      /** Returns a list of aliases for a Lambda Event Function. This call returns one page. Use listAliasesPages to read subsequent pages. */
-      listAliases: bindOperation(listAliasesOperationDefinition),
-      /** Returns a list of capacity providers in your account. This call returns one page. Use listCapacityProvidersPages to read subsequent pages. */
-      listCapacityProviders: bindOperation(
-        listCapacityProvidersOperationDefinition,
+      map((response) =>
+        assign(response.headers, {
+          EventStream: response.body,
+          StatusCode: response.status,
+        }),
       ),
-      /** Returns a list of code signing configurations. A request returns up to 10,000 configurations per call. You can use the MaxItems parameter to return fewer configurations per call. This call returns one page. Use listCodeSigningConfigsPages to read subsequent pages. */
-      listCodeSigningConfigs: bindOperation(
-        listCodeSigningConfigsOperationDefinition,
-      ),
-      /** Returns a list of durable executions for a specified Lambda function. You can filter the results by execution name, status, and start time range. This API supports pagination for large result sets. This call returns one page. Use listDurableExecutionsByFunctionPages to read subsequent pages. */
-      listDurableExecutionsByFunction: bindOperation(
-        listDurableExecutionsByFunctionOperationDefinition,
-      ),
-      /** Lists event source mappings. Specify an EventSourceArn to show only event source mappings for a single event source. This call returns one page. Use listEventSourceMappingsPages to read subsequent pages. */
-      listEventSourceMappings: bindOperation(
-        listEventSourceMappingsOperationDefinition,
-      ),
-      /** Retrieves a list of configurations for asynchronous invocation for a Lambda Event Function. To retrieve more configurations, use the Marker parameter. This call returns one page. Use listFunctionEventInvokeConfigsPages to read subsequent pages. */
-      listFunctionEventInvokeConfigs: bindOperation(
-        listFunctionEventInvokeConfigsOperationDefinition,
-      ),
-      /** Returns a list of Lambda function URLs for the specified function. This call returns one page. Use listFunctionUrlConfigsPages to read subsequent pages. */
-      listFunctionUrlConfigs: bindOperation(
-        listFunctionUrlConfigsOperationDefinition,
-      ),
-      /** Returns a list of function versions that are configured to use a specific capacity provider. This call returns one page. Use listFunctionVersionsByCapacityProviderPages to read subsequent pages. */
-      listFunctionVersionsByCapacityProvider: bindOperation(
-        listFunctionVersionsByCapacityProviderOperationDefinition,
-      ),
-      /** Returns a list of Lambda Event Functions, with the version-specific configuration of each. Lambda returns up to 50 functions per call. This call returns one page. Use listFunctionsPages to read subsequent pages. */
-      listFunctions: bindOperation(listFunctionsOperationDefinition),
-      /** List the functions that use the specified code signing configuration. You can use this method prior to deleting a code signing configuration, to verify that no functions are using it. This call returns one page. Use listFunctionsByCodeSigningConfigPages to read subsequent pages. */
-      listFunctionsByCodeSigningConfig: bindOperation(
-        listFunctionsByCodeSigningConfigOperationDefinition,
-      ),
-      /** Lists the versions of an Lambda layer. Versions that have been deleted aren't listed. Specify a runtime identifier to list only versions that indicate that they're compatible with that runtime. Specify a compatible architecture to include only layer versions that are compatible with that architecture. This call returns one page. Use listLayerVersionsPages to read subsequent pages. */
-      listLayerVersions: bindOperation(listLayerVersionsOperationDefinition),
-      /** Lists Lambda layers and shows information about the latest version of each. Specify a runtime identifier to list only layers that indicate that they're compatible with that runtime. Specify a compatible architecture to include only layers that are compatible with that instruction set architecture. This call returns one page. Use listLayersPages to read subsequent pages. */
-      listLayers: bindOperation(listLayersOperationDefinition),
-      /** Retrieves a list of provisioned concurrency configurations for a function. This call returns one page. Use listProvisionedConcurrencyConfigsPages to read subsequent pages. */
-      listProvisionedConcurrencyConfigs: bindOperation(
-        listProvisionedConcurrencyConfigsOperationDefinition,
-      ),
-      /** Returns a function, event source mapping, or code signing configuration's tags. You can also view function tags with GetFunction. */
-      listTags: bindOperation(listTagsOperation()),
-      /** Returns a list of versions of a Lambda Event Function, with the version-specific configuration of each. Lambda returns up to 50 versions per call. This call returns one page. Use listVersionsByFunctionPages to read subsequent pages. */
-      listVersionsByFunction: bindOperation(
-        listVersionsByFunctionOperationDefinition,
-      ),
-      /** Creates an Lambda layer from a ZIP archive. Each time you call PublishLayerVersion with the same layer name, a new version is created. */
-      publishLayerVersion: bindOperation(publishLayerVersionOperation()),
-      /** Creates a version from the current code and configuration of a Lambda Event Function. Use versions to create a snapshot of your function code and configuration that doesn't change. */
-      publishVersion: bindOperation(publishVersionOperation()),
-      /** Update the code signing configuration for the function. Changes to the code signing configuration take effect the next time a user tries to deploy a code package to the function. */
-      putFunctionCodeSigningConfig: bindOperation(
-        putFunctionCodeSigningConfigOperation(),
-      ),
-      /** Sets the maximum number of simultaneous executions for a Lambda Event Function, and reserves capacity for that concurrency level. */
-      putFunctionConcurrency: bindOperation(putFunctionConcurrencyOperation()),
-      /** Configures options for asynchronous invocation on a function, version, or alias. If a configuration already exists for a function, version, or alias, this operation overwrites it. If you exclude any settings, they are removed. To set one option without affecting existing settings for other options, use UpdateFunctionEventInvokeConfig. */
-      putFunctionEventInvokeConfig: bindOperation(
-        putFunctionEventInvokeConfigOperation(),
-      ),
-      /** Sets the recursive loop detection configuration for a Lambda Event Function. */
-      putFunctionRecursionConfig: bindOperation(
-        putFunctionRecursionConfigOperation(),
-      ),
-      /** Sets the scaling configuration for a Lambda Managed Instances function. The scaling configuration defines the minimum and maximum number of execution environments that can be provisioned for the function, allowing you to control scaling behavior and resource allocation. */
-      putFunctionScalingConfig: bindOperation(
-        putFunctionScalingConfigOperation(),
-      ),
-      /** Adds a provisioned concurrency configuration to a function's alias or version. */
-      putProvisionedConcurrencyConfig: bindOperation(
-        putProvisionedConcurrencyConfigOperation(),
-      ),
-      /** Adds a resource-based policy to a Lambda resource. Resource-based policies grant access to other Amazon Web Services accounts, organizations, or services. Resource-based policies apply to a single Lambda resource (for example, a function, function version, or function alias). */
-      putResourcePolicy: bindOperation(putResourcePolicyOperation()),
-      /** Sets the runtime management configuration for a function's version. For more information, see Runtime updates. */
-      putRuntimeManagementConfig: bindOperation(
-        putRuntimeManagementConfigOperation(),
-      ),
-      /** Removes a statement from the permissions policy for a version of an Lambda layer. For more information, see AddLayerVersionPermission. Success means AWS accepted the request. */
-      removeLayerVersionPermission: bindOperation(
-        removeLayerVersionPermissionOperation(),
-      ),
-      /** Revokes function-use permission from an Amazon Web Services service or another Amazon Web Services account. You can get the ID of the statement from the output of GetPolicy. Success means AWS accepted the request. */
-      removePermission: bindOperation(removePermissionOperation()),
-      /** Sends a failure response for a callback operation in a durable execution. Use this API when an external system cannot complete a callback operation successfully. Success means AWS accepted the request. */
-      sendDurableExecutionCallbackFailure: bindOperation(
-        sendDurableExecutionCallbackFailureOperation(),
-      ),
-      /** Sends a heartbeat signal for a long-running callback operation to prevent timeout. Use this API to extend the callback timeout period while the external operation is still in progress. Success means AWS accepted the request. */
-      sendDurableExecutionCallbackHeartbeat: bindOperation(
-        sendDurableExecutionCallbackHeartbeatOperation(),
-      ),
-      /** Sends a successful completion response for a callback operation in a durable execution. Use this API when an external system has successfully completed a callback operation. Success means AWS accepted the request. */
-      sendDurableExecutionCallbackSuccess: bindOperation(
-        sendDurableExecutionCallbackSuccessOperation(),
-      ),
-      /** Stops a running durable execution. The execution transitions to STOPPED status and cannot be resumed. Any in-progress operations are terminated. */
-      stopDurableExecution: bindOperation(stopDurableExecutionOperation()),
-      /** Adds tags to a function, event source mapping, or code signing configuration. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes tags from a function, event source mapping, or code signing configuration. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates the configuration of a Lambda Event Function alias. */
-      updateAlias: bindOperation(updateAliasOperation()),
-      /** Updates the configuration of an existing capacity provider. */
-      updateCapacityProvider: bindOperation(updateCapacityProviderOperation()),
-      /** Update the code signing configuration. Changes to the code signing configuration take effect the next time a user tries to deploy a code package to the function. */
-      updateCodeSigningConfig: bindOperation(
-        updateCodeSigningConfigOperation(),
-      ),
-      /** Updates an event source mapping. You can change the function that Lambda invokes, or pause invocation and resume later from the same location. */
-      updateEventSourceMapping: bindOperation(
-        updateEventSourceMappingOperation(),
-      ),
-      /** Updates a Lambda Event Function's code. If code signing is enabled for the function, the code package must be signed by a trusted publisher. For more information, see Configuring code signing for Lambda. */
-      updateFunctionCode: bindOperation(updateFunctionCodeOperation()),
-      /** Modifies the version-specific settings of a Lambda Event Function. */
-      updateFunctionConfiguration: bindOperation(
-        updateFunctionConfigurationOperation(),
-      ),
-      /** Updates the configuration for asynchronous invocation for a function, version, or alias. */
-      updateFunctionEventInvokeConfig: bindOperation(
-        updateFunctionEventInvokeConfigOperation(),
-      ),
-      /** Updates the configuration for a function URL of a Lambda Event Function. */
-      updateFunctionUrlConfig: bindOperation(
-        updateFunctionUrlConfigOperation(),
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getDurableExecutionHistoryPages: bindOperationPages(
-        getDurableExecutionHistoryOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getDurableExecutionStatePages: bindOperationPages(
-        getDurableExecutionStateOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAliasesPages: bindOperationPages(listAliasesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCapacityProvidersPages: bindOperationPages(
-        listCapacityProvidersOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listCodeSigningConfigsPages: bindOperationPages(
-        listCodeSigningConfigsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDurableExecutionsByFunctionPages: bindOperationPages(
-        listDurableExecutionsByFunctionOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listEventSourceMappingsPages: bindOperationPages(
-        listEventSourceMappingsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listFunctionEventInvokeConfigsPages: bindOperationPages(
-        listFunctionEventInvokeConfigsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listFunctionUrlConfigsPages: bindOperationPages(
-        listFunctionUrlConfigsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listFunctionVersionsByCapacityProviderPages: bindOperationPages(
-        listFunctionVersionsByCapacityProviderOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listFunctionsPages: bindOperationPages(listFunctionsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listFunctionsByCodeSigningConfigPages: bindOperationPages(
-        listFunctionsByCodeSigningConfigOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listLayerVersionsPages: bindOperationPages(
-        listLayerVersionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listLayersPages: bindOperationPages(listLayersOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listProvisionedConcurrencyConfigsPages: bindOperationPages(
-        listProvisionedConcurrencyConfigsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listVersionsByFunctionPages: bindOperationPages(
-        listVersionsByFunctionOperationDefinition,
-      ),
-    };
-  },
-);
+    ),
+    /** Returns a list of aliases for a Lambda Event Function. This call returns one page. Use listAliasesPages to read subsequent pages. */
+    listAliases: bindOperation(listAliasesOperationDefinition),
+    /** Returns a list of capacity providers in your account. This call returns one page. Use listCapacityProvidersPages to read subsequent pages. */
+    listCapacityProviders: bindOperation(
+      listCapacityProvidersOperationDefinition,
+    ),
+    /** Returns a list of code signing configurations. A request returns up to 10,000 configurations per call. You can use the MaxItems parameter to return fewer configurations per call. This call returns one page. Use listCodeSigningConfigsPages to read subsequent pages. */
+    listCodeSigningConfigs: bindOperation(
+      listCodeSigningConfigsOperationDefinition,
+    ),
+    /** Returns the jobs for a Lambda durable function, newest first. You can filter the results by job status, job type, and whether the job is a dry run. This call returns one page. Use listDurableExecutionJobsPages to read subsequent pages. */
+    listDurableExecutionJobs: bindOperation(
+      listDurableExecutionJobsOperationDefinition,
+    ),
+    /** Returns a list of durable executions for a specified Lambda function. You can filter the results by execution name, status, and start time range. This API supports pagination for large result sets. This call returns one page. Use listDurableExecutionsByFunctionPages to read subsequent pages. */
+    listDurableExecutionsByFunction: bindOperation(
+      listDurableExecutionsByFunctionOperationDefinition,
+    ),
+    /** Lists event source mappings. Specify an EventSourceArn to show only event source mappings for a single event source. This call returns one page. Use listEventSourceMappingsPages to read subsequent pages. */
+    listEventSourceMappings: bindOperation(
+      listEventSourceMappingsOperationDefinition,
+    ),
+    /** Retrieves a list of configurations for asynchronous invocation for a Lambda Event Function. To retrieve more configurations, use the Marker parameter. This call returns one page. Use listFunctionEventInvokeConfigsPages to read subsequent pages. */
+    listFunctionEventInvokeConfigs: bindOperation(
+      listFunctionEventInvokeConfigsOperationDefinition,
+    ),
+    /** Returns a list of Lambda function URLs for the specified function. This call returns one page. Use listFunctionUrlConfigsPages to read subsequent pages. */
+    listFunctionUrlConfigs: bindOperation(
+      listFunctionUrlConfigsOperationDefinition,
+    ),
+    /** Returns a list of function versions that are configured to use a specific capacity provider. This call returns one page. Use listFunctionVersionsByCapacityProviderPages to read subsequent pages. */
+    listFunctionVersionsByCapacityProvider: bindOperation(
+      listFunctionVersionsByCapacityProviderOperationDefinition,
+    ),
+    /** Returns a list of Lambda Event Functions, with the version-specific configuration of each. Lambda returns up to 50 functions per call. This call returns one page. Use listFunctionsPages to read subsequent pages. */
+    listFunctions: bindOperation(listFunctionsOperationDefinition),
+    /** List the functions that use the specified code signing configuration. You can use this method prior to deleting a code signing configuration, to verify that no functions are using it. This call returns one page. Use listFunctionsByCodeSigningConfigPages to read subsequent pages. */
+    listFunctionsByCodeSigningConfig: bindOperation(
+      listFunctionsByCodeSigningConfigOperationDefinition,
+    ),
+    /** Lists the versions of an Lambda layer. Versions that have been deleted aren't listed. Specify a runtime identifier to list only versions that indicate that they're compatible with that runtime. Specify a compatible architecture to include only layer versions that are compatible with that architecture. This call returns one page. Use listLayerVersionsPages to read subsequent pages. */
+    listLayerVersions: bindOperation(listLayerVersionsOperationDefinition),
+    /** Lists Lambda layers and shows information about the latest version of each. Specify a runtime identifier to list only layers that indicate that they're compatible with that runtime. Specify a compatible architecture to include only layers that are compatible with that instruction set architecture. This call returns one page. Use listLayersPages to read subsequent pages. */
+    listLayers: bindOperation(listLayersOperationDefinition),
+    /** Retrieves a list of provisioned concurrency configurations for a function. This call returns one page. Use listProvisionedConcurrencyConfigsPages to read subsequent pages. */
+    listProvisionedConcurrencyConfigs: bindOperation(
+      listProvisionedConcurrencyConfigsOperationDefinition,
+    ),
+    /** Returns the tags of a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer. You can also view function tags with GetFunction. */
+    listTags: bindOperation(listTagsOperation()),
+    /** Returns a list of versions of a Lambda Event Function, with the version-specific configuration of each. Lambda returns up to 50 versions per call. This call returns one page. Use listVersionsByFunctionPages to read subsequent pages. */
+    listVersionsByFunction: bindOperation(
+      listVersionsByFunctionOperationDefinition,
+    ),
+    /** Pauses a running durable execution. While an execution is paused, Lambda doesn't invoke your function, but pending operations such as waits and callbacks continue to complete. Success means AWS accepted the request. */
+    pauseDurableExecution: bindOperation(pauseDurableExecutionOperation()),
+    /** Creates an Lambda layer from a ZIP archive. Each time you call PublishLayerVersion with the same layer name, a new version is created. */
+    publishLayerVersion: bindOperation(publishLayerVersionOperation()),
+    /** Creates a version from the current code and configuration of a Lambda Event Function. Use versions to create a snapshot of your function code and configuration that doesn't change. */
+    publishVersion: bindOperation(publishVersionOperation()),
+    /** Update the code signing configuration for the function. Changes to the code signing configuration take effect the next time a user tries to deploy a code package to the function. */
+    putFunctionCodeSigningConfig: bindOperation(
+      putFunctionCodeSigningConfigOperation(),
+    ),
+    /** Sets the maximum number of simultaneous executions for a Lambda Event Function, and reserves capacity for that concurrency level. */
+    putFunctionConcurrency: bindOperation(putFunctionConcurrencyOperation()),
+    /** Configures options for asynchronous invocation on a function, version, or alias. If a configuration already exists for a function, version, or alias, this operation overwrites it. If you exclude any settings, they are removed. To set one option without affecting existing settings for other options, use UpdateFunctionEventInvokeConfig. */
+    putFunctionEventInvokeConfig: bindOperation(
+      putFunctionEventInvokeConfigOperation(),
+    ),
+    /** Sets the recursive loop detection configuration for a Lambda Event Function. */
+    putFunctionRecursionConfig: bindOperation(
+      putFunctionRecursionConfigOperation(),
+    ),
+    /** Sets the scaling configuration for a Lambda Managed Instances function. The scaling configuration defines the minimum and maximum number of execution environments that can be provisioned for the function, allowing you to control scaling behavior and resource allocation. */
+    putFunctionScalingConfig: bindOperation(
+      putFunctionScalingConfigOperation(),
+    ),
+    /** Adds a provisioned concurrency configuration to a function's alias or version. */
+    putProvisionedConcurrencyConfig: bindOperation(
+      putProvisionedConcurrencyConfigOperation(),
+    ),
+    /** Adds a resource-based policy to a Lambda resource. Resource-based policies grant access to other Amazon Web Services accounts, organizations, or services. Resource-based policies apply to a single Lambda resource (for example, a function, function version, or function alias). */
+    putResourcePolicy: bindOperation(putResourcePolicyOperation()),
+    /** Sets the runtime management configuration for a function's version. For more information, see Runtime updates. */
+    putRuntimeManagementConfig: bindOperation(
+      putRuntimeManagementConfigOperation(),
+    ),
+    /** Removes a statement from the permissions policy for a version of an Lambda layer. For more information, see AddLayerVersionPermission. Success means AWS accepted the request. */
+    removeLayerVersionPermission: bindOperation(
+      removeLayerVersionPermissionOperation(),
+    ),
+    /** Revokes function-use permission from an Amazon Web Services service or another Amazon Web Services account. You can get the ID of the statement from the output of GetPolicy. Success means AWS accepted the request. */
+    removePermission: bindOperation(removePermissionOperation()),
+    /** Resumes a paused durable execution. If the pause interrupted an invocation, or an operation completed while the execution was paused, Lambda invokes your function. Otherwise, the execution continues to wait for its pending operations. Success means AWS accepted the request. */
+    resumeDurableExecution: bindOperation(resumeDurableExecutionOperation()),
+    /** Sends a failure response for a callback operation in a durable execution. Use this API when an external system cannot complete a callback operation successfully. Success means AWS accepted the request. */
+    sendDurableExecutionCallbackFailure: bindOperation(
+      sendDurableExecutionCallbackFailureOperation(),
+    ),
+    /** Sends a heartbeat signal for a long-running callback operation to prevent timeout. Use this API to extend the callback timeout period while the external operation is still in progress. Success means AWS accepted the request. */
+    sendDurableExecutionCallbackHeartbeat: bindOperation(
+      sendDurableExecutionCallbackHeartbeatOperation(),
+    ),
+    /** Sends a successful completion response for a callback operation in a durable execution. Use this API when an external system has successfully completed a callback operation. Success means AWS accepted the request. */
+    sendDurableExecutionCallbackSuccess: bindOperation(
+      sendDurableExecutionCallbackSuccessOperation(),
+    ),
+    /** Stops a running or paused durable execution. The execution transitions to STOPPED status and cannot be resumed. Any in-progress operations are terminated. */
+    stopDurableExecution: bindOperation(stopDurableExecutionOperation()),
+    /** Starts a durable execution job that stops the durable executions of a Lambda durable function that match the filters. Stopped executions change to STOPPED and can't be resumed. You get a job ID back right away. To track the job, call GetDurableExecutionJob, and to stop it, call CancelDurableExecutionJob. */
+    stopDurableExecutionsByFunction: bindOperation(
+      stopDurableExecutionsByFunctionOperation(),
+    ),
+    /** Adds tags to a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes tags from a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates the configuration of a Lambda Event Function alias. */
+    updateAlias: bindOperation(updateAliasOperation()),
+    /** Updates the configuration of an existing capacity provider. */
+    updateCapacityProvider: bindOperation(updateCapacityProviderOperation()),
+    /** Update the code signing configuration. Changes to the code signing configuration take effect the next time a user tries to deploy a code package to the function. */
+    updateCodeSigningConfig: bindOperation(updateCodeSigningConfigOperation()),
+    /** Updates an event source mapping. You can change the function that Lambda invokes, or pause invocation and resume later from the same location. */
+    updateEventSourceMapping: bindOperation(
+      updateEventSourceMappingOperation(),
+    ),
+    /** Updates a Lambda Event Function's code. If code signing is enabled for the function, the code package must be signed by a trusted publisher. For more information, see Configuring code signing for Lambda. */
+    updateFunctionCode: bindOperation(updateFunctionCodeOperation()),
+    /** Modifies the version-specific settings of a Lambda Event Function. */
+    updateFunctionConfiguration: bindOperation(
+      updateFunctionConfigurationOperation(),
+    ),
+    /** Updates the configuration for asynchronous invocation for a function, version, or alias. */
+    updateFunctionEventInvokeConfig: bindOperation(
+      updateFunctionEventInvokeConfigOperation(),
+    ),
+    /** Updates the configuration for a function URL of a Lambda Event Function. */
+    updateFunctionUrlConfig: bindOperation(updateFunctionUrlConfigOperation()),
+    /** Updates the description of an Lambda layer resource. The layer must be in the Active state. To change the layer's tags, use TagResource. */
+    updateLayer: bindOperation(updateLayerOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getDurableExecutionHistoryPages: bindOperationPages(
+      getDurableExecutionHistoryOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getDurableExecutionStatePages: bindOperationPages(
+      getDurableExecutionStateOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAliasesPages: bindOperationPages(listAliasesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCapacityProvidersPages: bindOperationPages(
+      listCapacityProvidersOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listCodeSigningConfigsPages: bindOperationPages(
+      listCodeSigningConfigsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDurableExecutionJobsPages: bindOperationPages(
+      listDurableExecutionJobsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDurableExecutionsByFunctionPages: bindOperationPages(
+      listDurableExecutionsByFunctionOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listEventSourceMappingsPages: bindOperationPages(
+      listEventSourceMappingsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listFunctionEventInvokeConfigsPages: bindOperationPages(
+      listFunctionEventInvokeConfigsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listFunctionUrlConfigsPages: bindOperationPages(
+      listFunctionUrlConfigsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listFunctionVersionsByCapacityProviderPages: bindOperationPages(
+      listFunctionVersionsByCapacityProviderOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listFunctionsPages: bindOperationPages(listFunctionsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listFunctionsByCodeSigningConfigPages: bindOperationPages(
+      listFunctionsByCodeSigningConfigOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listLayerVersionsPages: bindOperationPages(
+      listLayerVersionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listLayersPages: bindOperationPages(listLayersOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listProvisionedConcurrencyConfigsPages: bindOperationPages(
+      listProvisionedConcurrencyConfigsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listVersionsByFunctionPages: bindOperationPages(
+      listVersionsByFunctionOperationDefinition,
+    ),
+  };
+});

@@ -145,8 +145,24 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
       reboot_window: Schema.optionalKey(
         Schema.StructWithRest(
           Schema.Struct({
-            end_hour: Schema.Number.check(Schema.isInt()),
-            start_hour: Schema.Number.check(Schema.isInt()),
+            end_hour: Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+              Schema.isLessThanOrEqualTo(23).annotate({
+                expected: "a value less than or equal to 23",
+              }),
+            ),
+            start_hour: Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+              Schema.isLessThanOrEqualTo(23).annotate({
+                expected: "a value less than or equal to 23",
+              }),
+            ),
           }),
           [
             Schema.Record(
@@ -225,13 +241,38 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -246,13 +287,38 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -267,13 +333,38 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -288,13 +379,38 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -309,13 +425,38 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -330,13 +471,38 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -351,13 +517,38 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -372,13 +563,38 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -393,13 +609,38 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -414,13 +655,38 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -435,13 +701,38 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -456,13 +747,38 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -477,13 +793,38 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -498,13 +839,38 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -519,13 +885,38 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -540,13 +931,38 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -561,13 +977,38 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -582,13 +1023,38 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -603,13 +1069,38 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -624,13 +1115,38 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -645,13 +1161,38 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -813,7 +1354,10 @@ export const PostTerminalConfigurationsInput = /* @__PURE__ */ initializeSchema(
               personal_psk: Schema.optionalKey(
                 Schema.StructWithRest(
                   Schema.Struct({
-                    password: Schema.String.check(Schema.isMaxCodePoints(63)),
+                    password: Schema.String.check(
+                      Schema.isMinCodePoints(8),
+                      Schema.isMaxCodePoints(63),
+                    ),
                     ssid: Schema.String.check(Schema.isMaxCodePoints(5000)),
                   }),
                   [
@@ -978,8 +1522,24 @@ export const PostTerminalConfigurationsConfigurationInput =
         Schema.Union([
           Schema.StructWithRest(
             Schema.Struct({
-              end_hour: Schema.Number.check(Schema.isInt()),
-              start_hour: Schema.Number.check(Schema.isInt()),
+              end_hour: Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+                Schema.isLessThanOrEqualTo(23).annotate({
+                  expected: "a value less than or equal to 23",
+                }),
+              ),
+              start_hour: Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+                Schema.isLessThanOrEqualTo(23).annotate({
+                  expected: "a value less than or equal to 23",
+                }),
+              ),
             }),
             [
               Schema.Record(
@@ -1065,13 +1625,38 @@ export const PostTerminalConfigurationsConfigurationInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1086,13 +1671,38 @@ export const PostTerminalConfigurationsConfigurationInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1107,13 +1717,38 @@ export const PostTerminalConfigurationsConfigurationInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1128,13 +1763,38 @@ export const PostTerminalConfigurationsConfigurationInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1149,13 +1809,38 @@ export const PostTerminalConfigurationsConfigurationInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1170,13 +1855,38 @@ export const PostTerminalConfigurationsConfigurationInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1191,13 +1901,38 @@ export const PostTerminalConfigurationsConfigurationInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1212,13 +1947,38 @@ export const PostTerminalConfigurationsConfigurationInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1233,13 +1993,38 @@ export const PostTerminalConfigurationsConfigurationInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1254,13 +2039,38 @@ export const PostTerminalConfigurationsConfigurationInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1275,13 +2085,38 @@ export const PostTerminalConfigurationsConfigurationInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1296,13 +2131,38 @@ export const PostTerminalConfigurationsConfigurationInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1317,13 +2177,38 @@ export const PostTerminalConfigurationsConfigurationInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1338,13 +2223,38 @@ export const PostTerminalConfigurationsConfigurationInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1359,13 +2269,38 @@ export const PostTerminalConfigurationsConfigurationInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1380,13 +2315,38 @@ export const PostTerminalConfigurationsConfigurationInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1401,13 +2361,38 @@ export const PostTerminalConfigurationsConfigurationInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1422,13 +2407,38 @@ export const PostTerminalConfigurationsConfigurationInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1443,13 +2453,38 @@ export const PostTerminalConfigurationsConfigurationInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1464,13 +2499,38 @@ export const PostTerminalConfigurationsConfigurationInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1485,13 +2545,38 @@ export const PostTerminalConfigurationsConfigurationInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     fixed_amounts: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(99999999).annotate({
+                            expected: "a value less than or equal to 99999999",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     percentages: Schema.optionalKey(
-                      Schema.Array(Schema.Number.check(Schema.isInt())),
+                      Schema.Array(
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isLessThanOrEqualTo(100).annotate({
+                            expected: "a value less than or equal to 100",
+                          }),
+                        ),
+                      ).check(Schema.isMinLength(3), Schema.isMaxLength(3)),
                     ),
                     smart_tip_threshold: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(99999999).annotate({
+                          expected: "a value less than or equal to 99999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1663,7 +2748,10 @@ export const PostTerminalConfigurationsConfigurationInput =
               personal_psk: Schema.optionalKey(
                 Schema.StructWithRest(
                   Schema.Struct({
-                    password: Schema.String.check(Schema.isMaxCodePoints(63)),
+                    password: Schema.String.check(
+                      Schema.isMinCodePoints(8),
+                      Schema.isMaxCodePoints(63),
+                    ),
                     ssid: Schema.String.check(Schema.isMaxCodePoints(5000)),
                   }),
                   [

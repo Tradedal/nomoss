@@ -229,6 +229,7 @@ export type StripePaymentIntentPropsSchemaInputResourceInputItems_1 =
     | "upi"
     | "us_bank_account"
     | "wechat_pay"
+    | "wero"
     | "zip"
   >;
 export type StripePaymentIntentPropsSchemaInputResourceInputItems_2 =
@@ -261,7 +262,264 @@ export type StripePaymentIntentPropsSchemaInputResourceInputAlternatives_3 =
   | "one_off"
   | "recurring";
 export type StripePaymentIntentPropsSchemaInputResourceInputProperties_4 = {
+  readonly car_rental_data?:
+    | globalThis.ReadonlyArray<
+        {
+          readonly affiliate?: {
+            readonly code?: string;
+            readonly name?: string;
+          } & { readonly [x: string]: Schema.Json };
+          readonly booking_number?: string;
+          readonly carrier_name?: string;
+          readonly customer_service_phone_number?: string;
+          readonly days_rented?: number;
+          readonly distance?: {
+            readonly amount: number;
+            readonly unit: "kilometers" | "miles";
+          } & { readonly [x: string]: Schema.Json };
+          readonly drivers?: globalThis.ReadonlyArray<
+            {
+              readonly date_of_birth?: {
+                readonly day: number;
+                readonly month: number;
+                readonly year: number;
+              } & { readonly [x: string]: Schema.Json };
+              readonly driver_identification_number?: string;
+              readonly driver_tax_number?: string;
+              readonly name: string;
+            } & { readonly [x: string]: Schema.Json }
+          >;
+          readonly drop_off: {
+            readonly address: {
+              readonly city: string;
+              readonly country: string;
+              readonly line1: string;
+              readonly line2?: string;
+              readonly postal_code: string;
+              readonly state?: string;
+            } & { readonly [x: string]: Schema.Json };
+            readonly location_name?: string;
+            readonly time: number;
+          } & { readonly [x: string]: Schema.Json };
+          readonly insurances?: globalThis.ReadonlyArray<
+            {
+              readonly amount: number;
+              readonly currency?: string;
+              readonly insurance_company_name?: string;
+              readonly insurance_type:
+                | "liability_supplement"
+                | "loss_damage_waiver"
+                | "other"
+                | "partial_damage_waiver"
+                | "personal_accident"
+                | "personal_effects";
+            } & { readonly [x: string]: Schema.Json }
+          >;
+          readonly no_show_indicator?: boolean;
+          readonly pickup: {
+            readonly address: {
+              readonly city: string;
+              readonly country: string;
+              readonly line1: string;
+              readonly line2?: string;
+              readonly postal_code: string;
+              readonly state?: string;
+            } & { readonly [x: string]: Schema.Json };
+            readonly location_name?: string;
+            readonly time: number;
+          } & { readonly [x: string]: Schema.Json };
+          readonly renter_name?: string;
+          readonly total: {
+            readonly amount: number;
+            readonly currency?: string;
+            readonly discounts?: {
+              readonly corporate_client_code?: string;
+              readonly coupon?: string;
+              readonly maximum_free_miles_or_kilometers?: number;
+            } & { readonly [x: string]: Schema.Json };
+            readonly extra_charges?: globalThis.ReadonlyArray<
+              {
+                readonly amount: number;
+                readonly type:
+                  | "extra_mileage"
+                  | "gas"
+                  | "gps"
+                  | "late_charge"
+                  | "one_way_drop_off"
+                  | "other"
+                  | "parking"
+                  | "phone"
+                  | "regular_mileage"
+                  | "towing";
+              } & { readonly [x: string]: Schema.Json }
+            >;
+            readonly rate_per_unit?: number;
+            readonly rate_unit?:
+              | "days"
+              | "kilometers"
+              | "miles"
+              | "months"
+              | "weeks";
+            readonly tax?: {
+              readonly tax_exempt_indicator?: boolean;
+              readonly tax_items?: globalThis.ReadonlyArray<
+                {
+                  readonly amount?: number;
+                  readonly rate?: number;
+                  readonly type?: string;
+                } & { readonly [x: string]: Schema.Json }
+              >;
+            } & { readonly [x: string]: Schema.Json };
+          } & { readonly [x: string]: Schema.Json };
+          readonly vehicle?: {
+            readonly make?: string;
+            readonly model?: string;
+            readonly odometer?: number;
+            readonly type?:
+              | "cargo_van"
+              | "compact"
+              | "economy"
+              | "exotic"
+              | "exotic_suv"
+              | "fifteen_passenger_van"
+              | "four_wheel_drive"
+              | "full_size"
+              | "intermediate"
+              | "large_suv"
+              | "large_truck"
+              | "luxury"
+              | "medium_suv"
+              | "midsize"
+              | "mini"
+              | "minivan"
+              | "miscellaneous"
+              | "moped"
+              | "moving_van"
+              | "premium"
+              | "regular"
+              | "small_medium_truck"
+              | "small_suv"
+              | "special"
+              | "standard"
+              | "stretch"
+              | "subcompact"
+              | "taxi"
+              | "twelve_foot_truck"
+              | "twelve_passenger_van"
+              | "twenty_foot_truck"
+              | "twenty_four_foot_truck"
+              | "twenty_six_foot_truck"
+              | "unique";
+            readonly vehicle_class?:
+              | "business"
+              | "economy"
+              | "first_class"
+              | "premium_economy";
+            readonly vehicle_identification_number?: string;
+          } & { readonly [x: string]: Schema.Json };
+        } & { readonly [x: string]: Schema.Json }
+      >
+    | "";
   readonly customer_reference?: string | "";
+  readonly lodging_data?:
+    | globalThis.ReadonlyArray<
+        {
+          readonly accommodation?: {
+            readonly accommodation_type?:
+              | "apartment"
+              | "cabana"
+              | "house"
+              | "penthouse"
+              | "room"
+              | "standard"
+              | "suite"
+              | "villa";
+            readonly bed_type?: string;
+            readonly daily_rate_amount?: number;
+            readonly nights?: number;
+            readonly number_of_rooms?: number;
+            readonly rate_type?: string;
+            readonly smoking_indicator?: boolean;
+          } & { readonly [x: string]: Schema.Json };
+          readonly affiliate?: {
+            readonly code?: string;
+            readonly name?: string;
+          } & { readonly [x: string]: Schema.Json };
+          readonly booking_number?: string;
+          readonly checkin_at: number;
+          readonly checkout_at: number;
+          readonly customer_service_phone_number?: string;
+          readonly fire_safety_act_compliance_indicator?: boolean;
+          readonly guests?: globalThis.ReadonlyArray<
+            { readonly name: string } & { readonly [x: string]: Schema.Json }
+          >;
+          readonly host?: {
+            readonly address?: {
+              readonly city: string;
+              readonly country: string;
+              readonly line1: string;
+              readonly line2?: string;
+              readonly postal_code: string;
+              readonly state?: string;
+            } & { readonly [x: string]: Schema.Json };
+            readonly country_of_domicile?: string;
+            readonly host_reference?: string;
+            readonly host_type?: "hostel" | "hotel" | "owner" | "rental_agency";
+            readonly name?: string;
+            readonly number_of_reservations?: number;
+            readonly property_phone_number?: string;
+            readonly registered_at?: number;
+          } & { readonly [x: string]: Schema.Json };
+          readonly insurances?: globalThis.ReadonlyArray<
+            {
+              readonly amount: number;
+              readonly currency?: string;
+              readonly insurance_company_name?: string;
+              readonly insurance_type:
+                | "bankruptcy"
+                | "cancelation"
+                | "emergency"
+                | "medical";
+            } & { readonly [x: string]: Schema.Json }
+          >;
+          readonly no_show_indicator?: boolean;
+          readonly renter_id_number?: string;
+          readonly renter_name?: string;
+          readonly total: {
+            readonly amount: number;
+            readonly cash_advances?: number;
+            readonly currency?: string;
+            readonly discounts?: {
+              readonly corporate_client_code?: string;
+              readonly coupon?: string;
+            } & { readonly [x: string]: Schema.Json };
+            readonly extra_charges?: globalThis.ReadonlyArray<
+              {
+                readonly amount?: number;
+                readonly type?:
+                  | "gift_shop"
+                  | "laundry"
+                  | "mini_bar"
+                  | "other"
+                  | "phone"
+                  | "restaurant";
+              } & { readonly [x: string]: Schema.Json }
+            >;
+            readonly prepaid_amount?: number;
+            readonly tax?: {
+              readonly tax_exempt_indicator?: boolean;
+              readonly tax_items?: globalThis.ReadonlyArray<
+                {
+                  readonly amount?: number;
+                  readonly rate?: number;
+                  readonly type?: string;
+                } & { readonly [x: string]: Schema.Json }
+              >;
+            } & { readonly [x: string]: Schema.Json };
+          } & { readonly [x: string]: Schema.Json };
+        } & { readonly [x: string]: Schema.Json }
+      >
+    | "";
   readonly order_reference?: string | "";
 } & { readonly [x: string]: Schema.Json };
 export type StripePaymentIntentPropsSchemaInputResourceInputProperties_5 = {
@@ -535,6 +793,7 @@ export type StripePaymentIntentPropsSchemaInputResourceInputProperties_5 = {
     | "upi"
     | "us_bank_account"
     | "wechat_pay"
+    | "wero"
     | "zip";
   readonly upi?: {
     readonly mandate_options?: {
@@ -550,8 +809,10 @@ export type StripePaymentIntentPropsSchemaInputResourceInputProperties_5 = {
     readonly account_type?: "checking" | "savings";
     readonly financial_connections_account?: string;
     readonly routing_number?: string;
+    readonly token?: string;
   } & { readonly [x: string]: Schema.Json };
   readonly wechat_pay?: { readonly [x: string]: Schema.Json };
+  readonly wero?: { readonly [x: string]: Schema.Json };
   readonly zip?: { readonly [x: string]: Schema.Json };
 } & { readonly [x: string]: Schema.Json };
 export type StripePaymentIntentPropsSchemaInputResourceInputProperties_6 = {
@@ -1238,6 +1499,11 @@ export type StripePaymentIntentPropsSchemaInputResourceInputProperties_6 = {
         readonly setup_future_usage?: "none";
       } & { readonly [x: string]: Schema.Json })
     | "";
+  readonly wero?:
+    | ({ readonly setup_future_usage?: "none" } & {
+        readonly [x: string]: Schema.Json;
+      })
+    | "";
   readonly zip?:
     | ({ readonly setup_future_usage?: "none" } & {
         readonly [x: string]: Schema.Json;
@@ -1245,6 +1511,7 @@ export type StripePaymentIntentPropsSchemaInputResourceInputProperties_6 = {
     | "";
 } & { readonly [x: string]: Schema.Json };
 export type StripePaymentIntentPropsSchemaInputResourceInputProperties_7 = {
+  readonly is_free_trial?: boolean;
   readonly referrer?: string | "";
   readonly session?: string;
 } & { readonly [x: string]: Schema.Json };
@@ -1390,7 +1657,14 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties =
   Schema.StructWithRest(
     Schema.Struct({
       discount_amount: Schema.optionalKey(
-        Schema.Union([Schema.Int, Schema.Literal("")]),
+        Schema.Union([
+          Schema.Int.check(
+            Schema.isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+          ),
+          Schema.Literal(""),
+        ]),
       ),
       enforce_arithmetic_validation: Schema.optionalKey(Schema.Boolean),
       line_items: Schema.optionalKey(
@@ -1398,7 +1672,13 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties =
           Schema.Array(
             Schema.StructWithRest(
               Schema.Struct({
-                discount_amount: Schema.optionalKey(Schema.Int),
+                discount_amount: Schema.optionalKey(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ),
+                ),
                 payment_method_options: Schema.optionalKey(
                   Schema.StructWithRest(
                     Schema.Struct({
@@ -1557,10 +1837,20 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties =
                     expected: "a string with at most 1024 code points",
                   }),
                 ),
-                quantity: Schema.Int,
+                quantity: Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ),
                 tax: Schema.optionalKey(
                   Schema.StructWithRest(
-                    Schema.Struct({ total_tax_amount: Schema.Int }),
+                    Schema.Struct({
+                      total_tax_amount: Schema.Int.check(
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                      ),
+                    }),
                     [
                       Schema.Record(
                         Schema.String,
@@ -1569,7 +1859,11 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties =
                     ],
                   ).annotate({ title: "amount_details_line_item_tax_param" }),
                 ),
-                unit_cost: Schema.Int,
+                unit_cost: Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                    expected: "a value greater than or equal to 0",
+                  }),
+                ),
                 unit_of_measure: Schema.optionalKey(
                   Schema.String.check(
                     Schema.isMaxCodePoints(12).annotate({
@@ -1585,6 +1879,10 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties =
                 ),
               ],
             ).annotate({ title: "amount_details_line_item_param" }),
+          ).check(
+            Schema.isMaxLength(200).annotate({
+              expected: "a value with a length of at most 200",
+            }),
           ),
           Schema.Literal(""),
         ]),
@@ -1594,7 +1892,14 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties =
           Schema.StructWithRest(
             Schema.Struct({
               amount: Schema.optionalKey(
-                Schema.Union([Schema.Int, Schema.Literal("")]),
+                Schema.Union([
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(0).annotate({
+                      expected: "a value greater than or equal to 0",
+                    }),
+                  ),
+                  Schema.Literal(""),
+                ]),
               ),
               from_postal_code: Schema.optionalKey(
                 Schema.Union([
@@ -1630,7 +1935,13 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties =
       tax: Schema.optionalKey(
         Schema.Union([
           Schema.StructWithRest(
-            Schema.Struct({ total_tax_amount: Schema.Int }),
+            Schema.Struct({
+              total_tax_amount: Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+              ),
+            }),
             [
               Schema.Record(
                 Schema.String,
@@ -1665,7 +1976,7 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_1 =
       ),
     ],
   ).annotate({
-    title: "automatic_payment_methods_param",
+    title: "automatic_payment_methods_param_api_params",
     description:
       "When you enable this parameter, this PaymentIntent accepts payment methods that you enable in the Dashboard and that are compatible with this PaymentIntent's other parameters.",
   });
@@ -1736,6 +2047,7 @@ export const StripePaymentIntentPropsSchemaInputResourceInputItems_1 =
       "upi",
       "us_bank_account",
       "wechat_pay",
+      "wero",
       "zip",
     ]),
   ).annotate({
@@ -1805,9 +2117,13 @@ export const StripePaymentIntentPropsSchemaInputResourceInputAlternatives_2 =
         customer_acceptance: Schema.StructWithRest(
           Schema.Struct({
             accepted_at: Schema.optionalKey(
-              Schema.Number.annotate({ format: "unix-time" }).check(
-                Schema.isInt().annotate({ expected: "an integer" }),
-              ),
+              Schema.Number.annotate({ format: "unix-time" })
+                .check(Schema.isInt().annotate({ expected: "an integer" }))
+                .check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ),
             ),
             offline: Schema.optionalKey(
               Schema.Record(
@@ -1818,7 +2134,11 @@ export const StripePaymentIntentPropsSchemaInputResourceInputAlternatives_2 =
             online: Schema.optionalKey(
               Schema.StructWithRest(
                 Schema.Struct({
-                  ip_address: Schema.String,
+                  ip_address: Schema.String.check(
+                    Schema.isMinCodePoints(2).annotate({
+                      expected: "a string with at least 2 code points",
+                    }),
+                  ),
                   user_agent: Schema.String.check(
                     Schema.isMaxCodePoints(5000).annotate({
                       expected: "a string with at most 5000 code points",
@@ -1856,7 +2176,14 @@ export const StripePaymentIntentPropsSchemaInputResourceInputAlternatives_2 =
       "This hash contains details about the Mandate to create. This parameter can only be used with [`confirm=true`](https://docs.stripe.com/api/payment_intents/create#create_payment_intent-confirm).",
   });
 export const StripePaymentIntentPropsSchemaInputResourceInputProperties_3 =
-  Schema.Record(Schema.String, Schema.String).annotate({
+  Schema.Record(
+    Schema.String,
+    Schema.String.check(
+      Schema.isMaxCodePoints(500).annotate({
+        expected: "a string with at most 500 code points",
+      }),
+    ),
+  ).annotate({
     description:
       "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
   });
@@ -1871,12 +2198,1078 @@ export const StripePaymentIntentPropsSchemaInputResourceInputAlternatives_3 =
 export const StripePaymentIntentPropsSchemaInputResourceInputProperties_4 =
   Schema.StructWithRest(
     Schema.Struct({
+      car_rental_data: Schema.optionalKey(
+        Schema.Union([
+          Schema.Array(
+            Schema.StructWithRest(
+              Schema.Struct({
+                affiliate: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      code: Schema.optionalKey(
+                        Schema.String.check(
+                          Schema.isMaxCodePoints(20).annotate({
+                            expected: "a string with at most 20 code points",
+                          }),
+                        ),
+                      ),
+                      name: Schema.optionalKey(
+                        Schema.String.check(
+                          Schema.isMaxCodePoints(255).annotate({
+                            expected: "a string with at most 255 code points",
+                          }),
+                        ),
+                      ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "affiliate" }),
+                ),
+                booking_number: Schema.optionalKey(
+                  Schema.String.check(
+                    Schema.isMaxCodePoints(255).annotate({
+                      expected: "a string with at most 255 code points",
+                    }),
+                  ),
+                ),
+                carrier_name: Schema.optionalKey(
+                  Schema.String.check(
+                    Schema.isMaxCodePoints(255).annotate({
+                      expected: "a string with at most 255 code points",
+                    }),
+                  ),
+                ),
+                customer_service_phone_number: Schema.optionalKey(
+                  Schema.String,
+                ),
+                days_rented: Schema.optionalKey(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(999).annotate({
+                      expected: "a value less than or equal to 999",
+                    }),
+                  ),
+                ),
+                distance: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      amount: Schema.Int.check(
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                      ),
+                      unit: Schema.Literals(["kilometers", "miles"]),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "distance" }),
+                ),
+                drivers: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.StructWithRest(
+                      Schema.Struct({
+                        date_of_birth: Schema.optionalKey(
+                          Schema.StructWithRest(
+                            Schema.Struct({
+                              day: Schema.Int.check(
+                                Schema.isGreaterThanOrEqualTo(1).annotate({
+                                  expected:
+                                    "a value greater than or equal to 1",
+                                }),
+                              ).check(
+                                Schema.isLessThanOrEqualTo(31).annotate({
+                                  expected: "a value less than or equal to 31",
+                                }),
+                              ),
+                              month: Schema.Int.check(
+                                Schema.isGreaterThanOrEqualTo(1).annotate({
+                                  expected:
+                                    "a value greater than or equal to 1",
+                                }),
+                              ).check(
+                                Schema.isLessThanOrEqualTo(12).annotate({
+                                  expected: "a value less than or equal to 12",
+                                }),
+                              ),
+                              year: Schema.Int.check(
+                                Schema.isGreaterThanOrEqualTo(1900).annotate({
+                                  expected:
+                                    "a value greater than or equal to 1900",
+                                }),
+                              ),
+                            }),
+                            [
+                              Schema.Record(
+                                Schema.String,
+                                Schema.Json.annotate({
+                                  expected: "JSON value",
+                                }),
+                              ),
+                            ],
+                          ).annotate({ title: "date_of_birth" }),
+                        ),
+                        driver_identification_number: Schema.optionalKey(
+                          Schema.String.check(
+                            Schema.isMaxCodePoints(20).annotate({
+                              expected: "a string with at most 20 code points",
+                            }),
+                          ),
+                        ),
+                        driver_tax_number: Schema.optionalKey(
+                          Schema.String.check(
+                            Schema.isMaxCodePoints(20).annotate({
+                              expected: "a string with at most 20 code points",
+                            }),
+                          ),
+                        ),
+                        name: Schema.String.check(
+                          Schema.isMaxCodePoints(198).annotate({
+                            expected: "a string with at most 198 code points",
+                          }),
+                        ),
+                      }),
+                      [
+                        Schema.Record(
+                          Schema.String,
+                          Schema.Json.annotate({ expected: "JSON value" }),
+                        ),
+                      ],
+                    ).annotate({ title: "driver" }),
+                  ),
+                ),
+                drop_off: Schema.StructWithRest(
+                  Schema.Struct({
+                    address: Schema.StructWithRest(
+                      Schema.Struct({
+                        city: Schema.String.check(
+                          Schema.isMaxCodePoints(5000).annotate({
+                            expected: "a string with at most 5000 code points",
+                          }),
+                        ),
+                        country: Schema.String.check(
+                          Schema.isMaxCodePoints(5000).annotate({
+                            expected: "a string with at most 5000 code points",
+                          }),
+                        ),
+                        line1: Schema.String.check(
+                          Schema.isMaxCodePoints(5000).annotate({
+                            expected: "a string with at most 5000 code points",
+                          }),
+                        ),
+                        line2: Schema.optionalKey(
+                          Schema.String.check(
+                            Schema.isMaxCodePoints(5000).annotate({
+                              expected:
+                                "a string with at most 5000 code points",
+                            }),
+                          ),
+                        ),
+                        postal_code: Schema.String.check(
+                          Schema.isMaxCodePoints(5000).annotate({
+                            expected: "a string with at most 5000 code points",
+                          }),
+                        ),
+                        state: Schema.optionalKey(
+                          Schema.String.check(
+                            Schema.isMaxCodePoints(5000).annotate({
+                              expected:
+                                "a string with at most 5000 code points",
+                            }),
+                          ),
+                        ),
+                      }),
+                      [
+                        Schema.Record(
+                          Schema.String,
+                          Schema.Json.annotate({ expected: "JSON value" }),
+                        ),
+                      ],
+                    ).annotate({ title: "required_address" }),
+                    location_name: Schema.optionalKey(
+                      Schema.String.check(
+                        Schema.isMaxCodePoints(38).annotate({
+                          expected: "a string with at most 38 code points",
+                        }),
+                      ),
+                    ),
+                    time: Schema.Number.annotate({ format: "unix-time" })
+                      .check(
+                        Schema.isInt().annotate({ expected: "an integer" }),
+                      )
+                      .check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
+                  }),
+                  [
+                    Schema.Record(
+                      Schema.String,
+                      Schema.Json.annotate({ expected: "JSON value" }),
+                    ),
+                  ],
+                ).annotate({ title: "location" }),
+                insurances: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.StructWithRest(
+                      Schema.Struct({
+                        amount: Schema.Int.check(
+                          Schema.isGreaterThanOrEqualTo(0).annotate({
+                            expected: "a value greater than or equal to 0",
+                          }),
+                        ),
+                        currency: Schema.optionalKey(
+                          Schema.String.annotate({ format: "currency" }),
+                        ),
+                        insurance_company_name: Schema.optionalKey(
+                          Schema.String.check(
+                            Schema.isMaxCodePoints(255).annotate({
+                              expected: "a string with at most 255 code points",
+                            }),
+                          ),
+                        ),
+                        insurance_type: Schema.Literals([
+                          "liability_supplement",
+                          "loss_damage_waiver",
+                          "other",
+                          "partial_damage_waiver",
+                          "personal_accident",
+                          "personal_effects",
+                        ]),
+                      }),
+                      [
+                        Schema.Record(
+                          Schema.String,
+                          Schema.Json.annotate({ expected: "JSON value" }),
+                        ),
+                      ],
+                    ).annotate({ title: "insurance" }),
+                  ),
+                ),
+                no_show_indicator: Schema.optionalKey(Schema.Boolean),
+                pickup: Schema.StructWithRest(
+                  Schema.Struct({
+                    address: Schema.StructWithRest(
+                      Schema.Struct({
+                        city: Schema.String.check(
+                          Schema.isMaxCodePoints(5000).annotate({
+                            expected: "a string with at most 5000 code points",
+                          }),
+                        ),
+                        country: Schema.String.check(
+                          Schema.isMaxCodePoints(5000).annotate({
+                            expected: "a string with at most 5000 code points",
+                          }),
+                        ),
+                        line1: Schema.String.check(
+                          Schema.isMaxCodePoints(5000).annotate({
+                            expected: "a string with at most 5000 code points",
+                          }),
+                        ),
+                        line2: Schema.optionalKey(
+                          Schema.String.check(
+                            Schema.isMaxCodePoints(5000).annotate({
+                              expected:
+                                "a string with at most 5000 code points",
+                            }),
+                          ),
+                        ),
+                        postal_code: Schema.String.check(
+                          Schema.isMaxCodePoints(5000).annotate({
+                            expected: "a string with at most 5000 code points",
+                          }),
+                        ),
+                        state: Schema.optionalKey(
+                          Schema.String.check(
+                            Schema.isMaxCodePoints(5000).annotate({
+                              expected:
+                                "a string with at most 5000 code points",
+                            }),
+                          ),
+                        ),
+                      }),
+                      [
+                        Schema.Record(
+                          Schema.String,
+                          Schema.Json.annotate({ expected: "JSON value" }),
+                        ),
+                      ],
+                    ).annotate({ title: "required_address" }),
+                    location_name: Schema.optionalKey(
+                      Schema.String.check(
+                        Schema.isMaxCodePoints(38).annotate({
+                          expected: "a string with at most 38 code points",
+                        }),
+                      ),
+                    ),
+                    time: Schema.Number.annotate({ format: "unix-time" })
+                      .check(
+                        Schema.isInt().annotate({ expected: "an integer" }),
+                      )
+                      .check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
+                  }),
+                  [
+                    Schema.Record(
+                      Schema.String,
+                      Schema.Json.annotate({ expected: "JSON value" }),
+                    ),
+                  ],
+                ).annotate({ title: "location" }),
+                renter_name: Schema.optionalKey(
+                  Schema.String.check(
+                    Schema.isMaxCodePoints(198).annotate({
+                      expected: "a string with at most 198 code points",
+                    }),
+                  ),
+                ),
+                total: Schema.StructWithRest(
+                  Schema.Struct({
+                    amount: Schema.Int.check(
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                    ),
+                    currency: Schema.optionalKey(
+                      Schema.String.annotate({ format: "currency" }),
+                    ),
+                    discounts: Schema.optionalKey(
+                      Schema.StructWithRest(
+                        Schema.Struct({
+                          corporate_client_code: Schema.optionalKey(
+                            Schema.String.check(
+                              Schema.isMaxCodePoints(20).annotate({
+                                expected:
+                                  "a string with at most 20 code points",
+                              }),
+                            ),
+                          ),
+                          coupon: Schema.optionalKey(
+                            Schema.String.check(
+                              Schema.isMaxCodePoints(25).annotate({
+                                expected:
+                                  "a string with at most 25 code points",
+                              }),
+                            ),
+                          ),
+                          maximum_free_miles_or_kilometers: Schema.optionalKey(
+                            Schema.Int.check(
+                              Schema.isGreaterThanOrEqualTo(0).annotate({
+                                expected: "a value greater than or equal to 0",
+                              }),
+                            ).check(
+                              Schema.isLessThanOrEqualTo(9999).annotate({
+                                expected: "a value less than or equal to 9999",
+                              }),
+                            ),
+                          ),
+                        }),
+                        [
+                          Schema.Record(
+                            Schema.String,
+                            Schema.Json.annotate({ expected: "JSON value" }),
+                          ),
+                        ],
+                      ).annotate({ title: "discounts" }),
+                    ),
+                    extra_charges: Schema.optionalKey(
+                      Schema.Array(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            amount: Schema.Int.check(
+                              Schema.isGreaterThanOrEqualTo(0).annotate({
+                                expected: "a value greater than or equal to 0",
+                              }),
+                            ),
+                            type: Schema.Literals([
+                              "extra_mileage",
+                              "gas",
+                              "gps",
+                              "late_charge",
+                              "one_way_drop_off",
+                              "other",
+                              "parking",
+                              "phone",
+                              "regular_mileage",
+                              "towing",
+                            ]),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({ title: "extra_charge" }),
+                      ),
+                    ),
+                    rate_per_unit: Schema.optionalKey(
+                      Schema.Int.check(
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                      ),
+                    ),
+                    rate_unit: Schema.optionalKey(
+                      Schema.Literals([
+                        "days",
+                        "kilometers",
+                        "miles",
+                        "months",
+                        "weeks",
+                      ]),
+                    ),
+                    tax: Schema.optionalKey(
+                      Schema.StructWithRest(
+                        Schema.Struct({
+                          tax_exempt_indicator: Schema.optionalKey(
+                            Schema.Boolean,
+                          ),
+                          tax_items: Schema.optionalKey(
+                            Schema.Array(
+                              Schema.StructWithRest(
+                                Schema.Struct({
+                                  amount: Schema.optionalKey(
+                                    Schema.Int.check(
+                                      Schema.isGreaterThanOrEqualTo(0).annotate(
+                                        {
+                                          expected:
+                                            "a value greater than or equal to 0",
+                                        },
+                                      ),
+                                    ),
+                                  ),
+                                  rate: Schema.optionalKey(
+                                    Schema.Int.check(
+                                      Schema.isGreaterThanOrEqualTo(0).annotate(
+                                        {
+                                          expected:
+                                            "a value greater than or equal to 0",
+                                        },
+                                      ),
+                                    ),
+                                  ),
+                                  type: Schema.optionalKey(
+                                    Schema.String.check(
+                                      Schema.isMaxCodePoints(40).annotate({
+                                        expected:
+                                          "a string with at most 40 code points",
+                                      }),
+                                    ),
+                                  ),
+                                }),
+                                [
+                                  Schema.Record(
+                                    Schema.String,
+                                    Schema.Json.annotate({
+                                      expected: "JSON value",
+                                    }),
+                                  ),
+                                ],
+                              ).annotate({ title: "tax_item" }),
+                            ),
+                          ),
+                        }),
+                        [
+                          Schema.Record(
+                            Schema.String,
+                            Schema.Json.annotate({ expected: "JSON value" }),
+                          ),
+                        ],
+                      ).annotate({ title: "tax" }),
+                    ),
+                  }),
+                  [
+                    Schema.Record(
+                      Schema.String,
+                      Schema.Json.annotate({ expected: "JSON value" }),
+                    ),
+                  ],
+                ).annotate({ title: "total" }),
+                vehicle: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      make: Schema.optionalKey(
+                        Schema.String.check(
+                          Schema.isMaxCodePoints(40).annotate({
+                            expected: "a string with at most 40 code points",
+                          }),
+                        ),
+                      ),
+                      model: Schema.optionalKey(
+                        Schema.String.check(
+                          Schema.isMaxCodePoints(40).annotate({
+                            expected: "a string with at most 40 code points",
+                          }),
+                        ),
+                      ),
+                      odometer: Schema.optionalKey(
+                        Schema.Int.check(
+                          Schema.isGreaterThanOrEqualTo(0).annotate({
+                            expected: "a value greater than or equal to 0",
+                          }),
+                        ),
+                      ),
+                      type: Schema.optionalKey(
+                        Schema.Literals([
+                          "cargo_van",
+                          "compact",
+                          "economy",
+                          "exotic",
+                          "exotic_suv",
+                          "fifteen_passenger_van",
+                          "four_wheel_drive",
+                          "full_size",
+                          "intermediate",
+                          "large_suv",
+                          "large_truck",
+                          "luxury",
+                          "medium_suv",
+                          "midsize",
+                          "mini",
+                          "minivan",
+                          "miscellaneous",
+                          "moped",
+                          "moving_van",
+                          "premium",
+                          "regular",
+                          "small_medium_truck",
+                          "small_suv",
+                          "special",
+                          "standard",
+                          "stretch",
+                          "subcompact",
+                          "taxi",
+                          "twelve_foot_truck",
+                          "twelve_passenger_van",
+                          "twenty_foot_truck",
+                          "twenty_four_foot_truck",
+                          "twenty_six_foot_truck",
+                          "unique",
+                        ]),
+                      ),
+                      vehicle_class: Schema.optionalKey(
+                        Schema.Literals([
+                          "business",
+                          "economy",
+                          "first_class",
+                          "premium_economy",
+                        ]),
+                      ),
+                      vehicle_identification_number: Schema.optionalKey(
+                        Schema.String.check(
+                          Schema.isMaxCodePoints(20).annotate({
+                            expected: "a string with at most 20 code points",
+                          }),
+                        ),
+                      ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "vehicle" }),
+                ),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "car_rental_data" }),
+          ),
+          Schema.Literal(""),
+        ]),
+      ),
       customer_reference: Schema.optionalKey(
         Schema.Union([
           Schema.String.check(
             Schema.isMaxCodePoints(5000).annotate({
               expected: "a string with at most 5000 code points",
             }),
+          ),
+          Schema.Literal(""),
+        ]),
+      ),
+      lodging_data: Schema.optionalKey(
+        Schema.Union([
+          Schema.Array(
+            Schema.StructWithRest(
+              Schema.Struct({
+                accommodation: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      accommodation_type: Schema.optionalKey(
+                        Schema.Literals([
+                          "apartment",
+                          "cabana",
+                          "house",
+                          "penthouse",
+                          "room",
+                          "standard",
+                          "suite",
+                          "villa",
+                        ]),
+                      ),
+                      bed_type: Schema.optionalKey(
+                        Schema.String.check(
+                          Schema.isMaxCodePoints(20).annotate({
+                            expected: "a string with at most 20 code points",
+                          }),
+                        ),
+                      ),
+                      daily_rate_amount: Schema.optionalKey(
+                        Schema.Int.check(
+                          Schema.isGreaterThanOrEqualTo(0).annotate({
+                            expected: "a value greater than or equal to 0",
+                          }),
+                        ),
+                      ),
+                      nights: Schema.optionalKey(
+                        Schema.Int.check(
+                          Schema.isGreaterThanOrEqualTo(0).annotate({
+                            expected: "a value greater than or equal to 0",
+                          }),
+                        ).check(
+                          Schema.isLessThanOrEqualTo(999).annotate({
+                            expected: "a value less than or equal to 999",
+                          }),
+                        ),
+                      ),
+                      number_of_rooms: Schema.optionalKey(
+                        Schema.Int.check(
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
+                      ),
+                      rate_type: Schema.optionalKey(
+                        Schema.String.check(
+                          Schema.isMaxCodePoints(20).annotate({
+                            expected: "a string with at most 20 code points",
+                          }),
+                        ),
+                      ),
+                      smoking_indicator: Schema.optionalKey(Schema.Boolean),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "accommodation" }),
+                ),
+                affiliate: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      code: Schema.optionalKey(
+                        Schema.String.check(
+                          Schema.isMaxCodePoints(20).annotate({
+                            expected: "a string with at most 20 code points",
+                          }),
+                        ),
+                      ),
+                      name: Schema.optionalKey(
+                        Schema.String.check(
+                          Schema.isMaxCodePoints(255).annotate({
+                            expected: "a string with at most 255 code points",
+                          }),
+                        ),
+                      ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "affiliate" }),
+                ),
+                booking_number: Schema.optionalKey(
+                  Schema.String.check(
+                    Schema.isMaxCodePoints(255).annotate({
+                      expected: "a string with at most 255 code points",
+                    }),
+                  ),
+                ),
+                checkin_at: Schema.Number.annotate({ format: "unix-time" })
+                  .check(Schema.isInt().annotate({ expected: "an integer" }))
+                  .check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ),
+                checkout_at: Schema.Number.annotate({ format: "unix-time" })
+                  .check(Schema.isInt().annotate({ expected: "an integer" }))
+                  .check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ),
+                customer_service_phone_number: Schema.optionalKey(
+                  Schema.String,
+                ),
+                fire_safety_act_compliance_indicator: Schema.optionalKey(
+                  Schema.Boolean,
+                ),
+                guests: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.StructWithRest(
+                      Schema.Struct({
+                        name: Schema.String.check(
+                          Schema.isMaxCodePoints(198).annotate({
+                            expected: "a string with at most 198 code points",
+                          }),
+                        ),
+                      }),
+                      [
+                        Schema.Record(
+                          Schema.String,
+                          Schema.Json.annotate({ expected: "JSON value" }),
+                        ),
+                      ],
+                    ).annotate({ title: "guest" }),
+                  ),
+                ),
+                host: Schema.optionalKey(
+                  Schema.StructWithRest(
+                    Schema.Struct({
+                      address: Schema.optionalKey(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            city: Schema.String.check(
+                              Schema.isMaxCodePoints(5000).annotate({
+                                expected:
+                                  "a string with at most 5000 code points",
+                              }),
+                            ),
+                            country: Schema.String.check(
+                              Schema.isMaxCodePoints(5000).annotate({
+                                expected:
+                                  "a string with at most 5000 code points",
+                              }),
+                            ),
+                            line1: Schema.String.check(
+                              Schema.isMaxCodePoints(5000).annotate({
+                                expected:
+                                  "a string with at most 5000 code points",
+                              }),
+                            ),
+                            line2: Schema.optionalKey(
+                              Schema.String.check(
+                                Schema.isMaxCodePoints(5000).annotate({
+                                  expected:
+                                    "a string with at most 5000 code points",
+                                }),
+                              ),
+                            ),
+                            postal_code: Schema.String.check(
+                              Schema.isMaxCodePoints(5000).annotate({
+                                expected:
+                                  "a string with at most 5000 code points",
+                              }),
+                            ),
+                            state: Schema.optionalKey(
+                              Schema.String.check(
+                                Schema.isMaxCodePoints(5000).annotate({
+                                  expected:
+                                    "a string with at most 5000 code points",
+                                }),
+                              ),
+                            ),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({ title: "required_address" }),
+                      ),
+                      country_of_domicile: Schema.optionalKey(
+                        Schema.String.check(
+                          Schema.isMaxCodePoints(5000).annotate({
+                            expected: "a string with at most 5000 code points",
+                          }),
+                        ),
+                      ),
+                      host_reference: Schema.optionalKey(
+                        Schema.String.check(
+                          Schema.isMaxCodePoints(255).annotate({
+                            expected: "a string with at most 255 code points",
+                          }),
+                        ),
+                      ),
+                      host_type: Schema.optionalKey(
+                        Schema.Literals([
+                          "hostel",
+                          "hotel",
+                          "owner",
+                          "rental_agency",
+                        ]),
+                      ),
+                      name: Schema.optionalKey(
+                        Schema.String.check(
+                          Schema.isMaxCodePoints(255).annotate({
+                            expected: "a string with at most 255 code points",
+                          }),
+                        ),
+                      ),
+                      number_of_reservations: Schema.optionalKey(
+                        Schema.Int.check(
+                          Schema.isGreaterThanOrEqualTo(0).annotate({
+                            expected: "a value greater than or equal to 0",
+                          }),
+                        ),
+                      ),
+                      property_phone_number: Schema.optionalKey(Schema.String),
+                      registered_at: Schema.optionalKey(
+                        Schema.Number.annotate({ format: "unix-time" })
+                          .check(
+                            Schema.isInt().annotate({ expected: "an integer" }),
+                          )
+                          .check(
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
+                      ),
+                    }),
+                    [
+                      Schema.Record(
+                        Schema.String,
+                        Schema.Json.annotate({ expected: "JSON value" }),
+                      ),
+                    ],
+                  ).annotate({ title: "host" }),
+                ),
+                insurances: Schema.optionalKey(
+                  Schema.Array(
+                    Schema.StructWithRest(
+                      Schema.Struct({
+                        amount: Schema.Int.check(
+                          Schema.isGreaterThanOrEqualTo(0).annotate({
+                            expected: "a value greater than or equal to 0",
+                          }),
+                        ),
+                        currency: Schema.optionalKey(
+                          Schema.String.annotate({ format: "currency" }),
+                        ),
+                        insurance_company_name: Schema.optionalKey(
+                          Schema.String.check(
+                            Schema.isMaxCodePoints(255).annotate({
+                              expected: "a string with at most 255 code points",
+                            }),
+                          ),
+                        ),
+                        insurance_type: Schema.Literals([
+                          "bankruptcy",
+                          "cancelation",
+                          "emergency",
+                          "medical",
+                        ]),
+                      }),
+                      [
+                        Schema.Record(
+                          Schema.String,
+                          Schema.Json.annotate({ expected: "JSON value" }),
+                        ),
+                      ],
+                    ).annotate({ title: "insurance" }),
+                  ),
+                ),
+                no_show_indicator: Schema.optionalKey(Schema.Boolean),
+                renter_id_number: Schema.optionalKey(
+                  Schema.String.check(
+                    Schema.isMaxCodePoints(25).annotate({
+                      expected: "a string with at most 25 code points",
+                    }),
+                  ),
+                ),
+                renter_name: Schema.optionalKey(
+                  Schema.String.check(
+                    Schema.isMaxCodePoints(198).annotate({
+                      expected: "a string with at most 198 code points",
+                    }),
+                  ),
+                ),
+                total: Schema.StructWithRest(
+                  Schema.Struct({
+                    amount: Schema.Int.check(
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                    ),
+                    cash_advances: Schema.optionalKey(
+                      Schema.Int.check(
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                      ),
+                    ),
+                    currency: Schema.optionalKey(
+                      Schema.String.annotate({ format: "currency" }),
+                    ),
+                    discounts: Schema.optionalKey(
+                      Schema.StructWithRest(
+                        Schema.Struct({
+                          corporate_client_code: Schema.optionalKey(
+                            Schema.String.check(
+                              Schema.isMaxCodePoints(20).annotate({
+                                expected:
+                                  "a string with at most 20 code points",
+                              }),
+                            ),
+                          ),
+                          coupon: Schema.optionalKey(
+                            Schema.String.check(
+                              Schema.isMaxCodePoints(25).annotate({
+                                expected:
+                                  "a string with at most 25 code points",
+                              }),
+                            ),
+                          ),
+                        }),
+                        [
+                          Schema.Record(
+                            Schema.String,
+                            Schema.Json.annotate({ expected: "JSON value" }),
+                          ),
+                        ],
+                      ).annotate({ title: "discount" }),
+                    ),
+                    extra_charges: Schema.optionalKey(
+                      Schema.Array(
+                        Schema.StructWithRest(
+                          Schema.Struct({
+                            amount: Schema.optionalKey(
+                              Schema.Int.check(
+                                Schema.isGreaterThanOrEqualTo(0).annotate({
+                                  expected:
+                                    "a value greater than or equal to 0",
+                                }),
+                              ),
+                            ),
+                            type: Schema.optionalKey(
+                              Schema.Literals([
+                                "gift_shop",
+                                "laundry",
+                                "mini_bar",
+                                "other",
+                                "phone",
+                                "restaurant",
+                              ]),
+                            ),
+                          }),
+                          [
+                            Schema.Record(
+                              Schema.String,
+                              Schema.Json.annotate({ expected: "JSON value" }),
+                            ),
+                          ],
+                        ).annotate({ title: "extra_charge" }),
+                      ),
+                    ),
+                    prepaid_amount: Schema.optionalKey(
+                      Schema.Int.check(
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                      ),
+                    ),
+                    tax: Schema.optionalKey(
+                      Schema.StructWithRest(
+                        Schema.Struct({
+                          tax_exempt_indicator: Schema.optionalKey(
+                            Schema.Boolean,
+                          ),
+                          tax_items: Schema.optionalKey(
+                            Schema.Array(
+                              Schema.StructWithRest(
+                                Schema.Struct({
+                                  amount: Schema.optionalKey(
+                                    Schema.Int.check(
+                                      Schema.isGreaterThanOrEqualTo(0).annotate(
+                                        {
+                                          expected:
+                                            "a value greater than or equal to 0",
+                                        },
+                                      ),
+                                    ),
+                                  ),
+                                  rate: Schema.optionalKey(
+                                    Schema.Int.check(
+                                      Schema.isGreaterThanOrEqualTo(0).annotate(
+                                        {
+                                          expected:
+                                            "a value greater than or equal to 0",
+                                        },
+                                      ),
+                                    ),
+                                  ),
+                                  type: Schema.optionalKey(
+                                    Schema.String.check(
+                                      Schema.isMaxCodePoints(40).annotate({
+                                        expected:
+                                          "a string with at most 40 code points",
+                                      }),
+                                    ),
+                                  ),
+                                }),
+                                [
+                                  Schema.Record(
+                                    Schema.String,
+                                    Schema.Json.annotate({
+                                      expected: "JSON value",
+                                    }),
+                                  ),
+                                ],
+                              ).annotate({ title: "tax_item" }),
+                            ),
+                          ),
+                        }),
+                        [
+                          Schema.Record(
+                            Schema.String,
+                            Schema.Json.annotate({ expected: "JSON value" }),
+                          ),
+                        ],
+                      ).annotate({ title: "tax" }),
+                    ),
+                  }),
+                  [
+                    Schema.Record(
+                      Schema.String,
+                      Schema.Json.annotate({ expected: "JSON value" }),
+                    ),
+                  ],
+                ).annotate({ title: "total" }),
+              }),
+              [
+                Schema.Record(
+                  Schema.String,
+                  Schema.Json.annotate({ expected: "JSON value" }),
+                ),
+              ],
+            ).annotate({ title: "lodging_data" }),
           ),
           Schema.Literal(""),
         ]),
@@ -2088,6 +3481,10 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_5 =
             email: Schema.optionalKey(
               Schema.Union([
                 Schema.String.check(
+                  Schema.isMinLength(1).annotate({
+                    expected: "a value with a length of at least 1",
+                  }),
+                ).check(
                   Schema.isMaxCodePoints(800).annotate({
                     expected: "a string with at most 800 code points",
                   }),
@@ -2327,9 +3724,29 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_5 =
             dob: Schema.optionalKey(
               Schema.StructWithRest(
                 Schema.Struct({
-                  day: Schema.Int,
-                  month: Schema.Int,
-                  year: Schema.Int,
+                  day: Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(31).annotate({
+                      expected: "a value less than or equal to 31",
+                    }),
+                  ),
+                  month: Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(12).annotate({
+                      expected: "a value less than or equal to 12",
+                    }),
+                  ),
+                  year: Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ),
                 }),
                 [
                   Schema.Record(
@@ -2372,7 +3789,16 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_5 =
           Schema.Json.annotate({ expected: "JSON value" }),
         ).annotate({ title: "param" }),
       ),
-      metadata: Schema.optionalKey(Schema.Record(Schema.String, Schema.String)),
+      metadata: Schema.optionalKey(
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(
+            Schema.isMaxCodePoints(500).annotate({
+              expected: "a string with at most 500 code points",
+            }),
+          ),
+        ),
+      ),
       mobilepay: Schema.optionalKey(
         Schema.Record(
           Schema.String,
@@ -2719,6 +4145,7 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_5 =
         "upi",
         "us_bank_account",
         "wechat_pay",
+        "wero",
         "zip",
       ]),
       upi: Schema.optionalKey(
@@ -2727,7 +4154,13 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_5 =
             mandate_options: Schema.optionalKey(
               Schema.StructWithRest(
                 Schema.Struct({
-                  amount: Schema.optionalKey(Schema.Int),
+                  amount: Schema.optionalKey(
+                    Schema.Int.check(
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
+                  ),
                   amount_type: Schema.optionalKey(
                     Schema.Literals(["fixed", "maximum"]),
                   ),
@@ -2739,9 +4172,15 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_5 =
                     ),
                   ),
                   end_date: Schema.optionalKey(
-                    Schema.Number.annotate({ format: "unix-time" }).check(
-                      Schema.isInt().annotate({ expected: "an integer" }),
-                    ),
+                    Schema.Number.annotate({ format: "unix-time" })
+                      .check(
+                        Schema.isInt().annotate({ expected: "an integer" }),
+                      )
+                      .check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
                   ),
                 }),
                 [
@@ -2791,6 +4230,13 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_5 =
                 }),
               ),
             ),
+            token: Schema.optionalKey(
+              Schema.String.check(
+                Schema.isMaxCodePoints(5000).annotate({
+                  expected: "a string with at most 5000 code points",
+                }),
+              ),
+            ),
           }),
           [
             Schema.Record(
@@ -2801,6 +4247,12 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_5 =
         ).annotate({ title: "payment_method_param" }),
       ),
       wechat_pay: Schema.optionalKey(
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ).annotate({ title: "param" }),
+      ),
+      wero: Schema.optionalKey(
         Schema.Record(
           Schema.String,
           Schema.Json.annotate({ expected: "JSON value" }),
@@ -2835,7 +4287,18 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_6 =
                 Schema.StructWithRest(
                   Schema.Struct({
                     custom_mandate_url: Schema.optionalKey(
-                      Schema.Union([Schema.String, Schema.Literal("")]),
+                      Schema.Union([
+                        Schema.String.check(
+                          Schema.isMinLength(1).annotate({
+                            expected: "a value with a length of at least 1",
+                          }),
+                        ).check(
+                          Schema.isMaxCodePoints(2048).annotate({
+                            expected: "a string with at most 2048 code points",
+                          }),
+                        ),
+                        Schema.Literal(""),
+                      ]),
                     ),
                     interval_description: Schema.optionalKey(
                       Schema.String.check(
@@ -3259,9 +4722,15 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_6 =
                 Schema.StructWithRest(
                   Schema.Struct({
                     expires_at: Schema.optionalKey(
-                      Schema.Number.annotate({ format: "unix-time" }).check(
-                        Schema.isInt().annotate({ expected: "an integer" }),
-                      ),
+                      Schema.Number.annotate({ format: "unix-time" })
+                        .check(
+                          Schema.isInt().annotate({ expected: "an integer" }),
+                        )
+                        .check(
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
                     ),
                   }),
                   [
@@ -3293,7 +4762,17 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_6 =
         Schema.Union([
           Schema.StructWithRest(
             Schema.Struct({
-              expires_after_days: Schema.optionalKey(Schema.Int),
+              expires_after_days: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                    expected: "a value greater than or equal to 0",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(60).annotate({
+                    expected: "a value less than or equal to 60",
+                  }),
+                ),
+              ),
               setup_future_usage: Schema.optionalKey(
                 Schema.Literals(["", "none", "off_session", "on_session"]),
               ),
@@ -3330,7 +4809,14 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_6 =
                       Schema.Union([
                         Schema.StructWithRest(
                           Schema.Struct({
-                            count: Schema.optionalKey(Schema.Int),
+                            count: Schema.optionalKey(
+                              Schema.Int.check(
+                                Schema.isGreaterThanOrEqualTo(1).annotate({
+                                  expected:
+                                    "a value greater than or equal to 1",
+                                }),
+                              ),
+                            ),
                             interval: Schema.optionalKey(
                               Schema.Literal("month"),
                             ),
@@ -3362,7 +4848,11 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_6 =
               mandate_options: Schema.optionalKey(
                 Schema.StructWithRest(
                   Schema.Struct({
-                    amount: Schema.Int,
+                    amount: Schema.Int.check(
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
                     amount_type: Schema.Literals(["fixed", "maximum"]),
                     description: Schema.optionalKey(
                       Schema.String.check(
@@ -3372,9 +4862,15 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_6 =
                       ),
                     ),
                     end_date: Schema.optionalKey(
-                      Schema.Number.annotate({ format: "unix-time" }).check(
-                        Schema.isInt().annotate({ expected: "an integer" }),
-                      ),
+                      Schema.Number.annotate({ format: "unix-time" })
+                        .check(
+                          Schema.isInt().annotate({ expected: "an integer" }),
+                        )
+                        .check(
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
                     ),
                     interval: Schema.Literals([
                       "day",
@@ -3383,17 +4879,27 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_6 =
                       "week",
                       "year",
                     ]),
-                    interval_count: Schema.optionalKey(Schema.Int),
+                    interval_count: Schema.optionalKey(
+                      Schema.Int.check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
+                    ),
                     reference: Schema.String.check(
                       Schema.isMaxCodePoints(80).annotate({
                         expected: "a string with at most 80 code points",
                       }),
                     ),
-                    start_date: Schema.Number.annotate({
-                      format: "unix-time",
-                    }).check(
-                      Schema.isInt().annotate({ expected: "an integer" }),
-                    ),
+                    start_date: Schema.Number.annotate({ format: "unix-time" })
+                      .check(
+                        Schema.isInt().annotate({ expected: "an integer" }),
+                      )
+                      .check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
                     supported_types: Schema.optionalKey(
                       Schema.Array(Schema.Literal("india")),
                     ),
@@ -3507,7 +5013,19 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_6 =
                                     }),
                                   ),
                                 ),
-                                cb_score: Schema.optionalKey(Schema.Int),
+                                cb_score: Schema.optionalKey(
+                                  Schema.Int.check(
+                                    Schema.isGreaterThanOrEqualTo(0).annotate({
+                                      expected:
+                                        "a value greater than or equal to 0",
+                                    }),
+                                  ).check(
+                                    Schema.isLessThanOrEqualTo(99).annotate({
+                                      expected:
+                                        "a value less than or equal to 99",
+                                    }),
+                                  ),
+                                ),
                               }),
                               [
                                 Schema.Record(
@@ -3834,13 +5352,37 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_6 =
               on_demand: Schema.optionalKey(
                 Schema.StructWithRest(
                   Schema.Struct({
-                    average_amount: Schema.optionalKey(Schema.Int),
-                    maximum_amount: Schema.optionalKey(Schema.Int),
-                    minimum_amount: Schema.optionalKey(Schema.Int),
+                    average_amount: Schema.optionalKey(
+                      Schema.Int.check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
+                    ),
+                    maximum_amount: Schema.optionalKey(
+                      Schema.Int.check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
+                    ),
+                    minimum_amount: Schema.optionalKey(
+                      Schema.Int.check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
+                    ),
                     purchase_interval: Schema.optionalKey(
                       Schema.Literals(["day", "month", "week", "year"]),
                     ),
-                    purchase_interval_count: Schema.optionalKey(Schema.Int),
+                    purchase_interval_count: Schema.optionalKey(
+                      Schema.Int.check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
+                    ),
                   }),
                   [
                     Schema.Record(
@@ -3914,7 +5456,13 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_6 =
                           "week",
                           "year",
                         ]),
-                        interval_count: Schema.optionalKey(Schema.Int),
+                        interval_count: Schema.optionalKey(
+                          Schema.Int.check(
+                            Schema.isGreaterThanOrEqualTo(1).annotate({
+                              expected: "a value greater than or equal to 1",
+                            }),
+                          ),
+                        ),
                         name: Schema.optionalKey(
                           Schema.String.check(
                             Schema.isMaxCodePoints(255).annotate({
@@ -3925,7 +5473,12 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_6 =
                         next_billing: Schema.optionalKey(
                           Schema.StructWithRest(
                             Schema.Struct({
-                              amount: Schema.Int,
+                              amount: Schema.Int.check(
+                                Schema.isGreaterThanOrEqualTo(1).annotate({
+                                  expected:
+                                    "a value greater than or equal to 1",
+                                }),
+                              ),
                               date: Schema.String.check(
                                 Schema.isMaxCodePoints(5000).annotate({
                                   expected:
@@ -3988,13 +5541,28 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_6 =
                 ]),
               ),
               expires_after_days: Schema.optionalKey(
-                Schema.Union([Schema.Int, Schema.Literal("")]),
+                Schema.Union([
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(60).annotate({
+                      expected: "a value less than or equal to 60",
+                    }),
+                  ),
+                  Schema.Literal(""),
+                ]),
               ),
               expires_at: Schema.optionalKey(
                 Schema.Union([
-                  Schema.Number.annotate({ format: "unix-time" }).check(
-                    Schema.isInt().annotate({ expected: "an integer" }),
-                  ),
+                  Schema.Number.annotate({ format: "unix-time" })
+                    .check(Schema.isInt().annotate({ expected: "an integer" }))
+                    .check(
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                    ),
                   Schema.Literal(""),
                 ]),
               ),
@@ -4163,7 +5731,17 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_6 =
         Schema.Union([
           Schema.StructWithRest(
             Schema.Struct({
-              expires_after_days: Schema.optionalKey(Schema.Int),
+              expires_after_days: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(7).annotate({
+                    expected: "a value less than or equal to 7",
+                  }),
+                ),
+              ),
               setup_future_usage: Schema.optionalKey(Schema.Literal("none")),
             }),
             [
@@ -4314,7 +5892,14 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_6 =
                 Schema.StructWithRest(
                   Schema.Struct({
                     amount: Schema.optionalKey(
-                      Schema.Union([Schema.Int, Schema.Literal("")]),
+                      Schema.Union([
+                        Schema.Int.check(
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
+                        Schema.Literal(""),
+                      ]),
                     ),
                     amount_type: Schema.optionalKey(
                       Schema.Literals(["", "fixed", "maximum"]),
@@ -4343,7 +5928,14 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_6 =
                       ]),
                     ),
                     payments_per_period: Schema.optionalKey(
-                      Schema.Union([Schema.Int, Schema.Literal("")]),
+                      Schema.Union([
+                        Schema.Int.check(
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
+                        Schema.Literal(""),
+                      ]),
                     ),
                     purpose: Schema.optionalKey(
                       Schema.Literals([
@@ -4394,16 +5986,36 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_6 =
               amount_includes_iof: Schema.optionalKey(
                 Schema.Literals(["always", "never"]),
               ),
-              expires_after_seconds: Schema.optionalKey(Schema.Int),
-              expires_at: Schema.optionalKey(
-                Schema.Number.annotate({ format: "unix-time" }).check(
-                  Schema.isInt().annotate({ expected: "an integer" }),
+              expires_after_seconds: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(60).annotate({
+                    expected: "a value greater than or equal to 60",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(1209600).annotate({
+                    expected: "a value less than or equal to 1209600",
+                  }),
                 ),
+              ),
+              expires_at: Schema.optionalKey(
+                Schema.Number.annotate({ format: "unix-time" })
+                  .check(Schema.isInt().annotate({ expected: "an integer" }))
+                  .check(
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ),
               ),
               mandate_options: Schema.optionalKey(
                 Schema.StructWithRest(
                   Schema.Struct({
-                    amount: Schema.optionalKey(Schema.Int),
+                    amount: Schema.optionalKey(
+                      Schema.Int.check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
+                    ),
                     amount_includes_iof: Schema.optionalKey(
                       Schema.Literals(["always", "never"]),
                     ),
@@ -4722,7 +6334,13 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_6 =
               mandate_options: Schema.optionalKey(
                 Schema.StructWithRest(
                   Schema.Struct({
-                    amount: Schema.optionalKey(Schema.Int),
+                    amount: Schema.optionalKey(
+                      Schema.Int.check(
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                      ),
+                    ),
                     amount_type: Schema.optionalKey(
                       Schema.Literals(["fixed", "maximum"]),
                     ),
@@ -4734,9 +6352,15 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_6 =
                       ),
                     ),
                     end_date: Schema.optionalKey(
-                      Schema.Number.annotate({ format: "unix-time" }).check(
-                        Schema.isInt().annotate({ expected: "an integer" }),
-                      ),
+                      Schema.Number.annotate({ format: "unix-time" })
+                        .check(
+                          Schema.isInt().annotate({ expected: "an integer" }),
+                        )
+                        .check(
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
                     ),
                   }),
                   [
@@ -4915,6 +6539,22 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_6 =
           Schema.Literal(""),
         ]),
       ),
+      wero: Schema.optionalKey(
+        Schema.Union([
+          Schema.StructWithRest(
+            Schema.Struct({
+              setup_future_usage: Schema.optionalKey(Schema.Literal("none")),
+            }),
+            [
+              Schema.Record(
+                Schema.String,
+                Schema.Json.annotate({ expected: "JSON value" }),
+              ),
+            ],
+          ).annotate({ title: "payment_method_options_param" }),
+          Schema.Literal(""),
+        ]),
+      ),
       zip: Schema.optionalKey(
         Schema.Union([
           Schema.StructWithRest(
@@ -4946,6 +6586,7 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_6 =
 export const StripePaymentIntentPropsSchemaInputResourceInputProperties_7 =
   Schema.StructWithRest(
     Schema.Struct({
+      is_free_trial: Schema.optionalKey(Schema.Boolean),
       referrer: Schema.optionalKey(
         Schema.Union([
           Schema.String.check(
@@ -5074,7 +6715,14 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_8 =
   });
 export const StripePaymentIntentPropsSchemaInputResourceInputAlternatives_5 =
   Schema.Union([
-    Schema.Record(Schema.String, Schema.String),
+    Schema.Record(
+      Schema.String,
+      Schema.String.check(
+        Schema.isMaxCodePoints(500).annotate({
+          expected: "a string with at most 500 code points",
+        }),
+      ),
+    ),
     Schema.Literal(""),
   ]);
 export const StripePaymentIntentPropsSchemaInputResourceInputProperties_9 =
@@ -5089,7 +6737,14 @@ export const StripePaymentIntentPropsSchemaInputResourceInputProperties_9 =
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(
+              Schema.isMaxCodePoints(500).annotate({
+                expected: "a string with at most 500 code points",
+              }),
+            ),
+          ),
           Schema.Literal(""),
         ]),
       ),

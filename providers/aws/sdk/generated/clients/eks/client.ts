@@ -1,9 +1,164 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as FxStruct from "effect/Struct";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
+import {
+  AccessDeniedException,
+  ActivateCertificateAuthorityRequest,
+  ActivateCertificateAuthorityResponseContent,
+  AssociateAccessPolicyRequest,
+  AssociateAccessPolicyResponseContent,
+  AssociateEncryptionConfigRequest,
+  AssociateEncryptionConfigResponseContent,
+  AssociateIdentityProviderConfigRequest,
+  AssociateIdentityProviderConfigResponseContent,
+  BadRequestException,
+  CancelUpdateRequest,
+  CancelUpdateResponseContent,
+  ClientException,
+  CreateAccessEntryRequest,
+  CreateAccessEntryResponseContent,
+  CreateAddonRequest,
+  CreateAddonResponseContent,
+  CreateCapabilityRequest,
+  CreateCapabilityResponseContent,
+  CreateCertificateAuthorityRequest,
+  CreateCertificateAuthorityResponseContent,
+  CreateClusterRequest,
+  CreateClusterResponseContent,
+  CreateEksAnywhereSubscriptionRequest,
+  CreateEksAnywhereSubscriptionResponseContent,
+  CreateFargateProfileRequest,
+  CreateFargateProfileResponseContent,
+  CreateNodegroupRequest,
+  CreateNodegroupResponseContent,
+  CreatePodIdentityAssociationRequest,
+  CreatePodIdentityAssociationResponseContent,
+  DeleteAccessEntryRequest,
+  DeleteAddonRequest,
+  DeleteAddonResponseContent,
+  DeleteCapabilityRequest,
+  DeleteCapabilityResponseContent,
+  DeleteCertificateAuthorityRequest,
+  DeleteCertificateAuthorityResponseContent,
+  DeleteClusterRequest,
+  DeleteClusterResponseContent,
+  DeleteEksAnywhereSubscriptionRequest,
+  DeleteEksAnywhereSubscriptionResponseContent,
+  DeleteFargateProfileRequest,
+  DeleteFargateProfileResponseContent,
+  DeleteNodegroupRequest,
+  DeleteNodegroupResponseContent,
+  DeletePodIdentityAssociationRequest,
+  DeletePodIdentityAssociationResponseContent,
+  DeregisterClusterRequest,
+  DeregisterClusterResponseContent,
+  DescribeAccessEntryRequest,
+  DescribeAccessEntryResponseContent,
+  DescribeAddonConfigurationRequest,
+  DescribeAddonConfigurationResponseContent,
+  DescribeAddonRequest,
+  DescribeAddonResponseContent,
+  DescribeAddonVersionsRequest,
+  DescribeAddonVersionsResponseContent,
+  DescribeCapabilityRequest,
+  DescribeCapabilityResponseContent,
+  DescribeCertificateAuthorityRequest,
+  DescribeCertificateAuthorityResponseContent,
+  DescribeClusterRequest,
+  DescribeClusterResponseContent,
+  DescribeClusterVersionsRequest,
+  DescribeClusterVersionsResponseContent,
+  DescribeEksAnywhereSubscriptionRequest,
+  DescribeEksAnywhereSubscriptionResponseContent,
+  DescribeFargateProfileRequest,
+  DescribeFargateProfileResponseContent,
+  DescribeIdentityProviderConfigRequest,
+  DescribeIdentityProviderConfigResponseContent,
+  DescribeInsightRequest,
+  DescribeInsightResponseContent,
+  DescribeInsightsRefreshRequest,
+  DescribeInsightsRefreshResponseContent,
+  DescribeNodegroupRequest,
+  DescribeNodegroupResponseContent,
+  DescribePodIdentityAssociationRequest,
+  DescribePodIdentityAssociationResponseContent,
+  DescribeUpdateRequest,
+  DescribeUpdateResponseContent,
+  DisassociateAccessPolicyRequest,
+  DisassociateIdentityProviderConfigRequest,
+  DisassociateIdentityProviderConfigResponseContent,
+  InvalidParameterException,
+  InvalidRequestException,
+  InvalidStateException,
+  ListAccessEntriesRequest,
+  ListAccessEntriesResponseContent,
+  ListAccessPoliciesRequest,
+  ListAccessPoliciesResponseContent,
+  ListAddonsRequest,
+  ListAddonsResponseContent,
+  ListAssociatedAccessPoliciesRequest,
+  ListAssociatedAccessPoliciesResponseContent,
+  ListCapabilitiesRequest,
+  ListCapabilitiesResponseContent,
+  ListCertificateAuthoritiesRequest,
+  ListCertificateAuthoritiesResponseContent,
+  ListClustersRequest,
+  ListClustersResponseContent,
+  ListEksAnywhereSubscriptionsRequest,
+  ListEksAnywhereSubscriptionsResponseContent,
+  ListFargateProfilesRequest,
+  ListFargateProfilesResponseContent,
+  ListIdentityProviderConfigsRequest,
+  ListIdentityProviderConfigsResponseContent,
+  ListInsightsRequest,
+  ListInsightsResponseContent,
+  ListNodegroupsRequest,
+  ListNodegroupsResponseContent,
+  ListPodIdentityAssociationsRequest,
+  ListPodIdentityAssociationsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  ListUpdatesRequest,
+  ListUpdatesResponseContent,
+  NotFoundException,
+  RegisterClusterRequest,
+  RegisterClusterResponseContent,
+  ResourceInUseException,
+  ResourceLimitExceededException,
+  ResourceNotFoundException,
+  ResourcePropagationDelayException,
+  ServerException,
+  ServiceUnavailableException,
+  StartInsightsRefreshRequest,
+  StartInsightsRefreshResponseContent,
+  TagResourceRequest,
+  ThrottlingException,
+  UnsupportedAvailabilityZoneException,
+  UntagResourceRequest,
+  UpdateAccessEntryRequest,
+  UpdateAccessEntryResponseContent,
+  UpdateAddonRequest,
+  UpdateAddonResponseContent,
+  UpdateCapabilityRequest,
+  UpdateCapabilityResponseContent,
+  UpdateClusterConfigRequest,
+  UpdateClusterConfigResponseContent,
+  UpdateClusterVersionRequest,
+  UpdateClusterVersionResponseContent,
+  UpdateEksAnywhereSubscriptionRequest,
+  UpdateEksAnywhereSubscriptionResponseContent,
+  UpdateNodegroupConfigRequest,
+  UpdateNodegroupConfigResponseContent,
+  UpdateNodegroupVersionRequest,
+  UpdateNodegroupVersionResponseContent,
+  UpdatePodIdentityAssociationRequest,
+  UpdatePodIdentityAssociationResponseContent,
+} from "./schemas.js";
 
 export const eksService: AwsServiceDefinition = {
   service: "com.amazonaws.eks#AWSWesleyFrontend",
@@ -139,91 +294,91 @@ export const eksService: AwsServiceDefinition = {
 const eksErrorInvalidParameterException = {
   name: "InvalidParameterException",
   retryable: null,
-  schema: Schemas.InvalidParameterException,
+  schema: InvalidParameterException,
 };
 
 const eksErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas.ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const eksErrorServerException = {
   name: "ServerException",
   retryable: null,
-  schema: Schemas.ServerException,
+  schema: ServerException,
 };
 
 const eksErrorServiceUnavailableException = {
   name: "ServiceUnavailableException",
   retryable: null,
-  schema: Schemas.ServiceUnavailableException,
+  schema: ServiceUnavailableException,
 };
 
 const eksErrorInvalidRequestException = {
   name: "InvalidRequestException",
   retryable: null,
-  schema: Schemas.InvalidRequestException,
+  schema: InvalidRequestException,
 };
 
 const eksErrorClientException = {
   name: "ClientException",
   retryable: null,
-  schema: Schemas.ClientException,
+  schema: ClientException,
 };
 
 const eksErrorResourceInUseException = {
   name: "ResourceInUseException",
   retryable: null,
-  schema: Schemas.ResourceInUseException,
+  schema: ResourceInUseException,
 };
 
 const eksErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas.ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const eksErrorInvalidStateException = {
   name: "InvalidStateException",
   retryable: null,
-  schema: Schemas.InvalidStateException,
+  schema: InvalidStateException,
 };
 
 const eksErrorResourceLimitExceededException = {
   name: "ResourceLimitExceededException",
   retryable: null,
-  schema: Schemas.ResourceLimitExceededException,
+  schema: ResourceLimitExceededException,
 };
 
 const eksErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas.AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const eksErrorUnsupportedAvailabilityZoneException = {
   name: "UnsupportedAvailabilityZoneException",
   retryable: null,
-  schema: Schemas.UnsupportedAvailabilityZoneException,
+  schema: UnsupportedAvailabilityZoneException,
 };
 
 const eksErrorBadRequestException = {
   name: "BadRequestException",
   retryable: null,
-  schema: Schemas.BadRequestException,
+  schema: BadRequestException,
 };
 
 const eksErrorNotFoundException = {
   name: "NotFoundException",
   retryable: null,
-  schema: Schemas.NotFoundException,
+  schema: NotFoundException,
 };
 
 const eksErrorResourcePropagationDelayException = {
   name: "ResourcePropagationDelayException",
   retryable: null,
-  schema: Schemas.ResourcePropagationDelayException,
+  schema: ResourcePropagationDelayException,
 };
 
 const activateCertificateAuthorityOperation = () =>
@@ -236,15 +391,15 @@ const activateCertificateAuthorityOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ActivateCertificateAuthorityRequest.mapFields(
-        FxStruct.pick(["clusterName", "certificateAuthorityId"]),
+      params: ActivateCertificateAuthorityRequest.mapFields(
+        pick(["clusterName", "certificateAuthorityId"]),
       ),
-      payload: Schemas.ActivateCertificateAuthorityRequest.mapFields(
-        FxStruct.pick(["clientRequestToken"]),
+      payload: ActivateCertificateAuthorityRequest.mapFields(
+        pick(["clientRequestToken"]),
       ),
     },
-    input: Schemas.ActivateCertificateAuthorityRequest,
-    output: Schemas.ActivateCertificateAuthorityResponseContent,
+    input: ActivateCertificateAuthorityRequest,
+    output: ActivateCertificateAuthorityResponseContent,
     errors: [
       eksErrorInvalidParameterException,
       eksErrorResourceNotFoundException,
@@ -262,15 +417,15 @@ const associateAccessPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.AssociateAccessPolicyRequest.mapFields(
-        FxStruct.pick(["clusterName", "principalArn"]),
+      params: AssociateAccessPolicyRequest.mapFields(
+        pick(["clusterName", "principalArn"]),
       ),
-      payload: Schemas.AssociateAccessPolicyRequest.mapFields(
-        FxStruct.pick(["policyArn", "accessScope"]),
+      payload: AssociateAccessPolicyRequest.mapFields(
+        pick(["policyArn", "accessScope"]),
       ),
     },
-    input: Schemas.AssociateAccessPolicyRequest,
-    output: Schemas.AssociateAccessPolicyResponseContent,
+    input: AssociateAccessPolicyRequest,
+    output: AssociateAccessPolicyResponseContent,
     errors: [
       eksErrorInvalidParameterException,
       eksErrorInvalidRequestException,
@@ -289,15 +444,13 @@ const associateEncryptionConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.AssociateEncryptionConfigRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
-      ),
-      payload: Schemas.AssociateEncryptionConfigRequest.mapFields(
-        FxStruct.pick(["encryptionConfig", "clientRequestToken"]),
+      params: AssociateEncryptionConfigRequest.mapFields(pick(["clusterName"])),
+      payload: AssociateEncryptionConfigRequest.mapFields(
+        pick(["encryptionConfig", "clientRequestToken"]),
       ),
     },
-    input: Schemas.AssociateEncryptionConfigRequest,
-    output: Schemas.AssociateEncryptionConfigResponseContent,
+    input: AssociateEncryptionConfigRequest,
+    output: AssociateEncryptionConfigResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -319,15 +472,15 @@ const associateIdentityProviderConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.AssociateIdentityProviderConfigRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
+      params: AssociateIdentityProviderConfigRequest.mapFields(
+        pick(["clusterName"]),
       ),
-      payload: Schemas.AssociateIdentityProviderConfigRequest.mapFields(
-        FxStruct.pick(["clientRequestToken", "oidc", "tags"]),
+      payload: AssociateIdentityProviderConfigRequest.mapFields(
+        pick(["clientRequestToken", "oidc", "tags"]),
       ),
     },
-    input: Schemas.AssociateIdentityProviderConfigRequest,
-    output: Schemas.AssociateIdentityProviderConfigResponseContent,
+    input: AssociateIdentityProviderConfigRequest,
+    output: AssociateIdentityProviderConfigResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -349,15 +502,11 @@ const cancelUpdateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CancelUpdateRequest.mapFields(
-        FxStruct.pick(["updateId", "name"]),
-      ),
-      payload: Schemas.CancelUpdateRequest.mapFields(
-        FxStruct.pick(["clientRequestToken"]),
-      ),
+      params: CancelUpdateRequest.mapFields(pick(["updateId", "name"])),
+      payload: CancelUpdateRequest.mapFields(pick(["clientRequestToken"])),
     },
-    input: Schemas.CancelUpdateRequest,
-    output: Schemas.CancelUpdateResponseContent,
+    input: CancelUpdateRequest,
+    output: CancelUpdateResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -380,11 +529,9 @@ const createAccessEntryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CreateAccessEntryRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
-      ),
-      payload: Schemas.CreateAccessEntryRequest.mapFields(
-        FxStruct.pick([
+      params: CreateAccessEntryRequest.mapFields(pick(["clusterName"])),
+      payload: CreateAccessEntryRequest.mapFields(
+        pick([
           "kubernetesGroups",
           "clientRequestToken",
           "type",
@@ -394,8 +541,8 @@ const createAccessEntryOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateAccessEntryRequest,
-    output: Schemas.CreateAccessEntryResponseContent,
+    input: CreateAccessEntryRequest,
+    output: CreateAccessEntryResponseContent,
     errors: [
       eksErrorInvalidParameterException,
       eksErrorInvalidRequestException,
@@ -416,11 +563,9 @@ const createAddonOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CreateAddonRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
-      ),
-      payload: Schemas.CreateAddonRequest.mapFields(
-        FxStruct.pick([
+      params: CreateAddonRequest.mapFields(pick(["clusterName"])),
+      payload: CreateAddonRequest.mapFields(
+        pick([
           "resolveConflicts",
           "addonName",
           "clientRequestToken",
@@ -433,8 +578,8 @@ const createAddonOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateAddonRequest,
-    output: Schemas.CreateAddonResponseContent,
+    input: CreateAddonRequest,
+    output: CreateAddonResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -455,11 +600,9 @@ const createCapabilityOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CreateCapabilityRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
-      ),
-      payload: Schemas.CreateCapabilityRequest.mapFields(
-        FxStruct.pick([
+      params: CreateCapabilityRequest.mapFields(pick(["clusterName"])),
+      payload: CreateCapabilityRequest.mapFields(
+        pick([
           "clientRequestToken",
           "capabilityName",
           "configuration",
@@ -470,8 +613,8 @@ const createCapabilityOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateCapabilityRequest,
-    output: Schemas.CreateCapabilityResponseContent,
+    input: CreateCapabilityRequest,
+    output: CreateCapabilityResponseContent,
     errors: [
       eksErrorAccessDeniedException,
       eksErrorInvalidParameterException,
@@ -493,15 +636,15 @@ const createCertificateAuthorityOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CreateCertificateAuthorityRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
+      params: CreateCertificateAuthorityRequest.mapFields(
+        pick(["clusterName"]),
       ),
-      payload: Schemas.CreateCertificateAuthorityRequest.mapFields(
-        FxStruct.pick(["clientRequestToken"]),
+      payload: CreateCertificateAuthorityRequest.mapFields(
+        pick(["clientRequestToken"]),
       ),
     },
-    input: Schemas.CreateCertificateAuthorityRequest,
-    output: Schemas.CreateCertificateAuthorityResponseContent,
+    input: CreateCertificateAuthorityRequest,
+    output: CreateCertificateAuthorityResponseContent,
     errors: [
       eksErrorInvalidParameterException,
       eksErrorResourceInUseException,
@@ -522,8 +665,8 @@ const createClusterOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.CreateClusterRequest.mapFields(
-        FxStruct.pick([
+      payload: CreateClusterRequest.mapFields(
+        pick([
           "encryptionConfig",
           "storageConfig",
           "computeConfig",
@@ -549,8 +692,8 @@ const createClusterOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateClusterRequest,
-    output: Schemas.CreateClusterResponseContent,
+    input: CreateClusterRequest,
+    output: CreateClusterResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -572,8 +715,8 @@ const createEksAnywhereSubscriptionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.CreateEksAnywhereSubscriptionRequest.mapFields(
-        FxStruct.pick([
+      payload: CreateEksAnywhereSubscriptionRequest.mapFields(
+        pick([
           "licenseType",
           "licenseQuantity",
           "clientRequestToken",
@@ -584,8 +727,8 @@ const createEksAnywhereSubscriptionOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateEksAnywhereSubscriptionRequest,
-    output: Schemas.CreateEksAnywhereSubscriptionResponseContent,
+    input: CreateEksAnywhereSubscriptionRequest,
+    output: CreateEksAnywhereSubscriptionResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -605,11 +748,9 @@ const createFargateProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CreateFargateProfileRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
-      ),
-      payload: Schemas.CreateFargateProfileRequest.mapFields(
-        FxStruct.pick([
+      params: CreateFargateProfileRequest.mapFields(pick(["clusterName"])),
+      payload: CreateFargateProfileRequest.mapFields(
+        pick([
           "podExecutionRoleArn",
           "fargateProfileName",
           "clientRequestToken",
@@ -619,8 +760,8 @@ const createFargateProfileOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateFargateProfileRequest,
-    output: Schemas.CreateFargateProfileResponseContent,
+    input: CreateFargateProfileRequest,
+    output: CreateFargateProfileResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -641,11 +782,9 @@ const createNodegroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CreateNodegroupRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
-      ),
-      payload: Schemas.CreateNodegroupRequest.mapFields(
-        FxStruct.pick([
+      params: CreateNodegroupRequest.mapFields(pick(["clusterName"])),
+      payload: CreateNodegroupRequest.mapFields(
+        pick([
           "scalingConfig",
           "warmPoolConfig",
           "instanceTypes",
@@ -668,8 +807,8 @@ const createNodegroupOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreateNodegroupRequest,
-    output: Schemas.CreateNodegroupResponseContent,
+    input: CreateNodegroupRequest,
+    output: CreateNodegroupResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -691,14 +830,15 @@ const createPodIdentityAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.CreatePodIdentityAssociationRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
+      params: CreatePodIdentityAssociationRequest.mapFields(
+        pick(["clusterName"]),
       ),
-      payload: Schemas.CreatePodIdentityAssociationRequest.mapFields(
-        FxStruct.pick([
+      payload: CreatePodIdentityAssociationRequest.mapFields(
+        pick([
           "targetRoleArn",
           "clientRequestToken",
           "roleArn",
+          "workloadIdentityConfig",
           "namespace",
           "serviceAccount",
           "disableSessionTags",
@@ -707,8 +847,8 @@ const createPodIdentityAssociationOperation = () =>
         ]),
       ),
     },
-    input: Schemas.CreatePodIdentityAssociationRequest,
-    output: Schemas.CreatePodIdentityAssociationResponseContent,
+    input: CreatePodIdentityAssociationRequest,
+    output: CreatePodIdentityAssociationResponseContent,
     errors: [
       eksErrorInvalidParameterException,
       eksErrorInvalidRequestException,
@@ -728,12 +868,12 @@ const deleteAccessEntryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteAccessEntryRequest.mapFields(
-        FxStruct.pick(["clusterName", "principalArn"]),
+      params: DeleteAccessEntryRequest.mapFields(
+        pick(["clusterName", "principalArn"]),
       ),
     },
-    input: Schemas.DeleteAccessEntryRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DeleteAccessEntryRequest,
+    output: Empty(200),
     errors: [
       eksErrorInvalidRequestException,
       eksErrorResourceNotFoundException,
@@ -750,13 +890,11 @@ const deleteAddonOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteAddonRequest.mapFields(
-        FxStruct.pick(["addonName", "clusterName"]),
-      ),
-      query: Schemas.DeleteAddonRequest.mapFields(FxStruct.pick(["preserve"])),
+      params: DeleteAddonRequest.mapFields(pick(["addonName", "clusterName"])),
+      query: DeleteAddonRequest.mapFields(pick(["preserve"])),
     },
-    input: Schemas.DeleteAddonRequest,
-    output: Schemas.DeleteAddonResponseContent,
+    input: DeleteAddonRequest,
+    output: DeleteAddonResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -775,12 +913,12 @@ const deleteCapabilityOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteCapabilityRequest.mapFields(
-        FxStruct.pick(["capabilityName", "clusterName"]),
+      params: DeleteCapabilityRequest.mapFields(
+        pick(["capabilityName", "clusterName"]),
       ),
     },
-    input: Schemas.DeleteCapabilityRequest,
-    output: Schemas.DeleteCapabilityResponseContent,
+    input: DeleteCapabilityRequest,
+    output: DeleteCapabilityResponseContent,
     errors: [
       eksErrorAccessDeniedException,
       eksErrorInvalidParameterException,
@@ -800,15 +938,15 @@ const deleteCertificateAuthorityOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteCertificateAuthorityRequest.mapFields(
-        FxStruct.pick(["clusterName", "certificateAuthorityId"]),
+      params: DeleteCertificateAuthorityRequest.mapFields(
+        pick(["clusterName", "certificateAuthorityId"]),
       ),
-      query: Schemas.DeleteCertificateAuthorityRequest.mapFields(
-        FxStruct.pick(["clientRequestToken"]),
+      query: DeleteCertificateAuthorityRequest.mapFields(
+        pick(["clientRequestToken"]),
       ),
     },
-    input: Schemas.DeleteCertificateAuthorityRequest,
-    output: Schemas.DeleteCertificateAuthorityResponseContent,
+    input: DeleteCertificateAuthorityRequest,
+    output: DeleteCertificateAuthorityResponseContent,
     errors: [
       eksErrorInvalidParameterException,
       eksErrorResourceInUseException,
@@ -827,10 +965,10 @@ const deleteClusterOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteClusterRequest.mapFields(FxStruct.pick(["name"])),
+      params: DeleteClusterRequest.mapFields(pick(["name"])),
     },
-    input: Schemas.DeleteClusterRequest,
-    output: Schemas.DeleteClusterResponseContent,
+    input: DeleteClusterRequest,
+    output: DeleteClusterResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidRequestException,
@@ -850,12 +988,10 @@ const deleteEksAnywhereSubscriptionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteEksAnywhereSubscriptionRequest.mapFields(
-        FxStruct.pick(["id"]),
-      ),
+      params: DeleteEksAnywhereSubscriptionRequest.mapFields(pick(["id"])),
     },
-    input: Schemas.DeleteEksAnywhereSubscriptionRequest,
-    output: Schemas.DeleteEksAnywhereSubscriptionResponseContent,
+    input: DeleteEksAnywhereSubscriptionRequest,
+    output: DeleteEksAnywhereSubscriptionResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidRequestException,
@@ -873,12 +1009,12 @@ const deleteFargateProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteFargateProfileRequest.mapFields(
-        FxStruct.pick(["fargateProfileName", "clusterName"]),
+      params: DeleteFargateProfileRequest.mapFields(
+        pick(["fargateProfileName", "clusterName"]),
       ),
     },
-    input: Schemas.DeleteFargateProfileRequest,
-    output: Schemas.DeleteFargateProfileResponseContent,
+    input: DeleteFargateProfileRequest,
+    output: DeleteFargateProfileResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -896,12 +1032,12 @@ const deleteNodegroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeleteNodegroupRequest.mapFields(
-        FxStruct.pick(["nodegroupName", "clusterName"]),
+      params: DeleteNodegroupRequest.mapFields(
+        pick(["nodegroupName", "clusterName"]),
       ),
     },
-    input: Schemas.DeleteNodegroupRequest,
-    output: Schemas.DeleteNodegroupResponseContent,
+    input: DeleteNodegroupRequest,
+    output: DeleteNodegroupResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -921,12 +1057,12 @@ const deletePodIdentityAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeletePodIdentityAssociationRequest.mapFields(
-        FxStruct.pick(["clusterName", "associationId"]),
+      params: DeletePodIdentityAssociationRequest.mapFields(
+        pick(["clusterName", "associationId"]),
       ),
     },
-    input: Schemas.DeletePodIdentityAssociationRequest,
-    output: Schemas.DeletePodIdentityAssociationResponseContent,
+    input: DeletePodIdentityAssociationRequest,
+    output: DeletePodIdentityAssociationResponseContent,
     errors: [
       eksErrorInvalidParameterException,
       eksErrorInvalidRequestException,
@@ -944,12 +1080,10 @@ const deregisterClusterOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DeregisterClusterRequest.mapFields(
-        FxStruct.pick(["name"]),
-      ),
+      params: DeregisterClusterRequest.mapFields(pick(["name"])),
     },
-    input: Schemas.DeregisterClusterRequest,
-    output: Schemas.DeregisterClusterResponseContent,
+    input: DeregisterClusterRequest,
+    output: DeregisterClusterResponseContent,
     errors: [
       eksErrorAccessDeniedException,
       eksErrorClientException,
@@ -969,12 +1103,12 @@ const describeAccessEntryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeAccessEntryRequest.mapFields(
-        FxStruct.pick(["clusterName", "principalArn"]),
+      params: DescribeAccessEntryRequest.mapFields(
+        pick(["clusterName", "principalArn"]),
       ),
     },
-    input: Schemas.DescribeAccessEntryRequest,
-    output: Schemas.DescribeAccessEntryResponseContent,
+    input: DescribeAccessEntryRequest,
+    output: DescribeAccessEntryResponseContent,
     errors: [
       eksErrorInvalidRequestException,
       eksErrorResourceNotFoundException,
@@ -991,12 +1125,12 @@ const describeAddonOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeAddonRequest.mapFields(
-        FxStruct.pick(["addonName", "clusterName"]),
+      params: DescribeAddonRequest.mapFields(
+        pick(["addonName", "clusterName"]),
       ),
     },
-    input: Schemas.DescribeAddonRequest,
-    output: Schemas.DescribeAddonResponseContent,
+    input: DescribeAddonRequest,
+    output: DescribeAddonResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -1015,12 +1149,12 @@ const describeAddonConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.DescribeAddonConfigurationRequest.mapFields(
-        FxStruct.pick(["addonName", "addonVersion"]),
+      query: DescribeAddonConfigurationRequest.mapFields(
+        pick(["addonName", "addonVersion"]),
       ),
     },
-    input: Schemas.DescribeAddonConfigurationRequest,
-    output: Schemas.DescribeAddonConfigurationResponseContent,
+    input: DescribeAddonConfigurationRequest,
+    output: DescribeAddonConfigurationResponseContent,
     errors: [
       eksErrorInvalidParameterException,
       eksErrorResourceNotFoundException,
@@ -1041,8 +1175,8 @@ const describeAddonVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.DescribeAddonVersionsRequest.mapFields(
-        FxStruct.pick([
+      query: DescribeAddonVersionsRequest.mapFields(
+        pick([
           "types",
           "addonName",
           "maxResults",
@@ -1053,8 +1187,8 @@ const describeAddonVersionsOperation = () =>
         ]),
       ),
     },
-    input: Schemas.DescribeAddonVersionsRequest,
-    output: Schemas.DescribeAddonVersionsResponseContent,
+    input: DescribeAddonVersionsRequest,
+    output: DescribeAddonVersionsResponseContent,
     errors: [
       eksErrorInvalidParameterException,
       eksErrorResourceNotFoundException,
@@ -1071,12 +1205,12 @@ const describeCapabilityOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeCapabilityRequest.mapFields(
-        FxStruct.pick(["capabilityName", "clusterName"]),
+      params: DescribeCapabilityRequest.mapFields(
+        pick(["capabilityName", "clusterName"]),
       ),
     },
-    input: Schemas.DescribeCapabilityRequest,
-    output: Schemas.DescribeCapabilityResponseContent,
+    input: DescribeCapabilityRequest,
+    output: DescribeCapabilityResponseContent,
     errors: [
       eksErrorAccessDeniedException,
       eksErrorInvalidParameterException,
@@ -1094,12 +1228,12 @@ const describeCertificateAuthorityOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeCertificateAuthorityRequest.mapFields(
-        FxStruct.pick(["clusterName", "certificateAuthorityId"]),
+      params: DescribeCertificateAuthorityRequest.mapFields(
+        pick(["clusterName", "certificateAuthorityId"]),
       ),
     },
-    input: Schemas.DescribeCertificateAuthorityRequest,
-    output: Schemas.DescribeCertificateAuthorityResponseContent,
+    input: DescribeCertificateAuthorityRequest,
+    output: DescribeCertificateAuthorityResponseContent,
     errors: [
       eksErrorResourceNotFoundException,
       eksErrorServerException,
@@ -1116,10 +1250,10 @@ const describeClusterOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeClusterRequest.mapFields(FxStruct.pick(["name"])),
+      params: DescribeClusterRequest.mapFields(pick(["name"])),
     },
-    input: Schemas.DescribeClusterRequest,
-    output: Schemas.DescribeClusterResponseContent,
+    input: DescribeClusterRequest,
+    output: DescribeClusterResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorResourceNotFoundException,
@@ -1141,8 +1275,8 @@ const describeClusterVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.DescribeClusterVersionsRequest.mapFields(
-        FxStruct.pick([
+      query: DescribeClusterVersionsRequest.mapFields(
+        pick([
           "clusterType",
           "clusterVersions",
           "maxResults",
@@ -1154,8 +1288,8 @@ const describeClusterVersionsOperation = () =>
         ]),
       ),
     },
-    input: Schemas.DescribeClusterVersionsRequest,
-    output: Schemas.DescribeClusterVersionsResponseContent,
+    input: DescribeClusterVersionsRequest,
+    output: DescribeClusterVersionsResponseContent,
     errors: [
       eksErrorInvalidParameterException,
       eksErrorInvalidRequestException,
@@ -1172,12 +1306,10 @@ const describeEksAnywhereSubscriptionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeEksAnywhereSubscriptionRequest.mapFields(
-        FxStruct.pick(["id"]),
-      ),
+      params: DescribeEksAnywhereSubscriptionRequest.mapFields(pick(["id"])),
     },
-    input: Schemas.DescribeEksAnywhereSubscriptionRequest,
-    output: Schemas.DescribeEksAnywhereSubscriptionResponseContent,
+    input: DescribeEksAnywhereSubscriptionRequest,
+    output: DescribeEksAnywhereSubscriptionResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorResourceNotFoundException,
@@ -1195,12 +1327,12 @@ const describeFargateProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeFargateProfileRequest.mapFields(
-        FxStruct.pick(["fargateProfileName", "clusterName"]),
+      params: DescribeFargateProfileRequest.mapFields(
+        pick(["fargateProfileName", "clusterName"]),
       ),
     },
-    input: Schemas.DescribeFargateProfileRequest,
-    output: Schemas.DescribeFargateProfileResponseContent,
+    input: DescribeFargateProfileRequest,
+    output: DescribeFargateProfileResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -1218,15 +1350,15 @@ const describeIdentityProviderConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeIdentityProviderConfigRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
+      params: DescribeIdentityProviderConfigRequest.mapFields(
+        pick(["clusterName"]),
       ),
-      payload: Schemas.DescribeIdentityProviderConfigRequest.mapFields(
-        FxStruct.pick(["identityProviderConfig"]),
+      payload: DescribeIdentityProviderConfigRequest.mapFields(
+        pick(["identityProviderConfig"]),
       ),
     },
-    input: Schemas.DescribeIdentityProviderConfigRequest,
-    output: Schemas.DescribeIdentityProviderConfigResponseContent,
+    input: DescribeIdentityProviderConfigRequest,
+    output: DescribeIdentityProviderConfigResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -1245,12 +1377,10 @@ const describeInsightOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeInsightRequest.mapFields(
-        FxStruct.pick(["clusterName", "id"]),
-      ),
+      params: DescribeInsightRequest.mapFields(pick(["clusterName", "id"])),
     },
-    input: Schemas.DescribeInsightRequest,
-    output: Schemas.DescribeInsightResponseContent,
+    input: DescribeInsightRequest,
+    output: DescribeInsightResponseContent,
     errors: [
       eksErrorInvalidParameterException,
       eksErrorInvalidRequestException,
@@ -1268,12 +1398,10 @@ const describeInsightsRefreshOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeInsightsRefreshRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
-      ),
+      params: DescribeInsightsRefreshRequest.mapFields(pick(["clusterName"])),
     },
-    input: Schemas.DescribeInsightsRefreshRequest,
-    output: Schemas.DescribeInsightsRefreshResponseContent,
+    input: DescribeInsightsRefreshRequest,
+    output: DescribeInsightsRefreshResponseContent,
     errors: [
       eksErrorInvalidParameterException,
       eksErrorInvalidRequestException,
@@ -1291,12 +1419,12 @@ const describeNodegroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeNodegroupRequest.mapFields(
-        FxStruct.pick(["nodegroupName", "clusterName"]),
+      params: DescribeNodegroupRequest.mapFields(
+        pick(["nodegroupName", "clusterName"]),
       ),
     },
-    input: Schemas.DescribeNodegroupRequest,
-    output: Schemas.DescribeNodegroupResponseContent,
+    input: DescribeNodegroupRequest,
+    output: DescribeNodegroupResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -1315,12 +1443,12 @@ const describePodIdentityAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribePodIdentityAssociationRequest.mapFields(
-        FxStruct.pick(["clusterName", "associationId"]),
+      params: DescribePodIdentityAssociationRequest.mapFields(
+        pick(["clusterName", "associationId"]),
       ),
     },
-    input: Schemas.DescribePodIdentityAssociationRequest,
-    output: Schemas.DescribePodIdentityAssociationResponseContent,
+    input: DescribePodIdentityAssociationRequest,
+    output: DescribePodIdentityAssociationResponseContent,
     errors: [
       eksErrorInvalidParameterException,
       eksErrorInvalidRequestException,
@@ -1338,15 +1466,13 @@ const describeUpdateOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DescribeUpdateRequest.mapFields(
-        FxStruct.pick(["updateId", "name"]),
-      ),
-      query: Schemas.DescribeUpdateRequest.mapFields(
-        FxStruct.pick(["nodegroupName", "addonName", "capabilityName"]),
+      params: DescribeUpdateRequest.mapFields(pick(["updateId", "name"])),
+      query: DescribeUpdateRequest.mapFields(
+        pick(["nodegroupName", "addonName", "capabilityName"]),
       ),
     },
-    input: Schemas.DescribeUpdateRequest,
-    output: Schemas.DescribeUpdateResponseContent,
+    input: DescribeUpdateRequest,
+    output: DescribeUpdateResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -1364,12 +1490,12 @@ const disassociateAccessPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DisassociateAccessPolicyRequest.mapFields(
-        FxStruct.pick(["policyArn", "clusterName", "principalArn"]),
+      params: DisassociateAccessPolicyRequest.mapFields(
+        pick(["policyArn", "clusterName", "principalArn"]),
       ),
     },
-    input: Schemas.DisassociateAccessPolicyRequest,
-    output: HttpApiSchema.Empty(200),
+    input: DisassociateAccessPolicyRequest,
+    output: Empty(200),
     errors: [
       eksErrorInvalidRequestException,
       eksErrorResourceNotFoundException,
@@ -1387,15 +1513,15 @@ const disassociateIdentityProviderConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.DisassociateIdentityProviderConfigRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
+      params: DisassociateIdentityProviderConfigRequest.mapFields(
+        pick(["clusterName"]),
       ),
-      payload: Schemas.DisassociateIdentityProviderConfigRequest.mapFields(
-        FxStruct.pick(["identityProviderConfig", "clientRequestToken"]),
+      payload: DisassociateIdentityProviderConfigRequest.mapFields(
+        pick(["identityProviderConfig", "clientRequestToken"]),
       ),
     },
-    input: Schemas.DisassociateIdentityProviderConfigRequest,
-    output: Schemas.DisassociateIdentityProviderConfigResponseContent,
+    input: DisassociateIdentityProviderConfigRequest,
+    output: DisassociateIdentityProviderConfigResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -1420,15 +1546,13 @@ const listAccessEntriesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListAccessEntriesRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
-      ),
-      query: Schemas.ListAccessEntriesRequest.mapFields(
-        FxStruct.pick(["associatedPolicyArn", "maxResults", "nextToken"]),
+      params: ListAccessEntriesRequest.mapFields(pick(["clusterName"])),
+      query: ListAccessEntriesRequest.mapFields(
+        pick(["associatedPolicyArn", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas.ListAccessEntriesRequest,
-    output: Schemas.ListAccessEntriesResponseContent,
+    input: ListAccessEntriesRequest,
+    output: ListAccessEntriesResponseContent,
     errors: [
       eksErrorInvalidParameterException,
       eksErrorInvalidRequestException,
@@ -1450,12 +1574,12 @@ const listAccessPoliciesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListAccessPoliciesRequest.mapFields(
-        FxStruct.pick(["maxResults", "nextToken"]),
+      query: ListAccessPoliciesRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas.ListAccessPoliciesRequest,
-    output: Schemas.ListAccessPoliciesResponseContent,
+    input: ListAccessPoliciesRequest,
+    output: ListAccessPoliciesResponseContent,
     errors: [eksErrorServerException],
   }) as const;
 
@@ -1472,15 +1596,11 @@ const listAddonsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListAddonsRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
-      ),
-      query: Schemas.ListAddonsRequest.mapFields(
-        FxStruct.pick(["maxResults", "nextToken"]),
-      ),
+      params: ListAddonsRequest.mapFields(pick(["clusterName"])),
+      query: ListAddonsRequest.mapFields(pick(["maxResults", "nextToken"])),
     },
-    input: Schemas.ListAddonsRequest,
-    output: Schemas.ListAddonsResponseContent,
+    input: ListAddonsRequest,
+    output: ListAddonsResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -1503,15 +1623,15 @@ const listAssociatedAccessPoliciesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListAssociatedAccessPoliciesRequest.mapFields(
-        FxStruct.pick(["clusterName", "principalArn"]),
+      params: ListAssociatedAccessPoliciesRequest.mapFields(
+        pick(["clusterName", "principalArn"]),
       ),
-      query: Schemas.ListAssociatedAccessPoliciesRequest.mapFields(
-        FxStruct.pick(["maxResults", "nextToken"]),
+      query: ListAssociatedAccessPoliciesRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas.ListAssociatedAccessPoliciesRequest,
-    output: Schemas.ListAssociatedAccessPoliciesResponseContent,
+    input: ListAssociatedAccessPoliciesRequest,
+    output: ListAssociatedAccessPoliciesResponseContent,
     errors: [
       eksErrorInvalidRequestException,
       eksErrorResourceNotFoundException,
@@ -1532,15 +1652,13 @@ const listCapabilitiesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListCapabilitiesRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
-      ),
-      query: Schemas.ListCapabilitiesRequest.mapFields(
-        FxStruct.pick(["nextToken", "maxResults"]),
+      params: ListCapabilitiesRequest.mapFields(pick(["clusterName"])),
+      query: ListCapabilitiesRequest.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas.ListCapabilitiesRequest,
-    output: Schemas.ListCapabilitiesResponseContent,
+    input: ListCapabilitiesRequest,
+    output: ListCapabilitiesResponseContent,
     errors: [eksErrorInvalidParameterException, eksErrorServerException],
   }) as const;
 
@@ -1557,15 +1675,15 @@ const listCertificateAuthoritiesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListCertificateAuthoritiesRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
+      params: ListCertificateAuthoritiesRequest.mapFields(
+        pick(["clusterName"]),
       ),
-      query: Schemas.ListCertificateAuthoritiesRequest.mapFields(
-        FxStruct.pick(["maxResults", "nextToken"]),
+      query: ListCertificateAuthoritiesRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas.ListCertificateAuthoritiesRequest,
-    output: Schemas.ListCertificateAuthoritiesResponseContent,
+    input: ListCertificateAuthoritiesRequest,
+    output: ListCertificateAuthoritiesResponseContent,
     errors: [
       eksErrorInvalidParameterException,
       eksErrorResourceNotFoundException,
@@ -1587,12 +1705,12 @@ const listClustersOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListClustersRequest.mapFields(
-        FxStruct.pick(["include", "maxResults", "nextToken"]),
+      query: ListClustersRequest.mapFields(
+        pick(["include", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas.ListClustersRequest,
-    output: Schemas.ListClustersResponseContent,
+    input: ListClustersRequest,
+    output: ListClustersResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -1614,12 +1732,12 @@ const listEksAnywhereSubscriptionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas.ListEksAnywhereSubscriptionsRequest.mapFields(
-        FxStruct.pick(["maxResults", "nextToken", "includeStatus"]),
+      query: ListEksAnywhereSubscriptionsRequest.mapFields(
+        pick(["maxResults", "nextToken", "includeStatus"]),
       ),
     },
-    input: Schemas.ListEksAnywhereSubscriptionsRequest,
-    output: Schemas.ListEksAnywhereSubscriptionsResponseContent,
+    input: ListEksAnywhereSubscriptionsRequest,
+    output: ListEksAnywhereSubscriptionsResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -1641,15 +1759,13 @@ const listFargateProfilesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListFargateProfilesRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
-      ),
-      query: Schemas.ListFargateProfilesRequest.mapFields(
-        FxStruct.pick(["maxResults", "nextToken"]),
+      params: ListFargateProfilesRequest.mapFields(pick(["clusterName"])),
+      query: ListFargateProfilesRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas.ListFargateProfilesRequest,
-    output: Schemas.ListFargateProfilesResponseContent,
+    input: ListFargateProfilesRequest,
+    output: ListFargateProfilesResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -1671,15 +1787,15 @@ const listIdentityProviderConfigsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListIdentityProviderConfigsRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
+      params: ListIdentityProviderConfigsRequest.mapFields(
+        pick(["clusterName"]),
       ),
-      query: Schemas.ListIdentityProviderConfigsRequest.mapFields(
-        FxStruct.pick(["maxResults", "nextToken"]),
+      query: ListIdentityProviderConfigsRequest.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas.ListIdentityProviderConfigsRequest,
-    output: Schemas.ListIdentityProviderConfigsResponseContent,
+    input: ListIdentityProviderConfigsRequest,
+    output: ListIdentityProviderConfigsResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -1702,15 +1818,13 @@ const listInsightsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListInsightsRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
-      ),
-      payload: Schemas.ListInsightsRequest.mapFields(
-        FxStruct.pick(["filter", "maxResults", "nextToken"]),
+      params: ListInsightsRequest.mapFields(pick(["clusterName"])),
+      payload: ListInsightsRequest.mapFields(
+        pick(["filter", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas.ListInsightsRequest,
-    output: Schemas.ListInsightsResponseContent,
+    input: ListInsightsRequest,
+    output: ListInsightsResponseContent,
     errors: [
       eksErrorInvalidParameterException,
       eksErrorInvalidRequestException,
@@ -1732,15 +1846,11 @@ const listNodegroupsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListNodegroupsRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
-      ),
-      query: Schemas.ListNodegroupsRequest.mapFields(
-        FxStruct.pick(["maxResults", "nextToken"]),
-      ),
+      params: ListNodegroupsRequest.mapFields(pick(["clusterName"])),
+      query: ListNodegroupsRequest.mapFields(pick(["maxResults", "nextToken"])),
     },
-    input: Schemas.ListNodegroupsRequest,
-    output: Schemas.ListNodegroupsResponseContent,
+    input: ListNodegroupsRequest,
+    output: ListNodegroupsResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -1763,20 +1873,15 @@ const listPodIdentityAssociationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListPodIdentityAssociationsRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
+      params: ListPodIdentityAssociationsRequest.mapFields(
+        pick(["clusterName"]),
       ),
-      query: Schemas.ListPodIdentityAssociationsRequest.mapFields(
-        FxStruct.pick([
-          "maxResults",
-          "nextToken",
-          "namespace",
-          "serviceAccount",
-        ]),
+      query: ListPodIdentityAssociationsRequest.mapFields(
+        pick(["maxResults", "nextToken", "namespace", "serviceAccount"]),
       ),
     },
-    input: Schemas.ListPodIdentityAssociationsRequest,
-    output: Schemas.ListPodIdentityAssociationsResponseContent,
+    input: ListPodIdentityAssociationsRequest,
+    output: ListPodIdentityAssociationsResponseContent,
     errors: [
       eksErrorInvalidParameterException,
       eksErrorInvalidRequestException,
@@ -1794,12 +1899,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListTagsForResourceRequest.mapFields(
-        FxStruct.pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas.ListTagsForResourceRequest,
-    output: Schemas.ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [eksErrorBadRequestException, eksErrorNotFoundException],
   }) as const;
 
@@ -1816,9 +1919,9 @@ const listUpdatesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.ListUpdatesRequest.mapFields(FxStruct.pick(["name"])),
-      query: Schemas.ListUpdatesRequest.mapFields(
-        FxStruct.pick([
+      params: ListUpdatesRequest.mapFields(pick(["name"])),
+      query: ListUpdatesRequest.mapFields(
+        pick([
           "nodegroupName",
           "addonName",
           "capabilityName",
@@ -1827,8 +1930,8 @@ const listUpdatesOperation = () =>
         ]),
       ),
     },
-    input: Schemas.ListUpdatesRequest,
-    output: Schemas.ListUpdatesResponseContent,
+    input: ListUpdatesRequest,
+    output: ListUpdatesResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -1847,17 +1950,12 @@ const registerClusterOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas.RegisterClusterRequest.mapFields(
-        FxStruct.pick([
-          "clientRequestToken",
-          "name",
-          "connectorConfig",
-          "tags",
-        ]),
+      payload: RegisterClusterRequest.mapFields(
+        pick(["clientRequestToken", "name", "connectorConfig", "tags"]),
       ),
     },
-    input: Schemas.RegisterClusterRequest,
-    output: Schemas.RegisterClusterResponseContent,
+    input: RegisterClusterRequest,
+    output: RegisterClusterResponseContent,
     errors: [
       eksErrorAccessDeniedException,
       eksErrorClientException,
@@ -1879,12 +1977,10 @@ const startInsightsRefreshOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.StartInsightsRefreshRequest.mapFields(
-        FxStruct.pick(["clusterName"]),
-      ),
+      params: StartInsightsRefreshRequest.mapFields(pick(["clusterName"])),
     },
-    input: Schemas.StartInsightsRefreshRequest,
-    output: Schemas.StartInsightsRefreshResponseContent,
+    input: StartInsightsRefreshRequest,
+    output: StartInsightsRefreshResponseContent,
     errors: [
       eksErrorInvalidParameterException,
       eksErrorInvalidRequestException,
@@ -1902,13 +1998,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.TagResourceRequest.mapFields(
-        FxStruct.pick(["resourceArn"]),
-      ),
-      payload: Schemas.TagResourceRequest.mapFields(FxStruct.pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas.TagResourceRequest,
-    output: HttpApiSchema.Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [eksErrorBadRequestException, eksErrorNotFoundException],
   }) as const;
 
@@ -1921,13 +2015,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UntagResourceRequest.mapFields(
-        FxStruct.pick(["resourceArn"]),
-      ),
-      query: Schemas.UntagResourceRequest.mapFields(FxStruct.pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas.UntagResourceRequest,
-    output: HttpApiSchema.Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [eksErrorBadRequestException, eksErrorNotFoundException],
   }) as const;
 
@@ -1941,15 +2033,15 @@ const updateAccessEntryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateAccessEntryRequest.mapFields(
-        FxStruct.pick(["clusterName", "principalArn"]),
+      params: UpdateAccessEntryRequest.mapFields(
+        pick(["clusterName", "principalArn"]),
       ),
-      payload: Schemas.UpdateAccessEntryRequest.mapFields(
-        FxStruct.pick(["kubernetesGroups", "clientRequestToken", "username"]),
+      payload: UpdateAccessEntryRequest.mapFields(
+        pick(["kubernetesGroups", "clientRequestToken", "username"]),
       ),
     },
-    input: Schemas.UpdateAccessEntryRequest,
-    output: Schemas.UpdateAccessEntryResponseContent,
+    input: UpdateAccessEntryRequest,
+    output: UpdateAccessEntryResponseContent,
     errors: [
       eksErrorInvalidParameterException,
       eksErrorInvalidRequestException,
@@ -1968,11 +2060,9 @@ const updateAddonOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateAddonRequest.mapFields(
-        FxStruct.pick(["addonName", "clusterName"]),
-      ),
-      payload: Schemas.UpdateAddonRequest.mapFields(
-        FxStruct.pick([
+      params: UpdateAddonRequest.mapFields(pick(["addonName", "clusterName"])),
+      payload: UpdateAddonRequest.mapFields(
+        pick([
           "resolveConflicts",
           "clientRequestToken",
           "podIdentityAssociations",
@@ -1982,8 +2072,8 @@ const updateAddonOperation = () =>
         ]),
       ),
     },
-    input: Schemas.UpdateAddonRequest,
-    output: Schemas.UpdateAddonResponseContent,
+    input: UpdateAddonRequest,
+    output: UpdateAddonResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -2004,11 +2094,11 @@ const updateCapabilityOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateCapabilityRequest.mapFields(
-        FxStruct.pick(["capabilityName", "clusterName"]),
+      params: UpdateCapabilityRequest.mapFields(
+        pick(["capabilityName", "clusterName"]),
       ),
-      payload: Schemas.UpdateCapabilityRequest.mapFields(
-        FxStruct.pick([
+      payload: UpdateCapabilityRequest.mapFields(
+        pick([
           "clientRequestToken",
           "configuration",
           "roleArn",
@@ -2016,8 +2106,8 @@ const updateCapabilityOperation = () =>
         ]),
       ),
     },
-    input: Schemas.UpdateCapabilityRequest,
-    output: Schemas.UpdateCapabilityResponseContent,
+    input: UpdateCapabilityRequest,
+    output: UpdateCapabilityResponseContent,
     errors: [
       eksErrorAccessDeniedException,
       eksErrorInvalidParameterException,
@@ -2037,11 +2127,9 @@ const updateClusterConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateClusterConfigRequest.mapFields(
-        FxStruct.pick(["name"]),
-      ),
-      payload: Schemas.UpdateClusterConfigRequest.mapFields(
-        FxStruct.pick([
+      params: UpdateClusterConfigRequest.mapFields(pick(["name"])),
+      payload: UpdateClusterConfigRequest.mapFields(
+        pick([
           "storageConfig",
           "computeConfig",
           "kubeSchedulerConfig",
@@ -2060,8 +2148,8 @@ const updateClusterConfigOperation = () =>
         ]),
       ),
     },
-    input: Schemas.UpdateClusterConfigRequest,
-    output: Schemas.UpdateClusterConfigResponseContent,
+    input: UpdateClusterConfigRequest,
+    output: UpdateClusterConfigResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -2083,20 +2171,13 @@ const updateClusterVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateClusterVersionRequest.mapFields(
-        FxStruct.pick(["name"]),
-      ),
-      payload: Schemas.UpdateClusterVersionRequest.mapFields(
-        FxStruct.pick([
-          "clientRequestToken",
-          "rollbackConfig",
-          "force",
-          "version",
-        ]),
+      params: UpdateClusterVersionRequest.mapFields(pick(["name"])),
+      payload: UpdateClusterVersionRequest.mapFields(
+        pick(["clientRequestToken", "rollbackConfig", "force", "version"]),
       ),
     },
-    input: Schemas.UpdateClusterVersionRequest,
-    output: Schemas.UpdateClusterVersionResponseContent,
+    input: UpdateClusterVersionRequest,
+    output: UpdateClusterVersionResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -2119,15 +2200,13 @@ const updateEksAnywhereSubscriptionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateEksAnywhereSubscriptionRequest.mapFields(
-        FxStruct.pick(["id"]),
-      ),
-      payload: Schemas.UpdateEksAnywhereSubscriptionRequest.mapFields(
-        FxStruct.pick(["clientRequestToken", "autoRenew"]),
+      params: UpdateEksAnywhereSubscriptionRequest.mapFields(pick(["id"])),
+      payload: UpdateEksAnywhereSubscriptionRequest.mapFields(
+        pick(["clientRequestToken", "autoRenew"]),
       ),
     },
-    input: Schemas.UpdateEksAnywhereSubscriptionRequest,
-    output: Schemas.UpdateEksAnywhereSubscriptionResponseContent,
+    input: UpdateEksAnywhereSubscriptionRequest,
+    output: UpdateEksAnywhereSubscriptionResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -2147,11 +2226,11 @@ const updateNodegroupConfigOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateNodegroupConfigRequest.mapFields(
-        FxStruct.pick(["nodegroupName", "clusterName"]),
+      params: UpdateNodegroupConfigRequest.mapFields(
+        pick(["nodegroupName", "clusterName"]),
       ),
-      payload: Schemas.UpdateNodegroupConfigRequest.mapFields(
-        FxStruct.pick([
+      payload: UpdateNodegroupConfigRequest.mapFields(
+        pick([
           "scalingConfig",
           "warmPoolConfig",
           "updateConfig",
@@ -2162,8 +2241,8 @@ const updateNodegroupConfigOperation = () =>
         ]),
       ),
     },
-    input: Schemas.UpdateNodegroupConfigRequest,
-    output: Schemas.UpdateNodegroupConfigResponseContent,
+    input: UpdateNodegroupConfigRequest,
+    output: UpdateNodegroupConfigResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -2184,11 +2263,11 @@ const updateNodegroupVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdateNodegroupVersionRequest.mapFields(
-        FxStruct.pick(["nodegroupName", "clusterName"]),
+      params: UpdateNodegroupVersionRequest.mapFields(
+        pick(["nodegroupName", "clusterName"]),
       ),
-      payload: Schemas.UpdateNodegroupVersionRequest.mapFields(
-        FxStruct.pick([
+      payload: UpdateNodegroupVersionRequest.mapFields(
+        pick([
           "clientRequestToken",
           "releaseVersion",
           "launchTemplate",
@@ -2197,8 +2276,8 @@ const updateNodegroupVersionOperation = () =>
         ]),
       ),
     },
-    input: Schemas.UpdateNodegroupVersionRequest,
-    output: Schemas.UpdateNodegroupVersionResponseContent,
+    input: UpdateNodegroupVersionRequest,
+    output: UpdateNodegroupVersionResponseContent,
     errors: [
       eksErrorClientException,
       eksErrorInvalidParameterException,
@@ -2219,21 +2298,22 @@ const updatePodIdentityAssociationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas.UpdatePodIdentityAssociationRequest.mapFields(
-        FxStruct.pick(["clusterName", "associationId"]),
+      params: UpdatePodIdentityAssociationRequest.mapFields(
+        pick(["clusterName", "associationId"]),
       ),
-      payload: Schemas.UpdatePodIdentityAssociationRequest.mapFields(
-        FxStruct.pick([
+      payload: UpdatePodIdentityAssociationRequest.mapFields(
+        pick([
           "targetRoleArn",
           "clientRequestToken",
           "roleArn",
+          "workloadIdentityConfig",
           "disableSessionTags",
           "policy",
         ]),
       ),
     },
-    input: Schemas.UpdatePodIdentityAssociationRequest,
-    output: Schemas.UpdatePodIdentityAssociationResponseContent,
+    input: UpdatePodIdentityAssociationRequest,
+    output: UpdatePodIdentityAssociationResponseContent,
     errors: [
       eksErrorInvalidParameterException,
       eksErrorInvalidRequestException,
@@ -2244,253 +2324,253 @@ const updatePodIdentityAssociationOperation = () =>
 
 /** Activates a successor certificate authority (CA) as the signing certificate authority for your cluster, completing a CA rotation. */
 export const makeActivateCertificateAuthority = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(activateCertificateAuthorityOperation()),
   );
 
 /** Associates an access policy and its scope to an access entry. For more information about associating access policies, see Associating and disassociating access policies to and from access entries in the Amazon EKS User Guide. */
 export const makeAssociateAccessPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(associateAccessPolicyOperation()),
   );
 
 /** Associates an encryption configuration to an existing cluster. */
 export const makeAssociateEncryptionConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(associateEncryptionConfigOperation()),
   );
 
 /** Associates an identity provider configuration to a cluster. */
 export const makeAssociateIdentityProviderConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(associateIdentityProviderConfigOperation()),
   );
 
 /** Cancels an in-progress update to an Amazon EKS cluster on a best-effort basis. Cancellation is only performed if the update can be cancelled. Currently, this is supported for VersionRollback update types on EKS Auto Mode clusters when nodes are rolling back. */
 export const makeCancelUpdate = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(cancelUpdateOperation()),
   );
 
 /** Creates an access entry. */
 export const makeCreateAccessEntry = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(createAccessEntryOperation()),
   );
 
 /** Creates an Amazon EKS add-on. */
 export const makeCreateAddon = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(createAddonOperation()),
   );
 
 /** Creates a managed capability resource for an Amazon EKS cluster. */
 export const makeCreateCapability = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(createCapabilityOperation()),
   );
 
 /** Appends a successor certificate authority (CA) to your cluster, beginning the CA rotation process. */
 export const makeCreateCertificateAuthority = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(createCertificateAuthorityOperation()),
   );
 
 /** Creates an Amazon EKS control plane. */
 export const makeCreateCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(createClusterOperation()),
   );
 
 /** Creates an EKS Anywhere subscription. When a subscription is created, it is a contract agreement for the length of the term specified in the request. Licenses that are used to validate support are provisioned in Amazon Web Services License Manager and the caller account is granted access to EKS Anywhere Curated Packages. */
 export const makeCreateEksAnywhereSubscription = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(createEksAnywhereSubscriptionOperation()),
   );
 
 /** Creates an Fargate profile for your Amazon EKS cluster. You must have at least one Fargate profile in a cluster to be able to run pods on Fargate. */
 export const makeCreateFargateProfile = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(createFargateProfileOperation()),
   );
 
 /** Creates a managed node group for an Amazon EKS cluster. */
 export const makeCreateNodegroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(createNodegroupOperation()),
   );
 
 /** Creates an EKS Pod Identity association between a service account in an Amazon EKS cluster and an IAM role with EKS Pod Identity. Use EKS Pod Identity to give temporary IAM credentials to Pods and the credentials are rotated automatically. */
 export const makeCreatePodIdentityAssociation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(createPodIdentityAssociationOperation()),
   );
 
 /** Deletes an access entry. Success means AWS accepted the request. */
 export const makeDeleteAccessEntry = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(deleteAccessEntryOperation()),
   );
 
 /** Deletes an Amazon EKS add-on. */
 export const makeDeleteAddon = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(deleteAddonOperation()),
   );
 
 /** Deletes a managed capability from your Amazon EKS cluster. When you delete a capability, Amazon EKS removes the capability infrastructure but retains all resources that were managed by the capability. */
 export const makeDeleteCapability = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(deleteCapabilityOperation()),
   );
 
 /** Deletes a certificate authority (CA) from your cluster. */
 export const makeDeleteCertificateAuthority = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(deleteCertificateAuthorityOperation()),
   );
 
 /** Deletes an Amazon EKS cluster control plane. */
 export const makeDeleteCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(deleteClusterOperation()),
   );
 
 /** Deletes an expired or inactive subscription. Deleting inactive subscriptions removes them from the Amazon Web Services Management Console view and from list/describe API responses. Subscriptions can only be cancelled within 7 days of creation and are cancelled by creating a ticket in the Amazon Web Services Support Center. */
 export const makeDeleteEksAnywhereSubscription = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(deleteEksAnywhereSubscriptionOperation()),
   );
 
 /** Deletes an Fargate profile. */
 export const makeDeleteFargateProfile = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(deleteFargateProfileOperation()),
   );
 
 /** Deletes a managed node group. */
 export const makeDeleteNodegroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(deleteNodegroupOperation()),
   );
 
 /** Deletes a EKS Pod Identity association. */
 export const makeDeletePodIdentityAssociation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(deletePodIdentityAssociationOperation()),
   );
 
 /** Deregisters a connected cluster to remove it from the Amazon EKS control plane. */
 export const makeDeregisterCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(deregisterClusterOperation()),
   );
 
 /** Describes an access entry. */
 export const makeDescribeAccessEntry = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(describeAccessEntryOperation()),
   );
 
 /** Describes an Amazon EKS add-on. */
 export const makeDescribeAddon = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(describeAddonOperation()),
   );
 
 /** Returns configuration options. */
 export const makeDescribeAddonConfiguration = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(describeAddonConfigurationOperation()),
   );
 
 /** Describes the versions for an add-on. This call returns one page. Use describeAddonVersionsPages to read subsequent pages. */
 export const makeDescribeAddonVersions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(describeAddonVersionsOperation()),
   );
 
 /** Returns detailed information about a specific managed capability in your Amazon EKS cluster, including its current status, configuration, health information, and any issues that may be affecting its operation. */
 export const makeDescribeCapability = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(describeCapabilityOperation()),
   );
 
 /** Returns detailed information about a certificate authority (CA) in your cluster, including its validity period, signing and distribution status, provenance, scheduled auto-activation events, and public certificate data. */
 export const makeDescribeCertificateAuthority = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(describeCertificateAuthorityOperation()),
   );
 
 /** Describes an Amazon EKS cluster. */
 export const makeDescribeCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(describeClusterOperation()),
   );
 
 /** Lists available Kubernetes versions for Amazon EKS clusters. This call returns one page. Use describeClusterVersionsPages to read subsequent pages. */
 export const makeDescribeClusterVersions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(describeClusterVersionsOperation()),
   );
 
 /** Returns descriptive information about a subscription. */
 export const makeDescribeEksAnywhereSubscription = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(describeEksAnywhereSubscriptionOperation()),
   );
 
 /** Describes an Fargate profile. */
 export const makeDescribeFargateProfile = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(describeFargateProfileOperation()),
   );
 
 /** Describes an identity provider configuration. */
 export const makeDescribeIdentityProviderConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(describeIdentityProviderConfigOperation()),
   );
 
 /** Returns details about an insight that you specify using its ID. */
 export const makeDescribeInsight = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(describeInsightOperation()),
   );
 
 /** Returns the status of the latest on-demand cluster insights refresh operation. */
 export const makeDescribeInsightsRefresh = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(describeInsightsRefreshOperation()),
   );
 
 /** Describes a managed node group. */
 export const makeDescribeNodegroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(describeNodegroupOperation()),
   );
 
 /** Returns descriptive information about an EKS Pod Identity association. */
 export const makeDescribePodIdentityAssociation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(describePodIdentityAssociationOperation()),
   );
 
 /** Describes an update to an Amazon EKS resource. */
 export const makeDescribeUpdate = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(describeUpdateOperation()),
   );
 
 /** Disassociates an access policy from an access entry. Success means AWS accepted the request. */
 export const makeDisassociateAccessPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(disassociateAccessPolicyOperation()),
   );
 
 /** Disassociates an identity provider configuration from a cluster. */
 export const makeDisassociateIdentityProviderConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(
       disassociateIdentityProviderConfigOperation(),
     ),
@@ -2498,174 +2578,174 @@ export const makeDisassociateIdentityProviderConfig = () =>
 
 /** Lists the access entries for your cluster. This call returns one page. Use listAccessEntriesPages to read subsequent pages. */
 export const makeListAccessEntries = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(listAccessEntriesOperation()),
   );
 
 /** Lists the available access policies. This call returns one page. Use listAccessPoliciesPages to read subsequent pages. */
 export const makeListAccessPolicies = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(listAccessPoliciesOperation()),
   );
 
 /** Lists the installed add-ons. This call returns one page. Use listAddonsPages to read subsequent pages. */
 export const makeListAddons = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(listAddonsOperation()),
   );
 
 /** Lists the access policies associated with an access entry. This call returns one page. Use listAssociatedAccessPoliciesPages to read subsequent pages. */
 export const makeListAssociatedAccessPolicies = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(listAssociatedAccessPoliciesOperation()),
   );
 
 /** Lists all managed capabilities in your Amazon EKS cluster. You can use this operation to get an overview of all capabilities and their current status. This call returns one page. Use listCapabilitiesPages to read subsequent pages. */
 export const makeListCapabilities = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(listCapabilitiesOperation()),
   );
 
 /** Lists the certificate authorities (CAs) for your cluster. A cluster has at most two certificate authorities: the outgoing CA that's currently signing and, during a rotation, one successor CA. This call returns one page. Use listCertificateAuthoritiesPages to read subsequent pages. */
 export const makeListCertificateAuthorities = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(listCertificateAuthoritiesOperation()),
   );
 
 /** Lists the Amazon EKS clusters in your Amazon Web Services account in the specified Amazon Web Services Region. This call returns one page. Use listClustersPages to read subsequent pages. */
 export const makeListClusters = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(listClustersOperation()),
   );
 
 /** Displays the full description of the subscription. This call returns one page. Use listEksAnywhereSubscriptionsPages to read subsequent pages. */
 export const makeListEksAnywhereSubscriptions = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(listEksAnywhereSubscriptionsOperation()),
   );
 
 /** Lists the Fargate profiles associated with the specified cluster in your Amazon Web Services account in the specified Amazon Web Services Region. This call returns one page. Use listFargateProfilesPages to read subsequent pages. */
 export const makeListFargateProfiles = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(listFargateProfilesOperation()),
   );
 
 /** Lists the identity provider configurations for your cluster. This call returns one page. Use listIdentityProviderConfigsPages to read subsequent pages. */
 export const makeListIdentityProviderConfigs = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(listIdentityProviderConfigsOperation()),
   );
 
 /** Returns a list of all insights checked for against the specified cluster. You can filter which insights are returned by category, associated Kubernetes version, and status. The default filter lists all categories and every status. This call returns one page. Use listInsightsPages to read subsequent pages. */
 export const makeListInsights = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(listInsightsOperation()),
   );
 
 /** Lists the managed node groups associated with the specified cluster in your Amazon Web Services account in the specified Amazon Web Services Region. Self-managed node groups aren't listed. This call returns one page. Use listNodegroupsPages to read subsequent pages. */
 export const makeListNodegroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(listNodegroupsOperation()),
   );
 
 /** List the EKS Pod Identity associations in a cluster. You can filter the list by the namespace that the association is in or the service account that the association uses. This call returns one page. Use listPodIdentityAssociationsPages to read subsequent pages. */
 export const makeListPodIdentityAssociations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(listPodIdentityAssociationsOperation()),
   );
 
 /** List the tags for an Amazon EKS resource. */
 export const makeListTagsForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(listTagsForResourceOperation()),
   );
 
 /** Lists the updates associated with an Amazon EKS resource in your Amazon Web Services account, in the specified Amazon Web Services Region. This call returns one page. Use listUpdatesPages to read subsequent pages. */
 export const makeListUpdates = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(listUpdatesOperation()),
   );
 
 /** Connects a Kubernetes cluster to the Amazon EKS control plane. */
 export const makeRegisterCluster = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(registerClusterOperation()),
   );
 
 /** Initiates an on-demand refresh operation for cluster insights, getting the latest analysis outside of the standard refresh schedule. */
 export const makeStartInsightsRefresh = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(startInsightsRefreshOperation()),
   );
 
 /** Associates the specified tags to an Amazon EKS resource with the specified resourceArn. If existing tags on a resource are not specified in the request parameters, they aren't changed. When a resource is deleted, the tags associated with that resource are also deleted. Tags that you create for Amazon EKS resources don't propagate to any other resources associated with the cluster. For example, if you tag a cluster with this operation, that tag doesn't automatically propagate to the subnets and nodes associated with the cluster. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(tagResourceOperation()),
   );
 
 /** Deletes specified tags from an Amazon EKS resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(untagResourceOperation()),
   );
 
 /** Updates an access entry. */
 export const makeUpdateAccessEntry = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(updateAccessEntryOperation()),
   );
 
 /** Updates an Amazon EKS add-on. */
 export const makeUpdateAddon = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(updateAddonOperation()),
   );
 
 /** Updates the configuration of a managed capability in your Amazon EKS cluster. You can update the IAM role, configuration settings, and delete propagation policy for a capability. */
 export const makeUpdateCapability = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(updateCapabilityOperation()),
   );
 
 /** Updates an Amazon EKS cluster configuration. Your cluster continues to function during the update. The response output includes an update ID that you can use to track the status of your cluster update with DescribeUpdate. */
 export const makeUpdateClusterConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(updateClusterConfigOperation()),
   );
 
 /** Updates an Amazon EKS cluster to the specified Kubernetes version. Your cluster continues to function during the update. The response output includes an update ID that you can use to track the status of your cluster update with the DescribeUpdate API operation. */
 export const makeUpdateClusterVersion = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(updateClusterVersionOperation()),
   );
 
 /** Update an EKS Anywhere Subscription. Only auto renewal and tags can be updated after subscription creation. */
 export const makeUpdateEksAnywhereSubscription = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(updateEksAnywhereSubscriptionOperation()),
   );
 
 /** Updates an Amazon EKS managed node group configuration. Your node group continues to function during the update. The response output includes an update ID that you can use to track the status of your node group update with the DescribeUpdate API operation. You can update the Kubernetes labels and taints for a node group and the scaling and version update configuration. */
 export const makeUpdateNodegroupConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(updateNodegroupConfigOperation()),
   );
 
 /** Updates the Kubernetes version or AMI version of an Amazon EKS managed node group. */
 export const makeUpdateNodegroupVersion = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(updateNodegroupVersionOperation()),
   );
 
-/** Updates a EKS Pod Identity association. In an update, you can change the IAM role, the target IAM role, or disableSessionTags. You must change at least one of these in an update. An association can't be moved between clusters, namespaces, or service accounts. If you need to edit the namespace or service account, you need to delete the association and then create a new association with your desired settings. */
+/** Updates a EKS Pod Identity association. In an update, you can change the IAM role, the target IAM role, disableSessionTags, or workloadIdentityConfig. You must change at least one of these in an update. An association can't be moved between clusters, namespaces, or service accounts. If you need to edit the namespace or service account, you need to delete the association and then create a new association with your desired settings. */
 export const makeUpdatePodIdentityAssociation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(eksService)(updatePodIdentityAssociationOperation()),
   );
 
 /** The makeEKSClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeEKSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
+export const makeEKSClient = /* @__PURE__ */ map(AwsClient, (aws) => {
   const bindOperation = aws.bindOperation(eksService);
   const bindOperationPages = aws.bindOperationPages(eksService);
   const describeAddonVersionsOperationDefinition =
@@ -2878,7 +2958,7 @@ export const makeEKSClient = /* @__PURE__ */ FxEffect.map(AwsClient, (aws) => {
     updateNodegroupConfig: bindOperation(updateNodegroupConfigOperation()),
     /** Updates the Kubernetes version or AMI version of an Amazon EKS managed node group. */
     updateNodegroupVersion: bindOperation(updateNodegroupVersionOperation()),
-    /** Updates a EKS Pod Identity association. In an update, you can change the IAM role, the target IAM role, or disableSessionTags. You must change at least one of these in an update. An association can't be moved between clusters, namespaces, or service accounts. If you need to edit the namespace or service account, you need to delete the association and then create a new association with your desired settings. */
+    /** Updates a EKS Pod Identity association. In an update, you can change the IAM role, the target IAM role, disableSessionTags, or workloadIdentityConfig. You must change at least one of these in an update. An association can't be moved between clusters, namespaces, or service accounts. If you need to edit the namespace or service account, you need to delete the association and then create a new association with your desired settings. */
     updatePodIdentityAssociation: bindOperation(
       updatePodIdentityAssociationOperation(),
     ),

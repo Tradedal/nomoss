@@ -1255,6 +1255,17 @@ export const Stripepayment_method_wechat_pay = /* @__PURE__ */ initializeSchema(
 );
 export type Stripepayment_method_wechat_pay =
   typeof Stripepayment_method_wechat_pay.Type;
+export const Stripepayment_method_wero = /* @__PURE__ */ initializeSchema(() =>
+  Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
+  ).annotate({
+    identifier: "Stripepayment_method_wero",
+    title: "payment_method_wero",
+    description: "",
+  }),
+);
+export type Stripepayment_method_wero = typeof Stripepayment_method_wero.Type;
 export const Stripepayment_method_zip = /* @__PURE__ */ initializeSchema(() =>
   Schema.Record(
     Schema.String,
@@ -1274,7 +1285,7 @@ export const Stripepayment_method_card_checks =
           Schema.Union([
             Schema.String.annotate({
               description:
-                "If a address line1 was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.",
+                "If an address line1 was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.",
             }).check(Schema.isMaxCodePoints(5000)),
             Schema.Null,
           ]),
@@ -1283,7 +1294,7 @@ export const Stripepayment_method_card_checks =
           Schema.Union([
             Schema.String.annotate({
               description:
-                "If a address postal code was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.",
+                "If an address postal code was provided, results of the check, one of `pass`, `fail`, `unavailable`, or `unchecked`.",
             }).check(Schema.isMaxCodePoints(5000)),
             Schema.Null,
           ]),
@@ -2358,7 +2369,7 @@ export const Stripepayment_method_configuration: Schema.Codec<Stripepayment_meth
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           mb_way: Schema.optionalKey(
             Stripepayment_method_config_resource_payment_method_properties,
@@ -2460,6 +2471,9 @@ export const Stripepayment_method_configuration: Schema.Codec<Stripepayment_meth
           wechat_pay: Schema.optionalKey(
             Stripepayment_method_config_resource_payment_method_properties,
           ),
+          wero: Schema.optionalKey(
+            Stripepayment_method_config_resource_payment_method_properties,
+          ),
           zip: Schema.optionalKey(
             Stripepayment_method_config_resource_payment_method_properties,
           ),
@@ -2545,6 +2559,7 @@ export type Stripepayment_method_configuration = {
   readonly upi?: Stripepayment_method_config_resource_payment_method_properties;
   readonly us_bank_account?: Stripepayment_method_config_resource_payment_method_properties;
   readonly wechat_pay?: Stripepayment_method_config_resource_payment_method_properties;
+  readonly wero?: Stripepayment_method_config_resource_payment_method_properties;
   readonly zip?: Stripepayment_method_config_resource_payment_method_properties;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripepayment_method_domain: Schema.Codec<Stripepayment_method_domain> =
@@ -2577,7 +2592,7 @@ export const Stripepayment_method_domain: Schema.Codec<Stripepayment_method_doma
           link: Stripepayment_method_domain_resource_payment_method_status,
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("payment_method_domain").annotate({
             description:
@@ -3098,7 +3113,7 @@ export const Stripepayment_method: Schema.Codec<Stripepayment_method> =
           link: Schema.optionalKey(Stripepayment_method_link),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           mb_way: Schema.optionalKey(Stripepayment_method_mb_way),
           metadata: Schema.optionalKey(
@@ -3203,6 +3218,7 @@ export const Stripepayment_method: Schema.Codec<Stripepayment_method> =
             Schema.Literal("upi"),
             Schema.Literal("us_bank_account"),
             Schema.Literal("wechat_pay"),
+            Schema.Literal("wero"),
             Schema.Literal("zip"),
           ]).annotate({
             description:
@@ -3213,6 +3229,7 @@ export const Stripepayment_method: Schema.Codec<Stripepayment_method> =
             Stripepayment_method_us_bank_account,
           ),
           wechat_pay: Schema.optionalKey(Stripepayment_method_wechat_pay),
+          wero: Schema.optionalKey(Stripepayment_method_wero),
           zip: Schema.optionalKey(Stripepayment_method_zip),
         }),
         [
@@ -3359,9 +3376,11 @@ export type Stripepayment_method = {
     | "upi"
     | "us_bank_account"
     | "wechat_pay"
+    | "wero"
     | "zip";
   readonly upi?: Stripepayment_method_upi;
   readonly us_bank_account?: Stripepayment_method_us_bank_account;
   readonly wechat_pay?: Stripepayment_method_wechat_pay;
+  readonly wero?: Stripepayment_method_wero;
   readonly zip?: Stripepayment_method_zip;
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;

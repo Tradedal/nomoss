@@ -1,44 +1,44 @@
 import { awsHttpOperationClient as AwsClient } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  DecryptDataInput as Schemas_DecryptDataInput,
-  DecryptDataResponseContent as Schemas_DecryptDataResponseContent,
-  EncryptDataInput as Schemas_EncryptDataInput,
-  EncryptDataResponseContent as Schemas_EncryptDataResponseContent,
-  GenerateAs2805KekValidationInput as Schemas_GenerateAs2805KekValidationInput,
-  GenerateAs2805KekValidationResponseContent as Schemas_GenerateAs2805KekValidationResponseContent,
-  GenerateAuthRequestCryptogramInput as Schemas_GenerateAuthRequestCryptogramInput,
-  GenerateAuthRequestCryptogramResponseContent as Schemas_GenerateAuthRequestCryptogramResponseContent,
-  GenerateCardValidationDataInput as Schemas_GenerateCardValidationDataInput,
-  GenerateCardValidationDataResponseContent as Schemas_GenerateCardValidationDataResponseContent,
-  GenerateMacEmvPinChangeInput as Schemas_GenerateMacEmvPinChangeInput,
-  GenerateMacEmvPinChangeResponseContent as Schemas_GenerateMacEmvPinChangeResponseContent,
-  GenerateMacInput as Schemas_GenerateMacInput,
-  GenerateMacResponseContent as Schemas_GenerateMacResponseContent,
-  GeneratePinDataInput as Schemas_GeneratePinDataInput,
-  GeneratePinDataResponseContent as Schemas_GeneratePinDataResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ReEncryptDataInput as Schemas_ReEncryptDataInput,
-  ReEncryptDataResponseContent as Schemas_ReEncryptDataResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ThrottlingException as Schemas_ThrottlingException,
-  TranslateKeyMaterialInput as Schemas_TranslateKeyMaterialInput,
-  TranslateKeyMaterialResponseContent as Schemas_TranslateKeyMaterialResponseContent,
-  TranslatePinDataInput as Schemas_TranslatePinDataInput,
-  TranslatePinDataResponseContent as Schemas_TranslatePinDataResponseContent,
-  ValidationException as Schemas_ValidationException,
-  VerificationFailedException as Schemas_VerificationFailedException,
-  VerifyAuthRequestCryptogramInput as Schemas_VerifyAuthRequestCryptogramInput,
-  VerifyAuthRequestCryptogramResponseContent as Schemas_VerifyAuthRequestCryptogramResponseContent,
-  VerifyCardValidationDataInput as Schemas_VerifyCardValidationDataInput,
-  VerifyCardValidationDataResponseContent as Schemas_VerifyCardValidationDataResponseContent,
-  VerifyMacInput as Schemas_VerifyMacInput,
-  VerifyMacResponseContent as Schemas_VerifyMacResponseContent,
-  VerifyPinDataInput as Schemas_VerifyPinDataInput,
-  VerifyPinDataResponseContent as Schemas_VerifyPinDataResponseContent,
+  AccessDeniedException,
+  DecryptDataInput,
+  DecryptDataResponseContent,
+  EncryptDataInput,
+  EncryptDataResponseContent,
+  GenerateAs2805KekValidationInput,
+  GenerateAs2805KekValidationResponseContent,
+  GenerateAuthRequestCryptogramInput,
+  GenerateAuthRequestCryptogramResponseContent,
+  GenerateCardValidationDataInput,
+  GenerateCardValidationDataResponseContent,
+  GenerateMacEmvPinChangeInput,
+  GenerateMacEmvPinChangeResponseContent,
+  GenerateMacInput,
+  GenerateMacResponseContent,
+  GeneratePinDataInput,
+  GeneratePinDataResponseContent,
+  InternalServerException,
+  ReEncryptDataInput,
+  ReEncryptDataResponseContent,
+  ResourceNotFoundException,
+  ThrottlingException,
+  TranslateKeyMaterialInput,
+  TranslateKeyMaterialResponseContent,
+  TranslatePinDataInput,
+  TranslatePinDataResponseContent,
+  ValidationException,
+  VerificationFailedException,
+  VerifyAuthRequestCryptogramInput,
+  VerifyAuthRequestCryptogramResponseContent,
+  VerifyCardValidationDataInput,
+  VerifyCardValidationDataResponseContent,
+  VerifyMacInput,
+  VerifyMacResponseContent,
+  VerifyPinDataInput,
+  VerifyPinDataResponseContent,
 } from "./schemas.js";
 
 export const paymentCryptographyDataService: AwsServiceDefinition = {
@@ -171,37 +171,37 @@ export const paymentCryptographyDataService: AwsServiceDefinition = {
 const paymentCryptographyDataErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const paymentCryptographyDataErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const paymentCryptographyDataErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const paymentCryptographyDataErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const paymentCryptographyDataErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const paymentCryptographyDataErrorVerificationFailedException = {
   name: "VerificationFailedException",
   retryable: null,
-  schema: Schemas_VerificationFailedException,
+  schema: VerificationFailedException,
 };
 
 const decryptDataOperation = () =>
@@ -213,15 +213,13 @@ const decryptDataOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DecryptDataInput.mapFields(
-        FxStruct_pick(["KeyIdentifier"]),
-      ),
-      payload: Schemas_DecryptDataInput.mapFields(
-        FxStruct_pick(["CipherText", "WrappedKey", "DecryptionAttributes"]),
+      params: DecryptDataInput.mapFields(pick(["KeyIdentifier"])),
+      payload: DecryptDataInput.mapFields(
+        pick(["CipherText", "WrappedKey", "DecryptionAttributes"]),
       ),
     },
-    input: Schemas_DecryptDataInput,
-    output: Schemas_DecryptDataResponseContent,
+    input: DecryptDataInput,
+    output: DecryptDataResponseContent,
     errors: [
       paymentCryptographyDataErrorAccessDeniedException,
       paymentCryptographyDataErrorInternalServerException,
@@ -240,15 +238,13 @@ const encryptDataOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_EncryptDataInput.mapFields(
-        FxStruct_pick(["KeyIdentifier"]),
-      ),
-      payload: Schemas_EncryptDataInput.mapFields(
-        FxStruct_pick(["EncryptionAttributes", "PlainText", "WrappedKey"]),
+      params: EncryptDataInput.mapFields(pick(["KeyIdentifier"])),
+      payload: EncryptDataInput.mapFields(
+        pick(["EncryptionAttributes", "PlainText", "WrappedKey"]),
       ),
     },
-    input: Schemas_EncryptDataInput,
-    output: Schemas_EncryptDataResponseContent,
+    input: EncryptDataInput,
+    output: EncryptDataResponseContent,
     errors: [
       paymentCryptographyDataErrorAccessDeniedException,
       paymentCryptographyDataErrorInternalServerException,
@@ -267,16 +263,16 @@ const generateAs2805KekValidationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GenerateAs2805KekValidationInput.mapFields(
-        FxStruct_pick([
+      payload: GenerateAs2805KekValidationInput.mapFields(
+        pick([
           "KeyIdentifier",
           "KekValidationType",
           "RandomKeySendVariantMask",
         ]),
       ),
     },
-    input: Schemas_GenerateAs2805KekValidationInput,
-    output: Schemas_GenerateAs2805KekValidationResponseContent,
+    input: GenerateAs2805KekValidationInput,
+    output: GenerateAs2805KekValidationResponseContent,
     errors: [
       paymentCryptographyDataErrorAccessDeniedException,
       paymentCryptographyDataErrorInternalServerException,
@@ -295,8 +291,8 @@ const generateAuthRequestCryptogramOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GenerateAuthRequestCryptogramInput.mapFields(
-        FxStruct_pick([
+      payload: GenerateAuthRequestCryptogramInput.mapFields(
+        pick([
           "SessionKeyDerivationAttributes",
           "KeyIdentifier",
           "TransactionData",
@@ -304,8 +300,8 @@ const generateAuthRequestCryptogramOperation = () =>
         ]),
       ),
     },
-    input: Schemas_GenerateAuthRequestCryptogramInput,
-    output: Schemas_GenerateAuthRequestCryptogramResponseContent,
+    input: GenerateAuthRequestCryptogramInput,
+    output: GenerateAuthRequestCryptogramResponseContent,
     errors: [
       paymentCryptographyDataErrorAccessDeniedException,
       paymentCryptographyDataErrorInternalServerException,
@@ -324,8 +320,8 @@ const generateCardValidationDataOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GenerateCardValidationDataInput.mapFields(
-        FxStruct_pick([
+      payload: GenerateCardValidationDataInput.mapFields(
+        pick([
           "GenerationAttributes",
           "KeyIdentifier",
           "PrimaryAccountNumber",
@@ -333,8 +329,8 @@ const generateCardValidationDataOperation = () =>
         ]),
       ),
     },
-    input: Schemas_GenerateCardValidationDataInput,
-    output: Schemas_GenerateCardValidationDataResponseContent,
+    input: GenerateCardValidationDataInput,
+    output: GenerateCardValidationDataResponseContent,
     errors: [
       paymentCryptographyDataErrorAccessDeniedException,
       paymentCryptographyDataErrorInternalServerException,
@@ -353,8 +349,8 @@ const generateMacOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GenerateMacInput.mapFields(
-        FxStruct_pick([
+      payload: GenerateMacInput.mapFields(
+        pick([
           "GenerationAttributes",
           "KeyIdentifier",
           "MessageData",
@@ -362,8 +358,8 @@ const generateMacOperation = () =>
         ]),
       ),
     },
-    input: Schemas_GenerateMacInput,
-    output: Schemas_GenerateMacResponseContent,
+    input: GenerateMacInput,
+    output: GenerateMacResponseContent,
     errors: [
       paymentCryptographyDataErrorAccessDeniedException,
       paymentCryptographyDataErrorInternalServerException,
@@ -382,8 +378,8 @@ const generateMacEmvPinChangeOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GenerateMacEmvPinChangeInput.mapFields(
-        FxStruct_pick([
+      payload: GenerateMacEmvPinChangeInput.mapFields(
+        pick([
           "NewPinPekIdentifier",
           "NewEncryptedPinBlock",
           "MessageData",
@@ -394,8 +390,8 @@ const generateMacEmvPinChangeOperation = () =>
         ]),
       ),
     },
-    input: Schemas_GenerateMacEmvPinChangeInput,
-    output: Schemas_GenerateMacEmvPinChangeResponseContent,
+    input: GenerateMacEmvPinChangeInput,
+    output: GenerateMacEmvPinChangeResponseContent,
     errors: [
       paymentCryptographyDataErrorAccessDeniedException,
       paymentCryptographyDataErrorInternalServerException,
@@ -414,8 +410,8 @@ const generatePinDataOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GeneratePinDataInput.mapFields(
-        FxStruct_pick([
+      payload: GeneratePinDataInput.mapFields(
+        pick([
           "GenerationAttributes",
           "GenerationKeyIdentifier",
           "EncryptionKeyIdentifier",
@@ -426,8 +422,8 @@ const generatePinDataOperation = () =>
         ]),
       ),
     },
-    input: Schemas_GeneratePinDataInput,
-    output: Schemas_GeneratePinDataResponseContent,
+    input: GeneratePinDataInput,
+    output: GeneratePinDataResponseContent,
     errors: [
       paymentCryptographyDataErrorAccessDeniedException,
       paymentCryptographyDataErrorInternalServerException,
@@ -446,11 +442,9 @@ const reEncryptDataOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ReEncryptDataInput.mapFields(
-        FxStruct_pick(["IncomingKeyIdentifier"]),
-      ),
-      payload: Schemas_ReEncryptDataInput.mapFields(
-        FxStruct_pick([
+      params: ReEncryptDataInput.mapFields(pick(["IncomingKeyIdentifier"])),
+      payload: ReEncryptDataInput.mapFields(
+        pick([
           "OutgoingKeyIdentifier",
           "CipherText",
           "OutgoingWrappedKey",
@@ -460,8 +454,8 @@ const reEncryptDataOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ReEncryptDataInput,
-    output: Schemas_ReEncryptDataResponseContent,
+    input: ReEncryptDataInput,
+    output: ReEncryptDataResponseContent,
     errors: [
       paymentCryptographyDataErrorAccessDeniedException,
       paymentCryptographyDataErrorInternalServerException,
@@ -480,16 +474,16 @@ const translateKeyMaterialOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_TranslateKeyMaterialInput.mapFields(
-        FxStruct_pick([
+      payload: TranslateKeyMaterialInput.mapFields(
+        pick([
           "OutgoingKeyMaterial",
           "KeyCheckValueAlgorithm",
           "IncomingKeyMaterial",
         ]),
       ),
     },
-    input: Schemas_TranslateKeyMaterialInput,
-    output: Schemas_TranslateKeyMaterialResponseContent,
+    input: TranslateKeyMaterialInput,
+    output: TranslateKeyMaterialResponseContent,
     errors: [
       paymentCryptographyDataErrorAccessDeniedException,
       paymentCryptographyDataErrorInternalServerException,
@@ -508,8 +502,8 @@ const translatePinDataOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_TranslatePinDataInput.mapFields(
-        FxStruct_pick([
+      payload: TranslatePinDataInput.mapFields(
+        pick([
           "OutgoingKeyIdentifier",
           "IncomingDukptAttributes",
           "IncomingAs2805Attributes",
@@ -518,13 +512,15 @@ const translatePinDataOperation = () =>
           "OutgoingWrappedKey",
           "OutgoingDukptAttributes",
           "EncryptedPinBlock",
+          "OutgoingZkaAttributes",
           "OutgoingTranslationAttributes",
+          "IncomingZkaAttributes",
           "IncomingWrappedKey",
         ]),
       ),
     },
-    input: Schemas_TranslatePinDataInput,
-    output: Schemas_TranslatePinDataResponseContent,
+    input: TranslatePinDataInput,
+    output: TranslatePinDataResponseContent,
     errors: [
       paymentCryptographyDataErrorAccessDeniedException,
       paymentCryptographyDataErrorInternalServerException,
@@ -543,8 +539,8 @@ const verifyAuthRequestCryptogramOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_VerifyAuthRequestCryptogramInput.mapFields(
-        FxStruct_pick([
+      payload: VerifyAuthRequestCryptogramInput.mapFields(
+        pick([
           "SessionKeyDerivationAttributes",
           "KeyIdentifier",
           "AuthRequestCryptogram",
@@ -554,8 +550,8 @@ const verifyAuthRequestCryptogramOperation = () =>
         ]),
       ),
     },
-    input: Schemas_VerifyAuthRequestCryptogramInput,
-    output: Schemas_VerifyAuthRequestCryptogramResponseContent,
+    input: VerifyAuthRequestCryptogramInput,
+    output: VerifyAuthRequestCryptogramResponseContent,
     errors: [
       paymentCryptographyDataErrorAccessDeniedException,
       paymentCryptographyDataErrorInternalServerException,
@@ -575,8 +571,8 @@ const verifyCardValidationDataOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_VerifyCardValidationDataInput.mapFields(
-        FxStruct_pick([
+      payload: VerifyCardValidationDataInput.mapFields(
+        pick([
           "ValidationData",
           "KeyIdentifier",
           "PrimaryAccountNumber",
@@ -584,8 +580,8 @@ const verifyCardValidationDataOperation = () =>
         ]),
       ),
     },
-    input: Schemas_VerifyCardValidationDataInput,
-    output: Schemas_VerifyCardValidationDataResponseContent,
+    input: VerifyCardValidationDataInput,
+    output: VerifyCardValidationDataResponseContent,
     errors: [
       paymentCryptographyDataErrorAccessDeniedException,
       paymentCryptographyDataErrorInternalServerException,
@@ -605,8 +601,8 @@ const verifyMacOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_VerifyMacInput.mapFields(
-        FxStruct_pick([
+      payload: VerifyMacInput.mapFields(
+        pick([
           "KeyIdentifier",
           "MessageData",
           "MacLength",
@@ -615,8 +611,8 @@ const verifyMacOperation = () =>
         ]),
       ),
     },
-    input: Schemas_VerifyMacInput,
-    output: Schemas_VerifyMacResponseContent,
+    input: VerifyMacInput,
+    output: VerifyMacResponseContent,
     errors: [
       paymentCryptographyDataErrorAccessDeniedException,
       paymentCryptographyDataErrorInternalServerException,
@@ -636,8 +632,8 @@ const verifyPinDataOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_VerifyPinDataInput.mapFields(
-        FxStruct_pick([
+      payload: VerifyPinDataInput.mapFields(
+        pick([
           "VerificationKeyIdentifier",
           "DukptAttributes",
           "EncryptionKeyIdentifier",
@@ -650,8 +646,8 @@ const verifyPinDataOperation = () =>
         ]),
       ),
     },
-    input: Schemas_VerifyPinDataInput,
-    output: Schemas_VerifyPinDataResponseContent,
+    input: VerifyPinDataInput,
+    output: VerifyPinDataResponseContent,
     errors: [
       paymentCryptographyDataErrorAccessDeniedException,
       paymentCryptographyDataErrorInternalServerException,
@@ -662,21 +658,21 @@ const verifyPinDataOperation = () =>
     ],
   }) as const;
 
-/** Decrypts ciphertext data to plaintext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT or EMV) encryption key scheme. For more information, see Decrypt data in the Amazon Web Services Payment Cryptography User Guide. */
+/** Decrypts ciphertext data to plaintext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT, EMV, or DK (ZKA)) encryption key scheme. For more information, see Decrypt data in the Amazon Web Services Payment Cryptography User Guide. */
 export const makeDecryptData = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(paymentCryptographyDataService)(decryptDataOperation()),
   );
 
-/** Encrypts plaintext data to ciphertext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT or EMV) encryption key scheme. For more information, see Encrypt data in the Amazon Web Services Payment Cryptography User Guide. */
+/** Encrypts plaintext data to ciphertext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT, EMV, or DK (ZKA)) encryption key scheme. For more information, see Encrypt data in the Amazon Web Services Payment Cryptography User Guide. */
 export const makeEncryptData = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(paymentCryptographyDataService)(encryptDataOperation()),
   );
 
 /** Generates a KekValidationRequest or a KekValidationResponse for node-to-node initialization between payment processing nodes using Australian Standard 2805 (AS2805). */
 export const makeGenerateAs2805KekValidation = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(paymentCryptographyDataService)(
       generateAs2805KekValidationOperation(),
     ),
@@ -684,7 +680,7 @@ export const makeGenerateAs2805KekValidation = () =>
 
 /** Generates an Authorization Request Cryptogram (ARQC) for an EMV chip payment card authorization. For more information, see Generate auth request cryptogram in the Amazon Web Services Payment Cryptography User Guide. */
 export const makeGenerateAuthRequestCryptogram = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(paymentCryptographyDataService)(
       generateAuthRequestCryptogramOperation(),
     ),
@@ -692,7 +688,7 @@ export const makeGenerateAuthRequestCryptogram = () =>
 
 /** Generates card-related validation data using algorithms such as Card Verification Values (CVV/CVV2), Dynamic Card Verification Values (dCVV/dCVV2), or Card Security Codes (CSC). For more information, see Generate card data in the Amazon Web Services Payment Cryptography User Guide. */
 export const makeGenerateCardValidationData = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(paymentCryptographyDataService)(
       generateCardValidationDataOperation(),
     ),
@@ -700,13 +696,13 @@ export const makeGenerateCardValidationData = () =>
 
 /** Generates a Message Authentication Code (MAC) cryptogram within Amazon Web Services Payment Cryptography. */
 export const makeGenerateMac = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(paymentCryptographyDataService)(generateMacOperation()),
   );
 
 /** Generates an issuer script mac for EMV payment cards that use offline PINs as the cardholder verification method (CVM). */
 export const makeGenerateMacEmvPinChange = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(paymentCryptographyDataService)(
       generateMacEmvPinChangeOperation(),
     ),
@@ -714,7 +710,7 @@ export const makeGenerateMacEmvPinChange = () =>
 
 /** Generates pin-related data such as PIN, PIN Verification Value (PVV), PIN Block, and PIN Offset during new card issuance or reissuance. For more information, see Generate PIN data in the Amazon Web Services Payment Cryptography User Guide. */
 export const makeGeneratePinData = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(paymentCryptographyDataService)(
       generatePinDataOperation(),
     ),
@@ -722,13 +718,13 @@ export const makeGeneratePinData = () =>
 
 /** Re-encrypts ciphertext using DUKPT, symmetric, or asymmetric data encryption keys. */
 export const makeReEncryptData = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(paymentCryptographyDataService)(reEncryptDataOperation()),
   );
 
 /** Translates an cryptographic key between different wrapping keys without importing the key into Amazon Web Services Payment Cryptography. */
 export const makeTranslateKeyMaterial = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(paymentCryptographyDataService)(
       translateKeyMaterialOperation(),
     ),
@@ -736,7 +732,7 @@ export const makeTranslateKeyMaterial = () =>
 
 /** Translates encrypted PIN block from and to ISO 9564 formats 0,1,3,4. For more information, see Translate PIN data in the Amazon Web Services Payment Cryptography User Guide. */
 export const makeTranslatePinData = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(paymentCryptographyDataService)(
       translatePinDataOperation(),
     ),
@@ -744,7 +740,7 @@ export const makeTranslatePinData = () =>
 
 /** Verifies Authorization Request Cryptogram (ARQC) for a EMV chip payment card authorization. For more information, see Verify auth request cryptogram in the Amazon Web Services Payment Cryptography User Guide. */
 export const makeVerifyAuthRequestCryptogram = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(paymentCryptographyDataService)(
       verifyAuthRequestCryptogramOperation(),
     ),
@@ -752,7 +748,7 @@ export const makeVerifyAuthRequestCryptogram = () =>
 
 /** Verifies card-related validation data using algorithms such as Card Verification Values (CVV/CVV2), Dynamic Card Verification Values (dCVV/dCVV2) and Card Security Codes (CSC). For more information, see Verify card data in the Amazon Web Services Payment Cryptography User Guide. */
 export const makeVerifyCardValidationData = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(paymentCryptographyDataService)(
       verifyCardValidationDataOperation(),
     ),
@@ -760,25 +756,25 @@ export const makeVerifyCardValidationData = () =>
 
 /** Verifies a Message Authentication Code (MAC). */
 export const makeVerifyMac = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(paymentCryptographyDataService)(verifyMacOperation()),
   );
 
-/** Verifies pin-related data such as PIN and PIN Offset using algorithms including VISA PVV and IBM3624. For more information, see Verify PIN data in the Amazon Web Services Payment Cryptography User Guide. */
+/** Verifies pin-related data such as PIN and PIN Offset using algorithms including VISA PVV, IBM3624, and stored PIN block comparison. For more information, see Verify PIN data in the Amazon Web Services Payment Cryptography User Guide. */
 export const makeVerifyPinData = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(paymentCryptographyDataService)(verifyPinDataOperation()),
   );
 
 /** The makePaymentCryptographyDataClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makePaymentCryptographyDataClient = /* @__PURE__ */ FxEffect_map(
+export const makePaymentCryptographyDataClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(paymentCryptographyDataService);
     return {
-      /** Decrypts ciphertext data to plaintext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT or EMV) encryption key scheme. For more information, see Decrypt data in the Amazon Web Services Payment Cryptography User Guide. */
+      /** Decrypts ciphertext data to plaintext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT, EMV, or DK (ZKA)) encryption key scheme. For more information, see Decrypt data in the Amazon Web Services Payment Cryptography User Guide. */
       decryptData: bindOperation(decryptDataOperation()),
-      /** Encrypts plaintext data to ciphertext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT or EMV) encryption key scheme. For more information, see Encrypt data in the Amazon Web Services Payment Cryptography User Guide. */
+      /** Encrypts plaintext data to ciphertext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT, EMV, or DK (ZKA)) encryption key scheme. For more information, see Encrypt data in the Amazon Web Services Payment Cryptography User Guide. */
       encryptData: bindOperation(encryptDataOperation()),
       /** Generates a KekValidationRequest or a KekValidationResponse for node-to-node initialization between payment processing nodes using Australian Standard 2805 (AS2805). */
       generateAs2805KekValidation: bindOperation(
@@ -816,7 +812,7 @@ export const makePaymentCryptographyDataClient = /* @__PURE__ */ FxEffect_map(
       ),
       /** Verifies a Message Authentication Code (MAC). */
       verifyMac: bindOperation(verifyMacOperation()),
-      /** Verifies pin-related data such as PIN and PIN Offset using algorithms including VISA PVV and IBM3624. For more information, see Verify PIN data in the Amazon Web Services Payment Cryptography User Guide. */
+      /** Verifies pin-related data such as PIN and PIN Offset using algorithms including VISA PVV, IBM3624, and stored PIN block comparison. For more information, see Verify PIN data in the Amazon Web Services Payment Cryptography User Guide. */
       verifyPinData: bindOperation(verifyPinDataOperation()),
     };
   },

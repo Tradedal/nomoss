@@ -466,6 +466,7 @@ it.live(
       assert.deepStrictEqual(plan.plan, {
         createOrUpdate: [],
         delete: [],
+        deleteAfterUpdate: [],
         destroy: [],
       });
 
@@ -477,9 +478,9 @@ it.live(
 
       const other = yield* declare(`${stackName}-other`);
       const conflict = yield* stacks.apply(other).pipe(Effect.flip);
-      assert.include(
+      assert.strictEqual(
         conflict.message,
-        "already carries another Nomoss ownership claim",
+        `Hosted zone ${Id} already belongs to another stack resource.`,
       );
     }).pipe(Effect.scoped, Effect.provide(integrationLayer)),
   360_000,

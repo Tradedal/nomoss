@@ -187,6 +187,12 @@ export const Stripeproduct_marketing_feature = /* @__PURE__ */ initializeSchema(
   () =>
     Schema.StructWithRest(
       Schema.Struct({
+        loss_message: Schema.optionalKey(
+          Schema.String.annotate({
+            description:
+              "Optional text that describes what a customer loses by canceling, shown for this marketing feature in the Customer Portal cancellation flow. Up to 80 characters long. If you omit it when you update `marketing_features`, Stripe keeps the message stored for the feature with the same name. Duplicate names are matched in order. Set it to an empty string to remove the override. When no override is stored, eligible cancellation flows use the marketing feature name. A renamed feature is treated as a new feature, so send the message again to keep it.",
+          }).check(Schema.isMaxCodePoints(5000)),
+        ),
         name: Schema.optionalKey(
           Schema.String.annotate({
             description:
@@ -509,6 +515,32 @@ export const Stripetax_product_registrations_resource_country_options_ca_provinc
   );
 export type Stripetax_product_registrations_resource_country_options_ca_province_standard =
   typeof Stripetax_product_registrations_resource_country_options_ca_province_standard.Type;
+export const Stripetax_product_registrations_resource_country_options_igic =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema.StructWithRest(
+      Schema.Struct({
+        place_of_supply_scheme: Schema.Union([
+          Schema.Literal("inbound_goods"),
+          Schema.Literal("standard"),
+        ]).annotate({
+          description: "Place of supply scheme used in an IGIC registration.",
+        }),
+      }),
+      [
+        Schema.Record(
+          Schema.String,
+          Schema.Json.annotate({ expected: "JSON value" }),
+        ),
+      ],
+    ).annotate({
+      identifier:
+        "Stripetax_product_registrations_resource_country_options_igic",
+      title: "TaxProductRegistrationsResourceCountryOptionsIgic",
+      description: "",
+    }),
+  );
+export type Stripetax_product_registrations_resource_country_options_igic =
+  typeof Stripetax_product_registrations_resource_country_options_igic.Type;
 export const Stripetax_product_registrations_resource_country_options_us_admissions_tax =
   /* @__PURE__ */ initializeSchema(() =>
     Schema.StructWithRest(
@@ -868,7 +900,7 @@ export const Stripeproduct_feature: Schema.Codec<Stripeproduct_feature> =
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("product_feature").annotate({
             description:
@@ -914,7 +946,7 @@ export const Stripetax_location: Schema.Codec<Stripetax_location> =
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("tax.location").annotate({
             description:
@@ -1105,7 +1137,7 @@ export const Stripetax_rate: Schema.Codec<Stripetax_rate> =
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.optionalKey(
             Schema.Union([
@@ -1134,7 +1166,7 @@ export const Stripetax_rate: Schema.Codec<Stripetax_rate> =
                 Schema.Literal("percentage"),
               ]).annotate({
                 description:
-                  "Indicates the type of tax rate applied to the taxable amount. This value can be `null` when no tax applies to the location. This field is only present for TaxRates created by Stripe Tax.",
+                  "Indicates the type of tax rate applied to the taxable amount. For tax rates created by Stripe Tax, this value can be `null` when no tax applies to the location. For all other tax rates, the value is always `percentage`.",
               }),
               Schema.Null,
             ]),
@@ -1402,38 +1434,6 @@ export type Stripetax_product_registrations_resource_country_options_europe = {
   readonly standard?: Stripetax_product_registrations_resource_country_options_eu_standard;
   readonly type: "ioss" | "oss_non_union" | "oss_union" | "standard";
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
-export const Stripetax_product_registrations_resource_country_options_spain: Schema.Codec<Stripetax_product_registrations_resource_country_options_spain> =
-  /* @__PURE__ */ Schema.suspend(
-    (): Schema.Codec<Stripetax_product_registrations_resource_country_options_spain> =>
-      Schema.StructWithRest(
-        Schema.Struct({
-          standard: Schema.optionalKey(
-            Stripetax_product_registrations_resource_country_options_eu_standard,
-          ),
-          type: Schema.Union([
-            Schema.Literal("ioss"),
-            Schema.Literal("oss_non_union"),
-            Schema.Literal("oss_union"),
-            Schema.Literal("standard"),
-          ]).annotate({ description: "Type of registration in ES." }),
-        }),
-        [
-          Schema.Record(
-            Schema.String,
-            Schema.Json.annotate({ expected: "JSON value" }),
-          ),
-        ],
-      ).annotate({
-        identifier:
-          "Stripetax_product_registrations_resource_country_options_spain",
-        title: "TaxProductRegistrationsResourceCountryOptionsSpain",
-        description: "",
-      }),
-  );
-export type Stripetax_product_registrations_resource_country_options_spain = {
-  readonly standard?: Stripetax_product_registrations_resource_country_options_eu_standard;
-  readonly type: "ioss" | "oss_non_union" | "oss_union" | "standard";
-} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripetax_product_registrations_resource_country_options_canada: Schema.Codec<Stripetax_product_registrations_resource_country_options_canada> =
   /* @__PURE__ */ Schema.suspend(
     (): Schema.Codec<Stripetax_product_registrations_resource_country_options_canada> =>
@@ -1464,6 +1464,43 @@ export const Stripetax_product_registrations_resource_country_options_canada: Sc
 export type Stripetax_product_registrations_resource_country_options_canada = {
   readonly province_standard?: Stripetax_product_registrations_resource_country_options_ca_province_standard;
   readonly type: "province_standard" | "simplified" | "standard";
+} & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
+export const Stripetax_product_registrations_resource_country_options_spain: Schema.Codec<Stripetax_product_registrations_resource_country_options_spain> =
+  /* @__PURE__ */ Schema.suspend(
+    (): Schema.Codec<Stripetax_product_registrations_resource_country_options_spain> =>
+      Schema.StructWithRest(
+        Schema.Struct({
+          igic: Schema.optionalKey(
+            Stripetax_product_registrations_resource_country_options_igic,
+          ),
+          standard: Schema.optionalKey(
+            Stripetax_product_registrations_resource_country_options_eu_standard,
+          ),
+          type: Schema.Union([
+            Schema.Literal("igic"),
+            Schema.Literal("ioss"),
+            Schema.Literal("oss_non_union"),
+            Schema.Literal("oss_union"),
+            Schema.Literal("standard"),
+          ]).annotate({ description: "Type of registration in ES." }),
+        }),
+        [
+          Schema.Record(
+            Schema.String,
+            Schema.Json.annotate({ expected: "JSON value" }),
+          ),
+        ],
+      ).annotate({
+        identifier:
+          "Stripetax_product_registrations_resource_country_options_spain",
+        title: "TaxProductRegistrationsResourceCountryOptionsSpain",
+        description: "",
+      }),
+  );
+export type Stripetax_product_registrations_resource_country_options_spain = {
+  readonly igic?: Stripetax_product_registrations_resource_country_options_igic;
+  readonly standard?: Stripetax_product_registrations_resource_country_options_eu_standard;
+  readonly type: "igic" | "ioss" | "oss_non_union" | "oss_union" | "standard";
 } & Readonly<Record<typeof Schema.String.Type, typeof Schema.Json.Type>>;
 export const Stripetax_product_registrations_resource_country_options_us_state_sales_tax: Schema.Codec<Stripetax_product_registrations_resource_country_options_us_state_sales_tax> =
   /* @__PURE__ */ Schema.suspend(
@@ -1538,7 +1575,7 @@ export const Stripetax_id: Schema.Codec<Stripetax_id> =
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("tax_id").annotate({
             description:
@@ -1918,7 +1955,7 @@ export const Stripeproduct: Schema.Codec<Stripeproduct> =
           }),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           marketing_features: Schema.Array(
             Stripeproduct_marketing_feature,
@@ -2248,7 +2285,7 @@ export const Stripeplan: Schema.Codec<Stripeplan> =
           }).check(Schema.isInt()),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.optionalKey(
             Schema.Union([
@@ -2336,7 +2373,7 @@ export const Stripeplan: Schema.Codec<Stripeplan> =
             Schema.Literal("metered"),
           ]).annotate({
             description:
-              "Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` aggregates the total usage based on usage records. Defaults to `licensed`.",
+              "Configures how the quantity per period should be determined. Can be either `metered` or `licensed`. `licensed` automatically bills the `quantity` set when adding it to a subscription. `metered` bills the total usage reported for the period, such as meter events sent to the [meter](https://docs.stripe.com/api/billing/meter) attached to the price. Defaults to `licensed`.",
           }),
         }),
         [
@@ -2425,7 +2462,7 @@ export const Stripeprice: Schema.Codec<Stripeprice> =
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           lookup_key: Schema.optionalKey(
             Schema.Union([
@@ -2480,7 +2517,7 @@ export const Stripeprice: Schema.Codec<Stripeprice> =
                 Schema.Literal("unspecified"),
               ]).annotate({
                 description:
-                  "Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.",
+                  "Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.",
               }),
               Schema.Null,
             ]),
@@ -3102,7 +3139,7 @@ export const Stripetax_registration: Schema.Codec<Stripetax_registration> =
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           object: Schema.Literal("tax.registration").annotate({
             description:
@@ -3190,7 +3227,7 @@ export const Stripeproduct_catalog_trial_offer: Schema.Codec<Stripeproduct_catal
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           nickname: Schema.optionalKey(
             Schema.Union([

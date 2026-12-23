@@ -4,64 +4,69 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { Function as Fn } from "effect";
 import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPropertyNames,
+  Json,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
-  type Codec as Schema_Codec,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMaxProperties as Schema_isMaxProperties,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isMinProperties as Schema_isMinProperties,
-  isPropertyNames as Schema_isPropertyNames,
-  Json as Schema_Json,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  suspend as Schema_suspend,
-  Union as Schema_Union,
+  Struct,
+  suspend,
+  Union,
 } from "effect/Schema";
 import {
   schemaPattern_2,
   schemaPattern_4,
+  schemaPattern_5,
   schemaPattern_6,
   schemaPattern_8,
-  schemaPattern_14,
-  schemaPattern_16,
-  schemaPattern_21,
-  schemaPattern_25,
-  schemaPattern_26,
-  schemaPattern_27,
-  schemaPattern_28,
+  schemaPattern_10,
+  schemaPattern_17,
+  schemaPattern_19,
+  schemaPattern_24,
   schemaPattern_29,
   schemaPattern_30,
   schemaPattern_31,
+  schemaPattern_32,
   schemaPattern_33,
   schemaPattern_34,
-  schemaPattern_41,
-  schemaPattern_47,
-  schemaPattern_48,
+  schemaPattern_35,
+  schemaPattern_37,
+  schemaPattern_38,
+  schemaPattern_44,
+  schemaPattern_46,
+  schemaPattern_52,
   schemaPattern_53,
   schemaPattern_54,
-  schemaPattern_55,
-  schemaPattern_56,
-  schemaPattern_59,
   schemaPattern_60,
   schemaPattern_61,
+  schemaPattern_62,
   schemaPattern_63,
-  schemaPattern_64,
-  schemaPattern_65,
   schemaPattern_66,
   schemaPattern_67,
   schemaPattern_68,
   schemaPattern_69,
-  schemaPattern_70,
   schemaPattern_71,
+  schemaPattern_72,
+  schemaPattern_73,
+  schemaPattern_74,
+  schemaPattern_75,
+  schemaPattern_76,
+  schemaPattern_77,
+  schemaPattern_78,
+  schemaPattern_79,
 } from "./schemaPatterns.js";
 import {
   AggFunction,
@@ -265,12 +270,12 @@ const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
 
 export const SucceededTopicReviewedAnswer = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      AnswerId: Schema_optionalKey(
+    Struct({
+      AnswerId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(256),
+            isMinCodePoints(0),
+            isMaxCodePoints(256),
             schemaPattern_2,
           ),
         ),
@@ -281,8 +286,17 @@ export const SucceededTopicReviewedAnswer = /* @__PURE__ */ initializeSchema(
 export type SucceededTopicReviewedAnswer =
   typeof SucceededTopicReviewedAnswer.Type;
 
+export const ValidationExceptionField = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: Schema_String,
+    Message: Schema_String,
+  }).annotate({ identifier: "ValidationExceptionField" }),
+);
+
+export type ValidationExceptionField = typeof ValidationExceptionField.Type;
+
 export const UserLimitsEntry = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     userName: Schema_String,
     namespace: Schema_String,
   }).annotate({ identifier: "UserLimitsEntry" }),
@@ -296,44 +310,63 @@ export const ResourceType = /* @__PURE__ */ initializeSchema(() =>
 
 export type ResourceType = typeof ResourceType.Type;
 
+export const PutAssignmentEntry = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    PrincipalArn: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(2048),
+      schemaPattern_6,
+    ),
+    ExistingPolicyArn: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_5,
+        ),
+      ),
+    ),
+    Revision: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
+      ),
+    ),
+  }).annotate({ identifier: "PutAssignmentEntry" }),
+);
+
+export type PutAssignmentEntry = typeof PutAssignmentEntry.Type;
+
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Key: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
-    ),
-    Value: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
+  Struct({
+    Key: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    Value: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
   }).annotate({ identifier: "Tag" }),
 );
 
 export type Tag = typeof Tag.Type;
 
 export const SignupResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    IAMUser: Schema_optionalKey(
+  Struct({
+    IAMUser: optionalKey(
       optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    userLoginName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    accountName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    directoryType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    userLoginName: optionalKey(optionalRestJsonMember(Schema_String)),
+    accountName: optionalKey(optionalRestJsonMember(Schema_String)),
+    directoryType: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "SignupResponse" }),
 );
 
 export type SignupResponse = typeof SignupResponse.Type;
 
 export const ResourcePermission = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Principal: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
-    Actions: Schema_Array(Schema_String).check(
-      Schema_isMinLength(1),
-      Schema_isMaxLength(20),
-    ),
+  Struct({
+    Principal: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+    Actions: Schema_Array(Schema_String).check(isMinLength(1), isMaxLength(20)),
   }).annotate({ identifier: "ResourcePermission" }),
 );
 
@@ -346,7 +379,7 @@ export const ResourceStatus = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceStatus = typeof ResourceStatus.Type;
 
 export const VpcConnectionProperties = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     VpcConnectionArn: Schema_String,
   }).annotate({ identifier: "VpcConnectionProperties" }),
 );
@@ -354,8 +387,8 @@ export const VpcConnectionProperties = /* @__PURE__ */ initializeSchema(() =>
 export type VpcConnectionProperties = typeof VpcConnectionProperties.Type;
 
 export const SslProperties = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DisableSsl: Schema_optionalKey(
+  Struct({
+    DisableSsl: optionalKey(
       optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
   }).annotate({ identifier: "SslProperties" }),
@@ -364,14 +397,11 @@ export const SslProperties = /* @__PURE__ */ initializeSchema(() =>
 export type SslProperties = typeof SslProperties.Type;
 
 export const Permission = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Actions: Schema_Array(
-      Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(64)),
+      Schema_String.check(isMinLength(1), isMaxCodePoints(64)),
     ),
-    Principal: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
+    Principal: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
   }).annotate({ identifier: "Permission" }),
 );
 
@@ -388,6 +418,12 @@ export const MemberType = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type MemberType = typeof MemberType.Type;
+
+export const ScheduleState = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "ScheduleState" }),
+);
+
+export type ScheduleState = typeof ScheduleState.Type;
 
 export const NamespaceStatus = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "NamespaceStatus" }),
@@ -409,22 +445,22 @@ export const Role = /* @__PURE__ */ initializeSchema(() =>
 export type Role = typeof Role.Type;
 
 export const TemplateAlias = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AliasName: Schema_optionalKey(
+  Struct({
+    AliasName: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-          schemaPattern_29,
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_33,
         ),
       ),
     ),
-    Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    TemplateVersionNumber: Schema_optionalKey(
+    Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    TemplateVersionNumber: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
@@ -436,22 +472,22 @@ export const TemplateAlias = /* @__PURE__ */ initializeSchema(() =>
 export type TemplateAlias = typeof TemplateAlias.Type;
 
 export const ThemeAlias = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    AliasName: Schema_optionalKey(
+  Struct({
+    Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    AliasName: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-          schemaPattern_29,
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_33,
         ),
       ),
     ),
-    ThemeVersionNumber: Schema_optionalKey(
+    ThemeVersionNumber: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
@@ -490,9 +526,9 @@ export const SnapshotJobStatus = /* @__PURE__ */ initializeSchema(() =>
 export type SnapshotJobStatus = typeof SnapshotJobStatus.Type;
 
 export const SnapshotJobErrorInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ErrorMessage: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ErrorType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    ErrorMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    ErrorType: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "SnapshotJobErrorInfo" }),
 );
 
@@ -501,13 +537,13 @@ export type SnapshotJobErrorInfo = typeof SnapshotJobErrorInfo.Type;
 export const VpcIdRestrictionRuleMap = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_String.check(Schema_isMinCodePoints(0), Schema_isMaxCodePoints(150)),
+    Schema_String.check(isMinCodePoints(0), isMaxCodePoints(150)),
   ).check(
-    Schema_isPropertyNames(
+    isPropertyNames(
       Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(255),
-        schemaPattern_47,
+        isMinLength(1),
+        isMaxCodePoints(255),
+        schemaPattern_52,
       ),
     ).annotate({
       identifier: "VpcIdRestrictionRuleMap",
@@ -522,16 +558,13 @@ export const VpcEndpointIdRestrictionRuleMap = /* @__PURE__ */ initializeSchema(
   () =>
     Schema_Record(
       Schema_String,
-      Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(150),
-      ),
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(150)),
     ).check(
-      Schema_isPropertyNames(
+      isPropertyNames(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(255),
-          schemaPattern_48,
+          isMinLength(1),
+          isMaxCodePoints(255),
+          schemaPattern_53,
         ),
       ).annotate({
         identifier: "VpcEndpointIdRestrictionRuleMap",
@@ -545,9 +578,9 @@ export type VpcEndpointIdRestrictionRuleMap =
 
 export const RegisteredCustomerManagedKey = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      KeyArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      DefaultKey: Schema_optionalKey(
+    Struct({
+      KeyArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      DefaultKey: optionalKey(
         optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
       ),
     }).annotate({ identifier: "RegisteredCustomerManagedKey" }),
@@ -568,11 +601,17 @@ export const QSearchStatus = /* @__PURE__ */ initializeSchema(() =>
 
 export type QSearchStatus = typeof QSearchStatus.Type;
 
+export const ServiceRoleType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "ServiceRoleType" }),
+);
+
+export type ServiceRoleType = typeof ServiceRoleType.Type;
+
 export const SpaceContributor = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    userName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    userName: optionalKey(optionalRestJsonMember(Schema_String)),
     rawFileSizeBytes: Schema_Number.check(Schema_isFinite()),
-    percentage: Schema_optionalKey(
+    percentage: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -583,14 +622,11 @@ export const SpaceContributor = /* @__PURE__ */ initializeSchema(() =>
 export type SpaceContributor = typeof SpaceContributor.Type;
 
 export const SessionTag = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Key: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
-    ),
+  Struct({
+    Key: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
     Value: Schema_String.annotate({ format: "password" }).check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
+      isMinLength(1),
+      isMaxCodePoints(256),
     ),
   }).annotate({ identifier: "SessionTag" }),
 );
@@ -598,15 +634,15 @@ export const SessionTag = /* @__PURE__ */ initializeSchema(() =>
 export type SessionTag = typeof SessionTag.Type;
 
 export const UserIdentifier = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         UserName: Schema_String.annotate({ format: "password" }),
       }).annotate({ title: "UserName" }),
-      Schema_Struct({
+      Struct({
         Email: Schema_String.annotate({ format: "password" }),
       }).annotate({ title: "Email" }),
-      Schema_Struct({
+      Struct({
         UserArn: Schema_String,
       }).annotate({ title: "UserArn" }),
     ],
@@ -618,76 +654,88 @@ export const UserIdentifier = /* @__PURE__ */ initializeSchema(() =>
 
 export type UserIdentifier = typeof UserIdentifier.Type;
 
+export const PolicyType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "PolicyType" }),
+);
+
+export type PolicyType = typeof PolicyType.Type;
+
 export const MemberIdArnPair = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    MemberId: Schema_optionalKey(
+  Struct({
+    MemberId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
+          isMinLength(1),
+          isMaxCodePoints(2048),
           schemaPattern_8,
         ),
       ),
     ),
-    MemberArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    MemberArn: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "MemberIdArnPair" }),
 );
 
 export type MemberIdArnPair = typeof MemberIdArnPair.Type;
 
+export const PrincipalType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "PrincipalType" }),
+);
+
+export type PrincipalType = typeof PrincipalType.Type;
+
 export const SpaceSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     spaceId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
+      isMinLength(1),
+      isMaxCodePoints(256),
       schemaPattern_4,
     ),
-    spaceArn: Schema_optionalKey(
+    spaceArn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(512),
-          schemaPattern_14,
+          isMinCodePoints(0),
+          isMaxCodePoints(512),
+          schemaPattern_17,
         ),
       ),
     ),
-    name: Schema_optionalKey(
+    name: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1000),
-          schemaPattern_28,
+          isMinLength(1),
+          isMaxCodePoints(1000),
+          schemaPattern_32,
         ),
       ),
     ),
-    description: Schema_optionalKey(
+    description: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(1000),
-          schemaPattern_28,
+          isMinCodePoints(0),
+          isMaxCodePoints(1000),
+          schemaPattern_32,
         ),
       ),
     ),
-    updatedAt: Schema_optionalKey(
+    updatedAt: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    consumedSourceSize: Schema_optionalKey(
+    consumedSourceSize: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    consumedSourceDocCount: Schema_optionalKey(
+    consumedSourceDocCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    createdAt: Schema_optionalKey(
+    createdAt: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    createdBy: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    createdByArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    resourcesCount: Schema_optionalKey(
+    createdBy: optionalKey(optionalRestJsonMember(Schema_String)),
+    createdByArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    resourcesCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "SpaceSummary" }),
@@ -696,41 +744,38 @@ export const SpaceSummary = /* @__PURE__ */ initializeSchema(() =>
 export type SpaceSummary = typeof SpaceSummary.Type;
 
 export const TemplateSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    TemplateId: Schema_optionalKey(
+  Struct({
+    Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    TemplateId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
       ),
     ),
-    Name: Schema_optionalKey(
+    Name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
       ),
     ),
-    LatestVersionNumber: Schema_optionalKey(
+    LatestVersionNumber: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
     ),
-    CreatedTime: Schema_optionalKey(
+    CreatedTime: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    LastUpdatedTime: Schema_optionalKey(
+    LastUpdatedTime: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -747,41 +792,38 @@ export const ThemeType = /* @__PURE__ */ initializeSchema(() =>
 export type ThemeType = typeof ThemeType.Type;
 
 export const ThemeSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Name: Schema_optionalKey(
+  Struct({
+    Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    Name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
       ),
     ),
-    ThemeId: Schema_optionalKey(
+    ThemeId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
       ),
     ),
-    LatestVersionNumber: Schema_optionalKey(
+    LatestVersionNumber: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
       ),
     ),
-    CreatedTime: Schema_optionalKey(
+    CreatedTime: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    LastUpdatedTime: Schema_optionalKey(
+    LastUpdatedTime: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
@@ -792,20 +834,20 @@ export const ThemeSummary = /* @__PURE__ */ initializeSchema(() =>
 export type ThemeSummary = typeof ThemeSummary.Type;
 
 export const TopicV2Summary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    TopicId: Schema_optionalKey(
+  Struct({
+    Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    TopicId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
+          isMinCodePoints(0),
+          isMaxCodePoints(256),
           schemaPattern_2,
         ),
       ),
     ),
-    Name: Schema_optionalKey(
+    Name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(128)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
       ),
     ),
   }).annotate({ identifier: "TopicV2Summary" }),
@@ -826,24 +868,24 @@ export const UserIndexCapacitySortOrder = /* @__PURE__ */ initializeSchema(() =>
 export type UserIndexCapacitySortOrder = typeof UserIndexCapacitySortOrder.Type;
 
 export const UserIndexCapacity = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    userArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    userName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    email: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    role: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    totalCapacityBytes: Schema_optionalKey(
+  Struct({
+    userArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    userName: optionalKey(optionalRestJsonMember(Schema_String)),
+    email: optionalKey(optionalRestJsonMember(Schema_String)),
+    role: optionalKey(optionalRestJsonMember(Schema_String)),
+    totalCapacityBytes: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    totalKBCapacityBytes: Schema_optionalKey(
+    totalKBCapacityBytes: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    totalSpaceCapacityBytes: Schema_optionalKey(
+    totalSpaceCapacityBytes: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    kbCount: Schema_optionalKey(
+    kbCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    spaceCount: Schema_optionalKey(
+    spaceCount: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "UserIndexCapacity" }),
@@ -857,9 +899,41 @@ export const UserRole = /* @__PURE__ */ initializeSchema(() =>
 
 export type UserRole = typeof UserRole.Type;
 
+export const RegionalSecretManagerArnMap = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_Record(
+      Schema_String,
+      Schema_String.check(
+        isMinCodePoints(20),
+        isMaxCodePoints(2048),
+        schemaPattern_54,
+      ),
+    ).check(
+      isMinProperties(1).annotate({
+        expected: "a value with at least 1 entry",
+      }),
+      isMaxProperties(10).annotate({
+        expected: "a value with at most 10 entries",
+      }),
+      isPropertyNames(
+        Schema_String.check(
+          isMinCodePoints(5),
+          isMaxCodePoints(30),
+          schemaPattern_44,
+        ),
+      ).annotate({
+        identifier: "RegionalSecretManagerArnMap",
+        expected: "an object with property names matching the schema",
+      }),
+    ),
+);
+
+export type RegionalSecretManagerArnMap =
+  typeof RegionalSecretManagerArnMap.Type;
+
 export const SuccessfulKeyRegistrationEntry = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       KeyArn: Schema_String,
       StatusCode: Schema_Number.annotate({ default: 0 }).check(
         Schema_isFinite(),
@@ -900,9 +974,15 @@ export const ReviewedAnswerErrorCode = /* @__PURE__ */ initializeSchema(() =>
 
 export type ReviewedAnswerErrorCode = typeof ReviewedAnswerErrorCode.Type;
 
+export const QuickAuthenticationType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "QuickAuthenticationType" }),
+);
+
+export type QuickAuthenticationType = typeof QuickAuthenticationType.Type;
+
 export const StringParameter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_String.check(schemaPattern_34),
+  Struct({
+    Name: Schema_String.check(schemaPattern_38),
     Values: Schema_Array(Schema_String.annotate({ format: "password" })),
   }).annotate({ identifier: "StringParameter" }),
 );
@@ -910,11 +990,8 @@ export const StringParameter = /* @__PURE__ */ initializeSchema(() =>
 export type StringParameter = typeof StringParameter.Type;
 
 export const TopicIdentifierDeclaration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Identifier: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
-    ),
+  Struct({
+    Identifier: Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
     TopicArn: Schema_String,
   }).annotate({ identifier: "TopicIdentifierDeclaration" }),
 );
@@ -948,25 +1025,19 @@ export const Status = /* @__PURE__ */ initializeSchema(() =>
 export type Status = typeof Status.Type;
 
 export const RowLevelPermissionTagRule = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    TagKey: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
-    ),
+  Struct({
+    TagKey: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
     ColumnName: Schema_String,
-    TagMultiValueDelimiter: Schema_optionalKey(
+    TagMultiValueDelimiter: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(10),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(10)),
       ),
     ),
-    MatchAllValue: Schema_optionalKey(
+    MatchAllValue: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
+          isMinLength(1),
+          isMaxCodePoints(256),
         ),
       ),
     ),
@@ -976,83 +1047,65 @@ export const RowLevelPermissionTagRule = /* @__PURE__ */ initializeSchema(() =>
 export type RowLevelPermissionTagRule = typeof RowLevelPermissionTagRule.Type;
 
 export const UniqueKey = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ColumnNames: Schema_Array(
-      Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(128)),
-    ).check(Schema_isMinLength(1), Schema_isMaxLength(1)),
+      Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    ).check(isMinLength(1), isMaxLength(1)),
   }).annotate({ identifier: "UniqueKey" }),
 );
 
 export type UniqueKey = typeof UniqueKey.Type;
 
 export const MariaDbParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Host: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
+  Struct({
+    Host: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
     Port: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(65535).annotate({
+      isLessThanOrEqualTo(65535).annotate({
         expected: "a value less than or equal to 65535",
       }),
     ),
-    Database: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
-    ),
+    Database: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
   }).annotate({ identifier: "MariaDbParameters" }),
 );
 
 export type MariaDbParameters = typeof MariaDbParameters.Type;
 
 export const MySqlParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Host: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
+  Struct({
+    Host: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
     Port: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(65535).annotate({
+      isLessThanOrEqualTo(65535).annotate({
         expected: "a value less than or equal to 65535",
       }),
     ),
-    Database: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
-    ),
+    Database: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
   }).annotate({ identifier: "MySqlParameters" }),
 );
 
 export type MySqlParameters = typeof MySqlParameters.Type;
 
 export const OracleParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Host: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
+  Struct({
+    Host: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
     Port: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(65535).annotate({
+      isLessThanOrEqualTo(65535).annotate({
         expected: "a value less than or equal to 65535",
       }),
     ),
-    Database: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
-    ),
-    UseServiceName: Schema_optionalKey(
+    Database: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    UseServiceName: optionalKey(
       optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
   }).annotate({ identifier: "OracleParameters" }),
@@ -1061,72 +1114,54 @@ export const OracleParameters = /* @__PURE__ */ initializeSchema(() =>
 export type OracleParameters = typeof OracleParameters.Type;
 
 export const PostgreSqlParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Host: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
+  Struct({
+    Host: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
     Port: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(65535).annotate({
+      isLessThanOrEqualTo(65535).annotate({
         expected: "a value less than or equal to 65535",
       }),
     ),
-    Database: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
-    ),
+    Database: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
   }).annotate({ identifier: "PostgreSqlParameters" }),
 );
 
 export type PostgreSqlParameters = typeof PostgreSqlParameters.Type;
 
 export const PrestoParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Host: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
+  Struct({
+    Host: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
     Port: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(65535).annotate({
+      isLessThanOrEqualTo(65535).annotate({
         expected: "a value less than or equal to 65535",
       }),
     ),
-    Catalog: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(128),
-    ),
+    Catalog: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(128)),
   }).annotate({ identifier: "PrestoParameters" }),
 );
 
 export type PrestoParameters = typeof PrestoParameters.Type;
 
 export const RdsParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    InstanceId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
-    ),
-    Database: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
-    ),
+  Struct({
+    InstanceId: Schema_String.check(isMinLength(1), isMaxCodePoints(64)),
+    Database: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
   }).annotate({ identifier: "RdsParameters" }),
 );
 
 export type RdsParameters = typeof RdsParameters.Type;
 
 export const S3TablesParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    TableBucketArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_55)),
+  Struct({
+    TableBucketArn: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_62)),
     ),
   }).annotate({ identifier: "S3TablesParameters" }),
 );
@@ -1134,25 +1169,16 @@ export const S3TablesParameters = /* @__PURE__ */ initializeSchema(() =>
 export type S3TablesParameters = typeof S3TablesParameters.Type;
 
 export const S3KnowledgeBaseParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    RoleArn: Schema_optionalKey(
+  Struct({
+    RoleArn: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(20),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(20), isMaxCodePoints(2048)),
       ),
     ),
-    BucketUrl: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
-    ),
-    MetadataFilesLocation: Schema_optionalKey(
+    BucketUrl: Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+    MetadataFilesLocation: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
       ),
     ),
   }).annotate({ identifier: "S3KnowledgeBaseParameters" }),
@@ -1161,28 +1187,22 @@ export const S3KnowledgeBaseParameters = /* @__PURE__ */ initializeSchema(() =>
 export type S3KnowledgeBaseParameters = typeof S3KnowledgeBaseParameters.Type;
 
 export const ServiceNowParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SiteBaseUrl: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
-    ),
+  Struct({
+    SiteBaseUrl: Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
   }).annotate({ identifier: "ServiceNowParameters" }),
 );
 
 export type ServiceNowParameters = typeof ServiceNowParameters.Type;
 
 export const SparkParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Host: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
+  Struct({
+    Host: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
     Port: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(65535).annotate({
+      isLessThanOrEqualTo(65535).annotate({
         expected: "a value less than or equal to 65535",
       }),
     ),
@@ -1192,62 +1212,47 @@ export const SparkParameters = /* @__PURE__ */ initializeSchema(() =>
 export type SparkParameters = typeof SparkParameters.Type;
 
 export const SqlServerParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Host: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
+  Struct({
+    Host: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
     Port: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(65535).annotate({
+      isLessThanOrEqualTo(65535).annotate({
         expected: "a value less than or equal to 65535",
       }),
     ),
-    Database: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
-    ),
+    Database: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
   }).annotate({ identifier: "SqlServerParameters" }),
 );
 
 export type SqlServerParameters = typeof SqlServerParameters.Type;
 
 export const TeradataParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Host: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
+  Struct({
+    Host: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
     Port: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(65535).annotate({
+      isLessThanOrEqualTo(65535).annotate({
         expected: "a value less than or equal to 65535",
       }),
     ),
-    Database: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
-    ),
+    Database: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
   }).annotate({ identifier: "TeradataParameters" }),
 );
 
 export type TeradataParameters = typeof TeradataParameters.Type;
 
 export const TwitterParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Query: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
+  Struct({
+    Query: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
     MaxRows: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
     ),
@@ -1257,35 +1262,29 @@ export const TwitterParameters = /* @__PURE__ */ initializeSchema(() =>
 export type TwitterParameters = typeof TwitterParameters.Type;
 
 export const TrinoParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Host: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
+  Struct({
+    Host: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
     Port: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(1).annotate({
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
-      Schema_isLessThanOrEqualTo(65535).annotate({
+      isLessThanOrEqualTo(65535).annotate({
         expected: "a value less than or equal to 65535",
       }),
     ),
-    Catalog: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(128),
-    ),
+    Catalog: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(128)),
   }).annotate({ identifier: "TrinoParameters" }),
 );
 
 export type TrinoParameters = typeof TrinoParameters.Type;
 
 export const QBusinessParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ApplicationArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1284),
-      schemaPattern_56,
+      isMinLength(1),
+      isMaxCodePoints(1284),
+      schemaPattern_63,
     ),
   }).annotate({ identifier: "QBusinessParameters" }),
 );
@@ -1293,14 +1292,11 @@ export const QBusinessParameters = /* @__PURE__ */ initializeSchema(() =>
 export type QBusinessParameters = typeof QBusinessParameters.Type;
 
 export const WebProxyCredentials = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    WebProxyUsername: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
-    ),
+  Struct({
+    WebProxyUsername: Schema_String.check(isMinLength(1), isMaxCodePoints(64)),
     WebProxyPassword: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
+      isMinLength(1),
+      isMaxCodePoints(1024),
     ),
   }).annotate({ identifier: "WebProxyCredentials" }),
 );
@@ -1308,30 +1304,30 @@ export const WebProxyCredentials = /* @__PURE__ */ initializeSchema(() =>
 export type WebProxyCredentials = typeof WebProxyCredentials.Type;
 
 export const OAuthClientCredentials = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ClientId: Schema_optionalKey(
+  Struct({
+    ClientId: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
-          schemaPattern_26,
+          isMinLength(1),
+          isMaxCodePoints(256),
+          schemaPattern_30,
         ),
       ),
     ),
-    ClientSecret: Schema_optionalKey(
+    ClientSecret: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-          schemaPattern_26,
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_30,
         ),
       ),
     ),
-    Username: Schema_optionalKey(
+    Username: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(64),
         ),
       ),
     ),
@@ -1341,22 +1337,15 @@ export const OAuthClientCredentials = /* @__PURE__ */ initializeSchema(() =>
 export type OAuthClientCredentials = typeof OAuthClientCredentials.Type;
 
 export const ServiceAccountCredentials = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     AdminAccountEmail: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
+      isMinLength(1),
+      isMaxCodePoints(256),
     ),
     ServiceAccountPrivateKey: Schema_String.annotate({
       format: "password",
-    }).check(
-      Schema_isMinCodePoints(1600),
-      Schema_isMaxCodePoints(8000),
-      schemaPattern_59,
-    ),
-    ClientEmail: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(256),
-    ),
+    }).check(isMinCodePoints(1600), isMaxCodePoints(8000), schemaPattern_66),
+    ClientEmail: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
   }).annotate({ identifier: "ServiceAccountCredentials" }),
 );
 
@@ -1364,15 +1353,15 @@ export type ServiceAccountCredentials = typeof ServiceAccountCredentials.Type;
 
 export const SharePointClientCredentials = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       KmsKeyArn: Schema_String.annotate({ format: "password" }).check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
-        schemaPattern_60,
+        isMinLength(1),
+        isMaxCodePoints(2048),
+        schemaPattern_67,
       ),
       CertThumbprint: Schema_String.annotate({ format: "password" }).check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
+        isMinLength(1),
+        isMaxCodePoints(128),
       ),
     }).annotate({ identifier: "SharePointClientCredentials" }),
 );
@@ -1381,15 +1370,15 @@ export type SharePointClientCredentials =
   typeof SharePointClientCredentials.Type;
 
 export const OneDriveClientCredentials = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     KmsKeyArn: Schema_String.annotate({ format: "password" }).check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
-      schemaPattern_60,
+      isMinLength(1),
+      isMaxCodePoints(2048),
+      schemaPattern_67,
     ),
     CertThumbprint: Schema_String.annotate({ format: "password" }).check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
+      isMinLength(1),
+      isMaxCodePoints(128),
     ),
   }).annotate({ identifier: "OneDriveClientCredentials" }),
 );
@@ -1397,7 +1386,7 @@ export const OneDriveClientCredentials = /* @__PURE__ */ initializeSchema(() =>
 export type OneDriveClientCredentials = typeof OneDriveClientCredentials.Type;
 
 export const TemplateSourceTemplate = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Arn: Schema_String,
   }).annotate({ identifier: "TemplateSourceTemplate" }),
 );
@@ -1405,54 +1394,54 @@ export const TemplateSourceTemplate = /* @__PURE__ */ initializeSchema(() =>
 export type TemplateSourceTemplate = typeof TemplateSourceTemplate.Type;
 
 export const UIColorPalette = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    PrimaryForeground: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+  Struct({
+    PrimaryForeground: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
     ),
-    PrimaryBackground: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+    PrimaryBackground: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
     ),
-    SecondaryForeground: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+    SecondaryForeground: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
     ),
-    SecondaryBackground: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+    SecondaryBackground: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
     ),
-    Accent: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+    Accent: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
     ),
-    AccentForeground: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+    AccentForeground: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
     ),
-    Danger: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+    Danger: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
     ),
-    DangerForeground: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+    DangerForeground: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
     ),
-    Warning: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+    Warning: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
     ),
-    WarningForeground: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+    WarningForeground: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
     ),
-    Success: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+    Success: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
     ),
-    SuccessForeground: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+    SuccessForeground: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
     ),
-    Dimension: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+    Dimension: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
     ),
-    DimensionForeground: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+    DimensionForeground: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
     ),
-    Measure: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+    Measure: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
     ),
-    MeasureForeground: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+    MeasureForeground: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
     ),
   }).annotate({ identifier: "UIColorPalette" }),
 );
@@ -1466,8 +1455,8 @@ export const TopicUserExperienceVersion = /* @__PURE__ */ initializeSchema(() =>
 export type TopicUserExperienceVersion = typeof TopicUserExperienceVersion.Type;
 
 export const TopicConfigOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    QBusinessInsightsEnabled: Schema_optionalKey(
+  Struct({
+    QBusinessInsightsEnabled: optionalKey(
       optionalRestJsonMember(Schema_Boolean),
     ),
   }).annotate({ identifier: "TopicConfigOptions" }),
@@ -1482,14 +1471,11 @@ export const TopicScheduleType = /* @__PURE__ */ initializeSchema(() =>
 export type TopicScheduleType = typeof TopicScheduleType.Type;
 
 export const TopicV2DataSetReference = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     DataSetArn: Schema_String,
-    DataSetName: Schema_optionalKey(
+    DataSetName: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
   }).annotate({ identifier: "TopicV2DataSetReference" }),
@@ -1499,15 +1485,12 @@ export type TopicV2DataSetReference = typeof TopicV2DataSetReference.Type;
 
 export const SnapshotAnonymousUserRedacted = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      RowLevelPermissionTagKeys: Schema_optionalKey(
+    Struct({
+      RowLevelPermissionTagKeys: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(128),
-            ),
-          ).check(Schema_isMinLength(1), Schema_isMaxLength(50)),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+          ).check(isMinLength(1), isMaxLength(50)),
         ),
       ),
     }).annotate({ identifier: "SnapshotAnonymousUserRedacted" }),
@@ -1517,11 +1500,8 @@ export type SnapshotAnonymousUserRedacted =
   typeof SnapshotAnonymousUserRedacted.Type;
 
 export const StepAliasMapping = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    StepId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
-    ),
+  Struct({
+    StepId: Schema_String.check(isMinLength(1), isMaxCodePoints(64)),
     StepAlias: Schema_String,
   }).annotate({ identifier: "StepAliasMapping" }),
 );
@@ -1529,14 +1509,14 @@ export const StepAliasMapping = /* @__PURE__ */ initializeSchema(() =>
 export type StepAliasMapping = typeof StepAliasMapping.Type;
 
 export const RowInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    RowsIngested: Schema_optionalKey(
+  Struct({
+    RowsIngested: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    RowsDropped: Schema_optionalKey(
+    RowsDropped: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
-    TotalRowsInDataset: Schema_optionalKey(
+    TotalRowsInDataset: optionalKey(
       optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
     ),
   }).annotate({ identifier: "RowInfo" }),
@@ -1545,7 +1525,7 @@ export const RowInfo = /* @__PURE__ */ initializeSchema(() =>
 export type RowInfo = typeof RowInfo.Type;
 
 export const QueueInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     WaitingOnIngestion: Schema_String,
     QueuedIngestion: Schema_String,
   }).annotate({ identifier: "QueueInfo" }),
@@ -1573,12 +1553,12 @@ export type TopicRefreshStatus = typeof TopicRefreshStatus.Type;
 
 export const RegisteredUserQSearchBarEmbeddingConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      InitialTopicId: Schema_optionalKey(
+    Struct({
+      InitialTopicId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
+            isMinLength(1),
+            isMaxCodePoints(2048),
             schemaPattern_8,
           ),
         ),
@@ -1593,12 +1573,12 @@ export type RegisteredUserQSearchBarEmbeddingConfiguration =
 
 export const RegisteredUserGenerativeQnAEmbeddingConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      InitialTopicId: Schema_optionalKey(
+    Struct({
+      InitialTopicId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
+            isMinLength(1),
+            isMaxCodePoints(2048),
             schemaPattern_8,
           ),
         ),
@@ -1615,7 +1595,7 @@ export const RegisteredUserQuickChatEmbeddingConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
     Schema_Record(
       Schema_String,
-      Schema_Json.annotate({ expected: "JSON value" }),
+      Json.annotate({ expected: "JSON value" }),
     ).annotate({ identifier: "RegisteredUserQuickChatEmbeddingConfiguration" }),
   );
 
@@ -1637,9 +1617,9 @@ export type SpaceQuickSightResourceType =
 
 export const SpaceQuickSightResourceDetails = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           resourceArn: Schema_String,
         }).annotate({ title: "resourceArn" }),
       ],
@@ -1653,11 +1633,8 @@ export type SpaceQuickSightResourceDetails =
   typeof SpaceQuickSightResourceDetails.Type;
 
 export const UserNameOrEmailFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    prefix: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(256),
-    ),
+  Struct({
+    prefix: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
   }).annotate({ identifier: "UserNameOrEmailFilter" }),
 );
 
@@ -1714,13 +1691,10 @@ export const TopicFilterAttribute = /* @__PURE__ */ initializeSchema(() =>
 export type TopicFilterAttribute = typeof TopicFilterAttribute.Type;
 
 export const VisualOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    type: Schema_optionalKey(
+  Struct({
+    type: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
   }).annotate({ identifier: "VisualOptions" }),
@@ -1735,21 +1709,15 @@ export const VisualRole = /* @__PURE__ */ initializeSchema(() =>
 export type VisualRole = typeof VisualRole.Type;
 
 export const Slot = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SlotId: Schema_optionalKey(
+  Struct({
+    SlotId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    VisualId: Schema_optionalKey(
+    VisualId: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
   }).annotate({ identifier: "Slot" }),
@@ -1757,12 +1725,49 @@ export const Slot = /* @__PURE__ */ initializeSchema(() =>
 
 export type Slot = typeof Slot.Type;
 
+export const QuickManagedAuthCodeQuickAuthenticationConfigInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      RedirectUris: Schema_Array(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_72,
+        ),
+      ).check(isMinLength(1), isMaxLength(10)),
+    }).annotate({
+      identifier: "QuickManagedAuthCodeQuickAuthenticationConfigInput",
+    }),
+  );
+
+export type QuickManagedAuthCodeQuickAuthenticationConfigInput =
+  typeof QuickManagedAuthCodeQuickAuthenticationConfigInput.Type;
+
+export const QuickManagedPublicAuthCodeQuickAuthenticationConfig =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      RedirectUris: Schema_Array(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_72,
+        ),
+      ).check(isMinLength(1), isMaxLength(10)),
+      ClientId: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+    }).annotate({
+      identifier: "QuickManagedPublicAuthCodeQuickAuthenticationConfig",
+    }),
+  );
+
+export type QuickManagedPublicAuthCodeQuickAuthenticationConfig =
+  typeof QuickManagedPublicAuthCodeQuickAuthenticationConfig.Type;
+
 export const NoneConnectionMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     BaseEndpoint: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(8192),
-      schemaPattern_64,
+      isMinLength(1),
+      isMaxCodePoints(8192),
+      schemaPattern_73,
     ),
   }).annotate({ identifier: "NoneConnectionMetadata" }),
 );
@@ -1770,10 +1775,10 @@ export const NoneConnectionMetadata = /* @__PURE__ */ initializeSchema(() =>
 export type NoneConnectionMetadata = typeof NoneConnectionMetadata.Type;
 
 export const TopicReference = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     TopicPlaceholder: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
+      isMinLength(1),
+      isMaxCodePoints(2048),
     ),
     TopicArn: Schema_String,
   }).annotate({ identifier: "TopicReference" }),
@@ -1807,15 +1812,12 @@ export type QueryExecutionMode = typeof QueryExecutionMode.Type;
 
 export const StringDatasetParameterDefaultValues =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      StaticValues: Schema_optionalKey(
+    Struct({
+      StaticValues: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(512),
-            ),
-          ).check(Schema_isMinLength(1), Schema_isMaxLength(32)),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(512)),
+          ).check(isMinLength(1), isMaxLength(32)),
         ),
       ),
     }).annotate({ identifier: "StringDatasetParameterDefaultValues" }),
@@ -1831,27 +1833,21 @@ export const TimeGranularity = /* @__PURE__ */ initializeSchema(() =>
 export type TimeGranularity = typeof TimeGranularity.Type;
 
 export const RedshiftIAMParameters = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    RoleArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
-    ),
-    DatabaseUser: Schema_optionalKey(
+  Struct({
+    RoleArn: Schema_String.check(isMinCodePoints(20), isMaxCodePoints(2048)),
+    DatabaseUser: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(64)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(64)),
       ),
     ),
-    DatabaseGroups: Schema_optionalKey(
+    DatabaseGroups: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
-          ),
-        ).check(Schema_isMinLength(1), Schema_isMaxLength(50)),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(64)),
+        ).check(isMinLength(1), isMaxLength(50)),
       ),
     ),
-    AutoCreateDatabaseUser: Schema_optionalKey(
+    AutoCreateDatabaseUser: optionalKey(
       optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
   }).annotate({ identifier: "RedshiftIAMParameters" }),
@@ -1860,15 +1856,9 @@ export const RedshiftIAMParameters = /* @__PURE__ */ initializeSchema(() =>
 export type RedshiftIAMParameters = typeof RedshiftIAMParameters.Type;
 
 export const ManifestFileLocation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Bucket: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
-    ),
-    Key: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(1024),
-    ),
+  Struct({
+    Bucket: Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+    Key: Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
   }).annotate({ identifier: "ManifestFileLocation" }),
 );
 
@@ -1888,11 +1878,11 @@ export type WebCrawlerAuthType = typeof WebCrawlerAuthType.Type;
 
 export const MicrosoftPurviewCredentials = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       SecretArn: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(2048),
-        schemaPattern_67,
+        isMinLength(1),
+        isMaxCodePoints(2048),
+        schemaPattern_76,
       ),
     }).annotate({ identifier: "MicrosoftPurviewCredentials" }),
 );
@@ -1919,9 +1909,9 @@ export const RefreshInterval = /* @__PURE__ */ initializeSchema(() =>
 export type RefreshInterval = typeof RefreshInterval.Type;
 
 export const SheetBackgroundStyle = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Color: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Gradient: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    Color: optionalKey(optionalRestJsonMember(Schema_String)),
+    Gradient: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "SheetBackgroundStyle" }),
 );
 
@@ -1929,11 +1919,11 @@ export type SheetBackgroundStyle = typeof SheetBackgroundStyle.Type;
 
 export const TopicV2DataSetRelationEndpoint = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       DataSetArn: Schema_String,
       ColumnNames: Schema_Array(Schema_String).check(
-        Schema_isMinLength(1),
-        Schema_isMaxLength(5),
+        isMinLength(1),
+        isMaxLength(5),
       ),
     }).annotate({ identifier: "TopicV2DataSetRelationEndpoint" }),
 );
@@ -1954,13 +1944,10 @@ export const NetworkInterfaceStatus = /* @__PURE__ */ initializeSchema(() =>
 export type NetworkInterfaceStatus = typeof NetworkInterfaceStatus.Type;
 
 export const NamedEntityRef = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NamedEntityName: Schema_optionalKey(
+  Struct({
+    NamedEntityName: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
   }).annotate({ identifier: "NamedEntityRef" }),
@@ -2005,15 +1992,15 @@ export const ParameterValueType = /* @__PURE__ */ initializeSchema(() =>
 export type ParameterValueType = typeof ParameterValueType.Type;
 
 export const MappedDataSetParameter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     DataSetIdentifier: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(2048),
+      isMinCodePoints(0),
+      isMaxCodePoints(2048),
     ),
     DataSetParameterName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(2048),
-      schemaPattern_54,
+      isMinLength(1),
+      isMaxCodePoints(2048),
+      schemaPattern_61,
     ),
   }).annotate({ identifier: "MappedDataSetParameter" }),
 );
@@ -2021,12 +2008,12 @@ export const MappedDataSetParameter = /* @__PURE__ */ initializeSchema(() =>
 export type MappedDataSetParameter = typeof MappedDataSetParameter.Type;
 
 export const Palette = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Foreground: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+  Struct({
+    Foreground: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
     ),
-    Background: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+    Background: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
     ),
   }).annotate({ identifier: "Palette" }),
 );
@@ -2034,15 +2021,15 @@ export const Palette = /* @__PURE__ */ initializeSchema(() =>
 export type Palette = typeof Palette.Type;
 
 export const TablePathElement = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(
+  Struct({
+    Name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
-    Id: Schema_optionalKey(
+    Id: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
   }).annotate({ identifier: "TablePathElement" }),
@@ -2051,23 +2038,17 @@ export const TablePathElement = /* @__PURE__ */ initializeSchema(() =>
 export type TablePathElement = typeof TablePathElement.Type;
 
 export const RenameColumnOperation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ColumnName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
-    ),
-    NewColumnName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
-    ),
+  Struct({
+    ColumnName: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    NewColumnName: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
   }).annotate({ identifier: "RenameColumnOperation" }),
 );
 
 export type RenameColumnOperation = typeof RenameColumnOperation.Type;
 
 export const MarginStyle = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Show: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+  Struct({
+    Show: optionalKey(optionalRestJsonMember(Schema_Boolean)),
   }).annotate({ identifier: "MarginStyle" }),
 );
 
@@ -2087,11 +2068,11 @@ export type NamedFilterType = typeof NamedFilterType.Type;
 
 export const ReadBasicAuthConnectionMetadata = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       BaseEndpoint: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(8192),
-        schemaPattern_64,
+        isMinLength(1),
+        isMaxCodePoints(8192),
+        schemaPattern_73,
       ),
       Username: Schema_String.annotate({ format: "password" }),
     }).annotate({ identifier: "ReadBasicAuthConnectionMetadata" }),
@@ -2102,16 +2083,16 @@ export type ReadBasicAuthConnectionMetadata =
 
 export const ReadAPIKeyConnectionMetadata = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       BaseEndpoint: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(8192),
-        schemaPattern_64,
+        isMinLength(1),
+        isMaxCodePoints(8192),
+        schemaPattern_73,
       ),
-      Email: Schema_optionalKey(
+      Email: optionalKey(
         optionalRestJsonMember(
           Schema_String.annotate({ format: "password" }).check(
-            schemaPattern_65,
+            schemaPattern_74,
           ),
         ),
       ),
@@ -2122,11 +2103,11 @@ export type ReadAPIKeyConnectionMetadata =
   typeof ReadAPIKeyConnectionMetadata.Type;
 
 export const ReadNoneConnectionMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     BaseEndpoint: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(8192),
-      schemaPattern_64,
+      isMinLength(1),
+      isMaxCodePoints(8192),
+      schemaPattern_73,
     ),
   }).annotate({ identifier: "ReadNoneConnectionMetadata" }),
 );
@@ -2134,11 +2115,8 @@ export const ReadNoneConnectionMetadata = /* @__PURE__ */ initializeSchema(() =>
 export type ReadNoneConnectionMetadata = typeof ReadNoneConnectionMetadata.Type;
 
 export const ReadIamConnectionMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    RoleArn: Schema_String.check(
-      Schema_isMinCodePoints(20),
-      Schema_isMaxCodePoints(2048),
-    ),
+  Struct({
+    RoleArn: Schema_String.check(isMinCodePoints(20), isMaxCodePoints(2048)),
     SourceArn: Schema_String,
   }).annotate({ identifier: "ReadIamConnectionMetadata" }),
 );
@@ -2152,10 +2130,10 @@ export const SnapshotFileFormatType = /* @__PURE__ */ initializeSchema(() =>
 export type SnapshotFileFormatType = typeof SnapshotFileFormatType.Type;
 
 export const S3BucketConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    BucketName: Schema_String.check(schemaPattern_34),
-    BucketPrefix: Schema_String.check(schemaPattern_34),
-    BucketRegion: Schema_String.check(schemaPattern_34),
+  Struct({
+    BucketName: Schema_String.check(schemaPattern_38),
+    BucketPrefix: Schema_String.check(schemaPattern_38),
+    BucketRegion: Schema_String.check(schemaPattern_38),
   }).annotate({ identifier: "S3BucketConfiguration" }),
 );
 
@@ -2174,7 +2152,7 @@ export const ThemeErrorType = /* @__PURE__ */ initializeSchema(() =>
 export type ThemeErrorType = typeof ThemeErrorType.Type;
 
 export const SharedViewConfigurations = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Enabled: Schema_Boolean.annotate({ default: false }),
   }).annotate({ identifier: "SharedViewConfigurations" }),
 );
@@ -2183,7 +2161,7 @@ export type SharedViewConfigurations = typeof SharedViewConfigurations.Type;
 
 export const StatePersistenceConfigurations = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Enabled: Schema_Boolean.annotate({ default: false }),
     }).annotate({ identifier: "StatePersistenceConfigurations" }),
 );
@@ -2192,7 +2170,7 @@ export type StatePersistenceConfigurations =
   typeof StatePersistenceConfigurations.Type;
 
 export const SchedulesConfigurations = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Enabled: Schema_Boolean.annotate({ default: false }),
   }).annotate({ identifier: "SchedulesConfigurations" }),
 );
@@ -2201,7 +2179,7 @@ export type SchedulesConfigurations = typeof SchedulesConfigurations.Type;
 
 export const RecentSnapshotsConfigurations = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Enabled: Schema_Boolean.annotate({ default: false }),
     }).annotate({ identifier: "RecentSnapshotsConfigurations" }),
 );
@@ -2211,7 +2189,7 @@ export type RecentSnapshotsConfigurations =
 
 export const ThresholdAlertsConfigurations = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Enabled: Schema_Boolean.annotate({ default: false }),
     }).annotate({ identifier: "ThresholdAlertsConfigurations" }),
 );
@@ -2233,21 +2211,15 @@ export const NumberScale = /* @__PURE__ */ initializeSchema(() =>
 export type NumberScale = typeof NumberScale.Type;
 
 export const NegativeFormat = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Prefix: Schema_optionalKey(
+  Struct({
+    Prefix: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
-    Suffix: Schema_optionalKey(
+    Suffix: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
       ),
     ),
   }).annotate({ identifier: "NegativeFormat" }),
@@ -2276,10 +2248,10 @@ export const SheetControlSliderType = /* @__PURE__ */ initializeSchema(() =>
 export type SheetControlSliderType = typeof SheetControlSliderType.Type;
 
 export const SheetImageStaticFileSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     StaticFileId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(512),
+      isMinLength(1),
+      isMaxCodePoints(512),
       schemaPattern_8,
     ),
   }).annotate({ identifier: "SheetImageStaticFileSource" }),
@@ -2294,13 +2266,10 @@ export const SheetImageScalingType = /* @__PURE__ */ initializeSchema(() =>
 export type SheetImageScalingType = typeof SheetImageScalingType.Type;
 
 export const SheetImageTooltipText = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    PlainText: Schema_optionalKey(
+  Struct({
+    PlainText: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
       ),
     ),
   }).annotate({ identifier: "SheetImageTooltipText" }),
@@ -2327,18 +2296,15 @@ export const ValueWhenUnsetOption = /* @__PURE__ */ initializeSchema(() =>
 export type ValueWhenUnsetOption = typeof ValueWhenUnsetOption.Type;
 
 export const RollingDateConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    DataSetIdentifier: Schema_optionalKey(
+  Struct({
+    DataSetIdentifier: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(2048),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2048)),
       ),
     ),
     Expression: Schema_String.annotate({ format: "password" }).check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(4096),
+      isMinLength(1),
+      isMaxCodePoints(4096),
     ),
   }).annotate({ identifier: "RollingDateConfiguration" }),
 );
@@ -2346,18 +2312,18 @@ export const RollingDateConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type RollingDateConfiguration = typeof RollingDateConfiguration.Type;
 
 export const NumericRangeFilterValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    StaticValue: Schema_optionalKey(
+  Struct({
+    StaticValue: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    Parameter: Schema_optionalKey(
+    Parameter: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-          schemaPattern_54,
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_61,
         ),
       ),
     ),
@@ -2388,10 +2354,10 @@ export type RelativeDateType = typeof RelativeDateType.Type;
 
 export const NullValueFormatConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       NullString: Schema_String.annotate({ format: "password" }).check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
+        isMinLength(1),
+        isMaxCodePoints(128),
       ),
     }).annotate({ identifier: "NullValueFormatConfiguration" }),
 );
@@ -2406,7 +2372,7 @@ export const SpecialValue = /* @__PURE__ */ initializeSchema(() =>
 export type SpecialValue = typeof SpecialValue.Type;
 
 export const StaticFileUrlSourceOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Url: Schema_String,
   }).annotate({ identifier: "StaticFileUrlSourceOptions" }),
 );
@@ -2414,7 +2380,7 @@ export const StaticFileUrlSourceOptions = /* @__PURE__ */ initializeSchema(() =>
 export type StaticFileUrlSourceOptions = typeof StaticFileUrlSourceOptions.Type;
 
 export const StaticFileS3SourceOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     BucketName: Schema_String,
     ObjectKey: Schema_String,
     Region: Schema_String,
@@ -2430,38 +2396,35 @@ export const TextQualifier = /* @__PURE__ */ initializeSchema(() =>
 export type TextQualifier = typeof TextQualifier.Type;
 
 export const NewDefaultValues = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    StringStaticValues: Schema_optionalKey(
+  Struct({
+    StringStaticValues: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(512),
-          ),
-        ).check(Schema_isMinLength(1), Schema_isMaxLength(32)),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(512)),
+        ).check(isMinLength(1), isMaxLength(32)),
       ),
     ),
-    DecimalStaticValues: Schema_optionalKey(
+    DecimalStaticValues: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Number.annotate({ format: "double", default: 0 }).check(
             Schema_isFinite(),
           ),
-        ).check(Schema_isMinLength(1), Schema_isMaxLength(32)),
+        ).check(isMinLength(1), isMaxLength(32)),
       ),
     ),
-    DateTimeStaticValues: Schema_optionalKey(
+    DateTimeStaticValues: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
-        ).check(Schema_isMinLength(1), Schema_isMaxLength(32)),
+        ).check(isMinLength(1), isMaxLength(32)),
       ),
     ),
-    IntegerStaticValues: Schema_optionalKey(
+    IntegerStaticValues: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
-        ).check(Schema_isMinLength(1), Schema_isMaxLength(32)),
+        ).check(isMinLength(1), isMaxLength(32)),
       ),
     ),
   }).annotate({ identifier: "NewDefaultValues" }),
@@ -2470,10 +2433,10 @@ export const NewDefaultValues = /* @__PURE__ */ initializeSchema(() =>
 export type NewDefaultValues = typeof NewDefaultValues.Type;
 
 export const UploadedDocumentMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(
+  Struct({
+    Name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(127)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(127)),
       ),
     ),
   }).annotate({ identifier: "UploadedDocumentMetadata" }),
@@ -2517,13 +2480,10 @@ export type UndefinedSpecifiedValueType =
 export const TypeParameters = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_String.check(Schema_isMinCodePoints(0), Schema_isMaxCodePoints(256)),
+    Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
   ).check(
-    Schema_isPropertyNames(
-      Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(256),
-      ),
+    isPropertyNames(
+      Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
     ).annotate({
       identifier: "TypeParameters",
       expected: "an object with property names matching the schema",
@@ -2554,27 +2514,24 @@ export type SnapshotFileSheetSelectionScope =
   typeof SnapshotFileSheetSelectionScope.Type;
 
 export const SnapshotJobResultErrorInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ErrorMessage: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    ErrorType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    ErrorMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+    ErrorType: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "SnapshotJobResultErrorInfo" }),
 );
 
 export type SnapshotJobResultErrorInfo = typeof SnapshotJobResultErrorInfo.Type;
 
 export const ShortFormatText = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    PlainText: Schema_optionalKey(
+  Struct({
+    PlainText: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(512)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
       ),
     ),
-    RichText: Schema_optionalKey(
+    RichText: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
-        ),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
       ),
     ),
   }).annotate({ identifier: "ShortFormatText" }),
@@ -2589,8 +2546,8 @@ export const VisualCustomActionTrigger = /* @__PURE__ */ initializeSchema(() =>
 export type VisualCustomActionTrigger = typeof VisualCustomActionTrigger.Type;
 
 export const WaterfallChartOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    TotalBarLabel: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    TotalBarLabel: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "WaterfallChartOptions" }),
 );
 
@@ -2615,55 +2572,43 @@ export const SortDirection = /* @__PURE__ */ initializeSchema(() =>
 export type SortDirection = typeof SortDirection.Type;
 
 export const OutputColumnNameOverride = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SourceColumnName: Schema_optionalKey(
+  Struct({
+    SourceColumnName: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(128)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
       ),
     ),
-    OutputColumnName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
-    ),
+    OutputColumnName: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
   }).annotate({ identifier: "OutputColumnNameOverride" }),
 );
 
 export type OutputColumnNameOverride = typeof OutputColumnNameOverride.Type;
 
 export const PivotedLabel = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    LabelName: Schema_String.check(
-      Schema_isMinCodePoints(0),
-      Schema_isMaxCodePoints(2047),
-    ),
-    NewColumnName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
-    ),
-    NewColumnId: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(64),
-    ),
+  Struct({
+    LabelName: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(2047)),
+    NewColumnName: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    NewColumnId: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
   }).annotate({ identifier: "PivotedLabel" }),
 );
 
 export type PivotedLabel = typeof PivotedLabel.Type;
 
 export const RangeConstant = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Minimum: Schema_optionalKey(
+  Struct({
+    Minimum: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
+          isMinCodePoints(0),
+          isMaxCodePoints(256),
         ),
       ),
     ),
-    Maximum: Schema_optionalKey(
+    Maximum: optionalKey(
       optionalRestJsonMember(
         Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
+          isMinCodePoints(0),
+          isMaxCodePoints(256),
         ),
       ),
     ),
@@ -2680,20 +2625,17 @@ export type NamedEntityAggType = typeof NamedEntityAggType.Type;
 
 export const ReadAuthorizationCodeGrantDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ClientId: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(1024),
-      ),
+    Struct({
+      ClientId: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
       TokenEndpoint: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(8192),
-        schemaPattern_64,
+        isMinLength(1),
+        isMaxCodePoints(8192),
+        schemaPattern_73,
       ),
       AuthorizationEndpoint: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(8192),
-        schemaPattern_64,
+        isMinLength(1),
+        isMaxCodePoints(8192),
+        schemaPattern_73,
       ),
     }).annotate({ identifier: "ReadAuthorizationCodeGrantDetails" }),
   );
@@ -2703,15 +2645,12 @@ export type ReadAuthorizationCodeGrantDetails =
 
 export const ReadClientCredentialsGrantDetails =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ClientId: Schema_String.check(
-        Schema_isMinCodePoints(0),
-        Schema_isMaxCodePoints(1024),
-      ),
+    Struct({
+      ClientId: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
       TokenEndpoint: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(8192),
-        schemaPattern_64,
+        isMinLength(1),
+        isMaxCodePoints(8192),
+        schemaPattern_73,
       ),
     }).annotate({ identifier: "ReadClientCredentialsGrantDetails" }),
   );
@@ -2720,11 +2659,11 @@ export type ReadClientCredentialsGrantDetails =
   typeof ReadClientCredentialsGrantDetails.Type;
 
 export const PaginationConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     PageSize: Schema_Number.check(Schema_isFinite()),
     PageNumber: Schema_Number.check(
       Schema_isFinite(),
-      Schema_isGreaterThanOrEqualTo(0).annotate({
+      isGreaterThanOrEqualTo(0).annotate({
         expected: "a value greater than or equal to 0",
       }),
     ),
@@ -2752,15 +2691,12 @@ export const TableTotalsScrollStatus = /* @__PURE__ */ initializeSchema(() =>
 export type TableTotalsScrollStatus = typeof TableTotalsScrollStatus.Type;
 
 export const TablePinnedFieldOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    PinnedLeftFields: Schema_optionalKey(
+  Struct({
+    PinnedLeftFields: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(512),
-          ),
-        ).check(Schema_isMinLength(0), Schema_isMaxLength(201)),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
+        ).check(isMinLength(0), isMaxLength(201)),
       ),
     ),
   }).annotate({ identifier: "TablePinnedFieldOptions" }),
@@ -2775,12 +2711,12 @@ export const SelectedTooltipType = /* @__PURE__ */ initializeSchema(() =>
 export type SelectedTooltipType = typeof SelectedTooltipType.Type;
 
 export const SheetTooltip = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    SheetId: Schema_optionalKey(
+  Struct({
+    SheetId: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
       ),
@@ -2810,64 +2746,64 @@ export type PrimaryValueDisplayType = typeof PrimaryValueDisplayType.Type;
 
 export const TimeBasedForecastProperties = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      PeriodsForward: Schema_optionalKey(
+    Struct({
+      PeriodsForward: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(1000).annotate({
+            isLessThanOrEqualTo(1000).annotate({
               expected: "a value less than or equal to 1000",
             }),
           ),
         ),
       ),
-      PeriodsBackward: Schema_optionalKey(
+      PeriodsBackward: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(0).annotate({
+            isGreaterThanOrEqualTo(0).annotate({
               expected: "a value greater than or equal to 0",
             }),
-            Schema_isLessThanOrEqualTo(1000).annotate({
+            isLessThanOrEqualTo(1000).annotate({
               expected: "a value less than or equal to 1000",
             }),
           ),
         ),
       ),
-      UpperBoundary: Schema_optionalKey(
+      UpperBoundary: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      LowerBoundary: Schema_optionalKey(
+      LowerBoundary: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      PredictionInterval: Schema_optionalKey(
+      PredictionInterval: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(50).annotate({
+            isGreaterThanOrEqualTo(50).annotate({
               expected: "a value greater than or equal to 50",
             }),
-            Schema_isLessThanOrEqualTo(95).annotate({
+            isLessThanOrEqualTo(95).annotate({
               expected: "a value less than or equal to 95",
             }),
           ),
         ),
       ),
-      Seasonality: Schema_optionalKey(
+      Seasonality: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(180).annotate({
+            isLessThanOrEqualTo(180).annotate({
               expected: "a value less than or equal to 180",
             }),
           ),
@@ -2887,15 +2823,15 @@ export type MapZoomMode = typeof MapZoomMode.Type;
 
 export const WaterfallChartGroupColorConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      PositiveBarColor: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+    Struct({
+      PositiveBarColor: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
       ),
-      NegativeBarColor: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+      NegativeBarColor: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
       ),
-      TotalBarColor: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+      TotalBarColor: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
       ),
     }).annotate({ identifier: "WaterfallChartGroupColorConfiguration" }),
   );
@@ -2940,9 +2876,9 @@ export const PluginVisualAxisName = /* @__PURE__ */ initializeSchema(() =>
 export type PluginVisualAxisName = typeof PluginVisualAxisName.Type;
 
 export const PluginVisualProperty = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Value: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    Name: optionalKey(optionalRestJsonMember(Schema_String)),
+    Value: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "PluginVisualProperty" }),
 );
 
@@ -2965,15 +2901,15 @@ export type SimpleNumericalAggregationFunction =
   typeof SimpleNumericalAggregationFunction.Type;
 
 export const PercentileAggregation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    PercentileValue: Schema_optionalKey(
+  Struct({
+    PercentileValue: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -3038,13 +2974,10 @@ export type PivotTableSubtotalLevel = typeof PivotTableSubtotalLevel.Type;
 
 export const PivotTableFieldSubtotalOptions = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      FieldId: Schema_optionalKey(
+    Struct({
+      FieldId: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(512),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
         ),
       ),
     }).annotate({ identifier: "PivotTableFieldSubtotalOptions" }),
@@ -3087,7 +3020,7 @@ export type SmallMultiplesAxisPlacement =
 
 export const ReferenceLineStaticDataConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       Value: Schema_Number.annotate({ format: "double", default: 0 }).check(
         Schema_isFinite(),
       ),
@@ -3111,8 +3044,8 @@ export type ReferenceLinePatternType = typeof ReferenceLinePatternType.Type;
 
 export const ReferenceLineCustomLabelConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      CustomLabel: Schema_String.check(schemaPattern_34),
+    Struct({
+      CustomLabel: Schema_String.check(schemaPattern_38),
     }).annotate({ identifier: "ReferenceLineCustomLabelConfiguration" }),
   );
 
@@ -3140,7 +3073,7 @@ export type ReferenceLineLabelVerticalPosition =
   typeof ReferenceLineLabelVerticalPosition.Type;
 
 export const WhatIfPointScenario = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Date: Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     Value: Schema_Number.annotate({ format: "double", default: 0 }).check(
       Schema_isFinite(),
@@ -3151,7 +3084,7 @@ export const WhatIfPointScenario = /* @__PURE__ */ initializeSchema(() =>
 export type WhatIfPointScenario = typeof WhatIfPointScenario.Type;
 
 export const WhatIfRangeScenario = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     StartDate: Schema_Number.annotate({ format: "double" }).check(
       Schema_isFinite(),
     ),
@@ -3199,8 +3132,8 @@ export type MaximumMinimumComputationType =
 
 export const PluginVisualItemsLimitConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      ItemsLimit: Schema_optionalKey(
+    Struct({
+      ItemsLimit: optionalKey(
         optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
       ),
     }).annotate({ identifier: "PluginVisualItemsLimitConfiguration" }),
@@ -3222,11 +3155,11 @@ export const SheetLayoutGroupMemberType = /* @__PURE__ */ initializeSchema(() =>
 export type SheetLayoutGroupMemberType = typeof SheetLayoutGroupMemberType.Type;
 
 export const Spacing = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Top: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Bottom: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Left: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Right: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    Top: optionalKey(optionalRestJsonMember(Schema_String)),
+    Bottom: optionalKey(optionalRestJsonMember(Schema_String)),
+    Left: optionalKey(optionalRestJsonMember(Schema_String)),
+    Right: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "Spacing" }),
 );
 
@@ -3287,28 +3220,28 @@ export type PivotTableConditionalFormattingScopeRole =
   typeof PivotTableConditionalFormattingScopeRole.Type;
 
 export const PercentVisibleRange = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    From: Schema_optionalKey(
+  Struct({
+    From: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    To: Schema_optionalKey(
+    To: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
@@ -3330,9 +3263,9 @@ export type ReferenceLineValueLabelRelativePosition =
   typeof ReferenceLineValueLabelRelativePosition.Type;
 
 export const SimpleClusterMarker = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Color: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+  Struct({
+    Color: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
     ),
   }).annotate({ identifier: "SimpleClusterMarker" }),
 );
@@ -3391,35 +3324,32 @@ export const TableFieldIconSetType = /* @__PURE__ */ initializeSchema(() =>
 
 export type TableFieldIconSetType = typeof TableFieldIconSetType.Type;
 
-export const TemplateVersionSummary: Schema_Codec<TemplateVersionSummary> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TemplateVersionSummary> =>
-      Schema_Struct({
-        Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        VersionNumber: Schema_optionalKey(
+export const TemplateVersionSummary: Codec<TemplateVersionSummary> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TemplateVersionSummary> =>
+      Struct({
+        Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+        VersionNumber: optionalKey(
           optionalRestJsonMember(
             Schema_Number.check(
               Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(1).annotate({
+              isGreaterThanOrEqualTo(1).annotate({
                 expected: "a value greater than or equal to 1",
               }),
             ),
           ),
         ),
-        CreatedTime: Schema_optionalKey(
+        CreatedTime: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ format: "double" }).check(
               Schema_isFinite(),
             ),
           ),
         ),
-        Status: Schema_optionalKey(optionalRestJsonMember(ResourceStatus)),
-        Description: Schema_optionalKey(
+        Status: optionalKey(optionalRestJsonMember(ResourceStatus)),
+        Description: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(512),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
           ),
         ),
       }).annotate({ identifier: "TemplateVersionSummary" }),
@@ -3433,37 +3363,34 @@ export type TemplateVersionSummary = {
   readonly Description?: typeof Schema_String.Type;
 };
 
-export const ThemeVersionSummary: Schema_Codec<ThemeVersionSummary> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ThemeVersionSummary> =>
-      Schema_Struct({
-        VersionNumber: Schema_optionalKey(
+export const ThemeVersionSummary: Codec<ThemeVersionSummary> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ThemeVersionSummary> =>
+      Struct({
+        VersionNumber: optionalKey(
           optionalRestJsonMember(
             Schema_Number.check(
               Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(1).annotate({
+              isGreaterThanOrEqualTo(1).annotate({
                 expected: "a value greater than or equal to 1",
               }),
             ),
           ),
         ),
-        Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        Description: Schema_optionalKey(
+        Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+        Description: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(512),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
           ),
         ),
-        CreatedTime: Schema_optionalKey(
+        CreatedTime: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ format: "double" }).check(
               Schema_isFinite(),
             ),
           ),
         ),
-        Status: Schema_optionalKey(optionalRestJsonMember(ResourceStatus)),
+        Status: optionalKey(optionalRestJsonMember(ResourceStatus)),
       }).annotate({ identifier: "ThemeVersionSummary" }),
   );
 
@@ -3475,44 +3402,37 @@ export type ThemeVersionSummary = {
   readonly Status?: ResourceStatus;
 };
 
-export const OAuthParameters: Schema_Codec<OAuthParameters> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<OAuthParameters> =>
-      Schema_Struct({
-        TokenProviderUrl: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
+export const OAuthParameters: Codec<OAuthParameters> = /* @__PURE__ */ suspend(
+  (): Codec<OAuthParameters> =>
+    Struct({
+      TokenProviderUrl: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(2048),
+      ),
+      OAuthScope: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
         ),
-        OAuthScope: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(128),
-            ),
+      ),
+      IdentityProviderVpcConnectionProperties: optionalKey(
+        optionalRestJsonMember(VpcConnectionProperties),
+      ),
+      IdentityProviderResourceUri: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+        ),
+      ),
+      IdentityProviderCACertificatesBundleS3Uri: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(2048),
+            schemaPattern_75,
           ),
         ),
-        IdentityProviderVpcConnectionProperties: Schema_optionalKey(
-          optionalRestJsonMember(VpcConnectionProperties),
-        ),
-        IdentityProviderResourceUri: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(2048),
-            ),
-          ),
-        ),
-        IdentityProviderCACertificatesBundleS3Uri: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(2048),
-              schemaPattern_66,
-            ),
-          ),
-        ),
-      }).annotate({ identifier: "OAuthParameters" }),
-  );
+      ),
+    }).annotate({ identifier: "OAuthParameters" }),
+);
 
 export type OAuthParameters = {
   readonly TokenProviderUrl: typeof Schema_String.Type;
@@ -3522,78 +3442,73 @@ export type OAuthParameters = {
   readonly IdentityProviderCACertificatesBundleS3Uri?: typeof Schema_String.Type;
 };
 
-export const OAuthClientApplication: Schema_Codec<OAuthClientApplication> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<OAuthClientApplication> =>
-      Schema_Struct({
-        OAuthClientApplicationId: Schema_optionalKey(
+export const OAuthClientApplication: Codec<OAuthClientApplication> =
+  /* @__PURE__ */ suspend(
+    (): Codec<OAuthClientApplication> =>
+      Struct({
+        OAuthClientApplicationId: optionalKey(
           optionalRestJsonMember(
             Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(256),
-              schemaPattern_25,
+              isMinLength(1),
+              isMaxCodePoints(256),
+              schemaPattern_29,
             ),
           ),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(128),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
           ),
         ),
-        OAuthClientAuthenticationType: Schema_optionalKey(
+        OAuthClientAuthenticationType: optionalKey(
           optionalRestJsonMember(OAuthClientAuthenticationType),
         ),
-        OAuthTokenEndpointUrl: Schema_optionalKey(
+        OAuthTokenEndpointUrl: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "password" }).check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(2048),
-              schemaPattern_27,
+              isMinLength(1),
+              isMaxCodePoints(2048),
+              schemaPattern_31,
             ),
           ),
         ),
-        OAuthAuthorizationEndpointUrl: Schema_optionalKey(
+        OAuthAuthorizationEndpointUrl: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "password" }).check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(2048),
-              schemaPattern_27,
+              isMinLength(1),
+              isMaxCodePoints(2048),
+              schemaPattern_31,
             ),
           ),
         ),
-        OAuthScopes: Schema_optionalKey(
+        OAuthScopes: optionalKey(
           optionalRestJsonMember(
             Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(4096),
-              schemaPattern_26,
+              isMinLength(1),
+              isMaxCodePoints(4096),
+              schemaPattern_30,
             ),
           ),
         ),
-        DataSourceType: Schema_optionalKey(
-          optionalRestJsonMember(DataSourceType),
-        ),
-        IdentityProviderVpcConnectionProperties: Schema_optionalKey(
+        DataSourceType: optionalKey(optionalRestJsonMember(DataSourceType)),
+        IdentityProviderVpcConnectionProperties: optionalKey(
           optionalRestJsonMember(VpcConnectionProperties),
         ),
-        CreatedTime: Schema_optionalKey(
+        CreatedTime: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ format: "double" }).check(
               Schema_isFinite(),
             ),
           ),
         ),
-        LastUpdatedTime: Schema_optionalKey(
+        LastUpdatedTime: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ format: "double" }).check(
               Schema_isFinite(),
             ),
           ),
         ),
-        Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+        Arn: optionalKey(optionalRestJsonMember(Schema_String)),
       }).annotate({ identifier: "OAuthClientApplication" }),
   );
 
@@ -3611,51 +3526,46 @@ export type OAuthClientApplication = {
   readonly Arn?: typeof Schema_String.Type;
 };
 
-export const OAuthClientApplicationSummary: Schema_Codec<OAuthClientApplicationSummary> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<OAuthClientApplicationSummary> =>
-      Schema_Struct({
-        OAuthClientApplicationId: Schema_optionalKey(
+export const OAuthClientApplicationSummary: Codec<OAuthClientApplicationSummary> =
+  /* @__PURE__ */ suspend(
+    (): Codec<OAuthClientApplicationSummary> =>
+      Struct({
+        OAuthClientApplicationId: optionalKey(
           optionalRestJsonMember(
             Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(256),
-              schemaPattern_25,
+              isMinLength(1),
+              isMaxCodePoints(256),
+              schemaPattern_29,
             ),
           ),
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(128),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
           ),
         ),
-        OAuthClientAuthenticationType: Schema_optionalKey(
+        OAuthClientAuthenticationType: optionalKey(
           optionalRestJsonMember(OAuthClientAuthenticationType),
         ),
-        DataSourceType: Schema_optionalKey(
-          optionalRestJsonMember(DataSourceType),
-        ),
-        IdentityProviderVpcConnectionProperties: Schema_optionalKey(
+        DataSourceType: optionalKey(optionalRestJsonMember(DataSourceType)),
+        IdentityProviderVpcConnectionProperties: optionalKey(
           optionalRestJsonMember(VpcConnectionProperties),
         ),
-        CreatedTime: Schema_optionalKey(
+        CreatedTime: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ format: "double" }).check(
               Schema_isFinite(),
             ),
           ),
         ),
-        LastUpdatedTime: Schema_optionalKey(
+        LastUpdatedTime: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ format: "double" }).check(
               Schema_isFinite(),
             ),
           ),
         ),
-        Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+        Arn: optionalKey(optionalRestJsonMember(Schema_String)),
       }).annotate({ identifier: "OAuthClientApplicationSummary" }),
   );
 
@@ -3670,16 +3580,13 @@ export type OAuthClientApplicationSummary = {
   readonly Arn?: typeof Schema_String.Type;
 };
 
-export const SnapshotAnonymousUser: Schema_Codec<SnapshotAnonymousUser> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SnapshotAnonymousUser> =>
-      Schema_Struct({
-        RowLevelPermissionTags: Schema_optionalKey(
+export const SnapshotAnonymousUser: Codec<SnapshotAnonymousUser> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SnapshotAnonymousUser> =>
+      Struct({
+        RowLevelPermissionTags: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(SessionTag).check(
-              Schema_isMinLength(1),
-              Schema_isMaxLength(50),
-            ),
+            Schema_Array(SessionTag).check(isMinLength(1), isMaxLength(50)),
           ),
         ),
       }).annotate({ identifier: "SnapshotAnonymousUser" }),
@@ -3689,40 +3596,72 @@ export type SnapshotAnonymousUser = {
   readonly RowLevelPermissionTags?: ReadonlyArray<SessionTag>;
 };
 
-export const User: Schema_Codec<User> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<User> =>
-    Schema_Struct({
-      Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      UserName: Schema_optionalKey(
+export const PolicyPrincipal: Codec<PolicyPrincipal> = /* @__PURE__ */ suspend(
+  (): Codec<PolicyPrincipal> =>
+    Struct({
+      PrincipalArn: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(2048),
+        schemaPattern_6,
+      ),
+      PrincipalType: optionalKey(optionalRestJsonMember(PrincipalType)),
+      UpdatedAt: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(Schema_isMinLength(1), schemaPattern_21),
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      Email: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      Role: Schema_optionalKey(optionalRestJsonMember(UserRole)),
-      IdentityType: Schema_optionalKey(optionalRestJsonMember(IdentityType)),
-      Active: Schema_optionalKey(
-        optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
-      ),
-      PrincipalId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      CustomPermissionsName: Schema_optionalKey(
+      Revision: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
-            schemaPattern_16,
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
           ),
         ),
       ),
-      ExternalLoginFederationProviderType: Schema_optionalKey(
+    }).annotate({ identifier: "PolicyPrincipal" }),
+);
+
+export type PolicyPrincipal = {
+  readonly PrincipalArn: typeof Schema_String.Type;
+  readonly PrincipalType?: PrincipalType;
+  readonly UpdatedAt?: typeof Schema_Number.Type;
+  readonly Revision?: typeof Schema_Number.Type;
+};
+
+export const User: Codec<User> = /* @__PURE__ */ suspend(
+  (): Codec<User> =>
+    Struct({
+      Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      UserName: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), schemaPattern_24),
+        ),
+      ),
+      Email: optionalKey(optionalRestJsonMember(Schema_String)),
+      Role: optionalKey(optionalRestJsonMember(UserRole)),
+      IdentityType: optionalKey(optionalRestJsonMember(IdentityType)),
+      Active: optionalKey(
+        optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
+      ),
+      PrincipalId: optionalKey(optionalRestJsonMember(Schema_String)),
+      CustomPermissionsName: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(64),
+            schemaPattern_19,
+          ),
+        ),
+      ),
+      ExternalLoginFederationProviderType: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      ExternalLoginFederationProviderUrl: Schema_optionalKey(
+      ExternalLoginFederationProviderUrl: optionalKey(
         optionalRestJsonMember(Schema_String),
       ),
-      ExternalLoginId: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String),
-      ),
+      ExternalLoginId: optionalKey(optionalRestJsonMember(Schema_String)),
     }).annotate({ identifier: "User" }),
 );
 
@@ -3740,11 +3679,11 @@ export type User = {
   readonly ExternalLoginId?: typeof Schema_String.Type;
 };
 
-export const SelfUpgradeConfiguration: Schema_Codec<SelfUpgradeConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SelfUpgradeConfiguration> =>
-      Schema_Struct({
-        SelfUpgradeStatus: Schema_optionalKey(
+export const SelfUpgradeConfiguration: Codec<SelfUpgradeConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SelfUpgradeConfiguration> =>
+      Struct({
+        SelfUpgradeStatus: optionalKey(
           optionalRestJsonMember(SelfUpgradeStatus),
         ),
       }).annotate({ identifier: "SelfUpgradeConfiguration" }),
@@ -3754,44 +3693,40 @@ export type SelfUpgradeConfiguration = {
   readonly SelfUpgradeStatus?: SelfUpgradeStatus;
 };
 
-export const Parameters: Schema_Codec<Parameters> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<Parameters> =>
-      Schema_Struct({
-        StringParameters: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(StringParameter).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(100),
-            ),
+export const Parameters: Codec<Parameters> = /* @__PURE__ */ suspend(
+  (): Codec<Parameters> =>
+    Struct({
+      StringParameters: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(StringParameter).check(isMinLength(0), isMaxLength(100)),
+        ),
+      ),
+      IntegerParameters: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(IntegerParameter).check(
+            isMinLength(0),
+            isMaxLength(100),
           ),
         ),
-        IntegerParameters: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(IntegerParameter).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(100),
-            ),
+      ),
+      DecimalParameters: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(DecimalParameter).check(
+            isMinLength(0),
+            isMaxLength(100),
           ),
         ),
-        DecimalParameters: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(DecimalParameter).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(100),
-            ),
+      ),
+      DateTimeParameters: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(DateTimeParameter).check(
+            isMinLength(0),
+            isMaxLength(100),
           ),
         ),
-        DateTimeParameters: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(DateTimeParameter).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(100),
-            ),
-          ),
-        ),
-      }).annotate({ identifier: "Parameters" }),
-  );
+      ),
+    }).annotate({ identifier: "Parameters" }),
+);
 
 export type Parameters = {
   readonly StringParameters?: ReadonlyArray<StringParameter>;
@@ -3800,10 +3735,10 @@ export type Parameters = {
   readonly DateTimeParameters?: ReadonlyArray<DateTimeParameter>;
 };
 
-export const ValidationStrategy: Schema_Codec<ValidationStrategy> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ValidationStrategy> =>
-      Schema_Struct({
+export const ValidationStrategy: Codec<ValidationStrategy> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ValidationStrategy> =>
+      Struct({
         Mode: ValidationStrategyMode,
       }).annotate({ identifier: "ValidationStrategy" }),
   );
@@ -3812,25 +3747,25 @@ export type ValidationStrategy = {
   readonly Mode: ValidationStrategyMode;
 };
 
-export const RowLevelPermissionDataSet: Schema_Codec<RowLevelPermissionDataSet> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RowLevelPermissionDataSet> =>
-      Schema_Struct({
-        Namespace: Schema_optionalKey(
+export const RowLevelPermissionDataSet: Codec<RowLevelPermissionDataSet> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RowLevelPermissionDataSet> =>
+      Struct({
+        Namespace: optionalKey(
           optionalRestJsonMember(
             Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(64),
-              schemaPattern_6,
+              isMinCodePoints(0),
+              isMaxCodePoints(64),
+              schemaPattern_10,
             ),
           ),
         ),
         Arn: Schema_String,
         PermissionPolicy: RowLevelPermissionPolicy,
-        FormatVersion: Schema_optionalKey(
+        FormatVersion: optionalKey(
           optionalRestJsonMember(RowLevelPermissionFormatVersion),
         ),
-        Status: Schema_optionalKey(optionalRestJsonMember(Status)),
+        Status: optionalKey(optionalRestJsonMember(Status)),
       }).annotate({ identifier: "RowLevelPermissionDataSet" }),
   );
 
@@ -3842,25 +3777,22 @@ export type RowLevelPermissionDataSet = {
   readonly Status?: Status;
 };
 
-export const RowLevelPermissionTagConfiguration: Schema_Codec<RowLevelPermissionTagConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RowLevelPermissionTagConfiguration> =>
-      Schema_Struct({
-        Status: Schema_optionalKey(optionalRestJsonMember(Status)),
+export const RowLevelPermissionTagConfiguration: Codec<RowLevelPermissionTagConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RowLevelPermissionTagConfiguration> =>
+      Struct({
+        Status: optionalKey(optionalRestJsonMember(Status)),
         TagRules: Schema_Array(RowLevelPermissionTagRule).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(50),
+          isMinLength(1),
+          isMaxLength(50),
         ),
-        TagRuleConfigurations: Schema_optionalKey(
+        TagRuleConfigurations: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               Schema_Array(
-                Schema_String.check(
-                  Schema_isMinLength(1),
-                  Schema_isMaxCodePoints(128),
-                ),
-              ).check(Schema_isMinLength(1), Schema_isMaxLength(50)),
-            ).check(Schema_isMinLength(1), Schema_isMaxLength(50)),
+                Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+              ).check(isMinLength(1), isMaxLength(50)),
+            ).check(isMinLength(1), isMaxLength(50)),
           ),
         ),
       }).annotate({ identifier: "RowLevelPermissionTagConfiguration" }),
@@ -3874,16 +3806,13 @@ export type RowLevelPermissionTagConfiguration = {
   >;
 };
 
-export const PerformanceConfiguration: Schema_Codec<PerformanceConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PerformanceConfiguration> =>
-      Schema_Struct({
-        UniqueKeys: Schema_optionalKey(
+export const PerformanceConfiguration: Codec<PerformanceConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PerformanceConfiguration> =>
+      Struct({
+        UniqueKeys: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(UniqueKey).check(
-              Schema_isMinLength(1),
-              Schema_isMaxLength(1),
-            ),
+            Schema_Array(UniqueKey).check(isMinLength(1), isMaxLength(1)),
           ),
         ),
       }).annotate({ identifier: "PerformanceConfiguration" }),
@@ -3893,33 +3822,86 @@ export type PerformanceConfiguration = {
   readonly UniqueKeys?: ReadonlyArray<UniqueKey>;
 };
 
-export const TopicSummary: Schema_Codec<TopicSummary> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicSummary> =>
-      Schema_Struct({
-        Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        TopicId: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-              schemaPattern_2,
-            ),
-          ),
+export const UnmaterializedCalculatedColumn: Codec<UnmaterializedCalculatedColumn> =
+  /* @__PURE__ */ suspend(
+    (): Codec<UnmaterializedCalculatedColumn> =>
+      Struct({
+        ColumnId: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+        ColumnName: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+        Expression: Schema_String.annotate({ format: "password" }).check(
+          isMinLength(1),
+          isMaxCodePoints(250000),
         ),
-        Name: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(128),
-            ),
-          ),
-        ),
-        UserExperienceVersion: Schema_optionalKey(
-          optionalRestJsonMember(TopicUserExperienceVersion),
-        ),
-      }).annotate({ identifier: "TopicSummary" }),
+        Type: optionalKey(optionalRestJsonMember(ColumnDataType)),
+        SubType: optionalKey(optionalRestJsonMember(ColumnDataSubType)),
+      }).annotate({ identifier: "UnmaterializedCalculatedColumn" }),
   );
+
+export type UnmaterializedCalculatedColumn = {
+  readonly ColumnId: typeof Schema_String.Type;
+  readonly ColumnName: typeof Schema_String.Type;
+  readonly Expression: typeof Schema_String.Type;
+  readonly Type?: ColumnDataType;
+  readonly SubType?: ColumnDataSubType;
+};
+
+export const OutputColumn: Codec<OutputColumn> = /* @__PURE__ */ suspend(
+  (): Codec<OutputColumn> =>
+    Struct({
+      Name: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+        ),
+      ),
+      Id: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+        ),
+      ),
+      Description: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.annotate({ format: "password" }).check(
+            isMinCodePoints(0),
+            isMaxCodePoints(500),
+          ),
+        ),
+      ),
+      Type: optionalKey(optionalRestJsonMember(ColumnDataType)),
+      SubType: optionalKey(optionalRestJsonMember(ColumnDataSubType)),
+    }).annotate({ identifier: "OutputColumn" }),
+);
+
+export type OutputColumn = {
+  readonly Name?: typeof Schema_String.Type;
+  readonly Id?: typeof Schema_String.Type;
+  readonly Description?: typeof Schema_String.Type;
+  readonly Type?: ColumnDataType;
+  readonly SubType?: ColumnDataSubType;
+};
+
+export const TopicSummary: Codec<TopicSummary> = /* @__PURE__ */ suspend(
+  (): Codec<TopicSummary> =>
+    Struct({
+      Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      TopicId: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(0),
+            isMaxCodePoints(256),
+            schemaPattern_2,
+          ),
+        ),
+      ),
+      Name: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+        ),
+      ),
+      UserExperienceVersion: optionalKey(
+        optionalRestJsonMember(TopicUserExperienceVersion),
+      ),
+    }).annotate({ identifier: "TopicSummary" }),
+);
 
 export type TopicSummary = {
   readonly Arn?: typeof Schema_String.Type;
@@ -3928,36 +3910,30 @@ export type TopicSummary = {
   readonly UserExperienceVersion?: TopicUserExperienceVersion;
 };
 
-export const TopicRefreshSchedule: Schema_Codec<TopicRefreshSchedule> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicRefreshSchedule> =>
-      Schema_Struct({
+export const TopicRefreshSchedule: Codec<TopicRefreshSchedule> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopicRefreshSchedule> =>
+      Struct({
         IsEnabled: Schema_Boolean,
         BasedOnSpiceSchedule: Schema_Boolean.annotate({ default: false }),
-        StartingAt: Schema_optionalKey(
+        StartingAt: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ format: "double" }).check(
               Schema_isFinite(),
             ),
           ),
         ),
-        Timezone: Schema_optionalKey(
+        Timezone: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
           ),
         ),
-        RepeatAt: Schema_optionalKey(
+        RepeatAt: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
           ),
         ),
-        TopicScheduleType: Schema_optionalKey(
+        TopicScheduleType: optionalKey(
           optionalRestJsonMember(TopicScheduleType),
         ),
       }).annotate({ identifier: "TopicRefreshSchedule" }),
@@ -3972,15 +3948,15 @@ export type TopicRefreshSchedule = {
   readonly TopicScheduleType?: TopicScheduleType;
 };
 
-export const SnapshotUserConfigurationRedacted: Schema_Codec<SnapshotUserConfigurationRedacted> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SnapshotUserConfigurationRedacted> =>
-      Schema_Struct({
-        AnonymousUsers: Schema_optionalKey(
+export const SnapshotUserConfigurationRedacted: Codec<SnapshotUserConfigurationRedacted> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SnapshotUserConfigurationRedacted> =>
+      Struct({
+        AnonymousUsers: optionalKey(
           optionalRestJsonMember(
             Schema_Array(SnapshotAnonymousUserRedacted).check(
-              Schema_isMinLength(1),
-              Schema_isMaxLength(1),
+              isMinLength(1),
+              isMaxLength(1),
             ),
           ),
         ),
@@ -3991,11 +3967,11 @@ export type SnapshotUserConfigurationRedacted = {
   readonly AnonymousUsers?: ReadonlyArray<SnapshotAnonymousUserRedacted>;
 };
 
-export const QDataKey: Schema_Codec<QDataKey> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<QDataKey> =>
-    Schema_Struct({
-      QDataKeyArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      QDataKeyType: Schema_optionalKey(optionalRestJsonMember(QDataKeyType)),
+export const QDataKey: Codec<QDataKey> = /* @__PURE__ */ suspend(
+  (): Codec<QDataKey> =>
+    Struct({
+      QDataKeyArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      QDataKeyType: optionalKey(optionalRestJsonMember(QDataKeyType)),
     }).annotate({ identifier: "QDataKey" }),
 );
 
@@ -4004,24 +3980,20 @@ export type QDataKey = {
   readonly QDataKeyType?: QDataKeyType;
 };
 
-export const TemplateError: Schema_Codec<TemplateError> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TemplateError> =>
-      Schema_Struct({
-        Type: Schema_optionalKey(optionalRestJsonMember(TemplateErrorType)),
-        Message: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern_34)),
+export const TemplateError: Codec<TemplateError> = /* @__PURE__ */ suspend(
+  (): Codec<TemplateError> =>
+    Struct({
+      Type: optionalKey(optionalRestJsonMember(TemplateErrorType)),
+      Message: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_38)),
+      ),
+      ViolatedEntities: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(Entity).check(isMinLength(0), isMaxLength(200)),
         ),
-        ViolatedEntities: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(Entity).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
-            ),
-          ),
-        ),
-      }).annotate({ identifier: "TemplateError" }),
-  );
+      ),
+    }).annotate({ identifier: "TemplateError" }),
+);
 
 export type TemplateError = {
   readonly Type?: TemplateErrorType;
@@ -4029,15 +4001,13 @@ export type TemplateError = {
   readonly ViolatedEntities?: ReadonlyArray<Entity>;
 };
 
-export const TopicRefreshDetails: Schema_Codec<TopicRefreshDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicRefreshDetails> =>
-      Schema_Struct({
-        RefreshArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        RefreshId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        RefreshStatus: Schema_optionalKey(
-          optionalRestJsonMember(TopicRefreshStatus),
-        ),
+export const TopicRefreshDetails: Codec<TopicRefreshDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopicRefreshDetails> =>
+      Struct({
+        RefreshArn: optionalKey(optionalRestJsonMember(Schema_String)),
+        RefreshId: optionalKey(optionalRestJsonMember(Schema_String)),
+        RefreshStatus: optionalKey(optionalRestJsonMember(TopicRefreshStatus)),
       }).annotate({ identifier: "TopicRefreshDetails" }),
   );
 
@@ -4047,35 +4017,33 @@ export type TopicRefreshDetails = {
   readonly RefreshStatus?: TopicRefreshStatus;
 };
 
-export const SelfUpgradeRequestDetail: Schema_Codec<SelfUpgradeRequestDetail> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SelfUpgradeRequestDetail> =>
-      Schema_Struct({
-        UpgradeRequestId: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String),
-        ),
-        UserName: Schema_optionalKey(
+export const SelfUpgradeRequestDetail: Codec<SelfUpgradeRequestDetail> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SelfUpgradeRequestDetail> =>
+      Struct({
+        UpgradeRequestId: optionalKey(optionalRestJsonMember(Schema_String)),
+        UserName: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(Schema_isMinLength(1), schemaPattern_21),
+            Schema_String.check(isMinLength(1), schemaPattern_24),
           ),
         ),
-        OriginalRole: Schema_optionalKey(optionalRestJsonMember(UserRole)),
-        RequestedRole: Schema_optionalKey(optionalRestJsonMember(UserRole)),
-        RequestNote: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        CreationTime: Schema_optionalKey(
+        OriginalRole: optionalKey(optionalRestJsonMember(UserRole)),
+        RequestedRole: optionalKey(optionalRestJsonMember(UserRole)),
+        RequestNote: optionalKey(optionalRestJsonMember(Schema_String)),
+        CreationTime: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
           ),
         ),
-        RequestStatus: Schema_optionalKey(
+        RequestStatus: optionalKey(
           optionalRestJsonMember(SelfUpgradeRequestStatus),
         ),
-        lastUpdateAttemptTime: Schema_optionalKey(
+        lastUpdateAttemptTime: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
           ),
         ),
-        lastUpdateFailureReason: Schema_optionalKey(
+        lastUpdateFailureReason: optionalKey(
           optionalRestJsonMember(Schema_String),
         ),
       }).annotate({ identifier: "SelfUpgradeRequestDetail" }),
@@ -4093,14 +4061,14 @@ export type SelfUpgradeRequestDetail = {
   readonly lastUpdateFailureReason?: typeof Schema_String.Type;
 };
 
-export const SpaceResourceSummary: Schema_Codec<SpaceResourceSummary> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SpaceResourceSummary> =>
-      Schema_Struct({
+export const SpaceResourceSummary: Codec<SpaceResourceSummary> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SpaceResourceSummary> =>
+      Struct({
         ResourceType: SpaceQuickSightResourceType,
         ResourceDetails: SpaceQuickSightResourceDetails,
-        ResourceName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        UpdatedAt: Schema_optionalKey(
+        ResourceName: optionalKey(optionalRestJsonMember(Schema_String)),
+        UpdatedAt: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ format: "double" }).check(
               Schema_isFinite(),
@@ -4117,10 +4085,10 @@ export type SpaceResourceSummary = {
   readonly UpdatedAt?: typeof Schema_Number.Type;
 };
 
-export const SpaceResourceOperation: Schema_Codec<SpaceResourceOperation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SpaceResourceOperation> =>
-      Schema_Struct({
+export const SpaceResourceOperation: Codec<SpaceResourceOperation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SpaceResourceOperation> =>
+      Struct({
         ResourceType: SpaceQuickSightResourceType,
         ResourceDetails: SpaceQuickSightResourceDetails,
       }).annotate({ identifier: "SpaceResourceOperation" }),
@@ -4131,10 +4099,10 @@ export type SpaceResourceOperation = {
   readonly ResourceDetails: SpaceQuickSightResourceDetails;
 };
 
-export const SpaceQuickSightResource: Schema_Codec<SpaceQuickSightResource> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SpaceQuickSightResource> =>
-      Schema_Struct({
+export const SpaceQuickSightResource: Codec<SpaceQuickSightResource> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SpaceQuickSightResource> =>
+      Struct({
         resourceType: SpaceQuickSightResourceType,
         resourceDetails: SpaceQuickSightResourceDetails,
       }).annotate({ identifier: "SpaceQuickSightResource" }),
@@ -4145,15 +4113,15 @@ export type SpaceQuickSightResource = {
   readonly resourceDetails: SpaceQuickSightResourceDetails;
 };
 
-export const UserIndexCapacityFilter: Schema_Codec<UserIndexCapacityFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<UserIndexCapacityFilter> =>
-      Schema_Union(
+export const UserIndexCapacityFilter: Codec<UserIndexCapacityFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<UserIndexCapacityFilter> =>
+      Union(
         [
-          Schema_Struct({
+          Struct({
             userNameOrEmail: UserNameOrEmailFilter,
           }).annotate({ title: "userNameOrEmail" }),
-          Schema_Struct({
+          Struct({
             totalCapacityBytes: CapacityBytesRangeFilter,
           }).annotate({ title: "totalCapacityBytes" }),
         ],
@@ -4171,10 +4139,10 @@ export type UserIndexCapacityFilter =
       readonly totalCapacityBytes: CapacityBytesRangeFilter;
     };
 
-export const SearchAppsFilter: Schema_Codec<SearchAppsFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SearchAppsFilter> =>
-      Schema_Struct({
+export const SearchAppsFilter: Codec<SearchAppsFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SearchAppsFilter> =>
+      Struct({
         Name: SearchAppsFilterName,
         Operator: FilterOperator,
         Value: Schema_String,
@@ -4187,10 +4155,10 @@ export type SearchAppsFilter = {
   readonly Value: typeof Schema_String.Type;
 };
 
-export const SearchFlowsFilter: Schema_Codec<SearchFlowsFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SearchFlowsFilter> =>
-      Schema_Struct({
+export const SearchFlowsFilter: Codec<SearchFlowsFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SearchFlowsFilter> =>
+      Struct({
         Name: FieldName,
         Operator: SearchFilterOperator,
         Value: Schema_String,
@@ -4203,10 +4171,10 @@ export type SearchFlowsFilter = {
   readonly Value: typeof Schema_String.Type;
 };
 
-export const SpaceQuicksightSearchFilter: Schema_Codec<SpaceQuicksightSearchFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SpaceQuicksightSearchFilter> =>
-      Schema_Struct({
+export const SpaceQuicksightSearchFilter: Codec<SpaceQuicksightSearchFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SpaceQuicksightSearchFilter> =>
+      Struct({
         name: SpaceQuickSightSearchFilterName,
         operator: SpaceSearchOperator,
         value: Schema_String,
@@ -4219,10 +4187,10 @@ export type SpaceQuicksightSearchFilter = {
   readonly value: typeof Schema_String.Type;
 };
 
-export const TopicSearchFilter: Schema_Codec<TopicSearchFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicSearchFilter> =>
-      Schema_Struct({
+export const TopicSearchFilter: Codec<TopicSearchFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopicSearchFilter> =>
+      Struct({
         Operator: TopicFilterOperator,
         Name: TopicFilterAttribute,
         Value: Schema_String.annotate({ format: "password" }),
@@ -4235,34 +4203,30 @@ export type TopicSearchFilter = {
   readonly Value: typeof Schema_String.Type;
 };
 
-export const TopicTemplate: Schema_Codec<TopicTemplate> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicTemplate> =>
-      Schema_Struct({
-        TemplateType: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
-          ),
+export const TopicTemplate: Codec<TopicTemplate> = /* @__PURE__ */ suspend(
+  (): Codec<TopicTemplate> =>
+    Struct({
+      TemplateType: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
-        Slots: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Slot))),
-      }).annotate({ identifier: "TopicTemplate" }),
-  );
+      ),
+      Slots: optionalKey(optionalRestJsonMember(Schema_Array(Slot))),
+    }).annotate({ identifier: "TopicTemplate" }),
+);
 
 export type TopicTemplate = {
   readonly TemplateType?: typeof Schema_String.Type;
   readonly Slots?: ReadonlyArray<Slot>;
 };
 
-export const ProfileLimitValue: Schema_Codec<ProfileLimitValue> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ProfileLimitValue> =>
-      Schema_Struct({
+export const ProfileLimitValue: Codec<ProfileLimitValue> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ProfileLimitValue> =>
+      Struct({
         maxValue: Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(0).annotate({
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
@@ -4275,17 +4239,77 @@ export type ProfileLimitValue = {
   readonly unit: LimitUnit;
 };
 
-export const TemplateSourceAnalysis: Schema_Codec<TemplateSourceAnalysis> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TemplateSourceAnalysis> =>
-      Schema_Struct({
+export const QuickAuthenticationConfigurationDetailInput: Codec<QuickAuthenticationConfigurationDetailInput> =
+  /* @__PURE__ */ suspend(
+    (): Codec<QuickAuthenticationConfigurationDetailInput> =>
+      Union(
+        [
+          Struct({
+            QuickManagedPublicAuthCode:
+              QuickManagedAuthCodeQuickAuthenticationConfigInput,
+          }).annotate({ title: "QuickManagedPublicAuthCode" }),
+        ],
+        {
+          mode: "oneOf",
+        },
+      ).annotate({ identifier: "QuickAuthenticationConfigurationDetailInput" }),
+  );
+
+export type QuickAuthenticationConfigurationDetailInput = {
+  readonly QuickManagedPublicAuthCode: QuickManagedAuthCodeQuickAuthenticationConfigInput;
+};
+
+export const QuickAuthenticationConfigurationDetailCreateOutput: Codec<QuickAuthenticationConfigurationDetailCreateOutput> =
+  /* @__PURE__ */ suspend(
+    (): Codec<QuickAuthenticationConfigurationDetailCreateOutput> =>
+      Union(
+        [
+          Struct({
+            QuickManagedPublicAuthCode:
+              QuickManagedPublicAuthCodeQuickAuthenticationConfig,
+          }).annotate({ title: "QuickManagedPublicAuthCode" }),
+        ],
+        {
+          mode: "oneOf",
+        },
+      ).annotate({
+        identifier: "QuickAuthenticationConfigurationDetailCreateOutput",
+      }),
+  );
+
+export type QuickAuthenticationConfigurationDetailCreateOutput = {
+  readonly QuickManagedPublicAuthCode: QuickManagedPublicAuthCodeQuickAuthenticationConfig;
+};
+
+export const QuickAuthenticationConfigurationDetail: Codec<QuickAuthenticationConfigurationDetail> =
+  /* @__PURE__ */ suspend(
+    (): Codec<QuickAuthenticationConfigurationDetail> =>
+      Union(
+        [
+          Struct({
+            QuickManagedPublicAuthCode:
+              QuickManagedPublicAuthCodeQuickAuthenticationConfig,
+          }).annotate({ title: "QuickManagedPublicAuthCode" }),
+        ],
+        {
+          mode: "oneOf",
+        },
+      ).annotate({ identifier: "QuickAuthenticationConfigurationDetail" }),
+  );
+
+export type QuickAuthenticationConfigurationDetail = {
+  readonly QuickManagedPublicAuthCode: QuickManagedPublicAuthCodeQuickAuthenticationConfig;
+};
+
+export const TemplateSourceAnalysis: Codec<TemplateSourceAnalysis> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TemplateSourceAnalysis> =>
+      Struct({
         Arn: Schema_String,
-        DataSetReferences: Schema_Array(DataSetReference).check(
-          Schema_isMinLength(0),
-        ),
-        TopicReferences: Schema_optionalKey(
+        DataSetReferences: Schema_Array(DataSetReference).check(isMinLength(0)),
+        TopicReferences: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(TopicReference).check(Schema_isMinLength(1)),
+            Schema_Array(TopicReference).check(isMinLength(1)),
           ),
         ),
       }).annotate({ identifier: "TemplateSourceAnalysis" }),
@@ -4297,20 +4321,20 @@ export type TemplateSourceAnalysis = {
   readonly TopicReferences?: ReadonlyArray<TopicReference>;
 };
 
-export const RowAlternateColorOptions: Schema_Codec<RowAlternateColorOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RowAlternateColorOptions> =>
-      Schema_Struct({
-        Status: Schema_optionalKey(optionalRestJsonMember(WidgetStatus)),
-        RowAlternateColors: Schema_optionalKey(
+export const RowAlternateColorOptions: Codec<RowAlternateColorOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RowAlternateColorOptions> =>
+      Struct({
+        Status: optionalKey(optionalRestJsonMember(WidgetStatus)),
+        RowAlternateColors: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(Schema_String.check(schemaPattern_61)).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(1),
+            Schema_Array(Schema_String.check(schemaPattern_69)).check(
+              isMinLength(0),
+              isMaxLength(1),
             ),
           ),
         ),
-        UsePrimaryBackgroundColor: Schema_optionalKey(
+        UsePrimaryBackgroundColor: optionalKey(
           optionalRestJsonMember(WidgetStatus),
         ),
       }).annotate({ identifier: "RowAlternateColorOptions" }),
@@ -4322,19 +4346,19 @@ export type RowAlternateColorOptions = {
   readonly UsePrimaryBackgroundColor?: WidgetStatus;
 };
 
-export const ParameterSelectableValues: Schema_Codec<ParameterSelectableValues> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ParameterSelectableValues> =>
-      Schema_Struct({
-        Values: Schema_optionalKey(
+export const ParameterSelectableValues: Codec<ParameterSelectableValues> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ParameterSelectableValues> =>
+      Struct({
+        Values: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(50000),
+              isMinLength(0),
+              isMaxLength(50000),
             ),
           ),
         ),
-        LinkToDataSetColumn: Schema_optionalKey(
+        LinkToDataSetColumn: optionalKey(
           optionalRestJsonMember(ColumnIdentifier),
         ),
       }).annotate({ identifier: "ParameterSelectableValues" }),
@@ -4345,10 +4369,10 @@ export type ParameterSelectableValues = {
   readonly LinkToDataSetColumn?: ColumnIdentifier;
 };
 
-export const NumericEqualityDrillDownFilter: Schema_Codec<NumericEqualityDrillDownFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NumericEqualityDrillDownFilter> =>
-      Schema_Struct({
+export const NumericEqualityDrillDownFilter: Codec<NumericEqualityDrillDownFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<NumericEqualityDrillDownFilter> =>
+      Struct({
         Column: ColumnIdentifier,
         Value: Schema_Number.annotate({ format: "double", default: 0 }).check(
           Schema_isFinite(),
@@ -4361,11 +4385,11 @@ export type NumericEqualityDrillDownFilter = {
   readonly Value: typeof Schema_Number.Type;
 };
 
-export const QueryExecutionOptions: Schema_Codec<QueryExecutionOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<QueryExecutionOptions> =>
-      Schema_Struct({
-        QueryExecutionMode: Schema_optionalKey(
+export const QueryExecutionOptions: Codec<QueryExecutionOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<QueryExecutionOptions> =>
+      Struct({
+        QueryExecutionMode: optionalKey(
           optionalRestJsonMember(QueryExecutionMode),
         ),
       }).annotate({ identifier: "QueryExecutionOptions" }),
@@ -4375,11 +4399,11 @@ export type QueryExecutionOptions = {
   readonly QueryExecutionMode?: QueryExecutionMode;
 };
 
-export const SheetLayoutElementMaximizationOption: Schema_Codec<SheetLayoutElementMaximizationOption> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SheetLayoutElementMaximizationOption> =>
-      Schema_Struct({
-        AvailabilityStatus: Schema_optionalKey(
+export const SheetLayoutElementMaximizationOption: Codec<SheetLayoutElementMaximizationOption> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SheetLayoutElementMaximizationOption> =>
+      Struct({
+        AvailabilityStatus: optionalKey(
           optionalRestJsonMember(DashboardBehavior),
         ),
       }).annotate({ identifier: "SheetLayoutElementMaximizationOption" }),
@@ -4389,11 +4413,11 @@ export type SheetLayoutElementMaximizationOption = {
   readonly AvailabilityStatus?: DashboardBehavior;
 };
 
-export const VisualMenuOption: Schema_Codec<VisualMenuOption> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<VisualMenuOption> =>
-      Schema_Struct({
-        AvailabilityStatus: Schema_optionalKey(
+export const VisualMenuOption: Codec<VisualMenuOption> =
+  /* @__PURE__ */ suspend(
+    (): Codec<VisualMenuOption> =>
+      Struct({
+        AvailabilityStatus: optionalKey(
           optionalRestJsonMember(DashboardBehavior),
         ),
       }).annotate({ identifier: "VisualMenuOption" }),
@@ -4403,11 +4427,11 @@ export type VisualMenuOption = {
   readonly AvailabilityStatus?: DashboardBehavior;
 };
 
-export const VisualAxisSortOption: Schema_Codec<VisualAxisSortOption> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<VisualAxisSortOption> =>
-      Schema_Struct({
-        AvailabilityStatus: Schema_optionalKey(
+export const VisualAxisSortOption: Codec<VisualAxisSortOption> =
+  /* @__PURE__ */ suspend(
+    (): Codec<VisualAxisSortOption> =>
+      Struct({
+        AvailabilityStatus: optionalKey(
           optionalRestJsonMember(DashboardBehavior),
         ),
       }).annotate({ identifier: "VisualAxisSortOption" }),
@@ -4417,11 +4441,11 @@ export type VisualAxisSortOption = {
   readonly AvailabilityStatus?: DashboardBehavior;
 };
 
-export const QuickSuiteActionsOption: Schema_Codec<QuickSuiteActionsOption> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<QuickSuiteActionsOption> =>
-      Schema_Struct({
-        AvailabilityStatus: Schema_optionalKey(
+export const QuickSuiteActionsOption: Codec<QuickSuiteActionsOption> =
+  /* @__PURE__ */ suspend(
+    (): Codec<QuickSuiteActionsOption> =>
+      Struct({
+        AvailabilityStatus: optionalKey(
           optionalRestJsonMember(DashboardBehavior),
         ),
       }).annotate({ identifier: "QuickSuiteActionsOption" }),
@@ -4431,11 +4455,11 @@ export type QuickSuiteActionsOption = {
   readonly AvailabilityStatus?: DashboardBehavior;
 };
 
-export const TextBoxMenuOption: Schema_Codec<TextBoxMenuOption> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TextBoxMenuOption> =>
-      Schema_Struct({
-        AvailabilityStatus: Schema_optionalKey(
+export const TextBoxMenuOption: Codec<TextBoxMenuOption> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TextBoxMenuOption> =>
+      Struct({
+        AvailabilityStatus: optionalKey(
           optionalRestJsonMember(DashboardBehavior),
         ),
       }).annotate({ identifier: "TextBoxMenuOption" }),
@@ -4445,13 +4469,11 @@ export type TextBoxMenuOption = {
   readonly AvailabilityStatus?: DashboardBehavior;
 };
 
-export const SheetControlsOption: Schema_Codec<SheetControlsOption> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SheetControlsOption> =>
-      Schema_Struct({
-        VisibilityState: Schema_optionalKey(
-          optionalRestJsonMember(DashboardUIState),
-        ),
+export const SheetControlsOption: Codec<SheetControlsOption> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SheetControlsOption> =>
+      Struct({
+        VisibilityState: optionalKey(optionalRestJsonMember(DashboardUIState)),
       }).annotate({ identifier: "SheetControlsOption" }),
   );
 
@@ -4459,22 +4481,22 @@ export type SheetControlsOption = {
   readonly VisibilityState?: DashboardUIState;
 };
 
-export const StringDatasetParameter: Schema_Codec<StringDatasetParameter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<StringDatasetParameter> =>
-      Schema_Struct({
+export const StringDatasetParameter: Codec<StringDatasetParameter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<StringDatasetParameter> =>
+      Struct({
         Id: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(128),
-          schemaPattern_53,
+          isMinLength(1),
+          isMaxCodePoints(128),
+          schemaPattern_60,
         ),
         Name: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-          schemaPattern_54,
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_61,
         ),
         ValueType: DatasetParameterValueType,
-        DefaultValues: Schema_optionalKey(
+        DefaultValues: optionalKey(
           optionalRestJsonMember(StringDatasetParameterDefaultValues),
         ),
       }).annotate({ identifier: "StringDatasetParameter" }),
@@ -4487,10 +4509,10 @@ export type StringDatasetParameter = {
   readonly DefaultValues?: StringDatasetParameterDefaultValues;
 };
 
-export const TimeRangeDrillDownFilter: Schema_Codec<TimeRangeDrillDownFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TimeRangeDrillDownFilter> =>
-      Schema_Struct({
+export const TimeRangeDrillDownFilter: Codec<TimeRangeDrillDownFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TimeRangeDrillDownFilter> =>
+      Struct({
         Column: ColumnIdentifier,
         RangeMinimum: Schema_Number.annotate({ format: "double" }).check(
           Schema_isFinite(),
@@ -4509,47 +4531,43 @@ export type TimeRangeDrillDownFilter = {
   readonly TimeGranularity: TimeGranularity;
 };
 
-export const RedshiftParameters: Schema_Codec<RedshiftParameters> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RedshiftParameters> =>
-      Schema_Struct({
-        Host: Schema_optionalKey(
+export const RedshiftParameters: Codec<RedshiftParameters> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RedshiftParameters> =>
+      Struct({
+        Host: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(256),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
           ),
         ),
-        Port: Schema_optionalKey(
+        Port: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ default: 0 }).check(
               Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(0).annotate({
+              isGreaterThanOrEqualTo(0).annotate({
                 expected: "a value greater than or equal to 0",
               }),
-              Schema_isLessThanOrEqualTo(65535).annotate({
+              isLessThanOrEqualTo(65535).annotate({
                 expected: "a value less than or equal to 65535",
               }),
             ),
           ),
         ),
-        Database: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(128),
-        ),
-        ClusterId: Schema_optionalKey(
+        Database: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+        FederatedCatalog: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(64),
-            ),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(127)),
           ),
         ),
-        IAMParameters: Schema_optionalKey(
+        ClusterId: optionalKey(
+          optionalRestJsonMember(
+            Schema_String.check(isMinLength(1), isMaxCodePoints(64)),
+          ),
+        ),
+        IAMParameters: optionalKey(
           optionalRestJsonMember(RedshiftIAMParameters),
         ),
-        IdentityCenterConfiguration: Schema_optionalKey(
+        IdentityCenterConfiguration: optionalKey(
           optionalRestJsonMember(IdentityCenterConfiguration),
         ),
       }).annotate({ identifier: "RedshiftParameters" }),
@@ -4559,93 +4577,72 @@ export type RedshiftParameters = {
   readonly Host?: typeof Schema_String.Type;
   readonly Port?: typeof Schema_Number.Type;
   readonly Database: typeof Schema_String.Type;
+  readonly FederatedCatalog?: typeof Schema_String.Type;
   readonly ClusterId?: typeof Schema_String.Type;
   readonly IAMParameters?: RedshiftIAMParameters;
   readonly IdentityCenterConfiguration?: IdentityCenterConfiguration;
 };
 
-export const S3Parameters: Schema_Codec<S3Parameters> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<S3Parameters> =>
-      Schema_Struct({
-        ManifestFileLocation: ManifestFileLocation,
-        RoleArn: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(20),
-              Schema_isMaxCodePoints(2048),
-            ),
-          ),
+export const S3Parameters: Codec<S3Parameters> = /* @__PURE__ */ suspend(
+  (): Codec<S3Parameters> =>
+    Struct({
+      ManifestFileLocation: ManifestFileLocation,
+      RoleArn: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(20), isMaxCodePoints(2048)),
         ),
-      }).annotate({ identifier: "S3Parameters" }),
-  );
+      ),
+    }).annotate({ identifier: "S3Parameters" }),
+);
 
 export type S3Parameters = {
   readonly ManifestFileLocation: ManifestFileLocation;
   readonly RoleArn?: typeof Schema_String.Type;
 };
 
-export const WebCrawlerParameters: Schema_Codec<WebCrawlerParameters> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<WebCrawlerParameters> =>
-      Schema_Struct({
+export const WebCrawlerParameters: Codec<WebCrawlerParameters> =
+  /* @__PURE__ */ suspend(
+    (): Codec<WebCrawlerParameters> =>
+      Struct({
         WebCrawlerAuthType: WebCrawlerAuthType,
-        UsernameFieldXpath: Schema_optionalKey(
+        UsernameFieldXpath: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1024),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
           ),
         ),
-        PasswordFieldXpath: Schema_optionalKey(
+        PasswordFieldXpath: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1024),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
           ),
         ),
-        UsernameButtonXpath: Schema_optionalKey(
+        UsernameButtonXpath: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1024),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
           ),
         ),
-        PasswordButtonXpath: Schema_optionalKey(
+        PasswordButtonXpath: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1024),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
           ),
         ),
-        LoginPageUrl: Schema_optionalKey(
+        LoginPageUrl: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1024),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
           ),
         ),
-        WebProxyHostName: Schema_optionalKey(
+        WebProxyHostName: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(256),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
           ),
         ),
-        WebProxyPortNumber: Schema_optionalKey(
+        WebProxyPortNumber: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ default: 0 }).check(
               Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(0).annotate({
+              isGreaterThanOrEqualTo(0).annotate({
                 expected: "a value greater than or equal to 0",
               }),
-              Schema_isLessThanOrEqualTo(65535).annotate({
+              isLessThanOrEqualTo(65535).annotate({
                 expected: "a value less than or equal to 65535",
               }),
             ),
@@ -4665,31 +4662,25 @@ export type WebCrawlerParameters = {
   readonly WebProxyPortNumber?: typeof Schema_Number.Type;
 };
 
-export const SharePointParameters: Schema_Codec<SharePointParameters> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SharePointParameters> =>
-      Schema_Struct({
+export const SharePointParameters: Codec<SharePointParameters> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SharePointParameters> =>
+      Struct({
         SharePointDomain: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(1024),
+          isMinLength(1),
+          isMaxCodePoints(1024),
         ),
-        TenantId: Schema_optionalKey(
+        TenantId: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(100),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(100)),
           ),
         ),
-        ClientId: Schema_optionalKey(
+        ClientId: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(100),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(100)),
           ),
         ),
-        AuthType: Schema_optionalKey(optionalRestJsonMember(AuthType)),
+        AuthType: optionalKey(optionalRestJsonMember(AuthType)),
       }).annotate({ identifier: "SharePointParameters" }),
   );
 
@@ -4700,27 +4691,21 @@ export type SharePointParameters = {
   readonly AuthType?: AuthType;
 };
 
-export const OneDriveParameters: Schema_Codec<OneDriveParameters> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<OneDriveParameters> =>
-      Schema_Struct({
-        TenantId: Schema_optionalKey(
+export const OneDriveParameters: Codec<OneDriveParameters> =
+  /* @__PURE__ */ suspend(
+    (): Codec<OneDriveParameters> =>
+      Struct({
+        TenantId: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(100),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(100)),
           ),
         ),
-        ClientId: Schema_optionalKey(
+        ClientId: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(100),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(100)),
           ),
         ),
-        AuthType: Schema_optionalKey(optionalRestJsonMember(AuthType)),
+        AuthType: optionalKey(optionalRestJsonMember(AuthType)),
       }).annotate({ identifier: "OneDriveParameters" }),
   );
 
@@ -4730,12 +4715,12 @@ export type OneDriveParameters = {
   readonly AuthType?: AuthType;
 };
 
-export const VideoExtractionConfiguration: Schema_Codec<VideoExtractionConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<VideoExtractionConfiguration> =>
-      Schema_Struct({
+export const VideoExtractionConfiguration: Codec<VideoExtractionConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<VideoExtractionConfiguration> =>
+      Struct({
         videoExtractionStatus: VideoExtractionStatus,
-        videoExtractionType: Schema_optionalKey(
+        videoExtractionType: optionalKey(
           optionalRestJsonMember(VideoExtractionType),
         ),
       }).annotate({ identifier: "VideoExtractionConfiguration" }),
@@ -4746,10 +4731,10 @@ export type VideoExtractionConfiguration = {
   readonly videoExtractionType?: VideoExtractionType;
 };
 
-export const TopicV2DataSetRelation: Schema_Codec<TopicV2DataSetRelation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicV2DataSetRelation> =>
-      Schema_Struct({
+export const TopicV2DataSetRelation: Codec<TopicV2DataSetRelation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopicV2DataSetRelation> =>
+      Struct({
         Left: TopicV2DataSetRelationEndpoint,
         Right: TopicV2DataSetRelationEndpoint,
       }).annotate({ identifier: "TopicV2DataSetRelation" }),
@@ -4760,87 +4745,41 @@ export type TopicV2DataSetRelation = {
   readonly Right: TopicV2DataSetRelationEndpoint;
 };
 
-export const OutputColumn: Schema_Codec<OutputColumn> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<OutputColumn> =>
-      Schema_Struct({
-        Name: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(128),
-            ),
-          ),
-        ),
-        Id: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(64),
-            ),
-          ),
-        ),
-        Description: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.annotate({ format: "password" }).check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(500),
-            ),
-          ),
-        ),
-        Type: Schema_optionalKey(optionalRestJsonMember(ColumnDataType)),
-        SubType: Schema_optionalKey(optionalRestJsonMember(ColumnDataSubType)),
-      }).annotate({ identifier: "OutputColumn" }),
-  );
-
-export type OutputColumn = {
-  readonly Name?: typeof Schema_String.Type;
-  readonly Id?: typeof Schema_String.Type;
-  readonly Description?: typeof Schema_String.Type;
-  readonly Type?: ColumnDataType;
-  readonly SubType?: ColumnDataSubType;
-};
-
-export const NamespaceError: Schema_Codec<NamespaceError> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NamespaceError> =>
-      Schema_Struct({
-        Type: Schema_optionalKey(optionalRestJsonMember(NamespaceErrorType)),
-        Message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      }).annotate({ identifier: "NamespaceError" }),
-  );
+export const NamespaceError: Codec<NamespaceError> = /* @__PURE__ */ suspend(
+  (): Codec<NamespaceError> =>
+    Struct({
+      Type: optionalKey(optionalRestJsonMember(NamespaceErrorType)),
+      Message: optionalKey(optionalRestJsonMember(Schema_String)),
+    }).annotate({ identifier: "NamespaceError" }),
+);
 
 export type NamespaceError = {
   readonly Type?: NamespaceErrorType;
   readonly Message?: typeof Schema_String.Type;
 };
 
-export const NetworkInterface: Schema_Codec<NetworkInterface> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NetworkInterface> =>
-      Schema_Struct({
-        SubnetId: Schema_optionalKey(
+export const NetworkInterface: Codec<NetworkInterface> =
+  /* @__PURE__ */ suspend(
+    (): Codec<NetworkInterface> =>
+      Struct({
+        SubnetId: optionalKey(
           optionalRestJsonMember(
             Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(255),
-              schemaPattern_30,
+              isMinLength(1),
+              isMaxCodePoints(255),
+              schemaPattern_34,
             ),
           ),
         ),
-        AvailabilityZone: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String),
-        ),
-        ErrorMessage: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        Status: Schema_optionalKey(
-          optionalRestJsonMember(NetworkInterfaceStatus),
-        ),
-        NetworkInterfaceId: Schema_optionalKey(
+        AvailabilityZone: optionalKey(optionalRestJsonMember(Schema_String)),
+        ErrorMessage: optionalKey(optionalRestJsonMember(Schema_String)),
+        Status: optionalKey(optionalRestJsonMember(NetworkInterfaceStatus)),
+        NetworkInterfaceId: optionalKey(
           optionalRestJsonMember(
             Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(255),
-              schemaPattern_63,
+              isMinCodePoints(0),
+              isMaxCodePoints(255),
+              schemaPattern_71,
             ),
           ),
         ),
@@ -4855,10 +4794,10 @@ export type NetworkInterface = {
   readonly NetworkInterfaceId?: typeof Schema_String.Type;
 };
 
-export const RegisteredUserDashboardVisualEmbeddingConfiguration: Schema_Codec<RegisteredUserDashboardVisualEmbeddingConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RegisteredUserDashboardVisualEmbeddingConfiguration> =>
-      Schema_Struct({
+export const RegisteredUserDashboardVisualEmbeddingConfiguration: Codec<RegisteredUserDashboardVisualEmbeddingConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RegisteredUserDashboardVisualEmbeddingConfiguration> =>
+      Struct({
         InitialDashboardVisualId: DashboardVisualId,
       }).annotate({
         identifier: "RegisteredUserDashboardVisualEmbeddingConfiguration",
@@ -4869,63 +4808,55 @@ export type RegisteredUserDashboardVisualEmbeddingConfiguration = {
   readonly InitialDashboardVisualId: DashboardVisualId;
 };
 
-export const TopicSortClause: Schema_Codec<TopicSortClause> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicSortClause> =>
-      Schema_Struct({
-        Operand: Schema_optionalKey(optionalRestJsonMember(Identifier)),
-        SortDirection: Schema_optionalKey(
-          optionalRestJsonMember(TopicSortDirection),
-        ),
-      }).annotate({ identifier: "TopicSortClause" }),
-  );
+export const TopicSortClause: Codec<TopicSortClause> = /* @__PURE__ */ suspend(
+  (): Codec<TopicSortClause> =>
+    Struct({
+      Operand: optionalKey(optionalRestJsonMember(Identifier)),
+      SortDirection: optionalKey(optionalRestJsonMember(TopicSortDirection)),
+    }).annotate({ identifier: "TopicSortClause" }),
+);
 
 export type TopicSortClause = {
   readonly Operand?: Identifier;
   readonly SortDirection?: TopicSortDirection;
 };
 
-export const NamedEntitySort: Schema_Codec<NamedEntitySort> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NamedEntitySort> =>
-      Schema_Struct({
-        FieldName: Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
-        Direction: TopicSortDirection,
-      }).annotate({ identifier: "NamedEntitySort" }),
-  );
+export const NamedEntitySort: Codec<NamedEntitySort> = /* @__PURE__ */ suspend(
+  (): Codec<NamedEntitySort> =>
+    Struct({
+      FieldName: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+      Direction: TopicSortDirection,
+    }).annotate({ identifier: "NamedEntitySort" }),
+);
 
 export type NamedEntitySort = {
   readonly FieldName: typeof Schema_String.Type;
   readonly Direction: TopicSortDirection;
 };
 
-export const NavbarStyle: Schema_Codec<NavbarStyle> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NavbarStyle> =>
-      Schema_Struct({
-        GlobalNavbar: Schema_optionalKey(optionalRestJsonMember(Palette)),
-        ContextualNavbar: Schema_optionalKey(optionalRestJsonMember(Palette)),
-      }).annotate({ identifier: "NavbarStyle" }),
-  );
+export const NavbarStyle: Codec<NavbarStyle> = /* @__PURE__ */ suspend(
+  (): Codec<NavbarStyle> =>
+    Struct({
+      GlobalNavbar: optionalKey(optionalRestJsonMember(Palette)),
+      ContextualNavbar: optionalKey(optionalRestJsonMember(Palette)),
+    }).annotate({ identifier: "NavbarStyle" }),
+);
 
 export type NavbarStyle = {
   readonly GlobalNavbar?: Palette;
   readonly ContextualNavbar?: Palette;
 };
 
-export const ScheduleRefreshOnEntity: Schema_Codec<ScheduleRefreshOnEntity> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ScheduleRefreshOnEntity> =>
-      Schema_Struct({
-        DayOfWeek: Schema_optionalKey(optionalRestJsonMember(DayOfWeek)),
-        DayOfMonth: Schema_optionalKey(
+export const ScheduleRefreshOnEntity: Codec<ScheduleRefreshOnEntity> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ScheduleRefreshOnEntity> =>
+      Struct({
+        DayOfWeek: optionalKey(optionalRestJsonMember(DayOfWeek)),
+        DayOfMonth: optionalKey(
           optionalRestJsonMember(
             Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(17),
+              isMinLength(1),
+              isMaxCodePoints(17),
               schemaPattern_68,
             ),
           ),
@@ -4938,32 +4869,23 @@ export type ScheduleRefreshOnEntity = {
   readonly DayOfMonth?: typeof Schema_String.Type;
 };
 
-export const TileStyle: Schema_Codec<TileStyle> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TileStyle> =>
-      Schema_Struct({
-        BackgroundColor: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String),
+export const TileStyle: Codec<TileStyle> = /* @__PURE__ */ suspend(
+  (): Codec<TileStyle> =>
+    Struct({
+      BackgroundColor: optionalKey(optionalRestJsonMember(Schema_String)),
+      Border: optionalKey(optionalRestJsonMember(BorderStyle)),
+      BorderRadius: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(50)),
         ),
-        Border: Schema_optionalKey(optionalRestJsonMember(BorderStyle)),
-        BorderRadius: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(50),
-            ),
-          ),
+      ),
+      Padding: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(200)),
         ),
-        Padding: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(200),
-            ),
-          ),
-        ),
-      }).annotate({ identifier: "TileStyle" }),
-  );
+      ),
+    }).annotate({ identifier: "TileStyle" }),
+);
 
 export type TileStyle = {
   readonly BackgroundColor?: typeof Schema_String.Type;
@@ -4972,24 +4894,23 @@ export type TileStyle = {
   readonly Padding?: typeof Schema_String.Type;
 };
 
-export const TileLayoutStyle: Schema_Codec<TileLayoutStyle> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TileLayoutStyle> =>
-      Schema_Struct({
-        Gutter: Schema_optionalKey(optionalRestJsonMember(GutterStyle)),
-        Margin: Schema_optionalKey(optionalRestJsonMember(MarginStyle)),
-      }).annotate({ identifier: "TileLayoutStyle" }),
-  );
+export const TileLayoutStyle: Codec<TileLayoutStyle> = /* @__PURE__ */ suspend(
+  (): Codec<TileLayoutStyle> =>
+    Struct({
+      Gutter: optionalKey(optionalRestJsonMember(GutterStyle)),
+      Margin: optionalKey(optionalRestJsonMember(MarginStyle)),
+    }).annotate({ identifier: "TileLayoutStyle" }),
+);
 
 export type TileLayoutStyle = {
   readonly Gutter?: GutterStyle;
   readonly Margin?: MarginStyle;
 };
 
-export const SnapshotS3DestinationConfiguration: Schema_Codec<SnapshotS3DestinationConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SnapshotS3DestinationConfiguration> =>
-      Schema_Struct({
+export const SnapshotS3DestinationConfiguration: Codec<SnapshotS3DestinationConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SnapshotS3DestinationConfiguration> =>
+      Struct({
         BucketConfiguration: S3BucketConfiguration,
       }).annotate({ identifier: "SnapshotS3DestinationConfiguration" }),
   );
@@ -4998,11 +4919,11 @@ export type SnapshotS3DestinationConfiguration = {
   readonly BucketConfiguration: S3BucketConfiguration;
 };
 
-export const RefreshFailureEmailAlert: Schema_Codec<RefreshFailureEmailAlert> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RefreshFailureEmailAlert> =>
-      Schema_Struct({
-        AlertStatus: Schema_optionalKey(
+export const RefreshFailureEmailAlert: Codec<RefreshFailureEmailAlert> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RefreshFailureEmailAlert> =>
+      Struct({
+        AlertStatus: optionalKey(
           optionalRestJsonMember(RefreshFailureAlertStatus),
         ),
       }).annotate({ identifier: "RefreshFailureEmailAlert" }),
@@ -5012,31 +4933,28 @@ export type RefreshFailureEmailAlert = {
   readonly AlertStatus?: RefreshFailureAlertStatus;
 };
 
-export const ThemeError: Schema_Codec<ThemeError> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ThemeError> =>
-      Schema_Struct({
-        Type: Schema_optionalKey(optionalRestJsonMember(ThemeErrorType)),
-        Message: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern_34)),
-        ),
-      }).annotate({ identifier: "ThemeError" }),
-  );
+export const ThemeError: Codec<ThemeError> = /* @__PURE__ */ suspend(
+  (): Codec<ThemeError> =>
+    Struct({
+      Type: optionalKey(optionalRestJsonMember(ThemeErrorType)),
+      Message: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_38)),
+      ),
+    }).annotate({ identifier: "ThemeError" }),
+);
 
 export type ThemeError = {
   readonly Type?: ThemeErrorType;
   readonly Message?: typeof Schema_String.Type;
 };
 
-export const TopicIRComparisonMethod: Schema_Codec<TopicIRComparisonMethod> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicIRComparisonMethod> =>
-      Schema_Struct({
-        Type: Schema_optionalKey(optionalRestJsonMember(ComparisonMethodType)),
-        Period: Schema_optionalKey(
-          optionalRestJsonMember(TopicTimeGranularity),
-        ),
-        WindowSize: Schema_optionalKey(
+export const TopicIRComparisonMethod: Codec<TopicIRComparisonMethod> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopicIRComparisonMethod> =>
+      Struct({
+        Type: optionalKey(optionalRestJsonMember(ComparisonMethodType)),
+        Period: optionalKey(optionalRestJsonMember(TopicTimeGranularity)),
+        WindowSize: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
           ),
@@ -5050,16 +4968,16 @@ export type TopicIRComparisonMethod = {
   readonly WindowSize?: typeof Schema_Number.Type;
 };
 
-export const TopicSingularFilterConstant: Schema_Codec<TopicSingularFilterConstant> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicSingularFilterConstant> =>
-      Schema_Struct({
-        ConstantType: Schema_optionalKey(optionalRestJsonMember(ConstantType)),
-        SingularConstant: Schema_optionalKey(
+export const TopicSingularFilterConstant: Codec<TopicSingularFilterConstant> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopicSingularFilterConstant> =>
+      Struct({
+        ConstantType: optionalKey(optionalRestJsonMember(ConstantType)),
+        SingularConstant: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "password" }).check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
+              isMinCodePoints(0),
+              isMaxCodePoints(256),
             ),
           ),
         ),
@@ -5074,11 +4992,11 @@ export type TopicSingularFilterConstant = {
   readonly SingularConstant?: typeof Schema_String.Type;
 };
 
-export const SheetImageSource: Schema_Codec<SheetImageSource> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SheetImageSource> =>
-      Schema_Struct({
-        SheetImageStaticFileSource: Schema_optionalKey(
+export const SheetImageSource: Codec<SheetImageSource> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SheetImageSource> =>
+      Struct({
+        SheetImageStaticFileSource: optionalKey(
           optionalRestJsonMember(SheetImageStaticFileSource),
         ),
       }).annotate({ identifier: "SheetImageSource" }),
@@ -5088,13 +5006,11 @@ export type SheetImageSource = {
   readonly SheetImageStaticFileSource?: SheetImageStaticFileSource;
 };
 
-export const SheetImageScalingConfiguration: Schema_Codec<SheetImageScalingConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SheetImageScalingConfiguration> =>
-      Schema_Struct({
-        ScalingType: Schema_optionalKey(
-          optionalRestJsonMember(SheetImageScalingType),
-        ),
+export const SheetImageScalingConfiguration: Codec<SheetImageScalingConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SheetImageScalingConfiguration> =>
+      Struct({
+        ScalingType: optionalKey(optionalRestJsonMember(SheetImageScalingType)),
       }).annotate({ identifier: "SheetImageScalingConfiguration" }),
   );
 
@@ -5102,14 +5018,12 @@ export type SheetImageScalingConfiguration = {
   readonly ScalingType?: SheetImageScalingType;
 };
 
-export const SheetImageTooltipConfiguration: Schema_Codec<SheetImageTooltipConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SheetImageTooltipConfiguration> =>
-      Schema_Struct({
-        TooltipText: Schema_optionalKey(
-          optionalRestJsonMember(SheetImageTooltipText),
-        ),
-        Visibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
+export const SheetImageTooltipConfiguration: Codec<SheetImageTooltipConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SheetImageTooltipConfiguration> =>
+      Struct({
+        TooltipText: optionalKey(optionalRestJsonMember(SheetImageTooltipText)),
+        Visibility: optionalKey(optionalRestJsonMember(Visibility)),
       }).annotate({ identifier: "SheetImageTooltipConfiguration" }),
   );
 
@@ -5118,54 +5032,52 @@ export type SheetImageTooltipConfiguration = {
   readonly Visibility?: Visibility;
 };
 
-export const VisualMessageConfiguration: Schema_Codec<VisualMessageConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<VisualMessageConfiguration> =>
-      Schema_Struct({
-        Enabled: Schema_optionalKey(
+export const VisualMessageConfiguration: Codec<VisualMessageConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<VisualMessageConfiguration> =>
+      Struct({
+        Enabled: optionalKey(
           optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
         ),
-        Title: Schema_optionalKey(
+        Title: optionalKey(
           optionalRestJsonMember(
             Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(120),
-              schemaPattern_70,
+              isMinCodePoints(0),
+              isMaxCodePoints(120),
+              schemaPattern_78,
             ),
           ),
         ),
-        TitleVisibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
-        Description: Schema_optionalKey(
+        TitleVisibility: optionalKey(optionalRestJsonMember(Visibility)),
+        Description: optionalKey(
           optionalRestJsonMember(
             Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(120),
-              schemaPattern_70,
+              isMinCodePoints(0),
+              isMaxCodePoints(120),
+              schemaPattern_78,
             ),
           ),
         ),
-        DescriptionVisibility: Schema_optionalKey(
-          optionalRestJsonMember(Visibility),
-        ),
-        LinkText: Schema_optionalKey(
+        DescriptionVisibility: optionalKey(optionalRestJsonMember(Visibility)),
+        LinkText: optionalKey(
           optionalRestJsonMember(
             Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(120),
-              schemaPattern_70,
+              isMinCodePoints(0),
+              isMaxCodePoints(120),
+              schemaPattern_78,
             ),
           ),
         ),
-        LinkUrl: Schema_optionalKey(
+        LinkUrl: optionalKey(
           optionalRestJsonMember(
             Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(120),
-              schemaPattern_71,
+              isMinCodePoints(0),
+              isMaxCodePoints(120),
+              schemaPattern_79,
             ),
           ),
         ),
-        LinkVisibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
+        LinkVisibility: optionalKey(optionalRestJsonMember(Visibility)),
       }).annotate({ identifier: "VisualMessageConfiguration" }),
   );
 
@@ -5180,17 +5092,14 @@ export type VisualMessageConfiguration = {
   readonly LinkVisibility?: Visibility;
 };
 
-export const SheetControlInfoIconLabelOptions: Schema_Codec<SheetControlInfoIconLabelOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SheetControlInfoIconLabelOptions> =>
-      Schema_Struct({
-        Visibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
-        InfoIconText: Schema_optionalKey(
+export const SheetControlInfoIconLabelOptions: Codec<SheetControlInfoIconLabelOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SheetControlInfoIconLabelOptions> =>
+      Struct({
+        Visibility: optionalKey(optionalRestJsonMember(Visibility)),
+        InfoIconText: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(100),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(100)),
           ),
         ),
       }).annotate({ identifier: "SheetControlInfoIconLabelOptions" }),
@@ -5201,11 +5110,11 @@ export type SheetControlInfoIconLabelOptions = {
   readonly InfoIconText?: typeof Schema_String.Type;
 };
 
-export const TextControlPlaceholderOptions: Schema_Codec<TextControlPlaceholderOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TextControlPlaceholderOptions> =>
-      Schema_Struct({
-        Visibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
+export const TextControlPlaceholderOptions: Codec<TextControlPlaceholderOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TextControlPlaceholderOptions> =>
+      Struct({
+        Visibility: optionalKey(optionalRestJsonMember(Visibility)),
       }).annotate({ identifier: "TextControlPlaceholderOptions" }),
   );
 
@@ -5213,14 +5122,14 @@ export type TextControlPlaceholderOptions = {
   readonly Visibility?: Visibility;
 };
 
-export const TablePaginatedReportOptions: Schema_Codec<TablePaginatedReportOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TablePaginatedReportOptions> =>
-      Schema_Struct({
-        VerticalOverflowVisibility: Schema_optionalKey(
+export const TablePaginatedReportOptions: Codec<TablePaginatedReportOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TablePaginatedReportOptions> =>
+      Struct({
+        VerticalOverflowVisibility: optionalKey(
           optionalRestJsonMember(Visibility),
         ),
-        OverflowColumnHeaderVisibility: Schema_optionalKey(
+        OverflowColumnHeaderVisibility: optionalKey(
           optionalRestJsonMember(Visibility),
         ),
       }).annotate({ identifier: "TablePaginatedReportOptions" }),
@@ -5231,14 +5140,14 @@ export type TablePaginatedReportOptions = {
   readonly OverflowColumnHeaderVisibility?: Visibility;
 };
 
-export const PivotTablePaginatedReportOptions: Schema_Codec<PivotTablePaginatedReportOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotTablePaginatedReportOptions> =>
-      Schema_Struct({
-        VerticalOverflowVisibility: Schema_optionalKey(
+export const PivotTablePaginatedReportOptions: Codec<PivotTablePaginatedReportOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotTablePaginatedReportOptions> =>
+      Struct({
+        VerticalOverflowVisibility: optionalKey(
           optionalRestJsonMember(Visibility),
         ),
-        OverflowColumnHeaderVisibility: Schema_optionalKey(
+        OverflowColumnHeaderVisibility: optionalKey(
           optionalRestJsonMember(Visibility),
         ),
       }).annotate({ identifier: "PivotTablePaginatedReportOptions" }),
@@ -5249,17 +5158,14 @@ export type PivotTablePaginatedReportOptions = {
   readonly OverflowColumnHeaderVisibility?: Visibility;
 };
 
-export const PivotTableRowsLabelOptions: Schema_Codec<PivotTableRowsLabelOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotTableRowsLabelOptions> =>
-      Schema_Struct({
-        Visibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
-        CustomLabel: Schema_optionalKey(
+export const PivotTableRowsLabelOptions: Codec<PivotTableRowsLabelOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotTableRowsLabelOptions> =>
+      Struct({
+        Visibility: optionalKey(optionalRestJsonMember(Visibility)),
+        CustomLabel: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1024),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
           ),
         ),
       }).annotate({ identifier: "PivotTableRowsLabelOptions" }),
@@ -5270,23 +5176,17 @@ export type PivotTableRowsLabelOptions = {
   readonly CustomLabel?: typeof Schema_String.Type;
 };
 
-export const PivotTableFieldOption: Schema_Codec<PivotTableFieldOption> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotTableFieldOption> =>
-      Schema_Struct({
-        FieldId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-        ),
-        CustomLabel: Schema_optionalKey(
+export const PivotTableFieldOption: Codec<PivotTableFieldOption> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotTableFieldOption> =>
+      Struct({
+        FieldId: Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
+        CustomLabel: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(2048),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
           ),
         ),
-        Visibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
+        Visibility: optionalKey(optionalRestJsonMember(Visibility)),
       }).annotate({ identifier: "PivotTableFieldOption" }),
   );
 
@@ -5296,11 +5196,11 @@ export type PivotTableFieldOption = {
   readonly Visibility?: Visibility;
 };
 
-export const ProgressBarOptions: Schema_Codec<ProgressBarOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ProgressBarOptions> =>
-      Schema_Struct({
-        Visibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
+export const ProgressBarOptions: Codec<ProgressBarOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ProgressBarOptions> =>
+      Struct({
+        Visibility: optionalKey(optionalRestJsonMember(Visibility)),
       }).annotate({ identifier: "ProgressBarOptions" }),
   );
 
@@ -5308,11 +5208,11 @@ export type ProgressBarOptions = {
   readonly Visibility?: Visibility;
 };
 
-export const TrendArrowOptions: Schema_Codec<TrendArrowOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TrendArrowOptions> =>
-      Schema_Struct({
-        Visibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
+export const TrendArrowOptions: Codec<TrendArrowOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TrendArrowOptions> =>
+      Struct({
+        Visibility: optionalKey(optionalRestJsonMember(Visibility)),
       }).annotate({ identifier: "TrendArrowOptions" }),
   );
 
@@ -5320,11 +5220,11 @@ export type TrendArrowOptions = {
   readonly Visibility?: Visibility;
 };
 
-export const SecondaryValueOptions: Schema_Codec<SecondaryValueOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SecondaryValueOptions> =>
-      Schema_Struct({
-        Visibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
+export const SecondaryValueOptions: Codec<SecondaryValueOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SecondaryValueOptions> =>
+      Struct({
+        Visibility: optionalKey(optionalRestJsonMember(Visibility)),
       }).annotate({ identifier: "SecondaryValueOptions" }),
   );
 
@@ -5332,11 +5232,11 @@ export type SecondaryValueOptions = {
   readonly Visibility?: Visibility;
 };
 
-export const RadarChartAreaStyleSettings: Schema_Codec<RadarChartAreaStyleSettings> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RadarChartAreaStyleSettings> =>
-      Schema_Struct({
-        Visibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
+export const RadarChartAreaStyleSettings: Codec<RadarChartAreaStyleSettings> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RadarChartAreaStyleSettings> =>
+      Struct({
+        Visibility: optionalKey(optionalRestJsonMember(Visibility)),
       }).annotate({ identifier: "RadarChartAreaStyleSettings" }),
   );
 
@@ -5344,11 +5244,11 @@ export type RadarChartAreaStyleSettings = {
   readonly Visibility?: Visibility;
 };
 
-export const RangeEndsLabelType: Schema_Codec<RangeEndsLabelType> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RangeEndsLabelType> =>
-      Schema_Struct({
-        Visibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
+export const RangeEndsLabelType: Codec<RangeEndsLabelType> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RangeEndsLabelType> =>
+      Struct({
+        Visibility: optionalKey(optionalRestJsonMember(Visibility)),
       }).annotate({ identifier: "RangeEndsLabelType" }),
   );
 
@@ -5356,11 +5256,11 @@ export type RangeEndsLabelType = {
   readonly Visibility?: Visibility;
 };
 
-export const MinimumLabelType: Schema_Codec<MinimumLabelType> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<MinimumLabelType> =>
-      Schema_Struct({
-        Visibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
+export const MinimumLabelType: Codec<MinimumLabelType> =
+  /* @__PURE__ */ suspend(
+    (): Codec<MinimumLabelType> =>
+      Struct({
+        Visibility: optionalKey(optionalRestJsonMember(Visibility)),
       }).annotate({ identifier: "MinimumLabelType" }),
   );
 
@@ -5368,11 +5268,11 @@ export type MinimumLabelType = {
   readonly Visibility?: Visibility;
 };
 
-export const MaximumLabelType: Schema_Codec<MaximumLabelType> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<MaximumLabelType> =>
-      Schema_Struct({
-        Visibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
+export const MaximumLabelType: Codec<MaximumLabelType> =
+  /* @__PURE__ */ suspend(
+    (): Codec<MaximumLabelType> =>
+      Struct({
+        Visibility: optionalKey(optionalRestJsonMember(Visibility)),
       }).annotate({ identifier: "MaximumLabelType" }),
   );
 
@@ -5380,11 +5280,11 @@ export type MaximumLabelType = {
   readonly Visibility?: Visibility;
 };
 
-export const SheetElementConfigurationOverrides: Schema_Codec<SheetElementConfigurationOverrides> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SheetElementConfigurationOverrides> =>
-      Schema_Struct({
-        Visibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
+export const SheetElementConfigurationOverrides: Codec<SheetElementConfigurationOverrides> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SheetElementConfigurationOverrides> =>
+      Struct({
+        Visibility: optionalKey(optionalRestJsonMember(Visibility)),
       }).annotate({ identifier: "SheetElementConfigurationOverrides" }),
   );
 
@@ -5392,10 +5292,10 @@ export type SheetElementConfigurationOverrides = {
   readonly Visibility?: Visibility;
 };
 
-export const VisualHighlightOperation: Schema_Codec<VisualHighlightOperation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<VisualHighlightOperation> =>
-      Schema_Struct({
+export const VisualHighlightOperation: Codec<VisualHighlightOperation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<VisualHighlightOperation> =>
+      Struct({
         Trigger: VisualHighlightTrigger,
       }).annotate({ identifier: "VisualHighlightOperation" }),
   );
@@ -5404,14 +5304,14 @@ export type VisualHighlightOperation = {
   readonly Trigger: VisualHighlightTrigger;
 };
 
-export const StringValueWhenUnsetConfiguration: Schema_Codec<StringValueWhenUnsetConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<StringValueWhenUnsetConfiguration> =>
-      Schema_Struct({
-        ValueWhenUnsetOption: Schema_optionalKey(
+export const StringValueWhenUnsetConfiguration: Codec<StringValueWhenUnsetConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<StringValueWhenUnsetConfiguration> =>
+      Struct({
+        ValueWhenUnsetOption: optionalKey(
           optionalRestJsonMember(ValueWhenUnsetOption),
         ),
-        CustomValue: Schema_optionalKey(
+        CustomValue: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "password" }),
           ),
@@ -5424,26 +5324,26 @@ export type StringValueWhenUnsetConfiguration = {
   readonly CustomValue?: typeof Schema_String.Type;
 };
 
-export const TimeRangeFilterValue: Schema_Codec<TimeRangeFilterValue> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TimeRangeFilterValue> =>
-      Schema_Struct({
-        StaticValue: Schema_optionalKey(
+export const TimeRangeFilterValue: Codec<TimeRangeFilterValue> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TimeRangeFilterValue> =>
+      Struct({
+        StaticValue: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ format: "double" }).check(
               Schema_isFinite(),
             ),
           ),
         ),
-        RollingDate: Schema_optionalKey(
+        RollingDate: optionalKey(
           optionalRestJsonMember(RollingDateConfiguration),
         ),
-        Parameter: Schema_optionalKey(
+        Parameter: optionalKey(
           optionalRestJsonMember(
             Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(2048),
-              schemaPattern_54,
+              isMinLength(1),
+              isMaxCodePoints(2048),
+              schemaPattern_61,
             ),
           ),
         ),
@@ -5456,14 +5356,14 @@ export type TimeRangeFilterValue = {
   readonly Parameter?: typeof Schema_String.Type;
 };
 
-export const StaticFileSource: Schema_Codec<StaticFileSource> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<StaticFileSource> =>
-      Schema_Struct({
-        UrlOptions: Schema_optionalKey(
+export const StaticFileSource: Codec<StaticFileSource> =
+  /* @__PURE__ */ suspend(
+    (): Codec<StaticFileSource> =>
+      Struct({
+        UrlOptions: optionalKey(
           optionalRestJsonMember(StaticFileUrlSourceOptions),
         ),
-        S3Options: Schema_optionalKey(
+        S3Options: optionalKey(
           optionalRestJsonMember(StaticFileS3SourceOptions),
         ),
       }).annotate({ identifier: "StaticFileSource" }),
@@ -5474,40 +5374,32 @@ export type StaticFileSource = {
   readonly S3Options?: StaticFileS3SourceOptions;
 };
 
-export const UploadSettings: Schema_Codec<UploadSettings> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<UploadSettings> =>
-      Schema_Struct({
-        Format: Schema_optionalKey(optionalRestJsonMember(FileFormat)),
-        StartFromRow: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Number.check(
-              Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(1).annotate({
-                expected: "a value greater than or equal to 1",
-              }),
-            ),
+export const UploadSettings: Codec<UploadSettings> = /* @__PURE__ */ suspend(
+  (): Codec<UploadSettings> =>
+    Struct({
+      Format: optionalKey(optionalRestJsonMember(FileFormat)),
+      StartFromRow: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
           ),
         ),
-        ContainsHeader: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
+      ),
+      ContainsHeader: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      TextQualifier: optionalKey(optionalRestJsonMember(TextQualifier)),
+      Delimiter: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1)),
         ),
-        TextQualifier: Schema_optionalKey(
-          optionalRestJsonMember(TextQualifier),
-        ),
-        Delimiter: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1),
-            ),
-          ),
-        ),
-        CustomCellAddressRange: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String),
-        ),
-      }).annotate({ identifier: "UploadSettings" }),
-  );
+      ),
+      CustomCellAddressRange: optionalKey(
+        optionalRestJsonMember(Schema_String),
+      ),
+    }).annotate({ identifier: "UploadSettings" }),
+);
 
 export type UploadSettings = {
   readonly Format?: FileFormat;
@@ -5518,14 +5410,11 @@ export type UploadSettings = {
   readonly CustomCellAddressRange?: typeof Schema_String.Type;
 };
 
-export const UntagColumnOperation: Schema_Codec<UntagColumnOperation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<UntagColumnOperation> =>
-      Schema_Struct({
-        ColumnName: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(128),
-        ),
+export const UntagColumnOperation: Codec<UntagColumnOperation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<UntagColumnOperation> =>
+      Struct({
+        ColumnName: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
         TagNames: Schema_Array(ColumnTagName),
       }).annotate({ identifier: "UntagColumnOperation" }),
   );
@@ -5535,27 +5424,25 @@ export type UntagColumnOperation = {
   readonly TagNames: ReadonlyArray<ColumnTagName>;
 };
 
-export const OverrideDatasetParameterOperation: Schema_Codec<OverrideDatasetParameterOperation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<OverrideDatasetParameterOperation> =>
-      Schema_Struct({
+export const OverrideDatasetParameterOperation: Codec<OverrideDatasetParameterOperation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<OverrideDatasetParameterOperation> =>
+      Struct({
         ParameterName: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-          schemaPattern_54,
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_61,
         ),
-        NewParameterName: Schema_optionalKey(
+        NewParameterName: optionalKey(
           optionalRestJsonMember(
             Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(2048),
-              schemaPattern_54,
+              isMinLength(1),
+              isMaxCodePoints(2048),
+              schemaPattern_61,
             ),
           ),
         ),
-        NewDefaultValues: Schema_optionalKey(
-          optionalRestJsonMember(NewDefaultValues),
-        ),
+        NewDefaultValues: optionalKey(optionalRestJsonMember(NewDefaultValues)),
       }).annotate({ identifier: "OverrideDatasetParameterOperation" }),
   );
 
@@ -5565,51 +5452,38 @@ export type OverrideDatasetParameterOperation = {
   readonly NewDefaultValues?: NewDefaultValues;
 };
 
-export const SemanticType: Schema_Codec<SemanticType> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SemanticType> =>
-      Schema_Struct({
-        TypeName: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
-          ),
+export const SemanticType: Codec<SemanticType> = /* @__PURE__ */ suspend(
+  (): Codec<SemanticType> =>
+    Struct({
+      TypeName: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
-        SubTypeName: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
-          ),
+      ),
+      SubTypeName: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
-        TypeParameters: Schema_optionalKey(
-          optionalRestJsonMember(TypeParameters),
+      ),
+      TypeParameters: optionalKey(optionalRestJsonMember(TypeParameters)),
+      TruthyCellValue: optionalKey(
+        optionalRestJsonMember(Schema_String.annotate({ format: "password" })),
+      ),
+      TruthyCellValueSynonyms: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(Schema_String.annotate({ format: "password" })),
         ),
-        TruthyCellValue: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.annotate({ format: "password" }),
-          ),
+      ),
+      FalseyCellValue: optionalKey(
+        optionalRestJsonMember(Schema_String.annotate({ format: "password" })),
+      ),
+      FalseyCellValueSynonyms: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(Schema_String.annotate({ format: "password" })),
         ),
-        TruthyCellValueSynonyms: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(Schema_String.annotate({ format: "password" })),
-          ),
-        ),
-        FalseyCellValue: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.annotate({ format: "password" }),
-          ),
-        ),
-        FalseyCellValueSynonyms: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(Schema_String.annotate({ format: "password" })),
-          ),
-        ),
-      }).annotate({ identifier: "SemanticType" }),
-  );
+      ),
+    }).annotate({ identifier: "SemanticType" }),
+);
 
 export type SemanticType = {
   readonly TypeName?: typeof Schema_String.Type;
@@ -5621,29 +5495,21 @@ export type SemanticType = {
   readonly FalseyCellValueSynonyms?: ReadonlyArray<typeof Schema_String.Type>;
 };
 
-export const SemanticEntityType: Schema_Codec<SemanticEntityType> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SemanticEntityType> =>
-      Schema_Struct({
-        TypeName: Schema_optionalKey(
+export const SemanticEntityType: Codec<SemanticEntityType> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SemanticEntityType> =>
+      Struct({
+        TypeName: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
           ),
         ),
-        SubTypeName: Schema_optionalKey(
+        SubTypeName: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
           ),
         ),
-        TypeParameters: Schema_optionalKey(
-          optionalRestJsonMember(TypeParameters),
-        ),
+        TypeParameters: optionalKey(optionalRestJsonMember(TypeParameters)),
       }).annotate({ identifier: "SemanticEntityType" }),
   );
 
@@ -5653,25 +5519,25 @@ export type SemanticEntityType = {
   readonly TypeParameters?: TypeParameters;
 };
 
-export const SnapshotFileSheetSelection: Schema_Codec<SnapshotFileSheetSelection> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SnapshotFileSheetSelection> =>
-      Schema_Struct({
+export const SnapshotFileSheetSelection: Codec<SnapshotFileSheetSelection> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SnapshotFileSheetSelection> =>
+      Struct({
         SheetId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
         SelectionScope: SnapshotFileSheetSelectionScope,
-        VisualIds: Schema_optionalKey(
+        VisualIds: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               Schema_String.check(
-                Schema_isMinLength(1),
-                Schema_isMaxCodePoints(512),
+                isMinLength(1),
+                isMaxCodePoints(512),
                 schemaPattern_8,
               ),
-            ).check(Schema_isMinLength(1), Schema_isMaxLength(5)),
+            ).check(isMinLength(1), isMaxLength(5)),
           ),
         ),
       }).annotate({ identifier: "SnapshotFileSheetSelection" }),
@@ -5683,12 +5549,12 @@ export type SnapshotFileSheetSelection = {
   readonly VisualIds?: ReadonlyArray<typeof Schema_String.Type>;
 };
 
-export const VisualTitleLabelOptions: Schema_Codec<VisualTitleLabelOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<VisualTitleLabelOptions> =>
-      Schema_Struct({
-        Visibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
-        FormatText: Schema_optionalKey(optionalRestJsonMember(ShortFormatText)),
+export const VisualTitleLabelOptions: Codec<VisualTitleLabelOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<VisualTitleLabelOptions> =>
+      Struct({
+        Visibility: optionalKey(optionalRestJsonMember(Visibility)),
+        FormatText: optionalKey(optionalRestJsonMember(ShortFormatText)),
       }).annotate({ identifier: "VisualTitleLabelOptions" }),
   );
 
@@ -5697,12 +5563,12 @@ export type VisualTitleLabelOptions = {
   readonly FormatText?: ShortFormatText;
 };
 
-export const VisualSubtitleLabelOptions: Schema_Codec<VisualSubtitleLabelOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<VisualSubtitleLabelOptions> =>
-      Schema_Struct({
-        Visibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
-        FormatText: Schema_optionalKey(optionalRestJsonMember(LongFormatText)),
+export const VisualSubtitleLabelOptions: Codec<VisualSubtitleLabelOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<VisualSubtitleLabelOptions> =>
+      Struct({
+        Visibility: optionalKey(optionalRestJsonMember(Visibility)),
+        FormatText: optionalKey(optionalRestJsonMember(LongFormatText)),
       }).annotate({ identifier: "VisualSubtitleLabelOptions" }),
   );
 
@@ -5711,25 +5577,25 @@ export type VisualSubtitleLabelOptions = {
   readonly FormatText?: LongFormatText;
 };
 
-export const SheetVisualScopingConfiguration: Schema_Codec<SheetVisualScopingConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SheetVisualScopingConfiguration> =>
-      Schema_Struct({
+export const SheetVisualScopingConfiguration: Codec<SheetVisualScopingConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SheetVisualScopingConfiguration> =>
+      Struct({
         SheetId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
         Scope: FilterVisualScope,
-        VisualIds: Schema_optionalKey(
+        VisualIds: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               Schema_String.check(
-                Schema_isMinLength(1),
-                Schema_isMaxCodePoints(512),
+                isMinLength(1),
+                isMaxCodePoints(512),
                 schemaPattern_8,
               ),
-            ).check(Schema_isMinLength(0), Schema_isMaxLength(75)),
+            ).check(isMinLength(0), isMaxLength(75)),
           ),
         ),
       }).annotate({ identifier: "SheetVisualScopingConfiguration" }),
@@ -5741,20 +5607,20 @@ export type SheetVisualScopingConfiguration = {
   readonly VisualIds?: ReadonlyArray<typeof Schema_String.Type>;
 };
 
-export const TransformOperationSource: Schema_Codec<TransformOperationSource> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TransformOperationSource> =>
-      Schema_Struct({
+export const TransformOperationSource: Codec<TransformOperationSource> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TransformOperationSource> =>
+      Struct({
         TransformOperationId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
-          schemaPattern_41,
+          isMinLength(1),
+          isMaxCodePoints(64),
+          schemaPattern_46,
         ),
-        ColumnIdMappings: Schema_optionalKey(
+        ColumnIdMappings: optionalKey(
           optionalRestJsonMember(
             Schema_Array(DataSetColumnIdMapping).check(
-              Schema_isMinLength(1),
-              Schema_isMaxLength(2048),
+              isMinLength(1),
+              isMaxLength(2048),
             ),
           ),
         ),
@@ -5766,21 +5632,18 @@ export type TransformOperationSource = {
   readonly ColumnIdMappings?: ReadonlyArray<DataSetColumnIdMapping>;
 };
 
-export const PivotConfiguration: Schema_Codec<PivotConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotConfiguration> =>
-      Schema_Struct({
-        LabelColumnName: Schema_optionalKey(
+export const PivotConfiguration: Codec<PivotConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotConfiguration> =>
+      Struct({
+        LabelColumnName: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(128),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
           ),
         ),
         PivotedLabels: Schema_Array(PivotedLabel).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(100),
+          isMinLength(0),
+          isMaxLength(100),
         ),
       }).annotate({ identifier: "PivotConfiguration" }),
   );
@@ -5790,20 +5653,20 @@ export type PivotConfiguration = {
   readonly PivotedLabels: ReadonlyArray<PivotedLabel>;
 };
 
-export const TopicCategoryFilterConstant: Schema_Codec<TopicCategoryFilterConstant> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicCategoryFilterConstant> =>
-      Schema_Struct({
-        ConstantType: Schema_optionalKey(optionalRestJsonMember(ConstantType)),
-        SingularConstant: Schema_optionalKey(
+export const TopicCategoryFilterConstant: Codec<TopicCategoryFilterConstant> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopicCategoryFilterConstant> =>
+      Struct({
+        ConstantType: optionalKey(optionalRestJsonMember(ConstantType)),
+        SingularConstant: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "password" }).check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
+              isMinCodePoints(0),
+              isMaxCodePoints(256),
             ),
           ),
         ),
-        CollectiveConstant: Schema_optionalKey(
+        CollectiveConstant: optionalKey(
           optionalRestJsonMember(CollectiveConstant),
         ),
       }).annotate({
@@ -5818,14 +5681,12 @@ export type TopicCategoryFilterConstant = {
   readonly CollectiveConstant?: CollectiveConstant;
 };
 
-export const TopicRangeFilterConstant: Schema_Codec<TopicRangeFilterConstant> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicRangeFilterConstant> =>
-      Schema_Struct({
-        ConstantType: Schema_optionalKey(optionalRestJsonMember(ConstantType)),
-        RangeConstant: Schema_optionalKey(
-          optionalRestJsonMember(RangeConstant),
-        ),
+export const TopicRangeFilterConstant: Codec<TopicRangeFilterConstant> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopicRangeFilterConstant> =>
+      Struct({
+        ConstantType: optionalKey(optionalRestJsonMember(ConstantType)),
+        RangeConstant: optionalKey(optionalRestJsonMember(RangeConstant)),
       }).annotate({
         identifier: "TopicRangeFilterConstant",
         format: "password",
@@ -5837,14 +5698,12 @@ export type TopicRangeFilterConstant = {
   readonly RangeConstant?: RangeConstant;
 };
 
-export const NamedEntityDefinitionMetric: Schema_Codec<NamedEntityDefinitionMetric> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NamedEntityDefinitionMetric> =>
-      Schema_Struct({
-        Aggregation: Schema_optionalKey(
-          optionalRestJsonMember(NamedEntityAggType),
-        ),
-        AggregationFunctionParameters: Schema_optionalKey(
+export const NamedEntityDefinitionMetric: Codec<NamedEntityDefinitionMetric> =
+  /* @__PURE__ */ suspend(
+    (): Codec<NamedEntityDefinitionMetric> =>
+      Struct({
+        Aggregation: optionalKey(optionalRestJsonMember(NamedEntityAggType)),
+        AggregationFunctionParameters: optionalKey(
           optionalRestJsonMember(AggregationFunctionParameters),
         ),
       }).annotate({ identifier: "NamedEntityDefinitionMetric" }),
@@ -5855,12 +5714,12 @@ export type NamedEntityDefinitionMetric = {
   readonly AggregationFunctionParameters?: AggregationFunctionParameters;
 };
 
-export const ReadAuthorizationCodeGrantCredentialsDetails: Schema_Codec<ReadAuthorizationCodeGrantCredentialsDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ReadAuthorizationCodeGrantCredentialsDetails> =>
-      Schema_Union(
+export const ReadAuthorizationCodeGrantCredentialsDetails: Codec<ReadAuthorizationCodeGrantCredentialsDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ReadAuthorizationCodeGrantCredentialsDetails> =>
+      Union(
         [
-          Schema_Struct({
+          Struct({
             ReadAuthorizationCodeGrantDetails:
               ReadAuthorizationCodeGrantDetails,
           }).annotate({ title: "ReadAuthorizationCodeGrantDetails" }),
@@ -5877,12 +5736,12 @@ export type ReadAuthorizationCodeGrantCredentialsDetails = {
   readonly ReadAuthorizationCodeGrantDetails: ReadAuthorizationCodeGrantDetails;
 };
 
-export const ReadClientCredentialsDetails: Schema_Codec<ReadClientCredentialsDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ReadClientCredentialsDetails> =>
-      Schema_Union(
+export const ReadClientCredentialsDetails: Codec<ReadClientCredentialsDetails> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ReadClientCredentialsDetails> =>
+      Union(
         [
-          Schema_Struct({
+          Struct({
             ReadClientCredentialsGrantDetails:
               ReadClientCredentialsGrantDetails,
           }).annotate({ title: "ReadClientCredentialsGrantDetails" }),
@@ -5897,10 +5756,10 @@ export type ReadClientCredentialsDetails = {
   readonly ReadClientCredentialsGrantDetails: ReadClientCredentialsGrantDetails;
 };
 
-export const SelectableValuesSort: Schema_Codec<SelectableValuesSort> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SelectableValuesSort> =>
-      Schema_Struct({
+export const SelectableValuesSort: Codec<SelectableValuesSort> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SelectableValuesSort> =>
+      Struct({
         Direction: ControlSortDirection,
       }).annotate({ identifier: "SelectableValuesSort" }),
   );
@@ -5909,11 +5768,11 @@ export type SelectableValuesSort = {
   readonly Direction: ControlSortDirection;
 };
 
-export const WaterfallChartColorConfiguration: Schema_Codec<WaterfallChartColorConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<WaterfallChartColorConfiguration> =>
-      Schema_Struct({
-        GroupColorConfiguration: Schema_optionalKey(
+export const WaterfallChartColorConfiguration: Codec<WaterfallChartColorConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<WaterfallChartColorConfiguration> =>
+      Struct({
+        GroupColorConfiguration: optionalKey(
           optionalRestJsonMember(WaterfallChartGroupColorConfiguration),
         ),
       }).annotate({ identifier: "WaterfallChartColorConfiguration" }),
@@ -5923,33 +5782,25 @@ export type WaterfallChartColorConfiguration = {
   readonly GroupColorConfiguration?: WaterfallChartGroupColorConfiguration;
 };
 
-export const WordCloudOptions: Schema_Codec<WordCloudOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<WordCloudOptions> =>
-      Schema_Struct({
-        WordOrientation: Schema_optionalKey(
+export const WordCloudOptions: Codec<WordCloudOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<WordCloudOptions> =>
+      Struct({
+        WordOrientation: optionalKey(
           optionalRestJsonMember(WordCloudWordOrientation),
         ),
-        WordScaling: Schema_optionalKey(
-          optionalRestJsonMember(WordCloudWordScaling),
-        ),
-        CloudLayout: Schema_optionalKey(
-          optionalRestJsonMember(WordCloudCloudLayout),
-        ),
-        WordCasing: Schema_optionalKey(
-          optionalRestJsonMember(WordCloudWordCasing),
-        ),
-        WordPadding: Schema_optionalKey(
-          optionalRestJsonMember(WordCloudWordPadding),
-        ),
-        MaximumStringLength: Schema_optionalKey(
+        WordScaling: optionalKey(optionalRestJsonMember(WordCloudWordScaling)),
+        CloudLayout: optionalKey(optionalRestJsonMember(WordCloudCloudLayout)),
+        WordCasing: optionalKey(optionalRestJsonMember(WordCloudWordCasing)),
+        WordPadding: optionalKey(optionalRestJsonMember(WordCloudWordPadding)),
+        MaximumStringLength: optionalKey(
           optionalRestJsonMember(
             Schema_Number.check(
               Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(1).annotate({
+              isGreaterThanOrEqualTo(1).annotate({
                 expected: "a value greater than or equal to 1",
               }),
-              Schema_isLessThanOrEqualTo(100).annotate({
+              isLessThanOrEqualTo(100).annotate({
                 expected: "a value less than or equal to 100",
               }),
             ),
@@ -5967,11 +5818,11 @@ export type WordCloudOptions = {
   readonly MaximumStringLength?: typeof Schema_Number.Type;
 };
 
-export const PluginVisualOptions: Schema_Codec<PluginVisualOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PluginVisualOptions> =>
-      Schema_Struct({
-        VisualProperties: Schema_optionalKey(
+export const PluginVisualOptions: Codec<PluginVisualOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PluginVisualOptions> =>
+      Struct({
+        VisualProperties: optionalKey(
           optionalRestJsonMember(Schema_Array(PluginVisualProperty)),
         ),
       }).annotate({ identifier: "PluginVisualOptions" }),
@@ -5981,14 +5832,14 @@ export type PluginVisualOptions = {
   readonly VisualProperties?: ReadonlyArray<PluginVisualProperty>;
 };
 
-export const NumericalAggregationFunction: Schema_Codec<NumericalAggregationFunction> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NumericalAggregationFunction> =>
-      Schema_Struct({
-        SimpleNumericalAggregation: Schema_optionalKey(
+export const NumericalAggregationFunction: Codec<NumericalAggregationFunction> =
+  /* @__PURE__ */ suspend(
+    (): Codec<NumericalAggregationFunction> =>
+      Struct({
+        SimpleNumericalAggregation: optionalKey(
           optionalRestJsonMember(SimpleNumericalAggregationFunction),
         ),
-        PercentileAggregation: Schema_optionalKey(
+        PercentileAggregation: optionalKey(
           optionalRestJsonMember(PercentileAggregation),
         ),
       }).annotate({ identifier: "NumericalAggregationFunction" }),
@@ -5999,24 +5850,24 @@ export type NumericalAggregationFunction = {
   readonly PercentileAggregation?: PercentileAggregation;
 };
 
-export const TransposedTableOption: Schema_Codec<TransposedTableOption> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TransposedTableOption> =>
-      Schema_Struct({
-        ColumnIndex: Schema_optionalKey(
+export const TransposedTableOption: Codec<TransposedTableOption> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TransposedTableOption> =>
+      Struct({
+        ColumnIndex: optionalKey(
           optionalRestJsonMember(
             Schema_Number.check(
               Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(0).annotate({
+              isGreaterThanOrEqualTo(0).annotate({
                 expected: "a value greater than or equal to 0",
               }),
-              Schema_isLessThanOrEqualTo(9999).annotate({
+              isLessThanOrEqualTo(9999).annotate({
                 expected: "a value less than or equal to 9999",
               }),
             ),
           ),
         ),
-        ColumnWidth: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+        ColumnWidth: optionalKey(optionalRestJsonMember(Schema_String)),
         ColumnType: TransposedColumnType,
       }).annotate({ identifier: "TransposedTableOption" }),
   );
@@ -6027,18 +5878,18 @@ export type TransposedTableOption = {
   readonly ColumnType: TransposedColumnType;
 };
 
-export const VisualCustomizationFieldsConfiguration: Schema_Codec<VisualCustomizationFieldsConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<VisualCustomizationFieldsConfiguration> =>
-      Schema_Struct({
-        Status: Schema_optionalKey(
+export const VisualCustomizationFieldsConfiguration: Codec<VisualCustomizationFieldsConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<VisualCustomizationFieldsConfiguration> =>
+      Struct({
+        Status: optionalKey(
           optionalRestJsonMember(DashboardCustomizationStatus),
         ),
-        AdditionalFields: Schema_optionalKey(
+        AdditionalFields: optionalKey(
           optionalRestJsonMember(
             Schema_Array(ColumnIdentifier).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(2500),
+              isMinLength(0),
+              isMaxLength(2500),
             ),
           ),
         ),
@@ -6050,14 +5901,12 @@ export type VisualCustomizationFieldsConfiguration = {
   readonly AdditionalFields?: ReadonlyArray<ColumnIdentifier>;
 };
 
-export const SmallMultiplesAxisProperties: Schema_Codec<SmallMultiplesAxisProperties> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SmallMultiplesAxisProperties> =>
-      Schema_Struct({
-        Scale: Schema_optionalKey(
-          optionalRestJsonMember(SmallMultiplesAxisScale),
-        ),
-        Placement: Schema_optionalKey(
+export const SmallMultiplesAxisProperties: Codec<SmallMultiplesAxisProperties> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SmallMultiplesAxisProperties> =>
+      Struct({
+        Scale: optionalKey(optionalRestJsonMember(SmallMultiplesAxisScale)),
+        Placement: optionalKey(
           optionalRestJsonMember(SmallMultiplesAxisPlacement),
         ),
       }).annotate({ identifier: "SmallMultiplesAxisProperties" }),
@@ -6068,15 +5917,13 @@ export type SmallMultiplesAxisProperties = {
   readonly Placement?: SmallMultiplesAxisPlacement;
 };
 
-export const ReferenceLineStyleConfiguration: Schema_Codec<ReferenceLineStyleConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ReferenceLineStyleConfiguration> =>
-      Schema_Struct({
-        Pattern: Schema_optionalKey(
-          optionalRestJsonMember(ReferenceLinePatternType),
-        ),
-        Color: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+export const ReferenceLineStyleConfiguration: Codec<ReferenceLineStyleConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ReferenceLineStyleConfiguration> =>
+      Struct({
+        Pattern: optionalKey(optionalRestJsonMember(ReferenceLinePatternType)),
+        Color: optionalKey(
+          optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
         ),
       }).annotate({ identifier: "ReferenceLineStyleConfiguration" }),
   );
@@ -6086,11 +5933,11 @@ export type ReferenceLineStyleConfiguration = {
   readonly Color?: typeof Schema_String.Type;
 };
 
-export const MissingDataConfiguration: Schema_Codec<MissingDataConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<MissingDataConfiguration> =>
-      Schema_Struct({
-        TreatmentOption: Schema_optionalKey(
+export const MissingDataConfiguration: Codec<MissingDataConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<MissingDataConfiguration> =>
+      Struct({
+        TreatmentOption: optionalKey(
           optionalRestJsonMember(MissingDataTreatmentOption),
         ),
       }).annotate({ identifier: "MissingDataConfiguration" }),
@@ -6100,25 +5947,24 @@ export type MissingDataConfiguration = {
   readonly TreatmentOption?: MissingDataTreatmentOption;
 };
 
-export const YAxisOptions: Schema_Codec<YAxisOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<YAxisOptions> =>
-      Schema_Struct({
-        YAxis: SingleYAxisOption,
-      }).annotate({ identifier: "YAxisOptions" }),
-  );
+export const YAxisOptions: Codec<YAxisOptions> = /* @__PURE__ */ suspend(
+  (): Codec<YAxisOptions> =>
+    Struct({
+      YAxis: SingleYAxisOption,
+    }).annotate({ identifier: "YAxisOptions" }),
+);
 
 export type YAxisOptions = {
   readonly YAxis: SingleYAxisOption;
 };
 
-export const SheetLayoutGroupMember: Schema_Codec<SheetLayoutGroupMember> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SheetLayoutGroupMember> =>
-      Schema_Struct({
+export const SheetLayoutGroupMember: Codec<SheetLayoutGroupMember> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SheetLayoutGroupMember> =>
+      Struct({
         Id: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
         Type: SheetLayoutGroupMemberType,
@@ -6130,29 +5976,26 @@ export type SheetLayoutGroupMember = {
   readonly Type: SheetLayoutGroupMemberType;
 };
 
-export const SectionStyle: Schema_Codec<SectionStyle> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SectionStyle> =>
-      Schema_Struct({
-        Height: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        Padding: Schema_optionalKey(optionalRestJsonMember(Spacing)),
-      }).annotate({ identifier: "SectionStyle" }),
-  );
+export const SectionStyle: Codec<SectionStyle> = /* @__PURE__ */ suspend(
+  (): Codec<SectionStyle> =>
+    Struct({
+      Height: optionalKey(optionalRestJsonMember(Schema_String)),
+      Padding: optionalKey(optionalRestJsonMember(Spacing)),
+    }).annotate({ identifier: "SectionStyle" }),
+);
 
 export type SectionStyle = {
   readonly Height?: typeof Schema_String.Type;
   readonly Padding?: Spacing;
 };
 
-export const SectionBasedLayoutPaperCanvasSizeOptions: Schema_Codec<SectionBasedLayoutPaperCanvasSizeOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SectionBasedLayoutPaperCanvasSizeOptions> =>
-      Schema_Struct({
-        PaperSize: Schema_optionalKey(optionalRestJsonMember(PaperSize)),
-        PaperOrientation: Schema_optionalKey(
-          optionalRestJsonMember(PaperOrientation),
-        ),
-        PaperMargin: Schema_optionalKey(optionalRestJsonMember(Spacing)),
+export const SectionBasedLayoutPaperCanvasSizeOptions: Codec<SectionBasedLayoutPaperCanvasSizeOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SectionBasedLayoutPaperCanvasSizeOptions> =>
+      Struct({
+        PaperSize: optionalKey(optionalRestJsonMember(PaperSize)),
+        PaperOrientation: optionalKey(optionalRestJsonMember(PaperOrientation)),
+        PaperMargin: optionalKey(optionalRestJsonMember(Spacing)),
       }).annotate({ identifier: "SectionBasedLayoutPaperCanvasSizeOptions" }),
   );
 
@@ -6162,10 +6005,10 @@ export type SectionBasedLayoutPaperCanvasSizeOptions = {
   readonly PaperMargin?: Spacing;
 };
 
-export const NegativeValueConfiguration: Schema_Codec<NegativeValueConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NegativeValueConfiguration> =>
-      Schema_Struct({
+export const NegativeValueConfiguration: Codec<NegativeValueConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<NegativeValueConfiguration> =>
+      Struct({
         DisplayMode: NegativeValueDisplayMode,
       }).annotate({ identifier: "NegativeValueConfiguration" }),
   );
@@ -6174,11 +6017,11 @@ export type NegativeValueConfiguration = {
   readonly DisplayMode: NegativeValueDisplayMode;
 };
 
-export const TotalAggregationFunction: Schema_Codec<TotalAggregationFunction> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TotalAggregationFunction> =>
-      Schema_Struct({
-        SimpleTotalAggregationFunction: Schema_optionalKey(
+export const TotalAggregationFunction: Codec<TotalAggregationFunction> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TotalAggregationFunction> =>
+      Struct({
+        SimpleTotalAggregationFunction: optionalKey(
           optionalRestJsonMember(SimpleTotalAggregationFunction),
         ),
       }).annotate({ identifier: "TotalAggregationFunction" }),
@@ -6188,10 +6031,10 @@ export type TotalAggregationFunction = {
   readonly SimpleTotalAggregationFunction?: SimpleTotalAggregationFunction;
 };
 
-export const TableStyleTarget: Schema_Codec<TableStyleTarget> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableStyleTarget> =>
-      Schema_Struct({
+export const TableStyleTarget: Codec<TableStyleTarget> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableStyleTarget> =>
+      Struct({
         CellType: StyledCellType,
       }).annotate({ identifier: "TableStyleTarget" }),
   );
@@ -6200,11 +6043,11 @@ export type TableStyleTarget = {
   readonly CellType: StyledCellType;
 };
 
-export const PivotTableConditionalFormattingScope: Schema_Codec<PivotTableConditionalFormattingScope> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotTableConditionalFormattingScope> =>
-      Schema_Struct({
-        Role: Schema_optionalKey(
+export const PivotTableConditionalFormattingScope: Codec<PivotTableConditionalFormattingScope> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotTableConditionalFormattingScope> =>
+      Struct({
+        Role: optionalKey(
           optionalRestJsonMember(PivotTableConditionalFormattingScopeRole),
         ),
       }).annotate({ identifier: "PivotTableConditionalFormattingScope" }),
@@ -6214,13 +6057,11 @@ export type PivotTableConditionalFormattingScope = {
   readonly Role?: PivotTableConditionalFormattingScopeRole;
 };
 
-export const VisibleRangeOptions: Schema_Codec<VisibleRangeOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<VisibleRangeOptions> =>
-      Schema_Struct({
-        PercentRange: Schema_optionalKey(
-          optionalRestJsonMember(PercentVisibleRange),
-        ),
+export const VisibleRangeOptions: Codec<VisibleRangeOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<VisibleRangeOptions> =>
+      Struct({
+        PercentRange: optionalKey(optionalRestJsonMember(PercentVisibleRange)),
       }).annotate({ identifier: "VisibleRangeOptions" }),
   );
 
@@ -6228,13 +6069,11 @@ export type VisibleRangeOptions = {
   readonly PercentRange?: PercentVisibleRange;
 };
 
-export const SectionAfterPageBreak: Schema_Codec<SectionAfterPageBreak> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SectionAfterPageBreak> =>
-      Schema_Struct({
-        Status: Schema_optionalKey(
-          optionalRestJsonMember(SectionPageBreakStatus),
-        ),
+export const SectionAfterPageBreak: Codec<SectionAfterPageBreak> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SectionAfterPageBreak> =>
+      Struct({
+        Status: optionalKey(optionalRestJsonMember(SectionPageBreakStatus)),
       }).annotate({ identifier: "SectionAfterPageBreak" }),
   );
 
@@ -6242,17 +6081,13 @@ export type SectionAfterPageBreak = {
   readonly Status?: SectionPageBreakStatus;
 };
 
-export const ThousandSeparatorOptions: Schema_Codec<ThousandSeparatorOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ThousandSeparatorOptions> =>
-      Schema_Struct({
-        Symbol: Schema_optionalKey(
-          optionalRestJsonMember(NumericSeparatorSymbol),
-        ),
-        Visibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
-        GroupingStyle: Schema_optionalKey(
-          optionalRestJsonMember(DigitGroupingStyle),
-        ),
+export const ThousandSeparatorOptions: Codec<ThousandSeparatorOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ThousandSeparatorOptions> =>
+      Struct({
+        Symbol: optionalKey(optionalRestJsonMember(NumericSeparatorSymbol)),
+        Visibility: optionalKey(optionalRestJsonMember(Visibility)),
+        GroupingStyle: optionalKey(optionalRestJsonMember(DigitGroupingStyle)),
       }).annotate({ identifier: "ThousandSeparatorOptions" }),
   );
 
@@ -6262,27 +6097,27 @@ export type ThousandSeparatorOptions = {
   readonly GroupingStyle?: DigitGroupingStyle;
 };
 
-export const TableBorderOptions: Schema_Codec<TableBorderOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableBorderOptions> =>
-      Schema_Struct({
-        Color: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+export const TableBorderOptions: Codec<TableBorderOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableBorderOptions> =>
+      Struct({
+        Color: optionalKey(
+          optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
         ),
-        Thickness: Schema_optionalKey(
+        Thickness: optionalKey(
           optionalRestJsonMember(
             Schema_Number.check(
               Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(1).annotate({
+              isGreaterThanOrEqualTo(1).annotate({
                 expected: "a value greater than or equal to 1",
               }),
-              Schema_isLessThanOrEqualTo(4).annotate({
+              isLessThanOrEqualTo(4).annotate({
                 expected: "a value less than or equal to 4",
               }),
             ),
           ),
         ),
-        Style: Schema_optionalKey(optionalRestJsonMember(TableBorderStyle)),
+        Style: optionalKey(optionalRestJsonMember(TableBorderStyle)),
       }).annotate({ identifier: "TableBorderOptions" }),
   );
 
@@ -6292,22 +6127,22 @@ export type TableBorderOptions = {
   readonly Style?: TableBorderStyle;
 };
 
-export const SameSheetTargetVisualConfiguration: Schema_Codec<SameSheetTargetVisualConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SameSheetTargetVisualConfiguration> =>
-      Schema_Struct({
-        TargetVisuals: Schema_optionalKey(
+export const SameSheetTargetVisualConfiguration: Codec<SameSheetTargetVisualConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SameSheetTargetVisualConfiguration> =>
+      Struct({
+        TargetVisuals: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               Schema_String.check(
-                Schema_isMinLength(1),
-                Schema_isMaxCodePoints(512),
+                isMinLength(1),
+                isMaxCodePoints(512),
                 schemaPattern_8,
               ),
-            ).check(Schema_isMinLength(0), Schema_isMaxLength(75)),
+            ).check(isMinLength(0), isMaxLength(75)),
           ),
         ),
-        TargetVisualOptions: Schema_optionalKey(
+        TargetVisualOptions: optionalKey(
           optionalRestJsonMember(TargetVisualOptions),
         ),
       }).annotate({ identifier: "SameSheetTargetVisualConfiguration" }),
@@ -6318,11 +6153,11 @@ export type SameSheetTargetVisualConfiguration = {
   readonly TargetVisualOptions?: TargetVisualOptions;
 };
 
-export const TableCellImageSizingConfiguration: Schema_Codec<TableCellImageSizingConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableCellImageSizingConfiguration> =>
-      Schema_Struct({
-        TableCellImageScalingConfiguration: Schema_optionalKey(
+export const TableCellImageSizingConfiguration: Codec<TableCellImageSizingConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableCellImageSizingConfiguration> =>
+      Struct({
+        TableCellImageScalingConfiguration: optionalKey(
           optionalRestJsonMember(TableCellImageScalingConfiguration),
         ),
       }).annotate({ identifier: "TableCellImageSizingConfiguration" }),
@@ -6332,11 +6167,11 @@ export type TableCellImageSizingConfiguration = {
   readonly TableCellImageScalingConfiguration?: TableCellImageScalingConfiguration;
 };
 
-export const TableFieldCustomIconContent: Schema_Codec<TableFieldCustomIconContent> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableFieldCustomIconContent> =>
-      Schema_Struct({
-        Icon: Schema_optionalKey(optionalRestJsonMember(TableFieldIconSetType)),
+export const TableFieldCustomIconContent: Codec<TableFieldCustomIconContent> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableFieldCustomIconContent> =>
+      Struct({
+        Icon: optionalKey(optionalRestJsonMember(TableFieldIconSetType)),
       }).annotate({ identifier: "TableFieldCustomIconContent" }),
   );
 
@@ -6344,36 +6179,25 @@ export type TableFieldCustomIconContent = {
   readonly Icon?: TableFieldIconSetType;
 };
 
-export const SnowflakeParameters: Schema_Codec<SnowflakeParameters> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SnowflakeParameters> =>
-      Schema_Struct({
-        Host: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
-        ),
-        Database: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(128),
-        ),
+export const SnowflakeParameters: Codec<SnowflakeParameters> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SnowflakeParameters> =>
+      Struct({
+        Host: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+        Database: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
         Warehouse: Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(128),
+          isMinCodePoints(0),
+          isMaxCodePoints(128),
         ),
-        AuthenticationType: Schema_optionalKey(
+        AuthenticationType: optionalKey(
           optionalRestJsonMember(AuthenticationType),
         ),
-        DatabaseAccessControlRole: Schema_optionalKey(
+        DatabaseAccessControlRole: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(128),
-            ),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(128)),
           ),
         ),
-        OAuthParameters: Schema_optionalKey(
-          optionalRestJsonMember(OAuthParameters),
-        ),
+        OAuthParameters: optionalKey(optionalRestJsonMember(OAuthParameters)),
       }).annotate({ identifier: "SnowflakeParameters" }),
   );
 
@@ -6386,44 +6210,31 @@ export type SnowflakeParameters = {
   readonly OAuthParameters?: OAuthParameters;
 };
 
-export const StarburstParameters: Schema_Codec<StarburstParameters> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<StarburstParameters> =>
-      Schema_Struct({
-        Host: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
-        ),
+export const StarburstParameters: Codec<StarburstParameters> =
+  /* @__PURE__ */ suspend(
+    (): Codec<StarburstParameters> =>
+      Struct({
+        Host: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
         Port: Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
-        Catalog: Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(128),
-        ),
-        ProductType: Schema_optionalKey(
-          optionalRestJsonMember(StarburstProductType),
-        ),
-        DatabaseAccessControlRole: Schema_optionalKey(
+        Catalog: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(128)),
+        ProductType: optionalKey(optionalRestJsonMember(StarburstProductType)),
+        DatabaseAccessControlRole: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(128),
-            ),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(128)),
           ),
         ),
-        AuthenticationType: Schema_optionalKey(
+        AuthenticationType: optionalKey(
           optionalRestJsonMember(AuthenticationType),
         ),
-        OAuthParameters: Schema_optionalKey(
-          optionalRestJsonMember(OAuthParameters),
-        ),
+        OAuthParameters: optionalKey(optionalRestJsonMember(OAuthParameters)),
       }).annotate({ identifier: "StarburstParameters" }),
   );
 
@@ -6437,14 +6248,14 @@ export type StarburstParameters = {
   readonly OAuthParameters?: OAuthParameters;
 };
 
-export const MicrosoftPurviewProviderConfig: Schema_Codec<MicrosoftPurviewProviderConfig> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<MicrosoftPurviewProviderConfig> =>
-      Schema_Struct({
+export const MicrosoftPurviewProviderConfig: Codec<MicrosoftPurviewProviderConfig> =
+  /* @__PURE__ */ suspend(
+    (): Codec<MicrosoftPurviewProviderConfig> =>
+      Struct({
         Credentials: MicrosoftPurviewCredentials,
         LabelActionMappings: Schema_Array(LabelActionMapping).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(100),
+          isMinLength(0),
+          isMaxLength(100),
         ),
         UnmappedAction: DlpAction,
       }).annotate({ identifier: "MicrosoftPurviewProviderConfig" }),
@@ -6456,15 +6267,15 @@ export type MicrosoftPurviewProviderConfig = {
   readonly UnmappedAction: DlpAction;
 };
 
-export const SnapshotUserConfiguration: Schema_Codec<SnapshotUserConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SnapshotUserConfiguration> =>
-      Schema_Struct({
-        AnonymousUsers: Schema_optionalKey(
+export const SnapshotUserConfiguration: Codec<SnapshotUserConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SnapshotUserConfiguration> =>
+      Struct({
+        AnonymousUsers: optionalKey(
           optionalRestJsonMember(
             Schema_Array(SnapshotAnonymousUser).check(
-              Schema_isMinLength(1),
-              Schema_isMaxLength(1),
+              isMinLength(1),
+              isMaxLength(1),
             ),
           ),
         ),
@@ -6475,15 +6286,15 @@ export type SnapshotUserConfiguration = {
   readonly AnonymousUsers?: ReadonlyArray<SnapshotAnonymousUser>;
 };
 
-export const RowLevelPermissionDataSetMap: Schema_Codec<RowLevelPermissionDataSetMap> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RowLevelPermissionDataSetMap> =>
+export const RowLevelPermissionDataSetMap: Codec<RowLevelPermissionDataSetMap> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RowLevelPermissionDataSetMap> =>
       Schema_Record(Schema_String, RowLevelPermissionDataSet).check(
-        Schema_isPropertyNames(
+        isPropertyNames(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
-            schemaPattern_41,
+            isMinLength(1),
+            isMaxCodePoints(64),
+            schemaPattern_46,
           ),
         ).annotate({
           identifier: "RowLevelPermissionDataSetMap",
@@ -6496,14 +6307,14 @@ export type RowLevelPermissionDataSetMap = Readonly<
   Record<typeof Schema_String.Type, RowLevelPermissionDataSet>
 >;
 
-export const RowLevelPermissionConfiguration: Schema_Codec<RowLevelPermissionConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RowLevelPermissionConfiguration> =>
-      Schema_Struct({
-        TagConfiguration: Schema_optionalKey(
+export const RowLevelPermissionConfiguration: Codec<RowLevelPermissionConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RowLevelPermissionConfiguration> =>
+      Struct({
+        TagConfiguration: optionalKey(
           optionalRestJsonMember(RowLevelPermissionTagConfiguration),
         ),
-        RowLevelPermissionDataSet: Schema_optionalKey(
+        RowLevelPermissionDataSet: optionalKey(
           optionalRestJsonMember(RowLevelPermissionDataSet),
         ),
       }).annotate({ identifier: "RowLevelPermissionConfiguration" }),
@@ -6514,28 +6325,22 @@ export type RowLevelPermissionConfiguration = {
   readonly RowLevelPermissionDataSet?: RowLevelPermissionDataSet;
 };
 
-export const TopicRefreshScheduleSummary: Schema_Codec<TopicRefreshScheduleSummary> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicRefreshScheduleSummary> =>
-      Schema_Struct({
-        DatasetId: Schema_optionalKey(
+export const TopicRefreshScheduleSummary: Codec<TopicRefreshScheduleSummary> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopicRefreshScheduleSummary> =>
+      Struct({
+        DatasetId: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
           ),
         ),
-        DatasetArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        DatasetName: Schema_optionalKey(
+        DatasetArn: optionalKey(optionalRestJsonMember(Schema_String)),
+        DatasetName: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
           ),
         ),
-        RefreshSchedule: Schema_optionalKey(
+        RefreshSchedule: optionalKey(
           optionalRestJsonMember(TopicRefreshSchedule),
         ),
       }).annotate({ identifier: "TopicRefreshScheduleSummary" }),
@@ -6548,55 +6353,50 @@ export type TopicRefreshScheduleSummary = {
   readonly RefreshSchedule?: TopicRefreshSchedule;
 };
 
-export const SpaceDetails: Schema_Codec<SpaceDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SpaceDetails> =>
-      Schema_Struct({
-        name: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1000),
-              schemaPattern_28,
-            ),
+export const SpaceDetails: Codec<SpaceDetails> = /* @__PURE__ */ suspend(
+  (): Codec<SpaceDetails> =>
+    Struct({
+      name: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(1000),
+            schemaPattern_32,
           ),
         ),
-        description: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.annotate({ format: "password" }).check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(1000),
-              schemaPattern_28,
-            ),
+      ),
+      description: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.annotate({ format: "password" }).check(
+            isMinCodePoints(0),
+            isMaxCodePoints(1000),
+            schemaPattern_32,
           ),
         ),
-        resources: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(SpaceQuickSightResource)),
+      ),
+      resources: optionalKey(
+        optionalRestJsonMember(Schema_Array(SpaceQuickSightResource)),
+      ),
+      createdAt: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
-        createdAt: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Number.annotate({ format: "double" }).check(
-              Schema_isFinite(),
-            ),
-          ),
+      ),
+      updatedAt: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
-        updatedAt: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Number.annotate({ format: "double" }).check(
-              Schema_isFinite(),
-            ),
-          ),
-        ),
-        consumedSourceSize: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-        ),
-        consumedSourceDocCount: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-        ),
-        createdBy: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        createdByArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      }).annotate({ identifier: "SpaceDetails" }),
-  );
+      ),
+      consumedSourceSize: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      consumedSourceDocCount: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      createdBy: optionalKey(optionalRestJsonMember(Schema_String)),
+      createdByArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    }).annotate({ identifier: "SpaceDetails" }),
+);
 
 export type SpaceDetails = {
   readonly name?: typeof Schema_String.Type;
@@ -6610,11 +6410,11 @@ export type SpaceDetails = {
   readonly createdByArn?: typeof Schema_String.Type;
 };
 
-export const ResourceLimitsMap: Schema_Codec<ResourceLimitsMap> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ResourceLimitsMap> =>
+export const ResourceLimitsMap: Codec<ResourceLimitsMap> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ResourceLimitsMap> =>
       Schema_Record(Schema_String, ProfileLimitValue).check(
-        Schema_isPropertyNames(Schema_String).annotate({
+        isPropertyNames(Schema_String).annotate({
           identifier: "ResourceLimitsMap",
           expected: "an object with property names matching the schema",
         }),
@@ -6625,15 +6425,14 @@ export type ResourceLimitsMap = Readonly<
   Record<typeof Schema_String.Type, ProfileLimitValue>
 >;
 
-export const UserLimits: Schema_Codec<UserLimits> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<UserLimits> =>
-      Schema_Struct({
-        userName: Schema_String,
-        namespace: Schema_String,
-        effectiveLimits: Schema_Array(EffectiveLimit),
-      }).annotate({ identifier: "UserLimits" }),
-  );
+export const UserLimits: Codec<UserLimits> = /* @__PURE__ */ suspend(
+  (): Codec<UserLimits> =>
+    Struct({
+      userName: Schema_String,
+      namespace: Schema_String,
+      effectiveLimits: Schema_Array(EffectiveLimit),
+    }).annotate({ identifier: "UserLimits" }),
+);
 
 export type UserLimits = {
   readonly userName: typeof Schema_String.Type;
@@ -6641,14 +6440,64 @@ export type UserLimits = {
   readonly effectiveLimits: ReadonlyArray<EffectiveLimit>;
 };
 
-export const TemplateSourceEntity: Schema_Codec<TemplateSourceEntity> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TemplateSourceEntity> =>
-      Schema_Struct({
-        SourceAnalysis: Schema_optionalKey(
+export const QuickAuthenticationConfigInput: Codec<QuickAuthenticationConfigInput> =
+  /* @__PURE__ */ suspend(
+    (): Codec<QuickAuthenticationConfigInput> =>
+      Struct({
+        QuickAuthenticationType: QuickAuthenticationType,
+        QuickAuthenticationConfigurationDetailInput: optionalKey(
+          optionalRestJsonMember(QuickAuthenticationConfigurationDetailInput),
+        ),
+      }).annotate({ identifier: "QuickAuthenticationConfigInput" }),
+  );
+
+export type QuickAuthenticationConfigInput = {
+  readonly QuickAuthenticationType: QuickAuthenticationType;
+  readonly QuickAuthenticationConfigurationDetailInput?: QuickAuthenticationConfigurationDetailInput;
+};
+
+export const QuickAuthenticationConfigCreateOutput: Codec<QuickAuthenticationConfigCreateOutput> =
+  /* @__PURE__ */ suspend(
+    (): Codec<QuickAuthenticationConfigCreateOutput> =>
+      Struct({
+        QuickAuthenticationType: QuickAuthenticationType,
+        QuickAuthenticationConfigurationDetailCreateOutput: optionalKey(
+          optionalRestJsonMember(
+            QuickAuthenticationConfigurationDetailCreateOutput,
+          ),
+        ),
+      }).annotate({ identifier: "QuickAuthenticationConfigCreateOutput" }),
+  );
+
+export type QuickAuthenticationConfigCreateOutput = {
+  readonly QuickAuthenticationType: QuickAuthenticationType;
+  readonly QuickAuthenticationConfigurationDetailCreateOutput?: QuickAuthenticationConfigurationDetailCreateOutput;
+};
+
+export const QuickAuthenticationConfig: Codec<QuickAuthenticationConfig> =
+  /* @__PURE__ */ suspend(
+    (): Codec<QuickAuthenticationConfig> =>
+      Struct({
+        QuickAuthenticationType: QuickAuthenticationType,
+        QuickAuthenticationConfigurationDetail: optionalKey(
+          optionalRestJsonMember(QuickAuthenticationConfigurationDetail),
+        ),
+      }).annotate({ identifier: "QuickAuthenticationConfig" }),
+  );
+
+export type QuickAuthenticationConfig = {
+  readonly QuickAuthenticationType: QuickAuthenticationType;
+  readonly QuickAuthenticationConfigurationDetail?: QuickAuthenticationConfigurationDetail;
+};
+
+export const TemplateSourceEntity: Codec<TemplateSourceEntity> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TemplateSourceEntity> =>
+      Struct({
+        SourceAnalysis: optionalKey(
           optionalRestJsonMember(TemplateSourceAnalysis),
         ),
-        SourceTemplate: Schema_optionalKey(
+        SourceTemplate: optionalKey(
           optionalRestJsonMember(TemplateSourceTemplate),
         ),
       }).annotate({ identifier: "TemplateSourceEntity" }),
@@ -6659,18 +6508,16 @@ export type TemplateSourceEntity = {
   readonly SourceTemplate?: TemplateSourceTemplate;
 };
 
-export const StringDefaultValues: Schema_Codec<StringDefaultValues> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<StringDefaultValues> =>
-      Schema_Struct({
-        DynamicValue: Schema_optionalKey(
-          optionalRestJsonMember(DynamicDefaultValue),
-        ),
-        StaticValues: Schema_optionalKey(
+export const StringDefaultValues: Codec<StringDefaultValues> =
+  /* @__PURE__ */ suspend(
+    (): Codec<StringDefaultValues> =>
+      Struct({
+        DynamicValue: optionalKey(optionalRestJsonMember(DynamicDefaultValue)),
+        StaticValues: optionalKey(
           optionalRestJsonMember(
             Schema_Array(Schema_String.annotate({ format: "password" })).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(50000),
+              isMinLength(0),
+              isMaxLength(50000),
             ),
           ),
         ),
@@ -6682,11 +6529,11 @@ export type StringDefaultValues = {
   readonly StaticValues?: ReadonlyArray<typeof Schema_String.Type>;
 };
 
-export const TextBoxInteractionOptions: Schema_Codec<TextBoxInteractionOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TextBoxInteractionOptions> =>
-      Schema_Struct({
-        TextBoxMenuOption: Schema_optionalKey(
+export const TextBoxInteractionOptions: Codec<TextBoxInteractionOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TextBoxInteractionOptions> =>
+      Struct({
+        TextBoxMenuOption: optionalKey(
           optionalRestJsonMember(TextBoxMenuOption),
         ),
       }).annotate({ identifier: "TextBoxInteractionOptions" }),
@@ -6696,14 +6543,12 @@ export type TextBoxInteractionOptions = {
   readonly TextBoxMenuOption?: TextBoxMenuOption;
 };
 
-export const VisualInteractionOptions: Schema_Codec<VisualInteractionOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<VisualInteractionOptions> =>
-      Schema_Struct({
-        VisualMenuOption: Schema_optionalKey(
-          optionalRestJsonMember(VisualMenuOption),
-        ),
-        ContextMenuOption: Schema_optionalKey(
+export const VisualInteractionOptions: Codec<VisualInteractionOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<VisualInteractionOptions> =>
+      Struct({
+        VisualMenuOption: optionalKey(optionalRestJsonMember(VisualMenuOption)),
+        ContextMenuOption: optionalKey(
           optionalRestJsonMember(ContextMenuOption),
         ),
       }).annotate({ identifier: "VisualInteractionOptions" }),
@@ -6714,17 +6559,17 @@ export type VisualInteractionOptions = {
   readonly ContextMenuOption?: ContextMenuOption;
 };
 
-export const MediaExtractionConfiguration: Schema_Codec<MediaExtractionConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<MediaExtractionConfiguration> =>
-      Schema_Struct({
-        imageExtractionConfiguration: Schema_optionalKey(
+export const MediaExtractionConfiguration: Codec<MediaExtractionConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<MediaExtractionConfiguration> =>
+      Struct({
+        imageExtractionConfiguration: optionalKey(
           optionalRestJsonMember(ImageExtractionConfiguration),
         ),
-        audioExtractionConfiguration: Schema_optionalKey(
+        audioExtractionConfiguration: optionalKey(
           optionalRestJsonMember(AudioExtractionConfiguration),
         ),
-        videoExtractionConfiguration: Schema_optionalKey(
+        videoExtractionConfiguration: optionalKey(
           optionalRestJsonMember(VideoExtractionConfiguration),
         ),
       }).annotate({ identifier: "MediaExtractionConfiguration" }),
@@ -6736,40 +6581,33 @@ export type MediaExtractionConfiguration = {
   readonly videoExtractionConfiguration?: VideoExtractionConfiguration;
 };
 
-export const TopicV2Details: Schema_Codec<TopicV2Details> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicV2Details> =>
-      Schema_Struct({
-        Name: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(128),
+export const TopicV2Details: Codec<TopicV2Details> = /* @__PURE__ */ suspend(
+  (): Codec<TopicV2Details> =>
+    Struct({
+      Name: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+      Description: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
-        Description: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
+      ),
+      DataSets: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(TopicV2DataSetReference).check(
+            isMinLength(1),
+            isMaxLength(100),
           ),
         ),
-        DataSets: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(TopicV2DataSetReference).check(
-              Schema_isMinLength(1),
-              Schema_isMaxLength(100),
-            ),
+      ),
+      DataSetRelations: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(TopicV2DataSetRelation).check(
+            isMinLength(0),
+            isMaxLength(100),
           ),
         ),
-        DataSetRelations: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(TopicV2DataSetRelation).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(100),
-            ),
-          ),
-        ),
-      }).annotate({ identifier: "TopicV2Details" }),
-  );
+      ),
+    }).annotate({ identifier: "TopicV2Details" }),
+);
 
 export type TopicV2Details = {
   readonly Name: typeof Schema_String.Type;
@@ -6778,40 +6616,31 @@ export type TopicV2Details = {
   readonly DataSetRelations?: ReadonlyArray<TopicV2DataSetRelation>;
 };
 
-export const NamespaceInfoV2: Schema_Codec<NamespaceInfoV2> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NamespaceInfoV2> =>
-      Schema_Struct({
-        Name: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(64),
-              schemaPattern_6,
-            ),
+export const NamespaceInfoV2: Codec<NamespaceInfoV2> = /* @__PURE__ */ suspend(
+  (): Codec<NamespaceInfoV2> =>
+    Struct({
+      Name: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinCodePoints(0),
+            isMaxCodePoints(64),
+            schemaPattern_10,
           ),
         ),
-        Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        CapacityRegion: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String),
-        ),
-        CreationStatus: Schema_optionalKey(
-          optionalRestJsonMember(NamespaceStatus),
-        ),
-        IdentityStore: Schema_optionalKey(
-          optionalRestJsonMember(IdentityStore),
-        ),
-        NamespaceError: Schema_optionalKey(
-          optionalRestJsonMember(NamespaceError),
-        ),
-        IamIdentityCenterApplicationArn: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String),
-        ),
-        IamIdentityCenterInstanceArn: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String),
-        ),
-      }).annotate({ identifier: "NamespaceInfoV2" }),
-  );
+      ),
+      Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      CapacityRegion: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreationStatus: optionalKey(optionalRestJsonMember(NamespaceStatus)),
+      IdentityStore: optionalKey(optionalRestJsonMember(IdentityStore)),
+      NamespaceError: optionalKey(optionalRestJsonMember(NamespaceError)),
+      IamIdentityCenterApplicationArn: optionalKey(
+        optionalRestJsonMember(Schema_String),
+      ),
+      IamIdentityCenterInstanceArn: optionalKey(
+        optionalRestJsonMember(Schema_String),
+      ),
+    }).annotate({ identifier: "NamespaceInfoV2" }),
+);
 
 export type NamespaceInfoV2 = {
   readonly Name?: typeof Schema_String.Type;
@@ -6824,68 +6653,55 @@ export type NamespaceInfoV2 = {
   readonly IamIdentityCenterInstanceArn?: typeof Schema_String.Type;
 };
 
-export const VPCConnection: Schema_Codec<VPCConnection> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<VPCConnection> =>
-      Schema_Struct({
-        VPCConnectionId: Schema_optionalKey(
-          optionalRestJsonMember(
+export const VPCConnection: Codec<VPCConnection> = /* @__PURE__ */ suspend(
+  (): Codec<VPCConnection> =>
+    Struct({
+      VPCConnectionId: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1000)),
+        ),
+      ),
+      Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      Name: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+        ),
+      ),
+      VPCId: optionalKey(optionalRestJsonMember(Schema_String)),
+      SecurityGroupIds: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(
             Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1000),
+              isMinLength(1),
+              isMaxCodePoints(255),
+              schemaPattern_35,
             ),
-          ),
+          ).check(isMinLength(1), isMaxLength(16)),
         ),
-        Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        Name: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(128),
-            ),
-          ),
+      ),
+      DnsResolvers: optionalKey(
+        optionalRestJsonMember(Schema_Array(Schema_String)),
+      ),
+      Status: optionalKey(optionalRestJsonMember(VPCConnectionResourceStatus)),
+      AvailabilityStatus: optionalKey(
+        optionalRestJsonMember(VPCConnectionAvailabilityStatus),
+      ),
+      NetworkInterfaces: optionalKey(
+        optionalRestJsonMember(Schema_Array(NetworkInterface)),
+      ),
+      RoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      CreatedTime: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
-        VPCId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        SecurityGroupIds: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(
-              Schema_String.check(
-                Schema_isMinLength(1),
-                Schema_isMaxCodePoints(255),
-                schemaPattern_31,
-              ),
-            ).check(Schema_isMinLength(1), Schema_isMaxLength(16)),
-          ),
+      ),
+      LastUpdatedTime: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
-        DnsResolvers: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(Schema_String)),
-        ),
-        Status: Schema_optionalKey(
-          optionalRestJsonMember(VPCConnectionResourceStatus),
-        ),
-        AvailabilityStatus: Schema_optionalKey(
-          optionalRestJsonMember(VPCConnectionAvailabilityStatus),
-        ),
-        NetworkInterfaces: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(NetworkInterface)),
-        ),
-        RoleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        CreatedTime: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Number.annotate({ format: "double" }).check(
-              Schema_isFinite(),
-            ),
-          ),
-        ),
-        LastUpdatedTime: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Number.annotate({ format: "double" }).check(
-              Schema_isFinite(),
-            ),
-          ),
-        ),
-      }).annotate({ identifier: "VPCConnection" }),
-  );
+      ),
+    }).annotate({ identifier: "VPCConnection" }),
+);
 
 export type VPCConnection = {
   readonly VPCConnectionId?: typeof Schema_String.Type;
@@ -6902,60 +6718,54 @@ export type VPCConnection = {
   readonly LastUpdatedTime?: typeof Schema_Number.Type;
 };
 
-export const VPCConnectionSummary: Schema_Codec<VPCConnectionSummary> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<VPCConnectionSummary> =>
-      Schema_Struct({
-        VPCConnectionId: Schema_optionalKey(
+export const VPCConnectionSummary: Codec<VPCConnectionSummary> =
+  /* @__PURE__ */ suspend(
+    (): Codec<VPCConnectionSummary> =>
+      Struct({
+        VPCConnectionId: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1000),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(1000)),
           ),
         ),
-        Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        Name: Schema_optionalKey(
+        Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+        Name: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(128),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
           ),
         ),
-        VPCId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        SecurityGroupIds: Schema_optionalKey(
+        VPCId: optionalKey(optionalRestJsonMember(Schema_String)),
+        SecurityGroupIds: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               Schema_String.check(
-                Schema_isMinLength(1),
-                Schema_isMaxCodePoints(255),
-                schemaPattern_31,
+                isMinLength(1),
+                isMaxCodePoints(255),
+                schemaPattern_35,
               ),
-            ).check(Schema_isMinLength(1), Schema_isMaxLength(16)),
+            ).check(isMinLength(1), isMaxLength(16)),
           ),
         ),
-        DnsResolvers: Schema_optionalKey(
+        DnsResolvers: optionalKey(
           optionalRestJsonMember(Schema_Array(Schema_String)),
         ),
-        Status: Schema_optionalKey(
+        Status: optionalKey(
           optionalRestJsonMember(VPCConnectionResourceStatus),
         ),
-        AvailabilityStatus: Schema_optionalKey(
+        AvailabilityStatus: optionalKey(
           optionalRestJsonMember(VPCConnectionAvailabilityStatus),
         ),
-        NetworkInterfaces: Schema_optionalKey(
+        NetworkInterfaces: optionalKey(
           optionalRestJsonMember(Schema_Array(NetworkInterface)),
         ),
-        RoleArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        CreatedTime: Schema_optionalKey(
+        RoleArn: optionalKey(optionalRestJsonMember(Schema_String)),
+        CreatedTime: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ format: "double" }).check(
               Schema_isFinite(),
             ),
           ),
         ),
-        LastUpdatedTime: Schema_optionalKey(
+        LastUpdatedTime: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ format: "double" }).check(
               Schema_isFinite(),
@@ -6980,14 +6790,14 @@ export type VPCConnectionSummary = {
   readonly LastUpdatedTime?: typeof Schema_Number.Type;
 };
 
-export const QAResult: Schema_Codec<QAResult> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<QAResult> =>
-    Schema_Struct({
-      ResultType: Schema_optionalKey(optionalRestJsonMember(QAResultType)),
-      DashboardVisual: Schema_optionalKey(
+export const QAResult: Codec<QAResult> = /* @__PURE__ */ suspend(
+  (): Codec<QAResult> =>
+    Struct({
+      ResultType: optionalKey(optionalRestJsonMember(QAResultType)),
+      DashboardVisual: optionalKey(
         optionalRestJsonMember(DashboardVisualResult),
       ),
-      GeneratedAnswer: Schema_optionalKey(
+      GeneratedAnswer: optionalKey(
         optionalRestJsonMember(GeneratedAnswerResult),
       ),
     }).annotate({ identifier: "QAResult" }),
@@ -6999,16 +6809,16 @@ export type QAResult = {
   readonly GeneratedAnswer?: GeneratedAnswerResult;
 };
 
-export const RefreshFrequency: Schema_Codec<RefreshFrequency> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RefreshFrequency> =>
-      Schema_Struct({
+export const RefreshFrequency: Codec<RefreshFrequency> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RefreshFrequency> =>
+      Struct({
         Interval: RefreshInterval,
-        RefreshOnDay: Schema_optionalKey(
+        RefreshOnDay: optionalKey(
           optionalRestJsonMember(ScheduleRefreshOnEntity),
         ),
-        Timezone: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        TimeOfTheDay: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+        Timezone: optionalKey(optionalRestJsonMember(Schema_String)),
+        TimeOfTheDay: optionalKey(optionalRestJsonMember(Schema_String)),
       }).annotate({ identifier: "RefreshFrequency" }),
   );
 
@@ -7019,19 +6829,17 @@ export type RefreshFrequency = {
   readonly TimeOfTheDay?: typeof Schema_String.Type;
 };
 
-export const TopicConfiguration: Schema_Codec<TopicConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicConfiguration> =>
-      Schema_Struct({
-        Placeholder: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        DataSetSchema: Schema_optionalKey(
-          optionalRestJsonMember(DataSetSchema),
-        ),
-        ColumnGroupSchemaList: Schema_optionalKey(
+export const TopicConfiguration: Codec<TopicConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopicConfiguration> =>
+      Struct({
+        Placeholder: optionalKey(optionalRestJsonMember(Schema_String)),
+        DataSetSchema: optionalKey(optionalRestJsonMember(DataSetSchema)),
+        ColumnGroupSchemaList: optionalKey(
           optionalRestJsonMember(
             Schema_Array(ColumnGroupSchema).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(500),
+              isMinLength(0),
+              isMaxLength(500),
             ),
           ),
         ),
@@ -7044,17 +6852,14 @@ export type TopicConfiguration = {
   readonly ColumnGroupSchemaList?: ReadonlyArray<ColumnGroupSchema>;
 };
 
-export const SheetStyle: Schema_Codec<SheetStyle> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SheetStyle> =>
-      Schema_Struct({
-        Tile: Schema_optionalKey(optionalRestJsonMember(TileStyle)),
-        TileLayout: Schema_optionalKey(optionalRestJsonMember(TileLayoutStyle)),
-        Background: Schema_optionalKey(
-          optionalRestJsonMember(SheetBackgroundStyle),
-        ),
-      }).annotate({ identifier: "SheetStyle" }),
-  );
+export const SheetStyle: Codec<SheetStyle> = /* @__PURE__ */ suspend(
+  (): Codec<SheetStyle> =>
+    Struct({
+      Tile: optionalKey(optionalRestJsonMember(TileStyle)),
+      TileLayout: optionalKey(optionalRestJsonMember(TileLayoutStyle)),
+      Background: optionalKey(optionalRestJsonMember(SheetBackgroundStyle)),
+    }).annotate({ identifier: "SheetStyle" }),
+);
 
 export type SheetStyle = {
   readonly Tile?: TileStyle;
@@ -7062,15 +6867,15 @@ export type SheetStyle = {
   readonly Background?: SheetBackgroundStyle;
 };
 
-export const SnapshotDestinationConfiguration: Schema_Codec<SnapshotDestinationConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SnapshotDestinationConfiguration> =>
-      Schema_Struct({
-        S3Destinations: Schema_optionalKey(
+export const SnapshotDestinationConfiguration: Codec<SnapshotDestinationConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SnapshotDestinationConfiguration> =>
+      Struct({
+        S3Destinations: optionalKey(
           optionalRestJsonMember(
             Schema_Array(SnapshotS3DestinationConfiguration).check(
-              Schema_isMinLength(1),
-              Schema_isMaxLength(1),
+              isMinLength(1),
+              isMaxLength(1),
             ),
           ),
         ),
@@ -7081,21 +6886,21 @@ export type SnapshotDestinationConfiguration = {
   readonly S3Destinations?: ReadonlyArray<SnapshotS3DestinationConfiguration>;
 };
 
-export const SnapshotJobS3Result: Schema_Codec<SnapshotJobS3Result> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SnapshotJobS3Result> =>
-      Schema_Struct({
-        S3DestinationConfiguration: Schema_optionalKey(
+export const SnapshotJobS3Result: Codec<SnapshotJobS3Result> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SnapshotJobS3Result> =>
+      Struct({
+        S3DestinationConfiguration: optionalKey(
           optionalRestJsonMember(SnapshotS3DestinationConfiguration),
         ),
-        S3Uri: Schema_optionalKey(
+        S3Uri: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "password" }).check(
-              schemaPattern_33,
+              schemaPattern_37,
             ),
           ),
         ),
-        ErrorInfo: Schema_optionalKey(
+        ErrorInfo: optionalKey(
           optionalRestJsonMember(Schema_Array(SnapshotJobResultErrorInfo)),
         ),
       }).annotate({ identifier: "SnapshotJobS3Result" }),
@@ -7107,11 +6912,11 @@ export type SnapshotJobS3Result = {
   readonly ErrorInfo?: ReadonlyArray<SnapshotJobResultErrorInfo>;
 };
 
-export const RefreshFailureConfiguration: Schema_Codec<RefreshFailureConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RefreshFailureConfiguration> =>
-      Schema_Struct({
-        EmailAlert: Schema_optionalKey(
+export const RefreshFailureConfiguration: Codec<RefreshFailureConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RefreshFailureConfiguration> =>
+      Struct({
+        EmailAlert: optionalKey(
           optionalRestJsonMember(RefreshFailureEmailAlert),
         ),
       }).annotate({ identifier: "RefreshFailureConfiguration" }),
@@ -7121,48 +6926,39 @@ export type RefreshFailureConfiguration = {
   readonly EmailAlert?: RefreshFailureEmailAlert;
 };
 
-export const TopicIRMetric: Schema_Codec<TopicIRMetric> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicIRMetric> =>
-      Schema_Struct({
-        MetricId: Schema_optionalKey(optionalRestJsonMember(Identifier)),
-        Function: Schema_optionalKey(optionalRestJsonMember(AggFunction)),
-        Operands: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(Identifier).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(25),
-            ),
+export const TopicIRMetric: Codec<TopicIRMetric> = /* @__PURE__ */ suspend(
+  (): Codec<TopicIRMetric> =>
+    Struct({
+      MetricId: optionalKey(optionalRestJsonMember(Identifier)),
+      Function: optionalKey(optionalRestJsonMember(AggFunction)),
+      Operands: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(Identifier).check(isMinLength(0), isMaxLength(25)),
+        ),
+      ),
+      ComparisonMethod: optionalKey(
+        optionalRestJsonMember(TopicIRComparisonMethod),
+      ),
+      Expression: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.annotate({ format: "password" }).check(
+            isMinLength(1),
+            isMaxCodePoints(4096),
           ),
         ),
-        ComparisonMethod: Schema_optionalKey(
-          optionalRestJsonMember(TopicIRComparisonMethod),
+      ),
+      CalculatedFieldReferences: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(Identifier).check(isMinLength(0), isMaxLength(250)),
         ),
-        Expression: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.annotate({ format: "password" }).check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(4096),
-            ),
-          ),
-        ),
-        CalculatedFieldReferences: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(Identifier).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(250),
-            ),
-          ),
-        ),
-        DisplayFormat: Schema_optionalKey(
-          optionalRestJsonMember(DisplayFormat),
-        ),
-        DisplayFormatOptions: Schema_optionalKey(
-          optionalRestJsonMember(DisplayFormatOptions),
-        ),
-        NamedEntity: Schema_optionalKey(optionalRestJsonMember(NamedEntityRef)),
-      }).annotate({ identifier: "TopicIRMetric" }),
-  );
+      ),
+      DisplayFormat: optionalKey(optionalRestJsonMember(DisplayFormat)),
+      DisplayFormatOptions: optionalKey(
+        optionalRestJsonMember(DisplayFormatOptions),
+      ),
+      NamedEntity: optionalKey(optionalRestJsonMember(NamedEntityRef)),
+    }).annotate({ identifier: "TopicIRMetric" }),
+);
 
 export type TopicIRMetric = {
   readonly MetricId?: Identifier;
@@ -7176,24 +6972,21 @@ export type TopicIRMetric = {
   readonly NamedEntity?: NamedEntityRef;
 };
 
-export const TopicIRGroupBy: Schema_Codec<TopicIRGroupBy> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicIRGroupBy> =>
-      Schema_Struct({
-        FieldName: Schema_optionalKey(optionalRestJsonMember(Identifier)),
-        TimeGranularity: Schema_optionalKey(
-          optionalRestJsonMember(TopicTimeGranularity),
-        ),
-        Sort: Schema_optionalKey(optionalRestJsonMember(TopicSortClause)),
-        DisplayFormat: Schema_optionalKey(
-          optionalRestJsonMember(DisplayFormat),
-        ),
-        DisplayFormatOptions: Schema_optionalKey(
-          optionalRestJsonMember(DisplayFormatOptions),
-        ),
-        NamedEntity: Schema_optionalKey(optionalRestJsonMember(NamedEntityRef)),
-      }).annotate({ identifier: "TopicIRGroupBy" }),
-  );
+export const TopicIRGroupBy: Codec<TopicIRGroupBy> = /* @__PURE__ */ suspend(
+  (): Codec<TopicIRGroupBy> =>
+    Struct({
+      FieldName: optionalKey(optionalRestJsonMember(Identifier)),
+      TimeGranularity: optionalKey(
+        optionalRestJsonMember(TopicTimeGranularity),
+      ),
+      Sort: optionalKey(optionalRestJsonMember(TopicSortClause)),
+      DisplayFormat: optionalKey(optionalRestJsonMember(DisplayFormat)),
+      DisplayFormatOptions: optionalKey(
+        optionalRestJsonMember(DisplayFormatOptions),
+      ),
+      NamedEntity: optionalKey(optionalRestJsonMember(NamedEntityRef)),
+    }).annotate({ identifier: "TopicIRGroupBy" }),
+);
 
 export type TopicIRGroupBy = {
   readonly FieldName?: Identifier;
@@ -7204,40 +6997,31 @@ export type TopicIRGroupBy = {
   readonly NamedEntity?: NamedEntityRef;
 };
 
-export const TopicConstantValue: Schema_Codec<TopicConstantValue> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicConstantValue> =>
-      Schema_Struct({
-        ConstantType: Schema_optionalKey(optionalRestJsonMember(ConstantType)),
-        Value: Schema_optionalKey(
+export const TopicConstantValue: Codec<TopicConstantValue> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopicConstantValue> =>
+      Struct({
+        ConstantType: optionalKey(optionalRestJsonMember(ConstantType)),
+        Value: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(1024),
-            ),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
           ),
         ),
-        Minimum: Schema_optionalKey(
+        Minimum: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(1024),
-            ),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
           ),
         ),
-        Maximum: Schema_optionalKey(
+        Maximum: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(1024),
-            ),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
           ),
         ),
-        ValueList: Schema_optionalKey(
+        ValueList: optionalKey(
           optionalRestJsonMember(
             Schema_Array(CollectiveConstantEntry).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(2000),
+              isMinLength(0),
+              isMaxLength(2000),
             ),
           ),
         ),
@@ -7252,20 +7036,18 @@ export type TopicConstantValue = {
   readonly ValueList?: ReadonlyArray<CollectiveConstantEntry>;
 };
 
-export const TopicNumericEqualityFilter: Schema_Codec<TopicNumericEqualityFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicNumericEqualityFilter> =>
-      Schema_Struct({
-        Constant: Schema_optionalKey(
+export const TopicNumericEqualityFilter: Codec<TopicNumericEqualityFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopicNumericEqualityFilter> =>
+      Struct({
+        Constant: optionalKey(
           optionalRestJsonMember(TopicSingularFilterConstant),
         ),
-        Aggregation: Schema_optionalKey(
-          optionalRestJsonMember(NamedFilterAggType),
-        ),
-        Inverse: Schema_optionalKey(
+        Aggregation: optionalKey(optionalRestJsonMember(NamedFilterAggType)),
+        Inverse: optionalKey(
           optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
         ),
-        NullFilter: Schema_optionalKey(optionalRestJsonMember(NullFilterType)),
+        NullFilter: optionalKey(optionalRestJsonMember(NullFilterType)),
       }).annotate({ identifier: "TopicNumericEqualityFilter" }),
   );
 
@@ -7276,20 +7058,20 @@ export type TopicNumericEqualityFilter = {
   readonly NullFilter?: NullFilterType;
 };
 
-export const TopicRelativeDateFilter: Schema_Codec<TopicRelativeDateFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicRelativeDateFilter> =>
-      Schema_Struct({
-        TimeGranularity: Schema_optionalKey(
+export const TopicRelativeDateFilter: Codec<TopicRelativeDateFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopicRelativeDateFilter> =>
+      Struct({
+        TimeGranularity: optionalKey(
           optionalRestJsonMember(TopicTimeGranularity),
         ),
-        RelativeDateFilterFunction: Schema_optionalKey(
+        RelativeDateFilterFunction: optionalKey(
           optionalRestJsonMember(TopicRelativeDateFilterFunction),
         ),
-        Constant: Schema_optionalKey(
+        Constant: optionalKey(
           optionalRestJsonMember(TopicSingularFilterConstant),
         ),
-        NullFilter: Schema_optionalKey(optionalRestJsonMember(NullFilterType)),
+        NullFilter: optionalKey(optionalRestJsonMember(NullFilterType)),
       }).annotate({ identifier: "TopicRelativeDateFilter" }),
   );
 
@@ -7300,21 +7082,18 @@ export type TopicRelativeDateFilter = {
   readonly NullFilter?: NullFilterType;
 };
 
-export const TopicNullFilter: Schema_Codec<TopicNullFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicNullFilter> =>
-      Schema_Struct({
-        NullFilterType: Schema_optionalKey(
-          optionalRestJsonMember(NullFilterType),
-        ),
-        Constant: Schema_optionalKey(
-          optionalRestJsonMember(TopicSingularFilterConstant),
-        ),
-        Inverse: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
-        ),
-      }).annotate({ identifier: "TopicNullFilter" }),
-  );
+export const TopicNullFilter: Codec<TopicNullFilter> = /* @__PURE__ */ suspend(
+  (): Codec<TopicNullFilter> =>
+    Struct({
+      NullFilterType: optionalKey(optionalRestJsonMember(NullFilterType)),
+      Constant: optionalKey(
+        optionalRestJsonMember(TopicSingularFilterConstant),
+      ),
+      Inverse: optionalKey(
+        optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
+      ),
+    }).annotate({ identifier: "TopicNullFilter" }),
+);
 
 export type TopicNullFilter = {
   readonly NullFilterType?: NullFilterType;
@@ -7322,25 +7101,24 @@ export type TopicNullFilter = {
   readonly Inverse?: typeof Schema_Boolean.Type;
 };
 
-export const VisualMessages: Schema_Codec<VisualMessages> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<VisualMessages> =>
-      Schema_Struct({
-        NoDataMessage: Schema_optionalKey(
-          optionalRestJsonMember(VisualMessageConfiguration),
-        ),
-      }).annotate({ identifier: "VisualMessages" }),
-  );
+export const VisualMessages: Codec<VisualMessages> = /* @__PURE__ */ suspend(
+  (): Codec<VisualMessages> =>
+    Struct({
+      NoDataMessage: optionalKey(
+        optionalRestJsonMember(VisualMessageConfiguration),
+      ),
+    }).annotate({ identifier: "VisualMessages" }),
+);
 
 export type VisualMessages = {
   readonly NoDataMessage?: VisualMessageConfiguration;
 };
 
-export const RadarChartSeriesSettings: Schema_Codec<RadarChartSeriesSettings> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RadarChartSeriesSettings> =>
-      Schema_Struct({
-        AreaStyleSettings: Schema_optionalKey(
+export const RadarChartSeriesSettings: Codec<RadarChartSeriesSettings> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RadarChartSeriesSettings> =>
+      Struct({
+        AreaStyleSettings: optionalKey(
           optionalRestJsonMember(RadarChartAreaStyleSettings),
         ),
       }).annotate({ identifier: "RadarChartSeriesSettings" }),
@@ -7350,13 +7128,13 @@ export type RadarChartSeriesSettings = {
   readonly AreaStyleSettings?: RadarChartAreaStyleSettings;
 };
 
-export const SheetElementRenderingRule: Schema_Codec<SheetElementRenderingRule> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SheetElementRenderingRule> =>
-      Schema_Struct({
+export const SheetElementRenderingRule: Codec<SheetElementRenderingRule> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SheetElementRenderingRule> =>
+      Struct({
         Expression: Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(4096),
+          isMinLength(1),
+          isMaxCodePoints(4096),
         ),
         ConfigurationOverrides: SheetElementConfigurationOverrides,
       }).annotate({ identifier: "SheetElementRenderingRule" }),
@@ -7367,11 +7145,11 @@ export type SheetElementRenderingRule = {
   readonly ConfigurationOverrides: SheetElementConfigurationOverrides;
 };
 
-export const VisualCustomActionDefaults: Schema_Codec<VisualCustomActionDefaults> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<VisualCustomActionDefaults> =>
-      Schema_Struct({
-        highlightOperation: Schema_optionalKey(
+export const VisualCustomActionDefaults: Codec<VisualCustomActionDefaults> =
+  /* @__PURE__ */ suspend(
+    (): Codec<VisualCustomActionDefaults> =>
+      Struct({
+        highlightOperation: optionalKey(
           optionalRestJsonMember(VisualHighlightOperation),
         ),
       }).annotate({ identifier: "VisualCustomActionDefaults" }),
@@ -7381,16 +7159,16 @@ export type VisualCustomActionDefaults = {
   readonly highlightOperation?: VisualHighlightOperation;
 };
 
-export const SpatialStaticFile: Schema_Codec<SpatialStaticFile> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SpatialStaticFile> =>
-      Schema_Struct({
+export const SpatialStaticFile: Codec<SpatialStaticFile> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SpatialStaticFile> =>
+      Struct({
         StaticFileId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        Source: Schema_optionalKey(optionalRestJsonMember(StaticFileSource)),
+        Source: optionalKey(optionalRestJsonMember(StaticFileSource)),
       }).annotate({ identifier: "SpatialStaticFile" }),
   );
 
@@ -7399,37 +7177,27 @@ export type SpatialStaticFile = {
   readonly Source?: StaticFileSource;
 };
 
-export const RelationalTable: Schema_Codec<RelationalTable> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RelationalTable> =>
-      Schema_Struct({
-        DataSourceArn: Schema_String,
-        Catalog: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
-          ),
+export const RelationalTable: Codec<RelationalTable> = /* @__PURE__ */ suspend(
+  (): Codec<RelationalTable> =>
+    Struct({
+      DataSourceArn: Schema_String,
+      Catalog: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
-        Schema: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
-          ),
+      ),
+      Schema: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
-        Name: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
-        ),
-        InputColumns: Schema_Array(InputColumn).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(2048),
-        ),
-      }).annotate({ identifier: "RelationalTable" }),
-  );
+      ),
+      Name: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+      InputColumns: Schema_Array(InputColumn).check(
+        isMinLength(0),
+        isMaxLength(2048),
+      ),
+    }).annotate({ identifier: "RelationalTable" }),
+);
 
 export type RelationalTable = {
   readonly DataSourceArn: typeof Schema_String.Type;
@@ -7439,21 +7207,20 @@ export type RelationalTable = {
   readonly InputColumns: ReadonlyArray<InputColumn>;
 };
 
-export const SaaSTable: Schema_Codec<SaaSTable> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SaaSTable> =>
-      Schema_Struct({
-        DataSourceArn: Schema_String,
-        TablePath: Schema_Array(TablePathElement).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(32),
-        ),
-        InputColumns: Schema_Array(InputColumn).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(2048),
-        ),
-      }).annotate({ identifier: "SaaSTable" }),
-  );
+export const SaaSTable: Codec<SaaSTable> = /* @__PURE__ */ suspend(
+  (): Codec<SaaSTable> =>
+    Struct({
+      DataSourceArn: Schema_String,
+      TablePath: Schema_Array(TablePathElement).check(
+        isMinLength(1),
+        isMaxLength(32),
+      ),
+      InputColumns: Schema_Array(InputColumn).check(
+        isMinLength(0),
+        isMaxLength(2048),
+      ),
+    }).annotate({ identifier: "SaaSTable" }),
+);
 
 export type SaaSTable = {
   readonly DataSourceArn: typeof Schema_String.Type;
@@ -7461,33 +7228,30 @@ export type SaaSTable = {
   readonly InputColumns: ReadonlyArray<InputColumn>;
 };
 
-export const ParentDataSet: Schema_Codec<ParentDataSet> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ParentDataSet> =>
-      Schema_Struct({
-        DataSetArn: Schema_String,
-        InputColumns: Schema_Array(InputColumn).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(2048),
-        ),
-      }).annotate({ identifier: "ParentDataSet" }),
-  );
+export const ParentDataSet: Codec<ParentDataSet> = /* @__PURE__ */ suspend(
+  (): Codec<ParentDataSet> =>
+    Struct({
+      DataSetArn: Schema_String,
+      InputColumns: Schema_Array(InputColumn).check(
+        isMinLength(0),
+        isMaxLength(2048),
+      ),
+    }).annotate({ identifier: "ParentDataSet" }),
+);
 
 export type ParentDataSet = {
   readonly DataSetArn: typeof Schema_String.Type;
   readonly InputColumns: ReadonlyArray<InputColumn>;
 };
 
-export const S3Source: Schema_Codec<S3Source> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<S3Source> =>
-    Schema_Struct({
+export const S3Source: Codec<S3Source> = /* @__PURE__ */ suspend(
+  (): Codec<S3Source> =>
+    Struct({
       DataSourceArn: Schema_String,
-      UploadSettings: Schema_optionalKey(
-        optionalRestJsonMember(UploadSettings),
-      ),
+      UploadSettings: optionalKey(optionalRestJsonMember(UploadSettings)),
       InputColumns: Schema_Array(InputColumn).check(
-        Schema_isMinLength(0),
-        Schema_isMaxLength(2048),
+        isMinLength(0),
+        isMaxLength(2048),
       ),
     }).annotate({ identifier: "S3Source" }),
 );
@@ -7498,49 +7262,44 @@ export type S3Source = {
   readonly InputColumns: ReadonlyArray<InputColumn>;
 };
 
-export const SnapshotFile: Schema_Codec<SnapshotFile> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SnapshotFile> =>
-      Schema_Struct({
-        SheetSelections: Schema_Array(SnapshotFileSheetSelection).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(5),
-        ),
-        FormatType: SnapshotFileFormatType,
-      }).annotate({ identifier: "SnapshotFile" }),
-  );
+export const SnapshotFile: Codec<SnapshotFile> = /* @__PURE__ */ suspend(
+  (): Codec<SnapshotFile> =>
+    Struct({
+      SheetSelections: Schema_Array(SnapshotFileSheetSelection).check(
+        isMinLength(1),
+        isMaxLength(5),
+      ),
+      FormatType: SnapshotFileFormatType,
+    }).annotate({ identifier: "SnapshotFile" }),
+);
 
 export type SnapshotFile = {
   readonly SheetSelections: ReadonlyArray<SnapshotFileSheetSelection>;
   readonly FormatType: SnapshotFileFormatType;
 };
 
-export const RegisteredUserDashboardFeatureConfigurations: Schema_Codec<RegisteredUserDashboardFeatureConfigurations> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RegisteredUserDashboardFeatureConfigurations> =>
-      Schema_Struct({
-        StatePersistence: Schema_optionalKey(
+export const RegisteredUserDashboardFeatureConfigurations: Codec<RegisteredUserDashboardFeatureConfigurations> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RegisteredUserDashboardFeatureConfigurations> =>
+      Struct({
+        StatePersistence: optionalKey(
           optionalRestJsonMember(StatePersistenceConfigurations),
         ),
-        Bookmarks: Schema_optionalKey(
-          optionalRestJsonMember(BookmarksConfigurations),
-        ),
-        SharedView: Schema_optionalKey(
+        Bookmarks: optionalKey(optionalRestJsonMember(BookmarksConfigurations)),
+        SharedView: optionalKey(
           optionalRestJsonMember(SharedViewConfigurations),
         ),
-        AmazonQInQuickSight: Schema_optionalKey(
+        AmazonQInQuickSight: optionalKey(
           optionalRestJsonMember(AmazonQInQuickSightDashboardConfigurations),
         ),
-        Schedules: Schema_optionalKey(
-          optionalRestJsonMember(SchedulesConfigurations),
-        ),
-        RecentSnapshots: Schema_optionalKey(
+        Schedules: optionalKey(optionalRestJsonMember(SchedulesConfigurations)),
+        RecentSnapshots: optionalKey(
           optionalRestJsonMember(RecentSnapshotsConfigurations),
         ),
-        ThresholdAlerts: Schema_optionalKey(
+        ThresholdAlerts: optionalKey(
           optionalRestJsonMember(ThresholdAlertsConfigurations),
         ),
-        DashboardCustomizationSummary: Schema_optionalKey(
+        DashboardCustomizationSummary: optionalKey(
           optionalRestJsonMember(DashboardCustomizationSummaryConfigurations),
         ),
       }).annotate({
@@ -7559,29 +7318,27 @@ export type RegisteredUserDashboardFeatureConfigurations = {
   readonly DashboardCustomizationSummary?: DashboardCustomizationSummaryConfigurations;
 };
 
-export const RegisteredUserConsoleFeatureConfigurations: Schema_Codec<RegisteredUserConsoleFeatureConfigurations> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RegisteredUserConsoleFeatureConfigurations> =>
-      Schema_Struct({
-        StatePersistence: Schema_optionalKey(
+export const RegisteredUserConsoleFeatureConfigurations: Codec<RegisteredUserConsoleFeatureConfigurations> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RegisteredUserConsoleFeatureConfigurations> =>
+      Struct({
+        StatePersistence: optionalKey(
           optionalRestJsonMember(StatePersistenceConfigurations),
         ),
-        SharedView: Schema_optionalKey(
+        SharedView: optionalKey(
           optionalRestJsonMember(SharedViewConfigurations),
         ),
-        AmazonQInQuickSight: Schema_optionalKey(
+        AmazonQInQuickSight: optionalKey(
           optionalRestJsonMember(AmazonQInQuickSightConsoleConfigurations),
         ),
-        Schedules: Schema_optionalKey(
-          optionalRestJsonMember(SchedulesConfigurations),
-        ),
-        RecentSnapshots: Schema_optionalKey(
+        Schedules: optionalKey(optionalRestJsonMember(SchedulesConfigurations)),
+        RecentSnapshots: optionalKey(
           optionalRestJsonMember(RecentSnapshotsConfigurations),
         ),
-        ThresholdAlerts: Schema_optionalKey(
+        ThresholdAlerts: optionalKey(
           optionalRestJsonMember(ThresholdAlertsConfigurations),
         ),
-        DashboardCustomizationSummary: Schema_optionalKey(
+        DashboardCustomizationSummary: optionalKey(
           optionalRestJsonMember(DashboardCustomizationSummaryConfigurations),
         ),
       }).annotate({ identifier: "RegisteredUserConsoleFeatureConfigurations" }),
@@ -7597,15 +7354,15 @@ export type RegisteredUserConsoleFeatureConfigurations = {
   readonly DashboardCustomizationSummary?: DashboardCustomizationSummaryConfigurations;
 };
 
-export const SelectedSheetsFilterScopeConfiguration: Schema_Codec<SelectedSheetsFilterScopeConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SelectedSheetsFilterScopeConfiguration> =>
-      Schema_Struct({
-        SheetVisualScopingConfigurations: Schema_optionalKey(
+export const SelectedSheetsFilterScopeConfiguration: Codec<SelectedSheetsFilterScopeConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SelectedSheetsFilterScopeConfiguration> =>
+      Struct({
+        SheetVisualScopingConfigurations: optionalKey(
           optionalRestJsonMember(
             Schema_Array(SheetVisualScopingConfiguration).check(
-              Schema_isMinLength(1),
-              Schema_isMaxLength(75),
+              isMinLength(1),
+              isMaxLength(75),
             ),
           ),
         ),
@@ -7616,24 +7373,19 @@ export type SelectedSheetsFilterScopeConfiguration = {
   readonly SheetVisualScopingConfigurations?: ReadonlyArray<SheetVisualScopingConfiguration>;
 };
 
-export const ProjectOperation: Schema_Codec<ProjectOperation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ProjectOperation> =>
-      Schema_Struct({
-        Alias: Schema_optionalKey(
+export const ProjectOperation: Codec<ProjectOperation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ProjectOperation> =>
+      Struct({
+        Alias: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(64),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(64)),
           ),
         ),
-        Source: Schema_optionalKey(
-          optionalRestJsonMember(TransformOperationSource),
-        ),
+        Source: optionalKey(optionalRestJsonMember(TransformOperationSource)),
         ProjectedColumns: Schema_Array(Schema_String).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(2048),
+          isMinLength(0),
+          isMaxLength(2048),
         ),
       }).annotate({ identifier: "ProjectOperation" }),
   );
@@ -7644,18 +7396,15 @@ export type ProjectOperation = {
   readonly ProjectedColumns: ReadonlyArray<typeof Schema_String.Type>;
 };
 
-export const RenameColumnsOperation: Schema_Codec<RenameColumnsOperation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RenameColumnsOperation> =>
-      Schema_Struct({
-        Alias: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
-        ),
+export const RenameColumnsOperation: Codec<RenameColumnsOperation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RenameColumnsOperation> =>
+      Struct({
+        Alias: Schema_String.check(isMinLength(1), isMaxCodePoints(64)),
         Source: TransformOperationSource,
         RenameColumnOperations: Schema_Array(RenameColumnOperation).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(2048),
+          isMinLength(0),
+          isMaxLength(2048),
         ),
       }).annotate({ identifier: "RenameColumnsOperation" }),
   );
@@ -7666,34 +7415,31 @@ export type RenameColumnsOperation = {
   readonly RenameColumnOperations: ReadonlyArray<RenameColumnOperation>;
 };
 
-export const UnpivotOperation: Schema_Codec<UnpivotOperation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<UnpivotOperation> =>
-      Schema_Struct({
-        Alias: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
-        ),
+export const UnpivotOperation: Codec<UnpivotOperation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<UnpivotOperation> =>
+      Struct({
+        Alias: Schema_String.check(isMinLength(1), isMaxCodePoints(64)),
         Source: TransformOperationSource,
         ColumnsToUnpivot: Schema_Array(ColumnToUnpivot).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(100),
+          isMinLength(0),
+          isMaxLength(100),
         ),
         UnpivotedLabelColumnName: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(128),
+          isMinLength(1),
+          isMaxCodePoints(128),
         ),
         UnpivotedLabelColumnId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(256),
         ),
         UnpivotedValueColumnName: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(128),
+          isMinLength(1),
+          isMaxCodePoints(128),
         ),
         UnpivotedValueColumnId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+          isMinLength(1),
+          isMaxCodePoints(256),
         ),
       }).annotate({ identifier: "UnpivotOperation" }),
   );
@@ -7708,18 +7454,12 @@ export type UnpivotOperation = {
   readonly UnpivotedValueColumnId: typeof Schema_String.Type;
 };
 
-export const TagColumnOperation: Schema_Codec<TagColumnOperation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TagColumnOperation> =>
-      Schema_Struct({
-        ColumnName: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(128),
-        ),
-        Tags: Schema_Array(ColumnTag).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(16),
-        ),
+export const TagColumnOperation: Codec<TagColumnOperation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TagColumnOperation> =>
+      Struct({
+        ColumnName: Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+        Tags: Schema_Array(ColumnTag).check(isMinLength(1), isMaxLength(16)),
       }).annotate({ identifier: "TagColumnOperation" }),
   );
 
@@ -7728,23 +7468,23 @@ export type TagColumnOperation = {
   readonly Tags: ReadonlyArray<ColumnTag>;
 };
 
-export const TopicCategoryFilter: Schema_Codec<TopicCategoryFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicCategoryFilter> =>
-      Schema_Struct({
-        CategoryFilterFunction: Schema_optionalKey(
+export const TopicCategoryFilter: Codec<TopicCategoryFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopicCategoryFilter> =>
+      Struct({
+        CategoryFilterFunction: optionalKey(
           optionalRestJsonMember(CategoryFilterFunction),
         ),
-        CategoryFilterType: Schema_optionalKey(
+        CategoryFilterType: optionalKey(
           optionalRestJsonMember(CategoryFilterType),
         ),
-        Constant: Schema_optionalKey(
+        Constant: optionalKey(
           optionalRestJsonMember(TopicCategoryFilterConstant),
         ),
-        Inverse: Schema_optionalKey(
+        Inverse: optionalKey(
           optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
         ),
-        NullFilter: Schema_optionalKey(optionalRestJsonMember(NullFilterType)),
+        NullFilter: optionalKey(optionalRestJsonMember(NullFilterType)),
       }).annotate({ identifier: "TopicCategoryFilter" }),
   );
 
@@ -7756,23 +7496,19 @@ export type TopicCategoryFilter = {
   readonly NullFilter?: NullFilterType;
 };
 
-export const TopicNumericRangeFilter: Schema_Codec<TopicNumericRangeFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicNumericRangeFilter> =>
-      Schema_Struct({
-        Inclusive: Schema_optionalKey(
+export const TopicNumericRangeFilter: Codec<TopicNumericRangeFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopicNumericRangeFilter> =>
+      Struct({
+        Inclusive: optionalKey(
           optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
         ),
-        Constant: Schema_optionalKey(
-          optionalRestJsonMember(TopicRangeFilterConstant),
-        ),
-        Aggregation: Schema_optionalKey(
-          optionalRestJsonMember(NamedFilterAggType),
-        ),
-        Inverse: Schema_optionalKey(
+        Constant: optionalKey(optionalRestJsonMember(TopicRangeFilterConstant)),
+        Aggregation: optionalKey(optionalRestJsonMember(NamedFilterAggType)),
+        Inverse: optionalKey(
           optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
         ),
-        NullFilter: Schema_optionalKey(optionalRestJsonMember(NullFilterType)),
+        NullFilter: optionalKey(optionalRestJsonMember(NullFilterType)),
       }).annotate({ identifier: "TopicNumericRangeFilter" }),
   );
 
@@ -7784,17 +7520,15 @@ export type TopicNumericRangeFilter = {
   readonly NullFilter?: NullFilterType;
 };
 
-export const TopicDateRangeFilter: Schema_Codec<TopicDateRangeFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicDateRangeFilter> =>
-      Schema_Struct({
-        Inclusive: Schema_optionalKey(
+export const TopicDateRangeFilter: Codec<TopicDateRangeFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopicDateRangeFilter> =>
+      Struct({
+        Inclusive: optionalKey(
           optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
         ),
-        Constant: Schema_optionalKey(
-          optionalRestJsonMember(TopicRangeFilterConstant),
-        ),
-        NullFilter: Schema_optionalKey(optionalRestJsonMember(NullFilterType)),
+        Constant: optionalKey(optionalRestJsonMember(TopicRangeFilterConstant)),
+        NullFilter: optionalKey(optionalRestJsonMember(NullFilterType)),
       }).annotate({ identifier: "TopicDateRangeFilter" }),
   );
 
@@ -7804,40 +7538,32 @@ export type TopicDateRangeFilter = {
   readonly NullFilter?: NullFilterType;
 };
 
-export const NamedEntityDefinition: Schema_Codec<NamedEntityDefinition> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NamedEntityDefinition> =>
-      Schema_Struct({
-        FieldName: Schema_optionalKey(
+export const NamedEntityDefinition: Codec<NamedEntityDefinition> =
+  /* @__PURE__ */ suspend(
+    (): Codec<NamedEntityDefinition> =>
+      Struct({
+        FieldName: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
           ),
         ),
-        PropertyName: Schema_optionalKey(
+        PropertyName: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
+            Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
           ),
         ),
-        PropertyRole: Schema_optionalKey(optionalRestJsonMember(PropertyRole)),
-        PropertyUsage: Schema_optionalKey(
-          optionalRestJsonMember(PropertyUsage),
-        ),
-        Metric: Schema_optionalKey(
+        PropertyRole: optionalKey(optionalRestJsonMember(PropertyRole)),
+        PropertyUsage: optionalKey(optionalRestJsonMember(PropertyUsage)),
+        Metric: optionalKey(
           optionalRestJsonMember(NamedEntityDefinitionMetric),
         ),
-        RankOrder: Schema_optionalKey(
+        RankOrder: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        PresentationOrder: Schema_optionalKey(
+        PresentationOrder: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        IsHidden: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        IsHidden: optionalKey(optionalRestJsonMember(Schema_Boolean)),
       }).annotate({ identifier: "NamedEntityDefinition" }),
   );
 
@@ -7852,24 +7578,24 @@ export type NamedEntityDefinition = {
   readonly IsHidden?: typeof Schema_Boolean.Type;
 };
 
-export const ReadAuthorizationCodeGrantMetadata: Schema_Codec<ReadAuthorizationCodeGrantMetadata> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ReadAuthorizationCodeGrantMetadata> =>
-      Schema_Struct({
+export const ReadAuthorizationCodeGrantMetadata: Codec<ReadAuthorizationCodeGrantMetadata> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ReadAuthorizationCodeGrantMetadata> =>
+      Struct({
         BaseEndpoint: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(8192),
-          schemaPattern_64,
+          isMinLength(1),
+          isMaxCodePoints(8192),
+          schemaPattern_73,
         ),
         RedirectUrl: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(8192),
-          schemaPattern_64,
+          isMinLength(1),
+          isMaxCodePoints(8192),
+          schemaPattern_73,
         ),
-        ReadAuthorizationCodeGrantCredentialsDetails: Schema_optionalKey(
+        ReadAuthorizationCodeGrantCredentialsDetails: optionalKey(
           optionalRestJsonMember(ReadAuthorizationCodeGrantCredentialsDetails),
         ),
-        AuthorizationCodeGrantCredentialsSource: Schema_optionalKey(
+        AuthorizationCodeGrantCredentialsSource: optionalKey(
           optionalRestJsonMember(AuthorizationCodeGrantCredentialsSource),
         ),
       }).annotate({ identifier: "ReadAuthorizationCodeGrantMetadata" }),
@@ -7882,19 +7608,19 @@ export type ReadAuthorizationCodeGrantMetadata = {
   readonly AuthorizationCodeGrantCredentialsSource?: AuthorizationCodeGrantCredentialsSource;
 };
 
-export const ReadClientCredentialsGrantMetadata: Schema_Codec<ReadClientCredentialsGrantMetadata> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ReadClientCredentialsGrantMetadata> =>
-      Schema_Struct({
+export const ReadClientCredentialsGrantMetadata: Codec<ReadClientCredentialsGrantMetadata> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ReadClientCredentialsGrantMetadata> =>
+      Struct({
         BaseEndpoint: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(8192),
-          schemaPattern_64,
+          isMinLength(1),
+          isMaxCodePoints(8192),
+          schemaPattern_73,
         ),
-        ReadClientCredentialsDetails: Schema_optionalKey(
+        ReadClientCredentialsDetails: optionalKey(
           optionalRestJsonMember(ReadClientCredentialsDetails),
         ),
-        ClientCredentialsSource: Schema_optionalKey(
+        ClientCredentialsSource: optionalKey(
           optionalRestJsonMember(ClientCredentialsSource),
         ),
       }).annotate({ identifier: "ReadClientCredentialsGrantMetadata" }),
@@ -7906,11 +7632,11 @@ export type ReadClientCredentialsGrantMetadata = {
   readonly ClientCredentialsSource?: ClientCredentialsSource;
 };
 
-export const ScatterPlotSortConfiguration: Schema_Codec<ScatterPlotSortConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ScatterPlotSortConfiguration> =>
-      Schema_Struct({
-        ScatterPlotLimitConfiguration: Schema_optionalKey(
+export const ScatterPlotSortConfiguration: Codec<ScatterPlotSortConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ScatterPlotSortConfiguration> =>
+      Struct({
+        ScatterPlotLimitConfiguration: optionalKey(
           optionalRestJsonMember(ItemsLimitConfiguration),
         ),
       }).annotate({ identifier: "ScatterPlotSortConfiguration" }),
@@ -7920,11 +7646,11 @@ export type ScatterPlotSortConfiguration = {
   readonly ScatterPlotLimitConfiguration?: ItemsLimitConfiguration;
 };
 
-export const SingleAxisOptions: Schema_Codec<SingleAxisOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SingleAxisOptions> =>
-      Schema_Struct({
-        YAxisOptions: Schema_optionalKey(optionalRestJsonMember(YAxisOptions)),
+export const SingleAxisOptions: Codec<SingleAxisOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SingleAxisOptions> =>
+      Struct({
+        YAxisOptions: optionalKey(optionalRestJsonMember(YAxisOptions)),
       }).annotate({ identifier: "SingleAxisOptions" }),
   );
 
@@ -7932,18 +7658,18 @@ export type SingleAxisOptions = {
   readonly YAxisOptions?: YAxisOptions;
 };
 
-export const SheetLayoutGroup: Schema_Codec<SheetLayoutGroup> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SheetLayoutGroup> =>
-      Schema_Struct({
+export const SheetLayoutGroup: Codec<SheetLayoutGroup> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SheetLayoutGroup> =>
+      Struct({
         Id: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
         Members: Schema_Array(SheetLayoutGroupMember).check(
-          Schema_isMinLength(2),
-          Schema_isMaxLength(430),
+          isMinLength(2),
+          isMaxLength(430),
         ),
       }).annotate({ identifier: "SheetLayoutGroup" }),
   );
@@ -7953,11 +7679,11 @@ export type SheetLayoutGroup = {
   readonly Members: ReadonlyArray<SheetLayoutGroupMember>;
 };
 
-export const SectionBasedLayoutCanvasSizeOptions: Schema_Codec<SectionBasedLayoutCanvasSizeOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SectionBasedLayoutCanvasSizeOptions> =>
-      Schema_Struct({
-        PaperCanvasSizeOptions: Schema_optionalKey(
+export const SectionBasedLayoutCanvasSizeOptions: Codec<SectionBasedLayoutCanvasSizeOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SectionBasedLayoutCanvasSizeOptions> =>
+      Struct({
+        PaperCanvasSizeOptions: optionalKey(
           optionalRestJsonMember(SectionBasedLayoutPaperCanvasSizeOptions),
         ),
       }).annotate({ identifier: "SectionBasedLayoutCanvasSizeOptions" }),
@@ -7967,14 +7693,11 @@ export type SectionBasedLayoutCanvasSizeOptions = {
   readonly PaperCanvasSizeOptions?: SectionBasedLayoutPaperCanvasSizeOptions;
 };
 
-export const TotalAggregationOption: Schema_Codec<TotalAggregationOption> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TotalAggregationOption> =>
-      Schema_Struct({
-        FieldId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-        ),
+export const TotalAggregationOption: Codec<TotalAggregationOption> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TotalAggregationOption> =>
+      Struct({
+        FieldId: Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
         TotalAggregationFunction: TotalAggregationFunction,
       }).annotate({ identifier: "TotalAggregationOption" }),
   );
@@ -7984,14 +7707,12 @@ export type TotalAggregationOption = {
   readonly TotalAggregationFunction: TotalAggregationFunction;
 };
 
-export const ScrollBarOptions: Schema_Codec<ScrollBarOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ScrollBarOptions> =>
-      Schema_Struct({
-        Visibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
-        VisibleRange: Schema_optionalKey(
-          optionalRestJsonMember(VisibleRangeOptions),
-        ),
+export const ScrollBarOptions: Codec<ScrollBarOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ScrollBarOptions> =>
+      Struct({
+        Visibility: optionalKey(optionalRestJsonMember(Visibility)),
+        VisibleRange: optionalKey(optionalRestJsonMember(VisibleRangeOptions)),
       }).annotate({ identifier: "ScrollBarOptions" }),
   );
 
@@ -8000,13 +7721,11 @@ export type ScrollBarOptions = {
   readonly VisibleRange?: VisibleRangeOptions;
 };
 
-export const SectionPageBreakConfiguration: Schema_Codec<SectionPageBreakConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SectionPageBreakConfiguration> =>
-      Schema_Struct({
-        After: Schema_optionalKey(
-          optionalRestJsonMember(SectionAfterPageBreak),
-        ),
+export const SectionPageBreakConfiguration: Codec<SectionPageBreakConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SectionPageBreakConfiguration> =>
+      Struct({
+        After: optionalKey(optionalRestJsonMember(SectionAfterPageBreak)),
       }).annotate({ identifier: "SectionPageBreakConfiguration" }),
   );
 
@@ -8014,14 +7733,14 @@ export type SectionPageBreakConfiguration = {
   readonly After?: SectionAfterPageBreak;
 };
 
-export const NumericSeparatorConfiguration: Schema_Codec<NumericSeparatorConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NumericSeparatorConfiguration> =>
-      Schema_Struct({
-        DecimalSeparator: Schema_optionalKey(
+export const NumericSeparatorConfiguration: Codec<NumericSeparatorConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<NumericSeparatorConfiguration> =>
+      Struct({
+        DecimalSeparator: optionalKey(
           optionalRestJsonMember(NumericSeparatorSymbol),
         ),
-        ThousandsSeparator: Schema_optionalKey(
+        ThousandsSeparator: optionalKey(
           optionalRestJsonMember(ThousandSeparatorOptions),
         ),
       }).annotate({ identifier: "NumericSeparatorConfiguration" }),
@@ -8032,20 +7751,18 @@ export type NumericSeparatorConfiguration = {
   readonly ThousandsSeparator?: ThousandSeparatorOptions;
 };
 
-export const TableSideBorderOptions: Schema_Codec<TableSideBorderOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableSideBorderOptions> =>
-      Schema_Struct({
-        InnerVertical: Schema_optionalKey(
+export const TableSideBorderOptions: Codec<TableSideBorderOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableSideBorderOptions> =>
+      Struct({
+        InnerVertical: optionalKey(optionalRestJsonMember(TableBorderOptions)),
+        InnerHorizontal: optionalKey(
           optionalRestJsonMember(TableBorderOptions),
         ),
-        InnerHorizontal: Schema_optionalKey(
-          optionalRestJsonMember(TableBorderOptions),
-        ),
-        Left: Schema_optionalKey(optionalRestJsonMember(TableBorderOptions)),
-        Right: Schema_optionalKey(optionalRestJsonMember(TableBorderOptions)),
-        Top: Schema_optionalKey(optionalRestJsonMember(TableBorderOptions)),
-        Bottom: Schema_optionalKey(optionalRestJsonMember(TableBorderOptions)),
+        Left: optionalKey(optionalRestJsonMember(TableBorderOptions)),
+        Right: optionalKey(optionalRestJsonMember(TableBorderOptions)),
+        Top: optionalKey(optionalRestJsonMember(TableBorderOptions)),
+        Bottom: optionalKey(optionalRestJsonMember(TableBorderOptions)),
       }).annotate({ identifier: "TableSideBorderOptions" }),
   );
 
@@ -8058,12 +7775,12 @@ export type TableSideBorderOptions = {
   readonly Bottom?: TableBorderOptions;
 };
 
-export const NumericAxisOptions: Schema_Codec<NumericAxisOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NumericAxisOptions> =>
-      Schema_Struct({
-        Scale: Schema_optionalKey(optionalRestJsonMember(AxisScale)),
-        Range: Schema_optionalKey(optionalRestJsonMember(AxisDisplayRange)),
+export const NumericAxisOptions: Codec<NumericAxisOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<NumericAxisOptions> =>
+      Struct({
+        Scale: optionalKey(optionalRestJsonMember(AxisScale)),
+        Range: optionalKey(optionalRestJsonMember(AxisDisplayRange)),
       }).annotate({ identifier: "NumericAxisOptions" }),
   );
 
@@ -8072,11 +7789,11 @@ export type NumericAxisOptions = {
   readonly Range?: AxisDisplayRange;
 };
 
-export const TableFieldImageConfiguration: Schema_Codec<TableFieldImageConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableFieldImageConfiguration> =>
-      Schema_Struct({
-        SizingOptions: Schema_optionalKey(
+export const TableFieldImageConfiguration: Codec<TableFieldImageConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableFieldImageConfiguration> =>
+      Struct({
+        SizingOptions: optionalKey(
           optionalRestJsonMember(TableCellImageSizingConfiguration),
         ),
       }).annotate({ identifier: "TableFieldImageConfiguration" }),
@@ -8086,46 +7803,43 @@ export type TableFieldImageConfiguration = {
   readonly SizingOptions?: TableCellImageSizingConfiguration;
 };
 
-export const ProviderConfig: Schema_Codec<ProviderConfig> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ProviderConfig> =>
-      Schema_Union(
-        [
-          Schema_Struct({
-            MicrosoftPurview: MicrosoftPurviewProviderConfig,
-          }).annotate({ title: "MicrosoftPurview" }),
-        ],
-        {
-          mode: "oneOf",
-        },
-      ).annotate({ identifier: "ProviderConfig" }),
-  );
+export const ProviderConfig: Codec<ProviderConfig> = /* @__PURE__ */ suspend(
+  (): Codec<ProviderConfig> =>
+    Union(
+      [
+        Struct({
+          MicrosoftPurview: MicrosoftPurviewProviderConfig,
+        }).annotate({ title: "MicrosoftPurview" }),
+      ],
+      {
+        mode: "oneOf",
+      },
+    ).annotate({ identifier: "ProviderConfig" }),
+);
 
 export type ProviderConfig = {
   readonly MicrosoftPurview: MicrosoftPurviewProviderConfig;
 };
 
-export const StringParameterDeclaration: Schema_Codec<StringParameterDeclaration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<StringParameterDeclaration> =>
-      Schema_Struct({
+export const StringParameterDeclaration: Codec<StringParameterDeclaration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<StringParameterDeclaration> =>
+      Struct({
         ParameterValueType: ParameterValueType,
         Name: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-          schemaPattern_54,
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_61,
         ),
-        DefaultValues: Schema_optionalKey(
-          optionalRestJsonMember(StringDefaultValues),
-        ),
-        ValueWhenUnset: Schema_optionalKey(
+        DefaultValues: optionalKey(optionalRestJsonMember(StringDefaultValues)),
+        ValueWhenUnset: optionalKey(
           optionalRestJsonMember(StringValueWhenUnsetConfiguration),
         ),
-        MappedDataSetParameters: Schema_optionalKey(
+        MappedDataSetParameters: optionalKey(
           optionalRestJsonMember(
             Schema_Array(MappedDataSetParameter).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(150),
+              isMinLength(0),
+              isMaxLength(150),
             ),
           ),
         ),
@@ -8140,28 +7854,24 @@ export type StringParameterDeclaration = {
   readonly MappedDataSetParameters?: ReadonlyArray<MappedDataSetParameter>;
 };
 
-export const SheetTextBox: Schema_Codec<SheetTextBox> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SheetTextBox> =>
-      Schema_Struct({
-        SheetTextBoxId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-          schemaPattern_8,
+export const SheetTextBox: Codec<SheetTextBox> = /* @__PURE__ */ suspend(
+  (): Codec<SheetTextBox> =>
+    Struct({
+      SheetTextBoxId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(512),
+        schemaPattern_8,
+      ),
+      Content: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(150000)),
         ),
-        Content: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(150000),
-            ),
-          ),
-        ),
-        Interactions: Schema_optionalKey(
-          optionalRestJsonMember(TextBoxInteractionOptions),
-        ),
-      }).annotate({ identifier: "SheetTextBox" }),
-  );
+      ),
+      Interactions: optionalKey(
+        optionalRestJsonMember(TextBoxInteractionOptions),
+      ),
+    }).annotate({ identifier: "SheetTextBox" }),
+);
 
 export type SheetTextBox = {
   readonly SheetTextBoxId: typeof Schema_String.Type;
@@ -8169,23 +7879,20 @@ export type SheetTextBox = {
   readonly Interactions?: TextBoxInteractionOptions;
 };
 
-export const PredefinedHierarchy: Schema_Codec<PredefinedHierarchy> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PredefinedHierarchy> =>
-      Schema_Struct({
-        HierarchyId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-        ),
+export const PredefinedHierarchy: Codec<PredefinedHierarchy> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PredefinedHierarchy> =>
+      Struct({
+        HierarchyId: Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
         Columns: Schema_Array(ColumnIdentifier).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(10),
+          isMinLength(1),
+          isMaxLength(10),
         ),
-        DrillDownFilters: Schema_optionalKey(
+        DrillDownFilters: optionalKey(
           optionalRestJsonMember(
             Schema_Array(DrillDownFilter).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(10),
+              isMinLength(0),
+              isMaxLength(10),
             ),
           ),
         ),
@@ -8198,23 +7905,20 @@ export type PredefinedHierarchy = {
   readonly DrillDownFilters?: ReadonlyArray<DrillDownFilter>;
 };
 
-export const RefreshSchedule: Schema_Codec<RefreshSchedule> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RefreshSchedule> =>
-      Schema_Struct({
-        ScheduleId: Schema_String,
-        ScheduleFrequency: RefreshFrequency,
-        StartAfterDateTime: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Number.annotate({ format: "double" }).check(
-              Schema_isFinite(),
-            ),
-          ),
+export const RefreshSchedule: Codec<RefreshSchedule> = /* @__PURE__ */ suspend(
+  (): Codec<RefreshSchedule> =>
+    Struct({
+      ScheduleId: Schema_String,
+      ScheduleFrequency: RefreshFrequency,
+      StartAfterDateTime: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
-        RefreshType: IngestionType,
-        Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      }).annotate({ identifier: "RefreshSchedule" }),
-  );
+      ),
+      RefreshType: IngestionType,
+      Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+    }).annotate({ identifier: "RefreshSchedule" }),
+);
 
 export type RefreshSchedule = {
   readonly ScheduleId: typeof Schema_String.Type;
@@ -8224,77 +7928,63 @@ export type RefreshSchedule = {
   readonly Arn?: typeof Schema_String.Type;
 };
 
-export const TopicColumn: Schema_Codec<TopicColumn> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicColumn> =>
-      Schema_Struct({
-        ColumnName: Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
+export const TopicColumn: Codec<TopicColumn> = /* @__PURE__ */ suspend(
+  (): Codec<TopicColumn> =>
+    Struct({
+      ColumnName: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+      ColumnFriendlyName: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.annotate({ format: "password" }).check(
+            isMinCodePoints(0),
+            isMaxCodePoints(256),
+          ),
         ),
-        ColumnFriendlyName: Schema_optionalKey(
-          optionalRestJsonMember(
+      ),
+      ColumnDescription: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.annotate({ format: "password" }).check(
+            isMinCodePoints(0),
+            isMaxCodePoints(500),
+          ),
+        ),
+      ),
+      ColumnSynonyms: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(
             Schema_String.annotate({ format: "password" }).check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
+              isMinCodePoints(0),
+              isMaxCodePoints(256),
             ),
           ),
         ),
-        ColumnDescription: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.annotate({ format: "password" }).check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(500),
-            ),
-          ),
-        ),
-        ColumnSynonyms: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(
-              Schema_String.annotate({ format: "password" }).check(
-                Schema_isMinCodePoints(0),
-                Schema_isMaxCodePoints(256),
-              ),
-            ),
-          ),
-        ),
-        ColumnDataRole: Schema_optionalKey(
-          optionalRestJsonMember(ColumnDataRole),
-        ),
-        Aggregation: Schema_optionalKey(
-          optionalRestJsonMember(DefaultAggregation),
-        ),
-        IsIncludedInTopic: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
-        ),
-        DisableIndexing: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        ComparativeOrder: Schema_optionalKey(
-          optionalRestJsonMember(ComparativeOrder),
-        ),
-        SemanticType: Schema_optionalKey(optionalRestJsonMember(SemanticType)),
-        TimeGranularity: Schema_optionalKey(
-          optionalRestJsonMember(TopicTimeGranularity),
-        ),
-        AllowedAggregations: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(AuthorSpecifiedAggregation)),
-        ),
-        NotAllowedAggregations: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(AuthorSpecifiedAggregation)),
-        ),
-        DefaultFormatting: Schema_optionalKey(
-          optionalRestJsonMember(DefaultFormatting),
-        ),
-        NeverAggregateInFilter: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
-        ),
-        CellValueSynonyms: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(CellValueSynonym)),
-        ),
-        NonAdditive: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-      }).annotate({ identifier: "TopicColumn" }),
-  );
+      ),
+      ColumnDataRole: optionalKey(optionalRestJsonMember(ColumnDataRole)),
+      Aggregation: optionalKey(optionalRestJsonMember(DefaultAggregation)),
+      IsIncludedInTopic: optionalKey(
+        optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
+      ),
+      DisableIndexing: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      ComparativeOrder: optionalKey(optionalRestJsonMember(ComparativeOrder)),
+      SemanticType: optionalKey(optionalRestJsonMember(SemanticType)),
+      TimeGranularity: optionalKey(
+        optionalRestJsonMember(TopicTimeGranularity),
+      ),
+      AllowedAggregations: optionalKey(
+        optionalRestJsonMember(Schema_Array(AuthorSpecifiedAggregation)),
+      ),
+      NotAllowedAggregations: optionalKey(
+        optionalRestJsonMember(Schema_Array(AuthorSpecifiedAggregation)),
+      ),
+      DefaultFormatting: optionalKey(optionalRestJsonMember(DefaultFormatting)),
+      NeverAggregateInFilter: optionalKey(
+        optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
+      ),
+      CellValueSynonyms: optionalKey(
+        optionalRestJsonMember(Schema_Array(CellValueSynonym)),
+      ),
+      NonAdditive: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    }).annotate({ identifier: "TopicColumn" }),
+);
 
 export type TopicColumn = {
   readonly ColumnName: typeof Schema_String.Type;
@@ -8316,70 +8006,62 @@ export type TopicColumn = {
   readonly NonAdditive?: typeof Schema_Boolean.Type;
 };
 
-export const TopicCalculatedField: Schema_Codec<TopicCalculatedField> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicCalculatedField> =>
-      Schema_Struct({
+export const TopicCalculatedField: Codec<TopicCalculatedField> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopicCalculatedField> =>
+      Struct({
         CalculatedFieldName: Schema_String.annotate({
           format: "password",
-        }).check(Schema_isMinCodePoints(0), Schema_isMaxCodePoints(256)),
-        CalculatedFieldDescription: Schema_optionalKey(
+        }).check(isMinCodePoints(0), isMaxCodePoints(256)),
+        CalculatedFieldDescription: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "password" }).check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(500),
+              isMinCodePoints(0),
+              isMaxCodePoints(500),
             ),
           ),
         ),
         Expression: Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(4096),
+          isMinLength(1),
+          isMaxCodePoints(4096),
         ),
-        CalculatedFieldSynonyms: Schema_optionalKey(
+        CalculatedFieldSynonyms: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               Schema_String.annotate({ format: "password" }).check(
-                Schema_isMinCodePoints(0),
-                Schema_isMaxCodePoints(256),
+                isMinCodePoints(0),
+                isMaxCodePoints(256),
               ),
             ),
           ),
         ),
-        IsIncludedInTopic: Schema_optionalKey(
+        IsIncludedInTopic: optionalKey(
           optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
         ),
-        DisableIndexing: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        ColumnDataRole: Schema_optionalKey(
-          optionalRestJsonMember(ColumnDataRole),
-        ),
-        TimeGranularity: Schema_optionalKey(
+        DisableIndexing: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        ColumnDataRole: optionalKey(optionalRestJsonMember(ColumnDataRole)),
+        TimeGranularity: optionalKey(
           optionalRestJsonMember(TopicTimeGranularity),
         ),
-        DefaultFormatting: Schema_optionalKey(
+        DefaultFormatting: optionalKey(
           optionalRestJsonMember(DefaultFormatting),
         ),
-        Aggregation: Schema_optionalKey(
-          optionalRestJsonMember(DefaultAggregation),
-        ),
-        ComparativeOrder: Schema_optionalKey(
-          optionalRestJsonMember(ComparativeOrder),
-        ),
-        SemanticType: Schema_optionalKey(optionalRestJsonMember(SemanticType)),
-        AllowedAggregations: Schema_optionalKey(
+        Aggregation: optionalKey(optionalRestJsonMember(DefaultAggregation)),
+        ComparativeOrder: optionalKey(optionalRestJsonMember(ComparativeOrder)),
+        SemanticType: optionalKey(optionalRestJsonMember(SemanticType)),
+        AllowedAggregations: optionalKey(
           optionalRestJsonMember(Schema_Array(AuthorSpecifiedAggregation)),
         ),
-        NotAllowedAggregations: Schema_optionalKey(
+        NotAllowedAggregations: optionalKey(
           optionalRestJsonMember(Schema_Array(AuthorSpecifiedAggregation)),
         ),
-        NeverAggregateInFilter: Schema_optionalKey(
+        NeverAggregateInFilter: optionalKey(
           optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
         ),
-        CellValueSynonyms: Schema_optionalKey(
+        CellValueSynonyms: optionalKey(
           optionalRestJsonMember(Schema_Array(CellValueSynonym)),
         ),
-        NonAdditive: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        NonAdditive: optionalKey(optionalRestJsonMember(Schema_Boolean)),
       }).annotate({ identifier: "TopicCalculatedField" }),
   );
 
@@ -8403,64 +8085,48 @@ export type TopicCalculatedField = {
   readonly NonAdditive?: typeof Schema_Boolean.Type;
 };
 
-export const TopicIRFilterOption: Schema_Codec<TopicIRFilterOption> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicIRFilterOption> =>
-      Schema_Struct({
-        FilterType: Schema_optionalKey(
-          optionalRestJsonMember(TopicIRFilterType),
-        ),
-        FilterClass: Schema_optionalKey(optionalRestJsonMember(FilterClass)),
-        OperandField: Schema_optionalKey(optionalRestJsonMember(Identifier)),
-        Function: Schema_optionalKey(
-          optionalRestJsonMember(TopicIRFilterFunction),
-        ),
-        Constant: Schema_optionalKey(
-          optionalRestJsonMember(TopicConstantValue),
-        ),
-        Inverse: Schema_optionalKey(
+export const TopicIRFilterOption: Codec<TopicIRFilterOption> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopicIRFilterOption> =>
+      Struct({
+        FilterType: optionalKey(optionalRestJsonMember(TopicIRFilterType)),
+        FilterClass: optionalKey(optionalRestJsonMember(FilterClass)),
+        OperandField: optionalKey(optionalRestJsonMember(Identifier)),
+        Function: optionalKey(optionalRestJsonMember(TopicIRFilterFunction)),
+        Constant: optionalKey(optionalRestJsonMember(TopicConstantValue)),
+        Inverse: optionalKey(
           optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
         ),
-        NullFilter: Schema_optionalKey(
-          optionalRestJsonMember(NullFilterOption),
-        ),
-        Aggregation: Schema_optionalKey(optionalRestJsonMember(AggType)),
-        AggregationFunctionParameters: Schema_optionalKey(
+        NullFilter: optionalKey(optionalRestJsonMember(NullFilterOption)),
+        Aggregation: optionalKey(optionalRestJsonMember(AggType)),
+        AggregationFunctionParameters: optionalKey(
           optionalRestJsonMember(AggFunctionParamMap),
         ),
-        AggregationPartitionBy: Schema_optionalKey(
+        AggregationPartitionBy: optionalKey(
           optionalRestJsonMember(
             Schema_Array(AggregationPartitionBy).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(50),
+              isMinLength(0),
+              isMaxLength(50),
             ),
           ),
         ),
-        Range: Schema_optionalKey(optionalRestJsonMember(TopicConstantValue)),
-        Inclusive: Schema_optionalKey(
+        Range: optionalKey(optionalRestJsonMember(TopicConstantValue)),
+        Inclusive: optionalKey(
           optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
         ),
-        TimeGranularity: Schema_optionalKey(
-          optionalRestJsonMember(TimeGranularity),
-        ),
-        LastNextOffset: Schema_optionalKey(
-          optionalRestJsonMember(TopicConstantValue),
-        ),
-        AggMetrics: Schema_optionalKey(
+        TimeGranularity: optionalKey(optionalRestJsonMember(TimeGranularity)),
+        LastNextOffset: optionalKey(optionalRestJsonMember(TopicConstantValue)),
+        AggMetrics: optionalKey(
           optionalRestJsonMember(
             Schema_Array(FilterAggMetrics).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(100),
+              isMinLength(0),
+              isMaxLength(100),
             ),
           ),
         ),
-        TopBottomLimit: Schema_optionalKey(
-          optionalRestJsonMember(TopicConstantValue),
-        ),
-        SortDirection: Schema_optionalKey(
-          optionalRestJsonMember(TopicSortDirection),
-        ),
-        Anchor: Schema_optionalKey(optionalRestJsonMember(Anchor)),
+        TopBottomLimit: optionalKey(optionalRestJsonMember(TopicConstantValue)),
+        SortDirection: optionalKey(optionalRestJsonMember(TopicSortDirection)),
+        Anchor: optionalKey(optionalRestJsonMember(Anchor)),
       }).annotate({ identifier: "TopicIRFilterOption" }),
   );
 
@@ -8485,72 +8151,65 @@ export type TopicIRFilterOption = {
   readonly Anchor?: Anchor;
 };
 
-export const StaticFile: Schema_Codec<StaticFile> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<StaticFile> =>
-      Schema_Struct({
-        ImageStaticFile: Schema_optionalKey(
-          optionalRestJsonMember(ImageStaticFile),
-        ),
-        SpatialStaticFile: Schema_optionalKey(
-          optionalRestJsonMember(SpatialStaticFile),
-        ),
-      }).annotate({ identifier: "StaticFile" }),
-  );
+export const StaticFile: Codec<StaticFile> = /* @__PURE__ */ suspend(
+  (): Codec<StaticFile> =>
+    Struct({
+      ImageStaticFile: optionalKey(optionalRestJsonMember(ImageStaticFile)),
+      SpatialStaticFile: optionalKey(optionalRestJsonMember(SpatialStaticFile)),
+    }).annotate({ identifier: "StaticFile" }),
+);
 
 export type StaticFile = {
   readonly ImageStaticFile?: ImageStaticFile;
   readonly SpatialStaticFile?: SpatialStaticFile;
 };
 
-export const SourceTable: Schema_Codec<SourceTable> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SourceTable> =>
-      Schema_Struct({
-        PhysicalTableId: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(64),
-              schemaPattern_41,
-            ),
+export const SourceTable: Codec<SourceTable> = /* @__PURE__ */ suspend(
+  (): Codec<SourceTable> =>
+    Struct({
+      PhysicalTableId: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(64),
+            schemaPattern_46,
           ),
         ),
-        DataSet: Schema_optionalKey(optionalRestJsonMember(ParentDataSet)),
-      }).annotate({ identifier: "SourceTable" }),
-  );
+      ),
+      DataSet: optionalKey(optionalRestJsonMember(ParentDataSet)),
+    }).annotate({ identifier: "SourceTable" }),
+);
 
 export type SourceTable = {
   readonly PhysicalTableId?: typeof Schema_String.Type;
   readonly DataSet?: ParentDataSet;
 };
 
-export const PhysicalTable: Schema_Codec<PhysicalTable> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PhysicalTable> =>
-      Schema_Union(
-        [
-          Schema_Struct({
-            RelationalTable: RelationalTable,
-          }).annotate({ title: "RelationalTable" }),
-          Schema_Struct({
-            CustomSql: CustomSql,
-          }).annotate({ title: "CustomSql" }),
-          Schema_Struct({
-            S3Source: S3Source,
-          }).annotate({ title: "S3Source" }),
-          Schema_Struct({
-            SaaSTable: SaaSTable,
-          }).annotate({ title: "SaaSTable" }),
-          Schema_Struct({
-            FileSource: FileSource,
-          }).annotate({ title: "FileSource" }),
-        ],
-        {
-          mode: "oneOf",
-        },
-      ).annotate({ identifier: "PhysicalTable" }),
-  );
+export const PhysicalTable: Codec<PhysicalTable> = /* @__PURE__ */ suspend(
+  (): Codec<PhysicalTable> =>
+    Union(
+      [
+        Struct({
+          RelationalTable: RelationalTable,
+        }).annotate({ title: "RelationalTable" }),
+        Struct({
+          CustomSql: CustomSql,
+        }).annotate({ title: "CustomSql" }),
+        Struct({
+          S3Source: S3Source,
+        }).annotate({ title: "S3Source" }),
+        Struct({
+          SaaSTable: SaaSTable,
+        }).annotate({ title: "SaaSTable" }),
+        Struct({
+          FileSource: FileSource,
+        }).annotate({ title: "FileSource" }),
+      ],
+      {
+        mode: "oneOf",
+      },
+    ).annotate({ identifier: "PhysicalTable" }),
+);
 
 export type PhysicalTable =
   | {
@@ -8569,19 +8228,17 @@ export type PhysicalTable =
       readonly FileSource: FileSource;
     };
 
-export const VisualTitleFontConfiguration: Schema_Codec<VisualTitleFontConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<VisualTitleFontConfiguration> =>
-      Schema_Struct({
-        FontConfiguration: Schema_optionalKey(
+export const VisualTitleFontConfiguration: Codec<VisualTitleFontConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<VisualTitleFontConfiguration> =>
+      Struct({
+        FontConfiguration: optionalKey(
           optionalRestJsonMember(FontConfiguration),
         ),
-        TextAlignment: Schema_optionalKey(
+        TextAlignment: optionalKey(
           optionalRestJsonMember(HorizontalTextAlignment),
         ),
-        TextTransform: Schema_optionalKey(
-          optionalRestJsonMember(TextTransform),
-        ),
+        TextTransform: optionalKey(optionalRestJsonMember(TextTransform)),
       }).annotate({ identifier: "VisualTitleFontConfiguration" }),
   );
 
@@ -8591,19 +8248,17 @@ export type VisualTitleFontConfiguration = {
   readonly TextTransform?: TextTransform;
 };
 
-export const VisualSubtitleFontConfiguration: Schema_Codec<VisualSubtitleFontConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<VisualSubtitleFontConfiguration> =>
-      Schema_Struct({
-        FontConfiguration: Schema_optionalKey(
+export const VisualSubtitleFontConfiguration: Codec<VisualSubtitleFontConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<VisualSubtitleFontConfiguration> =>
+      Struct({
+        FontConfiguration: optionalKey(
           optionalRestJsonMember(FontConfiguration),
         ),
-        TextAlignment: Schema_optionalKey(
+        TextAlignment: optionalKey(
           optionalRestJsonMember(HorizontalTextAlignment),
         ),
-        TextTransform: Schema_optionalKey(
-          optionalRestJsonMember(TextTransform),
-        ),
+        TextTransform: optionalKey(optionalRestJsonMember(TextTransform)),
       }).annotate({ identifier: "VisualSubtitleFontConfiguration" }),
   );
 
@@ -8613,15 +8268,15 @@ export type VisualSubtitleFontConfiguration = {
   readonly TextTransform?: TextTransform;
 };
 
-export const PanelTitleOptions: Schema_Codec<PanelTitleOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PanelTitleOptions> =>
-      Schema_Struct({
-        Visibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
-        FontConfiguration: Schema_optionalKey(
+export const PanelTitleOptions: Codec<PanelTitleOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PanelTitleOptions> =>
+      Struct({
+        Visibility: optionalKey(optionalRestJsonMember(Visibility)),
+        FontConfiguration: optionalKey(
           optionalRestJsonMember(FontConfiguration),
         ),
-        HorizontalTextAlignment: Schema_optionalKey(
+        HorizontalTextAlignment: optionalKey(
           optionalRestJsonMember(HorizontalTextAlignment),
         ),
       }).annotate({ identifier: "PanelTitleOptions" }),
@@ -8633,11 +8288,11 @@ export type PanelTitleOptions = {
   readonly HorizontalTextAlignment?: HorizontalTextAlignment;
 };
 
-export const TableFieldCustomTextContent: Schema_Codec<TableFieldCustomTextContent> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableFieldCustomTextContent> =>
-      Schema_Struct({
-        Value: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+export const TableFieldCustomTextContent: Codec<TableFieldCustomTextContent> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableFieldCustomTextContent> =>
+      Struct({
+        Value: optionalKey(optionalRestJsonMember(Schema_String)),
         FontConfiguration: FontConfiguration,
       }).annotate({ identifier: "TableFieldCustomTextContent" }),
   );
@@ -8647,16 +8302,13 @@ export type TableFieldCustomTextContent = {
   readonly FontConfiguration: FontConfiguration;
 };
 
-export const SnapshotFileGroup: Schema_Codec<SnapshotFileGroup> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SnapshotFileGroup> =>
-      Schema_Struct({
-        Files: Schema_optionalKey(
+export const SnapshotFileGroup: Codec<SnapshotFileGroup> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SnapshotFileGroup> =>
+      Struct({
+        Files: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(SnapshotFile).check(
-              Schema_isMinLength(1),
-              Schema_isMaxLength(1),
-            ),
+            Schema_Array(SnapshotFile).check(isMinLength(1), isMaxLength(1)),
           ),
         ),
       }).annotate({ identifier: "SnapshotFileGroup" }),
@@ -8666,19 +8318,16 @@ export type SnapshotFileGroup = {
   readonly Files?: ReadonlyArray<SnapshotFile>;
 };
 
-export const SnapshotJobResultFileGroup: Schema_Codec<SnapshotJobResultFileGroup> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SnapshotJobResultFileGroup> =>
-      Schema_Struct({
-        Files: Schema_optionalKey(
+export const SnapshotJobResultFileGroup: Codec<SnapshotJobResultFileGroup> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SnapshotJobResultFileGroup> =>
+      Struct({
+        Files: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(SnapshotFile).check(
-              Schema_isMinLength(1),
-              Schema_isMaxLength(1),
-            ),
+            Schema_Array(SnapshotFile).check(isMinLength(1), isMaxLength(1)),
           ),
         ),
-        S3Results: Schema_optionalKey(
+        S3Results: optionalKey(
           optionalRestJsonMember(Schema_Array(SnapshotJobS3Result)),
         ),
       }).annotate({ identifier: "SnapshotJobResultFileGroup" }),
@@ -8689,10 +8338,10 @@ export type SnapshotJobResultFileGroup = {
   readonly S3Results?: ReadonlyArray<SnapshotJobS3Result>;
 };
 
-export const RefreshConfiguration: Schema_Codec<RefreshConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RefreshConfiguration> =>
-      Schema_Struct({
+export const RefreshConfiguration: Codec<RefreshConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RefreshConfiguration> =>
+      Struct({
         IncrementalRefresh: IncrementalRefresh,
       }).annotate({ identifier: "RefreshConfiguration" }),
   );
@@ -8701,16 +8350,16 @@ export type RefreshConfiguration = {
   readonly IncrementalRefresh: IncrementalRefresh;
 };
 
-export const RegisteredUserDashboardEmbeddingConfiguration: Schema_Codec<RegisteredUserDashboardEmbeddingConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RegisteredUserDashboardEmbeddingConfiguration> =>
-      Schema_Struct({
+export const RegisteredUserDashboardEmbeddingConfiguration: Codec<RegisteredUserDashboardEmbeddingConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RegisteredUserDashboardEmbeddingConfiguration> =>
+      Struct({
         InitialDashboardId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        FeatureConfigurations: Schema_optionalKey(
+        FeatureConfigurations: optionalKey(
           optionalRestJsonMember(RegisteredUserDashboardFeatureConfigurations),
         ),
       }).annotate({
@@ -8723,19 +8372,16 @@ export type RegisteredUserDashboardEmbeddingConfiguration = {
   readonly FeatureConfigurations?: RegisteredUserDashboardFeatureConfigurations;
 };
 
-export const RegisteredUserQuickSightConsoleEmbeddingConfiguration: Schema_Codec<RegisteredUserQuickSightConsoleEmbeddingConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RegisteredUserQuickSightConsoleEmbeddingConfiguration> =>
-      Schema_Struct({
-        InitialPath: Schema_optionalKey(
+export const RegisteredUserQuickSightConsoleEmbeddingConfiguration: Codec<RegisteredUserQuickSightConsoleEmbeddingConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RegisteredUserQuickSightConsoleEmbeddingConfiguration> =>
+      Struct({
+        InitialPath: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1000),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(1000)),
           ),
         ),
-        FeatureConfigurations: Schema_optionalKey(
+        FeatureConfigurations: optionalKey(
           optionalRestJsonMember(RegisteredUserConsoleFeatureConfigurations),
         ),
       }).annotate({
@@ -8748,23 +8394,20 @@ export type RegisteredUserQuickSightConsoleEmbeddingConfiguration = {
   readonly FeatureConfigurations?: RegisteredUserConsoleFeatureConfigurations;
 };
 
-export const SharedColumnSemanticMetadata: Schema_Codec<SharedColumnSemanticMetadata> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SharedColumnSemanticMetadata> =>
-      Schema_Struct({
-        ColumnNames: Schema_optionalKey(
+export const SharedColumnSemanticMetadata: Codec<SharedColumnSemanticMetadata> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SharedColumnSemanticMetadata> =>
+      Struct({
+        ColumnNames: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
-              Schema_String.check(
-                Schema_isMinLength(1),
-                Schema_isMaxCodePoints(128),
-              ),
-            ).check(Schema_isMinLength(1), Schema_isMaxLength(2000)),
+              Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+            ).check(isMinLength(1), isMaxLength(2000)),
           ),
         ),
         ColumnProperties: Schema_Array(ColumnSemanticProperty).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(3),
+          isMinLength(1),
+          isMaxLength(3),
         ),
       }).annotate({ identifier: "SharedColumnSemanticMetadata" }),
   );
@@ -8774,56 +8417,50 @@ export type SharedColumnSemanticMetadata = {
   readonly ColumnProperties: ReadonlyArray<ColumnSemanticProperty>;
 };
 
-export const TopicFilter: Schema_Codec<TopicFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicFilter> =>
-      Schema_Struct({
-        FilterDescription: Schema_optionalKey(
-          optionalRestJsonMember(
+export const TopicFilter: Codec<TopicFilter> = /* @__PURE__ */ suspend(
+  (): Codec<TopicFilter> =>
+    Struct({
+      FilterDescription: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.annotate({ format: "password" }).check(
+            isMinCodePoints(0),
+            isMaxCodePoints(500),
+          ),
+        ),
+      ),
+      FilterClass: optionalKey(optionalRestJsonMember(FilterClass)),
+      FilterName: Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+      FilterSynonyms: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(
             Schema_String.annotate({ format: "password" }).check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(500),
+              isMinCodePoints(0),
+              isMaxCodePoints(256),
             ),
           ),
         ),
-        FilterClass: Schema_optionalKey(optionalRestJsonMember(FilterClass)),
-        FilterName: Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
-        FilterSynonyms: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(
-              Schema_String.annotate({ format: "password" }).check(
-                Schema_isMinCodePoints(0),
-                Schema_isMaxCodePoints(256),
-              ),
-            ),
-          ),
-        ),
-        OperandFieldName: Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
-        ),
-        FilterType: Schema_optionalKey(optionalRestJsonMember(NamedFilterType)),
-        CategoryFilter: Schema_optionalKey(
-          optionalRestJsonMember(TopicCategoryFilter),
-        ),
-        NumericEqualityFilter: Schema_optionalKey(
-          optionalRestJsonMember(TopicNumericEqualityFilter),
-        ),
-        NumericRangeFilter: Schema_optionalKey(
-          optionalRestJsonMember(TopicNumericRangeFilter),
-        ),
-        DateRangeFilter: Schema_optionalKey(
-          optionalRestJsonMember(TopicDateRangeFilter),
-        ),
-        RelativeDateFilter: Schema_optionalKey(
-          optionalRestJsonMember(TopicRelativeDateFilter),
-        ),
-        NullFilter: Schema_optionalKey(optionalRestJsonMember(TopicNullFilter)),
-      }).annotate({ identifier: "TopicFilter" }),
-  );
+      ),
+      OperandFieldName: Schema_String.check(
+        isMinCodePoints(0),
+        isMaxCodePoints(256),
+      ),
+      FilterType: optionalKey(optionalRestJsonMember(NamedFilterType)),
+      CategoryFilter: optionalKey(optionalRestJsonMember(TopicCategoryFilter)),
+      NumericEqualityFilter: optionalKey(
+        optionalRestJsonMember(TopicNumericEqualityFilter),
+      ),
+      NumericRangeFilter: optionalKey(
+        optionalRestJsonMember(TopicNumericRangeFilter),
+      ),
+      DateRangeFilter: optionalKey(
+        optionalRestJsonMember(TopicDateRangeFilter),
+      ),
+      RelativeDateFilter: optionalKey(
+        optionalRestJsonMember(TopicRelativeDateFilter),
+      ),
+      NullFilter: optionalKey(optionalRestJsonMember(TopicNullFilter)),
+    }).annotate({ identifier: "TopicFilter" }),
+);
 
 export type TopicFilter = {
   readonly FilterDescription?: typeof Schema_String.Type;
@@ -8840,50 +8477,47 @@ export type TopicFilter = {
   readonly NullFilter?: TopicNullFilter;
 };
 
-export const TopicNamedEntity: Schema_Codec<TopicNamedEntity> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicNamedEntity> =>
-      Schema_Struct({
+export const TopicNamedEntity: Codec<TopicNamedEntity> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopicNamedEntity> =>
+      Struct({
         EntityName: Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
+          isMinCodePoints(0),
+          isMaxCodePoints(256),
         ),
-        EntityDescription: Schema_optionalKey(
+        EntityDescription: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "password" }).check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(500),
+              isMinCodePoints(0),
+              isMaxCodePoints(500),
             ),
           ),
         ),
-        EntitySynonyms: Schema_optionalKey(
+        EntitySynonyms: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
               Schema_String.annotate({ format: "password" }).check(
-                Schema_isMinCodePoints(0),
-                Schema_isMaxCodePoints(256),
+                isMinCodePoints(0),
+                isMaxCodePoints(256),
               ),
             ),
           ),
         ),
-        SemanticEntityType: Schema_optionalKey(
+        SemanticEntityType: optionalKey(
           optionalRestJsonMember(SemanticEntityType),
         ),
-        Definition: Schema_optionalKey(
+        Definition: optionalKey(
           optionalRestJsonMember(Schema_Array(NamedEntityDefinition)),
         ),
-        Sort: Schema_optionalKey(
+        Sort: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(NamedEntitySort).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(1),
-            ),
+            Schema_Array(NamedEntitySort).check(isMinLength(0), isMaxLength(1)),
           ),
         ),
-        RankOrder: Schema_optionalKey(
+        RankOrder: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        PresentationOrder: Schema_optionalKey(
+        PresentationOrder: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
       }).annotate({ identifier: "TopicNamedEntity" }),
@@ -8900,27 +8534,27 @@ export type TopicNamedEntity = {
   readonly PresentationOrder?: typeof Schema_Number.Type;
 };
 
-export const ReadAuthenticationMetadata: Schema_Codec<ReadAuthenticationMetadata> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ReadAuthenticationMetadata> =>
-      Schema_Union(
+export const ReadAuthenticationMetadata: Codec<ReadAuthenticationMetadata> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ReadAuthenticationMetadata> =>
+      Union(
         [
-          Schema_Struct({
+          Struct({
             AuthorizationCodeGrantMetadata: ReadAuthorizationCodeGrantMetadata,
           }).annotate({ title: "AuthorizationCodeGrantMetadata" }),
-          Schema_Struct({
+          Struct({
             ClientCredentialsGrantMetadata: ReadClientCredentialsGrantMetadata,
           }).annotate({ title: "ClientCredentialsGrantMetadata" }),
-          Schema_Struct({
+          Struct({
             BasicAuthConnectionMetadata: ReadBasicAuthConnectionMetadata,
           }).annotate({ title: "BasicAuthConnectionMetadata" }),
-          Schema_Struct({
+          Struct({
             ApiKeyConnectionMetadata: ReadAPIKeyConnectionMetadata,
           }).annotate({ title: "ApiKeyConnectionMetadata" }),
-          Schema_Struct({
+          Struct({
             NoneConnectionMetadata: ReadNoneConnectionMetadata,
           }).annotate({ title: "NoneConnectionMetadata" }),
-          Schema_Struct({
+          Struct({
             IamConnectionMetadata: ReadIamConnectionMetadata,
           }).annotate({ title: "IamConnectionMetadata" }),
         ],
@@ -8950,12 +8584,12 @@ export type ReadAuthenticationMetadata =
       readonly IamConnectionMetadata: ReadIamConnectionMetadata;
     };
 
-export const ReferenceLineDynamicDataConfiguration: Schema_Codec<ReferenceLineDynamicDataConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ReferenceLineDynamicDataConfiguration> =>
-      Schema_Struct({
+export const ReferenceLineDynamicDataConfiguration: Codec<ReferenceLineDynamicDataConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ReferenceLineDynamicDataConfiguration> =>
+      Struct({
         Column: ColumnIdentifier,
-        MeasureAggregationFunction: Schema_optionalKey(
+        MeasureAggregationFunction: optionalKey(
           optionalRestJsonMember(AggregationFunction),
         ),
         Calculation: NumericalAggregationFunction,
@@ -8968,11 +8602,11 @@ export type ReferenceLineDynamicDataConfiguration = {
   readonly Calculation: NumericalAggregationFunction;
 };
 
-export const ValueColumnConfiguration: Schema_Codec<ValueColumnConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ValueColumnConfiguration> =>
-      Schema_Struct({
-        AggregationFunction: Schema_optionalKey(
+export const ValueColumnConfiguration: Codec<ValueColumnConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ValueColumnConfiguration> =>
+      Struct({
+        AggregationFunction: optionalKey(
           optionalRestJsonMember(DataPrepAggregationFunction),
         ),
       }).annotate({ identifier: "ValueColumnConfiguration" }),
@@ -8982,37 +8616,37 @@ export type ValueColumnConfiguration = {
   readonly AggregationFunction?: DataPrepAggregationFunction;
 };
 
-export const NumberDisplayFormatConfiguration: Schema_Codec<NumberDisplayFormatConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NumberDisplayFormatConfiguration> =>
-      Schema_Struct({
-        Prefix: Schema_optionalKey(
+export const NumberDisplayFormatConfiguration: Codec<NumberDisplayFormatConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<NumberDisplayFormatConfiguration> =>
+      Struct({
+        Prefix: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "password" }).check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(128),
+              isMinLength(1),
+              isMaxCodePoints(128),
             ),
           ),
         ),
-        Suffix: Schema_optionalKey(
+        Suffix: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "password" }).check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(128),
+              isMinLength(1),
+              isMaxCodePoints(128),
             ),
           ),
         ),
-        SeparatorConfiguration: Schema_optionalKey(
+        SeparatorConfiguration: optionalKey(
           optionalRestJsonMember(NumericSeparatorConfiguration),
         ),
-        DecimalPlacesConfiguration: Schema_optionalKey(
+        DecimalPlacesConfiguration: optionalKey(
           optionalRestJsonMember(DecimalPlacesConfiguration),
         ),
-        NumberScale: Schema_optionalKey(optionalRestJsonMember(NumberScale)),
-        NegativeValueConfiguration: Schema_optionalKey(
+        NumberScale: optionalKey(optionalRestJsonMember(NumberScale)),
+        NegativeValueConfiguration: optionalKey(
           optionalRestJsonMember(NegativeValueConfiguration),
         ),
-        NullValueFormatConfiguration: Schema_optionalKey(
+        NullValueFormatConfiguration: optionalKey(
           optionalRestJsonMember(NullValueFormatConfiguration),
         ),
       }).annotate({ identifier: "NumberDisplayFormatConfiguration" }),
@@ -9028,36 +8662,36 @@ export type NumberDisplayFormatConfiguration = {
   readonly NullValueFormatConfiguration?: NullValueFormatConfiguration;
 };
 
-export const PercentageDisplayFormatConfiguration: Schema_Codec<PercentageDisplayFormatConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PercentageDisplayFormatConfiguration> =>
-      Schema_Struct({
-        Prefix: Schema_optionalKey(
+export const PercentageDisplayFormatConfiguration: Codec<PercentageDisplayFormatConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PercentageDisplayFormatConfiguration> =>
+      Struct({
+        Prefix: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "password" }).check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(128),
+              isMinLength(1),
+              isMaxCodePoints(128),
             ),
           ),
         ),
-        Suffix: Schema_optionalKey(
+        Suffix: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ format: "password" }).check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(128),
+              isMinLength(1),
+              isMaxCodePoints(128),
             ),
           ),
         ),
-        SeparatorConfiguration: Schema_optionalKey(
+        SeparatorConfiguration: optionalKey(
           optionalRestJsonMember(NumericSeparatorConfiguration),
         ),
-        DecimalPlacesConfiguration: Schema_optionalKey(
+        DecimalPlacesConfiguration: optionalKey(
           optionalRestJsonMember(DecimalPlacesConfiguration),
         ),
-        NegativeValueConfiguration: Schema_optionalKey(
+        NegativeValueConfiguration: optionalKey(
           optionalRestJsonMember(NegativeValueConfiguration),
         ),
-        NullValueFormatConfiguration: Schema_optionalKey(
+        NullValueFormatConfiguration: optionalKey(
           optionalRestJsonMember(NullValueFormatConfiguration),
         ),
       }).annotate({ identifier: "PercentageDisplayFormatConfiguration" }),
@@ -9072,15 +8706,15 @@ export type PercentageDisplayFormatConfiguration = {
   readonly NullValueFormatConfiguration?: NullValueFormatConfiguration;
 };
 
-export const PivotTableDataPathOption: Schema_Codec<PivotTableDataPathOption> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotTableDataPathOption> =>
-      Schema_Struct({
+export const PivotTableDataPathOption: Codec<PivotTableDataPathOption> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotTableDataPathOption> =>
+      Struct({
         DataPathList: Schema_Array(DataPathValue).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(20),
+          isMinLength(0),
+          isMaxLength(20),
         ),
-        Width: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+        Width: optionalKey(optionalRestJsonMember(Schema_String)),
       }).annotate({ identifier: "PivotTableDataPathOption" }),
   );
 
@@ -9089,17 +8723,14 @@ export type PivotTableDataPathOption = {
   readonly Width?: typeof Schema_String.Type;
 };
 
-export const PivotTableFieldCollapseStateTarget: Schema_Codec<PivotTableFieldCollapseStateTarget> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotTableFieldCollapseStateTarget> =>
-      Schema_Struct({
-        FieldId: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        FieldDataPathValues: Schema_optionalKey(
+export const PivotTableFieldCollapseStateTarget: Codec<PivotTableFieldCollapseStateTarget> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotTableFieldCollapseStateTarget> =>
+      Struct({
+        FieldId: optionalKey(optionalRestJsonMember(Schema_String)),
+        FieldDataPathValues: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(DataPathValue).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(20),
-            ),
+            Schema_Array(DataPathValue).check(isMinLength(0), isMaxLength(20)),
           ),
         ),
       }).annotate({ identifier: "PivotTableFieldCollapseStateTarget" }),
@@ -9110,14 +8741,14 @@ export type PivotTableFieldCollapseStateTarget = {
   readonly FieldDataPathValues?: ReadonlyArray<DataPathValue>;
 };
 
-export const SetParameterValueConfiguration: Schema_Codec<SetParameterValueConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SetParameterValueConfiguration> =>
-      Schema_Struct({
+export const SetParameterValueConfiguration: Codec<SetParameterValueConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SetParameterValueConfiguration> =>
+      Struct({
         DestinationParameterName: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-          schemaPattern_54,
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_61,
         ),
         Value: DestinationParameterValueConfiguration,
       }).annotate({ identifier: "SetParameterValueConfiguration" }),
@@ -9128,20 +8759,20 @@ export type SetParameterValueConfiguration = {
   readonly Value: DestinationParameterValueConfiguration;
 };
 
-export const ParameterDeclaration: Schema_Codec<ParameterDeclaration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ParameterDeclaration> =>
-      Schema_Struct({
-        StringParameterDeclaration: Schema_optionalKey(
+export const ParameterDeclaration: Codec<ParameterDeclaration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ParameterDeclaration> =>
+      Struct({
+        StringParameterDeclaration: optionalKey(
           optionalRestJsonMember(StringParameterDeclaration),
         ),
-        DecimalParameterDeclaration: Schema_optionalKey(
+        DecimalParameterDeclaration: optionalKey(
           optionalRestJsonMember(DecimalParameterDeclaration),
         ),
-        IntegerParameterDeclaration: Schema_optionalKey(
+        IntegerParameterDeclaration: optionalKey(
           optionalRestJsonMember(IntegerParameterDeclaration),
         ),
-        DateTimeParameterDeclaration: Schema_optionalKey(
+        DateTimeParameterDeclaration: optionalKey(
           optionalRestJsonMember(DateTimeParameterDeclaration),
         ),
       }).annotate({ identifier: "ParameterDeclaration" }),
@@ -9154,48 +8785,47 @@ export type ParameterDeclaration = {
   readonly DateTimeParameterDeclaration?: DateTimeParameterDeclaration;
 };
 
-export const SourceTableMap: Schema_Codec<SourceTableMap> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SourceTableMap> =>
-      Schema_Record(Schema_String, SourceTable).check(
-        Schema_isMinProperties(1).annotate({
-          expected: "a value with at least 1 entry",
-        }),
-        Schema_isMaxProperties(32).annotate({
-          expected: "a value with at most 32 entries",
-        }),
-        Schema_isPropertyNames(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
-            schemaPattern_41,
-          ),
-        ).annotate({
-          identifier: "SourceTableMap",
-          expected: "an object with property names matching the schema",
-        }),
-      ),
-  );
+export const SourceTableMap: Codec<SourceTableMap> = /* @__PURE__ */ suspend(
+  (): Codec<SourceTableMap> =>
+    Schema_Record(Schema_String, SourceTable).check(
+      isMinProperties(1).annotate({
+        expected: "a value with at least 1 entry",
+      }),
+      isMaxProperties(32).annotate({
+        expected: "a value with at most 32 entries",
+      }),
+      isPropertyNames(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(64),
+          schemaPattern_46,
+        ),
+      ).annotate({
+        identifier: "SourceTableMap",
+        expected: "an object with property names matching the schema",
+      }),
+    ),
+);
 
 export type SourceTableMap = Readonly<
   Record<typeof Schema_String.Type, SourceTable>
 >;
 
-export const PhysicalTableMap: Schema_Codec<PhysicalTableMap> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PhysicalTableMap> =>
+export const PhysicalTableMap: Codec<PhysicalTableMap> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PhysicalTableMap> =>
       Schema_Record(Schema_String, PhysicalTable).check(
-        Schema_isMinProperties(0).annotate({
+        isMinProperties(0).annotate({
           expected: "a value with at least 0 entries",
         }),
-        Schema_isMaxProperties(32).annotate({
+        isMaxProperties(32).annotate({
           expected: "a value with at most 32 entries",
         }),
-        Schema_isPropertyNames(
+        isPropertyNames(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
-            schemaPattern_41,
+            isMinLength(1),
+            isMaxCodePoints(64),
+            schemaPattern_46,
           ),
         ).annotate({
           identifier: "PhysicalTableMap",
@@ -9208,44 +8838,40 @@ export type PhysicalTableMap = Readonly<
   Record<typeof Schema_String.Type, PhysicalTable>
 >;
 
-export const Typography: Schema_Codec<Typography> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<Typography> =>
-      Schema_Struct({
-        FontFamilies: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(Font).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(5),
-            ),
-          ),
+export const Typography: Codec<Typography> = /* @__PURE__ */ suspend(
+  (): Codec<Typography> =>
+    Struct({
+      FontFamilies: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(Font).check(isMinLength(0), isMaxLength(5)),
         ),
-        AxisTitleFontConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(FontConfiguration),
-        ),
-        AxisLabelFontConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(FontConfiguration),
-        ),
-        LegendTitleFontConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(FontConfiguration),
-        ),
-        LegendValueFontConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(FontConfiguration),
-        ),
-        DataLabelFontConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(FontConfiguration),
-        ),
-        VisualTitleFontConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(VisualTitleFontConfiguration),
-        ),
-        VisualSubtitleFontConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(VisualSubtitleFontConfiguration),
-        ),
-        ControlTitleFontConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(ControlTitleFontConfiguration),
-        ),
-      }).annotate({ identifier: "Typography" }),
-  );
+      ),
+      AxisTitleFontConfiguration: optionalKey(
+        optionalRestJsonMember(FontConfiguration),
+      ),
+      AxisLabelFontConfiguration: optionalKey(
+        optionalRestJsonMember(FontConfiguration),
+      ),
+      LegendTitleFontConfiguration: optionalKey(
+        optionalRestJsonMember(FontConfiguration),
+      ),
+      LegendValueFontConfiguration: optionalKey(
+        optionalRestJsonMember(FontConfiguration),
+      ),
+      DataLabelFontConfiguration: optionalKey(
+        optionalRestJsonMember(FontConfiguration),
+      ),
+      VisualTitleFontConfiguration: optionalKey(
+        optionalRestJsonMember(VisualTitleFontConfiguration),
+      ),
+      VisualSubtitleFontConfiguration: optionalKey(
+        optionalRestJsonMember(VisualSubtitleFontConfiguration),
+      ),
+      ControlTitleFontConfiguration: optionalKey(
+        optionalRestJsonMember(ControlTitleFontConfiguration),
+      ),
+    }).annotate({ identifier: "Typography" }),
+);
 
 export type Typography = {
   readonly FontFamilies?: ReadonlyArray<Font>;
@@ -9259,15 +8885,15 @@ export type Typography = {
   readonly ControlTitleFontConfiguration?: ControlTitleFontConfiguration;
 };
 
-export const TextFieldControlDisplayOptions: Schema_Codec<TextFieldControlDisplayOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TextFieldControlDisplayOptions> =>
-      Schema_Struct({
-        TitleOptions: Schema_optionalKey(optionalRestJsonMember(LabelOptions)),
-        PlaceholderOptions: Schema_optionalKey(
+export const TextFieldControlDisplayOptions: Codec<TextFieldControlDisplayOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TextFieldControlDisplayOptions> =>
+      Struct({
+        TitleOptions: optionalKey(optionalRestJsonMember(LabelOptions)),
+        PlaceholderOptions: optionalKey(
           optionalRestJsonMember(TextControlPlaceholderOptions),
         ),
-        InfoIconLabelOptions: Schema_optionalKey(
+        InfoIconLabelOptions: optionalKey(
           optionalRestJsonMember(SheetControlInfoIconLabelOptions),
         ),
       }).annotate({ identifier: "TextFieldControlDisplayOptions" }),
@@ -9279,15 +8905,15 @@ export type TextFieldControlDisplayOptions = {
   readonly InfoIconLabelOptions?: SheetControlInfoIconLabelOptions;
 };
 
-export const TextAreaControlDisplayOptions: Schema_Codec<TextAreaControlDisplayOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TextAreaControlDisplayOptions> =>
-      Schema_Struct({
-        TitleOptions: Schema_optionalKey(optionalRestJsonMember(LabelOptions)),
-        PlaceholderOptions: Schema_optionalKey(
+export const TextAreaControlDisplayOptions: Codec<TextAreaControlDisplayOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TextAreaControlDisplayOptions> =>
+      Struct({
+        TitleOptions: optionalKey(optionalRestJsonMember(LabelOptions)),
+        PlaceholderOptions: optionalKey(
           optionalRestJsonMember(TextControlPlaceholderOptions),
         ),
-        InfoIconLabelOptions: Schema_optionalKey(
+        InfoIconLabelOptions: optionalKey(
           optionalRestJsonMember(SheetControlInfoIconLabelOptions),
         ),
       }).annotate({ identifier: "TextAreaControlDisplayOptions" }),
@@ -9299,12 +8925,12 @@ export type TextAreaControlDisplayOptions = {
   readonly InfoIconLabelOptions?: SheetControlInfoIconLabelOptions;
 };
 
-export const SliderControlDisplayOptions: Schema_Codec<SliderControlDisplayOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SliderControlDisplayOptions> =>
-      Schema_Struct({
-        TitleOptions: Schema_optionalKey(optionalRestJsonMember(LabelOptions)),
-        InfoIconLabelOptions: Schema_optionalKey(
+export const SliderControlDisplayOptions: Codec<SliderControlDisplayOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SliderControlDisplayOptions> =>
+      Struct({
+        TitleOptions: optionalKey(optionalRestJsonMember(LabelOptions)),
+        InfoIconLabelOptions: optionalKey(
           optionalRestJsonMember(SheetControlInfoIconLabelOptions),
         ),
       }).annotate({ identifier: "SliderControlDisplayOptions" }),
@@ -9315,20 +8941,17 @@ export type SliderControlDisplayOptions = {
   readonly InfoIconLabelOptions?: SheetControlInfoIconLabelOptions;
 };
 
-export const RelativeDateTimeControlDisplayOptions: Schema_Codec<RelativeDateTimeControlDisplayOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RelativeDateTimeControlDisplayOptions> =>
-      Schema_Struct({
-        TitleOptions: Schema_optionalKey(optionalRestJsonMember(LabelOptions)),
-        DateTimeFormat: Schema_optionalKey(
+export const RelativeDateTimeControlDisplayOptions: Codec<RelativeDateTimeControlDisplayOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RelativeDateTimeControlDisplayOptions> =>
+      Struct({
+        TitleOptions: optionalKey(optionalRestJsonMember(LabelOptions)),
+        DateTimeFormat: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(128),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
           ),
         ),
-        InfoIconLabelOptions: Schema_optionalKey(
+        InfoIconLabelOptions: optionalKey(
           optionalRestJsonMember(SheetControlInfoIconLabelOptions),
         ),
       }).annotate({ identifier: "RelativeDateTimeControlDisplayOptions" }),
@@ -9340,34 +8963,22 @@ export type RelativeDateTimeControlDisplayOptions = {
   readonly InfoIconLabelOptions?: SheetControlInfoIconLabelOptions;
 };
 
-export const PanelConfiguration: Schema_Codec<PanelConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PanelConfiguration> =>
-      Schema_Struct({
-        Title: Schema_optionalKey(optionalRestJsonMember(PanelTitleOptions)),
-        BorderVisibility: Schema_optionalKey(
-          optionalRestJsonMember(Visibility),
+export const PanelConfiguration: Codec<PanelConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PanelConfiguration> =>
+      Struct({
+        Title: optionalKey(optionalRestJsonMember(PanelTitleOptions)),
+        BorderVisibility: optionalKey(optionalRestJsonMember(Visibility)),
+        BorderThickness: optionalKey(optionalRestJsonMember(Schema_String)),
+        BorderStyle: optionalKey(optionalRestJsonMember(PanelBorderStyle)),
+        BorderColor: optionalKey(
+          optionalRestJsonMember(Schema_String.check(schemaPattern_77)),
         ),
-        BorderThickness: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String),
-        ),
-        BorderStyle: Schema_optionalKey(
-          optionalRestJsonMember(PanelBorderStyle),
-        ),
-        BorderColor: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
-        ),
-        GutterVisibility: Schema_optionalKey(
-          optionalRestJsonMember(Visibility),
-        ),
-        GutterSpacing: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String),
-        ),
-        BackgroundVisibility: Schema_optionalKey(
-          optionalRestJsonMember(Visibility),
-        ),
-        BackgroundColor: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
+        GutterVisibility: optionalKey(optionalRestJsonMember(Visibility)),
+        GutterSpacing: optionalKey(optionalRestJsonMember(Schema_String)),
+        BackgroundVisibility: optionalKey(optionalRestJsonMember(Visibility)),
+        BackgroundColor: optionalKey(
+          optionalRestJsonMember(Schema_String.check(schemaPattern_77)),
         ),
       }).annotate({ identifier: "PanelConfiguration" }),
   );
@@ -9384,14 +8995,14 @@ export type PanelConfiguration = {
   readonly BackgroundColor?: typeof Schema_String.Type;
 };
 
-export const TableFieldLinkContentConfiguration: Schema_Codec<TableFieldLinkContentConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableFieldLinkContentConfiguration> =>
-      Schema_Struct({
-        CustomTextContent: Schema_optionalKey(
+export const TableFieldLinkContentConfiguration: Codec<TableFieldLinkContentConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableFieldLinkContentConfiguration> =>
+      Struct({
+        CustomTextContent: optionalKey(
           optionalRestJsonMember(TableFieldCustomTextContent),
         ),
-        CustomIconContent: Schema_optionalKey(
+        CustomIconContent: optionalKey(
           optionalRestJsonMember(TableFieldCustomIconContent),
         ),
       }).annotate({ identifier: "TableFieldLinkContentConfiguration" }),
@@ -9402,18 +9013,18 @@ export type TableFieldLinkContentConfiguration = {
   readonly CustomIconContent?: TableFieldCustomIconContent;
 };
 
-export const SnapshotConfiguration: Schema_Codec<SnapshotConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SnapshotConfiguration> =>
-      Schema_Struct({
+export const SnapshotConfiguration: Codec<SnapshotConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SnapshotConfiguration> =>
+      Struct({
         FileGroups: Schema_Array(SnapshotFileGroup).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(7),
+          isMinLength(1),
+          isMaxLength(7),
         ),
-        DestinationConfiguration: Schema_optionalKey(
+        DestinationConfiguration: optionalKey(
           optionalRestJsonMember(SnapshotDestinationConfiguration),
         ),
-        Parameters: Schema_optionalKey(optionalRestJsonMember(Parameters)),
+        Parameters: optionalKey(optionalRestJsonMember(Parameters)),
       }).annotate({ identifier: "SnapshotConfiguration" }),
   );
 
@@ -9423,11 +9034,11 @@ export type SnapshotConfiguration = {
   readonly Parameters?: Parameters;
 };
 
-export const RegisteredUserSnapshotJobResult: Schema_Codec<RegisteredUserSnapshotJobResult> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RegisteredUserSnapshotJobResult> =>
-      Schema_Struct({
-        FileGroups: Schema_optionalKey(
+export const RegisteredUserSnapshotJobResult: Codec<RegisteredUserSnapshotJobResult> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RegisteredUserSnapshotJobResult> =>
+      Struct({
+        FileGroups: optionalKey(
           optionalRestJsonMember(Schema_Array(SnapshotJobResultFileGroup)),
         ),
       }).annotate({ identifier: "RegisteredUserSnapshotJobResult" }),
@@ -9437,34 +9048,34 @@ export type RegisteredUserSnapshotJobResult = {
   readonly FileGroups?: ReadonlyArray<SnapshotJobResultFileGroup>;
 };
 
-export const RegisteredUserEmbeddingExperienceConfiguration: Schema_Codec<RegisteredUserEmbeddingExperienceConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RegisteredUserEmbeddingExperienceConfiguration> =>
-      Schema_Struct({
-        Dashboard: Schema_optionalKey(
+export const RegisteredUserEmbeddingExperienceConfiguration: Codec<RegisteredUserEmbeddingExperienceConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RegisteredUserEmbeddingExperienceConfiguration> =>
+      Struct({
+        Dashboard: optionalKey(
           optionalRestJsonMember(RegisteredUserDashboardEmbeddingConfiguration),
         ),
-        QuickSightConsole: Schema_optionalKey(
+        QuickSightConsole: optionalKey(
           optionalRestJsonMember(
             RegisteredUserQuickSightConsoleEmbeddingConfiguration,
           ),
         ),
-        QSearchBar: Schema_optionalKey(
+        QSearchBar: optionalKey(
           optionalRestJsonMember(
             RegisteredUserQSearchBarEmbeddingConfiguration,
           ),
         ),
-        DashboardVisual: Schema_optionalKey(
+        DashboardVisual: optionalKey(
           optionalRestJsonMember(
             RegisteredUserDashboardVisualEmbeddingConfiguration,
           ),
         ),
-        GenerativeQnA: Schema_optionalKey(
+        GenerativeQnA: optionalKey(
           optionalRestJsonMember(
             RegisteredUserGenerativeQnAEmbeddingConfiguration,
           ),
         ),
-        QuickChat: Schema_optionalKey(
+        QuickChat: optionalKey(
           optionalRestJsonMember(RegisteredUserQuickChatEmbeddingConfiguration),
         ),
       }).annotate({
@@ -9481,15 +9092,15 @@ export type RegisteredUserEmbeddingExperienceConfiguration = {
   readonly QuickChat?: RegisteredUserQuickChatEmbeddingConfiguration;
 };
 
-export const TableSemanticMetadata: Schema_Codec<TableSemanticMetadata> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableSemanticMetadata> =>
-      Schema_Struct({
-        ColumnMetadata: Schema_optionalKey(
+export const TableSemanticMetadata: Codec<TableSemanticMetadata> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableSemanticMetadata> =>
+      Struct({
+        ColumnMetadata: optionalKey(
           optionalRestJsonMember(
             Schema_Array(SharedColumnSemanticMetadata).check(
-              Schema_isMinLength(1),
-              Schema_isMaxLength(2000),
+              isMinLength(1),
+              isMaxLength(2000),
             ),
           ),
         ),
@@ -9500,32 +9111,31 @@ export type TableSemanticMetadata = {
   readonly ColumnMetadata?: ReadonlyArray<SharedColumnSemanticMetadata>;
 };
 
-export const ReadAuthConfig: Schema_Codec<ReadAuthConfig> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ReadAuthConfig> =>
-      Schema_Struct({
-        AuthenticationType: ConnectionAuthType,
-        AuthenticationMetadata: ReadAuthenticationMetadata,
-      }).annotate({ identifier: "ReadAuthConfig" }),
-  );
+export const ReadAuthConfig: Codec<ReadAuthConfig> = /* @__PURE__ */ suspend(
+  (): Codec<ReadAuthConfig> =>
+    Struct({
+      AuthenticationType: ConnectionAuthType,
+      AuthenticationMetadata: ReadAuthenticationMetadata,
+    }).annotate({ identifier: "ReadAuthConfig" }),
+);
 
 export type ReadAuthConfig = {
   readonly AuthenticationType: ConnectionAuthType;
   readonly AuthenticationMetadata: ReadAuthenticationMetadata;
 };
 
-export const ReferenceLineDataConfiguration: Schema_Codec<ReferenceLineDataConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ReferenceLineDataConfiguration> =>
-      Schema_Struct({
-        StaticConfiguration: Schema_optionalKey(
+export const ReferenceLineDataConfiguration: Codec<ReferenceLineDataConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ReferenceLineDataConfiguration> =>
+      Struct({
+        StaticConfiguration: optionalKey(
           optionalRestJsonMember(ReferenceLineStaticDataConfiguration),
         ),
-        DynamicConfiguration: Schema_optionalKey(
+        DynamicConfiguration: optionalKey(
           optionalRestJsonMember(ReferenceLineDynamicDataConfiguration),
         ),
-        AxisBinding: Schema_optionalKey(optionalRestJsonMember(AxisBinding)),
-        SeriesType: Schema_optionalKey(
+        AxisBinding: optionalKey(optionalRestJsonMember(AxisBinding)),
+        SeriesType: optionalKey(
           optionalRestJsonMember(ReferenceLineSeriesType),
         ),
       }).annotate({ identifier: "ReferenceLineDataConfiguration" }),
@@ -9538,51 +9148,46 @@ export type ReferenceLineDataConfiguration = {
   readonly SeriesType?: ReferenceLineSeriesType;
 };
 
-export const TooltipItem: Schema_Codec<TooltipItem> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TooltipItem> =>
-      Schema_Struct({
-        FieldTooltipItem: Schema_optionalKey(
-          optionalRestJsonMember(FieldTooltipItem),
-        ),
-        ColumnTooltipItem: Schema_optionalKey(
-          optionalRestJsonMember(ColumnTooltipItem),
-        ),
-      }).annotate({ identifier: "TooltipItem" }),
-  );
+export const TooltipItem: Codec<TooltipItem> = /* @__PURE__ */ suspend(
+  (): Codec<TooltipItem> =>
+    Struct({
+      FieldTooltipItem: optionalKey(optionalRestJsonMember(FieldTooltipItem)),
+      ColumnTooltipItem: optionalKey(optionalRestJsonMember(ColumnTooltipItem)),
+    }).annotate({ identifier: "TooltipItem" }),
+);
 
 export type TooltipItem = {
   readonly FieldTooltipItem?: FieldTooltipItem;
   readonly ColumnTooltipItem?: ColumnTooltipItem;
 };
 
-export const TransformOperation: Schema_Codec<TransformOperation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TransformOperation> =>
-      Schema_Union(
+export const TransformOperation: Codec<TransformOperation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TransformOperation> =>
+      Union(
         [
-          Schema_Struct({
+          Struct({
             ProjectOperation: ProjectOperation,
           }).annotate({ title: "ProjectOperation" }),
-          Schema_Struct({
+          Struct({
             FilterOperation: FilterOperation,
           }).annotate({ title: "FilterOperation" }),
-          Schema_Struct({
+          Struct({
             CreateColumnsOperation: CreateColumnsOperation,
           }).annotate({ title: "CreateColumnsOperation" }),
-          Schema_Struct({
+          Struct({
             RenameColumnOperation: RenameColumnOperation,
           }).annotate({ title: "RenameColumnOperation" }),
-          Schema_Struct({
+          Struct({
             CastColumnTypeOperation: CastColumnTypeOperation,
           }).annotate({ title: "CastColumnTypeOperation" }),
-          Schema_Struct({
+          Struct({
             TagColumnOperation: TagColumnOperation,
           }).annotate({ title: "TagColumnOperation" }),
-          Schema_Struct({
+          Struct({
             UntagColumnOperation: UntagColumnOperation,
           }).annotate({ title: "UntagColumnOperation" }),
-          Schema_Struct({
+          Struct({
             OverrideDatasetParameterOperation:
               OverrideDatasetParameterOperation,
           }).annotate({ title: "OverrideDatasetParameterOperation" }),
@@ -9619,29 +9224,26 @@ export type TransformOperation =
       readonly OverrideDatasetParameterOperation: OverrideDatasetParameterOperation;
     };
 
-export const SeriesItem: Schema_Codec<SeriesItem> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SeriesItem> =>
-      Schema_Struct({
-        FieldSeriesItem: Schema_optionalKey(
-          optionalRestJsonMember(FieldSeriesItem),
-        ),
-        DataFieldSeriesItem: Schema_optionalKey(
-          optionalRestJsonMember(DataFieldSeriesItem),
-        ),
-      }).annotate({ identifier: "SeriesItem" }),
-  );
+export const SeriesItem: Codec<SeriesItem> = /* @__PURE__ */ suspend(
+  (): Codec<SeriesItem> =>
+    Struct({
+      FieldSeriesItem: optionalKey(optionalRestJsonMember(FieldSeriesItem)),
+      DataFieldSeriesItem: optionalKey(
+        optionalRestJsonMember(DataFieldSeriesItem),
+      ),
+    }).annotate({ identifier: "SeriesItem" }),
+);
 
 export type SeriesItem = {
   readonly FieldSeriesItem?: FieldSeriesItem;
   readonly DataFieldSeriesItem?: DataFieldSeriesItem;
 };
 
-export const SheetControlLayoutConfiguration: Schema_Codec<SheetControlLayoutConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SheetControlLayoutConfiguration> =>
-      Schema_Struct({
-        GridLayout: Schema_optionalKey(
+export const SheetControlLayoutConfiguration: Codec<SheetControlLayoutConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SheetControlLayoutConfiguration> =>
+      Struct({
+        GridLayout: optionalKey(
           optionalRestJsonMember(GridLayoutConfiguration),
         ),
       }).annotate({ identifier: "SheetControlLayoutConfiguration" }),
@@ -9651,29 +9253,22 @@ export type SheetControlLayoutConfiguration = {
   readonly GridLayout?: GridLayoutConfiguration;
 };
 
-export const PivotOperation: Schema_Codec<PivotOperation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotOperation> =>
-      Schema_Struct({
-        Alias: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
+export const PivotOperation: Codec<PivotOperation> = /* @__PURE__ */ suspend(
+  (): Codec<PivotOperation> =>
+    Struct({
+      Alias: Schema_String.check(isMinLength(1), isMaxCodePoints(64)),
+      Source: TransformOperationSource,
+      GroupByColumnNames: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(
+            Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+          ).check(isMinLength(0), isMaxLength(128)),
         ),
-        Source: TransformOperationSource,
-        GroupByColumnNames: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(
-              Schema_String.check(
-                Schema_isMinLength(1),
-                Schema_isMaxCodePoints(128),
-              ),
-            ).check(Schema_isMinLength(0), Schema_isMaxLength(128)),
-          ),
-        ),
-        ValueColumnConfiguration: ValueColumnConfiguration,
-        PivotConfiguration: PivotConfiguration,
-      }).annotate({ identifier: "PivotOperation" }),
-  );
+      ),
+      ValueColumnConfiguration: ValueColumnConfiguration,
+      PivotConfiguration: PivotConfiguration,
+    }).annotate({ identifier: "PivotOperation" }),
+);
 
 export type PivotOperation = {
   readonly Alias: typeof Schema_String.Type;
@@ -9683,17 +9278,17 @@ export type PivotOperation = {
   readonly PivotConfiguration: PivotConfiguration;
 };
 
-export const NumericFormatConfiguration: Schema_Codec<NumericFormatConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NumericFormatConfiguration> =>
-      Schema_Struct({
-        NumberDisplayFormatConfiguration: Schema_optionalKey(
+export const NumericFormatConfiguration: Codec<NumericFormatConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<NumericFormatConfiguration> =>
+      Struct({
+        NumberDisplayFormatConfiguration: optionalKey(
           optionalRestJsonMember(NumberDisplayFormatConfiguration),
         ),
-        CurrencyDisplayFormatConfiguration: Schema_optionalKey(
+        CurrencyDisplayFormatConfiguration: optionalKey(
           optionalRestJsonMember(CurrencyDisplayFormatConfiguration),
         ),
-        PercentageDisplayFormatConfiguration: Schema_optionalKey(
+        PercentageDisplayFormatConfiguration: optionalKey(
           optionalRestJsonMember(PercentageDisplayFormatConfiguration),
         ),
       }).annotate({ identifier: "NumericFormatConfiguration" }),
@@ -9705,42 +9300,37 @@ export type NumericFormatConfiguration = {
   readonly PercentageDisplayFormatConfiguration?: PercentageDisplayFormatConfiguration;
 };
 
-export const TableCellStyle: Schema_Codec<TableCellStyle> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableCellStyle> =>
-      Schema_Struct({
-        Visibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
-        FontConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(FontConfiguration),
-        ),
-        TextWrap: Schema_optionalKey(optionalRestJsonMember(TextWrap)),
-        HorizontalTextAlignment: Schema_optionalKey(
-          optionalRestJsonMember(HorizontalTextAlignment),
-        ),
-        VerticalTextAlignment: Schema_optionalKey(
-          optionalRestJsonMember(VerticalTextAlignment),
-        ),
-        BackgroundColor: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
-        ),
-        Height: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Number.check(
-              Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(8).annotate({
-                expected: "a value greater than or equal to 8",
-              }),
-              Schema_isLessThanOrEqualTo(500).annotate({
-                expected: "a value less than or equal to 500",
-              }),
-            ),
+export const TableCellStyle: Codec<TableCellStyle> = /* @__PURE__ */ suspend(
+  (): Codec<TableCellStyle> =>
+    Struct({
+      Visibility: optionalKey(optionalRestJsonMember(Visibility)),
+      FontConfiguration: optionalKey(optionalRestJsonMember(FontConfiguration)),
+      TextWrap: optionalKey(optionalRestJsonMember(TextWrap)),
+      HorizontalTextAlignment: optionalKey(
+        optionalRestJsonMember(HorizontalTextAlignment),
+      ),
+      VerticalTextAlignment: optionalKey(
+        optionalRestJsonMember(VerticalTextAlignment),
+      ),
+      BackgroundColor: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
+      ),
+      Height: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(8).annotate({
+              expected: "a value greater than or equal to 8",
+            }),
+            isLessThanOrEqualTo(500).annotate({
+              expected: "a value less than or equal to 500",
+            }),
           ),
         ),
-        Border: Schema_optionalKey(
-          optionalRestJsonMember(GlobalTableBorderOptions),
-        ),
-      }).annotate({ identifier: "TableCellStyle" }),
-  );
+      ),
+      Border: optionalKey(optionalRestJsonMember(GlobalTableBorderOptions)),
+    }).annotate({ identifier: "TableCellStyle" }),
+);
 
 export type TableCellStyle = {
   readonly Visibility?: Visibility;
@@ -9753,35 +9343,31 @@ export type TableCellStyle = {
   readonly Border?: GlobalTableBorderOptions;
 };
 
-export const VisualPalette: Schema_Codec<VisualPalette> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<VisualPalette> =>
-      Schema_Struct({
-        ChartColor: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+export const VisualPalette: Codec<VisualPalette> = /* @__PURE__ */ suspend(
+  (): Codec<VisualPalette> =>
+    Struct({
+      ChartColor: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
+      ),
+      ColorMap: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(DataPathColor).check(isMinLength(0), isMaxLength(5000)),
         ),
-        ColorMap: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(DataPathColor).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(5000),
-            ),
-          ),
-        ),
-      }).annotate({ identifier: "VisualPalette" }),
-  );
+      ),
+    }).annotate({ identifier: "VisualPalette" }),
+);
 
 export type VisualPalette = {
   readonly ChartColor?: typeof Schema_String.Type;
   readonly ColorMap?: ReadonlyArray<DataPathColor>;
 };
 
-export const PivotTableFieldCollapseStateOption: Schema_Codec<PivotTableFieldCollapseStateOption> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotTableFieldCollapseStateOption> =>
-      Schema_Struct({
+export const PivotTableFieldCollapseStateOption: Codec<PivotTableFieldCollapseStateOption> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotTableFieldCollapseStateOption> =>
+      Struct({
         Target: PivotTableFieldCollapseStateTarget,
-        State: Schema_optionalKey(
+        State: optionalKey(
           optionalRestJsonMember(PivotTableFieldCollapseState),
         ),
       }).annotate({ identifier: "PivotTableFieldCollapseStateOption" }),
@@ -9792,13 +9378,13 @@ export type PivotTableFieldCollapseStateOption = {
   readonly State?: PivotTableFieldCollapseState;
 };
 
-export const PivotTableSortBy: Schema_Codec<PivotTableSortBy> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotTableSortBy> =>
-      Schema_Struct({
-        Field: Schema_optionalKey(optionalRestJsonMember(FieldSort)),
-        Column: Schema_optionalKey(optionalRestJsonMember(ColumnSort)),
-        DataPath: Schema_optionalKey(optionalRestJsonMember(DataPathSort)),
+export const PivotTableSortBy: Codec<PivotTableSortBy> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotTableSortBy> =>
+      Struct({
+        Field: optionalKey(optionalRestJsonMember(FieldSort)),
+        Column: optionalKey(optionalRestJsonMember(ColumnSort)),
+        DataPath: optionalKey(optionalRestJsonMember(DataPathSort)),
       }).annotate({ identifier: "PivotTableSortBy" }),
   );
 
@@ -9808,14 +9394,14 @@ export type PivotTableSortBy = {
   readonly DataPath?: DataPathSort;
 };
 
-export const TableRowConditionalFormatting: Schema_Codec<TableRowConditionalFormatting> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableRowConditionalFormatting> =>
-      Schema_Struct({
-        BackgroundColor: Schema_optionalKey(
+export const TableRowConditionalFormatting: Codec<TableRowConditionalFormatting> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableRowConditionalFormatting> =>
+      Struct({
+        BackgroundColor: optionalKey(
           optionalRestJsonMember(ConditionalFormattingColor),
         ),
-        TextColor: Schema_optionalKey(
+        TextColor: optionalKey(
           optionalRestJsonMember(ConditionalFormattingColor),
         ),
       }).annotate({ identifier: "TableRowConditionalFormatting" }),
@@ -9826,10 +9412,10 @@ export type TableRowConditionalFormatting = {
   readonly TextColor?: ConditionalFormattingColor;
 };
 
-export const ShapeConditionalFormat: Schema_Codec<ShapeConditionalFormat> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ShapeConditionalFormat> =>
-      Schema_Struct({
+export const ShapeConditionalFormat: Codec<ShapeConditionalFormat> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ShapeConditionalFormat> =>
+      Struct({
         BackgroundColor: ConditionalFormattingColor,
       }).annotate({ identifier: "ShapeConditionalFormat" }),
   );
@@ -9838,19 +9424,17 @@ export type ShapeConditionalFormat = {
   readonly BackgroundColor: ConditionalFormattingColor;
 };
 
-export const TextConditionalFormat: Schema_Codec<TextConditionalFormat> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TextConditionalFormat> =>
-      Schema_Struct({
-        BackgroundColor: Schema_optionalKey(
+export const TextConditionalFormat: Codec<TextConditionalFormat> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TextConditionalFormat> =>
+      Struct({
+        BackgroundColor: optionalKey(
           optionalRestJsonMember(ConditionalFormattingColor),
         ),
-        TextColor: Schema_optionalKey(
+        TextColor: optionalKey(
           optionalRestJsonMember(ConditionalFormattingColor),
         ),
-        Icon: Schema_optionalKey(
-          optionalRestJsonMember(ConditionalFormattingIcon),
-        ),
+        Icon: optionalKey(optionalRestJsonMember(ConditionalFormattingIcon)),
       }).annotate({ identifier: "TextConditionalFormat" }),
   );
 
@@ -9860,25 +9444,25 @@ export type TextConditionalFormat = {
   readonly Icon?: ConditionalFormattingIcon;
 };
 
-export const TopicIRContributionAnalysis: Schema_Codec<TopicIRContributionAnalysis> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicIRContributionAnalysis> =>
-      Schema_Struct({
-        Factors: Schema_optionalKey(
+export const TopicIRContributionAnalysis: Codec<TopicIRContributionAnalysis> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopicIRContributionAnalysis> =>
+      Struct({
+        Factors: optionalKey(
           optionalRestJsonMember(
             Schema_Array(ContributionAnalysisFactor).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(50),
+              isMinLength(0),
+              isMaxLength(50),
             ),
           ),
         ),
-        TimeRanges: Schema_optionalKey(
+        TimeRanges: optionalKey(
           optionalRestJsonMember(ContributionAnalysisTimeRanges),
         ),
-        Direction: Schema_optionalKey(
+        Direction: optionalKey(
           optionalRestJsonMember(ContributionAnalysisDirection),
         ),
-        SortType: Schema_optionalKey(
+        SortType: optionalKey(
           optionalRestJsonMember(ContributionAnalysisSortType),
         ),
       }).annotate({ identifier: "TopicIRContributionAnalysis" }),
@@ -9891,10 +9475,10 @@ export type TopicIRContributionAnalysis = {
   readonly SortType?: ContributionAnalysisSortType;
 };
 
-export const SectionLayoutConfiguration: Schema_Codec<SectionLayoutConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SectionLayoutConfiguration> =>
-      Schema_Struct({
+export const SectionLayoutConfiguration: Codec<SectionLayoutConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SectionLayoutConfiguration> =>
+      Struct({
         FreeFormLayout: FreeFormSectionLayoutConfiguration,
       }).annotate({ identifier: "SectionLayoutConfiguration" }),
   );
@@ -9903,18 +9487,14 @@ export type SectionLayoutConfiguration = {
   readonly FreeFormLayout: FreeFormSectionLayoutConfiguration;
 };
 
-export const ThemeConfiguration: Schema_Codec<ThemeConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ThemeConfiguration> =>
-      Schema_Struct({
-        DataColorPalette: Schema_optionalKey(
-          optionalRestJsonMember(DataColorPalette),
-        ),
-        UIColorPalette: Schema_optionalKey(
-          optionalRestJsonMember(UIColorPalette),
-        ),
-        Sheet: Schema_optionalKey(optionalRestJsonMember(SheetStyle)),
-        Typography: Schema_optionalKey(optionalRestJsonMember(Typography)),
+export const ThemeConfiguration: Codec<ThemeConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ThemeConfiguration> =>
+      Struct({
+        DataColorPalette: optionalKey(optionalRestJsonMember(DataColorPalette)),
+        UIColorPalette: optionalKey(optionalRestJsonMember(UIColorPalette)),
+        Sheet: optionalKey(optionalRestJsonMember(SheetStyle)),
+        Typography: optionalKey(optionalRestJsonMember(Typography)),
       }).annotate({ identifier: "ThemeConfiguration" }),
   );
 
@@ -9925,32 +9505,32 @@ export type ThemeConfiguration = {
   readonly Typography?: Typography;
 };
 
-export const ParameterDateTimePickerControl: Schema_Codec<ParameterDateTimePickerControl> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ParameterDateTimePickerControl> =>
-      Schema_Struct({
+export const ParameterDateTimePickerControl: Codec<ParameterDateTimePickerControl> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ParameterDateTimePickerControl> =>
+      Struct({
         ParameterControlId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        Title: Schema_optionalKey(
+        Title: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ default: "" }).check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(2048),
+              isMinCodePoints(0),
+              isMaxCodePoints(2048),
             ),
           ),
         ),
         SourceParameterName: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-          schemaPattern_54,
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_61,
         ),
-        DisplayOptions: Schema_optionalKey(
+        DisplayOptions: optionalKey(
           optionalRestJsonMember(DateTimePickerControlDisplayOptions),
         ),
-        ControlTitleFormatText: Schema_optionalKey(
+        ControlTitleFormatText: optionalKey(
           optionalRestJsonMember(ControlTitleFormatText),
         ),
       }).annotate({ identifier: "ParameterDateTimePickerControl" }),
@@ -9964,32 +9544,32 @@ export type ParameterDateTimePickerControl = {
   readonly ControlTitleFormatText?: ControlTitleFormatText;
 };
 
-export const ParameterTextFieldControl: Schema_Codec<ParameterTextFieldControl> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ParameterTextFieldControl> =>
-      Schema_Struct({
+export const ParameterTextFieldControl: Codec<ParameterTextFieldControl> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ParameterTextFieldControl> =>
+      Struct({
         ParameterControlId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        Title: Schema_optionalKey(
+        Title: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ default: "" }).check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(2048),
+              isMinCodePoints(0),
+              isMaxCodePoints(2048),
             ),
           ),
         ),
         SourceParameterName: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-          schemaPattern_54,
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_61,
         ),
-        DisplayOptions: Schema_optionalKey(
+        DisplayOptions: optionalKey(
           optionalRestJsonMember(TextFieldControlDisplayOptions),
         ),
-        ControlTitleFormatText: Schema_optionalKey(
+        ControlTitleFormatText: optionalKey(
           optionalRestJsonMember(ControlTitleFormatText),
         ),
       }).annotate({ identifier: "ParameterTextFieldControl" }),
@@ -10003,40 +9583,37 @@ export type ParameterTextFieldControl = {
   readonly ControlTitleFormatText?: ControlTitleFormatText;
 };
 
-export const ParameterTextAreaControl: Schema_Codec<ParameterTextAreaControl> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ParameterTextAreaControl> =>
-      Schema_Struct({
+export const ParameterTextAreaControl: Codec<ParameterTextAreaControl> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ParameterTextAreaControl> =>
+      Struct({
         ParameterControlId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        Title: Schema_optionalKey(
+        Title: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ default: "" }).check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(2048),
+              isMinCodePoints(0),
+              isMaxCodePoints(2048),
             ),
           ),
         ),
         SourceParameterName: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-          schemaPattern_54,
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_61,
         ),
-        Delimiter: Schema_optionalKey(
+        Delimiter: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(2048),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
           ),
         ),
-        DisplayOptions: Schema_optionalKey(
+        DisplayOptions: optionalKey(
           optionalRestJsonMember(TextAreaControlDisplayOptions),
         ),
-        ControlTitleFormatText: Schema_optionalKey(
+        ControlTitleFormatText: optionalKey(
           optionalRestJsonMember(ControlTitleFormatText),
         ),
       }).annotate({ identifier: "ParameterTextAreaControl" }),
@@ -10051,29 +9628,29 @@ export type ParameterTextAreaControl = {
   readonly ControlTitleFormatText?: ControlTitleFormatText;
 };
 
-export const ParameterSliderControl: Schema_Codec<ParameterSliderControl> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ParameterSliderControl> =>
-      Schema_Struct({
+export const ParameterSliderControl: Codec<ParameterSliderControl> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ParameterSliderControl> =>
+      Struct({
         ParameterControlId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        Title: Schema_optionalKey(
+        Title: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ default: "" }).check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(2048),
+              isMinCodePoints(0),
+              isMaxCodePoints(2048),
             ),
           ),
         ),
         SourceParameterName: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-          schemaPattern_54,
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_61,
         ),
-        DisplayOptions: Schema_optionalKey(
+        DisplayOptions: optionalKey(
           optionalRestJsonMember(SliderControlDisplayOptions),
         ),
         MaximumValue: Schema_Number.annotate({
@@ -10088,7 +9665,7 @@ export const ParameterSliderControl: Schema_Codec<ParameterSliderControl> =
           format: "double",
           default: 0,
         }).check(Schema_isFinite()),
-        ControlTitleFormatText: Schema_optionalKey(
+        ControlTitleFormatText: optionalKey(
           optionalRestJsonMember(ControlTitleFormatText),
         ),
       }).annotate({ identifier: "ParameterSliderControl" }),
@@ -10105,43 +9682,43 @@ export type ParameterSliderControl = {
   readonly ControlTitleFormatText?: ControlTitleFormatText;
 };
 
-export const SmallMultiplesOptions: Schema_Codec<SmallMultiplesOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SmallMultiplesOptions> =>
-      Schema_Struct({
-        MaxVisibleRows: Schema_optionalKey(
+export const SmallMultiplesOptions: Codec<SmallMultiplesOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SmallMultiplesOptions> =>
+      Struct({
+        MaxVisibleRows: optionalKey(
           optionalRestJsonMember(
             Schema_Number.check(
               Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(1).annotate({
+              isGreaterThanOrEqualTo(1).annotate({
                 expected: "a value greater than or equal to 1",
               }),
-              Schema_isLessThanOrEqualTo(10).annotate({
+              isLessThanOrEqualTo(10).annotate({
                 expected: "a value less than or equal to 10",
               }),
             ),
           ),
         ),
-        MaxVisibleColumns: Schema_optionalKey(
+        MaxVisibleColumns: optionalKey(
           optionalRestJsonMember(
             Schema_Number.check(
               Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(1).annotate({
+              isGreaterThanOrEqualTo(1).annotate({
                 expected: "a value greater than or equal to 1",
               }),
-              Schema_isLessThanOrEqualTo(10).annotate({
+              isLessThanOrEqualTo(10).annotate({
                 expected: "a value less than or equal to 10",
               }),
             ),
           ),
         ),
-        PanelConfiguration: Schema_optionalKey(
+        PanelConfiguration: optionalKey(
           optionalRestJsonMember(PanelConfiguration),
         ),
-        XAxis: Schema_optionalKey(
+        XAxis: optionalKey(
           optionalRestJsonMember(SmallMultiplesAxisProperties),
         ),
-        YAxis: Schema_optionalKey(
+        YAxis: optionalKey(
           optionalRestJsonMember(SmallMultiplesAxisProperties),
         ),
       }).annotate({ identifier: "SmallMultiplesOptions" }),
@@ -10155,10 +9732,10 @@ export type SmallMultiplesOptions = {
   readonly YAxis?: SmallMultiplesAxisProperties;
 };
 
-export const TableFieldLinkConfiguration: Schema_Codec<TableFieldLinkConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableFieldLinkConfiguration> =>
-      Schema_Struct({
+export const TableFieldLinkConfiguration: Codec<TableFieldLinkConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableFieldLinkConfiguration> =>
+      Struct({
         Target: URLTargetConfiguration,
         Content: TableFieldLinkContentConfiguration,
       }).annotate({ identifier: "TableFieldLinkConfiguration" }),
@@ -10169,14 +9746,14 @@ export type TableFieldLinkConfiguration = {
   readonly Content: TableFieldLinkContentConfiguration;
 };
 
-export const SnapshotJobResult: Schema_Codec<SnapshotJobResult> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SnapshotJobResult> =>
-      Schema_Struct({
-        AnonymousUsers: Schema_optionalKey(
+export const SnapshotJobResult: Codec<SnapshotJobResult> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SnapshotJobResult> =>
+      Struct({
+        AnonymousUsers: optionalKey(
           optionalRestJsonMember(Schema_Array(AnonymousUserSnapshotJobResult)),
         ),
-        RegisteredUsers: Schema_optionalKey(
+        RegisteredUsers: optionalKey(
           optionalRestJsonMember(Schema_Array(RegisteredUserSnapshotJobResult)),
         ),
       }).annotate({ identifier: "SnapshotJobResult" }),
@@ -10187,27 +9764,23 @@ export type SnapshotJobResult = {
   readonly RegisteredUsers?: ReadonlyArray<RegisteredUserSnapshotJobResult>;
 };
 
-export const SemanticTable: Schema_Codec<SemanticTable> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SemanticTable> =>
-      Schema_Struct({
-        Alias: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
-        ),
-        DestinationTableId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(64),
-          schemaPattern_41,
-        ),
-        RowLevelPermissionConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(RowLevelPermissionConfiguration),
-        ),
-        SemanticMetadata: Schema_optionalKey(
-          optionalRestJsonMember(TableSemanticMetadata),
-        ),
-      }).annotate({ identifier: "SemanticTable" }),
-  );
+export const SemanticTable: Codec<SemanticTable> = /* @__PURE__ */ suspend(
+  (): Codec<SemanticTable> =>
+    Struct({
+      Alias: Schema_String.check(isMinLength(1), isMaxCodePoints(64)),
+      DestinationTableId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_46,
+      ),
+      RowLevelPermissionConfiguration: optionalKey(
+        optionalRestJsonMember(RowLevelPermissionConfiguration),
+      ),
+      SemanticMetadata: optionalKey(
+        optionalRestJsonMember(TableSemanticMetadata),
+      ),
+    }).annotate({ identifier: "SemanticTable" }),
+);
 
 export type SemanticTable = {
   readonly Alias: typeof Schema_String.Type;
@@ -10216,37 +9789,28 @@ export type SemanticTable = {
   readonly SemanticMetadata?: TableSemanticMetadata;
 };
 
-export const TopicDetails: Schema_Codec<TopicDetails> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicDetails> =>
-      Schema_Struct({
-        Name: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(128),
-            ),
-          ),
+export const TopicDetails: Codec<TopicDetails> = /* @__PURE__ */ suspend(
+  (): Codec<TopicDetails> =>
+    Struct({
+      Name: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
         ),
-        Description: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
-          ),
+      ),
+      Description: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
-        UserExperienceVersion: Schema_optionalKey(
-          optionalRestJsonMember(TopicUserExperienceVersion),
-        ),
-        DataSets: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Array(DatasetMetadata)),
-        ),
-        ConfigOptions: Schema_optionalKey(
-          optionalRestJsonMember(TopicConfigOptions),
-        ),
-      }).annotate({ identifier: "TopicDetails" }),
-  );
+      ),
+      UserExperienceVersion: optionalKey(
+        optionalRestJsonMember(TopicUserExperienceVersion),
+      ),
+      DataSets: optionalKey(
+        optionalRestJsonMember(Schema_Array(DatasetMetadata)),
+      ),
+      ConfigOptions: optionalKey(optionalRestJsonMember(TopicConfigOptions)),
+    }).annotate({ identifier: "TopicDetails" }),
+);
 
 export type TopicDetails = {
   readonly Name?: typeof Schema_String.Type;
@@ -10256,47 +9820,47 @@ export type TopicDetails = {
   readonly ConfigOptions?: TopicConfigOptions;
 };
 
-export const ParameterListControl: Schema_Codec<ParameterListControl> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ParameterListControl> =>
-      Schema_Struct({
+export const ParameterListControl: Codec<ParameterListControl> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ParameterListControl> =>
+      Struct({
         ParameterControlId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        Title: Schema_optionalKey(
+        Title: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ default: "" }).check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(2048),
+              isMinCodePoints(0),
+              isMaxCodePoints(2048),
             ),
           ),
         ),
         SourceParameterName: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-          schemaPattern_54,
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_61,
         ),
-        DisplayOptions: Schema_optionalKey(
+        DisplayOptions: optionalKey(
           optionalRestJsonMember(ListControlDisplayOptions),
         ),
-        Type: Schema_optionalKey(optionalRestJsonMember(SheetControlListType)),
-        SelectableValues: Schema_optionalKey(
+        Type: optionalKey(optionalRestJsonMember(SheetControlListType)),
+        SelectableValues: optionalKey(
           optionalRestJsonMember(ParameterSelectableValues),
         ),
-        CascadingControlConfiguration: Schema_optionalKey(
+        CascadingControlConfiguration: optionalKey(
           optionalRestJsonMember(CascadingControlConfiguration),
         ),
-        ControlSortConfigurations: Schema_optionalKey(
+        ControlSortConfigurations: optionalKey(
           optionalRestJsonMember(
             Schema_Array(ControlSortConfiguration).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(1),
+              isMinLength(0),
+              isMaxLength(1),
             ),
           ),
         ),
-        ControlTitleFormatText: Schema_optionalKey(
+        ControlTitleFormatText: optionalKey(
           optionalRestJsonMember(ControlTitleFormatText),
         ),
       }).annotate({ identifier: "ParameterListControl" }),
@@ -10314,48 +9878,48 @@ export type ParameterListControl = {
   readonly ControlTitleFormatText?: ControlTitleFormatText;
 };
 
-export const ParameterDropDownControl: Schema_Codec<ParameterDropDownControl> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ParameterDropDownControl> =>
-      Schema_Struct({
+export const ParameterDropDownControl: Codec<ParameterDropDownControl> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ParameterDropDownControl> =>
+      Struct({
         ParameterControlId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        Title: Schema_optionalKey(
+        Title: optionalKey(
           optionalRestJsonMember(
             Schema_String.annotate({ default: "" }).check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(2048),
+              isMinCodePoints(0),
+              isMaxCodePoints(2048),
             ),
           ),
         ),
         SourceParameterName: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(2048),
-          schemaPattern_54,
+          isMinLength(1),
+          isMaxCodePoints(2048),
+          schemaPattern_61,
         ),
-        DisplayOptions: Schema_optionalKey(
+        DisplayOptions: optionalKey(
           optionalRestJsonMember(DropDownControlDisplayOptions),
         ),
-        Type: Schema_optionalKey(optionalRestJsonMember(SheetControlListType)),
-        SelectableValues: Schema_optionalKey(
+        Type: optionalKey(optionalRestJsonMember(SheetControlListType)),
+        SelectableValues: optionalKey(
           optionalRestJsonMember(ParameterSelectableValues),
         ),
-        CascadingControlConfiguration: Schema_optionalKey(
+        CascadingControlConfiguration: optionalKey(
           optionalRestJsonMember(CascadingControlConfiguration),
         ),
-        CommitMode: Schema_optionalKey(optionalRestJsonMember(CommitMode)),
-        ControlSortConfigurations: Schema_optionalKey(
+        CommitMode: optionalKey(optionalRestJsonMember(CommitMode)),
+        ControlSortConfigurations: optionalKey(
           optionalRestJsonMember(
             Schema_Array(ControlSortConfiguration).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(1),
+              isMinLength(0),
+              isMaxLength(1),
             ),
           ),
         ),
-        ControlTitleFormatText: Schema_optionalKey(
+        ControlTitleFormatText: optionalKey(
           optionalRestJsonMember(ControlTitleFormatText),
         ),
       }).annotate({ identifier: "ParameterDropDownControl" }),
@@ -10374,19 +9938,19 @@ export type ParameterDropDownControl = {
   readonly ControlTitleFormatText?: ControlTitleFormatText;
 };
 
-export const TableSortConfiguration: Schema_Codec<TableSortConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableSortConfiguration> =>
-      Schema_Struct({
-        RowSort: Schema_optionalKey(
+export const TableSortConfiguration: Codec<TableSortConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableSortConfiguration> =>
+      Struct({
+        RowSort: optionalKey(
           optionalRestJsonMember(
             Schema_Array(FieldSortOptions).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(100),
+              isMinLength(0),
+              isMaxLength(100),
             ),
           ),
         ),
-        PaginationConfiguration: Schema_optionalKey(
+        PaginationConfiguration: optionalKey(
           optionalRestJsonMember(PaginationConfiguration),
         ),
       }).annotate({ identifier: "TableSortConfiguration" }),
@@ -10397,30 +9961,30 @@ export type TableSortConfiguration = {
   readonly PaginationConfiguration?: PaginationConfiguration;
 };
 
-export const PieChartSortConfiguration: Schema_Codec<PieChartSortConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PieChartSortConfiguration> =>
-      Schema_Struct({
-        CategorySort: Schema_optionalKey(
+export const PieChartSortConfiguration: Codec<PieChartSortConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PieChartSortConfiguration> =>
+      Struct({
+        CategorySort: optionalKey(
           optionalRestJsonMember(
             Schema_Array(FieldSortOptions).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(100),
+              isMinLength(0),
+              isMaxLength(100),
             ),
           ),
         ),
-        CategoryItemsLimit: Schema_optionalKey(
+        CategoryItemsLimit: optionalKey(
           optionalRestJsonMember(ItemsLimitConfiguration),
         ),
-        SmallMultiplesSort: Schema_optionalKey(
+        SmallMultiplesSort: optionalKey(
           optionalRestJsonMember(
             Schema_Array(FieldSortOptions).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(100),
+              isMinLength(0),
+              isMaxLength(100),
             ),
           ),
         ),
-        SmallMultiplesLimitConfiguration: Schema_optionalKey(
+        SmallMultiplesLimitConfiguration: optionalKey(
           optionalRestJsonMember(ItemsLimitConfiguration),
         ),
       }).annotate({ identifier: "PieChartSortConfiguration" }),
@@ -10433,19 +9997,19 @@ export type PieChartSortConfiguration = {
   readonly SmallMultiplesLimitConfiguration?: ItemsLimitConfiguration;
 };
 
-export const TreeMapSortConfiguration: Schema_Codec<TreeMapSortConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TreeMapSortConfiguration> =>
-      Schema_Struct({
-        TreeMapSort: Schema_optionalKey(
+export const TreeMapSortConfiguration: Codec<TreeMapSortConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TreeMapSortConfiguration> =>
+      Struct({
+        TreeMapSort: optionalKey(
           optionalRestJsonMember(
             Schema_Array(FieldSortOptions).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(100),
+              isMinLength(0),
+              isMaxLength(100),
             ),
           ),
         ),
-        TreeMapGroupItemsLimitConfiguration: Schema_optionalKey(
+        TreeMapGroupItemsLimitConfiguration: optionalKey(
           optionalRestJsonMember(ItemsLimitConfiguration),
         ),
       }).annotate({ identifier: "TreeMapSortConfiguration" }),
@@ -10456,19 +10020,19 @@ export type TreeMapSortConfiguration = {
   readonly TreeMapGroupItemsLimitConfiguration?: ItemsLimitConfiguration;
 };
 
-export const WaterfallChartSortConfiguration: Schema_Codec<WaterfallChartSortConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<WaterfallChartSortConfiguration> =>
-      Schema_Struct({
-        CategorySort: Schema_optionalKey(
+export const WaterfallChartSortConfiguration: Codec<WaterfallChartSortConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<WaterfallChartSortConfiguration> =>
+      Struct({
+        CategorySort: optionalKey(
           optionalRestJsonMember(
             Schema_Array(FieldSortOptions).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(100),
+              isMinLength(0),
+              isMaxLength(100),
             ),
           ),
         ),
-        BreakdownItemsLimit: Schema_optionalKey(
+        BreakdownItemsLimit: optionalKey(
           optionalRestJsonMember(ItemsLimitConfiguration),
         ),
       }).annotate({ identifier: "WaterfallChartSortConfiguration" }),
@@ -10479,18 +10043,18 @@ export type WaterfallChartSortConfiguration = {
   readonly BreakdownItemsLimit?: ItemsLimitConfiguration;
 };
 
-export const WordCloudSortConfiguration: Schema_Codec<WordCloudSortConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<WordCloudSortConfiguration> =>
-      Schema_Struct({
-        CategoryItemsLimit: Schema_optionalKey(
+export const WordCloudSortConfiguration: Codec<WordCloudSortConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<WordCloudSortConfiguration> =>
+      Struct({
+        CategoryItemsLimit: optionalKey(
           optionalRestJsonMember(ItemsLimitConfiguration),
         ),
-        CategorySort: Schema_optionalKey(
+        CategorySort: optionalKey(
           optionalRestJsonMember(
             Schema_Array(FieldSortOptions).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(100),
+              isMinLength(0),
+              isMaxLength(100),
             ),
           ),
         ),
@@ -10502,22 +10066,22 @@ export type WordCloudSortConfiguration = {
   readonly CategorySort?: ReadonlyArray<FieldSortOptions>;
 };
 
-export const SankeyDiagramSortConfiguration: Schema_Codec<SankeyDiagramSortConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SankeyDiagramSortConfiguration> =>
-      Schema_Struct({
-        WeightSort: Schema_optionalKey(
+export const SankeyDiagramSortConfiguration: Codec<SankeyDiagramSortConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SankeyDiagramSortConfiguration> =>
+      Struct({
+        WeightSort: optionalKey(
           optionalRestJsonMember(
             Schema_Array(FieldSortOptions).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(100),
+              isMinLength(0),
+              isMaxLength(100),
             ),
           ),
         ),
-        SourceItemsLimit: Schema_optionalKey(
+        SourceItemsLimit: optionalKey(
           optionalRestJsonMember(ItemsLimitConfiguration),
         ),
-        DestinationItemsLimit: Schema_optionalKey(
+        DestinationItemsLimit: optionalKey(
           optionalRestJsonMember(ItemsLimitConfiguration),
         ),
       }).annotate({ identifier: "SankeyDiagramSortConfiguration" }),
@@ -10529,30 +10093,30 @@ export type SankeyDiagramSortConfiguration = {
   readonly DestinationItemsLimit?: ItemsLimitConfiguration;
 };
 
-export const RadarChartSortConfiguration: Schema_Codec<RadarChartSortConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RadarChartSortConfiguration> =>
-      Schema_Struct({
-        CategorySort: Schema_optionalKey(
+export const RadarChartSortConfiguration: Codec<RadarChartSortConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RadarChartSortConfiguration> =>
+      Struct({
+        CategorySort: optionalKey(
           optionalRestJsonMember(
             Schema_Array(FieldSortOptions).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(100),
+              isMinLength(0),
+              isMaxLength(100),
             ),
           ),
         ),
-        CategoryItemsLimit: Schema_optionalKey(
+        CategoryItemsLimit: optionalKey(
           optionalRestJsonMember(ItemsLimitConfiguration),
         ),
-        ColorSort: Schema_optionalKey(
+        ColorSort: optionalKey(
           optionalRestJsonMember(
             Schema_Array(FieldSortOptions).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(100),
+              isMinLength(0),
+              isMaxLength(100),
             ),
           ),
         ),
-        ColorItemsLimit: Schema_optionalKey(
+        ColorItemsLimit: optionalKey(
           optionalRestJsonMember(ItemsLimitConfiguration),
         ),
       }).annotate({ identifier: "RadarChartSortConfiguration" }),
@@ -10565,19 +10129,19 @@ export type RadarChartSortConfiguration = {
   readonly ColorItemsLimit?: ItemsLimitConfiguration;
 };
 
-export const PluginVisualTableQuerySort: Schema_Codec<PluginVisualTableQuerySort> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PluginVisualTableQuerySort> =>
-      Schema_Struct({
-        RowSort: Schema_optionalKey(
+export const PluginVisualTableQuerySort: Codec<PluginVisualTableQuerySort> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PluginVisualTableQuerySort> =>
+      Struct({
+        RowSort: optionalKey(
           optionalRestJsonMember(
             Schema_Array(FieldSortOptions).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(100),
+              isMinLength(0),
+              isMaxLength(100),
             ),
           ),
         ),
-        ItemsLimitConfiguration: Schema_optionalKey(
+        ItemsLimitConfiguration: optionalKey(
           optionalRestJsonMember(PluginVisualItemsLimitConfiguration),
         ),
       }).annotate({ identifier: "PluginVisualTableQuerySort" }),
@@ -10588,10 +10152,10 @@ export type PluginVisualTableQuerySort = {
   readonly ItemsLimitConfiguration?: PluginVisualItemsLimitConfiguration;
 };
 
-export const SheetControlLayout: Schema_Codec<SheetControlLayout> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SheetControlLayout> =>
-      Schema_Struct({
+export const SheetControlLayout: Codec<SheetControlLayout> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SheetControlLayout> =>
+      Struct({
         Configuration: SheetControlLayoutConfiguration,
       }).annotate({ identifier: "SheetControlLayout" }),
   );
@@ -10600,39 +10164,30 @@ export type SheetControlLayout = {
   readonly Configuration: SheetControlLayoutConfiguration;
 };
 
-export const TransformStep: Schema_Codec<TransformStep> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TransformStep> =>
-      Schema_Struct({
-        ImportTableStep: Schema_optionalKey(
-          optionalRestJsonMember(ImportTableOperation),
-        ),
-        ProjectStep: Schema_optionalKey(
-          optionalRestJsonMember(ProjectOperation),
-        ),
-        FiltersStep: Schema_optionalKey(
-          optionalRestJsonMember(FiltersOperation),
-        ),
-        CreateColumnsStep: Schema_optionalKey(
-          optionalRestJsonMember(CreateColumnsOperation),
-        ),
-        RenameColumnsStep: Schema_optionalKey(
-          optionalRestJsonMember(RenameColumnsOperation),
-        ),
-        CastColumnTypesStep: Schema_optionalKey(
-          optionalRestJsonMember(CastColumnTypesOperation),
-        ),
-        JoinStep: Schema_optionalKey(optionalRestJsonMember(JoinOperation)),
-        AggregateStep: Schema_optionalKey(
-          optionalRestJsonMember(AggregateOperation),
-        ),
-        PivotStep: Schema_optionalKey(optionalRestJsonMember(PivotOperation)),
-        UnpivotStep: Schema_optionalKey(
-          optionalRestJsonMember(UnpivotOperation),
-        ),
-        AppendStep: Schema_optionalKey(optionalRestJsonMember(AppendOperation)),
-      }).annotate({ identifier: "TransformStep" }),
-  );
+export const TransformStep: Codec<TransformStep> = /* @__PURE__ */ suspend(
+  (): Codec<TransformStep> =>
+    Struct({
+      ImportTableStep: optionalKey(
+        optionalRestJsonMember(ImportTableOperation),
+      ),
+      ProjectStep: optionalKey(optionalRestJsonMember(ProjectOperation)),
+      FiltersStep: optionalKey(optionalRestJsonMember(FiltersOperation)),
+      CreateColumnsStep: optionalKey(
+        optionalRestJsonMember(CreateColumnsOperation),
+      ),
+      RenameColumnsStep: optionalKey(
+        optionalRestJsonMember(RenameColumnsOperation),
+      ),
+      CastColumnTypesStep: optionalKey(
+        optionalRestJsonMember(CastColumnTypesOperation),
+      ),
+      JoinStep: optionalKey(optionalRestJsonMember(JoinOperation)),
+      AggregateStep: optionalKey(optionalRestJsonMember(AggregateOperation)),
+      PivotStep: optionalKey(optionalRestJsonMember(PivotOperation)),
+      UnpivotStep: optionalKey(optionalRestJsonMember(UnpivotOperation)),
+      AppendStep: optionalKey(optionalRestJsonMember(AppendOperation)),
+    }).annotate({ identifier: "TransformStep" }),
+);
 
 export type TransformStep = {
   readonly ImportTableStep?: ImportTableOperation;
@@ -10648,14 +10203,14 @@ export type TransformStep = {
   readonly AppendStep?: AppendOperation;
 };
 
-export const StringFormatConfiguration: Schema_Codec<StringFormatConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<StringFormatConfiguration> =>
-      Schema_Struct({
-        NullValueFormatConfiguration: Schema_optionalKey(
+export const StringFormatConfiguration: Codec<StringFormatConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<StringFormatConfiguration> =>
+      Struct({
+        NullValueFormatConfiguration: optionalKey(
           optionalRestJsonMember(NullValueFormatConfiguration),
         ),
-        NumericFormatConfiguration: Schema_optionalKey(
+        NumericFormatConfiguration: optionalKey(
           optionalRestJsonMember(NumericFormatConfiguration),
         ),
       }).annotate({ identifier: "StringFormatConfiguration" }),
@@ -10666,11 +10221,11 @@ export type StringFormatConfiguration = {
   readonly NumericFormatConfiguration?: NumericFormatConfiguration;
 };
 
-export const NumberFormatConfiguration: Schema_Codec<NumberFormatConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NumberFormatConfiguration> =>
-      Schema_Struct({
-        FormatConfiguration: Schema_optionalKey(
+export const NumberFormatConfiguration: Codec<NumberFormatConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<NumberFormatConfiguration> =>
+      Struct({
+        FormatConfiguration: optionalKey(
           optionalRestJsonMember(NumericFormatConfiguration),
         ),
       }).annotate({ identifier: "NumberFormatConfiguration" }),
@@ -10680,14 +10235,14 @@ export type NumberFormatConfiguration = {
   readonly FormatConfiguration?: NumericFormatConfiguration;
 };
 
-export const ReferenceLineValueLabelConfiguration: Schema_Codec<ReferenceLineValueLabelConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ReferenceLineValueLabelConfiguration> =>
-      Schema_Struct({
-        RelativePosition: Schema_optionalKey(
+export const ReferenceLineValueLabelConfiguration: Codec<ReferenceLineValueLabelConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ReferenceLineValueLabelConfiguration> =>
+      Struct({
+        RelativePosition: optionalKey(
           optionalRestJsonMember(ReferenceLineValueLabelRelativePosition),
         ),
-        FormatConfiguration: Schema_optionalKey(
+        FormatConfiguration: optionalKey(
           optionalRestJsonMember(NumericFormatConfiguration),
         ),
       }).annotate({ identifier: "ReferenceLineValueLabelConfiguration" }),
@@ -10698,20 +10253,17 @@ export type ReferenceLineValueLabelConfiguration = {
   readonly FormatConfiguration?: NumericFormatConfiguration;
 };
 
-export const TableOptions: Schema_Codec<TableOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableOptions> =>
-      Schema_Struct({
-        Orientation: Schema_optionalKey(
-          optionalRestJsonMember(TableOrientation),
-        ),
-        HeaderStyle: Schema_optionalKey(optionalRestJsonMember(TableCellStyle)),
-        CellStyle: Schema_optionalKey(optionalRestJsonMember(TableCellStyle)),
-        RowAlternateColorOptions: Schema_optionalKey(
-          optionalRestJsonMember(RowAlternateColorOptions),
-        ),
-      }).annotate({ identifier: "TableOptions" }),
-  );
+export const TableOptions: Codec<TableOptions> = /* @__PURE__ */ suspend(
+  (): Codec<TableOptions> =>
+    Struct({
+      Orientation: optionalKey(optionalRestJsonMember(TableOrientation)),
+      HeaderStyle: optionalKey(optionalRestJsonMember(TableCellStyle)),
+      CellStyle: optionalKey(optionalRestJsonMember(TableCellStyle)),
+      RowAlternateColorOptions: optionalKey(
+        optionalRestJsonMember(RowAlternateColorOptions),
+      ),
+    }).annotate({ identifier: "TableOptions" }),
+);
 
 export type TableOptions = {
   readonly Orientation?: TableOrientation;
@@ -10720,33 +10272,26 @@ export type TableOptions = {
   readonly RowAlternateColorOptions?: RowAlternateColorOptions;
 };
 
-export const TotalOptions: Schema_Codec<TotalOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TotalOptions> =>
-      Schema_Struct({
-        TotalsVisibility: Schema_optionalKey(
-          optionalRestJsonMember(Visibility),
-        ),
-        Placement: Schema_optionalKey(
-          optionalRestJsonMember(TableTotalsPlacement),
-        ),
-        ScrollStatus: Schema_optionalKey(
-          optionalRestJsonMember(TableTotalsScrollStatus),
-        ),
-        CustomLabel: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        TotalCellStyle: Schema_optionalKey(
-          optionalRestJsonMember(TableCellStyle),
-        ),
-        TotalAggregationOptions: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(TotalAggregationOption).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
-            ),
+export const TotalOptions: Codec<TotalOptions> = /* @__PURE__ */ suspend(
+  (): Codec<TotalOptions> =>
+    Struct({
+      TotalsVisibility: optionalKey(optionalRestJsonMember(Visibility)),
+      Placement: optionalKey(optionalRestJsonMember(TableTotalsPlacement)),
+      ScrollStatus: optionalKey(
+        optionalRestJsonMember(TableTotalsScrollStatus),
+      ),
+      CustomLabel: optionalKey(optionalRestJsonMember(Schema_String)),
+      TotalCellStyle: optionalKey(optionalRestJsonMember(TableCellStyle)),
+      TotalAggregationOptions: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(TotalAggregationOption).check(
+            isMinLength(0),
+            isMaxLength(200),
           ),
         ),
-      }).annotate({ identifier: "TotalOptions" }),
-  );
+      ),
+    }).annotate({ identifier: "TotalOptions" }),
+);
 
 export type TotalOptions = {
   readonly TotalsVisibility?: Visibility;
@@ -10757,47 +10302,33 @@ export type TotalOptions = {
   readonly TotalAggregationOptions?: ReadonlyArray<TotalAggregationOption>;
 };
 
-export const PivotTableOptions: Schema_Codec<PivotTableOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotTableOptions> =>
-      Schema_Struct({
-        MetricPlacement: Schema_optionalKey(
+export const PivotTableOptions: Codec<PivotTableOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotTableOptions> =>
+      Struct({
+        MetricPlacement: optionalKey(
           optionalRestJsonMember(PivotTableMetricPlacement),
         ),
-        SingleMetricVisibility: Schema_optionalKey(
+        SingleMetricVisibility: optionalKey(optionalRestJsonMember(Visibility)),
+        ColumnNamesVisibility: optionalKey(optionalRestJsonMember(Visibility)),
+        ToggleButtonsVisibility: optionalKey(
           optionalRestJsonMember(Visibility),
         ),
-        ColumnNamesVisibility: Schema_optionalKey(
-          optionalRestJsonMember(Visibility),
-        ),
-        ToggleButtonsVisibility: Schema_optionalKey(
-          optionalRestJsonMember(Visibility),
-        ),
-        ColumnHeaderStyle: Schema_optionalKey(
-          optionalRestJsonMember(TableCellStyle),
-        ),
-        RowHeaderStyle: Schema_optionalKey(
-          optionalRestJsonMember(TableCellStyle),
-        ),
-        CellStyle: Schema_optionalKey(optionalRestJsonMember(TableCellStyle)),
-        RowFieldNamesStyle: Schema_optionalKey(
-          optionalRestJsonMember(TableCellStyle),
-        ),
-        RowAlternateColorOptions: Schema_optionalKey(
+        ColumnHeaderStyle: optionalKey(optionalRestJsonMember(TableCellStyle)),
+        RowHeaderStyle: optionalKey(optionalRestJsonMember(TableCellStyle)),
+        CellStyle: optionalKey(optionalRestJsonMember(TableCellStyle)),
+        RowFieldNamesStyle: optionalKey(optionalRestJsonMember(TableCellStyle)),
+        RowAlternateColorOptions: optionalKey(
           optionalRestJsonMember(RowAlternateColorOptions),
         ),
-        CollapsedRowDimensionsVisibility: Schema_optionalKey(
+        CollapsedRowDimensionsVisibility: optionalKey(
           optionalRestJsonMember(Visibility),
         ),
-        RowsLayout: Schema_optionalKey(
-          optionalRestJsonMember(PivotTableRowsLayout),
-        ),
-        RowsLabelOptions: Schema_optionalKey(
+        RowsLayout: optionalKey(optionalRestJsonMember(PivotTableRowsLayout)),
+        RowsLabelOptions: optionalKey(
           optionalRestJsonMember(PivotTableRowsLabelOptions),
         ),
-        DefaultCellWidth: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String),
-        ),
+        DefaultCellWidth: optionalKey(optionalRestJsonMember(Schema_String)),
       }).annotate({ identifier: "PivotTableOptions" }),
   );
 
@@ -10817,44 +10348,32 @@ export type PivotTableOptions = {
   readonly DefaultCellWidth?: typeof Schema_String.Type;
 };
 
-export const SubtotalOptions: Schema_Codec<SubtotalOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SubtotalOptions> =>
-      Schema_Struct({
-        TotalsVisibility: Schema_optionalKey(
-          optionalRestJsonMember(Visibility),
-        ),
-        CustomLabel: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        FieldLevel: Schema_optionalKey(
-          optionalRestJsonMember(PivotTableSubtotalLevel),
-        ),
-        FieldLevelOptions: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(PivotTableFieldSubtotalOptions).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(100),
-            ),
+export const SubtotalOptions: Codec<SubtotalOptions> = /* @__PURE__ */ suspend(
+  (): Codec<SubtotalOptions> =>
+    Struct({
+      TotalsVisibility: optionalKey(optionalRestJsonMember(Visibility)),
+      CustomLabel: optionalKey(optionalRestJsonMember(Schema_String)),
+      FieldLevel: optionalKey(optionalRestJsonMember(PivotTableSubtotalLevel)),
+      FieldLevelOptions: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(PivotTableFieldSubtotalOptions).check(
+            isMinLength(0),
+            isMaxLength(100),
           ),
         ),
-        TotalCellStyle: Schema_optionalKey(
-          optionalRestJsonMember(TableCellStyle),
+      ),
+      TotalCellStyle: optionalKey(optionalRestJsonMember(TableCellStyle)),
+      ValueCellStyle: optionalKey(optionalRestJsonMember(TableCellStyle)),
+      MetricHeaderCellStyle: optionalKey(
+        optionalRestJsonMember(TableCellStyle),
+      ),
+      StyleTargets: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(TableStyleTarget).check(isMinLength(0), isMaxLength(3)),
         ),
-        ValueCellStyle: Schema_optionalKey(
-          optionalRestJsonMember(TableCellStyle),
-        ),
-        MetricHeaderCellStyle: Schema_optionalKey(
-          optionalRestJsonMember(TableCellStyle),
-        ),
-        StyleTargets: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(TableStyleTarget).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(3),
-            ),
-          ),
-        ),
-      }).annotate({ identifier: "SubtotalOptions" }),
-  );
+      ),
+    }).annotate({ identifier: "SubtotalOptions" }),
+);
 
 export type SubtotalOptions = {
   readonly TotalsVisibility?: Visibility;
@@ -10867,34 +10386,26 @@ export type SubtotalOptions = {
   readonly StyleTargets?: ReadonlyArray<TableStyleTarget>;
 };
 
-export const PivotTotalOptions: Schema_Codec<PivotTotalOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotTotalOptions> =>
-      Schema_Struct({
-        TotalsVisibility: Schema_optionalKey(
-          optionalRestJsonMember(Visibility),
-        ),
-        Placement: Schema_optionalKey(
-          optionalRestJsonMember(TableTotalsPlacement),
-        ),
-        ScrollStatus: Schema_optionalKey(
+export const PivotTotalOptions: Codec<PivotTotalOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotTotalOptions> =>
+      Struct({
+        TotalsVisibility: optionalKey(optionalRestJsonMember(Visibility)),
+        Placement: optionalKey(optionalRestJsonMember(TableTotalsPlacement)),
+        ScrollStatus: optionalKey(
           optionalRestJsonMember(TableTotalsScrollStatus),
         ),
-        CustomLabel: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        TotalCellStyle: Schema_optionalKey(
+        CustomLabel: optionalKey(optionalRestJsonMember(Schema_String)),
+        TotalCellStyle: optionalKey(optionalRestJsonMember(TableCellStyle)),
+        ValueCellStyle: optionalKey(optionalRestJsonMember(TableCellStyle)),
+        MetricHeaderCellStyle: optionalKey(
           optionalRestJsonMember(TableCellStyle),
         ),
-        ValueCellStyle: Schema_optionalKey(
-          optionalRestJsonMember(TableCellStyle),
-        ),
-        MetricHeaderCellStyle: Schema_optionalKey(
-          optionalRestJsonMember(TableCellStyle),
-        ),
-        TotalAggregationOptions: Schema_optionalKey(
+        TotalAggregationOptions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(TotalAggregationOption).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
+              isMinLength(0),
+              isMaxLength(200),
             ),
           ),
         ),
@@ -10912,27 +10423,27 @@ export type PivotTotalOptions = {
   readonly TotalAggregationOptions?: ReadonlyArray<TotalAggregationOption>;
 };
 
-export const PivotTableFieldOptions: Schema_Codec<PivotTableFieldOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotTableFieldOptions> =>
-      Schema_Struct({
-        SelectedFieldOptions: Schema_optionalKey(
+export const PivotTableFieldOptions: Codec<PivotTableFieldOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotTableFieldOptions> =>
+      Struct({
+        SelectedFieldOptions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(PivotTableFieldOption).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(100),
+              isMinLength(0),
+              isMaxLength(100),
             ),
           ),
         ),
-        DataPathOptions: Schema_optionalKey(
+        DataPathOptions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(PivotTableDataPathOption).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(100),
+              isMinLength(0),
+              isMaxLength(100),
             ),
           ),
         ),
-        CollapseStateOptions: Schema_optionalKey(
+        CollapseStateOptions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(PivotTableFieldCollapseStateOption),
           ),
@@ -10946,14 +10457,11 @@ export type PivotTableFieldOptions = {
   readonly CollapseStateOptions?: ReadonlyArray<PivotTableFieldCollapseStateOption>;
 };
 
-export const PivotFieldSortOptions: Schema_Codec<PivotFieldSortOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotFieldSortOptions> =>
-      Schema_Struct({
-        FieldId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-        ),
+export const PivotFieldSortOptions: Codec<PivotFieldSortOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotFieldSortOptions> =>
+      Struct({
+        FieldId: Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
         SortBy: PivotTableSortBy,
       }).annotate({ identifier: "PivotFieldSortOptions" }),
   );
@@ -10963,20 +10471,20 @@ export type PivotFieldSortOptions = {
   readonly SortBy: PivotTableSortBy;
 };
 
-export const VisualCustomActionOperation: Schema_Codec<VisualCustomActionOperation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<VisualCustomActionOperation> =>
-      Schema_Struct({
-        FilterOperation: Schema_optionalKey(
+export const VisualCustomActionOperation: Codec<VisualCustomActionOperation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<VisualCustomActionOperation> =>
+      Struct({
+        FilterOperation: optionalKey(
           optionalRestJsonMember(CustomActionFilterOperation),
         ),
-        NavigationOperation: Schema_optionalKey(
+        NavigationOperation: optionalKey(
           optionalRestJsonMember(CustomActionNavigationOperation),
         ),
-        URLOperation: Schema_optionalKey(
+        URLOperation: optionalKey(
           optionalRestJsonMember(CustomActionURLOperation),
         ),
-        SetParametersOperation: Schema_optionalKey(
+        SetParametersOperation: optionalKey(
           optionalRestJsonMember(CustomActionSetParametersOperation),
         ),
       }).annotate({ identifier: "VisualCustomActionOperation" }),
@@ -10989,17 +10497,12 @@ export type VisualCustomActionOperation = {
   readonly SetParametersOperation?: CustomActionSetParametersOperation;
 };
 
-export const TableCellConditionalFormatting: Schema_Codec<TableCellConditionalFormatting> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableCellConditionalFormatting> =>
-      Schema_Struct({
-        FieldId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-        ),
-        TextFormat: Schema_optionalKey(
-          optionalRestJsonMember(TextConditionalFormat),
-        ),
+export const TableCellConditionalFormatting: Codec<TableCellConditionalFormatting> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableCellConditionalFormatting> =>
+      Struct({
+        FieldId: Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
+        TextFormat: optionalKey(optionalRestJsonMember(TextConditionalFormat)),
       }).annotate({ identifier: "TableCellConditionalFormatting" }),
   );
 
@@ -11008,25 +10511,20 @@ export type TableCellConditionalFormatting = {
   readonly TextFormat?: TextConditionalFormat;
 };
 
-export const PivotTableCellConditionalFormatting: Schema_Codec<PivotTableCellConditionalFormatting> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotTableCellConditionalFormatting> =>
-      Schema_Struct({
-        FieldId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-        ),
-        TextFormat: Schema_optionalKey(
-          optionalRestJsonMember(TextConditionalFormat),
-        ),
-        Scope: Schema_optionalKey(
+export const PivotTableCellConditionalFormatting: Codec<PivotTableCellConditionalFormatting> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotTableCellConditionalFormatting> =>
+      Struct({
+        FieldId: Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
+        TextFormat: optionalKey(optionalRestJsonMember(TextConditionalFormat)),
+        Scope: optionalKey(
           optionalRestJsonMember(PivotTableConditionalFormattingScope),
         ),
-        Scopes: Schema_optionalKey(
+        Scopes: optionalKey(
           optionalRestJsonMember(
             Schema_Array(PivotTableConditionalFormattingScope).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(3),
+              isMinLength(0),
+              isMaxLength(3),
             ),
           ),
         ),
@@ -11040,40 +10538,34 @@ export type PivotTableCellConditionalFormatting = {
   readonly Scopes?: ReadonlyArray<PivotTableConditionalFormattingScope>;
 };
 
-export const TopicIR: Schema_Codec<TopicIR> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<TopicIR> =>
-    Schema_Struct({
-      Metrics: Schema_optionalKey(
+export const TopicIR: Codec<TopicIR> = /* @__PURE__ */ suspend(
+  (): Codec<TopicIR> =>
+    Struct({
+      Metrics: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(TopicIRMetric).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(2000),
-          ),
+          Schema_Array(TopicIRMetric).check(isMinLength(0), isMaxLength(2000)),
         ),
       ),
-      GroupByList: Schema_optionalKey(
+      GroupByList: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(TopicIRGroupBy).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(2000),
-          ),
+          Schema_Array(TopicIRGroupBy).check(isMinLength(0), isMaxLength(2000)),
         ),
       ),
-      Filters: Schema_optionalKey(
+      Filters: optionalKey(
         optionalRestJsonMember(
           Schema_Array(
             Schema_Array(TopicIRFilterOption).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(2000),
+              isMinLength(0),
+              isMaxLength(2000),
             ),
-          ).check(Schema_isMinLength(0), Schema_isMaxLength(2000)),
+          ).check(isMinLength(0), isMaxLength(2000)),
         ),
       ),
-      Sort: Schema_optionalKey(optionalRestJsonMember(TopicSortClause)),
-      ContributionAnalysis: Schema_optionalKey(
+      Sort: optionalKey(optionalRestJsonMember(TopicSortClause)),
+      ContributionAnalysis: optionalKey(
         optionalRestJsonMember(TopicIRContributionAnalysis),
       ),
-      Visual: Schema_optionalKey(optionalRestJsonMember(VisualOptions)),
+      Visual: optionalKey(optionalRestJsonMember(VisualOptions)),
     }).annotate({ identifier: "TopicIR" }),
 );
 
@@ -11086,56 +10578,46 @@ export type TopicIR = {
   readonly Visual?: VisualOptions;
 };
 
-export const ThemeVersion: Schema_Codec<ThemeVersion> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ThemeVersion> =>
-      Schema_Struct({
-        VersionNumber: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Number.check(
-              Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(1).annotate({
-                expected: "a value greater than or equal to 1",
-              }),
-            ),
+export const ThemeVersion: Codec<ThemeVersion> = /* @__PURE__ */ suspend(
+  (): Codec<ThemeVersion> =>
+    Struct({
+      VersionNumber: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
           ),
         ),
-        Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        Description: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(512),
-            ),
+      ),
+      Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      Description: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
+        ),
+      ),
+      BaseThemeId: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(512),
+            schemaPattern_8,
           ),
         ),
-        BaseThemeId: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(512),
-              schemaPattern_8,
-            ),
-          ),
+      ),
+      CreatedTime: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
-        CreatedTime: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Number.annotate({ format: "double" }).check(
-              Schema_isFinite(),
-            ),
-          ),
-        ),
-        Configuration: Schema_optionalKey(
-          optionalRestJsonMember(ThemeConfiguration),
-        ),
-        Errors: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(ThemeError).check(Schema_isMinLength(1)),
-          ),
-        ),
-        Status: Schema_optionalKey(optionalRestJsonMember(ResourceStatus)),
-      }).annotate({ identifier: "ThemeVersion" }),
-  );
+      ),
+      Configuration: optionalKey(optionalRestJsonMember(ThemeConfiguration)),
+      Errors: optionalKey(
+        optionalRestJsonMember(Schema_Array(ThemeError).check(isMinLength(1))),
+      ),
+      Status: optionalKey(optionalRestJsonMember(ResourceStatus)),
+    }).annotate({ identifier: "ThemeVersion" }),
+);
 
 export type ThemeVersion = {
   readonly VersionNumber?: typeof Schema_Number.Type;
@@ -11148,14 +10630,14 @@ export type ThemeVersion = {
   readonly Status?: ResourceStatus;
 };
 
-export const TableFieldURLConfiguration: Schema_Codec<TableFieldURLConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableFieldURLConfiguration> =>
-      Schema_Struct({
-        LinkConfiguration: Schema_optionalKey(
+export const TableFieldURLConfiguration: Codec<TableFieldURLConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableFieldURLConfiguration> =>
+      Struct({
+        LinkConfiguration: optionalKey(
           optionalRestJsonMember(TableFieldLinkConfiguration),
         ),
-        ImageConfiguration: Schema_optionalKey(
+        ImageConfiguration: optionalKey(
           optionalRestJsonMember(TableFieldImageConfiguration),
         ),
       }).annotate({ identifier: "TableFieldURLConfiguration" }),
@@ -11166,21 +10648,21 @@ export type TableFieldURLConfiguration = {
   readonly ImageConfiguration?: TableFieldImageConfiguration;
 };
 
-export const SemanticTableMap: Schema_Codec<SemanticTableMap> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SemanticTableMap> =>
+export const SemanticTableMap: Codec<SemanticTableMap> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SemanticTableMap> =>
       Schema_Record(Schema_String, SemanticTable).check(
-        Schema_isMinProperties(1).annotate({
+        isMinProperties(1).annotate({
           expected: "a value with at least 1 entry",
         }),
-        Schema_isMaxProperties(1).annotate({
+        isMaxProperties(1).annotate({
           expected: "a value with at most 1 entry",
         }),
-        Schema_isPropertyNames(
+        isPropertyNames(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
-            schemaPattern_41,
+            isMinLength(1),
+            isMaxCodePoints(64),
+            schemaPattern_46,
           ),
         ).annotate({
           identifier: "SemanticTableMap",
@@ -11193,26 +10675,20 @@ export type SemanticTableMap = Readonly<
   Record<typeof Schema_String.Type, SemanticTable>
 >;
 
-export const ParameterControl: Schema_Codec<ParameterControl> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ParameterControl> =>
-      Schema_Struct({
-        DateTimePicker: Schema_optionalKey(
+export const ParameterControl: Codec<ParameterControl> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ParameterControl> =>
+      Struct({
+        DateTimePicker: optionalKey(
           optionalRestJsonMember(ParameterDateTimePickerControl),
         ),
-        List: Schema_optionalKey(optionalRestJsonMember(ParameterListControl)),
-        Dropdown: Schema_optionalKey(
-          optionalRestJsonMember(ParameterDropDownControl),
-        ),
-        TextField: Schema_optionalKey(
+        List: optionalKey(optionalRestJsonMember(ParameterListControl)),
+        Dropdown: optionalKey(optionalRestJsonMember(ParameterDropDownControl)),
+        TextField: optionalKey(
           optionalRestJsonMember(ParameterTextFieldControl),
         ),
-        TextArea: Schema_optionalKey(
-          optionalRestJsonMember(ParameterTextAreaControl),
-        ),
-        Slider: Schema_optionalKey(
-          optionalRestJsonMember(ParameterSliderControl),
-        ),
+        TextArea: optionalKey(optionalRestJsonMember(ParameterTextAreaControl)),
+        Slider: optionalKey(optionalRestJsonMember(ParameterSliderControl)),
       }).annotate({ identifier: "ParameterControl" }),
   );
 
@@ -11225,11 +10701,11 @@ export type ParameterControl = {
   readonly Slider?: ParameterSliderControl;
 };
 
-export const PluginVisualSortConfiguration: Schema_Codec<PluginVisualSortConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PluginVisualSortConfiguration> =>
-      Schema_Struct({
-        PluginVisualTableQuerySort: Schema_optionalKey(
+export const PluginVisualSortConfiguration: Codec<PluginVisualSortConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PluginVisualSortConfiguration> =>
+      Struct({
+        PluginVisualTableQuerySort: optionalKey(
           optionalRestJsonMember(PluginVisualTableQuerySort),
         ),
       }).annotate({ identifier: "PluginVisualSortConfiguration" }),
@@ -11239,22 +10715,17 @@ export type PluginVisualSortConfiguration = {
   readonly PluginVisualTableQuerySort?: PluginVisualTableQuerySort;
 };
 
-export const TooltipOptions: Schema_Codec<TooltipOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TooltipOptions> =>
-      Schema_Struct({
-        TooltipVisibility: Schema_optionalKey(
-          optionalRestJsonMember(Visibility),
-        ),
-        SelectedTooltipType: Schema_optionalKey(
-          optionalRestJsonMember(SelectedTooltipType),
-        ),
-        FieldBasedTooltip: Schema_optionalKey(
-          optionalRestJsonMember(FieldBasedTooltip),
-        ),
-        SheetTooltip: Schema_optionalKey(optionalRestJsonMember(SheetTooltip)),
-      }).annotate({ identifier: "TooltipOptions" }),
-  );
+export const TooltipOptions: Codec<TooltipOptions> = /* @__PURE__ */ suspend(
+  (): Codec<TooltipOptions> =>
+    Struct({
+      TooltipVisibility: optionalKey(optionalRestJsonMember(Visibility)),
+      SelectedTooltipType: optionalKey(
+        optionalRestJsonMember(SelectedTooltipType),
+      ),
+      FieldBasedTooltip: optionalKey(optionalRestJsonMember(FieldBasedTooltip)),
+      SheetTooltip: optionalKey(optionalRestJsonMember(SheetTooltip)),
+    }).annotate({ identifier: "TooltipOptions" }),
+);
 
 export type TooltipOptions = {
   readonly TooltipVisibility?: Visibility;
@@ -11263,21 +10734,21 @@ export type TooltipOptions = {
   readonly SheetTooltip?: SheetTooltip;
 };
 
-export const TransformStepMap: Schema_Codec<TransformStepMap> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TransformStepMap> =>
+export const TransformStepMap: Codec<TransformStepMap> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TransformStepMap> =>
       Schema_Record(Schema_String, TransformStep).check(
-        Schema_isMinProperties(1).annotate({
+        isMinProperties(1).annotate({
           expected: "a value with at least 1 entry",
         }),
-        Schema_isMaxProperties(256).annotate({
+        isMaxProperties(256).annotate({
           expected: "a value with at most 256 entries",
         }),
-        Schema_isPropertyNames(
+        isPropertyNames(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(64),
-            schemaPattern_41,
+            isMinLength(1),
+            isMaxCodePoints(64),
+            schemaPattern_46,
           ),
         ).annotate({
           identifier: "TransformStepMap",
@@ -11290,19 +10761,16 @@ export type TransformStepMap = Readonly<
   Record<typeof Schema_String.Type, TransformStep>
 >;
 
-export const NumericalMeasureField: Schema_Codec<NumericalMeasureField> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NumericalMeasureField> =>
-      Schema_Struct({
-        FieldId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-        ),
+export const NumericalMeasureField: Codec<NumericalMeasureField> =
+  /* @__PURE__ */ suspend(
+    (): Codec<NumericalMeasureField> =>
+      Struct({
+        FieldId: Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
         Column: ColumnIdentifier,
-        AggregationFunction: Schema_optionalKey(
+        AggregationFunction: optionalKey(
           optionalRestJsonMember(NumericalAggregationFunction),
         ),
-        FormatConfiguration: Schema_optionalKey(
+        FormatConfiguration: optionalKey(
           optionalRestJsonMember(NumberFormatConfiguration),
         ),
       }).annotate({ identifier: "NumericalMeasureField" }),
@@ -11315,24 +10783,18 @@ export type NumericalMeasureField = {
   readonly FormatConfiguration?: NumberFormatConfiguration;
 };
 
-export const NumericalDimensionField: Schema_Codec<NumericalDimensionField> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NumericalDimensionField> =>
-      Schema_Struct({
-        FieldId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-        ),
+export const NumericalDimensionField: Codec<NumericalDimensionField> =
+  /* @__PURE__ */ suspend(
+    (): Codec<NumericalDimensionField> =>
+      Struct({
+        FieldId: Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
         Column: ColumnIdentifier,
-        HierarchyId: Schema_optionalKey(
+        HierarchyId: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(512),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
           ),
         ),
-        FormatConfiguration: Schema_optionalKey(
+        FormatConfiguration: optionalKey(
           optionalRestJsonMember(NumberFormatConfiguration),
         ),
       }).annotate({ identifier: "NumericalDimensionField" }),
@@ -11345,26 +10807,26 @@ export type NumericalDimensionField = {
   readonly FormatConfiguration?: NumberFormatConfiguration;
 };
 
-export const ReferenceLineLabelConfiguration: Schema_Codec<ReferenceLineLabelConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ReferenceLineLabelConfiguration> =>
-      Schema_Struct({
-        ValueLabelConfiguration: Schema_optionalKey(
+export const ReferenceLineLabelConfiguration: Codec<ReferenceLineLabelConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ReferenceLineLabelConfiguration> =>
+      Struct({
+        ValueLabelConfiguration: optionalKey(
           optionalRestJsonMember(ReferenceLineValueLabelConfiguration),
         ),
-        CustomLabelConfiguration: Schema_optionalKey(
+        CustomLabelConfiguration: optionalKey(
           optionalRestJsonMember(ReferenceLineCustomLabelConfiguration),
         ),
-        FontConfiguration: Schema_optionalKey(
+        FontConfiguration: optionalKey(
           optionalRestJsonMember(FontConfiguration),
         ),
-        FontColor: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+        FontColor: optionalKey(
+          optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
         ),
-        HorizontalPosition: Schema_optionalKey(
+        HorizontalPosition: optionalKey(
           optionalRestJsonMember(ReferenceLineLabelHorizontalPosition),
         ),
-        VerticalPosition: Schema_optionalKey(
+        VerticalPosition: optionalKey(
           optionalRestJsonMember(ReferenceLineLabelVerticalPosition),
         ),
       }).annotate({ identifier: "ReferenceLineLabelConfiguration" }),
@@ -11379,20 +10841,18 @@ export type ReferenceLineLabelConfiguration = {
   readonly VerticalPosition?: ReferenceLineLabelVerticalPosition;
 };
 
-export const PivotTableTotalOptions: Schema_Codec<PivotTableTotalOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotTableTotalOptions> =>
-      Schema_Struct({
-        RowSubtotalOptions: Schema_optionalKey(
+export const PivotTableTotalOptions: Codec<PivotTableTotalOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotTableTotalOptions> =>
+      Struct({
+        RowSubtotalOptions: optionalKey(
           optionalRestJsonMember(SubtotalOptions),
         ),
-        ColumnSubtotalOptions: Schema_optionalKey(
+        ColumnSubtotalOptions: optionalKey(
           optionalRestJsonMember(SubtotalOptions),
         ),
-        RowTotalOptions: Schema_optionalKey(
-          optionalRestJsonMember(PivotTotalOptions),
-        ),
-        ColumnTotalOptions: Schema_optionalKey(
+        RowTotalOptions: optionalKey(optionalRestJsonMember(PivotTotalOptions)),
+        ColumnTotalOptions: optionalKey(
           optionalRestJsonMember(PivotTotalOptions),
         ),
       }).annotate({ identifier: "PivotTableTotalOptions" }),
@@ -11405,15 +10865,15 @@ export type PivotTableTotalOptions = {
   readonly ColumnTotalOptions?: PivotTotalOptions;
 };
 
-export const PivotTableSortConfiguration: Schema_Codec<PivotTableSortConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotTableSortConfiguration> =>
-      Schema_Struct({
-        FieldSortOptions: Schema_optionalKey(
+export const PivotTableSortConfiguration: Codec<PivotTableSortConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotTableSortConfiguration> =>
+      Struct({
+        FieldSortOptions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(PivotFieldSortOptions).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
+              isMinLength(0),
+              isMaxLength(200),
             ),
           ),
         ),
@@ -11424,24 +10884,21 @@ export type PivotTableSortConfiguration = {
   readonly FieldSortOptions?: ReadonlyArray<PivotFieldSortOptions>;
 };
 
-export const VisualCustomAction: Schema_Codec<VisualCustomAction> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<VisualCustomAction> =>
-      Schema_Struct({
+export const VisualCustomAction: Codec<VisualCustomAction> =
+  /* @__PURE__ */ suspend(
+    (): Codec<VisualCustomAction> =>
+      Struct({
         CustomActionId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        Name: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(256),
-        ),
-        Status: Schema_optionalKey(optionalRestJsonMember(WidgetStatus)),
+        Name: Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+        Status: optionalKey(optionalRestJsonMember(WidgetStatus)),
         Trigger: VisualCustomActionTrigger,
         ActionOperations: Schema_Array(VisualCustomActionOperation).check(
-          Schema_isMinLength(1),
-          Schema_isMaxLength(2),
+          isMinLength(1),
+          isMaxLength(2),
         ),
       }).annotate({ identifier: "VisualCustomAction" }),
   );
@@ -11454,16 +10911,14 @@ export type VisualCustomAction = {
   readonly ActionOperations: ReadonlyArray<VisualCustomActionOperation>;
 };
 
-export const TableConditionalFormattingOption: Schema_Codec<TableConditionalFormattingOption> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableConditionalFormattingOption> =>
-      Schema_Struct({
-        Cell: Schema_optionalKey(
+export const TableConditionalFormattingOption: Codec<TableConditionalFormattingOption> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableConditionalFormattingOption> =>
+      Struct({
+        Cell: optionalKey(
           optionalRestJsonMember(TableCellConditionalFormatting),
         ),
-        Row: Schema_optionalKey(
-          optionalRestJsonMember(TableRowConditionalFormatting),
-        ),
+        Row: optionalKey(optionalRestJsonMember(TableRowConditionalFormatting)),
       }).annotate({ identifier: "TableConditionalFormattingOption" }),
   );
 
@@ -11472,11 +10927,11 @@ export type TableConditionalFormattingOption = {
   readonly Row?: TableRowConditionalFormatting;
 };
 
-export const PivotTableConditionalFormattingOption: Schema_Codec<PivotTableConditionalFormattingOption> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotTableConditionalFormattingOption> =>
-      Schema_Struct({
-        Cell: Schema_optionalKey(
+export const PivotTableConditionalFormattingOption: Codec<PivotTableConditionalFormattingOption> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotTableConditionalFormattingOption> =>
+      Struct({
+        Cell: optionalKey(
           optionalRestJsonMember(PivotTableCellConditionalFormatting),
         ),
       }).annotate({ identifier: "PivotTableConditionalFormattingOption" }),
@@ -11486,29 +10941,23 @@ export type PivotTableConditionalFormattingOption = {
   readonly Cell?: PivotTableCellConditionalFormatting;
 };
 
-export const TopicVisual: Schema_Codec<TopicVisual> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicVisual> =>
-      Schema_Struct({
-        VisualId: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinCodePoints(0),
-              Schema_isMaxCodePoints(256),
-            ),
-          ),
+export const TopicVisual: Codec<TopicVisual> = /* @__PURE__ */ suspend(
+  (): Codec<TopicVisual> =>
+    Struct({
+      VisualId: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
         ),
-        Role: Schema_optionalKey(optionalRestJsonMember(VisualRole)),
-        Ir: Schema_optionalKey(optionalRestJsonMember(TopicIR)),
-        SupportingVisuals: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(
-              Schema_suspend((): Schema_Codec<TopicVisual> => TopicVisual),
-            ),
-          ),
+      ),
+      Role: optionalKey(optionalRestJsonMember(VisualRole)),
+      Ir: optionalKey(optionalRestJsonMember(TopicIR)),
+      SupportingVisuals: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(suspend((): Codec<TopicVisual> => TopicVisual)),
         ),
-      }).annotate({ identifier: "TopicVisual" }),
-  );
+      ),
+    }).annotate({ identifier: "TopicVisual" }),
+);
 
 export type TopicVisual = {
   readonly VisualId?: typeof Schema_String.Type;
@@ -11517,39 +10966,36 @@ export type TopicVisual = {
   readonly SupportingVisuals?: ReadonlyArray<TopicVisual>;
 };
 
-export const Theme: Schema_Codec<Theme> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Theme> =>
-    Schema_Struct({
-      Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      Name: Schema_optionalKey(
+export const Theme: Codec<Theme> = /* @__PURE__ */ suspend(
+  (): Codec<Theme> =>
+    Struct({
+      Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      Name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
         ),
       ),
-      ThemeId: Schema_optionalKey(
+      ThemeId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(512),
+            isMinLength(1),
+            isMaxCodePoints(512),
             schemaPattern_8,
           ),
         ),
       ),
-      Version: Schema_optionalKey(optionalRestJsonMember(ThemeVersion)),
-      CreatedTime: Schema_optionalKey(
+      Version: optionalKey(optionalRestJsonMember(ThemeVersion)),
+      CreatedTime: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      LastUpdatedTime: Schema_optionalKey(
+      LastUpdatedTime: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      Type: Schema_optionalKey(optionalRestJsonMember(ThemeType)),
+      Type: optionalKey(optionalRestJsonMember(ThemeType)),
     }).annotate({ identifier: "Theme" }),
 );
 
@@ -11563,25 +11009,19 @@ export type Theme = {
   readonly Type?: ThemeType;
 };
 
-export const TableFieldOption: Schema_Codec<TableFieldOption> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableFieldOption> =>
-      Schema_Struct({
-        FieldId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-        ),
-        Width: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        CustomLabel: Schema_optionalKey(
+export const TableFieldOption: Codec<TableFieldOption> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableFieldOption> =>
+      Struct({
+        FieldId: Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
+        Width: optionalKey(optionalRestJsonMember(Schema_String)),
+        CustomLabel: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(2048),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
           ),
         ),
-        Visibility: Schema_optionalKey(optionalRestJsonMember(Visibility)),
-        URLStyling: Schema_optionalKey(
+        Visibility: optionalKey(optionalRestJsonMember(Visibility)),
+        URLStyling: optionalKey(
           optionalRestJsonMember(TableFieldURLConfiguration),
         ),
       }).annotate({ identifier: "TableFieldOption" }),
@@ -11595,16 +11035,16 @@ export type TableFieldOption = {
   readonly URLStyling?: TableFieldURLConfiguration;
 };
 
-export const SemanticModelConfiguration: Schema_Codec<SemanticModelConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SemanticModelConfiguration> =>
-      Schema_Struct({
-        TableMap: Schema_optionalKey(optionalRestJsonMember(SemanticTableMap)),
-        SemanticMetadata: Schema_optionalKey(
+export const SemanticModelConfiguration: Codec<SemanticModelConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SemanticModelConfiguration> =>
+      Struct({
+        TableMap: optionalKey(optionalRestJsonMember(SemanticTableMap)),
+        SemanticMetadata: optionalKey(
           optionalRestJsonMember(
             Schema_Array(DataSetSemanticMetadata).check(
-              Schema_isMinLength(1),
-              Schema_isMaxLength(1),
+              isMinLength(1),
+              isMaxLength(1),
             ),
           ),
         ),
@@ -11616,16 +11056,13 @@ export type SemanticModelConfiguration = {
   readonly SemanticMetadata?: ReadonlyArray<DataSetSemanticMetadata>;
 };
 
-export const UnaggregatedField: Schema_Codec<UnaggregatedField> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<UnaggregatedField> =>
-      Schema_Struct({
-        FieldId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-        ),
+export const UnaggregatedField: Codec<UnaggregatedField> =
+  /* @__PURE__ */ suspend(
+    (): Codec<UnaggregatedField> =>
+      Struct({
+        FieldId: Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
         Column: ColumnIdentifier,
-        FormatConfiguration: Schema_optionalKey(
+        FormatConfiguration: optionalKey(
           optionalRestJsonMember(FormatConfiguration),
         ),
       }).annotate({ identifier: "UnaggregatedField" }),
@@ -11637,24 +11074,21 @@ export type UnaggregatedField = {
   readonly FormatConfiguration?: FormatConfiguration;
 };
 
-export const MeasureField: Schema_Codec<MeasureField> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<MeasureField> =>
-      Schema_Struct({
-        NumericalMeasureField: Schema_optionalKey(
-          optionalRestJsonMember(NumericalMeasureField),
-        ),
-        CategoricalMeasureField: Schema_optionalKey(
-          optionalRestJsonMember(CategoricalMeasureField),
-        ),
-        DateMeasureField: Schema_optionalKey(
-          optionalRestJsonMember(DateMeasureField),
-        ),
-        CalculatedMeasureField: Schema_optionalKey(
-          optionalRestJsonMember(CalculatedMeasureField),
-        ),
-      }).annotate({ identifier: "MeasureField" }),
-  );
+export const MeasureField: Codec<MeasureField> = /* @__PURE__ */ suspend(
+  (): Codec<MeasureField> =>
+    Struct({
+      NumericalMeasureField: optionalKey(
+        optionalRestJsonMember(NumericalMeasureField),
+      ),
+      CategoricalMeasureField: optionalKey(
+        optionalRestJsonMember(CategoricalMeasureField),
+      ),
+      DateMeasureField: optionalKey(optionalRestJsonMember(DateMeasureField)),
+      CalculatedMeasureField: optionalKey(
+        optionalRestJsonMember(CalculatedMeasureField),
+      ),
+    }).annotate({ identifier: "MeasureField" }),
+);
 
 export type MeasureField = {
   readonly NumericalMeasureField?: NumericalMeasureField;
@@ -11663,20 +11097,19 @@ export type MeasureField = {
   readonly CalculatedMeasureField?: CalculatedMeasureField;
 };
 
-export const ReferenceLine: Schema_Codec<ReferenceLine> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ReferenceLine> =>
-      Schema_Struct({
-        Status: Schema_optionalKey(optionalRestJsonMember(WidgetStatus)),
-        DataConfiguration: ReferenceLineDataConfiguration,
-        StyleConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(ReferenceLineStyleConfiguration),
-        ),
-        LabelConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(ReferenceLineLabelConfiguration),
-        ),
-      }).annotate({ identifier: "ReferenceLine" }),
-  );
+export const ReferenceLine: Codec<ReferenceLine> = /* @__PURE__ */ suspend(
+  (): Codec<ReferenceLine> =>
+    Struct({
+      Status: optionalKey(optionalRestJsonMember(WidgetStatus)),
+      DataConfiguration: ReferenceLineDataConfiguration,
+      StyleConfiguration: optionalKey(
+        optionalRestJsonMember(ReferenceLineStyleConfiguration),
+      ),
+      LabelConfiguration: optionalKey(
+        optionalRestJsonMember(ReferenceLineLabelConfiguration),
+      ),
+    }).annotate({ identifier: "ReferenceLine" }),
+);
 
 export type ReferenceLine = {
   readonly Status?: WidgetStatus;
@@ -11685,43 +11118,39 @@ export type ReferenceLine = {
   readonly LabelConfiguration?: ReferenceLineLabelConfiguration;
 };
 
-export const SheetImage: Schema_Codec<SheetImage> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SheetImage> =>
-      Schema_Struct({
-        SheetImageId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-          schemaPattern_8,
+export const SheetImage: Codec<SheetImage> = /* @__PURE__ */ suspend(
+  (): Codec<SheetImage> =>
+    Struct({
+      SheetImageId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(512),
+        schemaPattern_8,
+      ),
+      Source: SheetImageSource,
+      Scaling: optionalKey(
+        optionalRestJsonMember(SheetImageScalingConfiguration),
+      ),
+      Tooltip: optionalKey(
+        optionalRestJsonMember(SheetImageTooltipConfiguration),
+      ),
+      ImageContentAltText: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
         ),
-        Source: SheetImageSource,
-        Scaling: Schema_optionalKey(
-          optionalRestJsonMember(SheetImageScalingConfiguration),
-        ),
-        Tooltip: Schema_optionalKey(
-          optionalRestJsonMember(SheetImageTooltipConfiguration),
-        ),
-        ImageContentAltText: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1024),
-            ),
+      ),
+      Interactions: optionalKey(
+        optionalRestJsonMember(ImageInteractionOptions),
+      ),
+      Actions: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(ImageCustomAction).check(
+            isMinLength(0),
+            isMaxLength(10),
           ),
         ),
-        Interactions: Schema_optionalKey(
-          optionalRestJsonMember(ImageInteractionOptions),
-        ),
-        Actions: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(ImageCustomAction).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(10),
-            ),
-          ),
-        ),
-      }).annotate({ identifier: "SheetImage" }),
-  );
+      ),
+    }).annotate({ identifier: "SheetImage" }),
+);
 
 export type SheetImage = {
   readonly SheetImageId: typeof Schema_String.Type;
@@ -11733,15 +11162,15 @@ export type SheetImage = {
   readonly Actions?: ReadonlyArray<ImageCustomAction>;
 };
 
-export const TableConditionalFormatting: Schema_Codec<TableConditionalFormatting> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableConditionalFormatting> =>
-      Schema_Struct({
-        ConditionalFormattingOptions: Schema_optionalKey(
+export const TableConditionalFormatting: Codec<TableConditionalFormatting> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableConditionalFormatting> =>
+      Struct({
+        ConditionalFormattingOptions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(TableConditionalFormattingOption).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(500),
+              isMinLength(0),
+              isMaxLength(500),
             ),
           ),
         ),
@@ -11752,15 +11181,15 @@ export type TableConditionalFormatting = {
   readonly ConditionalFormattingOptions?: ReadonlyArray<TableConditionalFormattingOption>;
 };
 
-export const PivotTableConditionalFormatting: Schema_Codec<PivotTableConditionalFormatting> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotTableConditionalFormatting> =>
-      Schema_Struct({
-        ConditionalFormattingOptions: Schema_optionalKey(
+export const PivotTableConditionalFormatting: Codec<PivotTableConditionalFormatting> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotTableConditionalFormatting> =>
+      Struct({
+        ConditionalFormattingOptions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(PivotTableConditionalFormattingOption).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(500),
+              isMinLength(0),
+              isMaxLength(500),
             ),
           ),
         ),
@@ -11771,24 +11200,24 @@ export type PivotTableConditionalFormatting = {
   readonly ConditionalFormattingOptions?: ReadonlyArray<PivotTableConditionalFormattingOption>;
 };
 
-export const TopicReviewedAnswer: Schema_Codec<TopicReviewedAnswer> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopicReviewedAnswer> =>
-      Schema_Struct({
-        Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+export const TopicReviewedAnswer: Codec<TopicReviewedAnswer> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopicReviewedAnswer> =>
+      Struct({
+        Arn: optionalKey(optionalRestJsonMember(Schema_String)),
         AnswerId: Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
+          isMinCodePoints(0),
+          isMaxCodePoints(256),
           schemaPattern_2,
         ),
         DatasetArn: Schema_String,
         Question: Schema_String.annotate({ format: "password" }).check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(256),
+          isMinCodePoints(0),
+          isMaxCodePoints(256),
         ),
-        Mir: Schema_optionalKey(optionalRestJsonMember(TopicIR)),
-        PrimaryVisual: Schema_optionalKey(optionalRestJsonMember(TopicVisual)),
-        Template: Schema_optionalKey(optionalRestJsonMember(TopicTemplate)),
+        Mir: optionalKey(optionalRestJsonMember(TopicIR)),
+        PrimaryVisual: optionalKey(optionalRestJsonMember(TopicVisual)),
+        Template: optionalKey(optionalRestJsonMember(TopicTemplate)),
       }).annotate({ identifier: "TopicReviewedAnswer" }),
   );
 
@@ -11802,36 +11231,33 @@ export type TopicReviewedAnswer = {
   readonly Template?: TopicTemplate;
 };
 
-export const TableFieldOptions: Schema_Codec<TableFieldOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableFieldOptions> =>
-      Schema_Struct({
-        SelectedFieldOptions: Schema_optionalKey(
+export const TableFieldOptions: Codec<TableFieldOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableFieldOptions> =>
+      Struct({
+        SelectedFieldOptions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(TableFieldOption).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(201),
+              isMinLength(0),
+              isMaxLength(201),
             ),
           ),
         ),
-        Order: Schema_optionalKey(
+        Order: optionalKey(
           optionalRestJsonMember(
             Schema_Array(
-              Schema_String.check(
-                Schema_isMinLength(1),
-                Schema_isMaxCodePoints(512),
-              ),
-            ).check(Schema_isMinLength(0), Schema_isMaxLength(200)),
+              Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
+            ).check(isMinLength(0), isMaxLength(200)),
           ),
         ),
-        PinnedFieldOptions: Schema_optionalKey(
+        PinnedFieldOptions: optionalKey(
           optionalRestJsonMember(TablePinnedFieldOptions),
         ),
-        TransposedTableOptions: Schema_optionalKey(
+        TransposedTableOptions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(TransposedTableOption).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(10001),
+              isMinLength(0),
+              isMaxLength(10001),
             ),
           ),
         ),
@@ -11845,36 +11271,32 @@ export type TableFieldOptions = {
   readonly TransposedTableOptions?: ReadonlyArray<TransposedTableOption>;
 };
 
-export const NumericRangeFilter: Schema_Codec<NumericRangeFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NumericRangeFilter> =>
-      Schema_Struct({
+export const NumericRangeFilter: Codec<NumericRangeFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<NumericRangeFilter> =>
+      Struct({
         FilterId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
         Column: ColumnIdentifier,
-        IncludeMinimum: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        IncludeMaximum: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        RangeMinimum: Schema_optionalKey(
+        IncludeMinimum: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        IncludeMaximum: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+        RangeMinimum: optionalKey(
           optionalRestJsonMember(NumericRangeFilterValue),
         ),
-        RangeMaximum: Schema_optionalKey(
+        RangeMaximum: optionalKey(
           optionalRestJsonMember(NumericRangeFilterValue),
         ),
-        SelectAllOptions: Schema_optionalKey(
+        SelectAllOptions: optionalKey(
           optionalRestJsonMember(NumericFilterSelectAllOptions),
         ),
-        AggregationFunction: Schema_optionalKey(
+        AggregationFunction: optionalKey(
           optionalRestJsonMember(AggregationFunction),
         ),
         NullOption: FilterNullOption,
-        DefaultFilterControlConfiguration: Schema_optionalKey(
+        DefaultFilterControlConfiguration: optionalKey(
           optionalRestJsonMember(DefaultFilterControlConfiguration),
         ),
       }).annotate({ identifier: "NumericRangeFilter" }),
@@ -11893,41 +11315,41 @@ export type NumericRangeFilter = {
   readonly DefaultFilterControlConfiguration?: DefaultFilterControlConfiguration;
 };
 
-export const NumericEqualityFilter: Schema_Codec<NumericEqualityFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NumericEqualityFilter> =>
-      Schema_Struct({
+export const NumericEqualityFilter: Codec<NumericEqualityFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<NumericEqualityFilter> =>
+      Struct({
         FilterId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
         Column: ColumnIdentifier,
-        Value: Schema_optionalKey(
+        Value: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ format: "double" }).check(
               Schema_isFinite(),
             ),
           ),
         ),
-        SelectAllOptions: Schema_optionalKey(
+        SelectAllOptions: optionalKey(
           optionalRestJsonMember(NumericFilterSelectAllOptions),
         ),
         MatchOperator: NumericEqualityMatchOperator,
-        AggregationFunction: Schema_optionalKey(
+        AggregationFunction: optionalKey(
           optionalRestJsonMember(AggregationFunction),
         ),
-        ParameterName: Schema_optionalKey(
+        ParameterName: optionalKey(
           optionalRestJsonMember(
             Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(2048),
-              schemaPattern_54,
+              isMinLength(1),
+              isMaxCodePoints(2048),
+              schemaPattern_61,
             ),
           ),
         ),
         NullOption: FilterNullOption,
-        DefaultFilterControlConfiguration: Schema_optionalKey(
+        DefaultFilterControlConfiguration: optionalKey(
           optionalRestJsonMember(DefaultFilterControlConfiguration),
         ),
       }).annotate({ identifier: "NumericEqualityFilter" }),
@@ -11945,39 +11367,37 @@ export type NumericEqualityFilter = {
   readonly DefaultFilterControlConfiguration?: DefaultFilterControlConfiguration;
 };
 
-export const TimeEqualityFilter: Schema_Codec<TimeEqualityFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TimeEqualityFilter> =>
-      Schema_Struct({
+export const TimeEqualityFilter: Codec<TimeEqualityFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TimeEqualityFilter> =>
+      Struct({
         FilterId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
         Column: ColumnIdentifier,
-        Value: Schema_optionalKey(
+        Value: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ format: "double" }).check(
               Schema_isFinite(),
             ),
           ),
         ),
-        ParameterName: Schema_optionalKey(
+        ParameterName: optionalKey(
           optionalRestJsonMember(
             Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(2048),
-              schemaPattern_54,
+              isMinLength(1),
+              isMaxCodePoints(2048),
+              schemaPattern_61,
             ),
           ),
         ),
-        TimeGranularity: Schema_optionalKey(
-          optionalRestJsonMember(TimeGranularity),
-        ),
-        RollingDate: Schema_optionalKey(
+        TimeGranularity: optionalKey(optionalRestJsonMember(TimeGranularity)),
+        RollingDate: optionalKey(
           optionalRestJsonMember(RollingDateConfiguration),
         ),
-        DefaultFilterControlConfiguration: Schema_optionalKey(
+        DefaultFilterControlConfiguration: optionalKey(
           optionalRestJsonMember(DefaultFilterControlConfiguration),
         ),
       }).annotate({ identifier: "TimeEqualityFilter" }),
@@ -11993,40 +11413,33 @@ export type TimeEqualityFilter = {
   readonly DefaultFilterControlConfiguration?: DefaultFilterControlConfiguration;
 };
 
-export const TimeRangeFilter: Schema_Codec<TimeRangeFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TimeRangeFilter> =>
-      Schema_Struct({
-        FilterId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-          schemaPattern_8,
-        ),
-        Column: ColumnIdentifier,
-        IncludeMinimum: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        IncludeMaximum: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Boolean),
-        ),
-        RangeMinimumValue: Schema_optionalKey(
-          optionalRestJsonMember(TimeRangeFilterValue),
-        ),
-        RangeMaximumValue: Schema_optionalKey(
-          optionalRestJsonMember(TimeRangeFilterValue),
-        ),
-        NullOption: FilterNullOption,
-        ExcludePeriodConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(ExcludePeriodConfiguration),
-        ),
-        TimeGranularity: Schema_optionalKey(
-          optionalRestJsonMember(TimeGranularity),
-        ),
-        DefaultFilterControlConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(DefaultFilterControlConfiguration),
-        ),
-      }).annotate({ identifier: "TimeRangeFilter" }),
-  );
+export const TimeRangeFilter: Codec<TimeRangeFilter> = /* @__PURE__ */ suspend(
+  (): Codec<TimeRangeFilter> =>
+    Struct({
+      FilterId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(512),
+        schemaPattern_8,
+      ),
+      Column: ColumnIdentifier,
+      IncludeMinimum: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      IncludeMaximum: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+      RangeMinimumValue: optionalKey(
+        optionalRestJsonMember(TimeRangeFilterValue),
+      ),
+      RangeMaximumValue: optionalKey(
+        optionalRestJsonMember(TimeRangeFilterValue),
+      ),
+      NullOption: FilterNullOption,
+      ExcludePeriodConfiguration: optionalKey(
+        optionalRestJsonMember(ExcludePeriodConfiguration),
+      ),
+      TimeGranularity: optionalKey(optionalRestJsonMember(TimeGranularity)),
+      DefaultFilterControlConfiguration: optionalKey(
+        optionalRestJsonMember(DefaultFilterControlConfiguration),
+      ),
+    }).annotate({ identifier: "TimeRangeFilter" }),
+);
 
 export type TimeRangeFilter = {
   readonly FilterId: typeof Schema_String.Type;
@@ -12041,39 +11454,39 @@ export type TimeRangeFilter = {
   readonly DefaultFilterControlConfiguration?: DefaultFilterControlConfiguration;
 };
 
-export const RelativeDatesFilter: Schema_Codec<RelativeDatesFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RelativeDatesFilter> =>
-      Schema_Struct({
+export const RelativeDatesFilter: Codec<RelativeDatesFilter> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RelativeDatesFilter> =>
+      Struct({
         FilterId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
         Column: ColumnIdentifier,
         AnchorDateConfiguration: AnchorDateConfiguration,
-        MinimumGranularity: Schema_optionalKey(
+        MinimumGranularity: optionalKey(
           optionalRestJsonMember(TimeGranularity),
         ),
         TimeGranularity: TimeGranularity,
         RelativeDateType: RelativeDateType,
-        RelativeDateValue: Schema_optionalKey(
+        RelativeDateValue: optionalKey(
           optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
         ),
-        ParameterName: Schema_optionalKey(
+        ParameterName: optionalKey(
           optionalRestJsonMember(
             Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(2048),
-              schemaPattern_54,
+              isMinLength(1),
+              isMaxCodePoints(2048),
+              schemaPattern_61,
             ),
           ),
         ),
         NullOption: FilterNullOption,
-        ExcludePeriodConfiguration: Schema_optionalKey(
+        ExcludePeriodConfiguration: optionalKey(
           optionalRestJsonMember(ExcludePeriodConfiguration),
         ),
-        DefaultFilterControlConfiguration: Schema_optionalKey(
+        DefaultFilterControlConfiguration: optionalKey(
           optionalRestJsonMember(DefaultFilterControlConfiguration),
         ),
       }).annotate({ identifier: "RelativeDatesFilter" }),
@@ -12093,39 +11506,36 @@ export type RelativeDatesFilter = {
   readonly DefaultFilterControlConfiguration?: DefaultFilterControlConfiguration;
 };
 
-export const TopBottomFilter: Schema_Codec<TopBottomFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopBottomFilter> =>
-      Schema_Struct({
-        FilterId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-          schemaPattern_8,
-        ),
-        Column: ColumnIdentifier,
-        Limit: Schema_optionalKey(
-          optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
-        ),
-        AggregationSortConfigurations: Schema_Array(
-          AggregationSortConfiguration,
-        ).check(Schema_isMinLength(0), Schema_isMaxLength(100)),
-        TimeGranularity: Schema_optionalKey(
-          optionalRestJsonMember(TimeGranularity),
-        ),
-        ParameterName: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(2048),
-              schemaPattern_54,
-            ),
+export const TopBottomFilter: Codec<TopBottomFilter> = /* @__PURE__ */ suspend(
+  (): Codec<TopBottomFilter> =>
+    Struct({
+      FilterId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(512),
+        schemaPattern_8,
+      ),
+      Column: ColumnIdentifier,
+      Limit: optionalKey(
+        optionalRestJsonMember(Schema_Number.check(Schema_isFinite())),
+      ),
+      AggregationSortConfigurations: Schema_Array(
+        AggregationSortConfiguration,
+      ).check(isMinLength(0), isMaxLength(100)),
+      TimeGranularity: optionalKey(optionalRestJsonMember(TimeGranularity)),
+      ParameterName: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(2048),
+            schemaPattern_61,
           ),
         ),
-        DefaultFilterControlConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(DefaultFilterControlConfiguration),
-        ),
-      }).annotate({ identifier: "TopBottomFilter" }),
-  );
+      ),
+      DefaultFilterControlConfiguration: optionalKey(
+        optionalRestJsonMember(DefaultFilterControlConfiguration),
+      ),
+    }).annotate({ identifier: "TopBottomFilter" }),
+);
 
 export type TopBottomFilter = {
   readonly FilterId: typeof Schema_String.Type;
@@ -12137,21 +11547,21 @@ export type TopBottomFilter = {
   readonly DefaultFilterControlConfiguration?: DefaultFilterControlConfiguration;
 };
 
-export const SectionBasedLayoutConfiguration: Schema_Codec<SectionBasedLayoutConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SectionBasedLayoutConfiguration> =>
-      Schema_Struct({
+export const SectionBasedLayoutConfiguration: Codec<SectionBasedLayoutConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SectionBasedLayoutConfiguration> =>
+      Struct({
         HeaderSections: Schema_Array(HeaderFooterSectionConfiguration).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(1),
+          isMinLength(0),
+          isMaxLength(1),
         ),
         BodySections: Schema_Array(BodySectionConfiguration).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(28),
+          isMinLength(0),
+          isMaxLength(28),
         ),
         FooterSections: Schema_Array(HeaderFooterSectionConfiguration).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(1),
+          isMinLength(0),
+          isMaxLength(1),
         ),
         CanvasSizeOptions: SectionBasedLayoutCanvasSizeOptions,
       }).annotate({ identifier: "SectionBasedLayoutConfiguration" }),
@@ -12164,15 +11574,15 @@ export type SectionBasedLayoutConfiguration = {
   readonly CanvasSizeOptions: SectionBasedLayoutCanvasSizeOptions;
 };
 
-export const TableUnaggregatedFieldWells: Schema_Codec<TableUnaggregatedFieldWells> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableUnaggregatedFieldWells> =>
-      Schema_Struct({
-        Values: Schema_optionalKey(
+export const TableUnaggregatedFieldWells: Codec<TableUnaggregatedFieldWells> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableUnaggregatedFieldWells> =>
+      Struct({
+        Values: optionalKey(
           optionalRestJsonMember(
             Schema_Array(UnaggregatedField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(201),
+              isMinLength(0),
+              isMaxLength(201),
             ),
           ),
         ),
@@ -12183,17 +11593,17 @@ export type TableUnaggregatedFieldWells = {
   readonly Values?: ReadonlyArray<UnaggregatedField>;
 };
 
-export const TotalAggregationComputation: Schema_Codec<TotalAggregationComputation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TotalAggregationComputation> =>
-      Schema_Struct({
+export const TotalAggregationComputation: Codec<TotalAggregationComputation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TotalAggregationComputation> =>
+      Struct({
         ComputationId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        Name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        Value: Schema_optionalKey(optionalRestJsonMember(MeasureField)),
+        Name: optionalKey(optionalRestJsonMember(Schema_String)),
+        Value: optionalKey(optionalRestJsonMember(MeasureField)),
       }).annotate({ identifier: "TotalAggregationComputation" }),
   );
 
@@ -12203,34 +11613,29 @@ export type TotalAggregationComputation = {
   readonly Value?: MeasureField;
 };
 
-export const PluginVisualFieldWell: Schema_Codec<PluginVisualFieldWell> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PluginVisualFieldWell> =>
-      Schema_Struct({
-        AxisName: Schema_optionalKey(
-          optionalRestJsonMember(PluginVisualAxisName),
-        ),
-        Dimensions: Schema_optionalKey(
+export const PluginVisualFieldWell: Codec<PluginVisualFieldWell> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PluginVisualFieldWell> =>
+      Struct({
+        AxisName: optionalKey(optionalRestJsonMember(PluginVisualAxisName)),
+        Dimensions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(DimensionField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
+              isMinLength(0),
+              isMaxLength(200),
             ),
           ),
         ),
-        Measures: Schema_optionalKey(
+        Measures: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(MeasureField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
-            ),
+            Schema_Array(MeasureField).check(isMinLength(0), isMaxLength(200)),
           ),
         ),
-        Unaggregated: Schema_optionalKey(
+        Unaggregated: optionalKey(
           optionalRestJsonMember(
             Schema_Array(UnaggregatedField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
+              isMinLength(0),
+              isMaxLength(200),
             ),
           ),
         ),
@@ -12244,24 +11649,21 @@ export type PluginVisualFieldWell = {
   readonly Unaggregated?: ReadonlyArray<UnaggregatedField>;
 };
 
-export const TableAggregatedFieldWells: Schema_Codec<TableAggregatedFieldWells> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableAggregatedFieldWells> =>
-      Schema_Struct({
-        GroupBy: Schema_optionalKey(
+export const TableAggregatedFieldWells: Codec<TableAggregatedFieldWells> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableAggregatedFieldWells> =>
+      Struct({
+        GroupBy: optionalKey(
           optionalRestJsonMember(
             Schema_Array(DimensionField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
+              isMinLength(0),
+              isMaxLength(200),
             ),
           ),
         ),
-        Values: Schema_optionalKey(
+        Values: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(MeasureField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
-            ),
+            Schema_Array(MeasureField).check(isMinLength(0), isMaxLength(200)),
           ),
         ),
       }).annotate({ identifier: "TableAggregatedFieldWells" }),
@@ -12272,34 +11674,29 @@ export type TableAggregatedFieldWells = {
   readonly Values?: ReadonlyArray<MeasureField>;
 };
 
-export const SparklinesOptions: Schema_Codec<SparklinesOptions> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SparklinesOptions> =>
-      Schema_Struct({
-        FieldId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-        ),
+export const SparklinesOptions: Codec<SparklinesOptions> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SparklinesOptions> =>
+      Struct({
+        FieldId: Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
         XAxisField: DimensionField,
-        YAxisBehavior: Schema_optionalKey(
+        YAxisBehavior: optionalKey(
           optionalRestJsonMember(SparklineAxisBehavior),
         ),
-        VisualType: Schema_optionalKey(
-          optionalRestJsonMember(SparklineVisualType),
+        VisualType: optionalKey(optionalRestJsonMember(SparklineVisualType)),
+        LineColor: optionalKey(
+          optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
         ),
-        LineColor: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
-        ),
-        LineInterpolation: Schema_optionalKey(
+        LineInterpolation: optionalKey(
           optionalRestJsonMember(LineInterpolation),
         ),
-        AllPointsMarker: Schema_optionalKey(
+        AllPointsMarker: optionalKey(
           optionalRestJsonMember(LineChartMarkerStyleSettings),
         ),
-        MaxValueMarker: Schema_optionalKey(
+        MaxValueMarker: optionalKey(
           optionalRestJsonMember(LineChartMarkerStyleSettings),
         ),
-        MinValueMarker: Schema_optionalKey(
+        MinValueMarker: optionalKey(
           optionalRestJsonMember(LineChartMarkerStyleSettings),
         ),
       }).annotate({ identifier: "SparklinesOptions" }),
@@ -12317,32 +11714,23 @@ export type SparklinesOptions = {
   readonly MinValueMarker?: LineChartMarkerStyleSettings;
 };
 
-export const PivotTableAggregatedFieldWells: Schema_Codec<PivotTableAggregatedFieldWells> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotTableAggregatedFieldWells> =>
-      Schema_Struct({
-        Rows: Schema_optionalKey(
+export const PivotTableAggregatedFieldWells: Codec<PivotTableAggregatedFieldWells> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotTableAggregatedFieldWells> =>
+      Struct({
+        Rows: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(DimensionField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(40),
-            ),
+            Schema_Array(DimensionField).check(isMinLength(0), isMaxLength(40)),
           ),
         ),
-        Columns: Schema_optionalKey(
+        Columns: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(DimensionField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(40),
-            ),
+            Schema_Array(DimensionField).check(isMinLength(0), isMaxLength(40)),
           ),
         ),
-        Values: Schema_optionalKey(
+        Values: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(MeasureField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(40),
-            ),
+            Schema_Array(MeasureField).check(isMinLength(0), isMaxLength(40)),
           ),
         ),
       }).annotate({ identifier: "PivotTableAggregatedFieldWells" }),
@@ -12354,32 +11742,26 @@ export type PivotTableAggregatedFieldWells = {
   readonly Values?: ReadonlyArray<MeasureField>;
 };
 
-export const PieChartAggregatedFieldWells: Schema_Codec<PieChartAggregatedFieldWells> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PieChartAggregatedFieldWells> =>
-      Schema_Struct({
-        Category: Schema_optionalKey(
+export const PieChartAggregatedFieldWells: Codec<PieChartAggregatedFieldWells> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PieChartAggregatedFieldWells> =>
+      Struct({
+        Category: optionalKey(
           optionalRestJsonMember(
             Schema_Array(DimensionField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
+              isMinLength(0),
+              isMaxLength(200),
             ),
           ),
         ),
-        Values: Schema_optionalKey(
+        Values: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(MeasureField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
-            ),
+            Schema_Array(MeasureField).check(isMinLength(0), isMaxLength(200)),
           ),
         ),
-        SmallMultiples: Schema_optionalKey(
+        SmallMultiples: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(DimensionField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(1),
-            ),
+            Schema_Array(DimensionField).check(isMinLength(0), isMaxLength(1)),
           ),
         ),
       }).annotate({ identifier: "PieChartAggregatedFieldWells" }),
@@ -12391,32 +11773,23 @@ export type PieChartAggregatedFieldWells = {
   readonly SmallMultiples?: ReadonlyArray<DimensionField>;
 };
 
-export const TreeMapAggregatedFieldWells: Schema_Codec<TreeMapAggregatedFieldWells> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TreeMapAggregatedFieldWells> =>
-      Schema_Struct({
-        Groups: Schema_optionalKey(
+export const TreeMapAggregatedFieldWells: Codec<TreeMapAggregatedFieldWells> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TreeMapAggregatedFieldWells> =>
+      Struct({
+        Groups: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(DimensionField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(1),
-            ),
+            Schema_Array(DimensionField).check(isMinLength(0), isMaxLength(1)),
           ),
         ),
-        Sizes: Schema_optionalKey(
+        Sizes: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(MeasureField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(1),
-            ),
+            Schema_Array(MeasureField).check(isMinLength(0), isMaxLength(1)),
           ),
         ),
-        Colors: Schema_optionalKey(
+        Colors: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(MeasureField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(1),
-            ),
+            Schema_Array(MeasureField).check(isMinLength(0), isMaxLength(1)),
           ),
         ),
       }).annotate({ identifier: "TreeMapAggregatedFieldWells" }),
@@ -12428,47 +11801,38 @@ export type TreeMapAggregatedFieldWells = {
   readonly Colors?: ReadonlyArray<MeasureField>;
 };
 
-export const ScatterPlotCategoricallyAggregatedFieldWells: Schema_Codec<ScatterPlotCategoricallyAggregatedFieldWells> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ScatterPlotCategoricallyAggregatedFieldWells> =>
-      Schema_Struct({
-        XAxis: Schema_optionalKey(
+export const ScatterPlotCategoricallyAggregatedFieldWells: Codec<ScatterPlotCategoricallyAggregatedFieldWells> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ScatterPlotCategoricallyAggregatedFieldWells> =>
+      Struct({
+        XAxis: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(MeasureField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
-            ),
+            Schema_Array(MeasureField).check(isMinLength(0), isMaxLength(200)),
           ),
         ),
-        YAxis: Schema_optionalKey(
+        YAxis: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(MeasureField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
-            ),
+            Schema_Array(MeasureField).check(isMinLength(0), isMaxLength(200)),
           ),
         ),
-        Category: Schema_optionalKey(
+        Category: optionalKey(
           optionalRestJsonMember(
             Schema_Array(DimensionField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
+              isMinLength(0),
+              isMaxLength(200),
             ),
           ),
         ),
-        Size: Schema_optionalKey(
+        Size: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(MeasureField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
-            ),
+            Schema_Array(MeasureField).check(isMinLength(0), isMaxLength(200)),
           ),
         ),
-        Label: Schema_optionalKey(
+        Label: optionalKey(
           optionalRestJsonMember(
             Schema_Array(DimensionField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
+              isMinLength(0),
+              isMaxLength(200),
             ),
           ),
         ),
@@ -12485,47 +11849,44 @@ export type ScatterPlotCategoricallyAggregatedFieldWells = {
   readonly Label?: ReadonlyArray<DimensionField>;
 };
 
-export const ScatterPlotUnaggregatedFieldWells: Schema_Codec<ScatterPlotUnaggregatedFieldWells> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ScatterPlotUnaggregatedFieldWells> =>
-      Schema_Struct({
-        XAxis: Schema_optionalKey(
+export const ScatterPlotUnaggregatedFieldWells: Codec<ScatterPlotUnaggregatedFieldWells> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ScatterPlotUnaggregatedFieldWells> =>
+      Struct({
+        XAxis: optionalKey(
           optionalRestJsonMember(
             Schema_Array(DimensionField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
+              isMinLength(0),
+              isMaxLength(200),
             ),
           ),
         ),
-        YAxis: Schema_optionalKey(
+        YAxis: optionalKey(
           optionalRestJsonMember(
             Schema_Array(DimensionField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
+              isMinLength(0),
+              isMaxLength(200),
             ),
           ),
         ),
-        Size: Schema_optionalKey(
+        Size: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(MeasureField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
+            Schema_Array(MeasureField).check(isMinLength(0), isMaxLength(200)),
+          ),
+        ),
+        Category: optionalKey(
+          optionalRestJsonMember(
+            Schema_Array(DimensionField).check(
+              isMinLength(0),
+              isMaxLength(200),
             ),
           ),
         ),
-        Category: Schema_optionalKey(
+        Label: optionalKey(
           optionalRestJsonMember(
             Schema_Array(DimensionField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
-            ),
-          ),
-        ),
-        Label: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(DimensionField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
+              isMinLength(0),
+              isMaxLength(200),
             ),
           ),
         ),
@@ -12540,31 +11901,28 @@ export type ScatterPlotUnaggregatedFieldWells = {
   readonly Label?: ReadonlyArray<DimensionField>;
 };
 
-export const WaterfallChartAggregatedFieldWells: Schema_Codec<WaterfallChartAggregatedFieldWells> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<WaterfallChartAggregatedFieldWells> =>
-      Schema_Struct({
-        Categories: Schema_optionalKey(
+export const WaterfallChartAggregatedFieldWells: Codec<WaterfallChartAggregatedFieldWells> =
+  /* @__PURE__ */ suspend(
+    (): Codec<WaterfallChartAggregatedFieldWells> =>
+      Struct({
+        Categories: optionalKey(
           optionalRestJsonMember(
             Schema_Array(DimensionField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
+              isMinLength(0),
+              isMaxLength(200),
             ),
           ),
         ),
-        Values: Schema_optionalKey(
+        Values: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(MeasureField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
-            ),
+            Schema_Array(MeasureField).check(isMinLength(0), isMaxLength(200)),
           ),
         ),
-        Breakdowns: Schema_optionalKey(
+        Breakdowns: optionalKey(
           optionalRestJsonMember(
             Schema_Array(DimensionField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
+              isMinLength(0),
+              isMaxLength(200),
             ),
           ),
         ),
@@ -12577,24 +11935,18 @@ export type WaterfallChartAggregatedFieldWells = {
   readonly Breakdowns?: ReadonlyArray<DimensionField>;
 };
 
-export const WordCloudAggregatedFieldWells: Schema_Codec<WordCloudAggregatedFieldWells> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<WordCloudAggregatedFieldWells> =>
-      Schema_Struct({
-        GroupBy: Schema_optionalKey(
+export const WordCloudAggregatedFieldWells: Codec<WordCloudAggregatedFieldWells> =
+  /* @__PURE__ */ suspend(
+    (): Codec<WordCloudAggregatedFieldWells> =>
+      Struct({
+        GroupBy: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(DimensionField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(10),
-            ),
+            Schema_Array(DimensionField).check(isMinLength(0), isMaxLength(10)),
           ),
         ),
-        Size: Schema_optionalKey(
+        Size: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(MeasureField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(1),
-            ),
+            Schema_Array(MeasureField).check(isMinLength(0), isMaxLength(1)),
           ),
         ),
       }).annotate({ identifier: "WordCloudAggregatedFieldWells" }),
@@ -12605,26 +11957,26 @@ export type WordCloudAggregatedFieldWells = {
   readonly Size?: ReadonlyArray<MeasureField>;
 };
 
-export const TopBottomRankedComputation: Schema_Codec<TopBottomRankedComputation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopBottomRankedComputation> =>
-      Schema_Struct({
+export const TopBottomRankedComputation: Codec<TopBottomRankedComputation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopBottomRankedComputation> =>
+      Struct({
         ComputationId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        Name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        Category: Schema_optionalKey(optionalRestJsonMember(DimensionField)),
-        Value: Schema_optionalKey(optionalRestJsonMember(MeasureField)),
-        ResultSize: Schema_optionalKey(
+        Name: optionalKey(optionalRestJsonMember(Schema_String)),
+        Category: optionalKey(optionalRestJsonMember(DimensionField)),
+        Value: optionalKey(optionalRestJsonMember(MeasureField)),
+        ResultSize: optionalKey(
           optionalRestJsonMember(
             Schema_Number.check(
               Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(1).annotate({
+              isGreaterThanOrEqualTo(1).annotate({
                 expected: "a value greater than or equal to 1",
               }),
-              Schema_isLessThanOrEqualTo(20).annotate({
+              isLessThanOrEqualTo(20).annotate({
                 expected: "a value less than or equal to 20",
               }),
             ),
@@ -12643,35 +11995,33 @@ export type TopBottomRankedComputation = {
   readonly Type: TopBottomComputationType;
 };
 
-export const TopBottomMoversComputation: Schema_Codec<TopBottomMoversComputation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TopBottomMoversComputation> =>
-      Schema_Struct({
+export const TopBottomMoversComputation: Codec<TopBottomMoversComputation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TopBottomMoversComputation> =>
+      Struct({
         ComputationId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        Name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        Time: Schema_optionalKey(optionalRestJsonMember(DimensionField)),
-        Category: Schema_optionalKey(optionalRestJsonMember(DimensionField)),
-        Value: Schema_optionalKey(optionalRestJsonMember(MeasureField)),
-        MoverSize: Schema_optionalKey(
+        Name: optionalKey(optionalRestJsonMember(Schema_String)),
+        Time: optionalKey(optionalRestJsonMember(DimensionField)),
+        Category: optionalKey(optionalRestJsonMember(DimensionField)),
+        Value: optionalKey(optionalRestJsonMember(MeasureField)),
+        MoverSize: optionalKey(
           optionalRestJsonMember(
             Schema_Number.check(
               Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(1).annotate({
+              isGreaterThanOrEqualTo(1).annotate({
                 expected: "a value greater than or equal to 1",
               }),
-              Schema_isLessThanOrEqualTo(20).annotate({
+              isLessThanOrEqualTo(20).annotate({
                 expected: "a value less than or equal to 20",
               }),
             ),
           ),
         ),
-        SortOrder: Schema_optionalKey(
-          optionalRestJsonMember(TopBottomSortOrder),
-        ),
+        SortOrder: optionalKey(optionalRestJsonMember(TopBottomSortOrder)),
         Type: TopBottomComputationType,
       }).annotate({ identifier: "TopBottomMoversComputation" }),
   );
@@ -12687,18 +12037,18 @@ export type TopBottomMoversComputation = {
   readonly Type: TopBottomComputationType;
 };
 
-export const MaximumMinimumComputation: Schema_Codec<MaximumMinimumComputation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<MaximumMinimumComputation> =>
-      Schema_Struct({
+export const MaximumMinimumComputation: Codec<MaximumMinimumComputation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<MaximumMinimumComputation> =>
+      Struct({
         ComputationId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        Name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        Time: Schema_optionalKey(optionalRestJsonMember(DimensionField)),
-        Value: Schema_optionalKey(optionalRestJsonMember(MeasureField)),
+        Name: optionalKey(optionalRestJsonMember(Schema_String)),
+        Time: optionalKey(optionalRestJsonMember(DimensionField)),
+        Value: optionalKey(optionalRestJsonMember(MeasureField)),
         Type: MaximumMinimumComputationType,
       }).annotate({ identifier: "MaximumMinimumComputation" }),
   );
@@ -12711,19 +12061,19 @@ export type MaximumMinimumComputation = {
   readonly Type: MaximumMinimumComputationType;
 };
 
-export const MetricComparisonComputation: Schema_Codec<MetricComparisonComputation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<MetricComparisonComputation> =>
-      Schema_Struct({
+export const MetricComparisonComputation: Codec<MetricComparisonComputation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<MetricComparisonComputation> =>
+      Struct({
         ComputationId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        Name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        Time: Schema_optionalKey(optionalRestJsonMember(DimensionField)),
-        FromValue: Schema_optionalKey(optionalRestJsonMember(MeasureField)),
-        TargetValue: Schema_optionalKey(optionalRestJsonMember(MeasureField)),
+        Name: optionalKey(optionalRestJsonMember(Schema_String)),
+        Time: optionalKey(optionalRestJsonMember(DimensionField)),
+        FromValue: optionalKey(optionalRestJsonMember(MeasureField)),
+        TargetValue: optionalKey(optionalRestJsonMember(MeasureField)),
       }).annotate({ identifier: "MetricComparisonComputation" }),
   );
 
@@ -12735,18 +12085,18 @@ export type MetricComparisonComputation = {
   readonly TargetValue?: MeasureField;
 };
 
-export const PeriodOverPeriodComputation: Schema_Codec<PeriodOverPeriodComputation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PeriodOverPeriodComputation> =>
-      Schema_Struct({
+export const PeriodOverPeriodComputation: Codec<PeriodOverPeriodComputation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PeriodOverPeriodComputation> =>
+      Struct({
         ComputationId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        Name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        Time: Schema_optionalKey(optionalRestJsonMember(DimensionField)),
-        Value: Schema_optionalKey(optionalRestJsonMember(MeasureField)),
+        Name: optionalKey(optionalRestJsonMember(Schema_String)),
+        Time: optionalKey(optionalRestJsonMember(DimensionField)),
+        Value: optionalKey(optionalRestJsonMember(MeasureField)),
       }).annotate({ identifier: "PeriodOverPeriodComputation" }),
   );
 
@@ -12757,19 +12107,19 @@ export type PeriodOverPeriodComputation = {
   readonly Value?: MeasureField;
 };
 
-export const PeriodToDateComputation: Schema_Codec<PeriodToDateComputation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PeriodToDateComputation> =>
-      Schema_Struct({
+export const PeriodToDateComputation: Codec<PeriodToDateComputation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PeriodToDateComputation> =>
+      Struct({
         ComputationId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        Name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        Time: Schema_optionalKey(optionalRestJsonMember(DimensionField)),
-        Value: Schema_optionalKey(optionalRestJsonMember(MeasureField)),
-        PeriodTimeGranularity: Schema_optionalKey(
+        Name: optionalKey(optionalRestJsonMember(Schema_String)),
+        Time: optionalKey(optionalRestJsonMember(DimensionField)),
+        Value: optionalKey(optionalRestJsonMember(MeasureField)),
+        PeriodTimeGranularity: optionalKey(
           optionalRestJsonMember(TimeGranularity),
         ),
       }).annotate({ identifier: "PeriodToDateComputation" }),
@@ -12783,17 +12133,17 @@ export type PeriodToDateComputation = {
   readonly PeriodTimeGranularity?: TimeGranularity;
 };
 
-export const UniqueValuesComputation: Schema_Codec<UniqueValuesComputation> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<UniqueValuesComputation> =>
-      Schema_Struct({
+export const UniqueValuesComputation: Codec<UniqueValuesComputation> =
+  /* @__PURE__ */ suspend(
+    (): Codec<UniqueValuesComputation> =>
+      Struct({
         ComputationId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        Name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        Category: Schema_optionalKey(optionalRestJsonMember(DimensionField)),
+        Name: optionalKey(optionalRestJsonMember(Schema_String)),
+        Category: optionalKey(optionalRestJsonMember(DimensionField)),
       }).annotate({ identifier: "UniqueValuesComputation" }),
   );
 
@@ -12803,32 +12153,29 @@ export type UniqueValuesComputation = {
   readonly Category?: DimensionField;
 };
 
-export const SankeyDiagramAggregatedFieldWells: Schema_Codec<SankeyDiagramAggregatedFieldWells> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SankeyDiagramAggregatedFieldWells> =>
-      Schema_Struct({
-        Source: Schema_optionalKey(
+export const SankeyDiagramAggregatedFieldWells: Codec<SankeyDiagramAggregatedFieldWells> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SankeyDiagramAggregatedFieldWells> =>
+      Struct({
+        Source: optionalKey(
           optionalRestJsonMember(
             Schema_Array(DimensionField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
+              isMinLength(0),
+              isMaxLength(200),
             ),
           ),
         ),
-        Destination: Schema_optionalKey(
+        Destination: optionalKey(
           optionalRestJsonMember(
             Schema_Array(DimensionField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
+              isMinLength(0),
+              isMaxLength(200),
             ),
           ),
         ),
-        Weight: Schema_optionalKey(
+        Weight: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(MeasureField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
-            ),
+            Schema_Array(MeasureField).check(isMinLength(0), isMaxLength(200)),
           ),
         ),
       }).annotate({ identifier: "SankeyDiagramAggregatedFieldWells" }),
@@ -12840,32 +12187,23 @@ export type SankeyDiagramAggregatedFieldWells = {
   readonly Weight?: ReadonlyArray<MeasureField>;
 };
 
-export const RadarChartAggregatedFieldWells: Schema_Codec<RadarChartAggregatedFieldWells> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RadarChartAggregatedFieldWells> =>
-      Schema_Struct({
-        Category: Schema_optionalKey(
+export const RadarChartAggregatedFieldWells: Codec<RadarChartAggregatedFieldWells> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RadarChartAggregatedFieldWells> =>
+      Struct({
+        Category: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(DimensionField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(1),
-            ),
+            Schema_Array(DimensionField).check(isMinLength(0), isMaxLength(1)),
           ),
         ),
-        Color: Schema_optionalKey(
+        Color: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(DimensionField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(1),
-            ),
+            Schema_Array(DimensionField).check(isMinLength(0), isMaxLength(1)),
           ),
         ),
-        Values: Schema_optionalKey(
+        Values: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(MeasureField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(20),
-            ),
+            Schema_Array(MeasureField).check(isMinLength(0), isMaxLength(20)),
           ),
         ),
       }).annotate({ identifier: "RadarChartAggregatedFieldWells" }),
@@ -12877,32 +12215,26 @@ export type RadarChartAggregatedFieldWells = {
   readonly Values?: ReadonlyArray<MeasureField>;
 };
 
-export const Sheet: Schema_Codec<Sheet> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Sheet> =>
-    Schema_Struct({
-      SheetId: Schema_optionalKey(
+export const Sheet: Codec<Sheet> = /* @__PURE__ */ suspend(
+  (): Codec<Sheet> =>
+    Struct({
+      SheetId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(512),
+            isMinLength(1),
+            isMaxCodePoints(512),
             schemaPattern_8,
           ),
         ),
       ),
-      Name: Schema_optionalKey(
+      Name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
         ),
       ),
-      Images: Schema_optionalKey(
+      Images: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(SheetImage).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(10),
-          ),
+          Schema_Array(SheetImage).check(isMinLength(0), isMaxLength(10)),
         ),
       ),
     }).annotate({ identifier: "Sheet" }),
@@ -12914,22 +12246,20 @@ export type Sheet = {
   readonly Images?: ReadonlyArray<SheetImage>;
 };
 
-export const PluginVisualConfiguration: Schema_Codec<PluginVisualConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PluginVisualConfiguration> =>
-      Schema_Struct({
-        FieldWells: Schema_optionalKey(
+export const PluginVisualConfiguration: Codec<PluginVisualConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PluginVisualConfiguration> =>
+      Struct({
+        FieldWells: optionalKey(
           optionalRestJsonMember(
             Schema_Array(PluginVisualFieldWell).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(10),
+              isMinLength(0),
+              isMaxLength(10),
             ),
           ),
         ),
-        VisualOptions: Schema_optionalKey(
-          optionalRestJsonMember(PluginVisualOptions),
-        ),
-        SortConfiguration: Schema_optionalKey(
+        VisualOptions: optionalKey(optionalRestJsonMember(PluginVisualOptions)),
+        SortConfiguration: optionalKey(
           optionalRestJsonMember(PluginVisualSortConfiguration),
         ),
       }).annotate({ identifier: "PluginVisualConfiguration" }),
@@ -12941,32 +12271,29 @@ export type PluginVisualConfiguration = {
   readonly SortConfiguration?: PluginVisualSortConfiguration;
 };
 
-export const TableFieldWells: Schema_Codec<TableFieldWells> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableFieldWells> =>
-      Schema_Struct({
-        TableAggregatedFieldWells: Schema_optionalKey(
-          optionalRestJsonMember(TableAggregatedFieldWells),
-        ),
-        TableUnaggregatedFieldWells: Schema_optionalKey(
-          optionalRestJsonMember(TableUnaggregatedFieldWells),
-        ),
-      }).annotate({ identifier: "TableFieldWells" }),
-  );
+export const TableFieldWells: Codec<TableFieldWells> = /* @__PURE__ */ suspend(
+  (): Codec<TableFieldWells> =>
+    Struct({
+      TableAggregatedFieldWells: optionalKey(
+        optionalRestJsonMember(TableAggregatedFieldWells),
+      ),
+      TableUnaggregatedFieldWells: optionalKey(
+        optionalRestJsonMember(TableUnaggregatedFieldWells),
+      ),
+    }).annotate({ identifier: "TableFieldWells" }),
+);
 
 export type TableFieldWells = {
   readonly TableAggregatedFieldWells?: TableAggregatedFieldWells;
   readonly TableUnaggregatedFieldWells?: TableUnaggregatedFieldWells;
 };
 
-export const TableInlineVisualization: Schema_Codec<TableInlineVisualization> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableInlineVisualization> =>
-      Schema_Struct({
-        DataBars: Schema_optionalKey(optionalRestJsonMember(DataBarsOptions)),
-        Sparklines: Schema_optionalKey(
-          optionalRestJsonMember(SparklinesOptions),
-        ),
+export const TableInlineVisualization: Codec<TableInlineVisualization> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableInlineVisualization> =>
+      Struct({
+        DataBars: optionalKey(optionalRestJsonMember(DataBarsOptions)),
+        Sparklines: optionalKey(optionalRestJsonMember(SparklinesOptions)),
       }).annotate({ identifier: "TableInlineVisualization" }),
   );
 
@@ -12975,11 +12302,11 @@ export type TableInlineVisualization = {
   readonly Sparklines?: SparklinesOptions;
 };
 
-export const PivotTableFieldWells: Schema_Codec<PivotTableFieldWells> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotTableFieldWells> =>
-      Schema_Struct({
-        PivotTableAggregatedFieldWells: Schema_optionalKey(
+export const PivotTableFieldWells: Codec<PivotTableFieldWells> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotTableFieldWells> =>
+      Struct({
+        PivotTableAggregatedFieldWells: optionalKey(
           optionalRestJsonMember(PivotTableAggregatedFieldWells),
         ),
       }).annotate({ identifier: "PivotTableFieldWells" }),
@@ -12989,11 +12316,11 @@ export type PivotTableFieldWells = {
   readonly PivotTableAggregatedFieldWells?: PivotTableAggregatedFieldWells;
 };
 
-export const PieChartFieldWells: Schema_Codec<PieChartFieldWells> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PieChartFieldWells> =>
-      Schema_Struct({
-        PieChartAggregatedFieldWells: Schema_optionalKey(
+export const PieChartFieldWells: Codec<PieChartFieldWells> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PieChartFieldWells> =>
+      Struct({
+        PieChartAggregatedFieldWells: optionalKey(
           optionalRestJsonMember(PieChartAggregatedFieldWells),
         ),
       }).annotate({ identifier: "PieChartFieldWells" }),
@@ -13003,11 +12330,11 @@ export type PieChartFieldWells = {
   readonly PieChartAggregatedFieldWells?: PieChartAggregatedFieldWells;
 };
 
-export const TreeMapFieldWells: Schema_Codec<TreeMapFieldWells> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TreeMapFieldWells> =>
-      Schema_Struct({
-        TreeMapAggregatedFieldWells: Schema_optionalKey(
+export const TreeMapFieldWells: Codec<TreeMapFieldWells> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TreeMapFieldWells> =>
+      Struct({
+        TreeMapAggregatedFieldWells: optionalKey(
           optionalRestJsonMember(TreeMapAggregatedFieldWells),
         ),
       }).annotate({ identifier: "TreeMapFieldWells" }),
@@ -13017,14 +12344,14 @@ export type TreeMapFieldWells = {
   readonly TreeMapAggregatedFieldWells?: TreeMapAggregatedFieldWells;
 };
 
-export const ScatterPlotFieldWells: Schema_Codec<ScatterPlotFieldWells> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ScatterPlotFieldWells> =>
-      Schema_Struct({
-        ScatterPlotCategoricallyAggregatedFieldWells: Schema_optionalKey(
+export const ScatterPlotFieldWells: Codec<ScatterPlotFieldWells> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ScatterPlotFieldWells> =>
+      Struct({
+        ScatterPlotCategoricallyAggregatedFieldWells: optionalKey(
           optionalRestJsonMember(ScatterPlotCategoricallyAggregatedFieldWells),
         ),
-        ScatterPlotUnaggregatedFieldWells: Schema_optionalKey(
+        ScatterPlotUnaggregatedFieldWells: optionalKey(
           optionalRestJsonMember(ScatterPlotUnaggregatedFieldWells),
         ),
       }).annotate({ identifier: "ScatterPlotFieldWells" }),
@@ -13035,11 +12362,11 @@ export type ScatterPlotFieldWells = {
   readonly ScatterPlotUnaggregatedFieldWells?: ScatterPlotUnaggregatedFieldWells;
 };
 
-export const WaterfallChartFieldWells: Schema_Codec<WaterfallChartFieldWells> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<WaterfallChartFieldWells> =>
-      Schema_Struct({
-        WaterfallChartAggregatedFieldWells: Schema_optionalKey(
+export const WaterfallChartFieldWells: Codec<WaterfallChartFieldWells> =
+  /* @__PURE__ */ suspend(
+    (): Codec<WaterfallChartFieldWells> =>
+      Struct({
+        WaterfallChartAggregatedFieldWells: optionalKey(
           optionalRestJsonMember(WaterfallChartAggregatedFieldWells),
         ),
       }).annotate({ identifier: "WaterfallChartFieldWells" }),
@@ -13049,11 +12376,11 @@ export type WaterfallChartFieldWells = {
   readonly WaterfallChartAggregatedFieldWells?: WaterfallChartAggregatedFieldWells;
 };
 
-export const WordCloudFieldWells: Schema_Codec<WordCloudFieldWells> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<WordCloudFieldWells> =>
-      Schema_Struct({
-        WordCloudAggregatedFieldWells: Schema_optionalKey(
+export const WordCloudFieldWells: Codec<WordCloudFieldWells> =
+  /* @__PURE__ */ suspend(
+    (): Codec<WordCloudFieldWells> =>
+      Struct({
+        WordCloudAggregatedFieldWells: optionalKey(
           optionalRestJsonMember(WordCloudAggregatedFieldWells),
         ),
       }).annotate({ identifier: "WordCloudFieldWells" }),
@@ -13063,11 +12390,11 @@ export type WordCloudFieldWells = {
   readonly WordCloudAggregatedFieldWells?: WordCloudAggregatedFieldWells;
 };
 
-export const SankeyDiagramFieldWells: Schema_Codec<SankeyDiagramFieldWells> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SankeyDiagramFieldWells> =>
-      Schema_Struct({
-        SankeyDiagramAggregatedFieldWells: Schema_optionalKey(
+export const SankeyDiagramFieldWells: Codec<SankeyDiagramFieldWells> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SankeyDiagramFieldWells> =>
+      Struct({
+        SankeyDiagramAggregatedFieldWells: optionalKey(
           optionalRestJsonMember(SankeyDiagramAggregatedFieldWells),
         ),
       }).annotate({ identifier: "SankeyDiagramFieldWells" }),
@@ -13077,11 +12404,11 @@ export type SankeyDiagramFieldWells = {
   readonly SankeyDiagramAggregatedFieldWells?: SankeyDiagramAggregatedFieldWells;
 };
 
-export const RadarChartFieldWells: Schema_Codec<RadarChartFieldWells> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RadarChartFieldWells> =>
-      Schema_Struct({
-        RadarChartAggregatedFieldWells: Schema_optionalKey(
+export const RadarChartFieldWells: Codec<RadarChartFieldWells> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RadarChartFieldWells> =>
+      Struct({
+        RadarChartAggregatedFieldWells: optionalKey(
           optionalRestJsonMember(RadarChartAggregatedFieldWells),
         ),
       }).annotate({ identifier: "RadarChartFieldWells" }),
@@ -13091,71 +12418,60 @@ export type RadarChartFieldWells = {
   readonly RadarChartAggregatedFieldWells?: RadarChartAggregatedFieldWells;
 };
 
-export const TemplateVersion: Schema_Codec<TemplateVersion> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TemplateVersion> =>
-      Schema_Struct({
-        CreatedTime: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Number.annotate({ format: "double" }).check(
-              Schema_isFinite(),
-            ),
+export const TemplateVersion: Codec<TemplateVersion> = /* @__PURE__ */ suspend(
+  (): Codec<TemplateVersion> =>
+    Struct({
+      CreatedTime: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+        ),
+      ),
+      Errors: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(TemplateError).check(isMinLength(1)),
+        ),
+      ),
+      VersionNumber: optionalKey(
+        optionalRestJsonMember(
+          Schema_Number.check(
+            Schema_isFinite(),
+            isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
           ),
         ),
-        Errors: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(TemplateError).check(Schema_isMinLength(1)),
+      ),
+      Status: optionalKey(optionalRestJsonMember(ResourceStatus)),
+      DataSetConfigurations: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(DataSetConfiguration).check(
+            isMinLength(0),
+            isMaxLength(30),
           ),
         ),
-        VersionNumber: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Number.check(
-              Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(1).annotate({
-                expected: "a value greater than or equal to 1",
-              }),
-            ),
+      ),
+      TopicConfigurations: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(TopicConfiguration).check(
+            isMinLength(0),
+            isMaxLength(30),
           ),
         ),
-        Status: Schema_optionalKey(optionalRestJsonMember(ResourceStatus)),
-        DataSetConfigurations: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(DataSetConfiguration).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(30),
-            ),
-          ),
+      ),
+      Description: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(512)),
         ),
-        TopicConfigurations: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(TopicConfiguration).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(30),
-            ),
-          ),
+      ),
+      SourceEntityArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      ThemeArn: optionalKey(optionalRestJsonMember(Schema_String)),
+      Sheets: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(Sheet).check(isMinLength(0), isMaxLength(20)),
         ),
-        Description: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(512),
-            ),
-          ),
-        ),
-        SourceEntityArn: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String),
-        ),
-        ThemeArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-        Sheets: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(Sheet).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(20),
-            ),
-          ),
-        ),
-      }).annotate({ identifier: "TemplateVersion" }),
-  );
+      ),
+    }).annotate({ identifier: "TemplateVersion" }),
+);
 
 export type TemplateVersion = {
   readonly CreatedTime?: typeof Schema_Number.Type;
@@ -13170,20 +12486,19 @@ export type TemplateVersion = {
   readonly Sheets?: ReadonlyArray<Sheet>;
 };
 
-export const NestedFilter: Schema_Codec<NestedFilter> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<NestedFilter> =>
-      Schema_Struct({
-        FilterId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-          schemaPattern_8,
-        ),
-        Column: ColumnIdentifier,
-        IncludeInnerSet: Schema_Boolean.annotate({ default: false }),
-        InnerFilter: InnerFilter,
-      }).annotate({ identifier: "NestedFilter" }),
-  );
+export const NestedFilter: Codec<NestedFilter> = /* @__PURE__ */ suspend(
+  (): Codec<NestedFilter> =>
+    Struct({
+      FilterId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(512),
+        schemaPattern_8,
+      ),
+      Column: ColumnIdentifier,
+      IncludeInnerSet: Schema_Boolean.annotate({ default: false }),
+      InnerFilter: InnerFilter,
+    }).annotate({ identifier: "NestedFilter" }),
+);
 
 export type NestedFilter = {
   readonly FilterId: typeof Schema_String.Type;
@@ -13192,43 +12507,35 @@ export type NestedFilter = {
   readonly InnerFilter: InnerFilter;
 };
 
-export const PluginVisual: Schema_Codec<PluginVisual> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PluginVisual> =>
-      Schema_Struct({
-        VisualId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-          schemaPattern_8,
-        ),
-        PluginArn: Schema_String,
-        Title: Schema_optionalKey(
-          optionalRestJsonMember(VisualTitleLabelOptions),
-        ),
-        Subtitle: Schema_optionalKey(
-          optionalRestJsonMember(VisualSubtitleLabelOptions),
-        ),
-        ChartConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(PluginVisualConfiguration),
-        ),
-        Actions: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(VisualCustomAction).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(10),
-            ),
+export const PluginVisual: Codec<PluginVisual> = /* @__PURE__ */ suspend(
+  (): Codec<PluginVisual> =>
+    Struct({
+      VisualId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(512),
+        schemaPattern_8,
+      ),
+      PluginArn: Schema_String,
+      Title: optionalKey(optionalRestJsonMember(VisualTitleLabelOptions)),
+      Subtitle: optionalKey(optionalRestJsonMember(VisualSubtitleLabelOptions)),
+      ChartConfiguration: optionalKey(
+        optionalRestJsonMember(PluginVisualConfiguration),
+      ),
+      Actions: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(VisualCustomAction).check(
+            isMinLength(0),
+            isMaxLength(10),
           ),
         ),
-        VisualContentAltText: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1024),
-            ),
-          ),
+      ),
+      VisualContentAltText: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
         ),
-      }).annotate({ identifier: "PluginVisual" }),
-  );
+      ),
+    }).annotate({ identifier: "PluginVisual" }),
+);
 
 export type PluginVisual = {
   readonly VisualId: typeof Schema_String.Type;
@@ -13240,35 +12547,33 @@ export type PluginVisual = {
   readonly VisualContentAltText?: typeof Schema_String.Type;
 };
 
-export const TableConfiguration: Schema_Codec<TableConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableConfiguration> =>
-      Schema_Struct({
-        FieldWells: Schema_optionalKey(optionalRestJsonMember(TableFieldWells)),
-        SortConfiguration: Schema_optionalKey(
+export const TableConfiguration: Codec<TableConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TableConfiguration> =>
+      Struct({
+        FieldWells: optionalKey(optionalRestJsonMember(TableFieldWells)),
+        SortConfiguration: optionalKey(
           optionalRestJsonMember(TableSortConfiguration),
         ),
-        TableOptions: Schema_optionalKey(optionalRestJsonMember(TableOptions)),
-        TotalOptions: Schema_optionalKey(optionalRestJsonMember(TotalOptions)),
-        FieldOptions: Schema_optionalKey(
-          optionalRestJsonMember(TableFieldOptions),
-        ),
-        PaginatedReportOptions: Schema_optionalKey(
+        TableOptions: optionalKey(optionalRestJsonMember(TableOptions)),
+        TotalOptions: optionalKey(optionalRestJsonMember(TotalOptions)),
+        FieldOptions: optionalKey(optionalRestJsonMember(TableFieldOptions)),
+        PaginatedReportOptions: optionalKey(
           optionalRestJsonMember(TablePaginatedReportOptions),
         ),
-        TableInlineVisualizations: Schema_optionalKey(
+        TableInlineVisualizations: optionalKey(
           optionalRestJsonMember(
             Schema_Array(TableInlineVisualization).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
+              isMinLength(0),
+              isMaxLength(200),
             ),
           ),
         ),
-        Tooltip: Schema_optionalKey(optionalRestJsonMember(TooltipOptions)),
-        DashboardCustomizationVisualOptions: Schema_optionalKey(
+        Tooltip: optionalKey(optionalRestJsonMember(TooltipOptions)),
+        DashboardCustomizationVisualOptions: optionalKey(
           optionalRestJsonMember(DashboardCustomizationVisualOptions),
         ),
-        Interactions: Schema_optionalKey(
+        Interactions: optionalKey(
           optionalRestJsonMember(VisualInteractionOptions),
         ),
       }).annotate({ identifier: "TableConfiguration" }),
@@ -13287,33 +12592,29 @@ export type TableConfiguration = {
   readonly Interactions?: VisualInteractionOptions;
 };
 
-export const PivotTableConfiguration: Schema_Codec<PivotTableConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotTableConfiguration> =>
-      Schema_Struct({
-        FieldWells: Schema_optionalKey(
-          optionalRestJsonMember(PivotTableFieldWells),
-        ),
-        SortConfiguration: Schema_optionalKey(
+export const PivotTableConfiguration: Codec<PivotTableConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotTableConfiguration> =>
+      Struct({
+        FieldWells: optionalKey(optionalRestJsonMember(PivotTableFieldWells)),
+        SortConfiguration: optionalKey(
           optionalRestJsonMember(PivotTableSortConfiguration),
         ),
-        TableOptions: Schema_optionalKey(
-          optionalRestJsonMember(PivotTableOptions),
-        ),
-        TotalOptions: Schema_optionalKey(
+        TableOptions: optionalKey(optionalRestJsonMember(PivotTableOptions)),
+        TotalOptions: optionalKey(
           optionalRestJsonMember(PivotTableTotalOptions),
         ),
-        FieldOptions: Schema_optionalKey(
+        FieldOptions: optionalKey(
           optionalRestJsonMember(PivotTableFieldOptions),
         ),
-        PaginatedReportOptions: Schema_optionalKey(
+        PaginatedReportOptions: optionalKey(
           optionalRestJsonMember(PivotTablePaginatedReportOptions),
         ),
-        Tooltip: Schema_optionalKey(optionalRestJsonMember(TooltipOptions)),
-        DashboardCustomizationVisualOptions: Schema_optionalKey(
+        Tooltip: optionalKey(optionalRestJsonMember(TooltipOptions)),
+        DashboardCustomizationVisualOptions: optionalKey(
           optionalRestJsonMember(DashboardCustomizationVisualOptions),
         ),
-        Interactions: Schema_optionalKey(
+        Interactions: optionalKey(
           optionalRestJsonMember(VisualInteractionOptions),
         ),
       }).annotate({ identifier: "PivotTableConfiguration" }),
@@ -13331,43 +12632,37 @@ export type PivotTableConfiguration = {
   readonly Interactions?: VisualInteractionOptions;
 };
 
-export const PieChartConfiguration: Schema_Codec<PieChartConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PieChartConfiguration> =>
-      Schema_Struct({
-        FieldWells: Schema_optionalKey(
-          optionalRestJsonMember(PieChartFieldWells),
-        ),
-        SortConfiguration: Schema_optionalKey(
+export const PieChartConfiguration: Codec<PieChartConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PieChartConfiguration> =>
+      Struct({
+        FieldWells: optionalKey(optionalRestJsonMember(PieChartFieldWells)),
+        SortConfiguration: optionalKey(
           optionalRestJsonMember(PieChartSortConfiguration),
         ),
-        DonutOptions: Schema_optionalKey(optionalRestJsonMember(DonutOptions)),
-        SmallMultiplesOptions: Schema_optionalKey(
+        DonutOptions: optionalKey(optionalRestJsonMember(DonutOptions)),
+        SmallMultiplesOptions: optionalKey(
           optionalRestJsonMember(SmallMultiplesOptions),
         ),
-        CategoryLabelOptions: Schema_optionalKey(
+        CategoryLabelOptions: optionalKey(
           optionalRestJsonMember(ChartAxisLabelOptions),
         ),
-        ValueLabelOptions: Schema_optionalKey(
+        ValueLabelOptions: optionalKey(
           optionalRestJsonMember(ChartAxisLabelOptions),
         ),
-        Legend: Schema_optionalKey(optionalRestJsonMember(LegendOptions)),
-        DataLabels: Schema_optionalKey(
-          optionalRestJsonMember(DataLabelOptions),
-        ),
-        Tooltip: Schema_optionalKey(optionalRestJsonMember(TooltipOptions)),
-        VisualPalette: Schema_optionalKey(
-          optionalRestJsonMember(VisualPalette),
-        ),
-        ContributionAnalysisDefaults: Schema_optionalKey(
+        Legend: optionalKey(optionalRestJsonMember(LegendOptions)),
+        DataLabels: optionalKey(optionalRestJsonMember(DataLabelOptions)),
+        Tooltip: optionalKey(optionalRestJsonMember(TooltipOptions)),
+        VisualPalette: optionalKey(optionalRestJsonMember(VisualPalette)),
+        ContributionAnalysisDefaults: optionalKey(
           optionalRestJsonMember(
             Schema_Array(ContributionAnalysisDefault).check(
-              Schema_isMinLength(1),
-              Schema_isMaxLength(200),
+              isMinLength(1),
+              isMaxLength(200),
             ),
           ),
         ),
-        Interactions: Schema_optionalKey(
+        Interactions: optionalKey(
           optionalRestJsonMember(VisualInteractionOptions),
         ),
       }).annotate({ identifier: "PieChartConfiguration" }),
@@ -13388,32 +12683,28 @@ export type PieChartConfiguration = {
   readonly Interactions?: VisualInteractionOptions;
 };
 
-export const TreeMapConfiguration: Schema_Codec<TreeMapConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TreeMapConfiguration> =>
-      Schema_Struct({
-        FieldWells: Schema_optionalKey(
-          optionalRestJsonMember(TreeMapFieldWells),
-        ),
-        SortConfiguration: Schema_optionalKey(
+export const TreeMapConfiguration: Codec<TreeMapConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TreeMapConfiguration> =>
+      Struct({
+        FieldWells: optionalKey(optionalRestJsonMember(TreeMapFieldWells)),
+        SortConfiguration: optionalKey(
           optionalRestJsonMember(TreeMapSortConfiguration),
         ),
-        GroupLabelOptions: Schema_optionalKey(
+        GroupLabelOptions: optionalKey(
           optionalRestJsonMember(ChartAxisLabelOptions),
         ),
-        SizeLabelOptions: Schema_optionalKey(
+        SizeLabelOptions: optionalKey(
           optionalRestJsonMember(ChartAxisLabelOptions),
         ),
-        ColorLabelOptions: Schema_optionalKey(
+        ColorLabelOptions: optionalKey(
           optionalRestJsonMember(ChartAxisLabelOptions),
         ),
-        ColorScale: Schema_optionalKey(optionalRestJsonMember(ColorScale)),
-        Legend: Schema_optionalKey(optionalRestJsonMember(LegendOptions)),
-        DataLabels: Schema_optionalKey(
-          optionalRestJsonMember(DataLabelOptions),
-        ),
-        Tooltip: Schema_optionalKey(optionalRestJsonMember(TooltipOptions)),
-        Interactions: Schema_optionalKey(
+        ColorScale: optionalKey(optionalRestJsonMember(ColorScale)),
+        Legend: optionalKey(optionalRestJsonMember(LegendOptions)),
+        DataLabels: optionalKey(optionalRestJsonMember(DataLabelOptions)),
+        Tooltip: optionalKey(optionalRestJsonMember(TooltipOptions)),
+        Interactions: optionalKey(
           optionalRestJsonMember(VisualInteractionOptions),
         ),
       }).annotate({ identifier: "TreeMapConfiguration" }),
@@ -13432,37 +12723,31 @@ export type TreeMapConfiguration = {
   readonly Interactions?: VisualInteractionOptions;
 };
 
-export const ScatterPlotConfiguration: Schema_Codec<ScatterPlotConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ScatterPlotConfiguration> =>
-      Schema_Struct({
-        FieldWells: Schema_optionalKey(
-          optionalRestJsonMember(ScatterPlotFieldWells),
-        ),
-        SortConfiguration: Schema_optionalKey(
+export const ScatterPlotConfiguration: Codec<ScatterPlotConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ScatterPlotConfiguration> =>
+      Struct({
+        FieldWells: optionalKey(optionalRestJsonMember(ScatterPlotFieldWells)),
+        SortConfiguration: optionalKey(
           optionalRestJsonMember(ScatterPlotSortConfiguration),
         ),
-        XAxisLabelOptions: Schema_optionalKey(
+        XAxisLabelOptions: optionalKey(
           optionalRestJsonMember(ChartAxisLabelOptions),
         ),
-        XAxisDisplayOptions: Schema_optionalKey(
+        XAxisDisplayOptions: optionalKey(
           optionalRestJsonMember(AxisDisplayOptions),
         ),
-        YAxisLabelOptions: Schema_optionalKey(
+        YAxisLabelOptions: optionalKey(
           optionalRestJsonMember(ChartAxisLabelOptions),
         ),
-        YAxisDisplayOptions: Schema_optionalKey(
+        YAxisDisplayOptions: optionalKey(
           optionalRestJsonMember(AxisDisplayOptions),
         ),
-        Legend: Schema_optionalKey(optionalRestJsonMember(LegendOptions)),
-        DataLabels: Schema_optionalKey(
-          optionalRestJsonMember(DataLabelOptions),
-        ),
-        Tooltip: Schema_optionalKey(optionalRestJsonMember(TooltipOptions)),
-        VisualPalette: Schema_optionalKey(
-          optionalRestJsonMember(VisualPalette),
-        ),
-        Interactions: Schema_optionalKey(
+        Legend: optionalKey(optionalRestJsonMember(LegendOptions)),
+        DataLabels: optionalKey(optionalRestJsonMember(DataLabelOptions)),
+        Tooltip: optionalKey(optionalRestJsonMember(TooltipOptions)),
+        VisualPalette: optionalKey(optionalRestJsonMember(VisualPalette)),
+        Interactions: optionalKey(
           optionalRestJsonMember(VisualInteractionOptions),
         ),
       }).annotate({ identifier: "ScatterPlotConfiguration" }),
@@ -13482,42 +12767,38 @@ export type ScatterPlotConfiguration = {
   readonly Interactions?: VisualInteractionOptions;
 };
 
-export const WaterfallChartConfiguration: Schema_Codec<WaterfallChartConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<WaterfallChartConfiguration> =>
-      Schema_Struct({
-        FieldWells: Schema_optionalKey(
+export const WaterfallChartConfiguration: Codec<WaterfallChartConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<WaterfallChartConfiguration> =>
+      Struct({
+        FieldWells: optionalKey(
           optionalRestJsonMember(WaterfallChartFieldWells),
         ),
-        SortConfiguration: Schema_optionalKey(
+        SortConfiguration: optionalKey(
           optionalRestJsonMember(WaterfallChartSortConfiguration),
         ),
-        WaterfallChartOptions: Schema_optionalKey(
+        WaterfallChartOptions: optionalKey(
           optionalRestJsonMember(WaterfallChartOptions),
         ),
-        CategoryAxisLabelOptions: Schema_optionalKey(
+        CategoryAxisLabelOptions: optionalKey(
           optionalRestJsonMember(ChartAxisLabelOptions),
         ),
-        CategoryAxisDisplayOptions: Schema_optionalKey(
+        CategoryAxisDisplayOptions: optionalKey(
           optionalRestJsonMember(AxisDisplayOptions),
         ),
-        PrimaryYAxisLabelOptions: Schema_optionalKey(
+        PrimaryYAxisLabelOptions: optionalKey(
           optionalRestJsonMember(ChartAxisLabelOptions),
         ),
-        PrimaryYAxisDisplayOptions: Schema_optionalKey(
+        PrimaryYAxisDisplayOptions: optionalKey(
           optionalRestJsonMember(AxisDisplayOptions),
         ),
-        Legend: Schema_optionalKey(optionalRestJsonMember(LegendOptions)),
-        DataLabels: Schema_optionalKey(
-          optionalRestJsonMember(DataLabelOptions),
-        ),
-        VisualPalette: Schema_optionalKey(
-          optionalRestJsonMember(VisualPalette),
-        ),
-        ColorConfiguration: Schema_optionalKey(
+        Legend: optionalKey(optionalRestJsonMember(LegendOptions)),
+        DataLabels: optionalKey(optionalRestJsonMember(DataLabelOptions)),
+        VisualPalette: optionalKey(optionalRestJsonMember(VisualPalette)),
+        ColorConfiguration: optionalKey(
           optionalRestJsonMember(WaterfallChartColorConfiguration),
         ),
-        Interactions: Schema_optionalKey(
+        Interactions: optionalKey(
           optionalRestJsonMember(VisualInteractionOptions),
         ),
       }).annotate({ identifier: "WaterfallChartConfiguration" }),
@@ -13538,23 +12819,19 @@ export type WaterfallChartConfiguration = {
   readonly Interactions?: VisualInteractionOptions;
 };
 
-export const WordCloudChartConfiguration: Schema_Codec<WordCloudChartConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<WordCloudChartConfiguration> =>
-      Schema_Struct({
-        FieldWells: Schema_optionalKey(
-          optionalRestJsonMember(WordCloudFieldWells),
-        ),
-        SortConfiguration: Schema_optionalKey(
+export const WordCloudChartConfiguration: Codec<WordCloudChartConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<WordCloudChartConfiguration> =>
+      Struct({
+        FieldWells: optionalKey(optionalRestJsonMember(WordCloudFieldWells)),
+        SortConfiguration: optionalKey(
           optionalRestJsonMember(WordCloudSortConfiguration),
         ),
-        CategoryLabelOptions: Schema_optionalKey(
+        CategoryLabelOptions: optionalKey(
           optionalRestJsonMember(ChartAxisLabelOptions),
         ),
-        WordCloudOptions: Schema_optionalKey(
-          optionalRestJsonMember(WordCloudOptions),
-        ),
-        Interactions: Schema_optionalKey(
+        WordCloudOptions: optionalKey(optionalRestJsonMember(WordCloudOptions)),
+        Interactions: optionalKey(
           optionalRestJsonMember(VisualInteractionOptions),
         ),
       }).annotate({ identifier: "WordCloudChartConfiguration" }),
@@ -13568,20 +12845,18 @@ export type WordCloudChartConfiguration = {
   readonly Interactions?: VisualInteractionOptions;
 };
 
-export const SankeyDiagramChartConfiguration: Schema_Codec<SankeyDiagramChartConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SankeyDiagramChartConfiguration> =>
-      Schema_Struct({
-        FieldWells: Schema_optionalKey(
+export const SankeyDiagramChartConfiguration: Codec<SankeyDiagramChartConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SankeyDiagramChartConfiguration> =>
+      Struct({
+        FieldWells: optionalKey(
           optionalRestJsonMember(SankeyDiagramFieldWells),
         ),
-        SortConfiguration: Schema_optionalKey(
+        SortConfiguration: optionalKey(
           optionalRestJsonMember(SankeyDiagramSortConfiguration),
         ),
-        DataLabels: Schema_optionalKey(
-          optionalRestJsonMember(DataLabelOptions),
-        ),
-        Interactions: Schema_optionalKey(
+        DataLabels: optionalKey(optionalRestJsonMember(DataLabelOptions)),
+        Interactions: optionalKey(
           optionalRestJsonMember(VisualInteractionOptions),
         ),
       }).annotate({ identifier: "SankeyDiagramChartConfiguration" }),
@@ -13594,62 +12869,54 @@ export type SankeyDiagramChartConfiguration = {
   readonly Interactions?: VisualInteractionOptions;
 };
 
-export const RadarChartConfiguration: Schema_Codec<RadarChartConfiguration> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RadarChartConfiguration> =>
-      Schema_Struct({
-        FieldWells: Schema_optionalKey(
-          optionalRestJsonMember(RadarChartFieldWells),
-        ),
-        SortConfiguration: Schema_optionalKey(
+export const RadarChartConfiguration: Codec<RadarChartConfiguration> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RadarChartConfiguration> =>
+      Struct({
+        FieldWells: optionalKey(optionalRestJsonMember(RadarChartFieldWells)),
+        SortConfiguration: optionalKey(
           optionalRestJsonMember(RadarChartSortConfiguration),
         ),
-        Shape: Schema_optionalKey(optionalRestJsonMember(RadarChartShape)),
-        BaseSeriesSettings: Schema_optionalKey(
+        Shape: optionalKey(optionalRestJsonMember(RadarChartShape)),
+        BaseSeriesSettings: optionalKey(
           optionalRestJsonMember(RadarChartSeriesSettings),
         ),
-        StartAngle: Schema_optionalKey(
+        StartAngle: optionalKey(
           optionalRestJsonMember(
             Schema_Number.annotate({ format: "double" }).check(
               Schema_isFinite(),
-              Schema_isGreaterThanOrEqualTo(-360).annotate({
+              isGreaterThanOrEqualTo(-360).annotate({
                 expected: "a value greater than or equal to -360",
               }),
-              Schema_isLessThanOrEqualTo(360).annotate({
+              isLessThanOrEqualTo(360).annotate({
                 expected: "a value less than or equal to 360",
               }),
             ),
           ),
         ),
-        VisualPalette: Schema_optionalKey(
-          optionalRestJsonMember(VisualPalette),
-        ),
-        AlternateBandColorsVisibility: Schema_optionalKey(
+        VisualPalette: optionalKey(optionalRestJsonMember(VisualPalette)),
+        AlternateBandColorsVisibility: optionalKey(
           optionalRestJsonMember(Visibility),
         ),
-        AlternateBandEvenColor: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+        AlternateBandEvenColor: optionalKey(
+          optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
         ),
-        AlternateBandOddColor: Schema_optionalKey(
-          optionalRestJsonMember(Schema_String.check(schemaPattern_61)),
+        AlternateBandOddColor: optionalKey(
+          optionalRestJsonMember(Schema_String.check(schemaPattern_69)),
         ),
-        CategoryAxis: Schema_optionalKey(
-          optionalRestJsonMember(AxisDisplayOptions),
-        ),
-        CategoryLabelOptions: Schema_optionalKey(
+        CategoryAxis: optionalKey(optionalRestJsonMember(AxisDisplayOptions)),
+        CategoryLabelOptions: optionalKey(
           optionalRestJsonMember(ChartAxisLabelOptions),
         ),
-        ColorAxis: Schema_optionalKey(
-          optionalRestJsonMember(AxisDisplayOptions),
-        ),
-        ColorLabelOptions: Schema_optionalKey(
+        ColorAxis: optionalKey(optionalRestJsonMember(AxisDisplayOptions)),
+        ColorLabelOptions: optionalKey(
           optionalRestJsonMember(ChartAxisLabelOptions),
         ),
-        Legend: Schema_optionalKey(optionalRestJsonMember(LegendOptions)),
-        AxesRangeScale: Schema_optionalKey(
+        Legend: optionalKey(optionalRestJsonMember(LegendOptions)),
+        AxesRangeScale: optionalKey(
           optionalRestJsonMember(RadarChartAxesRangeScale),
         ),
-        Interactions: Schema_optionalKey(
+        Interactions: optionalKey(
           optionalRestJsonMember(VisualInteractionOptions),
         ),
       }).annotate({ identifier: "RadarChartConfiguration" }),
@@ -13674,34 +12941,31 @@ export type RadarChartConfiguration = {
   readonly Interactions?: VisualInteractionOptions;
 };
 
-export const Template: Schema_Codec<Template> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Template> =>
-    Schema_Struct({
-      Arn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      Name: Schema_optionalKey(
+export const Template: Codec<Template> = /* @__PURE__ */ suspend(
+  (): Codec<Template> =>
+    Struct({
+      Arn: optionalKey(optionalRestJsonMember(Schema_String)),
+      Name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(2048),
-          ),
+          Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
         ),
       ),
-      Version: Schema_optionalKey(optionalRestJsonMember(TemplateVersion)),
-      TemplateId: Schema_optionalKey(
+      Version: optionalKey(optionalRestJsonMember(TemplateVersion)),
+      TemplateId: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(512),
+            isMinLength(1),
+            isMaxCodePoints(512),
             schemaPattern_8,
           ),
         ),
       ),
-      LastUpdatedTime: Schema_optionalKey(
+      LastUpdatedTime: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
       ),
-      CreatedTime: Schema_optionalKey(
+      CreatedTime: optionalKey(
         optionalRestJsonMember(
           Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
         ),
@@ -13718,45 +12982,37 @@ export type Template = {
   readonly CreatedTime?: typeof Schema_Number.Type;
 };
 
-export const TableVisual: Schema_Codec<TableVisual> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TableVisual> =>
-      Schema_Struct({
-        VisualId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-          schemaPattern_8,
-        ),
-        Title: Schema_optionalKey(
-          optionalRestJsonMember(VisualTitleLabelOptions),
-        ),
-        Subtitle: Schema_optionalKey(
-          optionalRestJsonMember(VisualSubtitleLabelOptions),
-        ),
-        ChartConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(TableConfiguration),
-        ),
-        ConditionalFormatting: Schema_optionalKey(
-          optionalRestJsonMember(TableConditionalFormatting),
-        ),
-        Actions: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(VisualCustomAction).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(10),
-            ),
+export const TableVisual: Codec<TableVisual> = /* @__PURE__ */ suspend(
+  (): Codec<TableVisual> =>
+    Struct({
+      VisualId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(512),
+        schemaPattern_8,
+      ),
+      Title: optionalKey(optionalRestJsonMember(VisualTitleLabelOptions)),
+      Subtitle: optionalKey(optionalRestJsonMember(VisualSubtitleLabelOptions)),
+      ChartConfiguration: optionalKey(
+        optionalRestJsonMember(TableConfiguration),
+      ),
+      ConditionalFormatting: optionalKey(
+        optionalRestJsonMember(TableConditionalFormatting),
+      ),
+      Actions: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(VisualCustomAction).check(
+            isMinLength(0),
+            isMaxLength(10),
           ),
         ),
-        VisualContentAltText: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1024),
-            ),
-          ),
+      ),
+      VisualContentAltText: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
         ),
-      }).annotate({ identifier: "TableVisual" }),
-  );
+      ),
+    }).annotate({ identifier: "TableVisual" }),
+);
 
 export type TableVisual = {
   readonly VisualId: typeof Schema_String.Type;
@@ -13768,41 +13024,36 @@ export type TableVisual = {
   readonly VisualContentAltText?: typeof Schema_String.Type;
 };
 
-export const PivotTableVisual: Schema_Codec<PivotTableVisual> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PivotTableVisual> =>
-      Schema_Struct({
+export const PivotTableVisual: Codec<PivotTableVisual> =
+  /* @__PURE__ */ suspend(
+    (): Codec<PivotTableVisual> =>
+      Struct({
         VisualId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        Title: Schema_optionalKey(
-          optionalRestJsonMember(VisualTitleLabelOptions),
-        ),
-        Subtitle: Schema_optionalKey(
+        Title: optionalKey(optionalRestJsonMember(VisualTitleLabelOptions)),
+        Subtitle: optionalKey(
           optionalRestJsonMember(VisualSubtitleLabelOptions),
         ),
-        ChartConfiguration: Schema_optionalKey(
+        ChartConfiguration: optionalKey(
           optionalRestJsonMember(PivotTableConfiguration),
         ),
-        ConditionalFormatting: Schema_optionalKey(
+        ConditionalFormatting: optionalKey(
           optionalRestJsonMember(PivotTableConditionalFormatting),
         ),
-        Actions: Schema_optionalKey(
+        Actions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(VisualCustomAction).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(10),
+              isMinLength(0),
+              isMaxLength(10),
             ),
           ),
         ),
-        VisualContentAltText: Schema_optionalKey(
+        VisualContentAltText: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1024),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
           ),
         ),
       }).annotate({ identifier: "PivotTableVisual" }),
@@ -13818,50 +13069,39 @@ export type PivotTableVisual = {
   readonly VisualContentAltText?: typeof Schema_String.Type;
 };
 
-export const PieChartVisual: Schema_Codec<PieChartVisual> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<PieChartVisual> =>
-      Schema_Struct({
-        VisualId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-          schemaPattern_8,
-        ),
-        Title: Schema_optionalKey(
-          optionalRestJsonMember(VisualTitleLabelOptions),
-        ),
-        Subtitle: Schema_optionalKey(
-          optionalRestJsonMember(VisualSubtitleLabelOptions),
-        ),
-        ChartConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(PieChartConfiguration),
-        ),
-        Actions: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(VisualCustomAction).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(10),
-            ),
+export const PieChartVisual: Codec<PieChartVisual> = /* @__PURE__ */ suspend(
+  (): Codec<PieChartVisual> =>
+    Struct({
+      VisualId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(512),
+        schemaPattern_8,
+      ),
+      Title: optionalKey(optionalRestJsonMember(VisualTitleLabelOptions)),
+      Subtitle: optionalKey(optionalRestJsonMember(VisualSubtitleLabelOptions)),
+      ChartConfiguration: optionalKey(
+        optionalRestJsonMember(PieChartConfiguration),
+      ),
+      Actions: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(VisualCustomAction).check(
+            isMinLength(0),
+            isMaxLength(10),
           ),
         ),
-        ColumnHierarchies: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(ColumnHierarchy).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(2),
-            ),
-          ),
+      ),
+      ColumnHierarchies: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(ColumnHierarchy).check(isMinLength(0), isMaxLength(2)),
         ),
-        VisualContentAltText: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1024),
-            ),
-          ),
+      ),
+      VisualContentAltText: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
         ),
-      }).annotate({ identifier: "PieChartVisual" }),
-  );
+      ),
+    }).annotate({ identifier: "PieChartVisual" }),
+);
 
 export type PieChartVisual = {
   readonly VisualId: typeof Schema_String.Type;
@@ -13873,50 +13113,39 @@ export type PieChartVisual = {
   readonly VisualContentAltText?: typeof Schema_String.Type;
 };
 
-export const TreeMapVisual: Schema_Codec<TreeMapVisual> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TreeMapVisual> =>
-      Schema_Struct({
-        VisualId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-          schemaPattern_8,
-        ),
-        Title: Schema_optionalKey(
-          optionalRestJsonMember(VisualTitleLabelOptions),
-        ),
-        Subtitle: Schema_optionalKey(
-          optionalRestJsonMember(VisualSubtitleLabelOptions),
-        ),
-        ChartConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(TreeMapConfiguration),
-        ),
-        Actions: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(VisualCustomAction).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(10),
-            ),
+export const TreeMapVisual: Codec<TreeMapVisual> = /* @__PURE__ */ suspend(
+  (): Codec<TreeMapVisual> =>
+    Struct({
+      VisualId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(512),
+        schemaPattern_8,
+      ),
+      Title: optionalKey(optionalRestJsonMember(VisualTitleLabelOptions)),
+      Subtitle: optionalKey(optionalRestJsonMember(VisualSubtitleLabelOptions)),
+      ChartConfiguration: optionalKey(
+        optionalRestJsonMember(TreeMapConfiguration),
+      ),
+      Actions: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(VisualCustomAction).check(
+            isMinLength(0),
+            isMaxLength(10),
           ),
         ),
-        ColumnHierarchies: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(ColumnHierarchy).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(2),
-            ),
-          ),
+      ),
+      ColumnHierarchies: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(ColumnHierarchy).check(isMinLength(0), isMaxLength(2)),
         ),
-        VisualContentAltText: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1024),
-            ),
-          ),
+      ),
+      VisualContentAltText: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
         ),
-      }).annotate({ identifier: "TreeMapVisual" }),
-  );
+      ),
+    }).annotate({ identifier: "TreeMapVisual" }),
+);
 
 export type TreeMapVisual = {
   readonly VisualId: typeof Schema_String.Type;
@@ -13928,46 +13157,38 @@ export type TreeMapVisual = {
   readonly VisualContentAltText?: typeof Schema_String.Type;
 };
 
-export const ScatterPlotVisual: Schema_Codec<ScatterPlotVisual> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<ScatterPlotVisual> =>
-      Schema_Struct({
+export const ScatterPlotVisual: Codec<ScatterPlotVisual> =
+  /* @__PURE__ */ suspend(
+    (): Codec<ScatterPlotVisual> =>
+      Struct({
         VisualId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        Title: Schema_optionalKey(
-          optionalRestJsonMember(VisualTitleLabelOptions),
-        ),
-        Subtitle: Schema_optionalKey(
+        Title: optionalKey(optionalRestJsonMember(VisualTitleLabelOptions)),
+        Subtitle: optionalKey(
           optionalRestJsonMember(VisualSubtitleLabelOptions),
         ),
-        ChartConfiguration: Schema_optionalKey(
+        ChartConfiguration: optionalKey(
           optionalRestJsonMember(ScatterPlotConfiguration),
         ),
-        Actions: Schema_optionalKey(
+        Actions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(VisualCustomAction).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(10),
+              isMinLength(0),
+              isMaxLength(10),
             ),
           ),
         ),
-        ColumnHierarchies: Schema_optionalKey(
+        ColumnHierarchies: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(ColumnHierarchy).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(2),
-            ),
+            Schema_Array(ColumnHierarchy).check(isMinLength(0), isMaxLength(2)),
           ),
         ),
-        VisualContentAltText: Schema_optionalKey(
+        VisualContentAltText: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1024),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
           ),
         ),
       }).annotate({ identifier: "ScatterPlotVisual" }),
@@ -13983,50 +13204,39 @@ export type ScatterPlotVisual = {
   readonly VisualContentAltText?: typeof Schema_String.Type;
 };
 
-export const WaterfallVisual: Schema_Codec<WaterfallVisual> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<WaterfallVisual> =>
-      Schema_Struct({
-        VisualId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-          schemaPattern_8,
-        ),
-        Title: Schema_optionalKey(
-          optionalRestJsonMember(VisualTitleLabelOptions),
-        ),
-        Subtitle: Schema_optionalKey(
-          optionalRestJsonMember(VisualSubtitleLabelOptions),
-        ),
-        ChartConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(WaterfallChartConfiguration),
-        ),
-        Actions: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(VisualCustomAction).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(10),
-            ),
+export const WaterfallVisual: Codec<WaterfallVisual> = /* @__PURE__ */ suspend(
+  (): Codec<WaterfallVisual> =>
+    Struct({
+      VisualId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(512),
+        schemaPattern_8,
+      ),
+      Title: optionalKey(optionalRestJsonMember(VisualTitleLabelOptions)),
+      Subtitle: optionalKey(optionalRestJsonMember(VisualSubtitleLabelOptions)),
+      ChartConfiguration: optionalKey(
+        optionalRestJsonMember(WaterfallChartConfiguration),
+      ),
+      Actions: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(VisualCustomAction).check(
+            isMinLength(0),
+            isMaxLength(10),
           ),
         ),
-        ColumnHierarchies: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(ColumnHierarchy).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(2),
-            ),
-          ),
+      ),
+      ColumnHierarchies: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(ColumnHierarchy).check(isMinLength(0), isMaxLength(2)),
         ),
-        VisualContentAltText: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1024),
-            ),
-          ),
+      ),
+      VisualContentAltText: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
         ),
-      }).annotate({ identifier: "WaterfallVisual" }),
-  );
+      ),
+    }).annotate({ identifier: "WaterfallVisual" }),
+);
 
 export type WaterfallVisual = {
   readonly VisualId: typeof Schema_String.Type;
@@ -14038,50 +13248,39 @@ export type WaterfallVisual = {
   readonly VisualContentAltText?: typeof Schema_String.Type;
 };
 
-export const WordCloudVisual: Schema_Codec<WordCloudVisual> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<WordCloudVisual> =>
-      Schema_Struct({
-        VisualId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-          schemaPattern_8,
-        ),
-        Title: Schema_optionalKey(
-          optionalRestJsonMember(VisualTitleLabelOptions),
-        ),
-        Subtitle: Schema_optionalKey(
-          optionalRestJsonMember(VisualSubtitleLabelOptions),
-        ),
-        ChartConfiguration: Schema_optionalKey(
-          optionalRestJsonMember(WordCloudChartConfiguration),
-        ),
-        Actions: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(VisualCustomAction).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(10),
-            ),
+export const WordCloudVisual: Codec<WordCloudVisual> = /* @__PURE__ */ suspend(
+  (): Codec<WordCloudVisual> =>
+    Struct({
+      VisualId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(512),
+        schemaPattern_8,
+      ),
+      Title: optionalKey(optionalRestJsonMember(VisualTitleLabelOptions)),
+      Subtitle: optionalKey(optionalRestJsonMember(VisualSubtitleLabelOptions)),
+      ChartConfiguration: optionalKey(
+        optionalRestJsonMember(WordCloudChartConfiguration),
+      ),
+      Actions: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(VisualCustomAction).check(
+            isMinLength(0),
+            isMaxLength(10),
           ),
         ),
-        ColumnHierarchies: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(ColumnHierarchy).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(2),
-            ),
-          ),
+      ),
+      ColumnHierarchies: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(ColumnHierarchy).check(isMinLength(0), isMaxLength(2)),
         ),
-        VisualContentAltText: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1024),
-            ),
-          ),
+      ),
+      VisualContentAltText: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
         ),
-      }).annotate({ identifier: "WordCloudVisual" }),
-  );
+      ),
+    }).annotate({ identifier: "WordCloudVisual" }),
+);
 
 export type WordCloudVisual = {
   readonly VisualId: typeof Schema_String.Type;
@@ -14093,38 +13292,33 @@ export type WordCloudVisual = {
   readonly VisualContentAltText?: typeof Schema_String.Type;
 };
 
-export const SankeyDiagramVisual: Schema_Codec<SankeyDiagramVisual> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SankeyDiagramVisual> =>
-      Schema_Struct({
+export const SankeyDiagramVisual: Codec<SankeyDiagramVisual> =
+  /* @__PURE__ */ suspend(
+    (): Codec<SankeyDiagramVisual> =>
+      Struct({
         VisualId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        Title: Schema_optionalKey(
-          optionalRestJsonMember(VisualTitleLabelOptions),
-        ),
-        Subtitle: Schema_optionalKey(
+        Title: optionalKey(optionalRestJsonMember(VisualTitleLabelOptions)),
+        Subtitle: optionalKey(
           optionalRestJsonMember(VisualSubtitleLabelOptions),
         ),
-        ChartConfiguration: Schema_optionalKey(
+        ChartConfiguration: optionalKey(
           optionalRestJsonMember(SankeyDiagramChartConfiguration),
         ),
-        Actions: Schema_optionalKey(
+        Actions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(VisualCustomAction).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(10),
+              isMinLength(0),
+              isMaxLength(10),
             ),
           ),
         ),
-        VisualContentAltText: Schema_optionalKey(
+        VisualContentAltText: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1024),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
           ),
         ),
       }).annotate({ identifier: "SankeyDiagramVisual" }),
@@ -14139,46 +13333,38 @@ export type SankeyDiagramVisual = {
   readonly VisualContentAltText?: typeof Schema_String.Type;
 };
 
-export const RadarChartVisual: Schema_Codec<RadarChartVisual> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<RadarChartVisual> =>
-      Schema_Struct({
+export const RadarChartVisual: Codec<RadarChartVisual> =
+  /* @__PURE__ */ suspend(
+    (): Codec<RadarChartVisual> =>
+      Struct({
         VisualId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        Title: Schema_optionalKey(
-          optionalRestJsonMember(VisualTitleLabelOptions),
-        ),
-        Subtitle: Schema_optionalKey(
+        Title: optionalKey(optionalRestJsonMember(VisualTitleLabelOptions)),
+        Subtitle: optionalKey(
           optionalRestJsonMember(VisualSubtitleLabelOptions),
         ),
-        ChartConfiguration: Schema_optionalKey(
+        ChartConfiguration: optionalKey(
           optionalRestJsonMember(RadarChartConfiguration),
         ),
-        Actions: Schema_optionalKey(
+        Actions: optionalKey(
           optionalRestJsonMember(
             Schema_Array(VisualCustomAction).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(10),
+              isMinLength(0),
+              isMaxLength(10),
             ),
           ),
         ),
-        ColumnHierarchies: Schema_optionalKey(
+        ColumnHierarchies: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(ColumnHierarchy).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(2),
-            ),
+            Schema_Array(ColumnHierarchy).check(isMinLength(0), isMaxLength(2)),
           ),
         ),
-        VisualContentAltText: Schema_optionalKey(
+        VisualContentAltText: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1024),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
           ),
         ),
       }).annotate({ identifier: "RadarChartVisual" }),
@@ -14194,68 +13380,40 @@ export type RadarChartVisual = {
   readonly VisualContentAltText?: typeof Schema_String.Type;
 };
 
-export const Visual: Schema_Codec<Visual> = /* @__PURE__ */ Schema_suspend(
-  (): Schema_Codec<Visual> =>
-    Schema_Struct({
-      TableVisual: Schema_optionalKey(optionalRestJsonMember(TableVisual)),
-      PivotTableVisual: Schema_optionalKey(
-        optionalRestJsonMember(PivotTableVisual),
-      ),
-      BarChartVisual: Schema_optionalKey(
-        optionalRestJsonMember(BarChartVisual),
-      ),
-      KPIVisual: Schema_optionalKey(optionalRestJsonMember(KPIVisual)),
-      PieChartVisual: Schema_optionalKey(
-        optionalRestJsonMember(PieChartVisual),
-      ),
-      GaugeChartVisual: Schema_optionalKey(
-        optionalRestJsonMember(GaugeChartVisual),
-      ),
-      LineChartVisual: Schema_optionalKey(
-        optionalRestJsonMember(LineChartVisual),
-      ),
-      HeatMapVisual: Schema_optionalKey(optionalRestJsonMember(HeatMapVisual)),
-      TreeMapVisual: Schema_optionalKey(optionalRestJsonMember(TreeMapVisual)),
-      GeospatialMapVisual: Schema_optionalKey(
+export const Visual: Codec<Visual> = /* @__PURE__ */ suspend(
+  (): Codec<Visual> =>
+    Struct({
+      TableVisual: optionalKey(optionalRestJsonMember(TableVisual)),
+      PivotTableVisual: optionalKey(optionalRestJsonMember(PivotTableVisual)),
+      BarChartVisual: optionalKey(optionalRestJsonMember(BarChartVisual)),
+      KPIVisual: optionalKey(optionalRestJsonMember(KPIVisual)),
+      PieChartVisual: optionalKey(optionalRestJsonMember(PieChartVisual)),
+      GaugeChartVisual: optionalKey(optionalRestJsonMember(GaugeChartVisual)),
+      LineChartVisual: optionalKey(optionalRestJsonMember(LineChartVisual)),
+      HeatMapVisual: optionalKey(optionalRestJsonMember(HeatMapVisual)),
+      TreeMapVisual: optionalKey(optionalRestJsonMember(TreeMapVisual)),
+      GeospatialMapVisual: optionalKey(
         optionalRestJsonMember(GeospatialMapVisual),
       ),
-      FilledMapVisual: Schema_optionalKey(
-        optionalRestJsonMember(FilledMapVisual),
-      ),
-      LayerMapVisual: Schema_optionalKey(
-        optionalRestJsonMember(LayerMapVisual),
-      ),
-      FunnelChartVisual: Schema_optionalKey(
-        optionalRestJsonMember(FunnelChartVisual),
-      ),
-      ScatterPlotVisual: Schema_optionalKey(
-        optionalRestJsonMember(ScatterPlotVisual),
-      ),
-      ComboChartVisual: Schema_optionalKey(
-        optionalRestJsonMember(ComboChartVisual),
-      ),
-      BoxPlotVisual: Schema_optionalKey(optionalRestJsonMember(BoxPlotVisual)),
-      WaterfallVisual: Schema_optionalKey(
-        optionalRestJsonMember(WaterfallVisual),
-      ),
-      HistogramVisual: Schema_optionalKey(
-        optionalRestJsonMember(HistogramVisual),
-      ),
-      WordCloudVisual: Schema_optionalKey(
-        optionalRestJsonMember(WordCloudVisual),
-      ),
-      InsightVisual: Schema_optionalKey(optionalRestJsonMember(InsightVisual)),
-      SankeyDiagramVisual: Schema_optionalKey(
+      FilledMapVisual: optionalKey(optionalRestJsonMember(FilledMapVisual)),
+      LayerMapVisual: optionalKey(optionalRestJsonMember(LayerMapVisual)),
+      FunnelChartVisual: optionalKey(optionalRestJsonMember(FunnelChartVisual)),
+      ScatterPlotVisual: optionalKey(optionalRestJsonMember(ScatterPlotVisual)),
+      ComboChartVisual: optionalKey(optionalRestJsonMember(ComboChartVisual)),
+      BoxPlotVisual: optionalKey(optionalRestJsonMember(BoxPlotVisual)),
+      WaterfallVisual: optionalKey(optionalRestJsonMember(WaterfallVisual)),
+      HistogramVisual: optionalKey(optionalRestJsonMember(HistogramVisual)),
+      WordCloudVisual: optionalKey(optionalRestJsonMember(WordCloudVisual)),
+      InsightVisual: optionalKey(optionalRestJsonMember(InsightVisual)),
+      SankeyDiagramVisual: optionalKey(
         optionalRestJsonMember(SankeyDiagramVisual),
       ),
-      CustomContentVisual: Schema_optionalKey(
+      CustomContentVisual: optionalKey(
         optionalRestJsonMember(CustomContentVisual),
       ),
-      EmptyVisual: Schema_optionalKey(optionalRestJsonMember(EmptyVisual)),
-      RadarChartVisual: Schema_optionalKey(
-        optionalRestJsonMember(RadarChartVisual),
-      ),
-      PluginVisual: Schema_optionalKey(optionalRestJsonMember(PluginVisual)),
+      EmptyVisual: optionalKey(optionalRestJsonMember(EmptyVisual)),
+      RadarChartVisual: optionalKey(optionalRestJsonMember(RadarChartVisual)),
+      PluginVisual: optionalKey(optionalRestJsonMember(PluginVisual)),
     }).annotate({ identifier: "Visual" }),
 );
 
@@ -14287,103 +13445,76 @@ export type Visual = {
   readonly PluginVisual?: PluginVisual;
 };
 
-export const SheetDefinition: Schema_Codec<SheetDefinition> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<SheetDefinition> =>
-      Schema_Struct({
-        SheetId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
-          schemaPattern_8,
+export const SheetDefinition: Codec<SheetDefinition> = /* @__PURE__ */ suspend(
+  (): Codec<SheetDefinition> =>
+    Struct({
+      SheetId: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(512),
+        schemaPattern_8,
+      ),
+      Title: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
         ),
-        Title: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1024),
-            ),
+      ),
+      Description: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+        ),
+      ),
+      Name: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+        ),
+      ),
+      ParameterControls: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(ParameterControl).check(
+            isMinLength(0),
+            isMaxLength(200),
           ),
         ),
-        Description: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(1024),
-            ),
+      ),
+      FilterControls: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(FilterControl).check(isMinLength(0), isMaxLength(200)),
+        ),
+      ),
+      Visuals: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(Visual).check(isMinLength(0), isMaxLength(75)),
+        ),
+      ),
+      TextBoxes: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(SheetTextBox).check(isMinLength(0), isMaxLength(100)),
+        ),
+      ),
+      Images: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(SheetImage).check(isMinLength(0), isMaxLength(10)),
+        ),
+      ),
+      Layouts: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(Layout).check(isMinLength(1), isMaxLength(1)),
+        ),
+      ),
+      SheetControlLayouts: optionalKey(
+        optionalRestJsonMember(
+          Schema_Array(SheetControlLayout).check(
+            isMinLength(0),
+            isMaxLength(1),
           ),
         ),
-        Name: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(2048),
-            ),
-          ),
-        ),
-        ParameterControls: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(ParameterControl).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
-            ),
-          ),
-        ),
-        FilterControls: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(FilterControl).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
-            ),
-          ),
-        ),
-        Visuals: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(Visual).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(75),
-            ),
-          ),
-        ),
-        TextBoxes: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(SheetTextBox).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(100),
-            ),
-          ),
-        ),
-        Images: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(SheetImage).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(10),
-            ),
-          ),
-        ),
-        Layouts: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(Layout).check(
-              Schema_isMinLength(1),
-              Schema_isMaxLength(1),
-            ),
-          ),
-        ),
-        SheetControlLayouts: Schema_optionalKey(
-          optionalRestJsonMember(
-            Schema_Array(SheetControlLayout).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(1),
-            ),
-          ),
-        ),
-        ContentType: Schema_optionalKey(
-          optionalRestJsonMember(SheetContentType),
-        ),
-        CustomActionDefaults: Schema_optionalKey(
-          optionalRestJsonMember(VisualCustomActionDefaults),
-        ),
-      }).annotate({ identifier: "SheetDefinition" }),
-  );
+      ),
+      ContentType: optionalKey(optionalRestJsonMember(SheetContentType)),
+      CustomActionDefaults: optionalKey(
+        optionalRestJsonMember(VisualCustomActionDefaults),
+      ),
+    }).annotate({ identifier: "SheetDefinition" }),
+);
 
 export type SheetDefinition = {
   readonly SheetId: typeof Schema_String.Type;
@@ -14401,53 +13532,38 @@ export type SheetDefinition = {
   readonly CustomActionDefaults?: VisualCustomActionDefaults;
 };
 
-export const TooltipSheetDefinition: Schema_Codec<TooltipSheetDefinition> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TooltipSheetDefinition> =>
-      Schema_Struct({
+export const TooltipSheetDefinition: Codec<TooltipSheetDefinition> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TooltipSheetDefinition> =>
+      Struct({
         SheetId: Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(512),
+          isMinLength(1),
+          isMaxCodePoints(512),
           schemaPattern_8,
         ),
-        Name: Schema_optionalKey(
+        Name: optionalKey(
           optionalRestJsonMember(
-            Schema_String.check(
-              Schema_isMinLength(1),
-              Schema_isMaxCodePoints(2048),
-            ),
+            Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
           ),
         ),
-        Visuals: Schema_optionalKey(
+        Visuals: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(Visual).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(5),
-            ),
+            Schema_Array(Visual).check(isMinLength(0), isMaxLength(5)),
           ),
         ),
-        TextBoxes: Schema_optionalKey(
+        TextBoxes: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(SheetTextBox).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(5),
-            ),
+            Schema_Array(SheetTextBox).check(isMinLength(0), isMaxLength(5)),
           ),
         ),
-        Images: Schema_optionalKey(
+        Images: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(SheetImage).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(5),
-            ),
+            Schema_Array(SheetImage).check(isMinLength(0), isMaxLength(5)),
           ),
         ),
-        Layouts: Schema_optionalKey(
+        Layouts: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(Layout).check(
-              Schema_isMinLength(1),
-              Schema_isMaxLength(1),
-            ),
+            Schema_Array(Layout).check(isMinLength(1), isMaxLength(1)),
           ),
         ),
       }).annotate({ identifier: "TooltipSheetDefinition" }),
@@ -14462,83 +13578,75 @@ export type TooltipSheetDefinition = {
   readonly Layouts?: ReadonlyArray<Layout>;
 };
 
-export const TemplateVersionDefinition: Schema_Codec<TemplateVersionDefinition> =
-  /* @__PURE__ */ Schema_suspend(
-    (): Schema_Codec<TemplateVersionDefinition> =>
-      Schema_Struct({
+export const TemplateVersionDefinition: Codec<TemplateVersionDefinition> =
+  /* @__PURE__ */ suspend(
+    (): Codec<TemplateVersionDefinition> =>
+      Struct({
         DataSetConfigurations: Schema_Array(DataSetConfiguration).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(30),
+          isMinLength(0),
+          isMaxLength(30),
         ),
-        TopicConfigurations: Schema_optionalKey(
+        TopicConfigurations: optionalKey(
           optionalRestJsonMember(
             Schema_Array(TopicConfiguration).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(30),
+              isMinLength(0),
+              isMaxLength(30),
             ),
           ),
         ),
-        Sheets: Schema_optionalKey(
+        Sheets: optionalKey(
           optionalRestJsonMember(
             Schema_Array(SheetDefinition).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(20),
+              isMinLength(0),
+              isMaxLength(20),
             ),
           ),
         ),
-        TooltipSheets: Schema_optionalKey(
+        TooltipSheets: optionalKey(
           optionalRestJsonMember(
             Schema_Array(TooltipSheetDefinition).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(50),
+              isMinLength(0),
+              isMaxLength(50),
             ),
           ),
         ),
-        CalculatedFields: Schema_optionalKey(
+        CalculatedFields: optionalKey(
           optionalRestJsonMember(
             Schema_Array(CalculatedField).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(2000),
+              isMinLength(0),
+              isMaxLength(2000),
             ),
           ),
         ),
-        ParameterDeclarations: Schema_optionalKey(
+        ParameterDeclarations: optionalKey(
           optionalRestJsonMember(
             Schema_Array(ParameterDeclaration).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(400),
+              isMinLength(0),
+              isMaxLength(400),
             ),
           ),
         ),
-        FilterGroups: Schema_optionalKey(
+        FilterGroups: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(FilterGroup).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(2000),
-            ),
+            Schema_Array(FilterGroup).check(isMinLength(0), isMaxLength(2000)),
           ),
         ),
-        ColumnConfigurations: Schema_optionalKey(
+        ColumnConfigurations: optionalKey(
           optionalRestJsonMember(
             Schema_Array(ColumnConfiguration).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(2000),
+              isMinLength(0),
+              isMaxLength(2000),
             ),
           ),
         ),
-        AnalysisDefaults: Schema_optionalKey(
-          optionalRestJsonMember(AnalysisDefaults),
-        ),
-        Options: Schema_optionalKey(optionalRestJsonMember(AssetOptions)),
-        QueryExecutionOptions: Schema_optionalKey(
+        AnalysisDefaults: optionalKey(optionalRestJsonMember(AnalysisDefaults)),
+        Options: optionalKey(optionalRestJsonMember(AssetOptions)),
+        QueryExecutionOptions: optionalKey(
           optionalRestJsonMember(QueryExecutionOptions),
         ),
-        StaticFiles: Schema_optionalKey(
+        StaticFiles: optionalKey(
           optionalRestJsonMember(
-            Schema_Array(StaticFile).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(200),
-            ),
+            Schema_Array(StaticFile).check(isMinLength(0), isMaxLength(200)),
           ),
         ),
       }).annotate({ identifier: "TemplateVersionDefinition" }),

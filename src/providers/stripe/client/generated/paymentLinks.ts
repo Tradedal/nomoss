@@ -47,7 +47,10 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
           redirect: Schema.optionalKey(
             Schema.StructWithRest(
               Schema.Struct({
-                url: Schema.String,
+                url: Schema.String.check(
+                  Schema.isMinLength(1),
+                  Schema.isMaxCodePoints(2048),
+                ),
               }),
               [
                 Schema.Record(
@@ -88,7 +91,15 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.Number.annotate({
         description:
           "A non-negative decimal between 0 and 100, with at most two decimal places. This represents the percentage of the subscription invoice total that will be transferred to the application owner's Stripe account. There must be at least 1 line item with a recurring price to use this field.",
-      }).check(Schema.isFinite()),
+      }).check(
+        Schema.isFinite(),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
     ),
     automatic_tax: Schema.optionalKey(
       Schema.StructWithRest(
@@ -200,7 +211,7 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
                         ),
                       ],
                     ).annotate({ title: "custom_field_option_param" }),
-                  ),
+                  ).check(Schema.isMinLength(1), Schema.isMaxLength(200)),
                 }),
                 [
                   Schema.Record(
@@ -230,10 +241,26 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
                     Schema.String.check(Schema.isMaxCodePoints(255)),
                   ),
                   maximum_length: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                      Schema.isLessThanOrEqualTo(255).annotate({
+                        expected: "a value less than or equal to 255",
+                      }),
+                    ),
                   ),
                   minimum_length: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                      Schema.isLessThanOrEqualTo(255).annotate({
+                        expected: "a value less than or equal to 255",
+                      }),
+                    ),
                   ),
                 }),
                 [
@@ -252,10 +279,26 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
                     Schema.String.check(Schema.isMaxCodePoints(255)),
                   ),
                   maximum_length: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                      Schema.isLessThanOrEqualTo(255).annotate({
+                        expected: "a value less than or equal to 255",
+                      }),
+                    ),
                   ),
                   minimum_length: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                      Schema.isLessThanOrEqualTo(255).annotate({
+                        expected: "a value less than or equal to 255",
+                      }),
+                    ),
                   ),
                 }),
                 [
@@ -279,10 +322,12 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
             ),
           ],
         ).annotate({ title: "custom_field_param" }),
-      ).annotate({
-        description:
-          "Collect additional information from your customer using custom fields. Up to 3 fields are supported. You can't set this parameter if `ui_mode` is `elements`.",
-      }),
+      )
+        .annotate({
+          description:
+            "Collect additional information from your customer using custom fields. Up to 3 fields are supported. You can't set this parameter if `ui_mode` is `elements`.",
+        })
+        .check(Schema.isMinLength(1), Schema.isMaxLength(3)),
     ),
     custom_text: Schema.optionalKey(
       Schema.StructWithRest(
@@ -396,7 +441,7 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Union([
                     Schema.Array(
                       Schema.String.check(Schema.isMaxCodePoints(5000)),
-                    ),
+                    ).check(Schema.isMaxLength(100)),
                     Schema.Literal(""),
                   ]),
                 ),
@@ -417,7 +462,7 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
                           ),
                         ],
                       ).annotate({ title: "custom_field_params" }),
-                    ),
+                    ).check(Schema.isMaxLength(4)),
                     Schema.Literal(""),
                   ]),
                 ),
@@ -446,7 +491,10 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
                 ),
                 metadata: Schema.optionalKey(
                   Schema.Union([
-                    Schema.Record(Schema.String, Schema.String),
+                    Schema.Record(
+                      Schema.String,
+                      Schema.String.check(Schema.isMaxCodePoints(500)),
+                    ),
                     Schema.Literal(""),
                   ]),
                 ),
@@ -471,7 +519,9 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
                           Schema.Json.annotate({ expected: "JSON value" }),
                         ),
                       ],
-                    ).annotate({ title: "checkout_rendering_options_param" }),
+                    ).annotate({
+                      title: "payment_link_rendering_options_param",
+                    }),
                     Schema.Literal(""),
                   ]),
                 ),
@@ -504,10 +554,26 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
               Schema.Struct({
                 enabled: Schema.Boolean,
                 maximum: Schema.optionalKey(
-                  Schema.Number.check(Schema.isInt()),
+                  Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                    Schema.isLessThanOrEqualTo(999999).annotate({
+                      expected: "a value less than or equal to 999999",
+                    }),
+                  ),
                 ),
                 minimum: Schema.optionalKey(
-                  Schema.Number.check(Schema.isInt()),
+                  Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(0).annotate({
+                      expected: "a value greater than or equal to 0",
+                    }),
+                    Schema.isLessThanOrEqualTo(999998).annotate({
+                      expected: "a value less than or equal to 999998",
+                    }),
+                  ),
                 ),
               }),
               [
@@ -534,9 +600,19 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
                       description: Schema.optionalKey(
                         Schema.String.check(Schema.isMaxCodePoints(40000)),
                       ),
-                      images: Schema.optionalKey(Schema.Array(Schema.String)),
+                      images: Schema.optionalKey(
+                        Schema.Array(
+                          Schema.String.check(
+                            Schema.isMinLength(1),
+                            Schema.isMaxCodePoints(2048),
+                          ),
+                        ),
+                      ),
                       metadata: Schema.optionalKey(
-                        Schema.Record(Schema.String, Schema.String),
+                        Schema.Record(
+                          Schema.String,
+                          Schema.String.check(Schema.isMaxCodePoints(500)),
+                        ),
                       ),
                       name: Schema.String.check(Schema.isMaxCodePoints(5000)),
                       tax_code: Schema.optionalKey(
@@ -582,7 +658,12 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
                         Schema.Literal("year"),
                       ]),
                       interval_count: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
                       ),
                     }),
                     [
@@ -601,7 +682,15 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
                   ]),
                 ),
                 unit_amount: Schema.optionalKey(
-                  Schema.Number.check(Schema.isInt()),
+                  Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(0).annotate({
+                      expected: "a value greater than or equal to 0",
+                    }),
+                    Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                      expected: "a value less than or equal to 99999999999999",
+                    }),
+                  ),
                 ),
                 unit_amount_decimal: Schema.optionalKey(
                   Schema.String.annotate({ format: "decimal" }),
@@ -615,7 +704,12 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
               ],
             ).annotate({ title: "custom_amount_price_data_with_product_data" }),
           ),
-          quantity: Schema.Number.check(Schema.isInt()),
+          quantity: Schema.Number.check(
+            Schema.isInt(),
+            Schema.isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+          ),
         }),
         [
           Schema.Record(
@@ -624,10 +718,12 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
           ),
         ],
       ).annotate({ title: "line_items_create_params" }),
-    ).annotate({
-      description:
-        "The line items representing what is being sold. Each line item represents an item being sold. Up to 20 line items are supported.",
-    }),
+    )
+      .annotate({
+        description:
+          "The line items representing what is being sold. Each line item represents an item being sold. Up to 20 line items are supported.",
+      })
+      .check(Schema.isMaxLength(20)),
     managed_payments: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
@@ -646,7 +742,10 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
       }),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(Schema.isMaxCodePoints(500)),
+      ).annotate({
         description:
           "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`. Metadata associated with this Payment Link will automatically be copied to [checkout sessions](https://docs.stripe.com/api/checkout/sessions) created by this payment link.",
       }),
@@ -709,10 +808,26 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
                 Schema.Struct({
                   enabled: Schema.Boolean,
                   maximum: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                      Schema.isLessThanOrEqualTo(999999).annotate({
+                        expected: "a value less than or equal to 999999",
+                      }),
+                    ),
                   ),
                   minimum: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                      Schema.isLessThanOrEqualTo(999998).annotate({
+                        expected: "a value less than or equal to 999998",
+                      }),
+                    ),
                   ),
                 }),
                 [
@@ -724,7 +839,15 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
               ).annotate({ title: "optional_item_adjustable_quantity_params" }),
             ),
             price: Schema.String.check(Schema.isMaxCodePoints(5000)),
-            quantity: Schema.Number.check(Schema.isInt()),
+            quantity: Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+              Schema.isLessThanOrEqualTo(10000000000).annotate({
+                expected: "a value less than or equal to 10000000000",
+              }),
+            ),
           }),
           [
             Schema.Record(
@@ -733,16 +856,19 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
             ),
           ],
         ).annotate({ title: "optional_item_params" }),
-      ).annotate({
-        description:
-          "A list of optional items the customer can add to their order at checkout. Use this parameter to pass one-time or recurring [Prices](https://docs.stripe.com/api/prices).\nThere is a maximum of 10 optional items allowed on a payment link, and the existing limits on the number of line items allowed on a payment link apply to the combined number of line items and optional items.\nThere is a maximum of 20 combined line items and optional items.",
-      }),
+      )
+        .annotate({
+          description:
+            "A list of optional items the customer can add to their order at checkout. Use this parameter to pass one-time or recurring [Prices](https://docs.stripe.com/api/prices).\nThere is a maximum of 10 optional items allowed on a payment link, and the existing limits on the number of line items allowed on a payment link apply to the combined number of line items and optional items.\nThere is a maximum of 20 combined line items and optional items.",
+        })
+        .check(Schema.isMaxLength(10)),
     ),
     payment_intent_data: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
           capture_method: Schema.optionalKey(
             Schema.Union([
+              Schema.Literal(""),
               Schema.Literal("automatic"),
               Schema.Literal("automatic_async"),
               Schema.Literal("manual"),
@@ -752,7 +878,10 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
             Schema.String.check(Schema.isMaxCodePoints(1000)),
           ),
           metadata: Schema.optionalKey(
-            Schema.Record(Schema.String, Schema.String),
+            Schema.Record(
+              Schema.String,
+              Schema.String.check(Schema.isMaxCodePoints(500)),
+            ),
           ),
           setup_future_usage: Schema.optionalKey(
             Schema.Union([
@@ -887,6 +1016,7 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
           Schema.Literal("upi"),
           Schema.Literal("us_bank_account"),
           Schema.Literal("wechat_pay"),
+          Schema.Literal("wero"),
           Schema.Literal("zip"),
         ]),
       ).annotate({
@@ -916,7 +1046,15 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
         Schema.Struct({
           completed_sessions: Schema.StructWithRest(
             Schema.Struct({
-              limit: Schema.Number.check(Schema.isInt()),
+              limit: Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+                Schema.isLessThanOrEqualTo(999).annotate({
+                  expected: "a value less than or equal to 999",
+                }),
+              ),
             }),
             [
               Schema.Record(
@@ -1210,10 +1348,12 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
             ),
           ],
         ).annotate({ title: "shipping_option_params" }),
-      ).annotate({
-        description:
-          "The shipping rate options to apply to [checkout sessions](https://docs.stripe.com/api/checkout/sessions) created by this payment link.",
-      }),
+      )
+        .annotate({
+          description:
+            "The shipping rate options to apply to [checkout sessions](https://docs.stripe.com/api/checkout/sessions) created by this payment link.",
+        })
+        .check(Schema.isMinLength(1), Schema.isMaxLength(5)),
     ),
     submit_type: Schema.optionalKey(
       Schema.Union([
@@ -1240,7 +1380,7 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
                   Schema.Union([
                     Schema.Array(
                       Schema.String.check(Schema.isMaxCodePoints(5000)),
-                    ),
+                    ).check(Schema.isMaxLength(100)),
                     Schema.Literal(""),
                   ]),
                 ),
@@ -1261,7 +1401,7 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
                           ),
                         ],
                       ).annotate({ title: "custom_field_params" }),
-                    ),
+                    ).check(Schema.isMaxLength(4)),
                     Schema.Literal(""),
                   ]),
                 ),
@@ -1298,7 +1438,10 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
             ).annotate({ title: "subscription_data_invoice_settings_params" }),
           ),
           metadata: Schema.optionalKey(
-            Schema.Record(Schema.String, Schema.String),
+            Schema.Record(
+              Schema.String,
+              Schema.String.check(Schema.isMaxCodePoints(500)),
+            ),
           ),
           trial_period_days: Schema.optionalKey(
             Schema.Number.check(Schema.isInt()),
@@ -1368,7 +1511,14 @@ export const PostPaymentLinksInput = /* @__PURE__ */ initializeSchema(() =>
     transfer_data: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
-          amount: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+          amount: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+            ),
+          ),
           destination: Schema.String,
         }),
         [
@@ -1429,7 +1579,10 @@ export const PostPaymentLinksPaymentLinkInput =
             redirect: Schema.optionalKey(
               Schema.StructWithRest(
                 Schema.Struct({
-                  url: Schema.String,
+                  url: Schema.String.check(
+                    Schema.isMinLength(1),
+                    Schema.isMaxCodePoints(2048),
+                  ),
                 }),
                 [
                   Schema.Record(
@@ -1471,7 +1624,15 @@ export const PostPaymentLinksPaymentLinkInput =
       ),
       application_fee_percent: Schema.optionalKey(
         Schema.Union([
-          Schema.Number.check(Schema.isFinite()),
+          Schema.Number.check(
+            Schema.isFinite(),
+            Schema.isGreaterThanOrEqualTo(0).annotate({
+              expected: "a value greater than or equal to 0",
+            }),
+            Schema.isLessThanOrEqualTo(100).annotate({
+              expected: "a value less than or equal to 100",
+            }),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -1589,7 +1750,7 @@ export const PostPaymentLinksPaymentLinkInput =
                             ),
                           ],
                         ).annotate({ title: "custom_field_option_param" }),
-                      ),
+                      ).check(Schema.isMinLength(1), Schema.isMaxLength(200)),
                     }),
                     [
                       Schema.Record(
@@ -1619,10 +1780,26 @@ export const PostPaymentLinksPaymentLinkInput =
                         Schema.String.check(Schema.isMaxCodePoints(255)),
                       ),
                       maximum_length: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(255).annotate({
+                            expected: "a value less than or equal to 255",
+                          }),
+                        ),
                       ),
                       minimum_length: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(255).annotate({
+                            expected: "a value less than or equal to 255",
+                          }),
+                        ),
                       ),
                     }),
                     [
@@ -1641,10 +1818,26 @@ export const PostPaymentLinksPaymentLinkInput =
                         Schema.String.check(Schema.isMaxCodePoints(255)),
                       ),
                       maximum_length: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(255).annotate({
+                            expected: "a value less than or equal to 255",
+                          }),
+                        ),
                       ),
                       minimum_length: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(255).annotate({
+                            expected: "a value less than or equal to 255",
+                          }),
+                        ),
                       ),
                     }),
                     [
@@ -1668,7 +1861,7 @@ export const PostPaymentLinksPaymentLinkInput =
                 ),
               ],
             ).annotate({ title: "custom_field_param" }),
-          ),
+          ).check(Schema.isMinLength(1), Schema.isMaxLength(3)),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -1792,7 +1985,7 @@ export const PostPaymentLinksPaymentLinkInput =
                     Schema.Union([
                       Schema.Array(
                         Schema.String.check(Schema.isMaxCodePoints(5000)),
-                      ),
+                      ).check(Schema.isMaxLength(100)),
                       Schema.Literal(""),
                     ]),
                   ),
@@ -1815,7 +2008,7 @@ export const PostPaymentLinksPaymentLinkInput =
                             ),
                           ],
                         ).annotate({ title: "custom_field_params" }),
-                      ),
+                      ).check(Schema.isMaxLength(4)),
                       Schema.Literal(""),
                     ]),
                   ),
@@ -1844,7 +2037,10 @@ export const PostPaymentLinksPaymentLinkInput =
                   ),
                   metadata: Schema.optionalKey(
                     Schema.Union([
-                      Schema.Record(Schema.String, Schema.String),
+                      Schema.Record(
+                        Schema.String,
+                        Schema.String.check(Schema.isMaxCodePoints(500)),
+                      ),
                       Schema.Literal(""),
                     ]),
                   ),
@@ -1869,7 +2065,9 @@ export const PostPaymentLinksPaymentLinkInput =
                             Schema.Json.annotate({ expected: "JSON value" }),
                           ),
                         ],
-                      ).annotate({ title: "checkout_rendering_options_param" }),
+                      ).annotate({
+                        title: "payment_link_rendering_options_param",
+                      }),
                       Schema.Literal(""),
                     ]),
                   ),
@@ -1904,10 +2102,26 @@ export const PostPaymentLinksPaymentLinkInput =
                   Schema.Struct({
                     enabled: Schema.Boolean,
                     maximum: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(999999).annotate({
+                          expected: "a value less than or equal to 999999",
+                        }),
+                      ),
                     ),
                     minimum: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                        Schema.isLessThanOrEqualTo(999998).annotate({
+                          expected: "a value less than or equal to 999998",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -1919,7 +2133,14 @@ export const PostPaymentLinksPaymentLinkInput =
                 ).annotate({ title: "adjustable_quantity_params" }),
               ),
               id: Schema.String.check(Schema.isMaxCodePoints(5000)),
-              quantity: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+              quantity: Schema.optionalKey(
+                Schema.Number.check(
+                  Schema.isInt(),
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ),
+              ),
             }),
             [
               Schema.Record(
@@ -1928,13 +2149,18 @@ export const PostPaymentLinksPaymentLinkInput =
               ),
             ],
           ).annotate({ title: "line_items_update_params" }),
-        ).annotate({
-          description:
-            "The line items representing what is being sold. Each line item represents an item being sold. Up to 20 line items are supported.",
-        }),
+        )
+          .annotate({
+            description:
+              "The line items representing what is being sold. Each line item represents an item being sold. Up to 20 line items are supported.",
+          })
+          .check(Schema.isMaxLength(20)),
       ),
       metadata: Schema.optionalKey(
-        Schema.Record(Schema.String, Schema.String).annotate({
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ).annotate({
           description:
             "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`. Metadata associated with this Payment Link will automatically be copied to [checkout sessions](https://docs.stripe.com/api/checkout/sessions) created by this payment link.",
         }),
@@ -2000,10 +2226,26 @@ export const PostPaymentLinksPaymentLinkInput =
                     Schema.Struct({
                       enabled: Schema.Boolean,
                       maximum: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                          Schema.isLessThanOrEqualTo(999999).annotate({
+                            expected: "a value less than or equal to 999999",
+                          }),
+                        ),
                       ),
                       minimum: Schema.optionalKey(
-                        Schema.Number.check(Schema.isInt()),
+                        Schema.Number.check(
+                          Schema.isInt(),
+                          Schema.isGreaterThanOrEqualTo(0).annotate({
+                            expected: "a value greater than or equal to 0",
+                          }),
+                          Schema.isLessThanOrEqualTo(999998).annotate({
+                            expected: "a value less than or equal to 999998",
+                          }),
+                        ),
                       ),
                     }),
                     [
@@ -2017,7 +2259,15 @@ export const PostPaymentLinksPaymentLinkInput =
                   }),
                 ),
                 price: Schema.String.check(Schema.isMaxCodePoints(5000)),
-                quantity: Schema.Number.check(Schema.isInt()),
+                quantity: Schema.Number.check(
+                  Schema.isInt(),
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                  Schema.isLessThanOrEqualTo(10000000000).annotate({
+                    expected: "a value less than or equal to 10000000000",
+                  }),
+                ),
               }),
               [
                 Schema.Record(
@@ -2026,7 +2276,7 @@ export const PostPaymentLinksPaymentLinkInput =
                 ),
               ],
             ).annotate({ title: "optional_item_params" }),
-          ),
+          ).check(Schema.isMaxLength(10)),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -2036,6 +2286,14 @@ export const PostPaymentLinksPaymentLinkInput =
       payment_intent_data: Schema.optionalKey(
         Schema.StructWithRest(
           Schema.Struct({
+            capture_method: Schema.optionalKey(
+              Schema.Union([
+                Schema.Literal(""),
+                Schema.Literal("automatic"),
+                Schema.Literal("automatic_async"),
+                Schema.Literal("manual"),
+              ]),
+            ),
             description: Schema.optionalKey(
               Schema.Union([
                 Schema.String.check(Schema.isMaxCodePoints(1000)),
@@ -2044,7 +2302,10 @@ export const PostPaymentLinksPaymentLinkInput =
             ),
             metadata: Schema.optionalKey(
               Schema.Union([
-                Schema.Record(Schema.String, Schema.String),
+                Schema.Record(
+                  Schema.String,
+                  Schema.String.check(Schema.isMaxCodePoints(500)),
+                ),
                 Schema.Literal(""),
               ]),
             ),
@@ -2207,6 +2468,7 @@ export const PostPaymentLinksPaymentLinkInput =
               Schema.Literal("upi"),
               Schema.Literal("us_bank_account"),
               Schema.Literal("wechat_pay"),
+              Schema.Literal("wero"),
               Schema.Literal("zip"),
             ]),
           ),
@@ -2239,7 +2501,15 @@ export const PostPaymentLinksPaymentLinkInput =
             Schema.Struct({
               completed_sessions: Schema.StructWithRest(
                 Schema.Struct({
-                  limit: Schema.Number.check(Schema.isInt()),
+                  limit: Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                    Schema.isLessThanOrEqualTo(999).annotate({
+                      expected: "a value less than or equal to 999",
+                    }),
+                  ),
                 }),
                 [
                   Schema.Record(
@@ -2537,7 +2807,7 @@ export const PostPaymentLinksPaymentLinkInput =
                 ),
               ],
             ).annotate({ title: "shipping_option_params" }),
-          ),
+          ).check(Schema.isMinLength(1), Schema.isMaxLength(5)),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -2566,7 +2836,7 @@ export const PostPaymentLinksPaymentLinkInput =
                     Schema.Union([
                       Schema.Array(
                         Schema.String.check(Schema.isMaxCodePoints(5000)),
-                      ),
+                      ).check(Schema.isMaxLength(100)),
                       Schema.Literal(""),
                     ]),
                   ),
@@ -2589,7 +2859,7 @@ export const PostPaymentLinksPaymentLinkInput =
                             ),
                           ],
                         ).annotate({ title: "custom_field_params" }),
-                      ),
+                      ).check(Schema.isMaxLength(4)),
                       Schema.Literal(""),
                     ]),
                   ),
@@ -2629,7 +2899,10 @@ export const PostPaymentLinksPaymentLinkInput =
             ),
             metadata: Schema.optionalKey(
               Schema.Union([
-                Schema.Record(Schema.String, Schema.String),
+                Schema.Record(
+                  Schema.String,
+                  Schema.String.check(Schema.isMaxCodePoints(500)),
+                ),
                 Schema.Literal(""),
               ]),
             ),
@@ -2710,7 +2983,12 @@ export const PostPaymentLinksPaymentLinkInput =
             Schema.Struct({
               amount: Schema.optionalKey(
                 Schema.Union([
-                  Schema.Number.check(Schema.isInt()),
+                  Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ),
                   Schema.Literal(""),
                 ]),
               ),

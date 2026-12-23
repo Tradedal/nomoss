@@ -2,8 +2,8 @@
   "serviceName": "S3Control",
   "smithy": {
     "specification": "refs/aws-api-models/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "0698b93ef8950fe47067b9c20a3ccf34fa41e9ae28d7ef3485cd4694dec5b6d9",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "ee01ab667b2d2ffe44b770cbcebe81ace165b2275aa605ab172aff31583f5066",
     "serviceId": "com.amazonaws.s3control#AWSS3ControlServiceV20180820",
     "corrections": [
       {
@@ -59,8 +59,8 @@
         "reason": "The identifier permits a literal underscore. ECMAScript Unicode mode rejects the backslash before it.",
         "op": "replace",
         "path": ["shapes", "com.amazonaws.s3control#ConfigId", "traits", "smithy.api#pattern"],
-        "expected": "^[a-zA-Z0-9\\-\\_\\.]+$",
-        "value": "^[a-zA-Z0-9\\-_\\.]+$"
+        "expected": "^[a-zA-Z0-9\\-\\_]+$",
+        "value": "^[a-zA-Z0-9\\-_]+$"
       },
       {
         "id": "s3-control-job-id-unicode-pattern",

@@ -2,7 +2,7 @@
   "serviceName": "AppRunner",
   "smithy": {
     "specification": "refs/aws-api-models/models/apprunner/service/2020-05-15/apprunner-2020-05-15.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
     "sha256": "322b9b69806ead20132e77fa5080ec9f0564183a3a42daf9246777a2421488f2",
     "serviceId": "com.amazonaws.apprunner#AppRunner",
     "corrections": [

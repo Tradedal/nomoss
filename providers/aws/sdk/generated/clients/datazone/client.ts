@@ -2,383 +2,378 @@ import {
   awsHttpApiClient as AwsClient,
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
-import { awsHttpBlobBody, awsHttpBlobRequest } from "@nomoss/aws-sdk-core/json-codecs";
+import {
+  awsHttpBlobBody,
+  awsHttpBlobRequest,
+} from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
+import { map } from "effect/Effect";
+import { Empty, encodeToWithHeaders } from "effect/http-api/HttpApiSchema";
+import { encodeKeys, toCodecStringTree } from "effect/Schema";
+import { assign, pick, renameKeys } from "effect/Struct";
 import {
-  Empty as HttpApiSchema_Empty,
-  encodeToWithHeaders as HttpApiSchema_encodeToWithHeaders,
-} from "effect/http-api/HttpApiSchema";
-import {
-  encodeKeys as FxSchema_encodeKeys,
-  toCodecStringTree as FxSchema_toCodecStringTree,
-} from "effect/Schema";
-import {
-  assign as FxStruct_assign,
-  pick as FxStruct_pick,
-  renameKeys as FxStruct_renameKeys,
-} from "effect/Struct";
-import {
-  AcceptPredictionsInput as Schemas_AcceptPredictionsInput,
-  AcceptPredictionsResponseContent as Schemas_AcceptPredictionsResponseContent,
-  AcceptSubscriptionRequestInput as Schemas_AcceptSubscriptionRequestInput,
-  AcceptSubscriptionRequestResponseContent as Schemas_AcceptSubscriptionRequestResponseContent,
-  AccessDeniedException as Schemas_AccessDeniedException,
-  AddEntityOwnerInput as Schemas_AddEntityOwnerInput,
-  AddPolicyGrantInput as Schemas_AddPolicyGrantInput,
-  AddPolicyGrantResponseContent as Schemas_AddPolicyGrantResponseContent,
-  AssociateEnvironmentRoleInput as Schemas_AssociateEnvironmentRoleInput,
-  AssociateGovernedTermsInput as Schemas_AssociateGovernedTermsInput,
-  BatchGetAttributesMetadataInput as Schemas_BatchGetAttributesMetadataInput,
-  BatchGetAttributesMetadataResponseContent as Schemas_BatchGetAttributesMetadataResponseContent,
-  BatchPutAttributesMetadataInput as Schemas_BatchPutAttributesMetadataInput,
-  BatchPutAttributesMetadataResponseContent as Schemas_BatchPutAttributesMetadataResponseContent,
-  CancelMetadataGenerationRunInput as Schemas_CancelMetadataGenerationRunInput,
-  CancelSubscriptionInput as Schemas_CancelSubscriptionInput,
-  CancelSubscriptionResponseContent as Schemas_CancelSubscriptionResponseContent,
-  ConflictException as Schemas_ConflictException,
-  CreateAccountPoolInput as Schemas_CreateAccountPoolInput,
-  CreateAccountPoolResponseContent as Schemas_CreateAccountPoolResponseContent,
-  CreateAssetFilterInput as Schemas_CreateAssetFilterInput,
-  CreateAssetFilterResponseContent as Schemas_CreateAssetFilterResponseContent,
-  CreateAssetInput as Schemas_CreateAssetInput,
-  CreateAssetResponseContent as Schemas_CreateAssetResponseContent,
-  CreateAssetRevisionInput as Schemas_CreateAssetRevisionInput,
-  CreateAssetRevisionResponseContent as Schemas_CreateAssetRevisionResponseContent,
-  CreateAssetTypeInput as Schemas_CreateAssetTypeInput,
-  CreateAssetTypeResponseContent as Schemas_CreateAssetTypeResponseContent,
-  CreateConnectionInput as Schemas_CreateConnectionInput,
-  CreateConnectionResponseContent as Schemas_CreateConnectionResponseContent,
-  CreateDataProductInput as Schemas_CreateDataProductInput,
-  CreateDataProductResponseContent as Schemas_CreateDataProductResponseContent,
-  CreateDataProductRevisionInput as Schemas_CreateDataProductRevisionInput,
-  CreateDataProductRevisionResponseContent as Schemas_CreateDataProductRevisionResponseContent,
-  CreateDataSourceInput as Schemas_CreateDataSourceInput,
-  CreateDataSourceResponseContent as Schemas_CreateDataSourceResponseContent,
-  CreateDesignationInput as Schemas_CreateDesignationInput,
-  CreateDesignationResponseContent as Schemas_CreateDesignationResponseContent,
-  CreateDomainInput as Schemas_CreateDomainInput,
-  CreateDomainResponseContent as Schemas_CreateDomainResponseContent,
-  CreateDomainUnitInput as Schemas_CreateDomainUnitInput,
-  CreateDomainUnitResponseContent as Schemas_CreateDomainUnitResponseContent,
-  CreateEnvironmentActionInput as Schemas_CreateEnvironmentActionInput,
-  CreateEnvironmentActionResponseContent as Schemas_CreateEnvironmentActionResponseContent,
-  CreateEnvironmentBlueprintInput as Schemas_CreateEnvironmentBlueprintInput,
-  CreateEnvironmentBlueprintResponseContent as Schemas_CreateEnvironmentBlueprintResponseContent,
-  CreateEnvironmentInput as Schemas_CreateEnvironmentInput,
-  CreateEnvironmentProfileInput as Schemas_CreateEnvironmentProfileInput,
-  CreateEnvironmentProfileResponseContent as Schemas_CreateEnvironmentProfileResponseContent,
-  CreateEnvironmentResponseContent as Schemas_CreateEnvironmentResponseContent,
-  CreateFormTypeInput as Schemas_CreateFormTypeInput,
-  CreateFormTypeResponseContent as Schemas_CreateFormTypeResponseContent,
-  CreateGlossaryInput as Schemas_CreateGlossaryInput,
-  CreateGlossaryResponseContent as Schemas_CreateGlossaryResponseContent,
-  CreateGlossaryTermInput as Schemas_CreateGlossaryTermInput,
-  CreateGlossaryTermResponseContent as Schemas_CreateGlossaryTermResponseContent,
-  CreateGroupProfileInput as Schemas_CreateGroupProfileInput,
-  CreateGroupProfileResponseContent as Schemas_CreateGroupProfileResponseContent,
-  CreateListingChangeSetInput as Schemas_CreateListingChangeSetInput,
-  CreateListingChangeSetResponseContent as Schemas_CreateListingChangeSetResponseContent,
-  CreateNotebookInput as Schemas_CreateNotebookInput,
-  CreateNotebookResponseContent as Schemas_CreateNotebookResponseContent,
-  CreateProjectInput as Schemas_CreateProjectInput,
-  CreateProjectMembershipInput as Schemas_CreateProjectMembershipInput,
-  CreateProjectProfileInput as Schemas_CreateProjectProfileInput,
-  CreateProjectProfileResponseContent as Schemas_CreateProjectProfileResponseContent,
-  CreateProjectResponseContent as Schemas_CreateProjectResponseContent,
-  CreateRuleInput as Schemas_CreateRuleInput,
-  CreateRuleResponseContent as Schemas_CreateRuleResponseContent,
-  CreateSubscriptionGrantInput as Schemas_CreateSubscriptionGrantInput,
-  CreateSubscriptionGrantResponseContent as Schemas_CreateSubscriptionGrantResponseContent,
-  CreateSubscriptionRequestInput as Schemas_CreateSubscriptionRequestInput,
-  CreateSubscriptionRequestResponseContent as Schemas_CreateSubscriptionRequestResponseContent,
-  CreateSubscriptionTargetInput as Schemas_CreateSubscriptionTargetInput,
-  CreateSubscriptionTargetResponseContent as Schemas_CreateSubscriptionTargetResponseContent,
-  CreateUserProfileInput as Schemas_CreateUserProfileInput,
-  CreateUserProfileResponseContent as Schemas_CreateUserProfileResponseContent,
-  DeleteAccountPoolInput as Schemas_DeleteAccountPoolInput,
-  DeleteAssetFilterInput as Schemas_DeleteAssetFilterInput,
-  DeleteAssetInput as Schemas_DeleteAssetInput,
-  DeleteAssetTypeInput as Schemas_DeleteAssetTypeInput,
-  DeleteConnectionInput as Schemas_DeleteConnectionInput,
-  DeleteConnectionResponseContent as Schemas_DeleteConnectionResponseContent,
-  DeleteDataExportConfigurationInput as Schemas_DeleteDataExportConfigurationInput,
-  DeleteDataProductInput as Schemas_DeleteDataProductInput,
-  DeleteDataSourceInput as Schemas_DeleteDataSourceInput,
-  DeleteDataSourceResponseContent as Schemas_DeleteDataSourceResponseContent,
-  DeleteDesignationInput as Schemas_DeleteDesignationInput,
-  DeleteDomainInput as Schemas_DeleteDomainInput,
-  DeleteDomainResponseContent as Schemas_DeleteDomainResponseContent,
-  DeleteDomainUnitInput as Schemas_DeleteDomainUnitInput,
-  DeleteEnvironmentActionInput as Schemas_DeleteEnvironmentActionInput,
-  DeleteEnvironmentBlueprintConfigurationInput as Schemas_DeleteEnvironmentBlueprintConfigurationInput,
-  DeleteEnvironmentBlueprintInput as Schemas_DeleteEnvironmentBlueprintInput,
-  DeleteEnvironmentInput as Schemas_DeleteEnvironmentInput,
-  DeleteEnvironmentProfileInput as Schemas_DeleteEnvironmentProfileInput,
-  DeleteFormTypeInput as Schemas_DeleteFormTypeInput,
-  DeleteGlossaryInput as Schemas_DeleteGlossaryInput,
-  DeleteGlossaryTermInput as Schemas_DeleteGlossaryTermInput,
-  DeleteLineageEventInput as Schemas_DeleteLineageEventInput,
-  DeleteLineageEventResponseContent as Schemas_DeleteLineageEventResponseContent,
-  DeleteListingInput as Schemas_DeleteListingInput,
-  DeleteNotebookInput as Schemas_DeleteNotebookInput,
-  DeleteProjectInput as Schemas_DeleteProjectInput,
-  DeleteProjectMembershipInput as Schemas_DeleteProjectMembershipInput,
-  DeleteProjectProfileInput as Schemas_DeleteProjectProfileInput,
-  DeleteRuleInput as Schemas_DeleteRuleInput,
-  DeleteSubscriptionGrantInput as Schemas_DeleteSubscriptionGrantInput,
-  DeleteSubscriptionGrantResponseContent as Schemas_DeleteSubscriptionGrantResponseContent,
-  DeleteSubscriptionRequestInput as Schemas_DeleteSubscriptionRequestInput,
-  DeleteSubscriptionTargetInput as Schemas_DeleteSubscriptionTargetInput,
-  DeleteTimeSeriesDataPointsInput as Schemas_DeleteTimeSeriesDataPointsInput,
-  DisassociateEnvironmentRoleInput as Schemas_DisassociateEnvironmentRoleInput,
-  DisassociateGovernedTermsInput as Schemas_DisassociateGovernedTermsInput,
-  GetAccountPoolInput as Schemas_GetAccountPoolInput,
-  GetAccountPoolResponseContent as Schemas_GetAccountPoolResponseContent,
-  GetAssetFilterInput as Schemas_GetAssetFilterInput,
-  GetAssetFilterResponseContent as Schemas_GetAssetFilterResponseContent,
-  GetAssetInput as Schemas_GetAssetInput,
-  GetAssetResponseContent as Schemas_GetAssetResponseContent,
-  GetAssetTypeInput as Schemas_GetAssetTypeInput,
-  GetAssetTypeResponseContent as Schemas_GetAssetTypeResponseContent,
-  GetConnectionInput as Schemas_GetConnectionInput,
-  GetConnectionResponseContent as Schemas_GetConnectionResponseContent,
-  GetDataExportConfigurationInput as Schemas_GetDataExportConfigurationInput,
-  GetDataExportConfigurationResponseContent as Schemas_GetDataExportConfigurationResponseContent,
-  GetDataProductInput as Schemas_GetDataProductInput,
-  GetDataProductResponseContent as Schemas_GetDataProductResponseContent,
-  GetDataSourceInput as Schemas_GetDataSourceInput,
-  GetDataSourceResponseContent as Schemas_GetDataSourceResponseContent,
-  GetDataSourceRunInput as Schemas_GetDataSourceRunInput,
-  GetDataSourceRunResponseContent as Schemas_GetDataSourceRunResponseContent,
-  GetDesignationInput as Schemas_GetDesignationInput,
-  GetDesignationResponseContent as Schemas_GetDesignationResponseContent,
-  GetDomainInput as Schemas_GetDomainInput,
-  GetDomainResponseContent as Schemas_GetDomainResponseContent,
-  GetDomainUnitInput as Schemas_GetDomainUnitInput,
-  GetDomainUnitResponseContent as Schemas_GetDomainUnitResponseContent,
-  GetEnvironmentActionInput as Schemas_GetEnvironmentActionInput,
-  GetEnvironmentActionResponseContent as Schemas_GetEnvironmentActionResponseContent,
-  GetEnvironmentBlueprintConfigurationInput as Schemas_GetEnvironmentBlueprintConfigurationInput,
-  GetEnvironmentBlueprintConfigurationResponseContent as Schemas_GetEnvironmentBlueprintConfigurationResponseContent,
-  GetEnvironmentBlueprintInput as Schemas_GetEnvironmentBlueprintInput,
-  GetEnvironmentBlueprintResponseContent as Schemas_GetEnvironmentBlueprintResponseContent,
-  GetEnvironmentCredentialsInput as Schemas_GetEnvironmentCredentialsInput,
-  GetEnvironmentCredentialsResponseContent as Schemas_GetEnvironmentCredentialsResponseContent,
-  GetEnvironmentInput as Schemas_GetEnvironmentInput,
-  GetEnvironmentProfileInput as Schemas_GetEnvironmentProfileInput,
-  GetEnvironmentProfileResponseContent as Schemas_GetEnvironmentProfileResponseContent,
-  GetEnvironmentResponseContent as Schemas_GetEnvironmentResponseContent,
-  GetFormTypeInput as Schemas_GetFormTypeInput,
-  GetFormTypeResponseContent as Schemas_GetFormTypeResponseContent,
-  GetGlossaryInput as Schemas_GetGlossaryInput,
-  GetGlossaryResponseContent as Schemas_GetGlossaryResponseContent,
-  GetGlossaryTermInput as Schemas_GetGlossaryTermInput,
-  GetGlossaryTermResponseContent as Schemas_GetGlossaryTermResponseContent,
-  GetGroupProfileInput as Schemas_GetGroupProfileInput,
-  GetGroupProfileResponseContent as Schemas_GetGroupProfileResponseContent,
-  GetIamPortalLoginUrlInput as Schemas_GetIamPortalLoginUrlInput,
-  GetIamPortalLoginUrlResponseContent as Schemas_GetIamPortalLoginUrlResponseContent,
-  GetJobRunInput as Schemas_GetJobRunInput,
-  GetJobRunResponseContent as Schemas_GetJobRunResponseContent,
-  GetLineageEventInput as Schemas_GetLineageEventInput,
-  GetLineageEventOutput as Schemas_GetLineageEventOutput,
-  GetLineageNodeInput as Schemas_GetLineageNodeInput,
-  GetLineageNodeResponseContent as Schemas_GetLineageNodeResponseContent,
-  GetListingInput as Schemas_GetListingInput,
-  GetListingResponseContent as Schemas_GetListingResponseContent,
-  GetMetadataGenerationRunInput as Schemas_GetMetadataGenerationRunInput,
-  GetMetadataGenerationRunResponseContent as Schemas_GetMetadataGenerationRunResponseContent,
-  GetNotebookExportInput as Schemas_GetNotebookExportInput,
-  GetNotebookExportResponseContent as Schemas_GetNotebookExportResponseContent,
-  GetNotebookInput as Schemas_GetNotebookInput,
-  GetNotebookResponseContent as Schemas_GetNotebookResponseContent,
-  GetNotebookRunInput as Schemas_GetNotebookRunInput,
-  GetNotebookRunResponseContent as Schemas_GetNotebookRunResponseContent,
-  GetProjectInput as Schemas_GetProjectInput,
-  GetProjectProfileInput as Schemas_GetProjectProfileInput,
-  GetProjectProfileResponseContent as Schemas_GetProjectProfileResponseContent,
-  GetProjectResponseContent as Schemas_GetProjectResponseContent,
-  GetRuleInput as Schemas_GetRuleInput,
-  GetRuleResponseContent as Schemas_GetRuleResponseContent,
-  GetSubscriptionGrantInput as Schemas_GetSubscriptionGrantInput,
-  GetSubscriptionGrantResponseContent as Schemas_GetSubscriptionGrantResponseContent,
-  GetSubscriptionInput as Schemas_GetSubscriptionInput,
-  GetSubscriptionRequestDetailsInput as Schemas_GetSubscriptionRequestDetailsInput,
-  GetSubscriptionRequestDetailsResponseContent as Schemas_GetSubscriptionRequestDetailsResponseContent,
-  GetSubscriptionResponseContent as Schemas_GetSubscriptionResponseContent,
-  GetSubscriptionTargetInput as Schemas_GetSubscriptionTargetInput,
-  GetSubscriptionTargetResponseContent as Schemas_GetSubscriptionTargetResponseContent,
-  GetTimeSeriesDataPointInput as Schemas_GetTimeSeriesDataPointInput,
-  GetTimeSeriesDataPointResponseContent as Schemas_GetTimeSeriesDataPointResponseContent,
-  GetUserProfileInput as Schemas_GetUserProfileInput,
-  GetUserProfileResponseContent as Schemas_GetUserProfileResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListAccountPoolsInput as Schemas_ListAccountPoolsInput,
-  ListAccountPoolsResponseContent as Schemas_ListAccountPoolsResponseContent,
-  ListAccountsInAccountPoolInput as Schemas_ListAccountsInAccountPoolInput,
-  ListAccountsInAccountPoolResponseContent as Schemas_ListAccountsInAccountPoolResponseContent,
-  ListAssetFiltersInput as Schemas_ListAssetFiltersInput,
-  ListAssetFiltersResponseContent as Schemas_ListAssetFiltersResponseContent,
-  ListAssetRevisionsInput as Schemas_ListAssetRevisionsInput,
-  ListAssetRevisionsResponseContent as Schemas_ListAssetRevisionsResponseContent,
-  ListConnectionsInput as Schemas_ListConnectionsInput,
-  ListConnectionsResponseContent as Schemas_ListConnectionsResponseContent,
-  ListDataProductRevisionsInput as Schemas_ListDataProductRevisionsInput,
-  ListDataProductRevisionsResponseContent as Schemas_ListDataProductRevisionsResponseContent,
-  ListDataSourceRunActivitiesInput as Schemas_ListDataSourceRunActivitiesInput,
-  ListDataSourceRunActivitiesResponseContent as Schemas_ListDataSourceRunActivitiesResponseContent,
-  ListDataSourceRunsInput as Schemas_ListDataSourceRunsInput,
-  ListDataSourceRunsResponseContent as Schemas_ListDataSourceRunsResponseContent,
-  ListDataSourcesInput as Schemas_ListDataSourcesInput,
-  ListDataSourcesResponseContent as Schemas_ListDataSourcesResponseContent,
-  ListDesignationsInput as Schemas_ListDesignationsInput,
-  ListDesignationsResponseContent as Schemas_ListDesignationsResponseContent,
-  ListDomainsInput as Schemas_ListDomainsInput,
-  ListDomainsResponseContent as Schemas_ListDomainsResponseContent,
-  ListDomainUnitsForParentInput as Schemas_ListDomainUnitsForParentInput,
-  ListDomainUnitsForParentResponseContent as Schemas_ListDomainUnitsForParentResponseContent,
-  ListEntityOwnersInput as Schemas_ListEntityOwnersInput,
-  ListEntityOwnersResponseContent as Schemas_ListEntityOwnersResponseContent,
-  ListEnvironmentActionsInput as Schemas_ListEnvironmentActionsInput,
-  ListEnvironmentActionsResponseContent as Schemas_ListEnvironmentActionsResponseContent,
-  ListEnvironmentBlueprintConfigurationsInput as Schemas_ListEnvironmentBlueprintConfigurationsInput,
-  ListEnvironmentBlueprintConfigurationsResponseContent as Schemas_ListEnvironmentBlueprintConfigurationsResponseContent,
-  ListEnvironmentBlueprintsInput as Schemas_ListEnvironmentBlueprintsInput,
-  ListEnvironmentBlueprintsResponseContent as Schemas_ListEnvironmentBlueprintsResponseContent,
-  ListEnvironmentProfilesInput as Schemas_ListEnvironmentProfilesInput,
-  ListEnvironmentProfilesResponseContent as Schemas_ListEnvironmentProfilesResponseContent,
-  ListEnvironmentsInput as Schemas_ListEnvironmentsInput,
-  ListEnvironmentsResponseContent as Schemas_ListEnvironmentsResponseContent,
-  ListJobRunsInput as Schemas_ListJobRunsInput,
-  ListJobRunsResponseContent as Schemas_ListJobRunsResponseContent,
-  ListLineageEventsInput as Schemas_ListLineageEventsInput,
-  ListLineageEventsResponseContent as Schemas_ListLineageEventsResponseContent,
-  ListLineageNodeHistoryInput as Schemas_ListLineageNodeHistoryInput,
-  ListLineageNodeHistoryResponseContent as Schemas_ListLineageNodeHistoryResponseContent,
-  ListMetadataGenerationRunsInput as Schemas_ListMetadataGenerationRunsInput,
-  ListMetadataGenerationRunsResponseContent as Schemas_ListMetadataGenerationRunsResponseContent,
-  ListNotebookRunsInput as Schemas_ListNotebookRunsInput,
-  ListNotebookRunsResponseContent as Schemas_ListNotebookRunsResponseContent,
-  ListNotebooksInput as Schemas_ListNotebooksInput,
-  ListNotebooksResponseContent as Schemas_ListNotebooksResponseContent,
-  ListNotificationsInput as Schemas_ListNotificationsInput,
-  ListNotificationsResponseContent as Schemas_ListNotificationsResponseContent,
-  ListPolicyGrantsInput as Schemas_ListPolicyGrantsInput,
-  ListPolicyGrantsResponseContent as Schemas_ListPolicyGrantsResponseContent,
-  ListProjectMembershipsInput as Schemas_ListProjectMembershipsInput,
-  ListProjectMembershipsResponseContent as Schemas_ListProjectMembershipsResponseContent,
-  ListProjectProfilesInput as Schemas_ListProjectProfilesInput,
-  ListProjectProfilesResponseContent as Schemas_ListProjectProfilesResponseContent,
-  ListProjectsInput as Schemas_ListProjectsInput,
-  ListProjectsResponseContent as Schemas_ListProjectsResponseContent,
-  ListRulesInput as Schemas_ListRulesInput,
-  ListRulesResponseContent as Schemas_ListRulesResponseContent,
-  ListSubscriptionGrantsInput as Schemas_ListSubscriptionGrantsInput,
-  ListSubscriptionGrantsResponseContent as Schemas_ListSubscriptionGrantsResponseContent,
-  ListSubscriptionRequestsInput as Schemas_ListSubscriptionRequestsInput,
-  ListSubscriptionRequestsResponseContent as Schemas_ListSubscriptionRequestsResponseContent,
-  ListSubscriptionsInput as Schemas_ListSubscriptionsInput,
-  ListSubscriptionsResponseContent as Schemas_ListSubscriptionsResponseContent,
-  ListSubscriptionTargetsInput as Schemas_ListSubscriptionTargetsInput,
-  ListSubscriptionTargetsResponseContent as Schemas_ListSubscriptionTargetsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ListTimeSeriesDataPointsInput as Schemas_ListTimeSeriesDataPointsInput,
-  ListTimeSeriesDataPointsResponseContent as Schemas_ListTimeSeriesDataPointsResponseContent,
-  PostLineageEventInput as Schemas_PostLineageEventInput,
-  PostLineageEventResponseContent as Schemas_PostLineageEventResponseContent,
-  PostTimeSeriesDataPointsInput as Schemas_PostTimeSeriesDataPointsInput,
-  PostTimeSeriesDataPointsResponseContent as Schemas_PostTimeSeriesDataPointsResponseContent,
-  PutDataExportConfigurationInput as Schemas_PutDataExportConfigurationInput,
-  PutEnvironmentBlueprintConfigurationInput as Schemas_PutEnvironmentBlueprintConfigurationInput,
-  PutEnvironmentBlueprintConfigurationResponseContent as Schemas_PutEnvironmentBlueprintConfigurationResponseContent,
-  QueryGraphInput as Schemas_QueryGraphInput,
-  QueryGraphResponseContent as Schemas_QueryGraphResponseContent,
-  RejectPredictionsInput as Schemas_RejectPredictionsInput,
-  RejectPredictionsResponseContent as Schemas_RejectPredictionsResponseContent,
-  RejectSubscriptionRequestInput as Schemas_RejectSubscriptionRequestInput,
-  RejectSubscriptionRequestResponseContent as Schemas_RejectSubscriptionRequestResponseContent,
-  RemoveEntityOwnerInput as Schemas_RemoveEntityOwnerInput,
-  RemovePolicyGrantInput as Schemas_RemovePolicyGrantInput,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  RevokeSubscriptionInput as Schemas_RevokeSubscriptionInput,
-  RevokeSubscriptionResponseContent as Schemas_RevokeSubscriptionResponseContent,
-  SearchGroupProfilesInput as Schemas_SearchGroupProfilesInput,
-  SearchGroupProfilesResponseContent as Schemas_SearchGroupProfilesResponseContent,
-  SearchInput as Schemas_SearchInput,
-  SearchListingsInput as Schemas_SearchListingsInput,
-  SearchListingsResponseContent as Schemas_SearchListingsResponseContent,
-  SearchResponseContent as Schemas_SearchResponseContent,
-  SearchTypesInput as Schemas_SearchTypesInput,
-  SearchTypesResponseContent as Schemas_SearchTypesResponseContent,
-  SearchUserProfilesInput as Schemas_SearchUserProfilesInput,
-  SearchUserProfilesResponseContent as Schemas_SearchUserProfilesResponseContent,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  StartDataSourceRunInput as Schemas_StartDataSourceRunInput,
-  StartDataSourceRunResponseContent as Schemas_StartDataSourceRunResponseContent,
-  StartMetadataGenerationRunInput as Schemas_StartMetadataGenerationRunInput,
-  StartMetadataGenerationRunResponseContent as Schemas_StartMetadataGenerationRunResponseContent,
-  StartNotebookExportInput as Schemas_StartNotebookExportInput,
-  StartNotebookExportResponseContent as Schemas_StartNotebookExportResponseContent,
-  StartNotebookImportInput as Schemas_StartNotebookImportInput,
-  StartNotebookImportResponseContent as Schemas_StartNotebookImportResponseContent,
-  StartNotebookRunInput as Schemas_StartNotebookRunInput,
-  StartNotebookRunResponseContent as Schemas_StartNotebookRunResponseContent,
-  StartNotebookSyncInput as Schemas_StartNotebookSyncInput,
-  StartNotebookSyncResponseContent as Schemas_StartNotebookSyncResponseContent,
-  StopNotebookRunInput as Schemas_StopNotebookRunInput,
-  StopNotebookRunResponseContent as Schemas_StopNotebookRunResponseContent,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UnauthorizedException as Schemas_UnauthorizedException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateAccountPoolInput as Schemas_UpdateAccountPoolInput,
-  UpdateAccountPoolResponseContent as Schemas_UpdateAccountPoolResponseContent,
-  UpdateAssetFilterInput as Schemas_UpdateAssetFilterInput,
-  UpdateAssetFilterResponseContent as Schemas_UpdateAssetFilterResponseContent,
-  UpdateConnectionInput as Schemas_UpdateConnectionInput,
-  UpdateConnectionResponseContent as Schemas_UpdateConnectionResponseContent,
-  UpdateDataSourceInput as Schemas_UpdateDataSourceInput,
-  UpdateDataSourceResponseContent as Schemas_UpdateDataSourceResponseContent,
-  UpdateDesignationInput as Schemas_UpdateDesignationInput,
-  UpdateDesignationResponseContent as Schemas_UpdateDesignationResponseContent,
-  UpdateDomainInput as Schemas_UpdateDomainInput,
-  UpdateDomainResponseContent as Schemas_UpdateDomainResponseContent,
-  UpdateDomainUnitInput as Schemas_UpdateDomainUnitInput,
-  UpdateDomainUnitResponseContent as Schemas_UpdateDomainUnitResponseContent,
-  UpdateEnvironmentActionInput as Schemas_UpdateEnvironmentActionInput,
-  UpdateEnvironmentActionResponseContent as Schemas_UpdateEnvironmentActionResponseContent,
-  UpdateEnvironmentBlueprintInput as Schemas_UpdateEnvironmentBlueprintInput,
-  UpdateEnvironmentBlueprintResponseContent as Schemas_UpdateEnvironmentBlueprintResponseContent,
-  UpdateEnvironmentInput as Schemas_UpdateEnvironmentInput,
-  UpdateEnvironmentProfileInput as Schemas_UpdateEnvironmentProfileInput,
-  UpdateEnvironmentProfileResponseContent as Schemas_UpdateEnvironmentProfileResponseContent,
-  UpdateEnvironmentResponseContent as Schemas_UpdateEnvironmentResponseContent,
-  UpdateGlossaryInput as Schemas_UpdateGlossaryInput,
-  UpdateGlossaryResponseContent as Schemas_UpdateGlossaryResponseContent,
-  UpdateGlossaryTermInput as Schemas_UpdateGlossaryTermInput,
-  UpdateGlossaryTermResponseContent as Schemas_UpdateGlossaryTermResponseContent,
-  UpdateGroupProfileInput as Schemas_UpdateGroupProfileInput,
-  UpdateGroupProfileResponseContent as Schemas_UpdateGroupProfileResponseContent,
-  UpdateNotebookInput as Schemas_UpdateNotebookInput,
-  UpdateNotebookResponseContent as Schemas_UpdateNotebookResponseContent,
-  UpdateProjectInput as Schemas_UpdateProjectInput,
-  UpdateProjectProfileInput as Schemas_UpdateProjectProfileInput,
-  UpdateProjectProfileResponseContent as Schemas_UpdateProjectProfileResponseContent,
-  UpdateProjectResponseContent as Schemas_UpdateProjectResponseContent,
-  UpdateRootDomainUnitOwnerInput as Schemas_UpdateRootDomainUnitOwnerInput,
-  UpdateRuleInput as Schemas_UpdateRuleInput,
-  UpdateRuleResponseContent as Schemas_UpdateRuleResponseContent,
-  UpdateSubscriptionGrantStatusInput as Schemas_UpdateSubscriptionGrantStatusInput,
-  UpdateSubscriptionGrantStatusResponseContent as Schemas_UpdateSubscriptionGrantStatusResponseContent,
-  UpdateSubscriptionRequestInput as Schemas_UpdateSubscriptionRequestInput,
-  UpdateSubscriptionRequestResponseContent as Schemas_UpdateSubscriptionRequestResponseContent,
-  UpdateSubscriptionTargetInput as Schemas_UpdateSubscriptionTargetInput,
-  UpdateSubscriptionTargetResponseContent as Schemas_UpdateSubscriptionTargetResponseContent,
-  UpdateUserProfileInput as Schemas_UpdateUserProfileInput,
-  UpdateUserProfileResponseContent as Schemas_UpdateUserProfileResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AcceptPredictionsInput,
+  AcceptPredictionsResponseContent,
+  AcceptSubscriptionRequestInput,
+  AcceptSubscriptionRequestResponseContent,
+  AccessDeniedException,
+  AddEntityOwnerInput,
+  AddPolicyGrantInput,
+  AddPolicyGrantResponseContent,
+  AssociateEnvironmentRoleInput,
+  AssociateGovernedTermsInput,
+  BatchGetAttributesMetadataInput,
+  BatchGetAttributesMetadataResponseContent,
+  BatchPutAttributesMetadataInput,
+  BatchPutAttributesMetadataResponseContent,
+  CancelMetadataGenerationRunInput,
+  CancelSubscriptionInput,
+  CancelSubscriptionResponseContent,
+  ConflictException,
+  CreateAccountPoolInput,
+  CreateAccountPoolResponseContent,
+  CreateAssetFilterInput,
+  CreateAssetFilterResponseContent,
+  CreateAssetInput,
+  CreateAssetResponseContent,
+  CreateAssetRevisionInput,
+  CreateAssetRevisionResponseContent,
+  CreateAssetTypeInput,
+  CreateAssetTypeResponseContent,
+  CreateConnectionInput,
+  CreateConnectionResponseContent,
+  CreateDataProductInput,
+  CreateDataProductResponseContent,
+  CreateDataProductRevisionInput,
+  CreateDataProductRevisionResponseContent,
+  CreateDataSourceInput,
+  CreateDataSourceResponseContent,
+  CreateDesignationInput,
+  CreateDesignationResponseContent,
+  CreateDomainInput,
+  CreateDomainResponseContent,
+  CreateDomainUnitInput,
+  CreateDomainUnitResponseContent,
+  CreateEnvironmentActionInput,
+  CreateEnvironmentActionResponseContent,
+  CreateEnvironmentBlueprintInput,
+  CreateEnvironmentBlueprintResponseContent,
+  CreateEnvironmentInput,
+  CreateEnvironmentProfileInput,
+  CreateEnvironmentProfileResponseContent,
+  CreateEnvironmentResponseContent,
+  CreateFormTypeInput,
+  CreateFormTypeResponseContent,
+  CreateGlossaryInput,
+  CreateGlossaryResponseContent,
+  CreateGlossaryTermInput,
+  CreateGlossaryTermResponseContent,
+  CreateGroupProfileInput,
+  CreateGroupProfileResponseContent,
+  CreateListingChangeSetInput,
+  CreateListingChangeSetResponseContent,
+  CreateNotebookInput,
+  CreateNotebookResponseContent,
+  CreateProjectInput,
+  CreateProjectMembershipInput,
+  CreateProjectProfileInput,
+  CreateProjectProfileResponseContent,
+  CreateProjectResponseContent,
+  CreateRuleInput,
+  CreateRuleResponseContent,
+  CreateSubscriptionGrantInput,
+  CreateSubscriptionGrantResponseContent,
+  CreateSubscriptionRequestInput,
+  CreateSubscriptionRequestResponseContent,
+  CreateSubscriptionTargetInput,
+  CreateSubscriptionTargetResponseContent,
+  CreateUserProfileInput,
+  CreateUserProfileResponseContent,
+  DeleteAccountPoolInput,
+  DeleteAssetFilterInput,
+  DeleteAssetInput,
+  DeleteAssetTypeInput,
+  DeleteConnectionInput,
+  DeleteConnectionResponseContent,
+  DeleteDataExportConfigurationInput,
+  DeleteDataProductInput,
+  DeleteDataSourceInput,
+  DeleteDataSourceResponseContent,
+  DeleteDesignationInput,
+  DeleteDomainInput,
+  DeleteDomainResponseContent,
+  DeleteDomainUnitInput,
+  DeleteEnvironmentActionInput,
+  DeleteEnvironmentBlueprintConfigurationInput,
+  DeleteEnvironmentBlueprintInput,
+  DeleteEnvironmentInput,
+  DeleteEnvironmentProfileInput,
+  DeleteFormTypeInput,
+  DeleteGlossaryInput,
+  DeleteGlossaryTermInput,
+  DeleteLineageEventInput,
+  DeleteLineageEventResponseContent,
+  DeleteListingInput,
+  DeleteNotebookInput,
+  DeleteProjectInput,
+  DeleteProjectMembershipInput,
+  DeleteProjectProfileInput,
+  DeleteRuleInput,
+  DeleteSubscriptionGrantInput,
+  DeleteSubscriptionGrantResponseContent,
+  DeleteSubscriptionRequestInput,
+  DeleteSubscriptionTargetInput,
+  DeleteTimeSeriesDataPointsInput,
+  DisassociateEnvironmentRoleInput,
+  DisassociateGovernedTermsInput,
+  GetAccountPoolInput,
+  GetAccountPoolResponseContent,
+  GetAssetFilterInput,
+  GetAssetFilterResponseContent,
+  GetAssetInput,
+  GetAssetResponseContent,
+  GetAssetTypeInput,
+  GetAssetTypeResponseContent,
+  GetConnectionInput,
+  GetConnectionResponseContent,
+  GetDataExportConfigurationInput,
+  GetDataExportConfigurationResponseContent,
+  GetDataProductInput,
+  GetDataProductResponseContent,
+  GetDataSourceInput,
+  GetDataSourceResponseContent,
+  GetDataSourceRunInput,
+  GetDataSourceRunResponseContent,
+  GetDesignationInput,
+  GetDesignationResponseContent,
+  GetDomainInput,
+  GetDomainResponseContent,
+  GetDomainUnitInput,
+  GetDomainUnitResponseContent,
+  GetEnvironmentActionInput,
+  GetEnvironmentActionResponseContent,
+  GetEnvironmentBlueprintConfigurationInput,
+  GetEnvironmentBlueprintConfigurationResponseContent,
+  GetEnvironmentBlueprintInput,
+  GetEnvironmentBlueprintResponseContent,
+  GetEnvironmentCredentialsInput,
+  GetEnvironmentCredentialsResponseContent,
+  GetEnvironmentInput,
+  GetEnvironmentProfileInput,
+  GetEnvironmentProfileResponseContent,
+  GetEnvironmentResponseContent,
+  GetFormTypeInput,
+  GetFormTypeResponseContent,
+  GetGlossaryInput,
+  GetGlossaryResponseContent,
+  GetGlossaryTermInput,
+  GetGlossaryTermResponseContent,
+  GetGroupProfileInput,
+  GetGroupProfileResponseContent,
+  GetIamPortalLoginUrlInput,
+  GetIamPortalLoginUrlResponseContent,
+  GetJobRunInput,
+  GetJobRunResponseContent,
+  GetLineageEventInput,
+  GetLineageEventOutput,
+  GetLineageNodeInput,
+  GetLineageNodeResponseContent,
+  GetListingInput,
+  GetListingResponseContent,
+  GetMetadataGenerationRunInput,
+  GetMetadataGenerationRunResponseContent,
+  GetNotebookExportInput,
+  GetNotebookExportResponseContent,
+  GetNotebookInput,
+  GetNotebookResponseContent,
+  GetNotebookRunInput,
+  GetNotebookRunResponseContent,
+  GetProjectInput,
+  GetProjectProfileInput,
+  GetProjectProfileResponseContent,
+  GetProjectResponseContent,
+  GetRuleInput,
+  GetRuleResponseContent,
+  GetSubscriptionGrantInput,
+  GetSubscriptionGrantResponseContent,
+  GetSubscriptionInput,
+  GetSubscriptionRequestDetailsInput,
+  GetSubscriptionRequestDetailsResponseContent,
+  GetSubscriptionResponseContent,
+  GetSubscriptionTargetInput,
+  GetSubscriptionTargetResponseContent,
+  GetTimeSeriesDataPointInput,
+  GetTimeSeriesDataPointResponseContent,
+  GetUserProfileInput,
+  GetUserProfileResponseContent,
+  InternalServerException,
+  ListAccountPoolsInput,
+  ListAccountPoolsResponseContent,
+  ListAccountsInAccountPoolInput,
+  ListAccountsInAccountPoolResponseContent,
+  ListAssetFiltersInput,
+  ListAssetFiltersResponseContent,
+  ListAssetRevisionsInput,
+  ListAssetRevisionsResponseContent,
+  ListConnectionsInput,
+  ListConnectionsResponseContent,
+  ListDataProductRevisionsInput,
+  ListDataProductRevisionsResponseContent,
+  ListDataSourceRunActivitiesInput,
+  ListDataSourceRunActivitiesResponseContent,
+  ListDataSourceRunsInput,
+  ListDataSourceRunsResponseContent,
+  ListDataSourcesInput,
+  ListDataSourcesResponseContent,
+  ListDesignationsInput,
+  ListDesignationsResponseContent,
+  ListDomainsInput,
+  ListDomainsResponseContent,
+  ListDomainUnitsForParentInput,
+  ListDomainUnitsForParentResponseContent,
+  ListEntityOwnersInput,
+  ListEntityOwnersResponseContent,
+  ListEnvironmentActionsInput,
+  ListEnvironmentActionsResponseContent,
+  ListEnvironmentBlueprintConfigurationsInput,
+  ListEnvironmentBlueprintConfigurationsResponseContent,
+  ListEnvironmentBlueprintsInput,
+  ListEnvironmentBlueprintsResponseContent,
+  ListEnvironmentProfilesInput,
+  ListEnvironmentProfilesResponseContent,
+  ListEnvironmentsInput,
+  ListEnvironmentsResponseContent,
+  ListJobRunsInput,
+  ListJobRunsResponseContent,
+  ListLineageEventsInput,
+  ListLineageEventsResponseContent,
+  ListLineageNodeHistoryInput,
+  ListLineageNodeHistoryResponseContent,
+  ListMetadataGenerationRunsInput,
+  ListMetadataGenerationRunsResponseContent,
+  ListNotebookRunsInput,
+  ListNotebookRunsResponseContent,
+  ListNotebooksInput,
+  ListNotebooksResponseContent,
+  ListNotificationsInput,
+  ListNotificationsResponseContent,
+  ListPolicyGrantsInput,
+  ListPolicyGrantsResponseContent,
+  ListProjectMembershipsInput,
+  ListProjectMembershipsResponseContent,
+  ListProjectProfilesInput,
+  ListProjectProfilesResponseContent,
+  ListProjectsInput,
+  ListProjectsResponseContent,
+  ListRulesInput,
+  ListRulesResponseContent,
+  ListSubscriptionGrantsInput,
+  ListSubscriptionGrantsResponseContent,
+  ListSubscriptionRequestsInput,
+  ListSubscriptionRequestsResponseContent,
+  ListSubscriptionsInput,
+  ListSubscriptionsResponseContent,
+  ListSubscriptionTargetsInput,
+  ListSubscriptionTargetsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  ListTimeSeriesDataPointsInput,
+  ListTimeSeriesDataPointsResponseContent,
+  PostLineageEventInput,
+  PostLineageEventResponseContent,
+  PostTimeSeriesDataPointsInput,
+  PostTimeSeriesDataPointsResponseContent,
+  PutDataExportConfigurationInput,
+  PutEnvironmentBlueprintConfigurationInput,
+  PutEnvironmentBlueprintConfigurationResponseContent,
+  QueryGraphInput,
+  QueryGraphResponseContent,
+  RejectPredictionsInput,
+  RejectPredictionsResponseContent,
+  RejectSubscriptionRequestInput,
+  RejectSubscriptionRequestResponseContent,
+  RemoveEntityOwnerInput,
+  RemovePolicyGrantInput,
+  ResourceNotFoundException,
+  RevokeSubscriptionInput,
+  RevokeSubscriptionResponseContent,
+  SearchGroupProfilesInput,
+  SearchGroupProfilesResponseContent,
+  SearchInput,
+  SearchListingsInput,
+  SearchListingsResponseContent,
+  SearchResponseContent,
+  SearchTypesInput,
+  SearchTypesResponseContent,
+  SearchUserProfilesInput,
+  SearchUserProfilesResponseContent,
+  ServiceQuotaExceededException,
+  StartDataSourceRunInput,
+  StartDataSourceRunResponseContent,
+  StartMetadataGenerationRunInput,
+  StartMetadataGenerationRunResponseContent,
+  StartNotebookExportInput,
+  StartNotebookExportResponseContent,
+  StartNotebookImportInput,
+  StartNotebookImportResponseContent,
+  StartNotebookRunInput,
+  StartNotebookRunResponseContent,
+  StartNotebookSyncInput,
+  StartNotebookSyncResponseContent,
+  StopNotebookRunInput,
+  StopNotebookRunResponseContent,
+  TagResourceRequest,
+  ThrottlingException,
+  UnauthorizedException,
+  UntagResourceRequest,
+  UpdateAccountPoolInput,
+  UpdateAccountPoolResponseContent,
+  UpdateAssetFilterInput,
+  UpdateAssetFilterResponseContent,
+  UpdateAssetOwnerInput,
+  UpdateAssetOwnerResponseContent,
+  UpdateConnectionInput,
+  UpdateConnectionResponseContent,
+  UpdateDataSourceInput,
+  UpdateDataSourceResponseContent,
+  UpdateDesignationInput,
+  UpdateDesignationResponseContent,
+  UpdateDomainInput,
+  UpdateDomainResponseContent,
+  UpdateDomainUnitInput,
+  UpdateDomainUnitResponseContent,
+  UpdateEnvironmentActionInput,
+  UpdateEnvironmentActionResponseContent,
+  UpdateEnvironmentBlueprintInput,
+  UpdateEnvironmentBlueprintResponseContent,
+  UpdateEnvironmentInput,
+  UpdateEnvironmentProfileInput,
+  UpdateEnvironmentProfileResponseContent,
+  UpdateEnvironmentResponseContent,
+  UpdateGlossaryInput,
+  UpdateGlossaryResponseContent,
+  UpdateGlossaryTermInput,
+  UpdateGlossaryTermResponseContent,
+  UpdateGroupProfileInput,
+  UpdateGroupProfileResponseContent,
+  UpdateNotebookInput,
+  UpdateNotebookResponseContent,
+  UpdateProjectInput,
+  UpdateProjectProfileInput,
+  UpdateProjectProfileResponseContent,
+  UpdateProjectResponseContent,
+  UpdateRootDomainUnitOwnerInput,
+  UpdateRuleInput,
+  UpdateRuleResponseContent,
+  UpdateSubscriptionGrantStatusInput,
+  UpdateSubscriptionGrantStatusResponseContent,
+  UpdateSubscriptionRequestInput,
+  UpdateSubscriptionRequestResponseContent,
+  UpdateSubscriptionTargetInput,
+  UpdateSubscriptionTargetResponseContent,
+  UpdateUserProfileInput,
+  UpdateUserProfileResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const dataZoneService: AwsServiceDefinition = {
@@ -461,49 +456,49 @@ export const dataZoneService: AwsServiceDefinition = {
 const dataZoneErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const dataZoneErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const dataZoneErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const dataZoneErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const dataZoneErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: {},
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const dataZoneErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const dataZoneErrorUnauthorizedException = {
   name: "UnauthorizedException",
   retryable: null,
-  schema: Schemas_UnauthorizedException,
+  schema: UnauthorizedException,
 };
 
 const dataZoneErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const acceptPredictionsOperation = () =>
@@ -516,18 +511,16 @@ const acceptPredictionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_AcceptPredictionsInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: AcceptPredictionsInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      query: Schemas_AcceptPredictionsInput.mapFields(
-        FxStruct_pick(["revision"]),
-      ),
-      payload: Schemas_AcceptPredictionsInput.mapFields(
-        FxStruct_pick(["clientToken", "acceptRule", "acceptChoices"]),
+      query: AcceptPredictionsInput.mapFields(pick(["revision"])),
+      payload: AcceptPredictionsInput.mapFields(
+        pick(["clientToken", "acceptRule", "acceptChoices"]),
       ),
     },
-    input: Schemas_AcceptPredictionsInput,
-    output: Schemas_AcceptPredictionsResponseContent,
+    input: AcceptPredictionsInput,
+    output: AcceptPredictionsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -548,15 +541,15 @@ const acceptSubscriptionRequestOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_AcceptSubscriptionRequestInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: AcceptSubscriptionRequestInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      payload: Schemas_AcceptSubscriptionRequestInput.mapFields(
-        FxStruct_pick(["assetPermissions", "decisionComment", "assetScopes"]),
+      payload: AcceptSubscriptionRequestInput.mapFields(
+        pick(["assetPermissions", "decisionComment", "assetScopes"]),
       ),
     },
-    input: Schemas_AcceptSubscriptionRequestInput,
-    output: Schemas_AcceptSubscriptionRequestResponseContent,
+    input: AcceptSubscriptionRequestInput,
+    output: AcceptSubscriptionRequestResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -579,15 +572,13 @@ const addEntityOwnerOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_AddEntityOwnerInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "entityType", "entityIdentifier"]),
+      params: AddEntityOwnerInput.mapFields(
+        pick(["domainIdentifier", "entityType", "entityIdentifier"]),
       ),
-      payload: Schemas_AddEntityOwnerInput.mapFields(
-        FxStruct_pick(["owner", "clientToken"]),
-      ),
+      payload: AddEntityOwnerInput.mapFields(pick(["owner", "clientToken"])),
     },
-    input: Schemas_AddEntityOwnerInput,
-    output: HttpApiSchema_Empty(201),
+    input: AddEntityOwnerInput,
+    output: Empty(201),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -610,15 +601,15 @@ const addPolicyGrantOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_AddPolicyGrantInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "entityType", "entityIdentifier"]),
+      params: AddPolicyGrantInput.mapFields(
+        pick(["domainIdentifier", "entityType", "entityIdentifier"]),
       ),
-      payload: Schemas_AddPolicyGrantInput.mapFields(
-        FxStruct_pick(["principal", "clientToken", "policyType", "detail"]),
+      payload: AddPolicyGrantInput.mapFields(
+        pick(["principal", "clientToken", "policyType", "detail"]),
       ),
     },
-    input: Schemas_AddPolicyGrantInput,
-    output: Schemas_AddPolicyGrantResponseContent,
+    input: AddPolicyGrantInput,
+    output: AddPolicyGrantResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -639,16 +630,16 @@ const associateEnvironmentRoleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_AssociateEnvironmentRoleInput.mapFields(
-        FxStruct_pick([
+      params: AssociateEnvironmentRoleInput.mapFields(
+        pick([
           "environmentIdentifier",
           "domainIdentifier",
           "environmentRoleArn",
         ]),
       ),
     },
-    input: Schemas_AssociateEnvironmentRoleInput,
-    output: HttpApiSchema_Empty(200),
+    input: AssociateEnvironmentRoleInput,
+    output: Empty(200),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -669,15 +660,15 @@ const associateGovernedTermsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_AssociateGovernedTermsInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "entityType", "entityIdentifier"]),
+      params: AssociateGovernedTermsInput.mapFields(
+        pick(["domainIdentifier", "entityType", "entityIdentifier"]),
       ),
-      payload: Schemas_AssociateGovernedTermsInput.mapFields(
-        FxStruct_pick(["governedGlossaryTerms"]),
+      payload: AssociateGovernedTermsInput.mapFields(
+        pick(["governedGlossaryTerms"]),
       ),
     },
-    input: Schemas_AssociateGovernedTermsInput,
-    output: HttpApiSchema_Empty(200),
+    input: AssociateGovernedTermsInput,
+    output: Empty(200),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -698,19 +689,19 @@ const batchGetAttributesMetadataOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_BatchGetAttributesMetadataInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "entityType", "entityIdentifier"]),
+      params: BatchGetAttributesMetadataInput.mapFields(
+        pick(["domainIdentifier", "entityType", "entityIdentifier"]),
       ),
-      query: Schemas_BatchGetAttributesMetadataInput.mapFields(
-        FxStruct_pick(["entityRevision", "attributeIdentifiers"]),
+      query: BatchGetAttributesMetadataInput.mapFields(
+        pick(["entityRevision", "attributeIdentifiers"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           attributeIdentifiers: "attributeIdentifier",
         }),
       ),
     },
-    input: Schemas_BatchGetAttributesMetadataInput,
-    output: Schemas_BatchGetAttributesMetadataResponseContent,
+    input: BatchGetAttributesMetadataInput,
+    output: BatchGetAttributesMetadataResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -731,15 +722,15 @@ const batchPutAttributesMetadataOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_BatchPutAttributesMetadataInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "entityType", "entityIdentifier"]),
+      params: BatchPutAttributesMetadataInput.mapFields(
+        pick(["domainIdentifier", "entityType", "entityIdentifier"]),
       ),
-      payload: Schemas_BatchPutAttributesMetadataInput.mapFields(
-        FxStruct_pick(["clientToken", "attributes"]),
+      payload: BatchPutAttributesMetadataInput.mapFields(
+        pick(["clientToken", "attributes"]),
       ),
     },
-    input: Schemas_BatchPutAttributesMetadataInput,
-    output: Schemas_BatchPutAttributesMetadataResponseContent,
+    input: BatchPutAttributesMetadataInput,
+    output: BatchPutAttributesMetadataResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -760,12 +751,12 @@ const cancelMetadataGenerationRunOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CancelMetadataGenerationRunInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: CancelMetadataGenerationRunInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_CancelMetadataGenerationRunInput,
-    output: HttpApiSchema_Empty(200),
+    input: CancelMetadataGenerationRunInput,
+    output: Empty(200),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -786,12 +777,12 @@ const cancelSubscriptionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CancelSubscriptionInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: CancelSubscriptionInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_CancelSubscriptionInput,
-    output: Schemas_CancelSubscriptionResponseContent,
+    input: CancelSubscriptionInput,
+    output: CancelSubscriptionResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -812,20 +803,13 @@ const createAccountPoolOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateAccountPoolInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_CreateAccountPoolInput.mapFields(
-        FxStruct_pick([
-          "resolutionStrategy",
-          "name",
-          "description",
-          "accountSource",
-        ]),
+      params: CreateAccountPoolInput.mapFields(pick(["domainIdentifier"])),
+      payload: CreateAccountPoolInput.mapFields(
+        pick(["resolutionStrategy", "name", "description", "accountSource"]),
       ),
     },
-    input: Schemas_CreateAccountPoolInput,
-    output: Schemas_CreateAccountPoolResponseContent,
+    input: CreateAccountPoolInput,
+    output: CreateAccountPoolResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -848,11 +832,9 @@ const createAssetOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateAssetInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_CreateAssetInput.mapFields(
-        FxStruct_pick([
+      params: CreateAssetInput.mapFields(pick(["domainIdentifier"])),
+      payload: CreateAssetInput.mapFields(
+        pick([
           "typeRevision",
           "owningProjectIdentifier",
           "clientToken",
@@ -866,8 +848,8 @@ const createAssetOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateAssetInput,
-    output: Schemas_CreateAssetResponseContent,
+    input: CreateAssetInput,
+    output: CreateAssetResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -890,15 +872,15 @@ const createAssetFilterOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateAssetFilterInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "assetIdentifier"]),
+      params: CreateAssetFilterInput.mapFields(
+        pick(["domainIdentifier", "assetIdentifier"]),
       ),
-      payload: Schemas_CreateAssetFilterInput.mapFields(
-        FxStruct_pick(["configuration", "clientToken", "name", "description"]),
+      payload: CreateAssetFilterInput.mapFields(
+        pick(["configuration", "clientToken", "name", "description"]),
       ),
     },
-    input: Schemas_CreateAssetFilterInput,
-    output: Schemas_CreateAssetFilterResponseContent,
+    input: CreateAssetFilterInput,
+    output: CreateAssetFilterResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -921,11 +903,11 @@ const createAssetRevisionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateAssetRevisionInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: CreateAssetRevisionInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      payload: Schemas_CreateAssetRevisionInput.mapFields(
-        FxStruct_pick([
+      payload: CreateAssetRevisionInput.mapFields(
+        pick([
           "typeRevision",
           "clientToken",
           "name",
@@ -936,8 +918,8 @@ const createAssetRevisionOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateAssetRevisionInput,
-    output: Schemas_CreateAssetRevisionResponseContent,
+    input: CreateAssetRevisionInput,
+    output: CreateAssetRevisionResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -958,20 +940,13 @@ const createAssetTypeOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateAssetTypeInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_CreateAssetTypeInput.mapFields(
-        FxStruct_pick([
-          "owningProjectIdentifier",
-          "name",
-          "description",
-          "formsInput",
-        ]),
+      params: CreateAssetTypeInput.mapFields(pick(["domainIdentifier"])),
+      payload: CreateAssetTypeInput.mapFields(
+        pick(["owningProjectIdentifier", "name", "description", "formsInput"]),
       ),
     },
-    input: Schemas_CreateAssetTypeInput,
-    output: Schemas_CreateAssetTypeResponseContent,
+    input: CreateAssetTypeInput,
+    output: CreateAssetTypeResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -993,11 +968,9 @@ const createConnectionOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateConnectionInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_CreateConnectionInput.mapFields(
-        FxStruct_pick([
+      params: CreateConnectionInput.mapFields(pick(["domainIdentifier"])),
+      payload: CreateConnectionInput.mapFields(
+        pick([
           "awsLocation",
           "environmentIdentifier",
           "clientToken",
@@ -1010,8 +983,8 @@ const createConnectionOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateConnectionInput,
-    output: Schemas_CreateConnectionResponseContent,
+    input: CreateConnectionInput,
+    output: CreateConnectionResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1034,11 +1007,9 @@ const createDataProductOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateDataProductInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_CreateDataProductInput.mapFields(
-        FxStruct_pick([
+      params: CreateDataProductInput.mapFields(pick(["domainIdentifier"])),
+      payload: CreateDataProductInput.mapFields(
+        pick([
           "owningProjectIdentifier",
           "clientToken",
           "name",
@@ -1049,8 +1020,8 @@ const createDataProductOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateDataProductInput,
-    output: Schemas_CreateDataProductResponseContent,
+    input: CreateDataProductInput,
+    output: CreateDataProductResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1073,11 +1044,11 @@ const createDataProductRevisionOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateDataProductRevisionInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: CreateDataProductRevisionInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      payload: Schemas_CreateDataProductRevisionInput.mapFields(
-        FxStruct_pick([
+      payload: CreateDataProductRevisionInput.mapFields(
+        pick([
           "clientToken",
           "name",
           "description",
@@ -1087,8 +1058,8 @@ const createDataProductRevisionOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateDataProductRevisionInput,
-    output: Schemas_CreateDataProductRevisionResponseContent,
+    input: CreateDataProductRevisionInput,
+    output: CreateDataProductRevisionResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1110,11 +1081,9 @@ const createDataSourceOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateDataSourceInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_CreateDataSourceInput.mapFields(
-        FxStruct_pick([
+      params: CreateDataSourceInput.mapFields(pick(["domainIdentifier"])),
+      payload: CreateDataSourceInput.mapFields(
+        pick([
           "environmentIdentifier",
           "configuration",
           "clientToken",
@@ -1131,8 +1100,8 @@ const createDataSourceOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateDataSourceInput,
-    output: Schemas_CreateDataSourceResponseContent,
+    input: CreateDataSourceInput,
+    output: CreateDataSourceResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1154,15 +1123,13 @@ const createDesignationOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateDesignationInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_CreateDesignationInput.mapFields(
-        FxStruct_pick(["name", "description", "policy", "deletionProtection"]),
+      params: CreateDesignationInput.mapFields(pick(["domainIdentifier"])),
+      payload: CreateDesignationInput.mapFields(
+        pick(["name", "description", "policy", "deletionProtection"]),
       ),
     },
-    input: Schemas_CreateDesignationInput,
-    output: Schemas_CreateDesignationResponseContent,
+    input: CreateDesignationInput,
+    output: CreateDesignationResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1185,8 +1152,8 @@ const createDomainOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateDomainInput.mapFields(
-        FxStruct_pick([
+      payload: CreateDomainInput.mapFields(
+        pick([
           "singleSignOn",
           "serviceRole",
           "kmsKeyIdentifier",
@@ -1199,8 +1166,8 @@ const createDomainOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateDomainInput,
-    output: Schemas_CreateDomainResponseContent,
+    input: CreateDomainInput,
+    output: CreateDomainResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1223,11 +1190,9 @@ const createDomainUnitOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateDomainUnitInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_CreateDomainUnitInput.mapFields(
-        FxStruct_pick([
+      params: CreateDomainUnitInput.mapFields(pick(["domainIdentifier"])),
+      payload: CreateDomainUnitInput.mapFields(
+        pick([
           "clientToken",
           "name",
           "description",
@@ -1235,8 +1200,8 @@ const createDomainUnitOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateDomainUnitInput,
-    output: Schemas_CreateDomainUnitResponseContent,
+    input: CreateDomainUnitInput,
+    output: CreateDomainUnitResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1257,11 +1222,9 @@ const createEnvironmentOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateEnvironmentInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_CreateEnvironmentInput.mapFields(
-        FxStruct_pick([
+      params: CreateEnvironmentInput.mapFields(pick(["domainIdentifier"])),
+      payload: CreateEnvironmentInput.mapFields(
+        pick([
           "environmentConfigurationName",
           "userParameters",
           "description",
@@ -1277,8 +1240,8 @@ const createEnvironmentOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateEnvironmentInput,
-    output: Schemas_CreateEnvironmentResponseContent,
+    input: CreateEnvironmentInput,
+    output: CreateEnvironmentResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1299,15 +1262,15 @@ const createEnvironmentActionOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateEnvironmentActionInput.mapFields(
-        FxStruct_pick(["environmentIdentifier", "domainIdentifier"]),
+      params: CreateEnvironmentActionInput.mapFields(
+        pick(["environmentIdentifier", "domainIdentifier"]),
       ),
-      payload: Schemas_CreateEnvironmentActionInput.mapFields(
-        FxStruct_pick(["name", "description", "parameters"]),
+      payload: CreateEnvironmentActionInput.mapFields(
+        pick(["name", "description", "parameters"]),
       ),
     },
-    input: Schemas_CreateEnvironmentActionInput,
-    output: Schemas_CreateEnvironmentActionResponseContent,
+    input: CreateEnvironmentActionInput,
+    output: CreateEnvironmentActionResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1328,11 +1291,11 @@ const createEnvironmentBlueprintOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateEnvironmentBlueprintInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
+      params: CreateEnvironmentBlueprintInput.mapFields(
+        pick(["domainIdentifier"]),
       ),
-      payload: Schemas_CreateEnvironmentBlueprintInput.mapFields(
-        FxStruct_pick([
+      payload: CreateEnvironmentBlueprintInput.mapFields(
+        pick([
           "provisioningProperties",
           "blueprintCategory",
           "userParameters",
@@ -1341,8 +1304,8 @@ const createEnvironmentBlueprintOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateEnvironmentBlueprintInput,
-    output: Schemas_CreateEnvironmentBlueprintResponseContent,
+    input: CreateEnvironmentBlueprintInput,
+    output: CreateEnvironmentBlueprintResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1364,11 +1327,11 @@ const createEnvironmentProfileOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateEnvironmentProfileInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
+      params: CreateEnvironmentProfileInput.mapFields(
+        pick(["domainIdentifier"]),
       ),
-      payload: Schemas_CreateEnvironmentProfileInput.mapFields(
-        FxStruct_pick([
+      payload: CreateEnvironmentProfileInput.mapFields(
+        pick([
           "environmentBlueprintIdentifier",
           "awsAccountId",
           "userParameters",
@@ -1379,8 +1342,8 @@ const createEnvironmentProfileOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateEnvironmentProfileInput,
-    output: Schemas_CreateEnvironmentProfileResponseContent,
+    input: CreateEnvironmentProfileInput,
+    output: CreateEnvironmentProfileResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1402,11 +1365,9 @@ const createFormTypeOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateFormTypeInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_CreateFormTypeInput.mapFields(
-        FxStruct_pick([
+      params: CreateFormTypeInput.mapFields(pick(["domainIdentifier"])),
+      payload: CreateFormTypeInput.mapFields(
+        pick([
           "owningProjectIdentifier",
           "name",
           "description",
@@ -1415,8 +1376,8 @@ const createFormTypeOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateFormTypeInput,
-    output: Schemas_CreateFormTypeResponseContent,
+    input: CreateFormTypeInput,
+    output: CreateFormTypeResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1438,11 +1399,9 @@ const createGlossaryOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateGlossaryInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_CreateGlossaryInput.mapFields(
-        FxStruct_pick([
+      params: CreateGlossaryInput.mapFields(pick(["domainIdentifier"])),
+      payload: CreateGlossaryInput.mapFields(
+        pick([
           "owningProjectIdentifier",
           "clientToken",
           "name",
@@ -1452,8 +1411,8 @@ const createGlossaryOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateGlossaryInput,
-    output: Schemas_CreateGlossaryResponseContent,
+    input: CreateGlossaryInput,
+    output: CreateGlossaryResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1475,11 +1434,9 @@ const createGlossaryTermOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateGlossaryTermInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_CreateGlossaryTermInput.mapFields(
-        FxStruct_pick([
+      params: CreateGlossaryTermInput.mapFields(pick(["domainIdentifier"])),
+      payload: CreateGlossaryTermInput.mapFields(
+        pick([
           "longDescription",
           "termRelations",
           "glossaryIdentifier",
@@ -1490,8 +1447,8 @@ const createGlossaryTermOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateGlossaryTermInput,
-    output: Schemas_CreateGlossaryTermResponseContent,
+    input: CreateGlossaryTermInput,
+    output: CreateGlossaryTermResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1514,15 +1471,13 @@ const createGroupProfileOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateGroupProfileInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_CreateGroupProfileInput.mapFields(
-        FxStruct_pick(["rolePrincipalArn", "clientToken", "groupIdentifier"]),
+      params: CreateGroupProfileInput.mapFields(pick(["domainIdentifier"])),
+      payload: CreateGroupProfileInput.mapFields(
+        pick(["rolePrincipalArn", "clientToken", "groupIdentifier"]),
       ),
     },
-    input: Schemas_CreateGroupProfileInput,
-    output: Schemas_CreateGroupProfileResponseContent,
+    input: CreateGroupProfileInput,
+    output: CreateGroupProfileResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -1543,11 +1498,9 @@ const createListingChangeSetOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateListingChangeSetInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_CreateListingChangeSetInput.mapFields(
-        FxStruct_pick([
+      params: CreateListingChangeSetInput.mapFields(pick(["domainIdentifier"])),
+      payload: CreateListingChangeSetInput.mapFields(
+        pick([
           "entityType",
           "entityRevision",
           "clientToken",
@@ -1556,8 +1509,8 @@ const createListingChangeSetOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateListingChangeSetInput,
-    output: Schemas_CreateListingChangeSetResponseContent,
+    input: CreateListingChangeSetInput,
+    output: CreateListingChangeSetResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1580,11 +1533,9 @@ const createNotebookOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateNotebookInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_CreateNotebookInput.mapFields(
-        FxStruct_pick([
+      params: CreateNotebookInput.mapFields(pick(["domainIdentifier"])),
+      payload: CreateNotebookInput.mapFields(
+        pick([
           "metadata",
           "owningProjectIdentifier",
           "clientToken",
@@ -1595,8 +1546,8 @@ const createNotebookOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateNotebookInput,
-    output: Schemas_CreateNotebookResponseContent,
+    input: CreateNotebookInput,
+    output: CreateNotebookResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1618,11 +1569,9 @@ const createProjectOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateProjectInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_CreateProjectInput.mapFields(
-        FxStruct_pick([
+      params: CreateProjectInput.mapFields(pick(["domainIdentifier"])),
+      payload: CreateProjectInput.mapFields(
+        pick([
           "resourceTags",
           "userParameters",
           "domainUnitId",
@@ -1636,8 +1585,8 @@ const createProjectOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateProjectInput,
-    output: Schemas_CreateProjectResponseContent,
+    input: CreateProjectInput,
+    output: CreateProjectResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1659,15 +1608,15 @@ const createProjectMembershipOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateProjectMembershipInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "projectIdentifier"]),
+      params: CreateProjectMembershipInput.mapFields(
+        pick(["domainIdentifier", "projectIdentifier"]),
       ),
-      payload: Schemas_CreateProjectMembershipInput.mapFields(
-        FxStruct_pick(["userCreatedDesignationId", "member", "designation"]),
+      payload: CreateProjectMembershipInput.mapFields(
+        pick(["userCreatedDesignationId", "member", "designation"]),
       ),
     },
-    input: Schemas_CreateProjectMembershipInput,
-    output: HttpApiSchema_Empty(201),
+    input: CreateProjectMembershipInput,
+    output: Empty(201),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -1687,11 +1636,9 @@ const createProjectProfileOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateProjectProfileInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_CreateProjectProfileInput.mapFields(
-        FxStruct_pick([
+      params: CreateProjectProfileInput.mapFields(pick(["domainIdentifier"])),
+      payload: CreateProjectProfileInput.mapFields(
+        pick([
           "projectResourceTags",
           "projectResourceTagsDescription",
           "domainUnitIdentifier",
@@ -1703,8 +1650,8 @@ const createProjectProfileOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateProjectProfileInput,
-    output: Schemas_CreateProjectProfileResponseContent,
+    input: CreateProjectProfileInput,
+    output: CreateProjectProfileResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1727,11 +1674,9 @@ const createRuleOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateRuleInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_CreateRuleInput.mapFields(
-        FxStruct_pick([
+      params: CreateRuleInput.mapFields(pick(["domainIdentifier"])),
+      payload: CreateRuleInput.mapFields(
+        pick([
           "clientToken",
           "scope",
           "name",
@@ -1742,8 +1687,8 @@ const createRuleOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateRuleInput,
-    output: Schemas_CreateRuleResponseContent,
+    input: CreateRuleInput,
+    output: CreateRuleResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1766,21 +1711,23 @@ const createSubscriptionGrantOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateSubscriptionGrantInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
+      params: CreateSubscriptionGrantInput.mapFields(
+        pick(["domainIdentifier"]),
       ),
-      payload: Schemas_CreateSubscriptionGrantInput.mapFields(
-        FxStruct_pick([
+      payload: CreateSubscriptionGrantInput.mapFields(
+        pick([
           "environmentIdentifier",
           "clientToken",
+          "subscribedLocation",
           "subscriptionTargetIdentifier",
+          "subscribedPrincipal",
           "grantedEntity",
           "assetTargetNames",
         ]),
       ),
     },
-    input: Schemas_CreateSubscriptionGrantInput,
-    output: Schemas_CreateSubscriptionGrantResponseContent,
+    input: CreateSubscriptionGrantInput,
+    output: CreateSubscriptionGrantResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1802,23 +1749,24 @@ const createSubscriptionRequestOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateSubscriptionRequestInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
+      params: CreateSubscriptionRequestInput.mapFields(
+        pick(["domainIdentifier"]),
       ),
-      payload: Schemas_CreateSubscriptionRequestInput.mapFields(
-        FxStruct_pick([
+      payload: CreateSubscriptionRequestInput.mapFields(
+        pick([
           "assetPermissions",
           "requestReason",
           "clientToken",
           "metadataForms",
           "assetScopes",
+          "defaultSubscribedLocation",
           "subscribedPrincipals",
           "subscribedListings",
         ]),
       ),
     },
-    input: Schemas_CreateSubscriptionRequestInput,
-    output: Schemas_CreateSubscriptionRequestResponseContent,
+    input: CreateSubscriptionRequestInput,
+    output: CreateSubscriptionRequestResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1841,11 +1789,11 @@ const createSubscriptionTargetOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateSubscriptionTargetInput.mapFields(
-        FxStruct_pick(["environmentIdentifier", "domainIdentifier"]),
+      params: CreateSubscriptionTargetInput.mapFields(
+        pick(["environmentIdentifier", "domainIdentifier"]),
       ),
-      payload: Schemas_CreateSubscriptionTargetInput.mapFields(
-        FxStruct_pick([
+      payload: CreateSubscriptionTargetInput.mapFields(
+        pick([
           "provider",
           "clientToken",
           "name",
@@ -1858,8 +1806,8 @@ const createSubscriptionTargetOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateSubscriptionTargetInput,
-    output: Schemas_CreateSubscriptionTargetResponseContent,
+    input: CreateSubscriptionTargetInput,
+    output: CreateSubscriptionTargetResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1881,20 +1829,13 @@ const createUserProfileOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateUserProfileInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_CreateUserProfileInput.mapFields(
-        FxStruct_pick([
-          "userIdentifier",
-          "clientToken",
-          "sessionName",
-          "userType",
-        ]),
+      params: CreateUserProfileInput.mapFields(pick(["domainIdentifier"])),
+      payload: CreateUserProfileInput.mapFields(
+        pick(["userIdentifier", "clientToken", "sessionName", "userType"]),
       ),
     },
-    input: Schemas_CreateUserProfileInput,
-    output: Schemas_CreateUserProfileResponseContent,
+    input: CreateUserProfileInput,
+    output: CreateUserProfileResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -1914,12 +1855,12 @@ const deleteAccountPoolOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteAccountPoolInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: DeleteAccountPoolInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteAccountPoolInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteAccountPoolInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -1939,12 +1880,12 @@ const deleteAssetOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteAssetInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: DeleteAssetInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteAssetInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteAssetInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1965,12 +1906,12 @@ const deleteAssetFilterOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteAssetFilterInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier", "assetIdentifier"]),
+      params: DeleteAssetFilterInput.mapFields(
+        pick(["identifier", "domainIdentifier", "assetIdentifier"]),
       ),
     },
-    input: Schemas_DeleteAssetFilterInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteAssetFilterInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -1991,12 +1932,12 @@ const deleteAssetTypeOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteAssetTypeInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: DeleteAssetTypeInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteAssetTypeInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteAssetTypeInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -2017,12 +1958,12 @@ const deleteConnectionOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteConnectionInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: DeleteConnectionInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteConnectionInput,
-    output: Schemas_DeleteConnectionResponseContent,
+    input: DeleteConnectionInput,
+    output: DeleteConnectionResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -2042,12 +1983,12 @@ const deleteDataExportConfigurationOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteDataExportConfigurationInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
+      params: DeleteDataExportConfigurationInput.mapFields(
+        pick(["domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteDataExportConfigurationInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteDataExportConfigurationInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -2068,12 +2009,12 @@ const deleteDataProductOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteDataProductInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: DeleteDataProductInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteDataProductInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteDataProductInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -2095,15 +2036,15 @@ const deleteDataSourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteDataSourceInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: DeleteDataSourceInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      query: Schemas_DeleteDataSourceInput.mapFields(
-        FxStruct_pick(["retainPermissionsOnRevokeFailure", "clientToken"]),
+      query: DeleteDataSourceInput.mapFields(
+        pick(["retainPermissionsOnRevokeFailure", "clientToken"]),
       ),
     },
-    input: Schemas_DeleteDataSourceInput,
-    output: Schemas_DeleteDataSourceResponseContent,
+    input: DeleteDataSourceInput,
+    output: DeleteDataSourceResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -2125,12 +2066,12 @@ const deleteDesignationOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteDesignationInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: DeleteDesignationInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteDesignationInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteDesignationInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -2152,15 +2093,13 @@ const deleteDomainOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteDomainInput.mapFields(
-        FxStruct_pick(["identifier"]),
-      ),
-      query: Schemas_DeleteDomainInput.mapFields(
-        FxStruct_pick(["clientToken", "skipDeletionCheck", "cascadeDelete"]),
+      params: DeleteDomainInput.mapFields(pick(["identifier"])),
+      query: DeleteDomainInput.mapFields(
+        pick(["clientToken", "skipDeletionCheck", "cascadeDelete"]),
       ),
     },
-    input: Schemas_DeleteDomainInput,
-    output: Schemas_DeleteDomainResponseContent,
+    input: DeleteDomainInput,
+    output: DeleteDomainResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -2181,12 +2120,12 @@ const deleteDomainUnitOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteDomainUnitInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: DeleteDomainUnitInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteDomainUnitInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteDomainUnitInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -2207,12 +2146,12 @@ const deleteEnvironmentOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteEnvironmentInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: DeleteEnvironmentInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteEnvironmentInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteEnvironmentInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -2232,16 +2171,12 @@ const deleteEnvironmentActionOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteEnvironmentActionInput.mapFields(
-        FxStruct_pick([
-          "identifier",
-          "environmentIdentifier",
-          "domainIdentifier",
-        ]),
+      params: DeleteEnvironmentActionInput.mapFields(
+        pick(["identifier", "environmentIdentifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteEnvironmentActionInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteEnvironmentActionInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -2262,12 +2197,12 @@ const deleteEnvironmentBlueprintOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteEnvironmentBlueprintInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: DeleteEnvironmentBlueprintInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteEnvironmentBlueprintInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteEnvironmentBlueprintInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -2288,12 +2223,12 @@ const deleteEnvironmentBlueprintConfigurationOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteEnvironmentBlueprintConfigurationInput.mapFields(
-        FxStruct_pick(["environmentBlueprintIdentifier", "domainIdentifier"]),
+      params: DeleteEnvironmentBlueprintConfigurationInput.mapFields(
+        pick(["environmentBlueprintIdentifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteEnvironmentBlueprintConfigurationInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteEnvironmentBlueprintConfigurationInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -2312,12 +2247,12 @@ const deleteEnvironmentProfileOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteEnvironmentProfileInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: DeleteEnvironmentProfileInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteEnvironmentProfileInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteEnvironmentProfileInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -2337,12 +2272,12 @@ const deleteFormTypeOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteFormTypeInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "formTypeIdentifier"]),
+      params: DeleteFormTypeInput.mapFields(
+        pick(["domainIdentifier", "formTypeIdentifier"]),
       ),
     },
-    input: Schemas_DeleteFormTypeInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteFormTypeInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -2363,12 +2298,12 @@ const deleteGlossaryOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteGlossaryInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: DeleteGlossaryInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteGlossaryInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteGlossaryInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -2389,12 +2324,12 @@ const deleteGlossaryTermOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteGlossaryTermInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: DeleteGlossaryTermInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteGlossaryTermInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteGlossaryTermInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -2415,12 +2350,12 @@ const deleteLineageEventOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteLineageEventInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: DeleteLineageEventInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteLineageEventInput,
-    output: Schemas_DeleteLineageEventResponseContent,
+    input: DeleteLineageEventInput,
+    output: DeleteLineageEventResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -2440,12 +2375,12 @@ const deleteListingOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteListingInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: DeleteListingInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteListingInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteListingInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -2466,12 +2401,12 @@ const deleteNotebookOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteNotebookInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: DeleteNotebookInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteNotebookInput,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteNotebookInput,
+    output: Empty(200),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -2491,15 +2426,13 @@ const deleteProjectOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteProjectInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: DeleteProjectInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      query: Schemas_DeleteProjectInput.mapFields(
-        FxStruct_pick(["skipDeletionCheck"]),
-      ),
+      query: DeleteProjectInput.mapFields(pick(["skipDeletionCheck"])),
     },
-    input: Schemas_DeleteProjectInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteProjectInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -2519,15 +2452,13 @@ const deleteProjectMembershipOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteProjectMembershipInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "projectIdentifier"]),
+      params: DeleteProjectMembershipInput.mapFields(
+        pick(["domainIdentifier", "projectIdentifier"]),
       ),
-      payload: Schemas_DeleteProjectMembershipInput.mapFields(
-        FxStruct_pick(["member"]),
-      ),
+      payload: DeleteProjectMembershipInput.mapFields(pick(["member"])),
     },
-    input: Schemas_DeleteProjectMembershipInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteProjectMembershipInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -2548,12 +2479,12 @@ const deleteProjectProfileOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteProjectProfileInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: DeleteProjectProfileInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteProjectProfileInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteProjectProfileInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -2573,12 +2504,12 @@ const deleteRuleOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteRuleInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: DeleteRuleInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteRuleInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteRuleInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -2599,12 +2530,12 @@ const deleteSubscriptionGrantOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteSubscriptionGrantInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: DeleteSubscriptionGrantInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteSubscriptionGrantInput,
-    output: Schemas_DeleteSubscriptionGrantResponseContent,
+    input: DeleteSubscriptionGrantInput,
+    output: DeleteSubscriptionGrantResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -2625,12 +2556,12 @@ const deleteSubscriptionRequestOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteSubscriptionRequestInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: DeleteSubscriptionRequestInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteSubscriptionRequestInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteSubscriptionRequestInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -2651,16 +2582,12 @@ const deleteSubscriptionTargetOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteSubscriptionTargetInput.mapFields(
-        FxStruct_pick([
-          "identifier",
-          "environmentIdentifier",
-          "domainIdentifier",
-        ]),
+      params: DeleteSubscriptionTargetInput.mapFields(
+        pick(["identifier", "environmentIdentifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_DeleteSubscriptionTargetInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteSubscriptionTargetInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -2682,15 +2609,15 @@ const deleteTimeSeriesDataPointsOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteTimeSeriesDataPointsInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "entityType", "entityIdentifier"]),
+      params: DeleteTimeSeriesDataPointsInput.mapFields(
+        pick(["domainIdentifier", "entityType", "entityIdentifier"]),
       ),
-      query: Schemas_DeleteTimeSeriesDataPointsInput.mapFields(
-        FxStruct_pick(["clientToken", "formName"]),
+      query: DeleteTimeSeriesDataPointsInput.mapFields(
+        pick(["clientToken", "formName"]),
       ),
     },
-    input: Schemas_DeleteTimeSeriesDataPointsInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteTimeSeriesDataPointsInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -2710,16 +2637,16 @@ const disassociateEnvironmentRoleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DisassociateEnvironmentRoleInput.mapFields(
-        FxStruct_pick([
+      params: DisassociateEnvironmentRoleInput.mapFields(
+        pick([
           "environmentIdentifier",
           "domainIdentifier",
           "environmentRoleArn",
         ]),
       ),
     },
-    input: Schemas_DisassociateEnvironmentRoleInput,
-    output: HttpApiSchema_Empty(200),
+    input: DisassociateEnvironmentRoleInput,
+    output: Empty(200),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -2740,15 +2667,15 @@ const disassociateGovernedTermsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DisassociateGovernedTermsInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "entityType", "entityIdentifier"]),
+      params: DisassociateGovernedTermsInput.mapFields(
+        pick(["domainIdentifier", "entityType", "entityIdentifier"]),
       ),
-      payload: Schemas_DisassociateGovernedTermsInput.mapFields(
-        FxStruct_pick(["governedGlossaryTerms"]),
+      payload: DisassociateGovernedTermsInput.mapFields(
+        pick(["governedGlossaryTerms"]),
       ),
     },
-    input: Schemas_DisassociateGovernedTermsInput,
-    output: HttpApiSchema_Empty(200),
+    input: DisassociateGovernedTermsInput,
+    output: Empty(200),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -2769,12 +2696,12 @@ const getAccountPoolOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAccountPoolInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetAccountPoolInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetAccountPoolInput,
-    output: Schemas_GetAccountPoolResponseContent,
+    input: GetAccountPoolInput,
+    output: GetAccountPoolResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -2794,13 +2721,11 @@ const getAssetOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAssetInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
-      ),
-      query: Schemas_GetAssetInput.mapFields(FxStruct_pick(["revision"])),
+      params: GetAssetInput.mapFields(pick(["identifier", "domainIdentifier"])),
+      query: GetAssetInput.mapFields(pick(["revision"])),
     },
-    input: Schemas_GetAssetInput,
-    output: Schemas_GetAssetResponseContent,
+    input: GetAssetInput,
+    output: GetAssetResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -2820,12 +2745,12 @@ const getAssetFilterOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAssetFilterInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier", "assetIdentifier"]),
+      params: GetAssetFilterInput.mapFields(
+        pick(["identifier", "domainIdentifier", "assetIdentifier"]),
       ),
     },
-    input: Schemas_GetAssetFilterInput,
-    output: Schemas_GetAssetFilterResponseContent,
+    input: GetAssetFilterInput,
+    output: GetAssetFilterResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -2845,13 +2770,13 @@ const getAssetTypeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetAssetTypeInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetAssetTypeInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      query: Schemas_GetAssetTypeInput.mapFields(FxStruct_pick(["revision"])),
+      query: GetAssetTypeInput.mapFields(pick(["revision"])),
     },
-    input: Schemas_GetAssetTypeInput,
-    output: Schemas_GetAssetTypeResponseContent,
+    input: GetAssetTypeInput,
+    output: GetAssetTypeResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -2871,15 +2796,13 @@ const getConnectionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetConnectionInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetConnectionInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      query: Schemas_GetConnectionInput.mapFields(
-        FxStruct_pick(["withSecret"]),
-      ),
+      query: GetConnectionInput.mapFields(pick(["withSecret"])),
     },
-    input: Schemas_GetConnectionInput,
-    output: Schemas_GetConnectionResponseContent,
+    input: GetConnectionInput,
+    output: GetConnectionResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -2899,12 +2822,12 @@ const getDataExportConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetDataExportConfigurationInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
+      params: GetDataExportConfigurationInput.mapFields(
+        pick(["domainIdentifier"]),
       ),
     },
-    input: Schemas_GetDataExportConfigurationInput,
-    output: Schemas_GetDataExportConfigurationResponseContent,
+    input: GetDataExportConfigurationInput,
+    output: GetDataExportConfigurationResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -2924,13 +2847,13 @@ const getDataProductOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetDataProductInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetDataProductInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      query: Schemas_GetDataProductInput.mapFields(FxStruct_pick(["revision"])),
+      query: GetDataProductInput.mapFields(pick(["revision"])),
     },
-    input: Schemas_GetDataProductInput,
-    output: Schemas_GetDataProductResponseContent,
+    input: GetDataProductInput,
+    output: GetDataProductResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -2950,12 +2873,12 @@ const getDataSourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetDataSourceInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetDataSourceInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetDataSourceInput,
-    output: Schemas_GetDataSourceResponseContent,
+    input: GetDataSourceInput,
+    output: GetDataSourceResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -2977,12 +2900,12 @@ const getDataSourceRunOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetDataSourceRunInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetDataSourceRunInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetDataSourceRunInput,
-    output: Schemas_GetDataSourceRunResponseContent,
+    input: GetDataSourceRunInput,
+    output: GetDataSourceRunResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -3004,12 +2927,12 @@ const getDesignationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetDesignationInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetDesignationInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetDesignationInput,
-    output: Schemas_GetDesignationResponseContent,
+    input: GetDesignationInput,
+    output: GetDesignationResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3029,10 +2952,10 @@ const getDomainOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetDomainInput.mapFields(FxStruct_pick(["identifier"])),
+      params: GetDomainInput.mapFields(pick(["identifier"])),
     },
-    input: Schemas_GetDomainInput,
-    output: Schemas_GetDomainResponseContent,
+    input: GetDomainInput,
+    output: GetDomainResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3053,12 +2976,12 @@ const getDomainUnitOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetDomainUnitInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetDomainUnitInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetDomainUnitInput,
-    output: Schemas_GetDomainUnitResponseContent,
+    input: GetDomainUnitInput,
+    output: GetDomainUnitResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3078,12 +3001,12 @@ const getEnvironmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetEnvironmentInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetEnvironmentInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetEnvironmentInput,
-    output: Schemas_GetEnvironmentResponseContent,
+    input: GetEnvironmentInput,
+    output: GetEnvironmentResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3103,16 +3026,12 @@ const getEnvironmentActionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetEnvironmentActionInput.mapFields(
-        FxStruct_pick([
-          "identifier",
-          "environmentIdentifier",
-          "domainIdentifier",
-        ]),
+      params: GetEnvironmentActionInput.mapFields(
+        pick(["identifier", "environmentIdentifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetEnvironmentActionInput,
-    output: Schemas_GetEnvironmentActionResponseContent,
+    input: GetEnvironmentActionInput,
+    output: GetEnvironmentActionResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3132,12 +3051,12 @@ const getEnvironmentBlueprintOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetEnvironmentBlueprintInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetEnvironmentBlueprintInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetEnvironmentBlueprintInput,
-    output: Schemas_GetEnvironmentBlueprintResponseContent,
+    input: GetEnvironmentBlueprintInput,
+    output: GetEnvironmentBlueprintResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3157,12 +3076,12 @@ const getEnvironmentBlueprintConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetEnvironmentBlueprintConfigurationInput.mapFields(
-        FxStruct_pick(["environmentBlueprintIdentifier", "domainIdentifier"]),
+      params: GetEnvironmentBlueprintConfigurationInput.mapFields(
+        pick(["environmentBlueprintIdentifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetEnvironmentBlueprintConfigurationInput,
-    output: Schemas_GetEnvironmentBlueprintConfigurationResponseContent,
+    input: GetEnvironmentBlueprintConfigurationInput,
+    output: GetEnvironmentBlueprintConfigurationResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3182,12 +3101,12 @@ const getEnvironmentCredentialsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetEnvironmentCredentialsInput.mapFields(
-        FxStruct_pick(["environmentIdentifier", "domainIdentifier"]),
+      params: GetEnvironmentCredentialsInput.mapFields(
+        pick(["environmentIdentifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetEnvironmentCredentialsInput,
-    output: Schemas_GetEnvironmentCredentialsResponseContent,
+    input: GetEnvironmentCredentialsInput,
+    output: GetEnvironmentCredentialsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3207,12 +3126,12 @@ const getEnvironmentProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetEnvironmentProfileInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetEnvironmentProfileInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetEnvironmentProfileInput,
-    output: Schemas_GetEnvironmentProfileResponseContent,
+    input: GetEnvironmentProfileInput,
+    output: GetEnvironmentProfileResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3232,13 +3151,13 @@ const getFormTypeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetFormTypeInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "formTypeIdentifier"]),
+      params: GetFormTypeInput.mapFields(
+        pick(["domainIdentifier", "formTypeIdentifier"]),
       ),
-      query: Schemas_GetFormTypeInput.mapFields(FxStruct_pick(["revision"])),
+      query: GetFormTypeInput.mapFields(pick(["revision"])),
     },
-    input: Schemas_GetFormTypeInput,
-    output: Schemas_GetFormTypeResponseContent,
+    input: GetFormTypeInput,
+    output: GetFormTypeResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3258,12 +3177,12 @@ const getGlossaryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetGlossaryInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetGlossaryInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetGlossaryInput,
-    output: Schemas_GetGlossaryResponseContent,
+    input: GetGlossaryInput,
+    output: GetGlossaryResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3283,12 +3202,12 @@ const getGlossaryTermOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetGlossaryTermInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetGlossaryTermInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetGlossaryTermInput,
-    output: Schemas_GetGlossaryTermResponseContent,
+    input: GetGlossaryTermInput,
+    output: GetGlossaryTermResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3308,12 +3227,12 @@ const getGroupProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetGroupProfileInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "groupIdentifier"]),
+      params: GetGroupProfileInput.mapFields(
+        pick(["domainIdentifier", "groupIdentifier"]),
       ),
     },
-    input: Schemas_GetGroupProfileInput,
-    output: Schemas_GetGroupProfileResponseContent,
+    input: GetGroupProfileInput,
+    output: GetGroupProfileResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3333,12 +3252,10 @@ const getIamPortalLoginUrlOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetIamPortalLoginUrlInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
+      params: GetIamPortalLoginUrlInput.mapFields(pick(["domainIdentifier"])),
     },
-    input: Schemas_GetIamPortalLoginUrlInput,
-    output: Schemas_GetIamPortalLoginUrlResponseContent,
+    input: GetIamPortalLoginUrlInput,
+    output: GetIamPortalLoginUrlResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -3359,12 +3276,12 @@ const getJobRunOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetJobRunInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetJobRunInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetJobRunInput,
-    output: Schemas_GetJobRunResponseContent,
+    input: GetJobRunInput,
+    output: GetJobRunResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3384,41 +3301,39 @@ const getLineageEventOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetLineageEventInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetLineageEventInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetLineageEventInput,
-    output: Schemas_GetLineageEventOutput.pipe(
-      HttpApiSchema_encodeToWithHeaders(
+    input: GetLineageEventInput,
+    output: GetLineageEventOutput.pipe(
+      encodeToWithHeaders(
         {
           body: awsHttpBlobBody("event", "application/octet-stream"),
           headers: {
-            "domain-id": FxSchema_toCodecStringTree(
-              Schemas_GetLineageEventOutput.fields.domainId,
+            "domain-id": toCodecStringTree(
+              GetLineageEventOutput.fields.domainId,
             ),
-            id: FxSchema_toCodecStringTree(
-              Schemas_GetLineageEventOutput.fields.id,
+            id: toCodecStringTree(GetLineageEventOutput.fields.id),
+            "created-by": toCodecStringTree(
+              GetLineageEventOutput.fields.createdBy,
             ),
-            "created-by": FxSchema_toCodecStringTree(
-              Schemas_GetLineageEventOutput.fields.createdBy,
+            "processing-status": toCodecStringTree(
+              GetLineageEventOutput.fields.processingStatus,
             ),
-            "processing-status": FxSchema_toCodecStringTree(
-              Schemas_GetLineageEventOutput.fields.processingStatus,
+            "event-time": toCodecStringTree(
+              GetLineageEventOutput.fields.eventTime,
             ),
-            "event-time": FxSchema_toCodecStringTree(
-              Schemas_GetLineageEventOutput.fields.eventTime,
-            ),
-            "created-at": FxSchema_toCodecStringTree(
-              Schemas_GetLineageEventOutput.fields.createdAt,
+            "created-at": toCodecStringTree(
+              GetLineageEventOutput.fields.createdAt,
             ),
           },
         },
         {
           decode: (response) =>
-            FxStruct_assign(
+            assign(
               response.body,
-              FxStruct_renameKeys(response.headers, {
+              renameKeys(response.headers, {
                 "domain-id": "domainId",
                 id: "id",
                 "created-by": "createdBy",
@@ -3428,8 +3343,8 @@ const getLineageEventOperation = () =>
               }),
             ),
           encode: (value) => ({
-            body: FxStruct_pick(value, ["event"]),
-            headers: FxStruct_renameKeys(value, {
+            body: pick(value, ["event"]),
+            headers: renameKeys(value, {
               domainId: "domain-id",
               id: "id",
               createdBy: "created-by",
@@ -3460,19 +3375,17 @@ const getLineageNodeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetLineageNodeInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetLineageNodeInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      query: Schemas_GetLineageNodeInput.mapFields(
-        FxStruct_pick(["eventTimestamp"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      query: GetLineageNodeInput.mapFields(pick(["eventTimestamp"])).pipe(
+        encodeKeys({
           eventTimestamp: "timestamp",
         }),
       ),
     },
-    input: Schemas_GetLineageNodeInput,
-    output: Schemas_GetLineageNodeResponseContent,
+    input: GetLineageNodeInput,
+    output: GetLineageNodeResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3492,15 +3405,13 @@ const getListingOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetListingInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetListingInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      query: Schemas_GetListingInput.mapFields(
-        FxStruct_pick(["listingRevision"]),
-      ),
+      query: GetListingInput.mapFields(pick(["listingRevision"])),
     },
-    input: Schemas_GetListingInput,
-    output: Schemas_GetListingResponseContent,
+    input: GetListingInput,
+    output: GetListingResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3520,15 +3431,13 @@ const getMetadataGenerationRunOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetMetadataGenerationRunInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetMetadataGenerationRunInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      query: Schemas_GetMetadataGenerationRunInput.mapFields(
-        FxStruct_pick(["type"]),
-      ),
+      query: GetMetadataGenerationRunInput.mapFields(pick(["type"])),
     },
-    input: Schemas_GetMetadataGenerationRunInput,
-    output: Schemas_GetMetadataGenerationRunResponseContent,
+    input: GetMetadataGenerationRunInput,
+    output: GetMetadataGenerationRunResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3548,12 +3457,12 @@ const getNotebookOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetNotebookInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetNotebookInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetNotebookInput,
-    output: Schemas_GetNotebookResponseContent,
+    input: GetNotebookInput,
+    output: GetNotebookResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3573,12 +3482,12 @@ const getNotebookExportOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetNotebookExportInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetNotebookExportInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetNotebookExportInput,
-    output: Schemas_GetNotebookExportResponseContent,
+    input: GetNotebookExportInput,
+    output: GetNotebookExportResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3598,12 +3507,12 @@ const getNotebookRunOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetNotebookRunInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetNotebookRunInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetNotebookRunInput,
-    output: Schemas_GetNotebookRunResponseContent,
+    input: GetNotebookRunInput,
+    output: GetNotebookRunResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3623,12 +3532,12 @@ const getProjectOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetProjectInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetProjectInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetProjectInput,
-    output: Schemas_GetProjectResponseContent,
+    input: GetProjectInput,
+    output: GetProjectResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3648,12 +3557,12 @@ const getProjectProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetProjectProfileInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetProjectProfileInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetProjectProfileInput,
-    output: Schemas_GetProjectProfileResponseContent,
+    input: GetProjectProfileInput,
+    output: GetProjectProfileResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3673,13 +3582,11 @@ const getRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetRuleInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
-      ),
-      query: Schemas_GetRuleInput.mapFields(FxStruct_pick(["revision"])),
+      params: GetRuleInput.mapFields(pick(["identifier", "domainIdentifier"])),
+      query: GetRuleInput.mapFields(pick(["revision"])),
     },
-    input: Schemas_GetRuleInput,
-    output: Schemas_GetRuleResponseContent,
+    input: GetRuleInput,
+    output: GetRuleResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3699,12 +3606,12 @@ const getSubscriptionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetSubscriptionInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetSubscriptionInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetSubscriptionInput,
-    output: Schemas_GetSubscriptionResponseContent,
+    input: GetSubscriptionInput,
+    output: GetSubscriptionResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3724,12 +3631,12 @@ const getSubscriptionGrantOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetSubscriptionGrantInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetSubscriptionGrantInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetSubscriptionGrantInput,
-    output: Schemas_GetSubscriptionGrantResponseContent,
+    input: GetSubscriptionGrantInput,
+    output: GetSubscriptionGrantResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3749,12 +3656,12 @@ const getSubscriptionRequestDetailsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetSubscriptionRequestDetailsInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: GetSubscriptionRequestDetailsInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetSubscriptionRequestDetailsInput,
-    output: Schemas_GetSubscriptionRequestDetailsResponseContent,
+    input: GetSubscriptionRequestDetailsInput,
+    output: GetSubscriptionRequestDetailsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3774,16 +3681,12 @@ const getSubscriptionTargetOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetSubscriptionTargetInput.mapFields(
-        FxStruct_pick([
-          "identifier",
-          "environmentIdentifier",
-          "domainIdentifier",
-        ]),
+      params: GetSubscriptionTargetInput.mapFields(
+        pick(["identifier", "environmentIdentifier", "domainIdentifier"]),
       ),
     },
-    input: Schemas_GetSubscriptionTargetInput,
-    output: Schemas_GetSubscriptionTargetResponseContent,
+    input: GetSubscriptionTargetInput,
+    output: GetSubscriptionTargetResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3803,20 +3706,18 @@ const getTimeSeriesDataPointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetTimeSeriesDataPointInput.mapFields(
-        FxStruct_pick([
+      params: GetTimeSeriesDataPointInput.mapFields(
+        pick([
           "identifier",
           "domainIdentifier",
           "entityType",
           "entityIdentifier",
         ]),
       ),
-      query: Schemas_GetTimeSeriesDataPointInput.mapFields(
-        FxStruct_pick(["formName"]),
-      ),
+      query: GetTimeSeriesDataPointInput.mapFields(pick(["formName"])),
     },
-    input: Schemas_GetTimeSeriesDataPointInput,
-    output: Schemas_GetTimeSeriesDataPointResponseContent,
+    input: GetTimeSeriesDataPointInput,
+    output: GetTimeSeriesDataPointResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3836,15 +3737,13 @@ const getUserProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetUserProfileInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "userIdentifier"]),
+      params: GetUserProfileInput.mapFields(
+        pick(["domainIdentifier", "userIdentifier"]),
       ),
-      query: Schemas_GetUserProfileInput.mapFields(
-        FxStruct_pick(["sessionName", "type"]),
-      ),
+      query: GetUserProfileInput.mapFields(pick(["sessionName", "type"])),
     },
-    input: Schemas_GetUserProfileInput,
-    output: Schemas_GetUserProfileResponseContent,
+    input: GetUserProfileInput,
+    output: GetUserProfileResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3868,21 +3767,13 @@ const listAccountPoolsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAccountPoolsInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      query: Schemas_ListAccountPoolsInput.mapFields(
-        FxStruct_pick([
-          "nextToken",
-          "maxResults",
-          "sortOrder",
-          "name",
-          "sortBy",
-        ]),
+      params: ListAccountPoolsInput.mapFields(pick(["domainIdentifier"])),
+      query: ListAccountPoolsInput.mapFields(
+        pick(["nextToken", "maxResults", "sortOrder", "name", "sortBy"]),
       ),
     },
-    input: Schemas_ListAccountPoolsInput,
-    output: Schemas_ListAccountPoolsResponseContent,
+    input: ListAccountPoolsInput,
+    output: ListAccountPoolsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3905,15 +3796,15 @@ const listAccountsInAccountPoolOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAccountsInAccountPoolInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: ListAccountsInAccountPoolInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      query: Schemas_ListAccountsInAccountPoolInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListAccountsInAccountPoolInput.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListAccountsInAccountPoolInput,
-    output: Schemas_ListAccountsInAccountPoolResponseContent,
+    input: ListAccountsInAccountPoolInput,
+    output: ListAccountsInAccountPoolResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3937,15 +3828,15 @@ const listAssetFiltersOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAssetFiltersInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "assetIdentifier"]),
+      params: ListAssetFiltersInput.mapFields(
+        pick(["domainIdentifier", "assetIdentifier"]),
       ),
-      query: Schemas_ListAssetFiltersInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "status"]),
+      query: ListAssetFiltersInput.mapFields(
+        pick(["nextToken", "maxResults", "status"]),
       ),
     },
-    input: Schemas_ListAssetFiltersInput,
-    output: Schemas_ListAssetFiltersResponseContent,
+    input: ListAssetFiltersInput,
+    output: ListAssetFiltersResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -3969,15 +3860,15 @@ const listAssetRevisionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListAssetRevisionsInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: ListAssetRevisionsInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      query: Schemas_ListAssetRevisionsInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListAssetRevisionsInput.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListAssetRevisionsInput,
-    output: Schemas_ListAssetRevisionsResponseContent,
+    input: ListAssetRevisionsInput,
+    output: ListAssetRevisionsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4001,11 +3892,9 @@ const listConnectionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListConnectionsInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      query: Schemas_ListConnectionsInput.mapFields(
-        FxStruct_pick([
+      params: ListConnectionsInput.mapFields(pick(["domainIdentifier"])),
+      query: ListConnectionsInput.mapFields(
+        pick([
           "environmentIdentifier",
           "maxResults",
           "nextToken",
@@ -4018,8 +3907,8 @@ const listConnectionsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListConnectionsInput,
-    output: Schemas_ListConnectionsResponseContent,
+    input: ListConnectionsInput,
+    output: ListConnectionsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4042,15 +3931,15 @@ const listDataProductRevisionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListDataProductRevisionsInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: ListDataProductRevisionsInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      query: Schemas_ListDataProductRevisionsInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListDataProductRevisionsInput.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListDataProductRevisionsInput,
-    output: Schemas_ListDataProductRevisionsResponseContent,
+    input: ListDataProductRevisionsInput,
+    output: ListDataProductRevisionsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4074,15 +3963,15 @@ const listDataSourceRunActivitiesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListDataSourceRunActivitiesInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: ListDataSourceRunActivitiesInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      query: Schemas_ListDataSourceRunActivitiesInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "status"]),
+      query: ListDataSourceRunActivitiesInput.mapFields(
+        pick(["nextToken", "maxResults", "status"]),
       ),
     },
-    input: Schemas_ListDataSourceRunActivitiesInput,
-    output: Schemas_ListDataSourceRunActivitiesResponseContent,
+    input: ListDataSourceRunActivitiesInput,
+    output: ListDataSourceRunActivitiesResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -4108,15 +3997,15 @@ const listDataSourceRunsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListDataSourceRunsInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "dataSourceIdentifier"]),
+      params: ListDataSourceRunsInput.mapFields(
+        pick(["domainIdentifier", "dataSourceIdentifier"]),
       ),
-      query: Schemas_ListDataSourceRunsInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "status"]),
+      query: ListDataSourceRunsInput.mapFields(
+        pick(["nextToken", "maxResults", "status"]),
       ),
     },
-    input: Schemas_ListDataSourceRunsInput,
-    output: Schemas_ListDataSourceRunsResponseContent,
+    input: ListDataSourceRunsInput,
+    output: ListDataSourceRunsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -4142,11 +4031,9 @@ const listDataSourcesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListDataSourcesInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      query: Schemas_ListDataSourcesInput.mapFields(
-        FxStruct_pick([
+      params: ListDataSourcesInput.mapFields(pick(["domainIdentifier"])),
+      query: ListDataSourcesInput.mapFields(
+        pick([
           "environmentIdentifier",
           "nextToken",
           "maxResults",
@@ -4158,8 +4045,8 @@ const listDataSourcesOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListDataSourcesInput,
-    output: Schemas_ListDataSourcesResponseContent,
+    input: ListDataSourcesInput,
+    output: ListDataSourcesResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -4185,15 +4072,11 @@ const listDesignationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListDesignationsInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      query: Schemas_ListDesignationsInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
-      ),
+      params: ListDesignationsInput.mapFields(pick(["domainIdentifier"])),
+      query: ListDesignationsInput.mapFields(pick(["nextToken", "maxResults"])),
     },
-    input: Schemas_ListDesignationsInput,
-    output: Schemas_ListDesignationsResponseContent,
+    input: ListDesignationsInput,
+    output: ListDesignationsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4217,19 +4100,15 @@ const listDomainUnitsForParentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListDomainUnitsForParentInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
+      params: ListDomainUnitsForParentInput.mapFields(
+        pick(["domainIdentifier"]),
       ),
-      query: Schemas_ListDomainUnitsForParentInput.mapFields(
-        FxStruct_pick([
-          "maxResults",
-          "nextToken",
-          "parentDomainUnitIdentifier",
-        ]),
+      query: ListDomainUnitsForParentInput.mapFields(
+        pick(["maxResults", "nextToken", "parentDomainUnitIdentifier"]),
       ),
     },
-    input: Schemas_ListDomainUnitsForParentInput,
-    output: Schemas_ListDomainUnitsForParentResponseContent,
+    input: ListDomainUnitsForParentInput,
+    output: ListDomainUnitsForParentResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4252,12 +4131,12 @@ const listDomainsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListDomainsInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "status"]),
+      query: ListDomainsInput.mapFields(
+        pick(["maxResults", "nextToken", "status"]),
       ),
     },
-    input: Schemas_ListDomainsInput,
-    output: Schemas_ListDomainsResponseContent,
+    input: ListDomainsInput,
+    output: ListDomainsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -4283,15 +4162,13 @@ const listEntityOwnersOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListEntityOwnersInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "entityType", "entityIdentifier"]),
+      params: ListEntityOwnersInput.mapFields(
+        pick(["domainIdentifier", "entityType", "entityIdentifier"]),
       ),
-      query: Schemas_ListEntityOwnersInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
-      ),
+      query: ListEntityOwnersInput.mapFields(pick(["maxResults", "nextToken"])),
     },
-    input: Schemas_ListEntityOwnersInput,
-    output: Schemas_ListEntityOwnersResponseContent,
+    input: ListEntityOwnersInput,
+    output: ListEntityOwnersResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4314,15 +4191,15 @@ const listEnvironmentActionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListEnvironmentActionsInput.mapFields(
-        FxStruct_pick(["environmentIdentifier", "domainIdentifier"]),
+      params: ListEnvironmentActionsInput.mapFields(
+        pick(["environmentIdentifier", "domainIdentifier"]),
       ),
-      query: Schemas_ListEnvironmentActionsInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults"]),
+      query: ListEnvironmentActionsInput.mapFields(
+        pick(["nextToken", "maxResults"]),
       ),
     },
-    input: Schemas_ListEnvironmentActionsInput,
-    output: Schemas_ListEnvironmentActionsResponseContent,
+    input: ListEnvironmentActionsInput,
+    output: ListEnvironmentActionsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4345,15 +4222,15 @@ const listEnvironmentBlueprintConfigurationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListEnvironmentBlueprintConfigurationsInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
+      params: ListEnvironmentBlueprintConfigurationsInput.mapFields(
+        pick(["domainIdentifier"]),
       ),
-      query: Schemas_ListEnvironmentBlueprintConfigurationsInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListEnvironmentBlueprintConfigurationsInput.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListEnvironmentBlueprintConfigurationsInput,
-    output: Schemas_ListEnvironmentBlueprintConfigurationsResponseContent,
+    input: ListEnvironmentBlueprintConfigurationsInput,
+    output: ListEnvironmentBlueprintConfigurationsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4377,15 +4254,15 @@ const listEnvironmentBlueprintsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListEnvironmentBlueprintsInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
+      params: ListEnvironmentBlueprintsInput.mapFields(
+        pick(["domainIdentifier"]),
       ),
-      query: Schemas_ListEnvironmentBlueprintsInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "managed", "name"]),
+      query: ListEnvironmentBlueprintsInput.mapFields(
+        pick(["maxResults", "nextToken", "managed", "name"]),
       ),
     },
-    input: Schemas_ListEnvironmentBlueprintsInput,
-    output: Schemas_ListEnvironmentBlueprintsResponseContent,
+    input: ListEnvironmentBlueprintsInput,
+    output: ListEnvironmentBlueprintsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4409,11 +4286,11 @@ const listEnvironmentProfilesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListEnvironmentProfilesInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
+      params: ListEnvironmentProfilesInput.mapFields(
+        pick(["domainIdentifier"]),
       ),
-      query: Schemas_ListEnvironmentProfilesInput.mapFields(
-        FxStruct_pick([
+      query: ListEnvironmentProfilesInput.mapFields(
+        pick([
           "environmentBlueprintIdentifier",
           "awsAccountId",
           "nextToken",
@@ -4424,8 +4301,8 @@ const listEnvironmentProfilesOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListEnvironmentProfilesInput,
-    output: Schemas_ListEnvironmentProfilesResponseContent,
+    input: ListEnvironmentProfilesInput,
+    output: ListEnvironmentProfilesResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4448,11 +4325,9 @@ const listEnvironmentsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListEnvironmentsInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      query: Schemas_ListEnvironmentsInput.mapFields(
-        FxStruct_pick([
+      params: ListEnvironmentsInput.mapFields(pick(["domainIdentifier"])),
+      query: ListEnvironmentsInput.mapFields(
+        pick([
           "environmentBlueprintIdentifier",
           "awsAccountId",
           "environmentProfileIdentifier",
@@ -4466,8 +4341,8 @@ const listEnvironmentsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListEnvironmentsInput,
-    output: Schemas_ListEnvironmentsResponseContent,
+    input: ListEnvironmentsInput,
+    output: ListEnvironmentsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4490,15 +4365,15 @@ const listJobRunsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListJobRunsInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "jobIdentifier"]),
+      params: ListJobRunsInput.mapFields(
+        pick(["domainIdentifier", "jobIdentifier"]),
       ),
-      query: Schemas_ListJobRunsInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "sortOrder", "status"]),
+      query: ListJobRunsInput.mapFields(
+        pick(["nextToken", "maxResults", "sortOrder", "status"]),
       ),
     },
-    input: Schemas_ListJobRunsInput,
-    output: Schemas_ListJobRunsResponseContent,
+    input: ListJobRunsInput,
+    output: ListJobRunsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4522,11 +4397,9 @@ const listLineageEventsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListLineageEventsInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      query: Schemas_ListLineageEventsInput.mapFields(
-        FxStruct_pick([
+      params: ListLineageEventsInput.mapFields(pick(["domainIdentifier"])),
+      query: ListLineageEventsInput.mapFields(
+        pick([
           "timestampAfter",
           "processingStatus",
           "maxResults",
@@ -4536,8 +4409,8 @@ const listLineageEventsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListLineageEventsInput,
-    output: Schemas_ListLineageEventsResponseContent,
+    input: ListLineageEventsInput,
+    output: ListLineageEventsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4560,11 +4433,11 @@ const listLineageNodeHistoryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListLineageNodeHistoryInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: ListLineageNodeHistoryInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      query: Schemas_ListLineageNodeHistoryInput.mapFields(
-        FxStruct_pick([
+      query: ListLineageNodeHistoryInput.mapFields(
+        pick([
           "eventTimestampGTE",
           "maxResults",
           "nextToken",
@@ -4573,14 +4446,14 @@ const listLineageNodeHistoryOperation = () =>
           "eventTimestampLTE",
         ]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           eventTimestampGTE: "timestampGTE",
           eventTimestampLTE: "timestampLTE",
         }),
       ),
     },
-    input: Schemas_ListLineageNodeHistoryInput,
-    output: Schemas_ListLineageNodeHistoryResponseContent,
+    input: ListLineageNodeHistoryInput,
+    output: ListLineageNodeHistoryResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4604,21 +4477,15 @@ const listMetadataGenerationRunsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListMetadataGenerationRunsInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
+      params: ListMetadataGenerationRunsInput.mapFields(
+        pick(["domainIdentifier"]),
       ),
-      query: Schemas_ListMetadataGenerationRunsInput.mapFields(
-        FxStruct_pick([
-          "targetIdentifier",
-          "nextToken",
-          "maxResults",
-          "type",
-          "status",
-        ]),
+      query: ListMetadataGenerationRunsInput.mapFields(
+        pick(["targetIdentifier", "nextToken", "maxResults", "type", "status"]),
       ),
     },
-    input: Schemas_ListMetadataGenerationRunsInput,
-    output: Schemas_ListMetadataGenerationRunsResponseContent,
+    input: ListMetadataGenerationRunsInput,
+    output: ListMetadataGenerationRunsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4642,11 +4509,9 @@ const listNotebookRunsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListNotebookRunsInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      query: Schemas_ListNotebookRunsInput.mapFields(
-        FxStruct_pick([
+      params: ListNotebookRunsInput.mapFields(pick(["domainIdentifier"])),
+      query: ListNotebookRunsInput.mapFields(
+        pick([
           "owningProjectIdentifier",
           "maxResults",
           "nextToken",
@@ -4657,8 +4522,8 @@ const listNotebookRunsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListNotebookRunsInput,
-    output: Schemas_ListNotebookRunsResponseContent,
+    input: ListNotebookRunsInput,
+    output: ListNotebookRunsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4681,11 +4546,9 @@ const listNotebooksOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListNotebooksInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      query: Schemas_ListNotebooksInput.mapFields(
-        FxStruct_pick([
+      params: ListNotebooksInput.mapFields(pick(["domainIdentifier"])),
+      query: ListNotebooksInput.mapFields(
+        pick([
           "owningProjectIdentifier",
           "maxResults",
           "nextToken",
@@ -4696,8 +4559,8 @@ const listNotebooksOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListNotebooksInput,
-    output: Schemas_ListNotebooksResponseContent,
+    input: ListNotebooksInput,
+    output: ListNotebooksResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4720,11 +4583,9 @@ const listNotificationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListNotificationsInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      query: Schemas_ListNotificationsInput.mapFields(
-        FxStruct_pick([
+      params: ListNotificationsInput.mapFields(pick(["domainIdentifier"])),
+      query: ListNotificationsInput.mapFields(
+        pick([
           "beforeTimestamp",
           "maxResults",
           "nextToken",
@@ -4735,8 +4596,8 @@ const listNotificationsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListNotificationsInput,
-    output: Schemas_ListNotificationsResponseContent,
+    input: ListNotificationsInput,
+    output: ListNotificationsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4760,15 +4621,15 @@ const listPolicyGrantsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListPolicyGrantsInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "entityType", "entityIdentifier"]),
+      params: ListPolicyGrantsInput.mapFields(
+        pick(["domainIdentifier", "entityType", "entityIdentifier"]),
       ),
-      query: Schemas_ListPolicyGrantsInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "policyType"]),
+      query: ListPolicyGrantsInput.mapFields(
+        pick(["maxResults", "nextToken", "policyType"]),
       ),
     },
-    input: Schemas_ListPolicyGrantsInput,
-    output: Schemas_ListPolicyGrantsResponseContent,
+    input: ListPolicyGrantsInput,
+    output: ListPolicyGrantsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4791,15 +4652,15 @@ const listProjectMembershipsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListProjectMembershipsInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "projectIdentifier"]),
+      params: ListProjectMembershipsInput.mapFields(
+        pick(["domainIdentifier", "projectIdentifier"]),
       ),
-      query: Schemas_ListProjectMembershipsInput.mapFields(
-        FxStruct_pick(["nextToken", "maxResults", "sortOrder", "sortBy"]),
+      query: ListProjectMembershipsInput.mapFields(
+        pick(["nextToken", "maxResults", "sortOrder", "sortBy"]),
       ),
     },
-    input: Schemas_ListProjectMembershipsInput,
-    output: Schemas_ListProjectMembershipsResponseContent,
+    input: ListProjectMembershipsInput,
+    output: ListProjectMembershipsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4823,21 +4684,13 @@ const listProjectProfilesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListProjectProfilesInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      query: Schemas_ListProjectProfilesInput.mapFields(
-        FxStruct_pick([
-          "nextToken",
-          "maxResults",
-          "sortOrder",
-          "name",
-          "sortBy",
-        ]),
+      params: ListProjectProfilesInput.mapFields(pick(["domainIdentifier"])),
+      query: ListProjectProfilesInput.mapFields(
+        pick(["nextToken", "maxResults", "sortOrder", "name", "sortBy"]),
       ),
     },
-    input: Schemas_ListProjectProfilesInput,
-    output: Schemas_ListProjectProfilesResponseContent,
+    input: ListProjectProfilesInput,
+    output: ListProjectProfilesResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4860,11 +4713,9 @@ const listProjectsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListProjectsInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      query: Schemas_ListProjectsInput.mapFields(
-        FxStruct_pick([
+      params: ListProjectsInput.mapFields(pick(["domainIdentifier"])),
+      query: ListProjectsInput.mapFields(
+        pick([
           "userIdentifier",
           "projectCategory",
           "nextToken",
@@ -4874,8 +4725,8 @@ const listProjectsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListProjectsInput,
-    output: Schemas_ListProjectsResponseContent,
+    input: ListProjectsInput,
+    output: ListProjectsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4898,11 +4749,11 @@ const listRulesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListRulesInput.mapFields(
-        FxStruct_pick(["targetIdentifier", "domainIdentifier", "targetType"]),
+      params: ListRulesInput.mapFields(
+        pick(["targetIdentifier", "domainIdentifier", "targetType"]),
       ),
-      query: Schemas_ListRulesInput.mapFields(
-        FxStruct_pick([
+      query: ListRulesInput.mapFields(
+        pick([
           "assetTypes",
           "dataProduct",
           "maxResults",
@@ -4913,13 +4764,13 @@ const listRulesOperation = () =>
           "includeCascaded",
         ]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           action: "ruleAction",
         }),
       ),
     },
-    input: Schemas_ListRulesInput,
-    output: Schemas_ListRulesResponseContent,
+    input: ListRulesInput,
+    output: ListRulesResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4943,12 +4794,11 @@ const listSubscriptionGrantsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListSubscriptionGrantsInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      query: Schemas_ListSubscriptionGrantsInput.mapFields(
-        FxStruct_pick([
+      params: ListSubscriptionGrantsInput.mapFields(pick(["domainIdentifier"])),
+      query: ListSubscriptionGrantsInput.mapFields(
+        pick([
           "owningGroupId",
+          "requesterId",
           "owningProjectId",
           "owningUserId",
           "environmentId",
@@ -4963,8 +4813,8 @@ const listSubscriptionGrantsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListSubscriptionGrantsInput,
-    output: Schemas_ListSubscriptionGrantsResponseContent,
+    input: ListSubscriptionGrantsInput,
+    output: ListSubscriptionGrantsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -4988,27 +4838,28 @@ const listSubscriptionRequestsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListSubscriptionRequestsInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
+      params: ListSubscriptionRequestsInput.mapFields(
+        pick(["domainIdentifier"]),
       ),
-      query: Schemas_ListSubscriptionRequestsInput.mapFields(
-        FxStruct_pick([
+      query: ListSubscriptionRequestsInput.mapFields(
+        pick([
           "owningGroupId",
           "approverProjectId",
+          "requesterId",
+          "owningProjectId",
+          "owningUserId",
           "subscribedListingId",
           "maxResults",
           "nextToken",
           "sortOrder",
-          "owningProjectId",
           "sortBy",
-          "owningUserId",
           "status",
           "owningIamPrincipalArn",
         ]),
       ),
     },
-    input: Schemas_ListSubscriptionRequestsInput,
-    output: Schemas_ListSubscriptionRequestsResponseContent,
+    input: ListSubscriptionRequestsInput,
+    output: ListSubscriptionRequestsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -5032,15 +4883,15 @@ const listSubscriptionTargetsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListSubscriptionTargetsInput.mapFields(
-        FxStruct_pick(["environmentIdentifier", "domainIdentifier"]),
+      params: ListSubscriptionTargetsInput.mapFields(
+        pick(["environmentIdentifier", "domainIdentifier"]),
       ),
-      query: Schemas_ListSubscriptionTargetsInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "sortOrder", "sortBy"]),
+      query: ListSubscriptionTargetsInput.mapFields(
+        pick(["maxResults", "nextToken", "sortOrder", "sortBy"]),
       ),
     },
-    input: Schemas_ListSubscriptionTargetsInput,
-    output: Schemas_ListSubscriptionTargetsResponseContent,
+    input: ListSubscriptionTargetsInput,
+    output: ListSubscriptionTargetsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -5064,13 +4915,12 @@ const listSubscriptionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListSubscriptionsInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      query: Schemas_ListSubscriptionsInput.mapFields(
-        FxStruct_pick([
+      params: ListSubscriptionsInput.mapFields(pick(["domainIdentifier"])),
+      query: ListSubscriptionsInput.mapFields(
+        pick([
           "owningGroupId",
           "approverProjectId",
+          "requesterId",
           "owningProjectId",
           "owningUserId",
           "subscriptionRequestIdentifier",
@@ -5084,8 +4934,8 @@ const listSubscriptionsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListSubscriptionsInput,
-    output: Schemas_ListSubscriptionsResponseContent,
+    input: ListSubscriptionsInput,
+    output: ListSubscriptionsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -5105,12 +4955,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       dataZoneErrorInternalServerException,
       dataZoneErrorResourceNotFoundException,
@@ -5134,21 +4982,15 @@ const listTimeSeriesDataPointsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTimeSeriesDataPointsInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "entityType", "entityIdentifier"]),
+      params: ListTimeSeriesDataPointsInput.mapFields(
+        pick(["domainIdentifier", "entityType", "entityIdentifier"]),
       ),
-      query: Schemas_ListTimeSeriesDataPointsInput.mapFields(
-        FxStruct_pick([
-          "endedAt",
-          "nextToken",
-          "maxResults",
-          "formName",
-          "startedAt",
-        ]),
+      query: ListTimeSeriesDataPointsInput.mapFields(
+        pick(["endedAt", "nextToken", "maxResults", "formName", "startedAt"]),
       ),
     },
-    input: Schemas_ListTimeSeriesDataPointsInput,
-    output: Schemas_ListTimeSeriesDataPointsResponseContent,
+    input: ListTimeSeriesDataPointsInput,
+    output: ListTimeSeriesDataPointsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -5169,24 +5011,20 @@ const postLineageEventOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PostLineageEventInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      headers: Schemas_PostLineageEventInput.mapFields(
-        FxStruct_pick(["clientToken"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: PostLineageEventInput.mapFields(pick(["domainIdentifier"])),
+      headers: PostLineageEventInput.mapFields(pick(["clientToken"])).pipe(
+        encodeKeys({
           clientToken: "Client-Token",
         }),
       ),
       payload: awsHttpBlobRequest(
-        Schemas_PostLineageEventInput,
+        PostLineageEventInput,
         (value) => value.event,
         "application/octet-stream",
       ),
     },
-    input: Schemas_PostLineageEventInput,
-    output: Schemas_PostLineageEventResponseContent,
+    input: PostLineageEventInput,
+    output: PostLineageEventResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -5209,15 +5047,15 @@ const postTimeSeriesDataPointsOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_PostTimeSeriesDataPointsInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "entityType", "entityIdentifier"]),
+      params: PostTimeSeriesDataPointsInput.mapFields(
+        pick(["domainIdentifier", "entityType", "entityIdentifier"]),
       ),
-      payload: Schemas_PostTimeSeriesDataPointsInput.mapFields(
-        FxStruct_pick(["clientToken", "forms"]),
+      payload: PostTimeSeriesDataPointsInput.mapFields(
+        pick(["clientToken", "forms"]),
       ),
     },
-    input: Schemas_PostTimeSeriesDataPointsInput,
-    output: Schemas_PostTimeSeriesDataPointsResponseContent,
+    input: PostTimeSeriesDataPointsInput,
+    output: PostTimeSeriesDataPointsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -5240,19 +5078,15 @@ const putDataExportConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutDataExportConfigurationInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
+      params: PutDataExportConfigurationInput.mapFields(
+        pick(["domainIdentifier"]),
       ),
-      payload: Schemas_PutDataExportConfigurationInput.mapFields(
-        FxStruct_pick([
-          "enableExport",
-          "clientToken",
-          "encryptionConfiguration",
-        ]),
+      payload: PutDataExportConfigurationInput.mapFields(
+        pick(["enableExport", "clientToken", "encryptionConfiguration"]),
       ),
     },
-    input: Schemas_PutDataExportConfigurationInput,
-    output: HttpApiSchema_Empty(200),
+    input: PutDataExportConfigurationInput,
+    output: Empty(200),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -5274,11 +5108,11 @@ const putEnvironmentBlueprintConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_PutEnvironmentBlueprintConfigurationInput.mapFields(
-        FxStruct_pick(["environmentBlueprintIdentifier", "domainIdentifier"]),
+      params: PutEnvironmentBlueprintConfigurationInput.mapFields(
+        pick(["environmentBlueprintIdentifier", "domainIdentifier"]),
       ),
-      payload: Schemas_PutEnvironmentBlueprintConfigurationInput.mapFields(
-        FxStruct_pick([
+      payload: PutEnvironmentBlueprintConfigurationInput.mapFields(
+        pick([
           "manageAccessRoleArn",
           "enabledRegions",
           "provisioningRoleArn",
@@ -5291,8 +5125,8 @@ const putEnvironmentBlueprintConfigurationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_PutEnvironmentBlueprintConfigurationInput,
-    output: Schemas_PutEnvironmentBlueprintConfigurationResponseContent,
+    input: PutEnvironmentBlueprintConfigurationInput,
+    output: PutEnvironmentBlueprintConfigurationResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -5317,18 +5151,14 @@ const queryGraphOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_QueryGraphInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      query: Schemas_QueryGraphInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
-      ),
-      payload: Schemas_QueryGraphInput.mapFields(
-        FxStruct_pick(["match", "additionalAttributes"]),
+      params: QueryGraphInput.mapFields(pick(["domainIdentifier"])),
+      query: QueryGraphInput.mapFields(pick(["maxResults", "nextToken"])),
+      payload: QueryGraphInput.mapFields(
+        pick(["match", "additionalAttributes"]),
       ),
     },
-    input: Schemas_QueryGraphInput,
-    output: Schemas_QueryGraphResponseContent,
+    input: QueryGraphInput,
+    output: QueryGraphResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -5348,18 +5178,16 @@ const rejectPredictionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_RejectPredictionsInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: RejectPredictionsInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      query: Schemas_RejectPredictionsInput.mapFields(
-        FxStruct_pick(["revision"]),
-      ),
-      payload: Schemas_RejectPredictionsInput.mapFields(
-        FxStruct_pick(["rejectChoices", "rejectRule", "clientToken"]),
+      query: RejectPredictionsInput.mapFields(pick(["revision"])),
+      payload: RejectPredictionsInput.mapFields(
+        pick(["rejectChoices", "rejectRule", "clientToken"]),
       ),
     },
-    input: Schemas_RejectPredictionsInput,
-    output: Schemas_RejectPredictionsResponseContent,
+    input: RejectPredictionsInput,
+    output: RejectPredictionsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -5380,15 +5208,15 @@ const rejectSubscriptionRequestOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_RejectSubscriptionRequestInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: RejectSubscriptionRequestInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      payload: Schemas_RejectSubscriptionRequestInput.mapFields(
-        FxStruct_pick(["decisionComment"]),
+      payload: RejectSubscriptionRequestInput.mapFields(
+        pick(["decisionComment"]),
       ),
     },
-    input: Schemas_RejectSubscriptionRequestInput,
-    output: Schemas_RejectSubscriptionRequestResponseContent,
+    input: RejectSubscriptionRequestInput,
+    output: RejectSubscriptionRequestResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -5410,15 +5238,13 @@ const removeEntityOwnerOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_RemoveEntityOwnerInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "entityType", "entityIdentifier"]),
+      params: RemoveEntityOwnerInput.mapFields(
+        pick(["domainIdentifier", "entityType", "entityIdentifier"]),
       ),
-      payload: Schemas_RemoveEntityOwnerInput.mapFields(
-        FxStruct_pick(["owner", "clientToken"]),
-      ),
+      payload: RemoveEntityOwnerInput.mapFields(pick(["owner", "clientToken"])),
     },
-    input: Schemas_RemoveEntityOwnerInput,
-    output: HttpApiSchema_Empty(204),
+    input: RemoveEntityOwnerInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -5439,20 +5265,15 @@ const removePolicyGrantOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_RemovePolicyGrantInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "entityType", "entityIdentifier"]),
+      params: RemovePolicyGrantInput.mapFields(
+        pick(["domainIdentifier", "entityType", "entityIdentifier"]),
       ),
-      payload: Schemas_RemovePolicyGrantInput.mapFields(
-        FxStruct_pick([
-          "principal",
-          "grantIdentifier",
-          "clientToken",
-          "policyType",
-        ]),
+      payload: RemovePolicyGrantInput.mapFields(
+        pick(["principal", "grantIdentifier", "clientToken", "policyType"]),
       ),
     },
-    input: Schemas_RemovePolicyGrantInput,
-    output: HttpApiSchema_Empty(204),
+    input: RemovePolicyGrantInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -5471,15 +5292,13 @@ const revokeSubscriptionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_RevokeSubscriptionInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: RevokeSubscriptionInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      payload: Schemas_RevokeSubscriptionInput.mapFields(
-        FxStruct_pick(["retainPermissions"]),
-      ),
+      payload: RevokeSubscriptionInput.mapFields(pick(["retainPermissions"])),
     },
-    input: Schemas_RevokeSubscriptionInput,
-    output: Schemas_RevokeSubscriptionResponseContent,
+    input: RevokeSubscriptionInput,
+    output: RevokeSubscriptionResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -5504,11 +5323,9 @@ const searchOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_SearchInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_SearchInput.mapFields(
-        FxStruct_pick([
+      params: SearchInput.mapFields(pick(["domainIdentifier"])),
+      payload: SearchInput.mapFields(
+        pick([
           "searchText",
           "owningProjectIdentifier",
           "maxResults",
@@ -5521,8 +5338,8 @@ const searchOperation = () =>
         ]),
       ),
     },
-    input: Schemas_SearchInput,
-    output: Schemas_SearchResponseContent,
+    input: SearchInput,
+    output: SearchResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -5545,15 +5362,13 @@ const searchGroupProfilesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_SearchGroupProfilesInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_SearchGroupProfilesInput.mapFields(
-        FxStruct_pick(["groupType", "searchText", "maxResults", "nextToken"]),
+      params: SearchGroupProfilesInput.mapFields(pick(["domainIdentifier"])),
+      payload: SearchGroupProfilesInput.mapFields(
+        pick(["groupType", "searchText", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_SearchGroupProfilesInput,
-    output: Schemas_SearchGroupProfilesResponseContent,
+    input: SearchGroupProfilesInput,
+    output: SearchGroupProfilesResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -5577,11 +5392,9 @@ const searchListingsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_SearchListingsInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_SearchListingsInput.mapFields(
-        FxStruct_pick([
+      params: SearchListingsInput.mapFields(pick(["domainIdentifier"])),
+      payload: SearchListingsInput.mapFields(
+        pick([
           "searchText",
           "maxResults",
           "nextToken",
@@ -5593,8 +5406,8 @@ const searchListingsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_SearchListingsInput,
-    output: Schemas_SearchListingsResponseContent,
+    input: SearchListingsInput,
+    output: SearchListingsResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -5617,11 +5430,9 @@ const searchTypesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_SearchTypesInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_SearchTypesInput.mapFields(
-        FxStruct_pick([
+      params: SearchTypesInput.mapFields(pick(["domainIdentifier"])),
+      payload: SearchTypesInput.mapFields(
+        pick([
           "searchText",
           "maxResults",
           "nextToken",
@@ -5633,8 +5444,8 @@ const searchTypesOperation = () =>
         ]),
       ),
     },
-    input: Schemas_SearchTypesInput,
-    output: Schemas_SearchTypesResponseContent,
+    input: SearchTypesInput,
+    output: SearchTypesResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -5657,15 +5468,13 @@ const searchUserProfilesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_SearchUserProfilesInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_SearchUserProfilesInput.mapFields(
-        FxStruct_pick(["searchText", "maxResults", "nextToken", "userType"]),
+      params: SearchUserProfilesInput.mapFields(pick(["domainIdentifier"])),
+      payload: SearchUserProfilesInput.mapFields(
+        pick(["searchText", "maxResults", "nextToken", "userType"]),
       ),
     },
-    input: Schemas_SearchUserProfilesInput,
-    output: Schemas_SearchUserProfilesResponseContent,
+    input: SearchUserProfilesInput,
+    output: SearchUserProfilesResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -5686,15 +5495,13 @@ const startDataSourceRunOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StartDataSourceRunInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "dataSourceIdentifier"]),
+      params: StartDataSourceRunInput.mapFields(
+        pick(["domainIdentifier", "dataSourceIdentifier"]),
       ),
-      payload: Schemas_StartDataSourceRunInput.mapFields(
-        FxStruct_pick(["clientToken"]),
-      ),
+      payload: StartDataSourceRunInput.mapFields(pick(["clientToken"])),
     },
-    input: Schemas_StartDataSourceRunInput,
-    output: Schemas_StartDataSourceRunResponseContent,
+    input: StartDataSourceRunInput,
+    output: StartDataSourceRunResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -5717,11 +5524,11 @@ const startMetadataGenerationRunOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StartMetadataGenerationRunInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
+      params: StartMetadataGenerationRunInput.mapFields(
+        pick(["domainIdentifier"]),
       ),
-      payload: Schemas_StartMetadataGenerationRunInput.mapFields(
-        FxStruct_pick([
+      payload: StartMetadataGenerationRunInput.mapFields(
+        pick([
           "types",
           "clientToken",
           "owningProjectIdentifier",
@@ -5730,8 +5537,8 @@ const startMetadataGenerationRunOperation = () =>
         ]),
       ),
     },
-    input: Schemas_StartMetadataGenerationRunInput,
-    output: Schemas_StartMetadataGenerationRunResponseContent,
+    input: StartMetadataGenerationRunInput,
+    output: StartMetadataGenerationRunResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -5754,11 +5561,9 @@ const startNotebookExportOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_StartNotebookExportInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_StartNotebookExportInput.mapFields(
-        FxStruct_pick([
+      params: StartNotebookExportInput.mapFields(pick(["domainIdentifier"])),
+      payload: StartNotebookExportInput.mapFields(
+        pick([
           "owningProjectIdentifier",
           "clientToken",
           "notebookIdentifier",
@@ -5766,8 +5571,8 @@ const startNotebookExportOperation = () =>
         ]),
       ),
     },
-    input: Schemas_StartNotebookExportInput,
-    output: Schemas_StartNotebookExportResponseContent,
+    input: StartNotebookExportInput,
+    output: StartNotebookExportResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -5790,11 +5595,9 @@ const startNotebookImportOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_StartNotebookImportInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_StartNotebookImportInput.mapFields(
-        FxStruct_pick([
+      params: StartNotebookImportInput.mapFields(pick(["domainIdentifier"])),
+      payload: StartNotebookImportInput.mapFields(
+        pick([
           "owningProjectIdentifier",
           "clientToken",
           "name",
@@ -5804,8 +5607,8 @@ const startNotebookImportOperation = () =>
         ]),
       ),
     },
-    input: Schemas_StartNotebookImportInput,
-    output: Schemas_StartNotebookImportResponseContent,
+    input: StartNotebookImportInput,
+    output: StartNotebookImportResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -5828,11 +5631,9 @@ const startNotebookRunOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_StartNotebookRunInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_StartNotebookRunInput.mapFields(
-        FxStruct_pick([
+      params: StartNotebookRunInput.mapFields(pick(["domainIdentifier"])),
+      payload: StartNotebookRunInput.mapFields(
+        pick([
           "computeConfiguration",
           "metadata",
           "timeoutConfiguration",
@@ -5847,8 +5648,8 @@ const startNotebookRunOperation = () =>
         ]),
       ),
     },
-    input: Schemas_StartNotebookRunInput,
-    output: Schemas_StartNotebookRunResponseContent,
+    input: StartNotebookRunInput,
+    output: StartNotebookRunResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -5871,11 +5672,9 @@ const startNotebookSyncOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_StartNotebookSyncInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
-      ),
-      payload: Schemas_StartNotebookSyncInput.mapFields(
-        FxStruct_pick([
+      params: StartNotebookSyncInput.mapFields(pick(["domainIdentifier"])),
+      payload: StartNotebookSyncInput.mapFields(
+        pick([
           "notebookId",
           "owningProjectIdentifier",
           "clientToken",
@@ -5886,8 +5685,8 @@ const startNotebookSyncOperation = () =>
         ]),
       ),
     },
-    input: Schemas_StartNotebookSyncInput,
-    output: Schemas_StartNotebookSyncResponseContent,
+    input: StartNotebookSyncInput,
+    output: StartNotebookSyncResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -5910,15 +5709,13 @@ const stopNotebookRunOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_StopNotebookRunInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: StopNotebookRunInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      payload: Schemas_StopNotebookRunInput.mapFields(
-        FxStruct_pick(["clientToken"]),
-      ),
+      payload: StopNotebookRunInput.mapFields(pick(["clientToken"])),
     },
-    input: Schemas_StopNotebookRunInput,
-    output: Schemas_StopNotebookRunResponseContent,
+    input: StopNotebookRunInput,
+    output: StopNotebookRunResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -5939,13 +5736,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       dataZoneErrorInternalServerException,
       dataZoneErrorResourceNotFoundException,
@@ -5965,13 +5760,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       dataZoneErrorInternalServerException,
       dataZoneErrorResourceNotFoundException,
@@ -5990,20 +5783,15 @@ const updateAccountPoolOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateAccountPoolInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: UpdateAccountPoolInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      payload: Schemas_UpdateAccountPoolInput.mapFields(
-        FxStruct_pick([
-          "resolutionStrategy",
-          "name",
-          "description",
-          "accountSource",
-        ]),
+      payload: UpdateAccountPoolInput.mapFields(
+        pick(["resolutionStrategy", "name", "description", "accountSource"]),
       ),
     },
-    input: Schemas_UpdateAccountPoolInput,
-    output: Schemas_UpdateAccountPoolResponseContent,
+    input: UpdateAccountPoolInput,
+    output: UpdateAccountPoolResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -6025,20 +5813,51 @@ const updateAssetFilterOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateAssetFilterInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier", "assetIdentifier"]),
+      params: UpdateAssetFilterInput.mapFields(
+        pick(["identifier", "domainIdentifier", "assetIdentifier"]),
       ),
-      payload: Schemas_UpdateAssetFilterInput.mapFields(
-        FxStruct_pick(["configuration", "name", "description"]),
+      payload: UpdateAssetFilterInput.mapFields(
+        pick(["configuration", "name", "description"]),
       ),
     },
-    input: Schemas_UpdateAssetFilterInput,
-    output: Schemas_UpdateAssetFilterResponseContent,
+    input: UpdateAssetFilterInput,
+    output: UpdateAssetFilterResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
       dataZoneErrorInternalServerException,
       dataZoneErrorResourceNotFoundException,
+      dataZoneErrorThrottlingException,
+      dataZoneErrorValidationException,
+      dataZoneErrorUnauthorizedException,
+    ],
+  }) as const;
+
+const updateAssetOwnerOperation = () =>
+  ({
+    name: "UpdateAssetOwner",
+    method: "PATCH",
+    path: "/v2/domains/:domainIdentifier/assets/:identifier",
+    idempotencyTokens: ["clientToken"],
+    rest: {
+      status: 202,
+    },
+    requestFields: {
+      params: UpdateAssetOwnerInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
+      ),
+      payload: UpdateAssetOwnerInput.mapFields(
+        pick(["targetProjectIdentifier", "clientToken"]),
+      ),
+    },
+    input: UpdateAssetOwnerInput,
+    output: UpdateAssetOwnerResponseContent,
+    errors: [
+      dataZoneErrorAccessDeniedException,
+      dataZoneErrorConflictException,
+      dataZoneErrorInternalServerException,
+      dataZoneErrorResourceNotFoundException,
+      dataZoneErrorServiceQuotaExceededException,
       dataZoneErrorThrottlingException,
       dataZoneErrorValidationException,
       dataZoneErrorUnauthorizedException,
@@ -6054,20 +5873,15 @@ const updateConnectionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateConnectionInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: UpdateConnectionInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      payload: Schemas_UpdateConnectionInput.mapFields(
-        FxStruct_pick([
-          "awsLocation",
-          "configurations",
-          "description",
-          "props",
-        ]),
+      payload: UpdateConnectionInput.mapFields(
+        pick(["awsLocation", "configurations", "description", "props"]),
       ),
     },
-    input: Schemas_UpdateConnectionInput,
-    output: Schemas_UpdateConnectionResponseContent,
+    input: UpdateConnectionInput,
+    output: UpdateConnectionResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -6089,11 +5903,11 @@ const updateDataSourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateDataSourceInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: UpdateDataSourceInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      payload: Schemas_UpdateDataSourceInput.mapFields(
-        FxStruct_pick([
+      payload: UpdateDataSourceInput.mapFields(
+        pick([
           "assetFormsInput",
           "schedule",
           "enableSetting",
@@ -6106,8 +5920,8 @@ const updateDataSourceOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateDataSourceInput,
-    output: Schemas_UpdateDataSourceResponseContent,
+    input: UpdateDataSourceInput,
+    output: UpdateDataSourceResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -6129,15 +5943,15 @@ const updateDesignationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateDesignationInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: UpdateDesignationInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      payload: Schemas_UpdateDesignationInput.mapFields(
-        FxStruct_pick(["name", "description", "policy", "deletionProtection"]),
+      payload: UpdateDesignationInput.mapFields(
+        pick(["name", "description", "policy", "deletionProtection"]),
       ),
     },
-    input: Schemas_UpdateDesignationInput,
-    output: Schemas_UpdateDesignationResponseContent,
+    input: UpdateDesignationInput,
+    output: UpdateDesignationResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -6159,14 +5973,10 @@ const updateDomainOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateDomainInput.mapFields(
-        FxStruct_pick(["identifier"]),
-      ),
-      query: Schemas_UpdateDomainInput.mapFields(
-        FxStruct_pick(["clientToken"]),
-      ),
-      payload: Schemas_UpdateDomainInput.mapFields(
-        FxStruct_pick([
+      params: UpdateDomainInput.mapFields(pick(["identifier"])),
+      query: UpdateDomainInput.mapFields(pick(["clientToken"])),
+      payload: UpdateDomainInput.mapFields(
+        pick([
           "singleSignOn",
           "serviceRole",
           "name",
@@ -6175,8 +5985,8 @@ const updateDomainOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateDomainInput,
-    output: Schemas_UpdateDomainResponseContent,
+    input: UpdateDomainInput,
+    output: UpdateDomainResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -6198,15 +6008,13 @@ const updateDomainUnitOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateDomainUnitInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: UpdateDomainUnitInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      payload: Schemas_UpdateDomainUnitInput.mapFields(
-        FxStruct_pick(["name", "description"]),
-      ),
+      payload: UpdateDomainUnitInput.mapFields(pick(["name", "description"])),
     },
-    input: Schemas_UpdateDomainUnitInput,
-    output: Schemas_UpdateDomainUnitResponseContent,
+    input: UpdateDomainUnitInput,
+    output: UpdateDomainUnitResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -6227,11 +6035,11 @@ const updateEnvironmentOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateEnvironmentInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: UpdateEnvironmentInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      payload: Schemas_UpdateEnvironmentInput.mapFields(
-        FxStruct_pick([
+      payload: UpdateEnvironmentInput.mapFields(
+        pick([
           "environmentConfigurationName",
           "userParameters",
           "blueprintVersion",
@@ -6241,8 +6049,8 @@ const updateEnvironmentOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateEnvironmentInput,
-    output: Schemas_UpdateEnvironmentResponseContent,
+    input: UpdateEnvironmentInput,
+    output: UpdateEnvironmentResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -6263,19 +6071,15 @@ const updateEnvironmentActionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateEnvironmentActionInput.mapFields(
-        FxStruct_pick([
-          "identifier",
-          "environmentIdentifier",
-          "domainIdentifier",
-        ]),
+      params: UpdateEnvironmentActionInput.mapFields(
+        pick(["identifier", "environmentIdentifier", "domainIdentifier"]),
       ),
-      payload: Schemas_UpdateEnvironmentActionInput.mapFields(
-        FxStruct_pick(["name", "description", "parameters"]),
+      payload: UpdateEnvironmentActionInput.mapFields(
+        pick(["name", "description", "parameters"]),
       ),
     },
-    input: Schemas_UpdateEnvironmentActionInput,
-    output: Schemas_UpdateEnvironmentActionResponseContent,
+    input: UpdateEnvironmentActionInput,
+    output: UpdateEnvironmentActionResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -6296,11 +6100,11 @@ const updateEnvironmentBlueprintOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateEnvironmentBlueprintInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: UpdateEnvironmentBlueprintInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      payload: Schemas_UpdateEnvironmentBlueprintInput.mapFields(
-        FxStruct_pick([
+      payload: UpdateEnvironmentBlueprintInput.mapFields(
+        pick([
           "provisioningProperties",
           "blueprintCategory",
           "userParameters",
@@ -6308,8 +6112,8 @@ const updateEnvironmentBlueprintOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateEnvironmentBlueprintInput,
-    output: Schemas_UpdateEnvironmentBlueprintResponseContent,
+    input: UpdateEnvironmentBlueprintInput,
+    output: UpdateEnvironmentBlueprintResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -6331,11 +6135,11 @@ const updateEnvironmentProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateEnvironmentProfileInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: UpdateEnvironmentProfileInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      payload: Schemas_UpdateEnvironmentProfileInput.mapFields(
-        FxStruct_pick([
+      payload: UpdateEnvironmentProfileInput.mapFields(
+        pick([
           "awsAccountId",
           "userParameters",
           "name",
@@ -6344,8 +6148,8 @@ const updateEnvironmentProfileOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateEnvironmentProfileInput,
-    output: Schemas_UpdateEnvironmentProfileResponseContent,
+    input: UpdateEnvironmentProfileInput,
+    output: UpdateEnvironmentProfileResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -6368,15 +6172,15 @@ const updateGlossaryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateGlossaryInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: UpdateGlossaryInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      payload: Schemas_UpdateGlossaryInput.mapFields(
-        FxStruct_pick(["clientToken", "name", "description", "status"]),
+      payload: UpdateGlossaryInput.mapFields(
+        pick(["clientToken", "name", "description", "status"]),
       ),
     },
-    input: Schemas_UpdateGlossaryInput,
-    output: Schemas_UpdateGlossaryResponseContent,
+    input: UpdateGlossaryInput,
+    output: UpdateGlossaryResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -6397,11 +6201,11 @@ const updateGlossaryTermOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateGlossaryTermInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: UpdateGlossaryTermInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      payload: Schemas_UpdateGlossaryTermInput.mapFields(
-        FxStruct_pick([
+      payload: UpdateGlossaryTermInput.mapFields(
+        pick([
           "longDescription",
           "termRelations",
           "glossaryIdentifier",
@@ -6411,8 +6215,8 @@ const updateGlossaryTermOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateGlossaryTermInput,
-    output: Schemas_UpdateGlossaryTermResponseContent,
+    input: UpdateGlossaryTermInput,
+    output: UpdateGlossaryTermResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -6433,15 +6237,13 @@ const updateGroupProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateGroupProfileInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "groupIdentifier"]),
+      params: UpdateGroupProfileInput.mapFields(
+        pick(["domainIdentifier", "groupIdentifier"]),
       ),
-      payload: Schemas_UpdateGroupProfileInput.mapFields(
-        FxStruct_pick(["status"]),
-      ),
+      payload: UpdateGroupProfileInput.mapFields(pick(["status"])),
     },
-    input: Schemas_UpdateGroupProfileInput,
-    output: Schemas_UpdateGroupProfileResponseContent,
+    input: UpdateGroupProfileInput,
+    output: UpdateGroupProfileResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -6462,11 +6264,11 @@ const updateNotebookOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateNotebookInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: UpdateNotebookInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      payload: Schemas_UpdateNotebookInput.mapFields(
-        FxStruct_pick([
+      payload: UpdateNotebookInput.mapFields(
+        pick([
           "metadata",
           "cellOrder",
           "clientToken",
@@ -6479,8 +6281,8 @@ const updateNotebookOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateNotebookInput,
-    output: Schemas_UpdateNotebookResponseContent,
+    input: UpdateNotebookInput,
+    output: UpdateNotebookResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -6501,24 +6303,25 @@ const updateProjectOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateProjectInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: UpdateProjectInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      payload: Schemas_UpdateProjectInput.mapFields(
-        FxStruct_pick([
+      payload: UpdateProjectInput.mapFields(
+        pick([
           "environmentDeploymentDetails",
           "resourceTags",
           "userParameters",
           "domainUnitId",
           "projectProfileVersion",
           "name",
+          "projectProfileAction",
           "description",
           "glossaryTerms",
         ]),
       ),
     },
-    input: Schemas_UpdateProjectInput,
-    output: Schemas_UpdateProjectResponseContent,
+    input: UpdateProjectInput,
+    output: UpdateProjectResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -6540,11 +6343,11 @@ const updateProjectProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateProjectProfileInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: UpdateProjectProfileInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      payload: Schemas_UpdateProjectProfileInput.mapFields(
-        FxStruct_pick([
+      payload: UpdateProjectProfileInput.mapFields(
+        pick([
           "projectResourceTags",
           "projectResourceTagsDescription",
           "domainUnitIdentifier",
@@ -6556,8 +6359,8 @@ const updateProjectProfileOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateProjectProfileInput,
-    output: Schemas_UpdateProjectProfileResponseContent,
+    input: UpdateProjectProfileInput,
+    output: UpdateProjectProfileResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -6580,15 +6383,15 @@ const updateRootDomainUnitOwnerOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_UpdateRootDomainUnitOwnerInput.mapFields(
-        FxStruct_pick(["domainIdentifier"]),
+      params: UpdateRootDomainUnitOwnerInput.mapFields(
+        pick(["domainIdentifier"]),
       ),
-      payload: Schemas_UpdateRootDomainUnitOwnerInput.mapFields(
-        FxStruct_pick(["clientToken", "currentOwner", "newOwner"]),
+      payload: UpdateRootDomainUnitOwnerInput.mapFields(
+        pick(["clientToken", "currentOwner", "newOwner"]),
       ),
     },
-    input: Schemas_UpdateRootDomainUnitOwnerInput,
-    output: HttpApiSchema_Empty(204),
+    input: UpdateRootDomainUnitOwnerInput,
+    output: Empty(204),
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -6609,11 +6412,11 @@ const updateRuleOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateRuleInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: UpdateRuleInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      payload: Schemas_UpdateRuleInput.mapFields(
-        FxStruct_pick([
+      payload: UpdateRuleInput.mapFields(
+        pick([
           "scope",
           "name",
           "includeChildDomainUnits",
@@ -6622,8 +6425,8 @@ const updateRuleOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateRuleInput,
-    output: Schemas_UpdateRuleResponseContent,
+    input: UpdateRuleInput,
+    output: UpdateRuleResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -6645,15 +6448,15 @@ const updateSubscriptionGrantStatusOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateSubscriptionGrantStatusInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier", "assetIdentifier"]),
+      params: UpdateSubscriptionGrantStatusInput.mapFields(
+        pick(["identifier", "domainIdentifier", "assetIdentifier"]),
       ),
-      payload: Schemas_UpdateSubscriptionGrantStatusInput.mapFields(
-        FxStruct_pick(["targetName", "failureCause", "status"]),
+      payload: UpdateSubscriptionGrantStatusInput.mapFields(
+        pick(["targetName", "failureCause", "status"]),
       ),
     },
-    input: Schemas_UpdateSubscriptionGrantStatusInput,
-    output: Schemas_UpdateSubscriptionGrantStatusResponseContent,
+    input: UpdateSubscriptionGrantStatusInput,
+    output: UpdateSubscriptionGrantStatusResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -6674,15 +6477,15 @@ const updateSubscriptionRequestOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateSubscriptionRequestInput.mapFields(
-        FxStruct_pick(["identifier", "domainIdentifier"]),
+      params: UpdateSubscriptionRequestInput.mapFields(
+        pick(["identifier", "domainIdentifier"]),
       ),
-      payload: Schemas_UpdateSubscriptionRequestInput.mapFields(
-        FxStruct_pick(["requestReason"]),
+      payload: UpdateSubscriptionRequestInput.mapFields(
+        pick(["requestReason"]),
       ),
     },
-    input: Schemas_UpdateSubscriptionRequestInput,
-    output: Schemas_UpdateSubscriptionRequestResponseContent,
+    input: UpdateSubscriptionRequestInput,
+    output: UpdateSubscriptionRequestResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -6703,15 +6506,11 @@ const updateSubscriptionTargetOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateSubscriptionTargetInput.mapFields(
-        FxStruct_pick([
-          "identifier",
-          "environmentIdentifier",
-          "domainIdentifier",
-        ]),
+      params: UpdateSubscriptionTargetInput.mapFields(
+        pick(["identifier", "environmentIdentifier", "domainIdentifier"]),
       ),
-      payload: Schemas_UpdateSubscriptionTargetInput.mapFields(
-        FxStruct_pick([
+      payload: UpdateSubscriptionTargetInput.mapFields(
+        pick([
           "provider",
           "name",
           "authorizedPrincipals",
@@ -6722,8 +6521,8 @@ const updateSubscriptionTargetOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateSubscriptionTargetInput,
-    output: Schemas_UpdateSubscriptionTargetResponseContent,
+    input: UpdateSubscriptionTargetInput,
+    output: UpdateSubscriptionTargetResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorConflictException,
@@ -6744,15 +6543,15 @@ const updateUserProfileOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateUserProfileInput.mapFields(
-        FxStruct_pick(["domainIdentifier", "userIdentifier"]),
+      params: UpdateUserProfileInput.mapFields(
+        pick(["domainIdentifier", "userIdentifier"]),
       ),
-      payload: Schemas_UpdateUserProfileInput.mapFields(
-        FxStruct_pick(["sessionName", "type", "status"]),
+      payload: UpdateUserProfileInput.mapFields(
+        pick(["sessionName", "type", "status"]),
       ),
     },
-    input: Schemas_UpdateUserProfileInput,
-    output: Schemas_UpdateUserProfileResponseContent,
+    input: UpdateUserProfileInput,
+    output: UpdateUserProfileResponseContent,
     errors: [
       dataZoneErrorAccessDeniedException,
       dataZoneErrorInternalServerException,
@@ -6765,277 +6564,277 @@ const updateUserProfileOperation = () =>
 
 /** Accepts automatically generated business-friendly metadata for your Amazon DataZone assets. */
 export const makeAcceptPredictions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(acceptPredictionsOperation()),
   );
 
 /** Accepts a subscription request to a specific asset. */
 export const makeAcceptSubscriptionRequest = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(acceptSubscriptionRequestOperation()),
   );
 
 /** Adds the owner of an entity (a domain unit). Success means AWS accepted the request. */
 export const makeAddEntityOwner = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(addEntityOwnerOperation()),
   );
 
 /** Adds a policy grant (an authorization policy) to a specified entity, including domain units, environment blueprint configurations, or environment profiles. */
 export const makeAddPolicyGrant = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(addPolicyGrantOperation()),
   );
 
 /** Associates the environment role in Amazon DataZone. Success means AWS accepted the request. */
 export const makeAssociateEnvironmentRole = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(associateEnvironmentRoleOperation()),
   );
 
 /** Associates governed terms with an asset. Success means AWS accepted the request. */
 export const makeAssociateGovernedTerms = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(associateGovernedTermsOperation()),
   );
 
 /** Gets the attribute metadata. */
 export const makeBatchGetAttributesMetadata = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(batchGetAttributesMetadataOperation()),
   );
 
 /** Writes the attribute metadata. */
 export const makeBatchPutAttributesMetadata = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(batchPutAttributesMetadataOperation()),
   );
 
 /** Cancels the metadata generation run. Success means AWS accepted the request. */
 export const makeCancelMetadataGenerationRun = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(cancelMetadataGenerationRunOperation()),
   );
 
 /** Cancels the subscription to the specified asset. */
 export const makeCancelSubscription = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(cancelSubscriptionOperation()),
   );
 
 /** Creates an account pool. */
 export const makeCreateAccountPool = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createAccountPoolOperation()),
   );
 
 /** Creates an asset in Amazon DataZone catalog. */
 export const makeCreateAsset = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createAssetOperation()),
   );
 
 /** Creates a data asset filter. */
 export const makeCreateAssetFilter = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createAssetFilterOperation()),
   );
 
 /** Creates a revision of the asset. */
 export const makeCreateAssetRevision = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createAssetRevisionOperation()),
   );
 
 /** Creates a custom asset type. */
 export const makeCreateAssetType = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createAssetTypeOperation()),
   );
 
 /** Creates a new connection. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services. */
 export const makeCreateConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createConnectionOperation()),
   );
 
 /** Creates a data product. */
 export const makeCreateDataProduct = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createDataProductOperation()),
   );
 
 /** Creates a data product revision. */
 export const makeCreateDataProductRevision = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createDataProductRevisionOperation()),
   );
 
 /** Creates an Amazon DataZone data source. */
 export const makeCreateDataSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createDataSourceOperation()),
   );
 
-/** Creates a new user-defined designation with a Cedar permit policy. The designation defines a named role that can be assigned to project members. */
+/** Creates a new user-defined designation with a Cedar permit policy. The designation defines a named role that can be assigned to project members through CreateProjectMembership or granted through AddPolicyGrant. */
 export const makeCreateDesignation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createDesignationOperation()),
   );
 
 /** Creates an Amazon DataZone domain. */
 export const makeCreateDomain = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createDomainOperation()),
   );
 
 /** Creates a domain unit in Amazon DataZone. */
 export const makeCreateDomainUnit = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createDomainUnitOperation()),
   );
 
 /** Create an Amazon DataZone environment. */
 export const makeCreateEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createEnvironmentOperation()),
   );
 
 /** Creates an action for the environment, for example, creates a console link for an analytics tool that is available in this environment. */
 export const makeCreateEnvironmentAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createEnvironmentActionOperation()),
   );
 
 /** Creates a Amazon DataZone blueprint. */
 export const makeCreateEnvironmentBlueprint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createEnvironmentBlueprintOperation()),
   );
 
 /** Creates an Amazon DataZone environment profile. */
 export const makeCreateEnvironmentProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createEnvironmentProfileOperation()),
   );
 
 /** Creates a metadata form type. */
 export const makeCreateFormType = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createFormTypeOperation()),
   );
 
 /** Creates an Amazon DataZone business glossary. */
 export const makeCreateGlossary = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createGlossaryOperation()),
   );
 
 /** Creates a business glossary term. */
 export const makeCreateGlossaryTerm = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createGlossaryTermOperation()),
   );
 
 /** Creates a group profile in Amazon DataZone. */
 export const makeCreateGroupProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createGroupProfileOperation()),
   );
 
 /** Publishes a listing (a record of an asset at a given time) or removes a listing from the catalog. */
 export const makeCreateListingChangeSet = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createListingChangeSetOperation()),
   );
 
 /** Creates a notebook in Amazon SageMaker Unified Studio. A notebook is a collaborative document within a project that contains code cells for interactive computing. */
 export const makeCreateNotebook = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createNotebookOperation()),
   );
 
 /** Creates an Amazon DataZone project. */
 export const makeCreateProject = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createProjectOperation()),
   );
 
 /** Creates a project membership in Amazon DataZone. Success means AWS accepted the request. */
 export const makeCreateProjectMembership = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createProjectMembershipOperation()),
   );
 
 /** Creates a project profile. */
 export const makeCreateProjectProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createProjectProfileOperation()),
   );
 
 /** Creates a rule in Amazon DataZone. A rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards. */
 export const makeCreateRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createRuleOperation()),
   );
 
 /** Creates a subsscription grant in Amazon DataZone. */
 export const makeCreateSubscriptionGrant = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createSubscriptionGrantOperation()),
   );
 
 /** Creates a subscription request in Amazon DataZone. */
 export const makeCreateSubscriptionRequest = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createSubscriptionRequestOperation()),
   );
 
 /** Creates a subscription target in Amazon DataZone. */
 export const makeCreateSubscriptionTarget = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createSubscriptionTargetOperation()),
   );
 
 /** Creates a user profile in Amazon DataZone. */
 export const makeCreateUserProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(createUserProfileOperation()),
   );
 
 /** Deletes an account pool. Success means AWS accepted the request. */
 export const makeDeleteAccountPool = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteAccountPoolOperation()),
   );
 
 /** Deletes an asset in Amazon DataZone. Success means AWS accepted the request. */
 export const makeDeleteAsset = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteAssetOperation()),
   );
 
 /** Deletes an asset filter. Success means AWS accepted the request. */
 export const makeDeleteAssetFilter = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteAssetFilterOperation()),
   );
 
 /** Deletes an asset type in Amazon DataZone. Success means AWS accepted the request. */
 export const makeDeleteAssetType = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteAssetTypeOperation()),
   );
 
 /** Deletes and connection. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services. */
 export const makeDeleteConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteConnectionOperation()),
   );
 
 /** Deletes data export configuration for a domain. Success means AWS accepted the request. */
 export const makeDeleteDataExportConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(
       deleteDataExportConfigurationOperation(),
     ),
@@ -7043,55 +6842,55 @@ export const makeDeleteDataExportConfiguration = () =>
 
 /** Deletes a data product in Amazon DataZone. Success means AWS accepted the request. */
 export const makeDeleteDataProduct = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteDataProductOperation()),
   );
 
 /** Deletes a data source in Amazon DataZone. */
 export const makeDeleteDataSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteDataSourceOperation()),
   );
 
-/** Deletes a designation. Managed designations cannot be deleted. This operation is idempotent. Success means AWS accepted the request. */
+/** Deletes a user-created designation. Managed designations cannot be deleted. The call fails if the designation has deletionProtection enabled or if any project member still holds it. This operation is idempotent. Success means AWS accepted the request. */
 export const makeDeleteDesignation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteDesignationOperation()),
   );
 
 /** Deletes a Amazon DataZone domain. */
 export const makeDeleteDomain = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteDomainOperation()),
   );
 
 /** Deletes a domain unit. Success means AWS accepted the request. */
 export const makeDeleteDomainUnit = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteDomainUnitOperation()),
   );
 
 /** Deletes an environment in Amazon DataZone. Success means AWS accepted the request. */
 export const makeDeleteEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteEnvironmentOperation()),
   );
 
 /** Deletes an action for the environment, for example, deletes a console link for an analytics tool that is available in this environment. Success means AWS accepted the request. */
 export const makeDeleteEnvironmentAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteEnvironmentActionOperation()),
   );
 
 /** Deletes a blueprint in Amazon DataZone. Success means AWS accepted the request. */
 export const makeDeleteEnvironmentBlueprint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteEnvironmentBlueprintOperation()),
   );
 
 /** Deletes the blueprint configuration in Amazon DataZone. Success means AWS accepted the request. */
 export const makeDeleteEnvironmentBlueprintConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(
       deleteEnvironmentBlueprintConfigurationOperation(),
     ),
@@ -7099,199 +6898,199 @@ export const makeDeleteEnvironmentBlueprintConfiguration = () =>
 
 /** Deletes an environment profile in Amazon DataZone. Success means AWS accepted the request. */
 export const makeDeleteEnvironmentProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteEnvironmentProfileOperation()),
   );
 
 /** Deletes and metadata form type in Amazon DataZone. Success means AWS accepted the request. */
 export const makeDeleteFormType = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteFormTypeOperation()),
   );
 
 /** Deletes a business glossary in Amazon DataZone. Success means AWS accepted the request. */
 export const makeDeleteGlossary = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteGlossaryOperation()),
   );
 
 /** Deletes a business glossary term in Amazon DataZone. Success means AWS accepted the request. */
 export const makeDeleteGlossaryTerm = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteGlossaryTermOperation()),
   );
 
 /** Deletes the specified lineage event. */
 export const makeDeleteLineageEvent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteLineageEventOperation()),
   );
 
 /** Deletes a listing (a record of an asset at a given time). Success means AWS accepted the request. */
 export const makeDeleteListing = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteListingOperation()),
   );
 
 /** Deletes a notebook in Amazon SageMaker Unified Studio. Success means AWS accepted the request. */
 export const makeDeleteNotebook = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteNotebookOperation()),
   );
 
 /** Deletes a project in Amazon DataZone. Success means AWS accepted the request. */
 export const makeDeleteProject = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteProjectOperation()),
   );
 
 /** Deletes project membership in Amazon DataZone. Success means AWS accepted the request. */
 export const makeDeleteProjectMembership = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteProjectMembershipOperation()),
   );
 
 /** Deletes a project profile. Success means AWS accepted the request. */
 export const makeDeleteProjectProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteProjectProfileOperation()),
   );
 
 /** Deletes a rule in Amazon DataZone. A rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards. Success means AWS accepted the request. */
 export const makeDeleteRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteRuleOperation()),
   );
 
 /** Deletes and subscription grant in Amazon DataZone. */
 export const makeDeleteSubscriptionGrant = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteSubscriptionGrantOperation()),
   );
 
 /** Deletes a subscription request in Amazon DataZone. Success means AWS accepted the request. */
 export const makeDeleteSubscriptionRequest = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteSubscriptionRequestOperation()),
   );
 
 /** Deletes a subscription target in Amazon DataZone. Success means AWS accepted the request. */
 export const makeDeleteSubscriptionTarget = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteSubscriptionTargetOperation()),
   );
 
 /** Deletes the specified time series form for the specified asset. Success means AWS accepted the request. */
 export const makeDeleteTimeSeriesDataPoints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(deleteTimeSeriesDataPointsOperation()),
   );
 
 /** Disassociates the environment role in Amazon DataZone. Success means AWS accepted the request. */
 export const makeDisassociateEnvironmentRole = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(disassociateEnvironmentRoleOperation()),
   );
 
 /** Disassociates restricted terms from an asset. Success means AWS accepted the request. */
 export const makeDisassociateGovernedTerms = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(disassociateGovernedTermsOperation()),
   );
 
 /** Gets the details of the account pool. */
 export const makeGetAccountPool = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getAccountPoolOperation()),
   );
 
 /** Gets an Amazon DataZone asset. */
 export const makeGetAsset = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getAssetOperation()),
   );
 
 /** Gets an asset filter. */
 export const makeGetAssetFilter = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getAssetFilterOperation()),
   );
 
 /** Gets an Amazon DataZone asset type. */
 export const makeGetAssetType = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getAssetTypeOperation()),
   );
 
 /** Gets a connection. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services. */
 export const makeGetConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getConnectionOperation()),
   );
 
 /** Gets data export configuration details. */
 export const makeGetDataExportConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getDataExportConfigurationOperation()),
   );
 
 /** Gets the data product. */
 export const makeGetDataProduct = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getDataProductOperation()),
   );
 
 /** Gets an Amazon DataZone data source. */
 export const makeGetDataSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getDataSourceOperation()),
   );
 
 /** Gets an Amazon DataZone data source run. */
 export const makeGetDataSourceRun = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getDataSourceRunOperation()),
   );
 
-/** Gets the details of a designation, including its Cedar policy. */
+/** Gets the details of a designation, including its Cedar permit policy. Returns the full designation record for both system-managed and user-created designations. */
 export const makeGetDesignation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getDesignationOperation()),
   );
 
 /** Gets an Amazon DataZone domain. */
 export const makeGetDomain = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getDomainOperation()),
   );
 
 /** Gets the details of the specified domain unit. */
 export const makeGetDomainUnit = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getDomainUnitOperation()),
   );
 
 /** Gets an Amazon DataZone environment. */
 export const makeGetEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getEnvironmentOperation()),
   );
 
 /** Gets the specified environment action. */
 export const makeGetEnvironmentAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getEnvironmentActionOperation()),
   );
 
 /** Gets an Amazon DataZone blueprint. */
 export const makeGetEnvironmentBlueprint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getEnvironmentBlueprintOperation()),
   );
 
 /** Gets the blueprint configuration in Amazon DataZone. */
 export const makeGetEnvironmentBlueprintConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(
       getEnvironmentBlueprintConfigurationOperation(),
     ),
@@ -7299,127 +7098,127 @@ export const makeGetEnvironmentBlueprintConfiguration = () =>
 
 /** Gets the credentials of an environment in Amazon DataZone. */
 export const makeGetEnvironmentCredentials = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getEnvironmentCredentialsOperation()),
   );
 
 /** Gets an evinronment profile in Amazon DataZone. */
 export const makeGetEnvironmentProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getEnvironmentProfileOperation()),
   );
 
 /** Gets a metadata form type in Amazon DataZone. */
 export const makeGetFormType = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getFormTypeOperation()),
   );
 
 /** Gets a business glossary in Amazon DataZone. */
 export const makeGetGlossary = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getGlossaryOperation()),
   );
 
 /** Gets a business glossary term in Amazon DataZone. */
 export const makeGetGlossaryTerm = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getGlossaryTermOperation()),
   );
 
 /** Gets a group profile in Amazon DataZone. */
 export const makeGetGroupProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getGroupProfileOperation()),
   );
 
 /** Gets the data portal URL for the specified Amazon DataZone domain. */
 export const makeGetIamPortalLoginUrl = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getIamPortalLoginUrlOperation()),
   );
 
 /** The details of the job run. */
 export const makeGetJobRun = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getJobRunOperation()),
   );
 
 /** Describes the lineage event. */
 export const makeGetLineageEvent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getLineageEventOperation()),
   );
 
 /** Gets the data lineage node. */
 export const makeGetLineageNode = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getLineageNodeOperation()),
   );
 
 /** Gets a listing (a record of an asset at a given time). If you specify a listing version, only details that are specific to that version are returned. */
 export const makeGetListing = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getListingOperation()),
   );
 
 /** Gets a metadata generation run in Amazon DataZone. */
 export const makeGetMetadataGenerationRun = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getMetadataGenerationRunOperation()),
   );
 
 /** Gets the details of a notebook in Amazon SageMaker Unified Studio. */
 export const makeGetNotebook = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getNotebookOperation()),
   );
 
 /** Gets the details of a notebook export in Amazon SageMaker Unified Studio. */
 export const makeGetNotebookExport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getNotebookExportOperation()),
   );
 
 /** Gets the details of a notebook run in Amazon SageMaker Unified Studio. */
 export const makeGetNotebookRun = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getNotebookRunOperation()),
   );
 
 /** Gets a project in Amazon DataZone. */
 export const makeGetProject = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getProjectOperation()),
   );
 
 /** The details of the project profile. */
 export const makeGetProjectProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getProjectProfileOperation()),
   );
 
 /** Gets the details of a rule in Amazon DataZone. A rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards. */
 export const makeGetRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getRuleOperation()),
   );
 
 /** Gets a subscription in Amazon DataZone. */
 export const makeGetSubscription = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getSubscriptionOperation()),
   );
 
 /** Gets the subscription grant in Amazon DataZone. */
 export const makeGetSubscriptionGrant = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getSubscriptionGrantOperation()),
   );
 
 /** Gets the details of the specified subscription request. */
 export const makeGetSubscriptionRequestDetails = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(
       getSubscriptionRequestDetailsOperation(),
     ),
@@ -7427,109 +7226,109 @@ export const makeGetSubscriptionRequestDetails = () =>
 
 /** Gets the subscription target in Amazon DataZone. */
 export const makeGetSubscriptionTarget = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getSubscriptionTargetOperation()),
   );
 
 /** Gets the existing data point for the asset. */
 export const makeGetTimeSeriesDataPoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getTimeSeriesDataPointOperation()),
   );
 
 /** Gets a user profile in Amazon DataZone. */
 export const makeGetUserProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(getUserProfileOperation()),
   );
 
 /** Lists existing account pools. This call returns one page. Use listAccountPoolsPages to read subsequent pages. */
 export const makeListAccountPools = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listAccountPoolsOperation()),
   );
 
 /** Lists the accounts in the specified account pool. This call returns one page. Use listAccountsInAccountPoolPages to read subsequent pages. */
 export const makeListAccountsInAccountPool = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listAccountsInAccountPoolOperation()),
   );
 
 /** Lists asset filters. This call returns one page. Use listAssetFiltersPages to read subsequent pages. */
 export const makeListAssetFilters = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listAssetFiltersOperation()),
   );
 
 /** Lists the revisions for the asset. This call returns one page. Use listAssetRevisionsPages to read subsequent pages. */
 export const makeListAssetRevisions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listAssetRevisionsOperation()),
   );
 
 /** Lists connections. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services. This call returns one page. Use listConnectionsPages to read subsequent pages. */
 export const makeListConnections = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listConnectionsOperation()),
   );
 
 /** Lists data product revisions. This call returns one page. Use listDataProductRevisionsPages to read subsequent pages. */
 export const makeListDataProductRevisions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listDataProductRevisionsOperation()),
   );
 
 /** Lists data source run activities. This call returns one page. Use listDataSourceRunActivitiesPages to read subsequent pages. */
 export const makeListDataSourceRunActivities = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listDataSourceRunActivitiesOperation()),
   );
 
 /** Lists data source runs in Amazon DataZone. This call returns one page. Use listDataSourceRunsPages to read subsequent pages. */
 export const makeListDataSourceRuns = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listDataSourceRunsOperation()),
   );
 
 /** Lists data sources in Amazon DataZone. This call returns one page. Use listDataSourcesPages to read subsequent pages. */
 export const makeListDataSources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listDataSourcesOperation()),
   );
 
-/** Lists the designations in a domain. Returns system-managed designations first, followed by user-created designations sorted alphabetically by name. This call returns one page. Use listDesignationsPages to read subsequent pages. */
+/** Lists the designations in a domain. The response returns system-managed designations first, followed by user-created designations in alphabetical order by name. Results are paginated. Use nextToken to retrieve additional pages of results. This call returns one page. Use listDesignationsPages to read subsequent pages. */
 export const makeListDesignations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listDesignationsOperation()),
   );
 
 /** Lists child domain units for the specified parent domain unit. This call returns one page. Use listDomainUnitsForParentPages to read subsequent pages. */
 export const makeListDomainUnitsForParent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listDomainUnitsForParentOperation()),
   );
 
 /** Lists Amazon DataZone domains. This call returns one page. Use listDomainsPages to read subsequent pages. */
 export const makeListDomains = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listDomainsOperation()),
   );
 
 /** Lists the entity (domain units) owners. This call returns one page. Use listEntityOwnersPages to read subsequent pages. */
 export const makeListEntityOwners = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listEntityOwnersOperation()),
   );
 
 /** Lists existing environment actions. This call returns one page. Use listEnvironmentActionsPages to read subsequent pages. */
 export const makeListEnvironmentActions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listEnvironmentActionsOperation()),
   );
 
 /** Lists blueprint configurations for a Amazon DataZone environment. This call returns one page. Use listEnvironmentBlueprintConfigurationsPages to read subsequent pages. */
 export const makeListEnvironmentBlueprintConfigurations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(
       listEnvironmentBlueprintConfigurationsOperation(),
     ),
@@ -7537,151 +7336,151 @@ export const makeListEnvironmentBlueprintConfigurations = () =>
 
 /** Lists blueprints in an Amazon DataZone environment. This call returns one page. Use listEnvironmentBlueprintsPages to read subsequent pages. */
 export const makeListEnvironmentBlueprints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listEnvironmentBlueprintsOperation()),
   );
 
 /** Lists Amazon DataZone environment profiles. This call returns one page. Use listEnvironmentProfilesPages to read subsequent pages. */
 export const makeListEnvironmentProfiles = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listEnvironmentProfilesOperation()),
   );
 
 /** Lists Amazon DataZone environments. This call returns one page. Use listEnvironmentsPages to read subsequent pages. */
 export const makeListEnvironments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listEnvironmentsOperation()),
   );
 
 /** Lists job runs. This call returns one page. Use listJobRunsPages to read subsequent pages. */
 export const makeListJobRuns = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listJobRunsOperation()),
   );
 
 /** Lists lineage events. This call returns one page. Use listLineageEventsPages to read subsequent pages. */
 export const makeListLineageEvents = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listLineageEventsOperation()),
   );
 
 /** Lists the history of the specified data lineage node. This call returns one page. Use listLineageNodeHistoryPages to read subsequent pages. */
 export const makeListLineageNodeHistory = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listLineageNodeHistoryOperation()),
   );
 
 /** Lists all metadata generation runs. This call returns one page. Use listMetadataGenerationRunsPages to read subsequent pages. */
 export const makeListMetadataGenerationRuns = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listMetadataGenerationRunsOperation()),
   );
 
 /** Lists notebook runs in Amazon SageMaker Unified Studio. This call returns one page. Use listNotebookRunsPages to read subsequent pages. */
 export const makeListNotebookRuns = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listNotebookRunsOperation()),
   );
 
 /** Lists notebooks in Amazon SageMaker Unified Studio. This call returns one page. Use listNotebooksPages to read subsequent pages. */
 export const makeListNotebooks = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listNotebooksOperation()),
   );
 
 /** Lists all Amazon DataZone notifications. This call returns one page. Use listNotificationsPages to read subsequent pages. */
 export const makeListNotifications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listNotificationsOperation()),
   );
 
 /** Lists policy grants. This call returns one page. Use listPolicyGrantsPages to read subsequent pages. */
 export const makeListPolicyGrants = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listPolicyGrantsOperation()),
   );
 
 /** Lists all members of the specified project. This call returns one page. Use listProjectMembershipsPages to read subsequent pages. */
 export const makeListProjectMemberships = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listProjectMembershipsOperation()),
   );
 
 /** Lists project profiles. This call returns one page. Use listProjectProfilesPages to read subsequent pages. */
 export const makeListProjectProfiles = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listProjectProfilesOperation()),
   );
 
 /** Lists Amazon DataZone projects. This call returns one page. Use listProjectsPages to read subsequent pages. */
 export const makeListProjects = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listProjectsOperation()),
   );
 
 /** Lists existing rules. In Amazon DataZone, a rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards. This call returns one page. Use listRulesPages to read subsequent pages. */
 export const makeListRules = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listRulesOperation()),
   );
 
 /** Lists subscription grants. This call returns one page. Use listSubscriptionGrantsPages to read subsequent pages. */
 export const makeListSubscriptionGrants = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listSubscriptionGrantsOperation()),
   );
 
 /** Lists Amazon DataZone subscription requests. This call returns one page. Use listSubscriptionRequestsPages to read subsequent pages. */
 export const makeListSubscriptionRequests = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listSubscriptionRequestsOperation()),
   );
 
 /** Lists subscription targets in Amazon DataZone. This call returns one page. Use listSubscriptionTargetsPages to read subsequent pages. */
 export const makeListSubscriptionTargets = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listSubscriptionTargetsOperation()),
   );
 
 /** Lists subscriptions in Amazon DataZone. This call returns one page. Use listSubscriptionsPages to read subsequent pages. */
 export const makeListSubscriptions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listSubscriptionsOperation()),
   );
 
 /** Lists tags for the specified resource in Amazon DataZone. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listTagsForResourceOperation()),
   );
 
 /** Lists time series data points. This call returns one page. Use listTimeSeriesDataPointsPages to read subsequent pages. */
 export const makeListTimeSeriesDataPoints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(listTimeSeriesDataPointsOperation()),
   );
 
 /** Posts a data lineage event. */
 export const makePostLineageEvent = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(postLineageEventOperation()),
   );
 
 /** Posts time series data points to Amazon DataZone for the specified asset. */
 export const makePostTimeSeriesDataPoints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(postTimeSeriesDataPointsOperation()),
   );
 
 /** Creates data export configuration details. Success means AWS accepted the request. */
 export const makePutDataExportConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(putDataExportConfigurationOperation()),
   );
 
 /** Writes the configuration for the specified environment blueprint in Amazon DataZone. */
 export const makePutEnvironmentBlueprintConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(
       putEnvironmentBlueprintConfigurationOperation(),
     ),
@@ -7689,241 +7488,247 @@ export const makePutEnvironmentBlueprintConfiguration = () =>
 
 /** Queries entities in the graph store. This call returns one page. Use queryGraphPages to read subsequent pages. */
 export const makeQueryGraph = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(queryGraphOperation()),
   );
 
 /** Rejects automatically generated business-friendly metadata for your Amazon DataZone assets. */
 export const makeRejectPredictions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(rejectPredictionsOperation()),
   );
 
 /** Rejects the specified subscription request. */
 export const makeRejectSubscriptionRequest = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(rejectSubscriptionRequestOperation()),
   );
 
 /** Removes an owner from an entity. Success means AWS accepted the request. */
 export const makeRemoveEntityOwner = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(removeEntityOwnerOperation()),
   );
 
 /** Removes a policy grant. Success means AWS accepted the request. */
 export const makeRemovePolicyGrant = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(removePolicyGrantOperation()),
   );
 
 /** Revokes a specified subscription in Amazon DataZone. */
 export const makeRevokeSubscription = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(revokeSubscriptionOperation()),
   );
 
 /** Searches for assets in Amazon DataZone. This call returns one page. Use searchPages to read subsequent pages. */
 export const makeSearch = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(searchOperation()),
   );
 
 /** Searches group profiles in Amazon DataZone. This call returns one page. Use searchGroupProfilesPages to read subsequent pages. */
 export const makeSearchGroupProfiles = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(searchGroupProfilesOperation()),
   );
 
 /** Searches listings in Amazon DataZone. This call returns one page. Use searchListingsPages to read subsequent pages. */
 export const makeSearchListings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(searchListingsOperation()),
   );
 
 /** Searches for types in Amazon DataZone. This call returns one page. Use searchTypesPages to read subsequent pages. */
 export const makeSearchTypes = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(searchTypesOperation()),
   );
 
 /** Searches user profiles in Amazon DataZone. This call returns one page. Use searchUserProfilesPages to read subsequent pages. */
 export const makeSearchUserProfiles = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(searchUserProfilesOperation()),
   );
 
 /** Start the run of the specified data source in Amazon DataZone. */
 export const makeStartDataSourceRun = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(startDataSourceRunOperation()),
   );
 
 /** Starts the metadata generation run. */
 export const makeStartMetadataGenerationRun = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(startMetadataGenerationRunOperation()),
   );
 
 /** Starts a notebook export in Amazon SageMaker Unified Studio. This operation exports a notebook to a specified file format and stores the output in Amazon Simple Storage Service. */
 export const makeStartNotebookExport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(startNotebookExportOperation()),
   );
 
 /** Starts a notebook import in Amazon SageMaker Unified Studio. This operation imports a notebook from an Amazon Simple Storage Service location into a project. */
 export const makeStartNotebookImport = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(startNotebookImportOperation()),
   );
 
 /** Starts a notebook run in Amazon SageMaker Unified Studio. A notebook run represents the execution of an Amazon SageMaker notebook within a project. You can configure compute, network, timeout, and environment settings for the run. */
 export const makeStartNotebookRun = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(startNotebookRunOperation()),
   );
 
 /** Starts a notebook sync in Amazon SageMaker Unified Studio. This operation syncs a notebook from a Git repository into a project. */
 export const makeStartNotebookSync = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(startNotebookSyncOperation()),
   );
 
 /** Stops a running notebook run in Amazon SageMaker Unified Studio. */
 export const makeStopNotebookRun = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(stopNotebookRunOperation()),
   );
 
 /** Tags a resource in Amazon DataZone. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(tagResourceOperation()),
   );
 
 /** Untags a resource in Amazon DataZone. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(untagResourceOperation()),
   );
 
 /** Updates the account pool. */
 export const makeUpdateAccountPool = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateAccountPoolOperation()),
   );
 
 /** Updates an asset filter. */
 export const makeUpdateAssetFilter = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateAssetFilterOperation()),
+  );
+
+/** Transfers the ownership of an asset to another project in the same Amazon DataZone domain. The transfer changes the asset's owning project and moves its published listing, subscriptions, and subscription grants to the target project. */
+export const makeUpdateAssetOwner = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(dataZoneService)(updateAssetOwnerOperation()),
   );
 
 /** Updates a connection. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services. */
 export const makeUpdateConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateConnectionOperation()),
   );
 
 /** Updates the specified data source in Amazon DataZone. */
 export const makeUpdateDataSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateDataSourceOperation()),
   );
 
-/** Updates an existing designation. Managed designations cannot be modified. */
+/** Updates an existing user-created designation. Managed designations cannot be modified. Omit a field to leave its current value unchanged. */
 export const makeUpdateDesignation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateDesignationOperation()),
   );
 
 /** Updates a Amazon DataZone domain. */
 export const makeUpdateDomain = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateDomainOperation()),
   );
 
 /** Updates the domain unit. */
 export const makeUpdateDomainUnit = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateDomainUnitOperation()),
   );
 
 /** Updates the specified environment in Amazon DataZone. */
 export const makeUpdateEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateEnvironmentOperation()),
   );
 
 /** Updates an environment action. */
 export const makeUpdateEnvironmentAction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateEnvironmentActionOperation()),
   );
 
 /** Updates an environment blueprint in Amazon DataZone. */
 export const makeUpdateEnvironmentBlueprint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateEnvironmentBlueprintOperation()),
   );
 
 /** Updates the specified environment profile in Amazon DataZone. */
 export const makeUpdateEnvironmentProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateEnvironmentProfileOperation()),
   );
 
 /** Updates the business glossary in Amazon DataZone. */
 export const makeUpdateGlossary = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateGlossaryOperation()),
   );
 
 /** Updates a business glossary term in Amazon DataZone. */
 export const makeUpdateGlossaryTerm = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateGlossaryTermOperation()),
   );
 
 /** Updates the specified group profile in Amazon DataZone. */
 export const makeUpdateGroupProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateGroupProfileOperation()),
   );
 
 /** Updates a notebook in Amazon SageMaker Unified Studio. */
 export const makeUpdateNotebook = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateNotebookOperation()),
   );
 
 /** Updates the specified project in Amazon DataZone. */
 export const makeUpdateProject = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateProjectOperation()),
   );
 
 /** Updates a project profile. */
 export const makeUpdateProjectProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateProjectProfileOperation()),
   );
 
 /** Updates the owner of the root domain unit. Success means AWS accepted the request. */
 export const makeUpdateRootDomainUnitOwner = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateRootDomainUnitOwnerOperation()),
   );
 
 /** Updates a rule. In Amazon DataZone, a rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards. */
 export const makeUpdateRule = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateRuleOperation()),
   );
 
 /** Updates the status of the specified subscription grant status in Amazon DataZone. */
 export const makeUpdateSubscriptionGrantStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(
       updateSubscriptionGrantStatusOperation(),
     ),
@@ -7931,745 +7736,720 @@ export const makeUpdateSubscriptionGrantStatus = () =>
 
 /** Updates a specified subscription request in Amazon DataZone. */
 export const makeUpdateSubscriptionRequest = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateSubscriptionRequestOperation()),
   );
 
 /** Updates the specified subscription target in Amazon DataZone. */
 export const makeUpdateSubscriptionTarget = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateSubscriptionTargetOperation()),
   );
 
 /** Updates the specified user profile in Amazon DataZone. */
 export const makeUpdateUserProfile = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(dataZoneService)(updateUserProfileOperation()),
   );
 
 /** The makeDataZoneClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeDataZoneClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(dataZoneService);
-    const bindOperationPages = aws.bindOperationPages(dataZoneService);
-    const listAccountPoolsOperationDefinition = listAccountPoolsOperation();
-    const listAccountsInAccountPoolOperationDefinition =
-      listAccountsInAccountPoolOperation();
-    const listAssetFiltersOperationDefinition = listAssetFiltersOperation();
-    const listAssetRevisionsOperationDefinition = listAssetRevisionsOperation();
-    const listConnectionsOperationDefinition = listConnectionsOperation();
-    const listDataProductRevisionsOperationDefinition =
-      listDataProductRevisionsOperation();
-    const listDataSourceRunActivitiesOperationDefinition =
-      listDataSourceRunActivitiesOperation();
-    const listDataSourceRunsOperationDefinition = listDataSourceRunsOperation();
-    const listDataSourcesOperationDefinition = listDataSourcesOperation();
-    const listDesignationsOperationDefinition = listDesignationsOperation();
-    const listDomainUnitsForParentOperationDefinition =
-      listDomainUnitsForParentOperation();
-    const listDomainsOperationDefinition = listDomainsOperation();
-    const listEntityOwnersOperationDefinition = listEntityOwnersOperation();
-    const listEnvironmentActionsOperationDefinition =
-      listEnvironmentActionsOperation();
-    const listEnvironmentBlueprintConfigurationsOperationDefinition =
-      listEnvironmentBlueprintConfigurationsOperation();
-    const listEnvironmentBlueprintsOperationDefinition =
-      listEnvironmentBlueprintsOperation();
-    const listEnvironmentProfilesOperationDefinition =
-      listEnvironmentProfilesOperation();
-    const listEnvironmentsOperationDefinition = listEnvironmentsOperation();
-    const listJobRunsOperationDefinition = listJobRunsOperation();
-    const listLineageEventsOperationDefinition = listLineageEventsOperation();
-    const listLineageNodeHistoryOperationDefinition =
-      listLineageNodeHistoryOperation();
-    const listMetadataGenerationRunsOperationDefinition =
-      listMetadataGenerationRunsOperation();
-    const listNotebookRunsOperationDefinition = listNotebookRunsOperation();
-    const listNotebooksOperationDefinition = listNotebooksOperation();
-    const listNotificationsOperationDefinition = listNotificationsOperation();
-    const listPolicyGrantsOperationDefinition = listPolicyGrantsOperation();
-    const listProjectMembershipsOperationDefinition =
-      listProjectMembershipsOperation();
-    const listProjectProfilesOperationDefinition =
-      listProjectProfilesOperation();
-    const listProjectsOperationDefinition = listProjectsOperation();
-    const listRulesOperationDefinition = listRulesOperation();
-    const listSubscriptionGrantsOperationDefinition =
-      listSubscriptionGrantsOperation();
-    const listSubscriptionRequestsOperationDefinition =
-      listSubscriptionRequestsOperation();
-    const listSubscriptionTargetsOperationDefinition =
-      listSubscriptionTargetsOperation();
-    const listSubscriptionsOperationDefinition = listSubscriptionsOperation();
-    const listTimeSeriesDataPointsOperationDefinition =
-      listTimeSeriesDataPointsOperation();
-    const queryGraphOperationDefinition = queryGraphOperation();
-    const searchOperationDefinition = searchOperation();
-    const searchGroupProfilesOperationDefinition =
-      searchGroupProfilesOperation();
-    const searchListingsOperationDefinition = searchListingsOperation();
-    const searchTypesOperationDefinition = searchTypesOperation();
-    const searchUserProfilesOperationDefinition = searchUserProfilesOperation();
-    return {
-      /** Accepts automatically generated business-friendly metadata for your Amazon DataZone assets. */
-      acceptPredictions: bindOperation(acceptPredictionsOperation()),
-      /** Accepts a subscription request to a specific asset. */
-      acceptSubscriptionRequest: bindOperation(
-        acceptSubscriptionRequestOperation(),
-      ),
-      /** Adds the owner of an entity (a domain unit). Success means AWS accepted the request. */
-      addEntityOwner: bindOperation(addEntityOwnerOperation()),
-      /** Adds a policy grant (an authorization policy) to a specified entity, including domain units, environment blueprint configurations, or environment profiles. */
-      addPolicyGrant: bindOperation(addPolicyGrantOperation()),
-      /** Associates the environment role in Amazon DataZone. Success means AWS accepted the request. */
-      associateEnvironmentRole: bindOperation(
-        associateEnvironmentRoleOperation(),
-      ),
-      /** Associates governed terms with an asset. Success means AWS accepted the request. */
-      associateGovernedTerms: bindOperation(associateGovernedTermsOperation()),
-      /** Gets the attribute metadata. */
-      batchGetAttributesMetadata: bindOperation(
-        batchGetAttributesMetadataOperation(),
-      ),
-      /** Writes the attribute metadata. */
-      batchPutAttributesMetadata: bindOperation(
-        batchPutAttributesMetadataOperation(),
-      ),
-      /** Cancels the metadata generation run. Success means AWS accepted the request. */
-      cancelMetadataGenerationRun: bindOperation(
-        cancelMetadataGenerationRunOperation(),
-      ),
-      /** Cancels the subscription to the specified asset. */
-      cancelSubscription: bindOperation(cancelSubscriptionOperation()),
-      /** Creates an account pool. */
-      createAccountPool: bindOperation(createAccountPoolOperation()),
-      /** Creates an asset in Amazon DataZone catalog. */
-      createAsset: bindOperation(createAssetOperation()),
-      /** Creates a data asset filter. */
-      createAssetFilter: bindOperation(createAssetFilterOperation()),
-      /** Creates a revision of the asset. */
-      createAssetRevision: bindOperation(createAssetRevisionOperation()),
-      /** Creates a custom asset type. */
-      createAssetType: bindOperation(createAssetTypeOperation()),
-      /** Creates a new connection. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services. */
-      createConnection: bindOperation(createConnectionOperation()),
-      /** Creates a data product. */
-      createDataProduct: bindOperation(createDataProductOperation()),
-      /** Creates a data product revision. */
-      createDataProductRevision: bindOperation(
-        createDataProductRevisionOperation(),
-      ),
-      /** Creates an Amazon DataZone data source. */
-      createDataSource: bindOperation(createDataSourceOperation()),
-      /** Creates a new user-defined designation with a Cedar permit policy. The designation defines a named role that can be assigned to project members. */
-      createDesignation: bindOperation(createDesignationOperation()),
-      /** Creates an Amazon DataZone domain. */
-      createDomain: bindOperation(createDomainOperation()),
-      /** Creates a domain unit in Amazon DataZone. */
-      createDomainUnit: bindOperation(createDomainUnitOperation()),
-      /** Create an Amazon DataZone environment. */
-      createEnvironment: bindOperation(createEnvironmentOperation()),
-      /** Creates an action for the environment, for example, creates a console link for an analytics tool that is available in this environment. */
-      createEnvironmentAction: bindOperation(
-        createEnvironmentActionOperation(),
-      ),
-      /** Creates a Amazon DataZone blueprint. */
-      createEnvironmentBlueprint: bindOperation(
-        createEnvironmentBlueprintOperation(),
-      ),
-      /** Creates an Amazon DataZone environment profile. */
-      createEnvironmentProfile: bindOperation(
-        createEnvironmentProfileOperation(),
-      ),
-      /** Creates a metadata form type. */
-      createFormType: bindOperation(createFormTypeOperation()),
-      /** Creates an Amazon DataZone business glossary. */
-      createGlossary: bindOperation(createGlossaryOperation()),
-      /** Creates a business glossary term. */
-      createGlossaryTerm: bindOperation(createGlossaryTermOperation()),
-      /** Creates a group profile in Amazon DataZone. */
-      createGroupProfile: bindOperation(createGroupProfileOperation()),
-      /** Publishes a listing (a record of an asset at a given time) or removes a listing from the catalog. */
-      createListingChangeSet: bindOperation(createListingChangeSetOperation()),
-      /** Creates a notebook in Amazon SageMaker Unified Studio. A notebook is a collaborative document within a project that contains code cells for interactive computing. */
-      createNotebook: bindOperation(createNotebookOperation()),
-      /** Creates an Amazon DataZone project. */
-      createProject: bindOperation(createProjectOperation()),
-      /** Creates a project membership in Amazon DataZone. Success means AWS accepted the request. */
-      createProjectMembership: bindOperation(
-        createProjectMembershipOperation(),
-      ),
-      /** Creates a project profile. */
-      createProjectProfile: bindOperation(createProjectProfileOperation()),
-      /** Creates a rule in Amazon DataZone. A rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards. */
-      createRule: bindOperation(createRuleOperation()),
-      /** Creates a subsscription grant in Amazon DataZone. */
-      createSubscriptionGrant: bindOperation(
-        createSubscriptionGrantOperation(),
-      ),
-      /** Creates a subscription request in Amazon DataZone. */
-      createSubscriptionRequest: bindOperation(
-        createSubscriptionRequestOperation(),
-      ),
-      /** Creates a subscription target in Amazon DataZone. */
-      createSubscriptionTarget: bindOperation(
-        createSubscriptionTargetOperation(),
-      ),
-      /** Creates a user profile in Amazon DataZone. */
-      createUserProfile: bindOperation(createUserProfileOperation()),
-      /** Deletes an account pool. Success means AWS accepted the request. */
-      deleteAccountPool: bindOperation(deleteAccountPoolOperation()),
-      /** Deletes an asset in Amazon DataZone. Success means AWS accepted the request. */
-      deleteAsset: bindOperation(deleteAssetOperation()),
-      /** Deletes an asset filter. Success means AWS accepted the request. */
-      deleteAssetFilter: bindOperation(deleteAssetFilterOperation()),
-      /** Deletes an asset type in Amazon DataZone. Success means AWS accepted the request. */
-      deleteAssetType: bindOperation(deleteAssetTypeOperation()),
-      /** Deletes and connection. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services. */
-      deleteConnection: bindOperation(deleteConnectionOperation()),
-      /** Deletes data export configuration for a domain. Success means AWS accepted the request. */
-      deleteDataExportConfiguration: bindOperation(
-        deleteDataExportConfigurationOperation(),
-      ),
-      /** Deletes a data product in Amazon DataZone. Success means AWS accepted the request. */
-      deleteDataProduct: bindOperation(deleteDataProductOperation()),
-      /** Deletes a data source in Amazon DataZone. */
-      deleteDataSource: bindOperation(deleteDataSourceOperation()),
-      /** Deletes a designation. Managed designations cannot be deleted. This operation is idempotent. Success means AWS accepted the request. */
-      deleteDesignation: bindOperation(deleteDesignationOperation()),
-      /** Deletes a Amazon DataZone domain. */
-      deleteDomain: bindOperation(deleteDomainOperation()),
-      /** Deletes a domain unit. Success means AWS accepted the request. */
-      deleteDomainUnit: bindOperation(deleteDomainUnitOperation()),
-      /** Deletes an environment in Amazon DataZone. Success means AWS accepted the request. */
-      deleteEnvironment: bindOperation(deleteEnvironmentOperation()),
-      /** Deletes an action for the environment, for example, deletes a console link for an analytics tool that is available in this environment. Success means AWS accepted the request. */
-      deleteEnvironmentAction: bindOperation(
-        deleteEnvironmentActionOperation(),
-      ),
-      /** Deletes a blueprint in Amazon DataZone. Success means AWS accepted the request. */
-      deleteEnvironmentBlueprint: bindOperation(
-        deleteEnvironmentBlueprintOperation(),
-      ),
-      /** Deletes the blueprint configuration in Amazon DataZone. Success means AWS accepted the request. */
-      deleteEnvironmentBlueprintConfiguration: bindOperation(
-        deleteEnvironmentBlueprintConfigurationOperation(),
-      ),
-      /** Deletes an environment profile in Amazon DataZone. Success means AWS accepted the request. */
-      deleteEnvironmentProfile: bindOperation(
-        deleteEnvironmentProfileOperation(),
-      ),
-      /** Deletes and metadata form type in Amazon DataZone. Success means AWS accepted the request. */
-      deleteFormType: bindOperation(deleteFormTypeOperation()),
-      /** Deletes a business glossary in Amazon DataZone. Success means AWS accepted the request. */
-      deleteGlossary: bindOperation(deleteGlossaryOperation()),
-      /** Deletes a business glossary term in Amazon DataZone. Success means AWS accepted the request. */
-      deleteGlossaryTerm: bindOperation(deleteGlossaryTermOperation()),
-      /** Deletes the specified lineage event. */
-      deleteLineageEvent: bindOperation(deleteLineageEventOperation()),
-      /** Deletes a listing (a record of an asset at a given time). Success means AWS accepted the request. */
-      deleteListing: bindOperation(deleteListingOperation()),
-      /** Deletes a notebook in Amazon SageMaker Unified Studio. Success means AWS accepted the request. */
-      deleteNotebook: bindOperation(deleteNotebookOperation()),
-      /** Deletes a project in Amazon DataZone. Success means AWS accepted the request. */
-      deleteProject: bindOperation(deleteProjectOperation()),
-      /** Deletes project membership in Amazon DataZone. Success means AWS accepted the request. */
-      deleteProjectMembership: bindOperation(
-        deleteProjectMembershipOperation(),
-      ),
-      /** Deletes a project profile. Success means AWS accepted the request. */
-      deleteProjectProfile: bindOperation(deleteProjectProfileOperation()),
-      /** Deletes a rule in Amazon DataZone. A rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards. Success means AWS accepted the request. */
-      deleteRule: bindOperation(deleteRuleOperation()),
-      /** Deletes and subscription grant in Amazon DataZone. */
-      deleteSubscriptionGrant: bindOperation(
-        deleteSubscriptionGrantOperation(),
-      ),
-      /** Deletes a subscription request in Amazon DataZone. Success means AWS accepted the request. */
-      deleteSubscriptionRequest: bindOperation(
-        deleteSubscriptionRequestOperation(),
-      ),
-      /** Deletes a subscription target in Amazon DataZone. Success means AWS accepted the request. */
-      deleteSubscriptionTarget: bindOperation(
-        deleteSubscriptionTargetOperation(),
-      ),
-      /** Deletes the specified time series form for the specified asset. Success means AWS accepted the request. */
-      deleteTimeSeriesDataPoints: bindOperation(
-        deleteTimeSeriesDataPointsOperation(),
-      ),
-      /** Disassociates the environment role in Amazon DataZone. Success means AWS accepted the request. */
-      disassociateEnvironmentRole: bindOperation(
-        disassociateEnvironmentRoleOperation(),
-      ),
-      /** Disassociates restricted terms from an asset. Success means AWS accepted the request. */
-      disassociateGovernedTerms: bindOperation(
-        disassociateGovernedTermsOperation(),
-      ),
-      /** Gets the details of the account pool. */
-      getAccountPool: bindOperation(getAccountPoolOperation()),
-      /** Gets an Amazon DataZone asset. */
-      getAsset: bindOperation(getAssetOperation()),
-      /** Gets an asset filter. */
-      getAssetFilter: bindOperation(getAssetFilterOperation()),
-      /** Gets an Amazon DataZone asset type. */
-      getAssetType: bindOperation(getAssetTypeOperation()),
-      /** Gets a connection. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services. */
-      getConnection: bindOperation(getConnectionOperation()),
-      /** Gets data export configuration details. */
-      getDataExportConfiguration: bindOperation(
-        getDataExportConfigurationOperation(),
-      ),
-      /** Gets the data product. */
-      getDataProduct: bindOperation(getDataProductOperation()),
-      /** Gets an Amazon DataZone data source. */
-      getDataSource: bindOperation(getDataSourceOperation()),
-      /** Gets an Amazon DataZone data source run. */
-      getDataSourceRun: bindOperation(getDataSourceRunOperation()),
-      /** Gets the details of a designation, including its Cedar policy. */
-      getDesignation: bindOperation(getDesignationOperation()),
-      /** Gets an Amazon DataZone domain. */
-      getDomain: bindOperation(getDomainOperation()),
-      /** Gets the details of the specified domain unit. */
-      getDomainUnit: bindOperation(getDomainUnitOperation()),
-      /** Gets an Amazon DataZone environment. */
-      getEnvironment: bindOperation(getEnvironmentOperation()),
-      /** Gets the specified environment action. */
-      getEnvironmentAction: bindOperation(getEnvironmentActionOperation()),
-      /** Gets an Amazon DataZone blueprint. */
-      getEnvironmentBlueprint: bindOperation(
-        getEnvironmentBlueprintOperation(),
-      ),
-      /** Gets the blueprint configuration in Amazon DataZone. */
-      getEnvironmentBlueprintConfiguration: bindOperation(
-        getEnvironmentBlueprintConfigurationOperation(),
-      ),
-      /** Gets the credentials of an environment in Amazon DataZone. */
-      getEnvironmentCredentials: bindOperation(
-        getEnvironmentCredentialsOperation(),
-      ),
-      /** Gets an evinronment profile in Amazon DataZone. */
-      getEnvironmentProfile: bindOperation(getEnvironmentProfileOperation()),
-      /** Gets a metadata form type in Amazon DataZone. */
-      getFormType: bindOperation(getFormTypeOperation()),
-      /** Gets a business glossary in Amazon DataZone. */
-      getGlossary: bindOperation(getGlossaryOperation()),
-      /** Gets a business glossary term in Amazon DataZone. */
-      getGlossaryTerm: bindOperation(getGlossaryTermOperation()),
-      /** Gets a group profile in Amazon DataZone. */
-      getGroupProfile: bindOperation(getGroupProfileOperation()),
-      /** Gets the data portal URL for the specified Amazon DataZone domain. */
-      getIamPortalLoginUrl: bindOperation(getIamPortalLoginUrlOperation()),
-      /** The details of the job run. */
-      getJobRun: bindOperation(getJobRunOperation()),
-      /** Describes the lineage event. */
-      getLineageEvent: bindOperation(getLineageEventOperation()),
-      /** Gets the data lineage node. */
-      getLineageNode: bindOperation(getLineageNodeOperation()),
-      /** Gets a listing (a record of an asset at a given time). If you specify a listing version, only details that are specific to that version are returned. */
-      getListing: bindOperation(getListingOperation()),
-      /** Gets a metadata generation run in Amazon DataZone. */
-      getMetadataGenerationRun: bindOperation(
-        getMetadataGenerationRunOperation(),
-      ),
-      /** Gets the details of a notebook in Amazon SageMaker Unified Studio. */
-      getNotebook: bindOperation(getNotebookOperation()),
-      /** Gets the details of a notebook export in Amazon SageMaker Unified Studio. */
-      getNotebookExport: bindOperation(getNotebookExportOperation()),
-      /** Gets the details of a notebook run in Amazon SageMaker Unified Studio. */
-      getNotebookRun: bindOperation(getNotebookRunOperation()),
-      /** Gets a project in Amazon DataZone. */
-      getProject: bindOperation(getProjectOperation()),
-      /** The details of the project profile. */
-      getProjectProfile: bindOperation(getProjectProfileOperation()),
-      /** Gets the details of a rule in Amazon DataZone. A rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards. */
-      getRule: bindOperation(getRuleOperation()),
-      /** Gets a subscription in Amazon DataZone. */
-      getSubscription: bindOperation(getSubscriptionOperation()),
-      /** Gets the subscription grant in Amazon DataZone. */
-      getSubscriptionGrant: bindOperation(getSubscriptionGrantOperation()),
-      /** Gets the details of the specified subscription request. */
-      getSubscriptionRequestDetails: bindOperation(
-        getSubscriptionRequestDetailsOperation(),
-      ),
-      /** Gets the subscription target in Amazon DataZone. */
-      getSubscriptionTarget: bindOperation(getSubscriptionTargetOperation()),
-      /** Gets the existing data point for the asset. */
-      getTimeSeriesDataPoint: bindOperation(getTimeSeriesDataPointOperation()),
-      /** Gets a user profile in Amazon DataZone. */
-      getUserProfile: bindOperation(getUserProfileOperation()),
-      /** Lists existing account pools. This call returns one page. Use listAccountPoolsPages to read subsequent pages. */
-      listAccountPools: bindOperation(listAccountPoolsOperationDefinition),
-      /** Lists the accounts in the specified account pool. This call returns one page. Use listAccountsInAccountPoolPages to read subsequent pages. */
-      listAccountsInAccountPool: bindOperation(
-        listAccountsInAccountPoolOperationDefinition,
-      ),
-      /** Lists asset filters. This call returns one page. Use listAssetFiltersPages to read subsequent pages. */
-      listAssetFilters: bindOperation(listAssetFiltersOperationDefinition),
-      /** Lists the revisions for the asset. This call returns one page. Use listAssetRevisionsPages to read subsequent pages. */
-      listAssetRevisions: bindOperation(listAssetRevisionsOperationDefinition),
-      /** Lists connections. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services. This call returns one page. Use listConnectionsPages to read subsequent pages. */
-      listConnections: bindOperation(listConnectionsOperationDefinition),
-      /** Lists data product revisions. This call returns one page. Use listDataProductRevisionsPages to read subsequent pages. */
-      listDataProductRevisions: bindOperation(
-        listDataProductRevisionsOperationDefinition,
-      ),
-      /** Lists data source run activities. This call returns one page. Use listDataSourceRunActivitiesPages to read subsequent pages. */
-      listDataSourceRunActivities: bindOperation(
-        listDataSourceRunActivitiesOperationDefinition,
-      ),
-      /** Lists data source runs in Amazon DataZone. This call returns one page. Use listDataSourceRunsPages to read subsequent pages. */
-      listDataSourceRuns: bindOperation(listDataSourceRunsOperationDefinition),
-      /** Lists data sources in Amazon DataZone. This call returns one page. Use listDataSourcesPages to read subsequent pages. */
-      listDataSources: bindOperation(listDataSourcesOperationDefinition),
-      /** Lists the designations in a domain. Returns system-managed designations first, followed by user-created designations sorted alphabetically by name. This call returns one page. Use listDesignationsPages to read subsequent pages. */
-      listDesignations: bindOperation(listDesignationsOperationDefinition),
-      /** Lists child domain units for the specified parent domain unit. This call returns one page. Use listDomainUnitsForParentPages to read subsequent pages. */
-      listDomainUnitsForParent: bindOperation(
-        listDomainUnitsForParentOperationDefinition,
-      ),
-      /** Lists Amazon DataZone domains. This call returns one page. Use listDomainsPages to read subsequent pages. */
-      listDomains: bindOperation(listDomainsOperationDefinition),
-      /** Lists the entity (domain units) owners. This call returns one page. Use listEntityOwnersPages to read subsequent pages. */
-      listEntityOwners: bindOperation(listEntityOwnersOperationDefinition),
-      /** Lists existing environment actions. This call returns one page. Use listEnvironmentActionsPages to read subsequent pages. */
-      listEnvironmentActions: bindOperation(
-        listEnvironmentActionsOperationDefinition,
-      ),
-      /** Lists blueprint configurations for a Amazon DataZone environment. This call returns one page. Use listEnvironmentBlueprintConfigurationsPages to read subsequent pages. */
-      listEnvironmentBlueprintConfigurations: bindOperation(
-        listEnvironmentBlueprintConfigurationsOperationDefinition,
-      ),
-      /** Lists blueprints in an Amazon DataZone environment. This call returns one page. Use listEnvironmentBlueprintsPages to read subsequent pages. */
-      listEnvironmentBlueprints: bindOperation(
-        listEnvironmentBlueprintsOperationDefinition,
-      ),
-      /** Lists Amazon DataZone environment profiles. This call returns one page. Use listEnvironmentProfilesPages to read subsequent pages. */
-      listEnvironmentProfiles: bindOperation(
-        listEnvironmentProfilesOperationDefinition,
-      ),
-      /** Lists Amazon DataZone environments. This call returns one page. Use listEnvironmentsPages to read subsequent pages. */
-      listEnvironments: bindOperation(listEnvironmentsOperationDefinition),
-      /** Lists job runs. This call returns one page. Use listJobRunsPages to read subsequent pages. */
-      listJobRuns: bindOperation(listJobRunsOperationDefinition),
-      /** Lists lineage events. This call returns one page. Use listLineageEventsPages to read subsequent pages. */
-      listLineageEvents: bindOperation(listLineageEventsOperationDefinition),
-      /** Lists the history of the specified data lineage node. This call returns one page. Use listLineageNodeHistoryPages to read subsequent pages. */
-      listLineageNodeHistory: bindOperation(
-        listLineageNodeHistoryOperationDefinition,
-      ),
-      /** Lists all metadata generation runs. This call returns one page. Use listMetadataGenerationRunsPages to read subsequent pages. */
-      listMetadataGenerationRuns: bindOperation(
-        listMetadataGenerationRunsOperationDefinition,
-      ),
-      /** Lists notebook runs in Amazon SageMaker Unified Studio. This call returns one page. Use listNotebookRunsPages to read subsequent pages. */
-      listNotebookRuns: bindOperation(listNotebookRunsOperationDefinition),
-      /** Lists notebooks in Amazon SageMaker Unified Studio. This call returns one page. Use listNotebooksPages to read subsequent pages. */
-      listNotebooks: bindOperation(listNotebooksOperationDefinition),
-      /** Lists all Amazon DataZone notifications. This call returns one page. Use listNotificationsPages to read subsequent pages. */
-      listNotifications: bindOperation(listNotificationsOperationDefinition),
-      /** Lists policy grants. This call returns one page. Use listPolicyGrantsPages to read subsequent pages. */
-      listPolicyGrants: bindOperation(listPolicyGrantsOperationDefinition),
-      /** Lists all members of the specified project. This call returns one page. Use listProjectMembershipsPages to read subsequent pages. */
-      listProjectMemberships: bindOperation(
-        listProjectMembershipsOperationDefinition,
-      ),
-      /** Lists project profiles. This call returns one page. Use listProjectProfilesPages to read subsequent pages. */
-      listProjectProfiles: bindOperation(
-        listProjectProfilesOperationDefinition,
-      ),
-      /** Lists Amazon DataZone projects. This call returns one page. Use listProjectsPages to read subsequent pages. */
-      listProjects: bindOperation(listProjectsOperationDefinition),
-      /** Lists existing rules. In Amazon DataZone, a rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards. This call returns one page. Use listRulesPages to read subsequent pages. */
-      listRules: bindOperation(listRulesOperationDefinition),
-      /** Lists subscription grants. This call returns one page. Use listSubscriptionGrantsPages to read subsequent pages. */
-      listSubscriptionGrants: bindOperation(
-        listSubscriptionGrantsOperationDefinition,
-      ),
-      /** Lists Amazon DataZone subscription requests. This call returns one page. Use listSubscriptionRequestsPages to read subsequent pages. */
-      listSubscriptionRequests: bindOperation(
-        listSubscriptionRequestsOperationDefinition,
-      ),
-      /** Lists subscription targets in Amazon DataZone. This call returns one page. Use listSubscriptionTargetsPages to read subsequent pages. */
-      listSubscriptionTargets: bindOperation(
-        listSubscriptionTargetsOperationDefinition,
-      ),
-      /** Lists subscriptions in Amazon DataZone. This call returns one page. Use listSubscriptionsPages to read subsequent pages. */
-      listSubscriptions: bindOperation(listSubscriptionsOperationDefinition),
-      /** Lists tags for the specified resource in Amazon DataZone. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Lists time series data points. This call returns one page. Use listTimeSeriesDataPointsPages to read subsequent pages. */
-      listTimeSeriesDataPoints: bindOperation(
-        listTimeSeriesDataPointsOperationDefinition,
-      ),
-      /** Posts a data lineage event. */
-      postLineageEvent: bindOperation(postLineageEventOperation()),
-      /** Posts time series data points to Amazon DataZone for the specified asset. */
-      postTimeSeriesDataPoints: bindOperation(
-        postTimeSeriesDataPointsOperation(),
-      ),
-      /** Creates data export configuration details. Success means AWS accepted the request. */
-      putDataExportConfiguration: bindOperation(
-        putDataExportConfigurationOperation(),
-      ),
-      /** Writes the configuration for the specified environment blueprint in Amazon DataZone. */
-      putEnvironmentBlueprintConfiguration: bindOperation(
-        putEnvironmentBlueprintConfigurationOperation(),
-      ),
-      /** Queries entities in the graph store. This call returns one page. Use queryGraphPages to read subsequent pages. */
-      queryGraph: bindOperation(queryGraphOperationDefinition),
-      /** Rejects automatically generated business-friendly metadata for your Amazon DataZone assets. */
-      rejectPredictions: bindOperation(rejectPredictionsOperation()),
-      /** Rejects the specified subscription request. */
-      rejectSubscriptionRequest: bindOperation(
-        rejectSubscriptionRequestOperation(),
-      ),
-      /** Removes an owner from an entity. Success means AWS accepted the request. */
-      removeEntityOwner: bindOperation(removeEntityOwnerOperation()),
-      /** Removes a policy grant. Success means AWS accepted the request. */
-      removePolicyGrant: bindOperation(removePolicyGrantOperation()),
-      /** Revokes a specified subscription in Amazon DataZone. */
-      revokeSubscription: bindOperation(revokeSubscriptionOperation()),
-      /** Searches for assets in Amazon DataZone. This call returns one page. Use searchPages to read subsequent pages. */
-      search: bindOperation(searchOperationDefinition),
-      /** Searches group profiles in Amazon DataZone. This call returns one page. Use searchGroupProfilesPages to read subsequent pages. */
-      searchGroupProfiles: bindOperation(
-        searchGroupProfilesOperationDefinition,
-      ),
-      /** Searches listings in Amazon DataZone. This call returns one page. Use searchListingsPages to read subsequent pages. */
-      searchListings: bindOperation(searchListingsOperationDefinition),
-      /** Searches for types in Amazon DataZone. This call returns one page. Use searchTypesPages to read subsequent pages. */
-      searchTypes: bindOperation(searchTypesOperationDefinition),
-      /** Searches user profiles in Amazon DataZone. This call returns one page. Use searchUserProfilesPages to read subsequent pages. */
-      searchUserProfiles: bindOperation(searchUserProfilesOperationDefinition),
-      /** Start the run of the specified data source in Amazon DataZone. */
-      startDataSourceRun: bindOperation(startDataSourceRunOperation()),
-      /** Starts the metadata generation run. */
-      startMetadataGenerationRun: bindOperation(
-        startMetadataGenerationRunOperation(),
-      ),
-      /** Starts a notebook export in Amazon SageMaker Unified Studio. This operation exports a notebook to a specified file format and stores the output in Amazon Simple Storage Service. */
-      startNotebookExport: bindOperation(startNotebookExportOperation()),
-      /** Starts a notebook import in Amazon SageMaker Unified Studio. This operation imports a notebook from an Amazon Simple Storage Service location into a project. */
-      startNotebookImport: bindOperation(startNotebookImportOperation()),
-      /** Starts a notebook run in Amazon SageMaker Unified Studio. A notebook run represents the execution of an Amazon SageMaker notebook within a project. You can configure compute, network, timeout, and environment settings for the run. */
-      startNotebookRun: bindOperation(startNotebookRunOperation()),
-      /** Starts a notebook sync in Amazon SageMaker Unified Studio. This operation syncs a notebook from a Git repository into a project. */
-      startNotebookSync: bindOperation(startNotebookSyncOperation()),
-      /** Stops a running notebook run in Amazon SageMaker Unified Studio. */
-      stopNotebookRun: bindOperation(stopNotebookRunOperation()),
-      /** Tags a resource in Amazon DataZone. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Untags a resource in Amazon DataZone. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates the account pool. */
-      updateAccountPool: bindOperation(updateAccountPoolOperation()),
-      /** Updates an asset filter. */
-      updateAssetFilter: bindOperation(updateAssetFilterOperation()),
-      /** Updates a connection. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services. */
-      updateConnection: bindOperation(updateConnectionOperation()),
-      /** Updates the specified data source in Amazon DataZone. */
-      updateDataSource: bindOperation(updateDataSourceOperation()),
-      /** Updates an existing designation. Managed designations cannot be modified. */
-      updateDesignation: bindOperation(updateDesignationOperation()),
-      /** Updates a Amazon DataZone domain. */
-      updateDomain: bindOperation(updateDomainOperation()),
-      /** Updates the domain unit. */
-      updateDomainUnit: bindOperation(updateDomainUnitOperation()),
-      /** Updates the specified environment in Amazon DataZone. */
-      updateEnvironment: bindOperation(updateEnvironmentOperation()),
-      /** Updates an environment action. */
-      updateEnvironmentAction: bindOperation(
-        updateEnvironmentActionOperation(),
-      ),
-      /** Updates an environment blueprint in Amazon DataZone. */
-      updateEnvironmentBlueprint: bindOperation(
-        updateEnvironmentBlueprintOperation(),
-      ),
-      /** Updates the specified environment profile in Amazon DataZone. */
-      updateEnvironmentProfile: bindOperation(
-        updateEnvironmentProfileOperation(),
-      ),
-      /** Updates the business glossary in Amazon DataZone. */
-      updateGlossary: bindOperation(updateGlossaryOperation()),
-      /** Updates a business glossary term in Amazon DataZone. */
-      updateGlossaryTerm: bindOperation(updateGlossaryTermOperation()),
-      /** Updates the specified group profile in Amazon DataZone. */
-      updateGroupProfile: bindOperation(updateGroupProfileOperation()),
-      /** Updates a notebook in Amazon SageMaker Unified Studio. */
-      updateNotebook: bindOperation(updateNotebookOperation()),
-      /** Updates the specified project in Amazon DataZone. */
-      updateProject: bindOperation(updateProjectOperation()),
-      /** Updates a project profile. */
-      updateProjectProfile: bindOperation(updateProjectProfileOperation()),
-      /** Updates the owner of the root domain unit. Success means AWS accepted the request. */
-      updateRootDomainUnitOwner: bindOperation(
-        updateRootDomainUnitOwnerOperation(),
-      ),
-      /** Updates a rule. In Amazon DataZone, a rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards. */
-      updateRule: bindOperation(updateRuleOperation()),
-      /** Updates the status of the specified subscription grant status in Amazon DataZone. */
-      updateSubscriptionGrantStatus: bindOperation(
-        updateSubscriptionGrantStatusOperation(),
-      ),
-      /** Updates a specified subscription request in Amazon DataZone. */
-      updateSubscriptionRequest: bindOperation(
-        updateSubscriptionRequestOperation(),
-      ),
-      /** Updates the specified subscription target in Amazon DataZone. */
-      updateSubscriptionTarget: bindOperation(
-        updateSubscriptionTargetOperation(),
-      ),
-      /** Updates the specified user profile in Amazon DataZone. */
-      updateUserProfile: bindOperation(updateUserProfileOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAccountPoolsPages: bindOperationPages(
-        listAccountPoolsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAccountsInAccountPoolPages: bindOperationPages(
-        listAccountsInAccountPoolOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAssetFiltersPages: bindOperationPages(
-        listAssetFiltersOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAssetRevisionsPages: bindOperationPages(
-        listAssetRevisionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listConnectionsPages: bindOperationPages(
-        listConnectionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDataProductRevisionsPages: bindOperationPages(
-        listDataProductRevisionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDataSourceRunActivitiesPages: bindOperationPages(
-        listDataSourceRunActivitiesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDataSourceRunsPages: bindOperationPages(
-        listDataSourceRunsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDataSourcesPages: bindOperationPages(
-        listDataSourcesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDesignationsPages: bindOperationPages(
-        listDesignationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDomainUnitsForParentPages: bindOperationPages(
-        listDomainUnitsForParentOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDomainsPages: bindOperationPages(listDomainsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listEntityOwnersPages: bindOperationPages(
-        listEntityOwnersOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listEnvironmentActionsPages: bindOperationPages(
-        listEnvironmentActionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listEnvironmentBlueprintConfigurationsPages: bindOperationPages(
-        listEnvironmentBlueprintConfigurationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listEnvironmentBlueprintsPages: bindOperationPages(
-        listEnvironmentBlueprintsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listEnvironmentProfilesPages: bindOperationPages(
-        listEnvironmentProfilesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listEnvironmentsPages: bindOperationPages(
-        listEnvironmentsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listJobRunsPages: bindOperationPages(listJobRunsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listLineageEventsPages: bindOperationPages(
-        listLineageEventsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listLineageNodeHistoryPages: bindOperationPages(
-        listLineageNodeHistoryOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listMetadataGenerationRunsPages: bindOperationPages(
-        listMetadataGenerationRunsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listNotebookRunsPages: bindOperationPages(
-        listNotebookRunsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listNotebooksPages: bindOperationPages(listNotebooksOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listNotificationsPages: bindOperationPages(
-        listNotificationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listPolicyGrantsPages: bindOperationPages(
-        listPolicyGrantsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listProjectMembershipsPages: bindOperationPages(
-        listProjectMembershipsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listProjectProfilesPages: bindOperationPages(
-        listProjectProfilesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listProjectsPages: bindOperationPages(listProjectsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRulesPages: bindOperationPages(listRulesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSubscriptionGrantsPages: bindOperationPages(
-        listSubscriptionGrantsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSubscriptionRequestsPages: bindOperationPages(
-        listSubscriptionRequestsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSubscriptionTargetsPages: bindOperationPages(
-        listSubscriptionTargetsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSubscriptionsPages: bindOperationPages(
-        listSubscriptionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTimeSeriesDataPointsPages: bindOperationPages(
-        listTimeSeriesDataPointsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      queryGraphPages: bindOperationPages(queryGraphOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      searchPages: bindOperationPages(searchOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      searchGroupProfilesPages: bindOperationPages(
-        searchGroupProfilesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      searchListingsPages: bindOperationPages(
-        searchListingsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      searchTypesPages: bindOperationPages(searchTypesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      searchUserProfilesPages: bindOperationPages(
-        searchUserProfilesOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeDataZoneClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(dataZoneService);
+  const bindOperationPages = aws.bindOperationPages(dataZoneService);
+  const listAccountPoolsOperationDefinition = listAccountPoolsOperation();
+  const listAccountsInAccountPoolOperationDefinition =
+    listAccountsInAccountPoolOperation();
+  const listAssetFiltersOperationDefinition = listAssetFiltersOperation();
+  const listAssetRevisionsOperationDefinition = listAssetRevisionsOperation();
+  const listConnectionsOperationDefinition = listConnectionsOperation();
+  const listDataProductRevisionsOperationDefinition =
+    listDataProductRevisionsOperation();
+  const listDataSourceRunActivitiesOperationDefinition =
+    listDataSourceRunActivitiesOperation();
+  const listDataSourceRunsOperationDefinition = listDataSourceRunsOperation();
+  const listDataSourcesOperationDefinition = listDataSourcesOperation();
+  const listDesignationsOperationDefinition = listDesignationsOperation();
+  const listDomainUnitsForParentOperationDefinition =
+    listDomainUnitsForParentOperation();
+  const listDomainsOperationDefinition = listDomainsOperation();
+  const listEntityOwnersOperationDefinition = listEntityOwnersOperation();
+  const listEnvironmentActionsOperationDefinition =
+    listEnvironmentActionsOperation();
+  const listEnvironmentBlueprintConfigurationsOperationDefinition =
+    listEnvironmentBlueprintConfigurationsOperation();
+  const listEnvironmentBlueprintsOperationDefinition =
+    listEnvironmentBlueprintsOperation();
+  const listEnvironmentProfilesOperationDefinition =
+    listEnvironmentProfilesOperation();
+  const listEnvironmentsOperationDefinition = listEnvironmentsOperation();
+  const listJobRunsOperationDefinition = listJobRunsOperation();
+  const listLineageEventsOperationDefinition = listLineageEventsOperation();
+  const listLineageNodeHistoryOperationDefinition =
+    listLineageNodeHistoryOperation();
+  const listMetadataGenerationRunsOperationDefinition =
+    listMetadataGenerationRunsOperation();
+  const listNotebookRunsOperationDefinition = listNotebookRunsOperation();
+  const listNotebooksOperationDefinition = listNotebooksOperation();
+  const listNotificationsOperationDefinition = listNotificationsOperation();
+  const listPolicyGrantsOperationDefinition = listPolicyGrantsOperation();
+  const listProjectMembershipsOperationDefinition =
+    listProjectMembershipsOperation();
+  const listProjectProfilesOperationDefinition = listProjectProfilesOperation();
+  const listProjectsOperationDefinition = listProjectsOperation();
+  const listRulesOperationDefinition = listRulesOperation();
+  const listSubscriptionGrantsOperationDefinition =
+    listSubscriptionGrantsOperation();
+  const listSubscriptionRequestsOperationDefinition =
+    listSubscriptionRequestsOperation();
+  const listSubscriptionTargetsOperationDefinition =
+    listSubscriptionTargetsOperation();
+  const listSubscriptionsOperationDefinition = listSubscriptionsOperation();
+  const listTimeSeriesDataPointsOperationDefinition =
+    listTimeSeriesDataPointsOperation();
+  const queryGraphOperationDefinition = queryGraphOperation();
+  const searchOperationDefinition = searchOperation();
+  const searchGroupProfilesOperationDefinition = searchGroupProfilesOperation();
+  const searchListingsOperationDefinition = searchListingsOperation();
+  const searchTypesOperationDefinition = searchTypesOperation();
+  const searchUserProfilesOperationDefinition = searchUserProfilesOperation();
+  return {
+    /** Accepts automatically generated business-friendly metadata for your Amazon DataZone assets. */
+    acceptPredictions: bindOperation(acceptPredictionsOperation()),
+    /** Accepts a subscription request to a specific asset. */
+    acceptSubscriptionRequest: bindOperation(
+      acceptSubscriptionRequestOperation(),
+    ),
+    /** Adds the owner of an entity (a domain unit). Success means AWS accepted the request. */
+    addEntityOwner: bindOperation(addEntityOwnerOperation()),
+    /** Adds a policy grant (an authorization policy) to a specified entity, including domain units, environment blueprint configurations, or environment profiles. */
+    addPolicyGrant: bindOperation(addPolicyGrantOperation()),
+    /** Associates the environment role in Amazon DataZone. Success means AWS accepted the request. */
+    associateEnvironmentRole: bindOperation(
+      associateEnvironmentRoleOperation(),
+    ),
+    /** Associates governed terms with an asset. Success means AWS accepted the request. */
+    associateGovernedTerms: bindOperation(associateGovernedTermsOperation()),
+    /** Gets the attribute metadata. */
+    batchGetAttributesMetadata: bindOperation(
+      batchGetAttributesMetadataOperation(),
+    ),
+    /** Writes the attribute metadata. */
+    batchPutAttributesMetadata: bindOperation(
+      batchPutAttributesMetadataOperation(),
+    ),
+    /** Cancels the metadata generation run. Success means AWS accepted the request. */
+    cancelMetadataGenerationRun: bindOperation(
+      cancelMetadataGenerationRunOperation(),
+    ),
+    /** Cancels the subscription to the specified asset. */
+    cancelSubscription: bindOperation(cancelSubscriptionOperation()),
+    /** Creates an account pool. */
+    createAccountPool: bindOperation(createAccountPoolOperation()),
+    /** Creates an asset in Amazon DataZone catalog. */
+    createAsset: bindOperation(createAssetOperation()),
+    /** Creates a data asset filter. */
+    createAssetFilter: bindOperation(createAssetFilterOperation()),
+    /** Creates a revision of the asset. */
+    createAssetRevision: bindOperation(createAssetRevisionOperation()),
+    /** Creates a custom asset type. */
+    createAssetType: bindOperation(createAssetTypeOperation()),
+    /** Creates a new connection. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services. */
+    createConnection: bindOperation(createConnectionOperation()),
+    /** Creates a data product. */
+    createDataProduct: bindOperation(createDataProductOperation()),
+    /** Creates a data product revision. */
+    createDataProductRevision: bindOperation(
+      createDataProductRevisionOperation(),
+    ),
+    /** Creates an Amazon DataZone data source. */
+    createDataSource: bindOperation(createDataSourceOperation()),
+    /** Creates a new user-defined designation with a Cedar permit policy. The designation defines a named role that can be assigned to project members through CreateProjectMembership or granted through AddPolicyGrant. */
+    createDesignation: bindOperation(createDesignationOperation()),
+    /** Creates an Amazon DataZone domain. */
+    createDomain: bindOperation(createDomainOperation()),
+    /** Creates a domain unit in Amazon DataZone. */
+    createDomainUnit: bindOperation(createDomainUnitOperation()),
+    /** Create an Amazon DataZone environment. */
+    createEnvironment: bindOperation(createEnvironmentOperation()),
+    /** Creates an action for the environment, for example, creates a console link for an analytics tool that is available in this environment. */
+    createEnvironmentAction: bindOperation(createEnvironmentActionOperation()),
+    /** Creates a Amazon DataZone blueprint. */
+    createEnvironmentBlueprint: bindOperation(
+      createEnvironmentBlueprintOperation(),
+    ),
+    /** Creates an Amazon DataZone environment profile. */
+    createEnvironmentProfile: bindOperation(
+      createEnvironmentProfileOperation(),
+    ),
+    /** Creates a metadata form type. */
+    createFormType: bindOperation(createFormTypeOperation()),
+    /** Creates an Amazon DataZone business glossary. */
+    createGlossary: bindOperation(createGlossaryOperation()),
+    /** Creates a business glossary term. */
+    createGlossaryTerm: bindOperation(createGlossaryTermOperation()),
+    /** Creates a group profile in Amazon DataZone. */
+    createGroupProfile: bindOperation(createGroupProfileOperation()),
+    /** Publishes a listing (a record of an asset at a given time) or removes a listing from the catalog. */
+    createListingChangeSet: bindOperation(createListingChangeSetOperation()),
+    /** Creates a notebook in Amazon SageMaker Unified Studio. A notebook is a collaborative document within a project that contains code cells for interactive computing. */
+    createNotebook: bindOperation(createNotebookOperation()),
+    /** Creates an Amazon DataZone project. */
+    createProject: bindOperation(createProjectOperation()),
+    /** Creates a project membership in Amazon DataZone. Success means AWS accepted the request. */
+    createProjectMembership: bindOperation(createProjectMembershipOperation()),
+    /** Creates a project profile. */
+    createProjectProfile: bindOperation(createProjectProfileOperation()),
+    /** Creates a rule in Amazon DataZone. A rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards. */
+    createRule: bindOperation(createRuleOperation()),
+    /** Creates a subsscription grant in Amazon DataZone. */
+    createSubscriptionGrant: bindOperation(createSubscriptionGrantOperation()),
+    /** Creates a subscription request in Amazon DataZone. */
+    createSubscriptionRequest: bindOperation(
+      createSubscriptionRequestOperation(),
+    ),
+    /** Creates a subscription target in Amazon DataZone. */
+    createSubscriptionTarget: bindOperation(
+      createSubscriptionTargetOperation(),
+    ),
+    /** Creates a user profile in Amazon DataZone. */
+    createUserProfile: bindOperation(createUserProfileOperation()),
+    /** Deletes an account pool. Success means AWS accepted the request. */
+    deleteAccountPool: bindOperation(deleteAccountPoolOperation()),
+    /** Deletes an asset in Amazon DataZone. Success means AWS accepted the request. */
+    deleteAsset: bindOperation(deleteAssetOperation()),
+    /** Deletes an asset filter. Success means AWS accepted the request. */
+    deleteAssetFilter: bindOperation(deleteAssetFilterOperation()),
+    /** Deletes an asset type in Amazon DataZone. Success means AWS accepted the request. */
+    deleteAssetType: bindOperation(deleteAssetTypeOperation()),
+    /** Deletes and connection. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services. */
+    deleteConnection: bindOperation(deleteConnectionOperation()),
+    /** Deletes data export configuration for a domain. Success means AWS accepted the request. */
+    deleteDataExportConfiguration: bindOperation(
+      deleteDataExportConfigurationOperation(),
+    ),
+    /** Deletes a data product in Amazon DataZone. Success means AWS accepted the request. */
+    deleteDataProduct: bindOperation(deleteDataProductOperation()),
+    /** Deletes a data source in Amazon DataZone. */
+    deleteDataSource: bindOperation(deleteDataSourceOperation()),
+    /** Deletes a user-created designation. Managed designations cannot be deleted. The call fails if the designation has deletionProtection enabled or if any project member still holds it. This operation is idempotent. Success means AWS accepted the request. */
+    deleteDesignation: bindOperation(deleteDesignationOperation()),
+    /** Deletes a Amazon DataZone domain. */
+    deleteDomain: bindOperation(deleteDomainOperation()),
+    /** Deletes a domain unit. Success means AWS accepted the request. */
+    deleteDomainUnit: bindOperation(deleteDomainUnitOperation()),
+    /** Deletes an environment in Amazon DataZone. Success means AWS accepted the request. */
+    deleteEnvironment: bindOperation(deleteEnvironmentOperation()),
+    /** Deletes an action for the environment, for example, deletes a console link for an analytics tool that is available in this environment. Success means AWS accepted the request. */
+    deleteEnvironmentAction: bindOperation(deleteEnvironmentActionOperation()),
+    /** Deletes a blueprint in Amazon DataZone. Success means AWS accepted the request. */
+    deleteEnvironmentBlueprint: bindOperation(
+      deleteEnvironmentBlueprintOperation(),
+    ),
+    /** Deletes the blueprint configuration in Amazon DataZone. Success means AWS accepted the request. */
+    deleteEnvironmentBlueprintConfiguration: bindOperation(
+      deleteEnvironmentBlueprintConfigurationOperation(),
+    ),
+    /** Deletes an environment profile in Amazon DataZone. Success means AWS accepted the request. */
+    deleteEnvironmentProfile: bindOperation(
+      deleteEnvironmentProfileOperation(),
+    ),
+    /** Deletes and metadata form type in Amazon DataZone. Success means AWS accepted the request. */
+    deleteFormType: bindOperation(deleteFormTypeOperation()),
+    /** Deletes a business glossary in Amazon DataZone. Success means AWS accepted the request. */
+    deleteGlossary: bindOperation(deleteGlossaryOperation()),
+    /** Deletes a business glossary term in Amazon DataZone. Success means AWS accepted the request. */
+    deleteGlossaryTerm: bindOperation(deleteGlossaryTermOperation()),
+    /** Deletes the specified lineage event. */
+    deleteLineageEvent: bindOperation(deleteLineageEventOperation()),
+    /** Deletes a listing (a record of an asset at a given time). Success means AWS accepted the request. */
+    deleteListing: bindOperation(deleteListingOperation()),
+    /** Deletes a notebook in Amazon SageMaker Unified Studio. Success means AWS accepted the request. */
+    deleteNotebook: bindOperation(deleteNotebookOperation()),
+    /** Deletes a project in Amazon DataZone. Success means AWS accepted the request. */
+    deleteProject: bindOperation(deleteProjectOperation()),
+    /** Deletes project membership in Amazon DataZone. Success means AWS accepted the request. */
+    deleteProjectMembership: bindOperation(deleteProjectMembershipOperation()),
+    /** Deletes a project profile. Success means AWS accepted the request. */
+    deleteProjectProfile: bindOperation(deleteProjectProfileOperation()),
+    /** Deletes a rule in Amazon DataZone. A rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards. Success means AWS accepted the request. */
+    deleteRule: bindOperation(deleteRuleOperation()),
+    /** Deletes and subscription grant in Amazon DataZone. */
+    deleteSubscriptionGrant: bindOperation(deleteSubscriptionGrantOperation()),
+    /** Deletes a subscription request in Amazon DataZone. Success means AWS accepted the request. */
+    deleteSubscriptionRequest: bindOperation(
+      deleteSubscriptionRequestOperation(),
+    ),
+    /** Deletes a subscription target in Amazon DataZone. Success means AWS accepted the request. */
+    deleteSubscriptionTarget: bindOperation(
+      deleteSubscriptionTargetOperation(),
+    ),
+    /** Deletes the specified time series form for the specified asset. Success means AWS accepted the request. */
+    deleteTimeSeriesDataPoints: bindOperation(
+      deleteTimeSeriesDataPointsOperation(),
+    ),
+    /** Disassociates the environment role in Amazon DataZone. Success means AWS accepted the request. */
+    disassociateEnvironmentRole: bindOperation(
+      disassociateEnvironmentRoleOperation(),
+    ),
+    /** Disassociates restricted terms from an asset. Success means AWS accepted the request. */
+    disassociateGovernedTerms: bindOperation(
+      disassociateGovernedTermsOperation(),
+    ),
+    /** Gets the details of the account pool. */
+    getAccountPool: bindOperation(getAccountPoolOperation()),
+    /** Gets an Amazon DataZone asset. */
+    getAsset: bindOperation(getAssetOperation()),
+    /** Gets an asset filter. */
+    getAssetFilter: bindOperation(getAssetFilterOperation()),
+    /** Gets an Amazon DataZone asset type. */
+    getAssetType: bindOperation(getAssetTypeOperation()),
+    /** Gets a connection. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services. */
+    getConnection: bindOperation(getConnectionOperation()),
+    /** Gets data export configuration details. */
+    getDataExportConfiguration: bindOperation(
+      getDataExportConfigurationOperation(),
+    ),
+    /** Gets the data product. */
+    getDataProduct: bindOperation(getDataProductOperation()),
+    /** Gets an Amazon DataZone data source. */
+    getDataSource: bindOperation(getDataSourceOperation()),
+    /** Gets an Amazon DataZone data source run. */
+    getDataSourceRun: bindOperation(getDataSourceRunOperation()),
+    /** Gets the details of a designation, including its Cedar permit policy. Returns the full designation record for both system-managed and user-created designations. */
+    getDesignation: bindOperation(getDesignationOperation()),
+    /** Gets an Amazon DataZone domain. */
+    getDomain: bindOperation(getDomainOperation()),
+    /** Gets the details of the specified domain unit. */
+    getDomainUnit: bindOperation(getDomainUnitOperation()),
+    /** Gets an Amazon DataZone environment. */
+    getEnvironment: bindOperation(getEnvironmentOperation()),
+    /** Gets the specified environment action. */
+    getEnvironmentAction: bindOperation(getEnvironmentActionOperation()),
+    /** Gets an Amazon DataZone blueprint. */
+    getEnvironmentBlueprint: bindOperation(getEnvironmentBlueprintOperation()),
+    /** Gets the blueprint configuration in Amazon DataZone. */
+    getEnvironmentBlueprintConfiguration: bindOperation(
+      getEnvironmentBlueprintConfigurationOperation(),
+    ),
+    /** Gets the credentials of an environment in Amazon DataZone. */
+    getEnvironmentCredentials: bindOperation(
+      getEnvironmentCredentialsOperation(),
+    ),
+    /** Gets an evinronment profile in Amazon DataZone. */
+    getEnvironmentProfile: bindOperation(getEnvironmentProfileOperation()),
+    /** Gets a metadata form type in Amazon DataZone. */
+    getFormType: bindOperation(getFormTypeOperation()),
+    /** Gets a business glossary in Amazon DataZone. */
+    getGlossary: bindOperation(getGlossaryOperation()),
+    /** Gets a business glossary term in Amazon DataZone. */
+    getGlossaryTerm: bindOperation(getGlossaryTermOperation()),
+    /** Gets a group profile in Amazon DataZone. */
+    getGroupProfile: bindOperation(getGroupProfileOperation()),
+    /** Gets the data portal URL for the specified Amazon DataZone domain. */
+    getIamPortalLoginUrl: bindOperation(getIamPortalLoginUrlOperation()),
+    /** The details of the job run. */
+    getJobRun: bindOperation(getJobRunOperation()),
+    /** Describes the lineage event. */
+    getLineageEvent: bindOperation(getLineageEventOperation()),
+    /** Gets the data lineage node. */
+    getLineageNode: bindOperation(getLineageNodeOperation()),
+    /** Gets a listing (a record of an asset at a given time). If you specify a listing version, only details that are specific to that version are returned. */
+    getListing: bindOperation(getListingOperation()),
+    /** Gets a metadata generation run in Amazon DataZone. */
+    getMetadataGenerationRun: bindOperation(
+      getMetadataGenerationRunOperation(),
+    ),
+    /** Gets the details of a notebook in Amazon SageMaker Unified Studio. */
+    getNotebook: bindOperation(getNotebookOperation()),
+    /** Gets the details of a notebook export in Amazon SageMaker Unified Studio. */
+    getNotebookExport: bindOperation(getNotebookExportOperation()),
+    /** Gets the details of a notebook run in Amazon SageMaker Unified Studio. */
+    getNotebookRun: bindOperation(getNotebookRunOperation()),
+    /** Gets a project in Amazon DataZone. */
+    getProject: bindOperation(getProjectOperation()),
+    /** The details of the project profile. */
+    getProjectProfile: bindOperation(getProjectProfileOperation()),
+    /** Gets the details of a rule in Amazon DataZone. A rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards. */
+    getRule: bindOperation(getRuleOperation()),
+    /** Gets a subscription in Amazon DataZone. */
+    getSubscription: bindOperation(getSubscriptionOperation()),
+    /** Gets the subscription grant in Amazon DataZone. */
+    getSubscriptionGrant: bindOperation(getSubscriptionGrantOperation()),
+    /** Gets the details of the specified subscription request. */
+    getSubscriptionRequestDetails: bindOperation(
+      getSubscriptionRequestDetailsOperation(),
+    ),
+    /** Gets the subscription target in Amazon DataZone. */
+    getSubscriptionTarget: bindOperation(getSubscriptionTargetOperation()),
+    /** Gets the existing data point for the asset. */
+    getTimeSeriesDataPoint: bindOperation(getTimeSeriesDataPointOperation()),
+    /** Gets a user profile in Amazon DataZone. */
+    getUserProfile: bindOperation(getUserProfileOperation()),
+    /** Lists existing account pools. This call returns one page. Use listAccountPoolsPages to read subsequent pages. */
+    listAccountPools: bindOperation(listAccountPoolsOperationDefinition),
+    /** Lists the accounts in the specified account pool. This call returns one page. Use listAccountsInAccountPoolPages to read subsequent pages. */
+    listAccountsInAccountPool: bindOperation(
+      listAccountsInAccountPoolOperationDefinition,
+    ),
+    /** Lists asset filters. This call returns one page. Use listAssetFiltersPages to read subsequent pages. */
+    listAssetFilters: bindOperation(listAssetFiltersOperationDefinition),
+    /** Lists the revisions for the asset. This call returns one page. Use listAssetRevisionsPages to read subsequent pages. */
+    listAssetRevisions: bindOperation(listAssetRevisionsOperationDefinition),
+    /** Lists connections. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services. This call returns one page. Use listConnectionsPages to read subsequent pages. */
+    listConnections: bindOperation(listConnectionsOperationDefinition),
+    /** Lists data product revisions. This call returns one page. Use listDataProductRevisionsPages to read subsequent pages. */
+    listDataProductRevisions: bindOperation(
+      listDataProductRevisionsOperationDefinition,
+    ),
+    /** Lists data source run activities. This call returns one page. Use listDataSourceRunActivitiesPages to read subsequent pages. */
+    listDataSourceRunActivities: bindOperation(
+      listDataSourceRunActivitiesOperationDefinition,
+    ),
+    /** Lists data source runs in Amazon DataZone. This call returns one page. Use listDataSourceRunsPages to read subsequent pages. */
+    listDataSourceRuns: bindOperation(listDataSourceRunsOperationDefinition),
+    /** Lists data sources in Amazon DataZone. This call returns one page. Use listDataSourcesPages to read subsequent pages. */
+    listDataSources: bindOperation(listDataSourcesOperationDefinition),
+    /** Lists the designations in a domain. The response returns system-managed designations first, followed by user-created designations in alphabetical order by name. Results are paginated. Use nextToken to retrieve additional pages of results. This call returns one page. Use listDesignationsPages to read subsequent pages. */
+    listDesignations: bindOperation(listDesignationsOperationDefinition),
+    /** Lists child domain units for the specified parent domain unit. This call returns one page. Use listDomainUnitsForParentPages to read subsequent pages. */
+    listDomainUnitsForParent: bindOperation(
+      listDomainUnitsForParentOperationDefinition,
+    ),
+    /** Lists Amazon DataZone domains. This call returns one page. Use listDomainsPages to read subsequent pages. */
+    listDomains: bindOperation(listDomainsOperationDefinition),
+    /** Lists the entity (domain units) owners. This call returns one page. Use listEntityOwnersPages to read subsequent pages. */
+    listEntityOwners: bindOperation(listEntityOwnersOperationDefinition),
+    /** Lists existing environment actions. This call returns one page. Use listEnvironmentActionsPages to read subsequent pages. */
+    listEnvironmentActions: bindOperation(
+      listEnvironmentActionsOperationDefinition,
+    ),
+    /** Lists blueprint configurations for a Amazon DataZone environment. This call returns one page. Use listEnvironmentBlueprintConfigurationsPages to read subsequent pages. */
+    listEnvironmentBlueprintConfigurations: bindOperation(
+      listEnvironmentBlueprintConfigurationsOperationDefinition,
+    ),
+    /** Lists blueprints in an Amazon DataZone environment. This call returns one page. Use listEnvironmentBlueprintsPages to read subsequent pages. */
+    listEnvironmentBlueprints: bindOperation(
+      listEnvironmentBlueprintsOperationDefinition,
+    ),
+    /** Lists Amazon DataZone environment profiles. This call returns one page. Use listEnvironmentProfilesPages to read subsequent pages. */
+    listEnvironmentProfiles: bindOperation(
+      listEnvironmentProfilesOperationDefinition,
+    ),
+    /** Lists Amazon DataZone environments. This call returns one page. Use listEnvironmentsPages to read subsequent pages. */
+    listEnvironments: bindOperation(listEnvironmentsOperationDefinition),
+    /** Lists job runs. This call returns one page. Use listJobRunsPages to read subsequent pages. */
+    listJobRuns: bindOperation(listJobRunsOperationDefinition),
+    /** Lists lineage events. This call returns one page. Use listLineageEventsPages to read subsequent pages. */
+    listLineageEvents: bindOperation(listLineageEventsOperationDefinition),
+    /** Lists the history of the specified data lineage node. This call returns one page. Use listLineageNodeHistoryPages to read subsequent pages. */
+    listLineageNodeHistory: bindOperation(
+      listLineageNodeHistoryOperationDefinition,
+    ),
+    /** Lists all metadata generation runs. This call returns one page. Use listMetadataGenerationRunsPages to read subsequent pages. */
+    listMetadataGenerationRuns: bindOperation(
+      listMetadataGenerationRunsOperationDefinition,
+    ),
+    /** Lists notebook runs in Amazon SageMaker Unified Studio. This call returns one page. Use listNotebookRunsPages to read subsequent pages. */
+    listNotebookRuns: bindOperation(listNotebookRunsOperationDefinition),
+    /** Lists notebooks in Amazon SageMaker Unified Studio. This call returns one page. Use listNotebooksPages to read subsequent pages. */
+    listNotebooks: bindOperation(listNotebooksOperationDefinition),
+    /** Lists all Amazon DataZone notifications. This call returns one page. Use listNotificationsPages to read subsequent pages. */
+    listNotifications: bindOperation(listNotificationsOperationDefinition),
+    /** Lists policy grants. This call returns one page. Use listPolicyGrantsPages to read subsequent pages. */
+    listPolicyGrants: bindOperation(listPolicyGrantsOperationDefinition),
+    /** Lists all members of the specified project. This call returns one page. Use listProjectMembershipsPages to read subsequent pages. */
+    listProjectMemberships: bindOperation(
+      listProjectMembershipsOperationDefinition,
+    ),
+    /** Lists project profiles. This call returns one page. Use listProjectProfilesPages to read subsequent pages. */
+    listProjectProfiles: bindOperation(listProjectProfilesOperationDefinition),
+    /** Lists Amazon DataZone projects. This call returns one page. Use listProjectsPages to read subsequent pages. */
+    listProjects: bindOperation(listProjectsOperationDefinition),
+    /** Lists existing rules. In Amazon DataZone, a rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards. This call returns one page. Use listRulesPages to read subsequent pages. */
+    listRules: bindOperation(listRulesOperationDefinition),
+    /** Lists subscription grants. This call returns one page. Use listSubscriptionGrantsPages to read subsequent pages. */
+    listSubscriptionGrants: bindOperation(
+      listSubscriptionGrantsOperationDefinition,
+    ),
+    /** Lists Amazon DataZone subscription requests. This call returns one page. Use listSubscriptionRequestsPages to read subsequent pages. */
+    listSubscriptionRequests: bindOperation(
+      listSubscriptionRequestsOperationDefinition,
+    ),
+    /** Lists subscription targets in Amazon DataZone. This call returns one page. Use listSubscriptionTargetsPages to read subsequent pages. */
+    listSubscriptionTargets: bindOperation(
+      listSubscriptionTargetsOperationDefinition,
+    ),
+    /** Lists subscriptions in Amazon DataZone. This call returns one page. Use listSubscriptionsPages to read subsequent pages. */
+    listSubscriptions: bindOperation(listSubscriptionsOperationDefinition),
+    /** Lists tags for the specified resource in Amazon DataZone. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Lists time series data points. This call returns one page. Use listTimeSeriesDataPointsPages to read subsequent pages. */
+    listTimeSeriesDataPoints: bindOperation(
+      listTimeSeriesDataPointsOperationDefinition,
+    ),
+    /** Posts a data lineage event. */
+    postLineageEvent: bindOperation(postLineageEventOperation()),
+    /** Posts time series data points to Amazon DataZone for the specified asset. */
+    postTimeSeriesDataPoints: bindOperation(
+      postTimeSeriesDataPointsOperation(),
+    ),
+    /** Creates data export configuration details. Success means AWS accepted the request. */
+    putDataExportConfiguration: bindOperation(
+      putDataExportConfigurationOperation(),
+    ),
+    /** Writes the configuration for the specified environment blueprint in Amazon DataZone. */
+    putEnvironmentBlueprintConfiguration: bindOperation(
+      putEnvironmentBlueprintConfigurationOperation(),
+    ),
+    /** Queries entities in the graph store. This call returns one page. Use queryGraphPages to read subsequent pages. */
+    queryGraph: bindOperation(queryGraphOperationDefinition),
+    /** Rejects automatically generated business-friendly metadata for your Amazon DataZone assets. */
+    rejectPredictions: bindOperation(rejectPredictionsOperation()),
+    /** Rejects the specified subscription request. */
+    rejectSubscriptionRequest: bindOperation(
+      rejectSubscriptionRequestOperation(),
+    ),
+    /** Removes an owner from an entity. Success means AWS accepted the request. */
+    removeEntityOwner: bindOperation(removeEntityOwnerOperation()),
+    /** Removes a policy grant. Success means AWS accepted the request. */
+    removePolicyGrant: bindOperation(removePolicyGrantOperation()),
+    /** Revokes a specified subscription in Amazon DataZone. */
+    revokeSubscription: bindOperation(revokeSubscriptionOperation()),
+    /** Searches for assets in Amazon DataZone. This call returns one page. Use searchPages to read subsequent pages. */
+    search: bindOperation(searchOperationDefinition),
+    /** Searches group profiles in Amazon DataZone. This call returns one page. Use searchGroupProfilesPages to read subsequent pages. */
+    searchGroupProfiles: bindOperation(searchGroupProfilesOperationDefinition),
+    /** Searches listings in Amazon DataZone. This call returns one page. Use searchListingsPages to read subsequent pages. */
+    searchListings: bindOperation(searchListingsOperationDefinition),
+    /** Searches for types in Amazon DataZone. This call returns one page. Use searchTypesPages to read subsequent pages. */
+    searchTypes: bindOperation(searchTypesOperationDefinition),
+    /** Searches user profiles in Amazon DataZone. This call returns one page. Use searchUserProfilesPages to read subsequent pages. */
+    searchUserProfiles: bindOperation(searchUserProfilesOperationDefinition),
+    /** Start the run of the specified data source in Amazon DataZone. */
+    startDataSourceRun: bindOperation(startDataSourceRunOperation()),
+    /** Starts the metadata generation run. */
+    startMetadataGenerationRun: bindOperation(
+      startMetadataGenerationRunOperation(),
+    ),
+    /** Starts a notebook export in Amazon SageMaker Unified Studio. This operation exports a notebook to a specified file format and stores the output in Amazon Simple Storage Service. */
+    startNotebookExport: bindOperation(startNotebookExportOperation()),
+    /** Starts a notebook import in Amazon SageMaker Unified Studio. This operation imports a notebook from an Amazon Simple Storage Service location into a project. */
+    startNotebookImport: bindOperation(startNotebookImportOperation()),
+    /** Starts a notebook run in Amazon SageMaker Unified Studio. A notebook run represents the execution of an Amazon SageMaker notebook within a project. You can configure compute, network, timeout, and environment settings for the run. */
+    startNotebookRun: bindOperation(startNotebookRunOperation()),
+    /** Starts a notebook sync in Amazon SageMaker Unified Studio. This operation syncs a notebook from a Git repository into a project. */
+    startNotebookSync: bindOperation(startNotebookSyncOperation()),
+    /** Stops a running notebook run in Amazon SageMaker Unified Studio. */
+    stopNotebookRun: bindOperation(stopNotebookRunOperation()),
+    /** Tags a resource in Amazon DataZone. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Untags a resource in Amazon DataZone. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates the account pool. */
+    updateAccountPool: bindOperation(updateAccountPoolOperation()),
+    /** Updates an asset filter. */
+    updateAssetFilter: bindOperation(updateAssetFilterOperation()),
+    /** Transfers the ownership of an asset to another project in the same Amazon DataZone domain. The transfer changes the asset's owning project and moves its published listing, subscriptions, and subscription grants to the target project. */
+    updateAssetOwner: bindOperation(updateAssetOwnerOperation()),
+    /** Updates a connection. In Amazon DataZone, a connection enables you to connect your resources (domains, projects, and environments) to external resources and services. */
+    updateConnection: bindOperation(updateConnectionOperation()),
+    /** Updates the specified data source in Amazon DataZone. */
+    updateDataSource: bindOperation(updateDataSourceOperation()),
+    /** Updates an existing user-created designation. Managed designations cannot be modified. Omit a field to leave its current value unchanged. */
+    updateDesignation: bindOperation(updateDesignationOperation()),
+    /** Updates a Amazon DataZone domain. */
+    updateDomain: bindOperation(updateDomainOperation()),
+    /** Updates the domain unit. */
+    updateDomainUnit: bindOperation(updateDomainUnitOperation()),
+    /** Updates the specified environment in Amazon DataZone. */
+    updateEnvironment: bindOperation(updateEnvironmentOperation()),
+    /** Updates an environment action. */
+    updateEnvironmentAction: bindOperation(updateEnvironmentActionOperation()),
+    /** Updates an environment blueprint in Amazon DataZone. */
+    updateEnvironmentBlueprint: bindOperation(
+      updateEnvironmentBlueprintOperation(),
+    ),
+    /** Updates the specified environment profile in Amazon DataZone. */
+    updateEnvironmentProfile: bindOperation(
+      updateEnvironmentProfileOperation(),
+    ),
+    /** Updates the business glossary in Amazon DataZone. */
+    updateGlossary: bindOperation(updateGlossaryOperation()),
+    /** Updates a business glossary term in Amazon DataZone. */
+    updateGlossaryTerm: bindOperation(updateGlossaryTermOperation()),
+    /** Updates the specified group profile in Amazon DataZone. */
+    updateGroupProfile: bindOperation(updateGroupProfileOperation()),
+    /** Updates a notebook in Amazon SageMaker Unified Studio. */
+    updateNotebook: bindOperation(updateNotebookOperation()),
+    /** Updates the specified project in Amazon DataZone. */
+    updateProject: bindOperation(updateProjectOperation()),
+    /** Updates a project profile. */
+    updateProjectProfile: bindOperation(updateProjectProfileOperation()),
+    /** Updates the owner of the root domain unit. Success means AWS accepted the request. */
+    updateRootDomainUnitOwner: bindOperation(
+      updateRootDomainUnitOwnerOperation(),
+    ),
+    /** Updates a rule. In Amazon DataZone, a rule is a formal agreement that enforces specific requirements across user workflows (e.g., publishing assets to the catalog, requesting subscriptions, creating projects) within the Amazon DataZone data portal. These rules help maintain consistency, ensure compliance, and uphold governance standards in data management processes. For instance, a metadata enforcement rule can specify the required information for creating a subscription request or publishing a data asset to the catalog, ensuring alignment with organizational standards. */
+    updateRule: bindOperation(updateRuleOperation()),
+    /** Updates the status of the specified subscription grant status in Amazon DataZone. */
+    updateSubscriptionGrantStatus: bindOperation(
+      updateSubscriptionGrantStatusOperation(),
+    ),
+    /** Updates a specified subscription request in Amazon DataZone. */
+    updateSubscriptionRequest: bindOperation(
+      updateSubscriptionRequestOperation(),
+    ),
+    /** Updates the specified subscription target in Amazon DataZone. */
+    updateSubscriptionTarget: bindOperation(
+      updateSubscriptionTargetOperation(),
+    ),
+    /** Updates the specified user profile in Amazon DataZone. */
+    updateUserProfile: bindOperation(updateUserProfileOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAccountPoolsPages: bindOperationPages(
+      listAccountPoolsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAccountsInAccountPoolPages: bindOperationPages(
+      listAccountsInAccountPoolOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAssetFiltersPages: bindOperationPages(
+      listAssetFiltersOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAssetRevisionsPages: bindOperationPages(
+      listAssetRevisionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listConnectionsPages: bindOperationPages(
+      listConnectionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDataProductRevisionsPages: bindOperationPages(
+      listDataProductRevisionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDataSourceRunActivitiesPages: bindOperationPages(
+      listDataSourceRunActivitiesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDataSourceRunsPages: bindOperationPages(
+      listDataSourceRunsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDataSourcesPages: bindOperationPages(
+      listDataSourcesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDesignationsPages: bindOperationPages(
+      listDesignationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDomainUnitsForParentPages: bindOperationPages(
+      listDomainUnitsForParentOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDomainsPages: bindOperationPages(listDomainsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listEntityOwnersPages: bindOperationPages(
+      listEntityOwnersOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listEnvironmentActionsPages: bindOperationPages(
+      listEnvironmentActionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listEnvironmentBlueprintConfigurationsPages: bindOperationPages(
+      listEnvironmentBlueprintConfigurationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listEnvironmentBlueprintsPages: bindOperationPages(
+      listEnvironmentBlueprintsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listEnvironmentProfilesPages: bindOperationPages(
+      listEnvironmentProfilesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listEnvironmentsPages: bindOperationPages(
+      listEnvironmentsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listJobRunsPages: bindOperationPages(listJobRunsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listLineageEventsPages: bindOperationPages(
+      listLineageEventsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listLineageNodeHistoryPages: bindOperationPages(
+      listLineageNodeHistoryOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listMetadataGenerationRunsPages: bindOperationPages(
+      listMetadataGenerationRunsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listNotebookRunsPages: bindOperationPages(
+      listNotebookRunsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listNotebooksPages: bindOperationPages(listNotebooksOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listNotificationsPages: bindOperationPages(
+      listNotificationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listPolicyGrantsPages: bindOperationPages(
+      listPolicyGrantsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listProjectMembershipsPages: bindOperationPages(
+      listProjectMembershipsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listProjectProfilesPages: bindOperationPages(
+      listProjectProfilesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listProjectsPages: bindOperationPages(listProjectsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRulesPages: bindOperationPages(listRulesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSubscriptionGrantsPages: bindOperationPages(
+      listSubscriptionGrantsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSubscriptionRequestsPages: bindOperationPages(
+      listSubscriptionRequestsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSubscriptionTargetsPages: bindOperationPages(
+      listSubscriptionTargetsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSubscriptionsPages: bindOperationPages(
+      listSubscriptionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTimeSeriesDataPointsPages: bindOperationPages(
+      listTimeSeriesDataPointsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    queryGraphPages: bindOperationPages(queryGraphOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchPages: bindOperationPages(searchOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchGroupProfilesPages: bindOperationPages(
+      searchGroupProfilesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchListingsPages: bindOperationPages(searchListingsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchTypesPages: bindOperationPages(searchTypesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchUserProfilesPages: bindOperationPages(
+      searchUserProfilesOperationDefinition,
+    ),
+  };
+});

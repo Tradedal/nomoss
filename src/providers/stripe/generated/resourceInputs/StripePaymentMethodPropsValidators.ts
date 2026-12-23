@@ -372,6 +372,7 @@ export type StripePaymentMethodPropsSchemaInputResourceInputAlternatives_2 =
   | "upi"
   | "us_bank_account"
   | "wechat_pay"
+  | "wero"
   | "zip";
 export type StripePaymentMethodPropsSchemaInputResourceInputProperties_56 = {
   readonly mandate_options?: {
@@ -387,11 +388,15 @@ export type StripePaymentMethodPropsSchemaInputResourceInputProperties_57 = {
   readonly account_type?: "checking" | "savings";
   readonly financial_connections_account?: string;
   readonly routing_number?: string;
+  readonly token?: string;
 } & { readonly [x: string]: Schema.Json };
 export type StripePaymentMethodPropsSchemaInputResourceInputProperties_58 = {
   readonly [x: string]: Schema.Json;
 };
 export type StripePaymentMethodPropsSchemaInputResourceInputProperties_59 = {
+  readonly [x: string]: Schema.Json;
+};
+export type StripePaymentMethodPropsSchemaInputResourceInputProperties_60 = {
   readonly [x: string]: Schema.Json;
 };
 
@@ -610,6 +615,10 @@ export const StripePaymentMethodPropsSchemaInputResourceInputProperties_10 =
       email: Schema.optionalKey(
         Schema.Union([
           Schema.String.check(
+            Schema.isMinLength(1).annotate({
+              expected: "a value with a length of at least 1",
+            }),
+          ).check(
             Schema.isMaxCodePoints(800).annotate({
               expected: "a string with at most 800 code points",
             }),
@@ -981,9 +990,29 @@ export const StripePaymentMethodPropsSchemaInputResourceInputProperties_25 =
       dob: Schema.optionalKey(
         Schema.StructWithRest(
           Schema.Struct({
-            day: Schema.Int,
-            month: Schema.Int,
-            year: Schema.Int,
+            day: Schema.Int.check(
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+            ).check(
+              Schema.isLessThanOrEqualTo(31).annotate({
+                expected: "a value less than or equal to 31",
+              }),
+            ),
+            month: Schema.Int.check(
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+            ).check(
+              Schema.isLessThanOrEqualTo(12).annotate({
+                expected: "a value less than or equal to 12",
+              }),
+            ),
+            year: Schema.Int.check(
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+            ),
           }),
           [
             Schema.Record(
@@ -1042,7 +1071,14 @@ export const StripePaymentMethodPropsSchemaInputResourceInputProperties_29 =
       "If this is a MB WAY PaymentMethod, this hash contains details about the MB WAY payment method.",
   });
 export const StripePaymentMethodPropsSchemaInputResourceInputProperties_30 =
-  Schema.Record(Schema.String, Schema.String).annotate({
+  Schema.Record(
+    Schema.String,
+    Schema.String.check(
+      Schema.isMaxCodePoints(500).annotate({
+        expected: "a string with at most 500 code points",
+      }),
+    ),
+  ).annotate({
     description:
       "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
   });
@@ -1470,6 +1506,7 @@ export const StripePaymentMethodPropsSchemaInputResourceInputAlternatives_2 =
     "upi",
     "us_bank_account",
     "wechat_pay",
+    "wero",
     "zip",
   ]).annotate({
     description:
@@ -1481,7 +1518,13 @@ export const StripePaymentMethodPropsSchemaInputResourceInputProperties_56 =
       mandate_options: Schema.optionalKey(
         Schema.StructWithRest(
           Schema.Struct({
-            amount: Schema.optionalKey(Schema.Int),
+            amount: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ),
+            ),
             amount_type: Schema.optionalKey(
               Schema.Literals(["fixed", "maximum"]),
             ),
@@ -1493,9 +1536,13 @@ export const StripePaymentMethodPropsSchemaInputResourceInputProperties_56 =
               ),
             ),
             end_date: Schema.optionalKey(
-              Schema.Number.annotate({ format: "unix-time" }).check(
-                Schema.isInt().annotate({ expected: "an integer" }),
-              ),
+              Schema.Number.annotate({ format: "unix-time" })
+                .check(Schema.isInt().annotate({ expected: "an integer" }))
+                .check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ),
             ),
           }),
           [
@@ -1548,6 +1595,13 @@ export const StripePaymentMethodPropsSchemaInputResourceInputProperties_57 =
           }),
         ),
       ),
+      token: Schema.optionalKey(
+        Schema.String.check(
+          Schema.isMaxCodePoints(5000).annotate({
+            expected: "a string with at most 5000 code points",
+          }),
+        ),
+      ),
     }),
     [
       Schema.Record(
@@ -1570,6 +1624,15 @@ export const StripePaymentMethodPropsSchemaInputResourceInputProperties_58 =
       "If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.",
   });
 export const StripePaymentMethodPropsSchemaInputResourceInputProperties_59 =
+  Schema.Record(
+    Schema.String,
+    Schema.Json.annotate({ expected: "JSON value" }),
+  ).annotate({
+    title: "param",
+    description:
+      "If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.",
+  });
+export const StripePaymentMethodPropsSchemaInputResourceInputProperties_60 =
   Schema.Record(
     Schema.String,
     Schema.Json.annotate({ expected: "JSON value" }),

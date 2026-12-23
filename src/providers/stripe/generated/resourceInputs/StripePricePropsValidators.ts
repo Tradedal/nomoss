@@ -93,9 +93,39 @@ export const StripePricePropsSchemaInputResourceInputProperties = Schema.Record(
         Schema.StructWithRest(
           Schema.Struct({
             enabled: Schema.Boolean,
-            maximum: Schema.optionalKey(Schema.Int),
-            minimum: Schema.optionalKey(Schema.Int),
-            preset: Schema.optionalKey(Schema.Int),
+            maximum: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(999999999999).annotate({
+                  expected: "a value less than or equal to 999999999999",
+                }),
+              ),
+            ),
+            minimum: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(999999999999).annotate({
+                  expected: "a value less than or equal to 999999999999",
+                }),
+              ),
+            ),
+            preset: Schema.optionalKey(
+              Schema.Int.check(
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(999999999999).annotate({
+                  expected: "a value less than or equal to 999999999999",
+                }),
+              ),
+            ),
           }),
           [
             Schema.Record(
@@ -112,15 +142,42 @@ export const StripePricePropsSchemaInputResourceInputProperties = Schema.Record(
         Schema.Array(
           Schema.StructWithRest(
             Schema.Struct({
-              flat_amount: Schema.optionalKey(Schema.Int),
+              flat_amount: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                    expected: "a value greater than or equal to 0",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                    expected: "a value less than or equal to 99999999999999",
+                  }),
+                ),
+              ),
               flat_amount_decimal: Schema.optionalKey(
                 Schema.String.annotate({ format: "decimal" }),
               ),
-              unit_amount: Schema.optionalKey(Schema.Int),
+              unit_amount: Schema.optionalKey(
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(0).annotate({
+                    expected: "a value greater than or equal to 0",
+                  }),
+                ).check(
+                  Schema.isLessThanOrEqualTo(99999999999999).annotate({
+                    expected: "a value less than or equal to 99999999999999",
+                  }),
+                ),
+              ),
               unit_amount_decimal: Schema.optionalKey(
                 Schema.String.annotate({ format: "decimal" }),
               ),
-              up_to: Schema.Union([Schema.Literal("inf"), Schema.Int]),
+              up_to: Schema.Union([
+                Schema.Literal("inf"),
+                Schema.Int.check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ),
+              ]),
             }),
             [
               Schema.Record(
@@ -131,7 +188,17 @@ export const StripePricePropsSchemaInputResourceInputProperties = Schema.Record(
           ).annotate({ title: "tier" }),
         ),
       ),
-      unit_amount: Schema.optionalKey(Schema.Int),
+      unit_amount: Schema.optionalKey(
+        Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ).check(
+          Schema.isLessThanOrEqualTo(99999999999999).annotate({
+            expected: "a value less than or equal to 99999999999999",
+          }),
+        ),
+      ),
       unit_amount_decimal: Schema.optionalKey(
         Schema.String.annotate({ format: "decimal" }),
       ),
@@ -143,17 +210,53 @@ export const StripePricePropsSchemaInputResourceInputProperties = Schema.Record(
       ),
     ],
   ).annotate({ title: "currency_option" }),
-).annotate({
-  description:
-    "Prices defined in each available currency option. Each key must be a three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html) and a [supported currency](https://stripe.com/docs/currencies).",
-});
+)
+  .annotate({
+    description:
+      "Prices defined in each available currency option. Each key must be a three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html) and a [supported currency](https://stripe.com/docs/currencies).",
+  })
+  .check(
+    Schema.isMinProperties(1).annotate({
+      expected: "a value with at least 1 entry",
+    }),
+  );
 export const StripePricePropsSchemaInputResourceInputProperties_1 =
   Schema.StructWithRest(
     Schema.Struct({
       enabled: Schema.Boolean,
-      maximum: Schema.optionalKey(Schema.Int),
-      minimum: Schema.optionalKey(Schema.Int),
-      preset: Schema.optionalKey(Schema.Int),
+      maximum: Schema.optionalKey(
+        Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ).check(
+          Schema.isLessThanOrEqualTo(999999999999).annotate({
+            expected: "a value less than or equal to 999999999999",
+          }),
+        ),
+      ),
+      minimum: Schema.optionalKey(
+        Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ).check(
+          Schema.isLessThanOrEqualTo(999999999999).annotate({
+            expected: "a value less than or equal to 999999999999",
+          }),
+        ),
+      ),
+      preset: Schema.optionalKey(
+        Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ).check(
+          Schema.isLessThanOrEqualTo(999999999999).annotate({
+            expected: "a value less than or equal to 999999999999",
+          }),
+        ),
+      ),
     }),
     [
       Schema.Record(
@@ -176,7 +279,14 @@ export const StripePricePropsSchemaInputResourceInputItems = Schema.Array(
   description: "Specifies which fields in the response should be expanded.",
 });
 export const StripePricePropsSchemaInputResourceInputProperties_2 =
-  Schema.Record(Schema.String, Schema.String).annotate({
+  Schema.Record(
+    Schema.String,
+    Schema.String.check(
+      Schema.isMaxCodePoints(500).annotate({
+        expected: "a string with at most 500 code points",
+      }),
+    ),
+  ).annotate({
     description:
       "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
   });
@@ -191,7 +301,16 @@ export const StripePricePropsSchemaInputResourceInputProperties_3 =
           }),
         ),
       ),
-      metadata: Schema.optionalKey(Schema.Record(Schema.String, Schema.String)),
+      metadata: Schema.optionalKey(
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(
+            Schema.isMaxCodePoints(500).annotate({
+              expected: "a string with at most 500 code points",
+            }),
+          ),
+        ),
+      ),
       name: Schema.String.check(
         Schema.isMaxCodePoints(5000).annotate({
           expected: "a string with at most 5000 code points",
@@ -256,7 +375,13 @@ export const StripePricePropsSchemaInputResourceInputProperties_4 =
   Schema.StructWithRest(
     Schema.Struct({
       interval: Schema.Literals(["day", "month", "week", "year"]),
-      interval_count: Schema.optionalKey(Schema.Int),
+      interval_count: Schema.optionalKey(
+        Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
+      ),
       meter: Schema.optionalKey(
         Schema.String.check(
           Schema.isMaxCodePoints(5000).annotate({
@@ -280,20 +405,47 @@ export const StripePricePropsSchemaInputResourceInputProperties_4 =
 export const StripePricePropsSchemaInputResourceInputAlternatives_1 =
   Schema.Literals(["exclusive", "inclusive", "unspecified"]).annotate({
     description:
-      "Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-categories-tax-behavior#setting-a-default-tax-behavior-(recommended)) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.",
+      "Only required if a [default tax behavior](https://docs.stripe.com/tax/products-prices-tax-codes-tax-behavior#set-default-tax-behavior) was not provided in the Stripe Tax settings. Specifies whether the price is considered inclusive of taxes or exclusive of taxes. One of `inclusive`, `exclusive`, or `unspecified`. Once specified as either `inclusive` or `exclusive`, it cannot be changed.",
   });
 export const StripePricePropsSchemaInputResourceInputItems_1 = Schema.Array(
   Schema.StructWithRest(
     Schema.Struct({
-      flat_amount: Schema.optionalKey(Schema.Int),
+      flat_amount: Schema.optionalKey(
+        Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ).check(
+          Schema.isLessThanOrEqualTo(99999999999999).annotate({
+            expected: "a value less than or equal to 99999999999999",
+          }),
+        ),
+      ),
       flat_amount_decimal: Schema.optionalKey(
         Schema.String.annotate({ format: "decimal" }),
       ),
-      unit_amount: Schema.optionalKey(Schema.Int),
+      unit_amount: Schema.optionalKey(
+        Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ).check(
+          Schema.isLessThanOrEqualTo(99999999999999).annotate({
+            expected: "a value less than or equal to 99999999999999",
+          }),
+        ),
+      ),
       unit_amount_decimal: Schema.optionalKey(
         Schema.String.annotate({ format: "decimal" }),
       ),
-      up_to: Schema.Union([Schema.Literal("inf"), Schema.Int]),
+      up_to: Schema.Union([
+        Schema.Literal("inf"),
+        Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
+      ]),
     }),
     [
       Schema.Record(
@@ -314,7 +466,11 @@ export const StripePricePropsSchemaInputResourceInputAlternatives_2 =
 export const StripePricePropsSchemaInputResourceInputProperties_5 =
   Schema.StructWithRest(
     Schema.Struct({
-      divide_by: Schema.Int,
+      divide_by: Schema.Int.check(
+        Schema.isGreaterThanOrEqualTo(2).annotate({
+          expected: "a value greater than or equal to 2",
+        }),
+      ),
       round: Schema.Literals(["down", "up"]),
     }),
     [

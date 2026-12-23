@@ -61,7 +61,12 @@ export const PostProductCatalogTrialOffersInput =
           relative: Schema.optionalKey(
             Schema.StructWithRest(
               Schema.Struct({
-                iterations: Schema.Number.check(Schema.isInt()),
+                iterations: Schema.Number.check(
+                  Schema.isInt(),
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ),
               }),
               [
                 Schema.Record(

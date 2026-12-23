@@ -1,0 +1,9 @@
+{
+  "serviceName": "AgentDiscovery",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/agent-discovery/service/2022-07-26/agent-discovery-2022-07-26.json",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "9d4c63b2c2548dade4e810e9668cca209de805aec697c04c03137c660f880272",
+    "serviceId": "com.amazonaws.agentdiscovery#BelfryGlobalDP"
+  }
+}

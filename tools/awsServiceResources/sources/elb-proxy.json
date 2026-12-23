@@ -1,0 +1,9 @@
+{
+  "serviceName": "ELBProxy",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/elb-proxy/service/2026-11-20/elb-proxy-2026-11-20.json",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "4269d64050c8b110589ce40bb54680cf6cbc25396152d886897faa357c4b5e68",
+    "serviceId": "com.amazonaws.elbproxy#ELBProxy"
+  }
+}

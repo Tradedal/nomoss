@@ -1,3 +1,14 @@
+import { StripeClient } from "@nomoss/stripe-sdk";
+import type {
+  GetTokensTokenInput,
+  GetTokensTokenOutput,
+} from "@nomoss/stripe-sdk/tokens";
+import {
+  GetTokensTokenOperation,
+  PostTokensInput,
+  PostTokensOperation,
+  type PostTokensOutput,
+} from "@nomoss/stripe-sdk/tokens";
 import { Context, Effect, Layer, Schema } from "effect";
 import {
   ResourceDeclaration,
@@ -5,20 +16,12 @@ import {
   type ResourceKey,
 } from "nomoss/core/resource/model";
 import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
-import { StripeClient } from "@nomoss/stripe-sdk";
 import type { StripeTokenPropsEntity } from "../resourceInputs/StripeTokenPropsEntitySchema.js";
 import type { StripeTokenProps } from "../resourceInputs/StripeTokenPropsSchema.js";
 import {
   type StripeTokenOutputs,
   StripeTokenOutputsSchema,
 } from "../resourceOutputs.js";
-import type { GetTokensTokenInput, GetTokensTokenOutput } from "@nomoss/stripe-sdk/tokens";
-import {
-  GetTokensTokenOperation,
-  PostTokensInput,
-  PostTokensOperation,
-  type PostTokensOutput,
-} from "@nomoss/stripe-sdk/tokens";
 
 /**
  * The projectStripeTokenOutputs function selects values to save

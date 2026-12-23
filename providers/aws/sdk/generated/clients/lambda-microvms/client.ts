@@ -3,66 +3,66 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { encodeKeys as FxSchema_encodeKeys } from "effect/Schema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { encodeKeys } from "effect/Schema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ConflictException as Schemas_ConflictException,
-  CreateMicrovmAuthTokenRequest as Schemas_CreateMicrovmAuthTokenRequest,
-  CreateMicrovmAuthTokenResponseContent as Schemas_CreateMicrovmAuthTokenResponseContent,
-  CreateMicrovmImageRequest as Schemas_CreateMicrovmImageRequest,
-  CreateMicrovmImageResponseContent as Schemas_CreateMicrovmImageResponseContent,
-  CreateMicrovmShellAuthTokenRequest as Schemas_CreateMicrovmShellAuthTokenRequest,
-  CreateMicrovmShellAuthTokenResponseContent as Schemas_CreateMicrovmShellAuthTokenResponseContent,
-  DeleteMicrovmImageInput as Schemas_DeleteMicrovmImageInput,
-  DeleteMicrovmImageResponseContent as Schemas_DeleteMicrovmImageResponseContent,
-  DeleteMicrovmImageVersionInput as Schemas_DeleteMicrovmImageVersionInput,
-  DeleteMicrovmImageVersionResponseContent as Schemas_DeleteMicrovmImageVersionResponseContent,
-  GetMicrovmImageBuildInput as Schemas_GetMicrovmImageBuildInput,
-  GetMicrovmImageBuildResponseContent as Schemas_GetMicrovmImageBuildResponseContent,
-  GetMicrovmImageInput as Schemas_GetMicrovmImageInput,
-  GetMicrovmImageResponseContent as Schemas_GetMicrovmImageResponseContent,
-  GetMicrovmImageVersionInput as Schemas_GetMicrovmImageVersionInput,
-  GetMicrovmImageVersionResponseContent as Schemas_GetMicrovmImageVersionResponseContent,
-  GetMicrovmRequest as Schemas_GetMicrovmRequest,
-  GetMicrovmResponseContent as Schemas_GetMicrovmResponseContent,
-  InsufficientCapacityException as Schemas_InsufficientCapacityException,
-  InternalServerException as Schemas_InternalServerException,
-  InvalidParameterValueException as Schemas_InvalidParameterValueException,
-  ListManagedMicrovmImagesInput as Schemas_ListManagedMicrovmImagesInput,
-  ListManagedMicrovmImagesResponseContent as Schemas_ListManagedMicrovmImagesResponseContent,
-  ListManagedMicrovmImageVersionsInput as Schemas_ListManagedMicrovmImageVersionsInput,
-  ListManagedMicrovmImageVersionsResponseContent as Schemas_ListManagedMicrovmImageVersionsResponseContent,
-  ListMicrovmImageBuildsInput as Schemas_ListMicrovmImageBuildsInput,
-  ListMicrovmImageBuildsResponseContent as Schemas_ListMicrovmImageBuildsResponseContent,
-  ListMicrovmImagesRequest as Schemas_ListMicrovmImagesRequest,
-  ListMicrovmImagesResponseContent as Schemas_ListMicrovmImagesResponseContent,
-  ListMicrovmImageVersionsInput as Schemas_ListMicrovmImageVersionsInput,
-  ListMicrovmImageVersionsResponseContent as Schemas_ListMicrovmImageVersionsResponseContent,
-  ListMicrovmsRequest as Schemas_ListMicrovmsRequest,
-  ListMicrovmsResponseContent as Schemas_ListMicrovmsResponseContent,
-  ListTagsRequest as Schemas_ListTagsRequest,
-  ListTagsResponseContent as Schemas_ListTagsResponseContent,
-  ResourceConflictException as Schemas_ResourceConflictException,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ResumeMicrovmRequest as Schemas_ResumeMicrovmRequest,
-  RunMicrovmRequest as Schemas_RunMicrovmRequest,
-  RunMicrovmResponseContent as Schemas_RunMicrovmResponseContent,
-  ServiceException as Schemas_ServiceException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  SuspendMicrovmRequest as Schemas_SuspendMicrovmRequest,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  TerminateMicrovmRequest as Schemas_TerminateMicrovmRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  TooManyRequestsException as Schemas_TooManyRequestsException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateMicrovmImageRequest as Schemas_UpdateMicrovmImageRequest,
-  UpdateMicrovmImageResponseContent as Schemas_UpdateMicrovmImageResponseContent,
-  UpdateMicrovmImageVersionRequest as Schemas_UpdateMicrovmImageVersionRequest,
-  UpdateMicrovmImageVersionResponseContent as Schemas_UpdateMicrovmImageVersionResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  ConflictException,
+  CreateMicrovmAuthTokenRequest,
+  CreateMicrovmAuthTokenResponseContent,
+  CreateMicrovmImageRequest,
+  CreateMicrovmImageResponseContent,
+  CreateMicrovmShellAuthTokenRequest,
+  CreateMicrovmShellAuthTokenResponseContent,
+  DeleteMicrovmImageInput,
+  DeleteMicrovmImageResponseContent,
+  DeleteMicrovmImageVersionInput,
+  DeleteMicrovmImageVersionResponseContent,
+  GetMicrovmImageBuildInput,
+  GetMicrovmImageBuildResponseContent,
+  GetMicrovmImageInput,
+  GetMicrovmImageResponseContent,
+  GetMicrovmImageVersionInput,
+  GetMicrovmImageVersionResponseContent,
+  GetMicrovmRequest,
+  GetMicrovmResponseContent,
+  InsufficientCapacityException,
+  InternalServerException,
+  InvalidParameterValueException,
+  ListManagedMicrovmImagesInput,
+  ListManagedMicrovmImagesResponseContent,
+  ListManagedMicrovmImageVersionsInput,
+  ListManagedMicrovmImageVersionsResponseContent,
+  ListMicrovmImageBuildsInput,
+  ListMicrovmImageBuildsResponseContent,
+  ListMicrovmImagesRequest,
+  ListMicrovmImagesResponseContent,
+  ListMicrovmImageVersionsInput,
+  ListMicrovmImageVersionsResponseContent,
+  ListMicrovmsRequest,
+  ListMicrovmsResponseContent,
+  ListTagsRequest,
+  ListTagsResponseContent,
+  ResourceConflictException,
+  ResourceNotFoundException,
+  ResumeMicrovmRequest,
+  RunMicrovmRequest,
+  RunMicrovmResponseContent,
+  ServiceException,
+  ServiceQuotaExceededException,
+  SuspendMicrovmRequest,
+  TagResourceRequest,
+  TerminateMicrovmRequest,
+  ThrottlingException,
+  TooManyRequestsException,
+  UntagResourceRequest,
+  UpdateMicrovmImageRequest,
+  UpdateMicrovmImageResponseContent,
+  UpdateMicrovmImageVersionRequest,
+  UpdateMicrovmImageVersionResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const lambdaMicroVMsService: AwsServiceDefinition = {
@@ -195,25 +195,25 @@ export const lambdaMicroVMsService: AwsServiceDefinition = {
 const lambdaMicroVMsErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const lambdaMicroVMsErrorConflictException = {
   name: "ConflictException",
-  retryable: null,
-  schema: Schemas_ConflictException,
+  retryable: {},
+  schema: ConflictException,
 };
 
 const lambdaMicroVMsErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const lambdaMicroVMsErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const lambdaMicroVMsErrorThrottlingException = {
@@ -221,49 +221,49 @@ const lambdaMicroVMsErrorThrottlingException = {
   retryable: {
     throttling: true,
   },
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const lambdaMicroVMsErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const lambdaMicroVMsErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const lambdaMicroVMsErrorInvalidParameterValueException = {
   name: "InvalidParameterValueException",
   retryable: null,
-  schema: Schemas_InvalidParameterValueException,
+  schema: InvalidParameterValueException,
 };
 
 const lambdaMicroVMsErrorServiceException = {
   name: "ServiceException",
   retryable: null,
-  schema: Schemas_ServiceException,
+  schema: ServiceException,
 };
 
 const lambdaMicroVMsErrorTooManyRequestsException = {
   name: "TooManyRequestsException",
   retryable: null,
-  schema: Schemas_TooManyRequestsException,
+  schema: TooManyRequestsException,
 };
 
 const lambdaMicroVMsErrorInsufficientCapacityException = {
   name: "InsufficientCapacityException",
   retryable: null,
-  schema: Schemas_InsufficientCapacityException,
+  schema: InsufficientCapacityException,
 };
 
 const lambdaMicroVMsErrorResourceConflictException = {
   name: "ResourceConflictException",
   retryable: null,
-  schema: Schemas_ResourceConflictException,
+  schema: ResourceConflictException,
 };
 
 const createMicrovmAuthTokenOperation = () =>
@@ -275,15 +275,15 @@ const createMicrovmAuthTokenOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateMicrovmAuthTokenRequest.mapFields(
-        FxStruct_pick(["microvmIdentifier"]),
+      params: CreateMicrovmAuthTokenRequest.mapFields(
+        pick(["microvmIdentifier"]),
       ),
-      payload: Schemas_CreateMicrovmAuthTokenRequest.mapFields(
-        FxStruct_pick(["expirationInMinutes", "allowedPorts"]),
+      payload: CreateMicrovmAuthTokenRequest.mapFields(
+        pick(["expirationInMinutes", "allowedPorts"]),
       ),
     },
-    input: Schemas_CreateMicrovmAuthTokenRequest,
-    output: Schemas_CreateMicrovmAuthTokenResponseContent,
+    input: CreateMicrovmAuthTokenRequest,
+    output: CreateMicrovmAuthTokenResponseContent,
     errors: [
       lambdaMicroVMsErrorAccessDeniedException,
       lambdaMicroVMsErrorConflictException,
@@ -304,8 +304,9 @@ const createMicrovmImageOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateMicrovmImageRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateMicrovmImageRequest.mapFields(
+        pick([
+          "kmsKeyIdentifier",
           "clientToken",
           "additionalOsCapabilities",
           "description",
@@ -324,8 +325,8 @@ const createMicrovmImageOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateMicrovmImageRequest,
-    output: Schemas_CreateMicrovmImageResponseContent,
+    input: CreateMicrovmImageRequest,
+    output: CreateMicrovmImageResponseContent,
     errors: [
       lambdaMicroVMsErrorAccessDeniedException,
       lambdaMicroVMsErrorConflictException,
@@ -346,15 +347,15 @@ const createMicrovmShellAuthTokenOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateMicrovmShellAuthTokenRequest.mapFields(
-        FxStruct_pick(["microvmIdentifier"]),
+      params: CreateMicrovmShellAuthTokenRequest.mapFields(
+        pick(["microvmIdentifier"]),
       ),
-      payload: Schemas_CreateMicrovmShellAuthTokenRequest.mapFields(
-        FxStruct_pick(["expirationInMinutes"]),
+      payload: CreateMicrovmShellAuthTokenRequest.mapFields(
+        pick(["expirationInMinutes"]),
       ),
     },
-    input: Schemas_CreateMicrovmShellAuthTokenRequest,
-    output: Schemas_CreateMicrovmShellAuthTokenResponseContent,
+    input: CreateMicrovmShellAuthTokenRequest,
+    output: CreateMicrovmShellAuthTokenResponseContent,
     errors: [
       lambdaMicroVMsErrorAccessDeniedException,
       lambdaMicroVMsErrorConflictException,
@@ -374,12 +375,10 @@ const deleteMicrovmImageOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteMicrovmImageInput.mapFields(
-        FxStruct_pick(["imageIdentifier"]),
-      ),
+      params: DeleteMicrovmImageInput.mapFields(pick(["imageIdentifier"])),
     },
-    input: Schemas_DeleteMicrovmImageInput,
-    output: Schemas_DeleteMicrovmImageResponseContent,
+    input: DeleteMicrovmImageInput,
+    output: DeleteMicrovmImageResponseContent,
     errors: [
       lambdaMicroVMsErrorAccessDeniedException,
       lambdaMicroVMsErrorConflictException,
@@ -399,12 +398,12 @@ const deleteMicrovmImageVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteMicrovmImageVersionInput.mapFields(
-        FxStruct_pick(["imageVersion", "imageIdentifier"]),
+      params: DeleteMicrovmImageVersionInput.mapFields(
+        pick(["imageVersion", "imageIdentifier"]),
       ),
     },
-    input: Schemas_DeleteMicrovmImageVersionInput,
-    output: Schemas_DeleteMicrovmImageVersionResponseContent,
+    input: DeleteMicrovmImageVersionInput,
+    output: DeleteMicrovmImageVersionResponseContent,
     errors: [
       lambdaMicroVMsErrorAccessDeniedException,
       lambdaMicroVMsErrorConflictException,
@@ -424,12 +423,10 @@ const getMicrovmOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetMicrovmRequest.mapFields(
-        FxStruct_pick(["microvmIdentifier"]),
-      ),
+      params: GetMicrovmRequest.mapFields(pick(["microvmIdentifier"])),
     },
-    input: Schemas_GetMicrovmRequest,
-    output: Schemas_GetMicrovmResponseContent,
+    input: GetMicrovmRequest,
+    output: GetMicrovmResponseContent,
     errors: [
       lambdaMicroVMsErrorAccessDeniedException,
       lambdaMicroVMsErrorInternalServerException,
@@ -448,12 +445,10 @@ const getMicrovmImageOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetMicrovmImageInput.mapFields(
-        FxStruct_pick(["imageIdentifier"]),
-      ),
+      params: GetMicrovmImageInput.mapFields(pick(["imageIdentifier"])),
     },
-    input: Schemas_GetMicrovmImageInput,
-    output: Schemas_GetMicrovmImageResponseContent,
+    input: GetMicrovmImageInput,
+    output: GetMicrovmImageResponseContent,
     errors: [
       lambdaMicroVMsErrorAccessDeniedException,
       lambdaMicroVMsErrorInternalServerException,
@@ -472,12 +467,12 @@ const getMicrovmImageBuildOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetMicrovmImageBuildInput.mapFields(
-        FxStruct_pick(["imageVersion", "imageIdentifier", "buildId"]),
+      params: GetMicrovmImageBuildInput.mapFields(
+        pick(["imageVersion", "imageIdentifier", "buildId"]),
       ),
     },
-    input: Schemas_GetMicrovmImageBuildInput,
-    output: Schemas_GetMicrovmImageBuildResponseContent,
+    input: GetMicrovmImageBuildInput,
+    output: GetMicrovmImageBuildResponseContent,
     errors: [
       lambdaMicroVMsErrorAccessDeniedException,
       lambdaMicroVMsErrorInternalServerException,
@@ -496,12 +491,12 @@ const getMicrovmImageVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetMicrovmImageVersionInput.mapFields(
-        FxStruct_pick(["imageVersion", "imageIdentifier"]),
+      params: GetMicrovmImageVersionInput.mapFields(
+        pick(["imageVersion", "imageIdentifier"]),
       ),
     },
-    input: Schemas_GetMicrovmImageVersionInput,
-    output: Schemas_GetMicrovmImageVersionResponseContent,
+    input: GetMicrovmImageVersionInput,
+    output: GetMicrovmImageVersionResponseContent,
     errors: [
       lambdaMicroVMsErrorAccessDeniedException,
       lambdaMicroVMsErrorInternalServerException,
@@ -524,15 +519,15 @@ const listManagedMicrovmImageVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListManagedMicrovmImageVersionsInput.mapFields(
-        FxStruct_pick(["imageIdentifier"]),
+      params: ListManagedMicrovmImageVersionsInput.mapFields(
+        pick(["imageIdentifier"]),
       ),
-      query: Schemas_ListManagedMicrovmImageVersionsInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListManagedMicrovmImageVersionsInput.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListManagedMicrovmImageVersionsInput,
-    output: Schemas_ListManagedMicrovmImageVersionsResponseContent,
+    input: ListManagedMicrovmImageVersionsInput,
+    output: ListManagedMicrovmImageVersionsResponseContent,
     errors: [
       lambdaMicroVMsErrorAccessDeniedException,
       lambdaMicroVMsErrorInternalServerException,
@@ -555,12 +550,12 @@ const listManagedMicrovmImagesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListManagedMicrovmImagesInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListManagedMicrovmImagesInput.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListManagedMicrovmImagesInput,
-    output: Schemas_ListManagedMicrovmImagesResponseContent,
+    input: ListManagedMicrovmImagesInput,
+    output: ListManagedMicrovmImagesResponseContent,
     errors: [
       lambdaMicroVMsErrorAccessDeniedException,
       lambdaMicroVMsErrorInternalServerException,
@@ -582,11 +577,11 @@ const listMicrovmImageBuildsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListMicrovmImageBuildsInput.mapFields(
-        FxStruct_pick(["imageVersion", "imageIdentifier"]),
+      params: ListMicrovmImageBuildsInput.mapFields(
+        pick(["imageVersion", "imageIdentifier"]),
       ),
-      query: Schemas_ListMicrovmImageBuildsInput.mapFields(
-        FxStruct_pick([
+      query: ListMicrovmImageBuildsInput.mapFields(
+        pick([
           "maxResults",
           "nextToken",
           "chipsetGeneration",
@@ -595,8 +590,8 @@ const listMicrovmImageBuildsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListMicrovmImageBuildsInput,
-    output: Schemas_ListMicrovmImageBuildsResponseContent,
+    input: ListMicrovmImageBuildsInput,
+    output: ListMicrovmImageBuildsResponseContent,
     errors: [
       lambdaMicroVMsErrorAccessDeniedException,
       lambdaMicroVMsErrorInternalServerException,
@@ -619,15 +614,15 @@ const listMicrovmImageVersionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListMicrovmImageVersionsInput.mapFields(
-        FxStruct_pick(["imageIdentifier"]),
+      params: ListMicrovmImageVersionsInput.mapFields(
+        pick(["imageIdentifier"]),
       ),
-      query: Schemas_ListMicrovmImageVersionsInput.mapFields(
-        FxStruct_pick(["maxResults", "nextToken"]),
+      query: ListMicrovmImageVersionsInput.mapFields(
+        pick(["maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListMicrovmImageVersionsInput,
-    output: Schemas_ListMicrovmImageVersionsResponseContent,
+    input: ListMicrovmImageVersionsInput,
+    output: ListMicrovmImageVersionsResponseContent,
     errors: [
       lambdaMicroVMsErrorAccessDeniedException,
       lambdaMicroVMsErrorInternalServerException,
@@ -650,12 +645,12 @@ const listMicrovmImagesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListMicrovmImagesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "nameFilter"]),
+      query: ListMicrovmImagesRequest.mapFields(
+        pick(["maxResults", "nextToken", "nameFilter"]),
       ),
     },
-    input: Schemas_ListMicrovmImagesRequest,
-    output: Schemas_ListMicrovmImagesResponseContent,
+    input: ListMicrovmImagesRequest,
+    output: ListMicrovmImagesResponseContent,
     errors: [
       lambdaMicroVMsErrorAccessDeniedException,
       lambdaMicroVMsErrorInternalServerException,
@@ -677,17 +672,12 @@ const listMicrovmsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListMicrovmsRequest.mapFields(
-        FxStruct_pick([
-          "imageVersion",
-          "imageIdentifier",
-          "maxResults",
-          "nextToken",
-        ]),
+      query: ListMicrovmsRequest.mapFields(
+        pick(["imageVersion", "imageIdentifier", "maxResults", "nextToken"]),
       ),
     },
-    input: Schemas_ListMicrovmsRequest,
-    output: Schemas_ListMicrovmsResponseContent,
+    input: ListMicrovmsRequest,
+    output: ListMicrovmsResponseContent,
     errors: [
       lambdaMicroVMsErrorAccessDeniedException,
       lambdaMicroVMsErrorInternalServerException,
@@ -706,10 +696,10 @@ const listTagsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsRequest.mapFields(FxStruct_pick(["Resource"])),
+      params: ListTagsRequest.mapFields(pick(["Resource"])),
     },
-    input: Schemas_ListTagsRequest,
-    output: Schemas_ListTagsResponseContent,
+    input: ListTagsRequest,
+    output: ListTagsResponseContent,
     errors: [
       lambdaMicroVMsErrorInvalidParameterValueException,
       lambdaMicroVMsErrorResourceNotFoundException,
@@ -731,12 +721,10 @@ const resumeMicrovmOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ResumeMicrovmRequest.mapFields(
-        FxStruct_pick(["microvmIdentifier"]),
-      ),
+      params: ResumeMicrovmRequest.mapFields(pick(["microvmIdentifier"])),
     },
-    input: Schemas_ResumeMicrovmRequest,
-    output: HttpApiSchema_Empty(200),
+    input: ResumeMicrovmRequest,
+    output: Empty(200),
     errors: [
       lambdaMicroVMsErrorAccessDeniedException,
       lambdaMicroVMsErrorConflictException,
@@ -757,12 +745,13 @@ const runMicrovmOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_RunMicrovmRequest.mapFields(
-        FxStruct_pick([
+      payload: RunMicrovmRequest.mapFields(
+        pick([
           "imageVersion",
           "runHookPayload",
           "imageIdentifier",
           "executionRoleArn",
+          "kmsKeyIdentifier",
           "clientToken",
           "idlePolicy",
           "ingressNetworkConnectors",
@@ -772,8 +761,8 @@ const runMicrovmOperation = () =>
         ]),
       ),
     },
-    input: Schemas_RunMicrovmRequest,
-    output: Schemas_RunMicrovmResponseContent,
+    input: RunMicrovmRequest,
+    output: RunMicrovmResponseContent,
     errors: [
       lambdaMicroVMsErrorAccessDeniedException,
       lambdaMicroVMsErrorConflictException,
@@ -795,12 +784,10 @@ const suspendMicrovmOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_SuspendMicrovmRequest.mapFields(
-        FxStruct_pick(["microvmIdentifier"]),
-      ),
+      params: SuspendMicrovmRequest.mapFields(pick(["microvmIdentifier"])),
     },
-    input: Schemas_SuspendMicrovmRequest,
-    output: HttpApiSchema_Empty(200),
+    input: SuspendMicrovmRequest,
+    output: Empty(200),
     errors: [
       lambdaMicroVMsErrorAccessDeniedException,
       lambdaMicroVMsErrorConflictException,
@@ -820,11 +807,11 @@ const tagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["Resource"])),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["Tags"])),
+      params: TagResourceRequest.mapFields(pick(["Resource"])),
+      payload: TagResourceRequest.mapFields(pick(["Tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: TagResourceRequest,
+    output: Empty(204),
     errors: [
       lambdaMicroVMsErrorInvalidParameterValueException,
       lambdaMicroVMsErrorResourceConflictException,
@@ -847,12 +834,10 @@ const terminateMicrovmOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TerminateMicrovmRequest.mapFields(
-        FxStruct_pick(["microvmIdentifier"]),
-      ),
+      params: TerminateMicrovmRequest.mapFields(pick(["microvmIdentifier"])),
     },
-    input: Schemas_TerminateMicrovmRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TerminateMicrovmRequest,
+    output: Empty(200),
     errors: [
       lambdaMicroVMsErrorAccessDeniedException,
       lambdaMicroVMsErrorConflictException,
@@ -872,19 +857,15 @@ const untagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["Resource"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["TagKeys"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: UntagResourceRequest.mapFields(pick(["Resource"])),
+      query: UntagResourceRequest.mapFields(pick(["TagKeys"])).pipe(
+        encodeKeys({
           TagKeys: "tagKeys",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: UntagResourceRequest,
+    output: Empty(204),
     errors: [
       lambdaMicroVMsErrorInvalidParameterValueException,
       lambdaMicroVMsErrorResourceConflictException,
@@ -908,11 +889,10 @@ const updateMicrovmImageOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateMicrovmImageRequest.mapFields(
-        FxStruct_pick(["imageIdentifier"]),
-      ),
-      payload: Schemas_UpdateMicrovmImageRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateMicrovmImageRequest.mapFields(pick(["imageIdentifier"])),
+      payload: UpdateMicrovmImageRequest.mapFields(
+        pick([
+          "kmsKeyIdentifier",
           "clientToken",
           "additionalOsCapabilities",
           "description",
@@ -929,8 +909,8 @@ const updateMicrovmImageOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateMicrovmImageRequest,
-    output: Schemas_UpdateMicrovmImageResponseContent,
+    input: UpdateMicrovmImageRequest,
+    output: UpdateMicrovmImageResponseContent,
     errors: [
       lambdaMicroVMsErrorAccessDeniedException,
       lambdaMicroVMsErrorConflictException,
@@ -951,15 +931,13 @@ const updateMicrovmImageVersionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateMicrovmImageVersionRequest.mapFields(
-        FxStruct_pick(["imageVersion", "imageIdentifier"]),
+      params: UpdateMicrovmImageVersionRequest.mapFields(
+        pick(["imageVersion", "imageIdentifier"]),
       ),
-      payload: Schemas_UpdateMicrovmImageVersionRequest.mapFields(
-        FxStruct_pick(["status"]),
-      ),
+      payload: UpdateMicrovmImageVersionRequest.mapFields(pick(["status"])),
     },
-    input: Schemas_UpdateMicrovmImageVersionRequest,
-    output: Schemas_UpdateMicrovmImageVersionResponseContent,
+    input: UpdateMicrovmImageVersionRequest,
+    output: UpdateMicrovmImageVersionResponseContent,
     errors: [
       lambdaMicroVMsErrorAccessDeniedException,
       lambdaMicroVMsErrorConflictException,
@@ -972,19 +950,19 @@ const updateMicrovmImageVersionOperation = () =>
 
 /** Creates an authentication token for accessing a running MicroVM. The token grants access to the specified ports on the MicroVM endpoint. */
 export const makeCreateMicrovmAuthToken = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(createMicrovmAuthTokenOperation()),
   );
 
 /** Creates a MicroVM image from the specified code artifact and base image. The build is asynchronous — the image transitions from CREATING to CREATED on success, or CREATE_FAILED on failure. Use GetMicrovmImage to poll for completion. */
 export const makeCreateMicrovmImage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(createMicrovmImageOperation()),
   );
 
 /** Creates a shell authentication token for interactive shell access to a running MicroVM. The MicroVM must have been run with the SHELL_INGRESS network connector attached. */
 export const makeCreateMicrovmShellAuthToken = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(
       createMicrovmShellAuthTokenOperation(),
     ),
@@ -992,13 +970,13 @@ export const makeCreateMicrovmShellAuthToken = () =>
 
 /** Deletes a MicroVM image. This operation is idempotent; deleting an image that has already been deleted succeeds without error. */
 export const makeDeleteMicrovmImage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(deleteMicrovmImageOperation()),
   );
 
 /** Deletes a specific version of a MicroVM image. This operation is idempotent; deleting a version that has already been deleted succeeds without error. */
 export const makeDeleteMicrovmImageVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(
       deleteMicrovmImageVersionOperation(),
     ),
@@ -1006,31 +984,31 @@ export const makeDeleteMicrovmImageVersion = () =>
 
 /** Retrieves the details of a specific MicroVM, including its state, endpoint, image information, and configuration. The state field is eventually consistent — determine readiness by connecting to the endpoint. */
 export const makeGetMicrovm = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(getMicrovmOperation()),
   );
 
 /** Retrieves the details of a MicroVM image, including its state, versions, and configuration. */
 export const makeGetMicrovmImage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(getMicrovmImageOperation()),
   );
 
 /** Retrieves the details of a specific MicroVM image build, including its state, target architecture, and snapshot information. */
 export const makeGetMicrovmImageBuild = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(getMicrovmImageBuildOperation()),
   );
 
 /** Retrieves the details of a specific version of a MicroVM image, including its configuration, state, and build information. */
 export const makeGetMicrovmImageVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(getMicrovmImageVersionOperation()),
   );
 
 /** Lists versions of a managed MicroVM image. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listManagedMicrovmImageVersionsPages to read subsequent pages. */
 export const makeListManagedMicrovmImageVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(
       listManagedMicrovmImageVersionsOperation(),
     ),
@@ -1038,7 +1016,7 @@ export const makeListManagedMicrovmImageVersions = () =>
 
 /** Lists AWS managed MicroVM images available for use as base images. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listManagedMicrovmImagesPages to read subsequent pages. */
 export const makeListManagedMicrovmImages = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(
       listManagedMicrovmImagesOperation(),
     ),
@@ -1046,13 +1024,13 @@ export const makeListManagedMicrovmImages = () =>
 
 /** Lists builds for a MicroVM image version with optional filtering by architecture and chipset. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listMicrovmImageBuildsPages to read subsequent pages. */
 export const makeListMicrovmImageBuilds = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(listMicrovmImageBuildsOperation()),
   );
 
 /** Lists versions of a MicroVM image. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listMicrovmImageVersionsPages to read subsequent pages. */
 export const makeListMicrovmImageVersions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(
       listMicrovmImageVersionsOperation(),
     ),
@@ -1060,74 +1038,74 @@ export const makeListMicrovmImageVersions = () =>
 
 /** Lists MicroVM images in the account with optional name filtering. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listMicrovmImagesPages to read subsequent pages. */
 export const makeListMicrovmImages = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(listMicrovmImagesOperation()),
   );
 
 /** Lists MicroVMs in the account with optional filtering by image and version. We recommend using pagination to ensure that the operation returns quickly and successfully. This call returns one page. Use listMicrovmsPages to read subsequent pages. */
 export const makeListMicrovms = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(listMicrovmsOperation()),
   );
 
 /** Lists the tags associated with a Lambda MicroVM resource. */
 export const makeListTags = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(listTagsOperation()),
   );
 
 /** Resumes a suspended MicroVM, restoring it to RUNNING state with all state intact. The MicroVM must be in SUSPENDED state. Success means AWS accepted the request. */
 export const makeResumeMicrovm = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(resumeMicrovmOperation()),
   );
 
 /** Runs a new MicroVM from the specified image. The MicroVM starts in PENDING state and transitions to RUNNING once provisioning completes. To connect, generate an authentication token using CreateMicrovmAuthToken. */
 export const makeRunMicrovm = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(runMicrovmOperation()),
   );
 
 /** Suspends a running MicroVM, preserving its full memory and disk state. The MicroVM transitions through SUSPENDING to SUSPENDED. To restore, call ResumeMicrovm or send traffic to the endpoint if autoResumeEnabled is true. Success means AWS accepted the request. */
 export const makeSuspendMicrovm = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(suspendMicrovmOperation()),
   );
 
 /** Adds tags to a Lambda MicroVM resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(tagResourceOperation()),
   );
 
 /** Terminates a MicroVM. This operation is idempotent; terminating a MicroVM that has already been terminated succeeds without error. Success means AWS accepted the request. */
 export const makeTerminateMicrovm = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(terminateMicrovmOperation()),
   );
 
 /** Removes tags from a Lambda MicroVM resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(untagResourceOperation()),
   );
 
 /** Updates the configuration of a MicroVM image and triggers a new version build. This operation uses PUT semantics — all required fields (codeArtifact, baseImageArn, buildRoleArn) must be provided with every request. */
 export const makeUpdateMicrovmImage = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(updateMicrovmImageOperation()),
   );
 
 /** Updates the status of a specific MicroVM image version. */
 export const makeUpdateMicrovmImageVersion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lambdaMicroVMsService)(
       updateMicrovmImageVersionOperation(),
     ),
   );
 
 /** The makeLambdaMicroVMsClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeLambdaMicroVMsClient = /* @__PURE__ */ FxEffect_map(
+export const makeLambdaMicroVMsClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(lambdaMicroVMsService);

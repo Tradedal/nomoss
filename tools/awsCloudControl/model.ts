@@ -69,6 +69,11 @@ export const OpenApiComponentName = OpenApiComponentReference.pipe(
   ),
 );
 
+const AwsRequestChecksum = Schema.Struct({
+  algorithmHeader: Schema.optionalKey(Schema.NonEmptyString),
+  whenSpecified: Schema.optionalKey(Schema.Literal(true)),
+});
+
 export const AwsRestXmlRequest = Schema.TaggedStruct("RestXml", {
   "x-aws-input": OpenApiComponentReference,
   "x-aws-output": Schema.optionalKey(OpenApiComponentReference),
@@ -93,12 +98,7 @@ export const AwsRestXmlRequest = Schema.TaggedStruct("RestXml", {
     greedyLabelIndex: Schema.optionalKey(
       Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
     ),
-    requestChecksum: Schema.optionalKey(
-      Schema.Struct({
-        algorithmHeader: Schema.optionalKey(Schema.NonEmptyString),
-        whenSpecified: Schema.optionalKey(Schema.Literal(true)),
-      }),
-    ),
+    requestChecksum: Schema.optionalKey(AwsRequestChecksum),
   }),
 });
 
@@ -140,6 +140,7 @@ export const AwsRpcRequest = Schema.TaggedStruct("Rpc", {
 export const AwsRestRequest = Schema.TaggedStruct("Rest", {
   "x-aws-input": OpenApiComponentReference,
   "x-aws-errors": Schema.Array(OpenApiComponentReference),
+  "x-aws-request-checksum": Schema.optionalKey(AwsRequestChecksum),
   "x-aws-http-bindings": Schema.Record(
     Schema.String,
     Schema.Struct({
@@ -280,6 +281,7 @@ export interface AwsOpenApiInvocation {
         readonly bindings: (typeof AwsRestRequest.Type)["x-aws-http-bindings"];
         readonly status: number;
         readonly body: boolean;
+        readonly requestChecksum?: (typeof AwsRestRequest.Type)["x-aws-request-checksum"];
         readonly requestBlob?: (typeof AwsRestRequest.Type)["x-aws-binary-request"];
         readonly response?: (typeof AwsRestRequest.Type)["x-aws-rest-response"];
       }

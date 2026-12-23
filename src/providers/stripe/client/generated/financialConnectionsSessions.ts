@@ -86,7 +86,12 @@ export const PostFinancialConnectionsSessionsInput =
         Schema.StructWithRest(
           Schema.Struct({
             accounts: Schema.Union([
-              Schema.Number.check(Schema.isInt()),
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1).annotate({
+                  expected: "a value greater than or equal to 1",
+                }),
+              ),
               Schema.Literal(""),
             ]),
           }),

@@ -4,30 +4,30 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  optionalKey,
   Array as Schema_Array,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMaxProperties as Schema_isMaxProperties,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isMinProperties as Schema_isMinProperties,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
-  Union as Schema_Union,
+  Struct,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws:ivschat:[a-z0-9-]+:[0-9]+:room\\/[a-zA-Z0-9-]+$",
       "u",
@@ -36,15 +36,15 @@ const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9]+$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9-_]*$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9-_]*$", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws:ivschat:[a-z0-9-]+:[0-9]+:logging-configuration\\/[a-zA-Z0-9-]+$",
       "u",
@@ -53,7 +53,7 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^$|^arn:aws:lambda:[a-z0-9-]+:[0-9]{12}:function:.+",
       "u",
@@ -62,7 +62,7 @@ const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws:ivschat:[a-z0-9-]+:[0-9]+:[a-z-]\\/[a-zA-Z0-9-]+$",
       "u",
@@ -71,27 +71,27 @@ const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-z0-9-.]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-z0-9-.]+$", "u")),
 );
 
 const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[\\.\\-_/#A-Za-z0-9]+$", "u")),
+  isPattern(new globalThis.RegExp("^[\\.\\-_/#A-Za-z0-9]+$", "u")),
 );
 
 const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9_.-]+$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_.-]+$", "u")),
 );
 
 export const CreateChatTokenResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      token: Schema_optionalKey(
+    Struct({
+      token: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "password" })),
       ),
-      tokenExpirationTime: Schema_optionalKey(
+      tokenExpirationTime: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      sessionExpirationTime: Schema_optionalKey(
+      sessionExpirationTime: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
     }),
@@ -101,7 +101,7 @@ export type CreateChatTokenResponseContent =
   typeof CreateChatTokenResponseContent.Type;
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
   }),
 );
@@ -114,10 +114,10 @@ export type PendingVerification = typeof PendingVerification.Type;
 
 export const DeleteLoggingConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       identifier: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
+        isMinLength(1),
+        isMaxCodePoints(128),
         schemaPattern_4,
       ),
     }),
@@ -127,20 +127,20 @@ export type DeleteLoggingConfigurationRequest =
   typeof DeleteLoggingConfigurationRequest.Type;
 
 export const DeleteMessageRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     roomIdentifier: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
+      isMinLength(1),
+      isMaxCodePoints(128),
       schemaPattern,
     ),
     id: Schema_String.check(
-      Schema_isMinCodePoints(12),
-      Schema_isMaxCodePoints(12),
+      isMinCodePoints(12),
+      isMaxCodePoints(12),
       schemaPattern_2,
     ),
-    reason: Schema_optionalKey(
+    reason: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
   }),
@@ -150,12 +150,12 @@ export type DeleteMessageRequest = typeof DeleteMessageRequest.Type;
 
 export const DeleteMessageResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      id: Schema_optionalKey(
+    Struct({
+      id: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(12),
-            Schema_isMaxCodePoints(12),
+            isMinCodePoints(12),
+            isMaxCodePoints(12),
             schemaPattern_2,
           ),
         ),
@@ -167,10 +167,10 @@ export type DeleteMessageResponseContent =
   typeof DeleteMessageResponseContent.Type;
 
 export const DeleteRoomRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     identifier: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
+      isMinLength(1),
+      isMaxCodePoints(128),
       schemaPattern,
     ),
   }),
@@ -179,19 +179,19 @@ export const DeleteRoomRequest = /* @__PURE__ */ initializeSchema(() =>
 export type DeleteRoomRequest = typeof DeleteRoomRequest.Type;
 
 export const DisconnectUserRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     roomIdentifier: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
+      isMinLength(1),
+      isMaxCodePoints(128),
       schemaPattern,
     ),
     userId: Schema_String.annotate({ format: "password" }).check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
+      isMinLength(1),
+      isMaxCodePoints(128),
     ),
-    reason: Schema_optionalKey(
+    reason: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(256)),
+        Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
       ),
     ),
   }),
@@ -210,23 +210,20 @@ export type GetRoomRequest = typeof GetRoomRequest.Type;
 
 export const ListLoggingConfigurationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      nextToken: Schema_optionalKey(
+    Struct({
+      nextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(1024),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
         ),
       ),
-      maxResults: Schema_optionalKey(
+      maxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(50).annotate({
+            isLessThanOrEqualTo(50).annotate({
               expected: "a value less than or equal to 50",
             }),
           ),
@@ -239,47 +236,44 @@ export type ListLoggingConfigurationsRequest =
   typeof ListLoggingConfigurationsRequest.Type;
 
 export const ListRoomsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(
+  Struct({
+    name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMaxCodePoints(128), schemaPattern_3),
+        Schema_String.check(isMaxCodePoints(128), schemaPattern_3),
       ),
     ),
-    nextToken: Schema_optionalKey(
+    nextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(1024),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
       ),
     ),
-    maxResults: Schema_optionalKey(
+    maxResults: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(50).annotate({
+          isLessThanOrEqualTo(50).annotate({
             expected: "a value less than or equal to 50",
           }),
         ),
       ),
     ),
-    messageReviewHandlerUri: Schema_optionalKey(
+    messageReviewHandlerUri: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(170),
+          isMinCodePoints(0),
+          isMaxCodePoints(170),
           schemaPattern_5,
         ),
       ),
     ),
-    loggingConfigurationIdentifier: Schema_optionalKey(
+    loggingConfigurationIdentifier: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(128),
+          isMinLength(1),
+          isMaxCodePoints(128),
           schemaPattern_4,
         ),
       ),
@@ -290,10 +284,10 @@ export const ListRoomsRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ListRoomsRequest = typeof ListRoomsRequest.Type;
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
+      isMinLength(1),
+      isMaxCodePoints(128),
       schemaPattern_6,
     ),
   }),
@@ -310,15 +304,15 @@ export const SendEventResponseContent = DeleteMessageResponseContent;
 export type SendEventResponseContent = typeof SendEventResponseContent.Type;
 
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
+      isMinLength(1),
+      isMaxCodePoints(128),
       schemaPattern_6,
     ),
     tagKeys: Schema_Array(
-      Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(128)),
-    ).check(Schema_isMinLength(0), Schema_isMaxLength(50)),
+      Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    ).check(isMinLength(0), isMaxLength(50)),
   }),
 );
 
@@ -334,7 +328,7 @@ export const ChatTokenAttributes = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_String)
     .annotate({ format: "password" })
     .check(
-      Schema_isPropertyNames(Schema_String).annotate({
+      isPropertyNames(Schema_String).annotate({
         identifier: "ChatTokenAttributes",
         expected: "an object with property names matching the schema",
       }),
@@ -356,7 +350,7 @@ export const ValidationExceptionReason = /* @__PURE__ */ initializeSchema(() =>
 export type ValidationExceptionReason = typeof ValidationExceptionReason.Type;
 
 export const ValidationExceptionField = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
     message: Schema_String,
   }).annotate({ identifier: "ValidationExceptionField" }),
@@ -367,16 +361,16 @@ export type ValidationExceptionField = typeof ValidationExceptionField.Type;
 export const Tags = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(
     Schema_String,
-    Schema_String.check(Schema_isMinCodePoints(0), Schema_isMaxCodePoints(256)),
+    Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
   ).check(
-    Schema_isMinProperties(0).annotate({
+    isMinProperties(0).annotate({
       expected: "a value with at least 0 entries",
     }),
-    Schema_isMaxProperties(50).annotate({
+    isMaxProperties(50).annotate({
       expected: "a value with at most 50 entries",
     }),
-    Schema_isPropertyNames(
-      Schema_String.check(Schema_isMinLength(1), Schema_isMaxCodePoints(128)),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
     ).annotate({
       identifier: "Tags",
       expected: "an object with property names matching the schema",
@@ -402,7 +396,7 @@ export type LoggingConfigurationState = typeof LoggingConfigurationState.Type;
 
 export const EventAttributes = /* @__PURE__ */ initializeSchema(() =>
   Schema_Record(Schema_String, Schema_String).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+    isPropertyNames(Schema_String).annotate({
       identifier: "EventAttributes",
       expected: "an object with property names matching the schema",
     }),
@@ -420,10 +414,10 @@ export type UpdateLoggingConfigurationState =
   typeof UpdateLoggingConfigurationState.Type;
 
 export const S3DestinationConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     bucketName: Schema_String.check(
-      Schema_isMinCodePoints(3),
-      Schema_isMaxCodePoints(63),
+      isMinCodePoints(3),
+      isMaxCodePoints(63),
       schemaPattern_7,
     ),
   }).annotate({ identifier: "S3DestinationConfiguration" }),
@@ -433,10 +427,10 @@ export type S3DestinationConfiguration = typeof S3DestinationConfiguration.Type;
 
 export const CloudWatchLogsDestinationConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       logGroupName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(512),
+        isMinLength(1),
+        isMaxCodePoints(512),
         schemaPattern_8,
       ),
     }).annotate({ identifier: "CloudWatchLogsDestinationConfiguration" }),
@@ -447,10 +441,10 @@ export type CloudWatchLogsDestinationConfiguration =
 
 export const FirehoseDestinationConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       deliveryStreamName: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(64),
+        isMinLength(1),
+        isMaxCodePoints(64),
         schemaPattern_9,
       ),
     }).annotate({ identifier: "FirehoseDestinationConfiguration" }),
@@ -466,40 +460,40 @@ export const FallbackResult = /* @__PURE__ */ initializeSchema(() =>
 export type FallbackResult = typeof FallbackResult.Type;
 
 export const CreateChatTokenRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     roomIdentifier: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
+      isMinLength(1),
+      isMaxCodePoints(128),
       schemaPattern,
     ),
     userId: Schema_String.annotate({ format: "password" }).check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
+      isMinLength(1),
+      isMaxCodePoints(128),
     ),
-    capabilities: Schema_optionalKey(
+    capabilities: optionalKey(
       optionalRestJsonMember(Schema_Array(ChatTokenCapability)),
     ),
-    sessionDurationInMinutes: Schema_optionalKey(
+    sessionDurationInMinutes: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(180).annotate({
+          isLessThanOrEqualTo(180).annotate({
             expected: "a value less than or equal to 180",
           }),
         ),
       ),
     ),
-    attributes: Schema_optionalKey(optionalRestJsonMember(ChatTokenAttributes)),
+    attributes: optionalKey(optionalRestJsonMember(ChatTokenAttributes)),
   }),
 );
 
 export type CreateChatTokenRequest = typeof CreateChatTokenRequest.Type;
 
 export const ResourceNotFoundException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
     resourceId: Schema_String.check(schemaPattern_2),
     resourceType: ResourceType,
@@ -514,7 +508,7 @@ export type ConflictException = typeof ConflictException.Type;
 
 export const ServiceQuotaExceededException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       message: Schema_String,
       resourceId: Schema_String.check(schemaPattern_2),
       resourceType: ResourceType,
@@ -530,10 +524,10 @@ export const ThrottlingException = ServiceQuotaExceededException;
 export type ThrottlingException = typeof ThrottlingException.Type;
 
 export const ValidationException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
     reason: ValidationExceptionReason,
-    fieldList: Schema_optionalKey(
+    fieldList: optionalKey(
       optionalRestJsonMember(Schema_Array(ValidationExceptionField)),
     ),
   }),
@@ -543,7 +537,7 @@ export type ValidationException = typeof ValidationException.Type;
 
 export const ListTagsForResourceResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       tags: Tags,
     }),
   );
@@ -552,10 +546,10 @@ export type ListTagsForResourceResponseContent =
   typeof ListTagsForResourceResponseContent.Type;
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     resourceArn: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
+      isMinLength(1),
+      isMaxCodePoints(128),
       schemaPattern_6,
     ),
     tags: Tags,
@@ -565,32 +559,29 @@ export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
 export type TagResourceRequest = typeof TagResourceRequest.Type;
 
 export const SendEventRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     roomIdentifier: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
+      isMinLength(1),
+      isMaxCodePoints(128),
       schemaPattern,
     ),
-    eventName: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(100),
-    ),
-    attributes: Schema_optionalKey(optionalRestJsonMember(EventAttributes)),
+    eventName: Schema_String.check(isMinLength(1), isMaxCodePoints(100)),
+    attributes: optionalKey(optionalRestJsonMember(EventAttributes)),
   }),
 );
 
 export type SendEventRequest = typeof SendEventRequest.Type;
 
 export const DestinationConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union(
+  Union(
     [
-      Schema_Struct({
+      Struct({
         s3: S3DestinationConfiguration,
       }).annotate({ title: "s3" }),
-      Schema_Struct({
+      Struct({
         cloudWatchLogs: CloudWatchLogsDestinationConfiguration,
       }).annotate({ title: "cloudWatchLogs" }),
-      Schema_Struct({
+      Struct({
         firehose: FirehoseDestinationConfiguration,
       }).annotate({ title: "firehose" }),
     ],
@@ -603,17 +594,17 @@ export const DestinationConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type DestinationConfiguration = typeof DestinationConfiguration.Type;
 
 export const MessageReviewHandler = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    uri: Schema_optionalKey(
+  Struct({
+    uri: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(170),
+          isMinCodePoints(0),
+          isMaxCodePoints(170),
           schemaPattern_5,
         ),
       ),
     ),
-    fallbackResult: Schema_optionalKey(optionalRestJsonMember(FallbackResult)),
+    fallbackResult: optionalKey(optionalRestJsonMember(FallbackResult)),
   }).annotate({ identifier: "MessageReviewHandler" }),
 );
 
@@ -621,14 +612,14 @@ export type MessageReviewHandler = typeof MessageReviewHandler.Type;
 
 export const CreateLoggingConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      name: Schema_optionalKey(
+    Struct({
+      name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(128), schemaPattern_3),
+          Schema_String.check(isMaxCodePoints(128), schemaPattern_3),
         ),
       ),
       destinationConfiguration: DestinationConfiguration,
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+      tags: optionalKey(optionalRestJsonMember(Tags)),
     }),
   );
 
@@ -637,43 +628,43 @@ export type CreateLoggingConfigurationRequest =
 
 export const CreateLoggingConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      arn: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(128),
+            isMinLength(1),
+            isMaxCodePoints(128),
             schemaPattern_4,
           ),
         ),
       ),
-      id: Schema_optionalKey(
+      id: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(12),
-            Schema_isMaxCodePoints(12),
+            isMinCodePoints(12),
+            isMaxCodePoints(12),
             schemaPattern_2,
           ),
         ),
       ),
-      createTime: Schema_optionalKey(
+      createTime: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      updateTime: Schema_optionalKey(
+      updateTime: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      name: Schema_optionalKey(
+      name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(128), schemaPattern_3),
+          Schema_String.check(isMaxCodePoints(128), schemaPattern_3),
         ),
       ),
-      destinationConfiguration: Schema_optionalKey(
+      destinationConfiguration: optionalKey(
         optionalRestJsonMember(DestinationConfiguration),
       ),
-      state: Schema_optionalKey(
+      state: optionalKey(
         optionalRestJsonMember(CreateLoggingConfigurationState),
       ),
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+      tags: optionalKey(optionalRestJsonMember(Tags)),
     }),
   );
 
@@ -682,43 +673,41 @@ export type CreateLoggingConfigurationResponseContent =
 
 export const GetLoggingConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      arn: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(128),
+            isMinLength(1),
+            isMaxCodePoints(128),
             schemaPattern_4,
           ),
         ),
       ),
-      id: Schema_optionalKey(
+      id: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(12),
-            Schema_isMaxCodePoints(12),
+            isMinCodePoints(12),
+            isMaxCodePoints(12),
             schemaPattern_2,
           ),
         ),
       ),
-      createTime: Schema_optionalKey(
+      createTime: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      updateTime: Schema_optionalKey(
+      updateTime: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      name: Schema_optionalKey(
+      name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(128), schemaPattern_3),
+          Schema_String.check(isMaxCodePoints(128), schemaPattern_3),
         ),
       ),
-      destinationConfiguration: Schema_optionalKey(
+      destinationConfiguration: optionalKey(
         optionalRestJsonMember(DestinationConfiguration),
       ),
-      state: Schema_optionalKey(
-        optionalRestJsonMember(LoggingConfigurationState),
-      ),
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+      state: optionalKey(optionalRestJsonMember(LoggingConfigurationState)),
+      tags: optionalKey(optionalRestJsonMember(Tags)),
     }),
   );
 
@@ -727,18 +716,18 @@ export type GetLoggingConfigurationResponseContent =
 
 export const UpdateLoggingConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       identifier: Schema_String.check(
-        Schema_isMinLength(1),
-        Schema_isMaxCodePoints(128),
+        isMinLength(1),
+        isMaxCodePoints(128),
         schemaPattern_4,
       ),
-      name: Schema_optionalKey(
+      name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(128), schemaPattern_3),
+          Schema_String.check(isMaxCodePoints(128), schemaPattern_3),
         ),
       ),
-      destinationConfiguration: Schema_optionalKey(
+      destinationConfiguration: optionalKey(
         optionalRestJsonMember(DestinationConfiguration),
       ),
     }),
@@ -749,43 +738,43 @@ export type UpdateLoggingConfigurationRequest =
 
 export const UpdateLoggingConfigurationResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      arn: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(128),
+            isMinLength(1),
+            isMaxCodePoints(128),
             schemaPattern_4,
           ),
         ),
       ),
-      id: Schema_optionalKey(
+      id: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(12),
-            Schema_isMaxCodePoints(12),
+            isMinCodePoints(12),
+            isMaxCodePoints(12),
             schemaPattern_2,
           ),
         ),
       ),
-      createTime: Schema_optionalKey(
+      createTime: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      updateTime: Schema_optionalKey(
+      updateTime: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      name: Schema_optionalKey(
+      name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(128), schemaPattern_3),
+          Schema_String.check(isMaxCodePoints(128), schemaPattern_3),
         ),
       ),
-      destinationConfiguration: Schema_optionalKey(
+      destinationConfiguration: optionalKey(
         optionalRestJsonMember(DestinationConfiguration),
       ),
-      state: Schema_optionalKey(
+      state: optionalKey(
         optionalRestJsonMember(UpdateLoggingConfigurationState),
       ),
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+      tags: optionalKey(optionalRestJsonMember(Tags)),
     }),
   );
 
@@ -794,43 +783,41 @@ export type UpdateLoggingConfigurationResponseContent =
 
 export const LoggingConfigurationSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      arn: Schema_optionalKey(
+    Struct({
+      arn: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(128),
+            isMinLength(1),
+            isMaxCodePoints(128),
             schemaPattern_4,
           ),
         ),
       ),
-      id: Schema_optionalKey(
+      id: optionalKey(
         optionalRestJsonMember(
           Schema_String.check(
-            Schema_isMinCodePoints(12),
-            Schema_isMaxCodePoints(12),
+            isMinCodePoints(12),
+            isMaxCodePoints(12),
             schemaPattern_2,
           ),
         ),
       ),
-      createTime: Schema_optionalKey(
+      createTime: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      updateTime: Schema_optionalKey(
+      updateTime: optionalKey(
         optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
       ),
-      name: Schema_optionalKey(
+      name: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(Schema_isMaxCodePoints(128), schemaPattern_3),
+          Schema_String.check(isMaxCodePoints(128), schemaPattern_3),
         ),
       ),
-      destinationConfiguration: Schema_optionalKey(
+      destinationConfiguration: optionalKey(
         optionalRestJsonMember(DestinationConfiguration),
       ),
-      state: Schema_optionalKey(
-        optionalRestJsonMember(LoggingConfigurationState),
-      ),
-      tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
+      state: optionalKey(optionalRestJsonMember(LoggingConfigurationState)),
+      tags: optionalKey(optionalRestJsonMember(Tags)),
     }).annotate({ identifier: "LoggingConfigurationSummary" }),
 );
 
@@ -838,51 +825,51 @@ export type LoggingConfigurationSummary =
   typeof LoggingConfigurationSummary.Type;
 
 export const CreateRoomRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    name: Schema_optionalKey(
+  Struct({
+    name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMaxCodePoints(128), schemaPattern_3),
+        Schema_String.check(isMaxCodePoints(128), schemaPattern_3),
       ),
     ),
-    maximumMessageRatePerSecond: Schema_optionalKey(
+    maximumMessageRatePerSecond: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    maximumMessageLength: Schema_optionalKey(
+    maximumMessageLength: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
       ),
     ),
-    messageReviewHandler: Schema_optionalKey(
+    messageReviewHandler: optionalKey(
       optionalRestJsonMember(MessageReviewHandler),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-    loggingConfigurationIdentifiers: Schema_optionalKey(
+    tags: optionalKey(optionalRestJsonMember(Tags)),
+    loggingConfigurationIdentifiers: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(128),
+            isMinLength(1),
+            isMaxCodePoints(128),
             schemaPattern_4,
           ),
-        ).check(Schema_isMinLength(0), Schema_isMaxLength(3)),
+        ).check(isMinLength(0), isMaxLength(3)),
       ),
     ),
   }),
@@ -891,75 +878,75 @@ export const CreateRoomRequest = /* @__PURE__ */ initializeSchema(() =>
 export type CreateRoomRequest = typeof CreateRoomRequest.Type;
 
 export const CreateRoomResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(128),
+          isMinLength(1),
+          isMaxCodePoints(128),
           schemaPattern,
         ),
       ),
     ),
-    id: Schema_optionalKey(
+    id: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(12),
-          Schema_isMaxCodePoints(12),
+          isMinCodePoints(12),
+          isMaxCodePoints(12),
           schemaPattern_2,
         ),
       ),
     ),
-    name: Schema_optionalKey(
+    name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMaxCodePoints(128), schemaPattern_3),
+        Schema_String.check(isMaxCodePoints(128), schemaPattern_3),
       ),
     ),
-    createTime: Schema_optionalKey(
+    createTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    updateTime: Schema_optionalKey(
+    updateTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    maximumMessageRatePerSecond: Schema_optionalKey(
+    maximumMessageRatePerSecond: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    maximumMessageLength: Schema_optionalKey(
+    maximumMessageLength: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
       ),
     ),
-    messageReviewHandler: Schema_optionalKey(
+    messageReviewHandler: optionalKey(
       optionalRestJsonMember(MessageReviewHandler),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-    loggingConfigurationIdentifiers: Schema_optionalKey(
+    tags: optionalKey(optionalRestJsonMember(Tags)),
+    loggingConfigurationIdentifiers: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(128),
+            isMinLength(1),
+            isMaxCodePoints(128),
             schemaPattern_4,
           ),
-        ).check(Schema_isMinLength(0), Schema_isMaxLength(3)),
+        ).check(isMinLength(0), isMaxLength(3)),
       ),
     ),
   }),
@@ -972,55 +959,55 @@ export const GetRoomResponseContent = CreateRoomResponseContent;
 export type GetRoomResponseContent = typeof GetRoomResponseContent.Type;
 
 export const UpdateRoomRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     identifier: Schema_String.check(
-      Schema_isMinLength(1),
-      Schema_isMaxCodePoints(128),
+      isMinLength(1),
+      isMaxCodePoints(128),
       schemaPattern,
     ),
-    name: Schema_optionalKey(
+    name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMaxCodePoints(128), schemaPattern_3),
+        Schema_String.check(isMaxCodePoints(128), schemaPattern_3),
       ),
     ),
-    maximumMessageRatePerSecond: Schema_optionalKey(
+    maximumMessageRatePerSecond: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(100).annotate({
+          isLessThanOrEqualTo(100).annotate({
             expected: "a value less than or equal to 100",
           }),
         ),
       ),
     ),
-    maximumMessageLength: Schema_optionalKey(
+    maximumMessageLength: optionalKey(
       optionalRestJsonMember(
         Schema_Number.check(
           Schema_isFinite(),
-          Schema_isGreaterThanOrEqualTo(1).annotate({
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema_isLessThanOrEqualTo(500).annotate({
+          isLessThanOrEqualTo(500).annotate({
             expected: "a value less than or equal to 500",
           }),
         ),
       ),
     ),
-    messageReviewHandler: Schema_optionalKey(
+    messageReviewHandler: optionalKey(
       optionalRestJsonMember(MessageReviewHandler),
     ),
-    loggingConfigurationIdentifiers: Schema_optionalKey(
+    loggingConfigurationIdentifiers: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(128),
+            isMinLength(1),
+            isMaxCodePoints(128),
             schemaPattern_4,
           ),
-        ).check(Schema_isMinLength(0), Schema_isMaxLength(3)),
+        ).check(isMinLength(0), isMaxLength(3)),
       ),
     ),
   }),
@@ -1033,49 +1020,49 @@ export const UpdateRoomResponseContent = CreateRoomResponseContent;
 export type UpdateRoomResponseContent = typeof UpdateRoomResponseContent.Type;
 
 export const RoomSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinLength(1),
-          Schema_isMaxCodePoints(128),
+          isMinLength(1),
+          isMaxCodePoints(128),
           schemaPattern,
         ),
       ),
     ),
-    id: Schema_optionalKey(
+    id: optionalKey(
       optionalRestJsonMember(
         Schema_String.check(
-          Schema_isMinCodePoints(12),
-          Schema_isMaxCodePoints(12),
+          isMinCodePoints(12),
+          isMaxCodePoints(12),
           schemaPattern_2,
         ),
       ),
     ),
-    name: Schema_optionalKey(
+    name: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(Schema_isMaxCodePoints(128), schemaPattern_3),
+        Schema_String.check(isMaxCodePoints(128), schemaPattern_3),
       ),
     ),
-    messageReviewHandler: Schema_optionalKey(
+    messageReviewHandler: optionalKey(
       optionalRestJsonMember(MessageReviewHandler),
     ),
-    createTime: Schema_optionalKey(
+    createTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    updateTime: Schema_optionalKey(
+    updateTime: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "date-time" })),
     ),
-    tags: Schema_optionalKey(optionalRestJsonMember(Tags)),
-    loggingConfigurationIdentifiers: Schema_optionalKey(
+    tags: optionalKey(optionalRestJsonMember(Tags)),
+    loggingConfigurationIdentifiers: optionalKey(
       optionalRestJsonMember(
         Schema_Array(
           Schema_String.check(
-            Schema_isMinLength(1),
-            Schema_isMaxCodePoints(128),
+            isMinLength(1),
+            isMaxCodePoints(128),
             schemaPattern_4,
           ),
-        ).check(Schema_isMinLength(0), Schema_isMaxLength(3)),
+        ).check(isMinLength(0), isMaxLength(3)),
       ),
     ),
   }).annotate({ identifier: "RoomSummary" }),
@@ -1085,14 +1072,11 @@ export type RoomSummary = typeof RoomSummary.Type;
 
 export const ListLoggingConfigurationsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       loggingConfigurations: Schema_Array(LoggingConfigurationSummary),
-      nextToken: Schema_optionalKey(
+      nextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(1024),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
         ),
       ),
     }),
@@ -1102,14 +1086,11 @@ export type ListLoggingConfigurationsResponseContent =
   typeof ListLoggingConfigurationsResponseContent.Type;
 
 export const ListRoomsResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     rooms: Schema_Array(RoomSummary),
-    nextToken: Schema_optionalKey(
+    nextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(1024),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(1024)),
       ),
     ),
   }),

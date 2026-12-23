@@ -1,9 +1,174 @@
-import { awsHttpApiClient as AwsClient } from "@nomoss/aws-sdk-core";
+import {
+  awsHttpApiClient as AwsClient,
+  awsHttpOperationClient as AwsOperationClient,
+} from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import * as FxEffect from "effect/Effect";
-import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
-import * as Schemas from "./schemas.js";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
+import {
+  AccessDeniedException,
+  AssociateFirewallRuleGroupRequest,
+  AssociateFirewallRuleGroupResponse,
+  AssociateResolverEndpointIpAddressRequest,
+  AssociateResolverEndpointIpAddressResponse,
+  AssociateResolverQueryLogConfigRequest,
+  AssociateResolverQueryLogConfigResponse,
+  AssociateResolverRuleRequest,
+  AssociateResolverRuleResponse,
+  BatchCreateFirewallRuleRequest,
+  BatchCreateFirewallRuleResponse,
+  BatchDeleteFirewallRuleRequest,
+  BatchDeleteFirewallRuleResponse,
+  BatchUpdateFirewallRuleRequest,
+  BatchUpdateFirewallRuleResponse,
+  ConflictException,
+  CreateFirewallDomainListRequest,
+  CreateFirewallDomainListResponse,
+  CreateFirewallRuleGroupRequest,
+  CreateFirewallRuleGroupResponse,
+  CreateFirewallRuleRequest,
+  CreateFirewallRuleResponse,
+  CreateOutpostResolverRequest,
+  CreateOutpostResolverResponse,
+  CreateResolverEndpointRequest,
+  CreateResolverEndpointResponse,
+  CreateResolverQueryLogConfigRequest,
+  CreateResolverQueryLogConfigResponse,
+  CreateResolverRuleRequest,
+  CreateResolverRuleResponse,
+  DeleteFirewallDomainListRequest,
+  DeleteFirewallDomainListResponse,
+  DeleteFirewallRuleGroupRequest,
+  DeleteFirewallRuleGroupResponse,
+  DeleteFirewallRuleRequest,
+  DeleteFirewallRuleResponse,
+  DeleteOutpostResolverRequest,
+  DeleteOutpostResolverResponse,
+  DeleteResolverEndpointRequest,
+  DeleteResolverEndpointResponse,
+  DeleteResolverQueryLogConfigRequest,
+  DeleteResolverQueryLogConfigResponse,
+  DeleteResolverRuleRequest,
+  DeleteResolverRuleResponse,
+  DisassociateFirewallRuleGroupRequest,
+  DisassociateFirewallRuleGroupResponse,
+  DisassociateResolverEndpointIpAddressRequest,
+  DisassociateResolverEndpointIpAddressResponse,
+  DisassociateResolverQueryLogConfigRequest,
+  DisassociateResolverQueryLogConfigResponse,
+  DisassociateResolverRuleRequest,
+  DisassociateResolverRuleResponse,
+  GetFirewallConfigRequest,
+  GetFirewallConfigResponse,
+  GetFirewallDomainListRequest,
+  GetFirewallDomainListResponse,
+  GetFirewallRuleGroupAssociationRequest,
+  GetFirewallRuleGroupAssociationResponse,
+  GetFirewallRuleGroupPolicyRequest,
+  GetFirewallRuleGroupPolicyResponse,
+  GetFirewallRuleGroupRequest,
+  GetFirewallRuleGroupResponse,
+  GetOutpostResolverRequest,
+  GetOutpostResolverResponse,
+  GetResolverConfigRequest,
+  GetResolverConfigResponse,
+  GetResolverDnssecConfigRequest,
+  GetResolverDnssecConfigResponse,
+  GetResolverEndpointRequest,
+  GetResolverEndpointResponse,
+  GetResolverQueryLogConfigAssociationRequest,
+  GetResolverQueryLogConfigAssociationResponse,
+  GetResolverQueryLogConfigPolicyRequest,
+  GetResolverQueryLogConfigPolicyResponse,
+  GetResolverQueryLogConfigRequest,
+  GetResolverQueryLogConfigResponse,
+  GetResolverRuleAssociationRequest,
+  GetResolverRuleAssociationResponse,
+  GetResolverRulePolicyRequest,
+  GetResolverRulePolicyResponse,
+  GetResolverRuleRequest,
+  GetResolverRuleResponse,
+  ImportFirewallDomainsRequest,
+  ImportFirewallDomainsResponse,
+  InternalServiceErrorException,
+  InvalidNextTokenException,
+  InvalidParameterException,
+  InvalidPolicyDocument,
+  InvalidRequestException,
+  InvalidTagException,
+  LimitExceededException,
+  ListFirewallConfigsRequest,
+  ListFirewallConfigsResponse,
+  ListFirewallDomainListsRequest,
+  ListFirewallDomainListsResponse,
+  ListFirewallDomainsRequest,
+  ListFirewallDomainsResponse,
+  ListFirewallRuleDomainsRequest,
+  ListFirewallRuleDomainsResponse,
+  ListFirewallRuleGroupAssociationsRequest,
+  ListFirewallRuleGroupAssociationsResponse,
+  ListFirewallRuleGroupsRequest,
+  ListFirewallRuleGroupsResponse,
+  ListFirewallRulesRequest,
+  ListFirewallRulesResponse,
+  ListFirewallRuleTypesRequest,
+  ListFirewallRuleTypesResponse,
+  ListOutpostResolversRequest,
+  ListOutpostResolversResponse,
+  ListResolverConfigsRequest,
+  ListResolverConfigsResponse,
+  ListResolverDnssecConfigsRequest,
+  ListResolverDnssecConfigsResponse,
+  ListResolverEndpointIpAddressesRequest,
+  ListResolverEndpointIpAddressesResponse,
+  ListResolverEndpointsRequest,
+  ListResolverEndpointsResponse,
+  ListResolverQueryLogConfigAssociationsRequest,
+  ListResolverQueryLogConfigAssociationsResponse,
+  ListResolverQueryLogConfigsRequest,
+  ListResolverQueryLogConfigsResponse,
+  ListResolverRuleAssociationsRequest,
+  ListResolverRuleAssociationsResponse,
+  ListResolverRulesRequest,
+  ListResolverRulesResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  PutFirewallRuleGroupPolicyRequest,
+  PutFirewallRuleGroupPolicyResponse,
+  PutResolverQueryLogConfigPolicyRequest,
+  PutResolverQueryLogConfigPolicyResponse,
+  PutResolverRulePolicyRequest,
+  PutResolverRulePolicyResponse,
+  ResourceExistsException,
+  ResourceInUseException,
+  ResourceNotFoundException,
+  ResourceUnavailableException,
+  ServiceQuotaExceededException,
+  TagResourceRequest,
+  ThrottlingException,
+  UnknownResourceException,
+  UntagResourceRequest,
+  UpdateFirewallConfigRequest,
+  UpdateFirewallConfigResponse,
+  UpdateFirewallDomainsRequest,
+  UpdateFirewallDomainsResponse,
+  UpdateFirewallRuleGroupAssociationRequest,
+  UpdateFirewallRuleGroupAssociationResponse,
+  UpdateFirewallRuleRequest,
+  UpdateFirewallRuleResponse,
+  UpdateOutpostResolverRequest,
+  UpdateOutpostResolverResponse,
+  UpdateResolverConfigRequest,
+  UpdateResolverConfigResponse,
+  UpdateResolverDnssecConfigRequest,
+  UpdateResolverDnssecConfigResponse,
+  UpdateResolverEndpointRequest,
+  UpdateResolverEndpointResponse,
+  UpdateResolverRuleRequest,
+  UpdateResolverRuleResponse,
+  ValidationException,
+} from "./schemas.js";
 
 export const route53ResolverService: AwsServiceDefinition = {
   service: "com.amazonaws.route53resolver#Route53Resolver",
@@ -139,103 +304,103 @@ export const route53ResolverService: AwsServiceDefinition = {
 const route53ResolverErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas.AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const route53ResolverErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas.ConflictException,
+  schema: ConflictException,
 };
 
 const route53ResolverErrorInternalServiceErrorException = {
   name: "InternalServiceErrorException",
   retryable: null,
-  schema: Schemas.InternalServiceErrorException,
+  schema: InternalServiceErrorException,
 };
 
 const route53ResolverErrorLimitExceededException = {
   name: "LimitExceededException",
   retryable: null,
-  schema: Schemas.LimitExceededException,
+  schema: LimitExceededException,
 };
 
 const route53ResolverErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas.ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const route53ResolverErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas.ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const route53ResolverErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas.ValidationException,
+  schema: ValidationException,
 };
 
 const route53ResolverErrorInvalidParameterException = {
   name: "InvalidParameterException",
   retryable: null,
-  schema: Schemas.InvalidParameterException,
+  schema: InvalidParameterException,
 };
 
 const route53ResolverErrorInvalidRequestException = {
   name: "InvalidRequestException",
   retryable: null,
-  schema: Schemas.InvalidRequestException,
+  schema: InvalidRequestException,
 };
 
 const route53ResolverErrorResourceExistsException = {
   name: "ResourceExistsException",
   retryable: null,
-  schema: Schemas.ResourceExistsException,
+  schema: ResourceExistsException,
 };
 
 const route53ResolverErrorResourceUnavailableException = {
   name: "ResourceUnavailableException",
   retryable: null,
-  schema: Schemas.ResourceUnavailableException,
+  schema: ResourceUnavailableException,
 };
 
 const route53ResolverErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas.ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const route53ResolverErrorResourceInUseException = {
   name: "ResourceInUseException",
   retryable: null,
-  schema: Schemas.ResourceInUseException,
+  schema: ResourceInUseException,
 };
 
 const route53ResolverErrorUnknownResourceException = {
   name: "UnknownResourceException",
   retryable: null,
-  schema: Schemas.UnknownResourceException,
+  schema: UnknownResourceException,
 };
 
 const route53ResolverErrorInvalidNextTokenException = {
   name: "InvalidNextTokenException",
   retryable: null,
-  schema: Schemas.InvalidNextTokenException,
+  schema: InvalidNextTokenException,
 };
 
 const route53ResolverErrorInvalidPolicyDocument = {
   name: "InvalidPolicyDocument",
   retryable: null,
-  schema: Schemas.InvalidPolicyDocument,
+  schema: InvalidPolicyDocument,
 };
 
 const route53ResolverErrorInvalidTagException = {
   name: "InvalidTagException",
   retryable: null,
-  schema: Schemas.InvalidTagException,
+  schema: InvalidTagException,
 };
 
 const associateFirewallRuleGroupOperation = () =>
@@ -249,14 +414,14 @@ const associateFirewallRuleGroupOperation = () =>
     },
     idempotencyTokens: ["CreatorRequestId"],
     requestFields: {
-      payload: Schemas.AssociateFirewallRuleGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AssociateFirewallRuleGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AssociateFirewallRuleGroupRequest,
-    output: Schemas.AssociateFirewallRuleGroupResponse,
+    input: AssociateFirewallRuleGroupRequest,
+    output: AssociateFirewallRuleGroupResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorConflictException,
@@ -278,15 +443,16 @@ const associateResolverEndpointIpAddressOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AssociateResolverEndpointIpAddressRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AssociateResolverEndpointIpAddressRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AssociateResolverEndpointIpAddressRequest,
-    output: Schemas.AssociateResolverEndpointIpAddressResponse,
+    input: AssociateResolverEndpointIpAddressRequest,
+    output: AssociateResolverEndpointIpAddressResponse,
     errors: [
+      route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
       route53ResolverErrorInvalidParameterException,
       route53ResolverErrorInvalidRequestException,
@@ -307,14 +473,14 @@ const associateResolverQueryLogConfigOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AssociateResolverQueryLogConfigRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AssociateResolverQueryLogConfigRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AssociateResolverQueryLogConfigRequest,
-    output: Schemas.AssociateResolverQueryLogConfigResponse,
+    input: AssociateResolverQueryLogConfigRequest,
+    output: AssociateResolverQueryLogConfigResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -337,15 +503,16 @@ const associateResolverRuleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.AssociateResolverRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: AssociateResolverRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.AssociateResolverRuleRequest,
-    output: Schemas.AssociateResolverRuleResponse,
+    input: AssociateResolverRuleRequest,
+    output: AssociateResolverRuleResponse,
     errors: [
+      route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
       route53ResolverErrorInvalidParameterException,
       route53ResolverErrorInvalidRequestException,
@@ -367,14 +534,14 @@ const batchCreateFirewallRuleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchCreateFirewallRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchCreateFirewallRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchCreateFirewallRuleRequest,
-    output: Schemas.BatchCreateFirewallRuleResponse,
+    input: BatchCreateFirewallRuleRequest,
+    output: BatchCreateFirewallRuleResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -394,14 +561,14 @@ const batchDeleteFirewallRuleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchDeleteFirewallRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchDeleteFirewallRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchDeleteFirewallRuleRequest,
-    output: Schemas.BatchDeleteFirewallRuleResponse,
+    input: BatchDeleteFirewallRuleRequest,
+    output: BatchDeleteFirewallRuleResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -421,14 +588,14 @@ const batchUpdateFirewallRuleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.BatchUpdateFirewallRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: BatchUpdateFirewallRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.BatchUpdateFirewallRuleRequest,
-    output: Schemas.BatchUpdateFirewallRuleResponse,
+    input: BatchUpdateFirewallRuleRequest,
+    output: BatchUpdateFirewallRuleResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -449,14 +616,14 @@ const createFirewallDomainListOperation = () =>
     },
     idempotencyTokens: ["CreatorRequestId"],
     requestFields: {
-      payload: Schemas.CreateFirewallDomainListRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateFirewallDomainListRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateFirewallDomainListRequest,
-    output: Schemas.CreateFirewallDomainListResponse,
+    input: CreateFirewallDomainListRequest,
+    output: CreateFirewallDomainListResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -477,14 +644,14 @@ const createFirewallRuleOperation = () =>
     },
     idempotencyTokens: ["CreatorRequestId"],
     requestFields: {
-      payload: Schemas.CreateFirewallRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateFirewallRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateFirewallRuleRequest,
-    output: Schemas.CreateFirewallRuleResponse,
+    input: CreateFirewallRuleRequest,
+    output: CreateFirewallRuleResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -506,14 +673,14 @@ const createFirewallRuleGroupOperation = () =>
     },
     idempotencyTokens: ["CreatorRequestId"],
     requestFields: {
-      payload: Schemas.CreateFirewallRuleGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateFirewallRuleGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateFirewallRuleGroupRequest,
-    output: Schemas.CreateFirewallRuleGroupResponse,
+    input: CreateFirewallRuleGroupRequest,
+    output: CreateFirewallRuleGroupResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -533,14 +700,14 @@ const createOutpostResolverOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateOutpostResolverRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateOutpostResolverRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateOutpostResolverRequest,
-    output: Schemas.CreateOutpostResolverResponse,
+    input: CreateOutpostResolverRequest,
+    output: CreateOutpostResolverResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -561,14 +728,14 @@ const createResolverEndpointOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateResolverEndpointRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateResolverEndpointRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateResolverEndpointRequest,
-    output: Schemas.CreateResolverEndpointResponse,
+    input: CreateResolverEndpointRequest,
+    output: CreateResolverEndpointResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -592,14 +759,14 @@ const createResolverQueryLogConfigOperation = () =>
     },
     idempotencyTokens: ["CreatorRequestId"],
     requestFields: {
-      payload: Schemas.CreateResolverQueryLogConfigRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateResolverQueryLogConfigRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateResolverQueryLogConfigRequest,
-    output: Schemas.CreateResolverQueryLogConfigResponse,
+    input: CreateResolverQueryLogConfigRequest,
+    output: CreateResolverQueryLogConfigResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -622,14 +789,14 @@ const createResolverRuleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.CreateResolverRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: CreateResolverRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.CreateResolverRuleRequest,
-    output: Schemas.CreateResolverRuleResponse,
+    input: CreateResolverRuleRequest,
+    output: CreateResolverRuleResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -653,14 +820,14 @@ const deleteFirewallDomainListOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteFirewallDomainListRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteFirewallDomainListRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteFirewallDomainListRequest,
-    output: Schemas.DeleteFirewallDomainListResponse,
+    input: DeleteFirewallDomainListRequest,
+    output: DeleteFirewallDomainListResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorConflictException,
@@ -680,14 +847,14 @@ const deleteFirewallRuleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteFirewallRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteFirewallRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteFirewallRuleRequest,
-    output: Schemas.DeleteFirewallRuleResponse,
+    input: DeleteFirewallRuleRequest,
+    output: DeleteFirewallRuleResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -707,14 +874,14 @@ const deleteFirewallRuleGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteFirewallRuleGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteFirewallRuleGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteFirewallRuleGroupRequest,
-    output: Schemas.DeleteFirewallRuleGroupResponse,
+    input: DeleteFirewallRuleGroupRequest,
+    output: DeleteFirewallRuleGroupResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorConflictException,
@@ -735,14 +902,14 @@ const deleteOutpostResolverOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteOutpostResolverRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteOutpostResolverRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteOutpostResolverRequest,
-    output: Schemas.DeleteOutpostResolverResponse,
+    input: DeleteOutpostResolverRequest,
+    output: DeleteOutpostResolverResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorConflictException,
@@ -763,15 +930,16 @@ const deleteResolverEndpointOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteResolverEndpointRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteResolverEndpointRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteResolverEndpointRequest,
-    output: Schemas.DeleteResolverEndpointResponse,
+    input: DeleteResolverEndpointRequest,
+    output: DeleteResolverEndpointResponse,
     errors: [
+      route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
       route53ResolverErrorInvalidParameterException,
       route53ResolverErrorInvalidRequestException,
@@ -790,14 +958,14 @@ const deleteResolverQueryLogConfigOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteResolverQueryLogConfigRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteResolverQueryLogConfigRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteResolverQueryLogConfigRequest,
-    output: Schemas.DeleteResolverQueryLogConfigResponse,
+    input: DeleteResolverQueryLogConfigRequest,
+    output: DeleteResolverQueryLogConfigResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -818,15 +986,16 @@ const deleteResolverRuleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DeleteResolverRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DeleteResolverRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DeleteResolverRuleRequest,
-    output: Schemas.DeleteResolverRuleResponse,
+    input: DeleteResolverRuleRequest,
+    output: DeleteResolverRuleResponse,
     errors: [
+      route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
       route53ResolverErrorInvalidParameterException,
       route53ResolverErrorInvalidRequestException,
@@ -846,14 +1015,14 @@ const disassociateFirewallRuleGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DisassociateFirewallRuleGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DisassociateFirewallRuleGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DisassociateFirewallRuleGroupRequest,
-    output: Schemas.DisassociateFirewallRuleGroupResponse,
+    input: DisassociateFirewallRuleGroupRequest,
+    output: DisassociateFirewallRuleGroupResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorConflictException,
@@ -874,15 +1043,16 @@ const disassociateResolverEndpointIpAddressOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DisassociateResolverEndpointIpAddressRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DisassociateResolverEndpointIpAddressRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DisassociateResolverEndpointIpAddressRequest,
-    output: Schemas.DisassociateResolverEndpointIpAddressResponse,
+    input: DisassociateResolverEndpointIpAddressRequest,
+    output: DisassociateResolverEndpointIpAddressResponse,
     errors: [
+      route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
       route53ResolverErrorInvalidParameterException,
       route53ResolverErrorInvalidRequestException,
@@ -902,14 +1072,14 @@ const disassociateResolverQueryLogConfigOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DisassociateResolverQueryLogConfigRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DisassociateResolverQueryLogConfigRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DisassociateResolverQueryLogConfigRequest,
-    output: Schemas.DisassociateResolverQueryLogConfigResponse,
+    input: DisassociateResolverQueryLogConfigRequest,
+    output: DisassociateResolverQueryLogConfigResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -930,15 +1100,16 @@ const disassociateResolverRuleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.DisassociateResolverRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: DisassociateResolverRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.DisassociateResolverRuleRequest,
-    output: Schemas.DisassociateResolverRuleResponse,
+    input: DisassociateResolverRuleRequest,
+    output: DisassociateResolverRuleResponse,
     errors: [
+      route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
       route53ResolverErrorInvalidParameterException,
       route53ResolverErrorInvalidRequestException,
@@ -957,14 +1128,14 @@ const getFirewallConfigOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetFirewallConfigRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetFirewallConfigRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetFirewallConfigRequest,
-    output: Schemas.GetFirewallConfigResponse,
+    input: GetFirewallConfigRequest,
+    output: GetFirewallConfigResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -984,14 +1155,14 @@ const getFirewallDomainListOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetFirewallDomainListRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetFirewallDomainListRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetFirewallDomainListRequest,
-    output: Schemas.GetFirewallDomainListResponse,
+    input: GetFirewallDomainListRequest,
+    output: GetFirewallDomainListResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1010,14 +1181,14 @@ const getFirewallRuleGroupOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetFirewallRuleGroupRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetFirewallRuleGroupRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetFirewallRuleGroupRequest,
-    output: Schemas.GetFirewallRuleGroupResponse,
+    input: GetFirewallRuleGroupRequest,
+    output: GetFirewallRuleGroupResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1036,14 +1207,14 @@ const getFirewallRuleGroupAssociationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetFirewallRuleGroupAssociationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetFirewallRuleGroupAssociationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetFirewallRuleGroupAssociationRequest,
-    output: Schemas.GetFirewallRuleGroupAssociationResponse,
+    input: GetFirewallRuleGroupAssociationRequest,
+    output: GetFirewallRuleGroupAssociationResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1062,14 +1233,14 @@ const getFirewallRuleGroupPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetFirewallRuleGroupPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetFirewallRuleGroupPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetFirewallRuleGroupPolicyRequest,
-    output: Schemas.GetFirewallRuleGroupPolicyResponse,
+    input: GetFirewallRuleGroupPolicyRequest,
+    output: GetFirewallRuleGroupPolicyResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1089,14 +1260,14 @@ const getOutpostResolverOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetOutpostResolverRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetOutpostResolverRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetOutpostResolverRequest,
-    output: Schemas.GetOutpostResolverResponse,
+    input: GetOutpostResolverRequest,
+    output: GetOutpostResolverResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1116,14 +1287,14 @@ const getResolverConfigOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetResolverConfigRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetResolverConfigRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetResolverConfigRequest,
-    output: Schemas.GetResolverConfigResponse,
+    input: GetResolverConfigRequest,
+    output: GetResolverConfigResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1144,14 +1315,14 @@ const getResolverDnssecConfigOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetResolverDnssecConfigRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetResolverDnssecConfigRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetResolverDnssecConfigRequest,
-    output: Schemas.GetResolverDnssecConfigResponse,
+    input: GetResolverDnssecConfigRequest,
+    output: GetResolverDnssecConfigResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1172,15 +1343,16 @@ const getResolverEndpointOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetResolverEndpointRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetResolverEndpointRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetResolverEndpointRequest,
-    output: Schemas.GetResolverEndpointResponse,
+    input: GetResolverEndpointRequest,
+    output: GetResolverEndpointResponse,
     errors: [
+      route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
       route53ResolverErrorInvalidParameterException,
       route53ResolverErrorResourceNotFoundException,
@@ -1198,14 +1370,14 @@ const getResolverQueryLogConfigOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetResolverQueryLogConfigRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetResolverQueryLogConfigRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetResolverQueryLogConfigRequest,
-    output: Schemas.GetResolverQueryLogConfigResponse,
+    input: GetResolverQueryLogConfigRequest,
+    output: GetResolverQueryLogConfigResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1226,14 +1398,14 @@ const getResolverQueryLogConfigAssociationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetResolverQueryLogConfigAssociationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetResolverQueryLogConfigAssociationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetResolverQueryLogConfigAssociationRequest,
-    output: Schemas.GetResolverQueryLogConfigAssociationResponse,
+    input: GetResolverQueryLogConfigAssociationRequest,
+    output: GetResolverQueryLogConfigAssociationResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1254,14 +1426,14 @@ const getResolverQueryLogConfigPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetResolverQueryLogConfigPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetResolverQueryLogConfigPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetResolverQueryLogConfigPolicyRequest,
-    output: Schemas.GetResolverQueryLogConfigPolicyResponse,
+    input: GetResolverQueryLogConfigPolicyRequest,
+    output: GetResolverQueryLogConfigPolicyResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1281,15 +1453,16 @@ const getResolverRuleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetResolverRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetResolverRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetResolverRuleRequest,
-    output: Schemas.GetResolverRuleResponse,
+    input: GetResolverRuleRequest,
+    output: GetResolverRuleResponse,
     errors: [
+      route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
       route53ResolverErrorInvalidParameterException,
       route53ResolverErrorResourceNotFoundException,
@@ -1307,15 +1480,16 @@ const getResolverRuleAssociationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetResolverRuleAssociationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetResolverRuleAssociationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetResolverRuleAssociationRequest,
-    output: Schemas.GetResolverRuleAssociationResponse,
+    input: GetResolverRuleAssociationRequest,
+    output: GetResolverRuleAssociationResponse,
     errors: [
+      route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
       route53ResolverErrorInvalidParameterException,
       route53ResolverErrorResourceNotFoundException,
@@ -1333,14 +1507,14 @@ const getResolverRulePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.GetResolverRulePolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: GetResolverRulePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.GetResolverRulePolicyRequest,
-    output: Schemas.GetResolverRulePolicyResponse,
+    input: GetResolverRulePolicyRequest,
+    output: GetResolverRulePolicyResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1359,14 +1533,14 @@ const importFirewallDomainsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.ImportFirewallDomainsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ImportFirewallDomainsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ImportFirewallDomainsRequest,
-    output: Schemas.ImportFirewallDomainsResponse,
+    input: ImportFirewallDomainsRequest,
+    output: ImportFirewallDomainsResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorConflictException,
@@ -1392,14 +1566,14 @@ const listFirewallConfigsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListFirewallConfigsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListFirewallConfigsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListFirewallConfigsRequest,
-    output: Schemas.ListFirewallConfigsResponse,
+    input: ListFirewallConfigsRequest,
+    output: ListFirewallConfigsResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1422,14 +1596,14 @@ const listFirewallDomainListsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListFirewallDomainListsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListFirewallDomainListsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListFirewallDomainListsRequest,
-    output: Schemas.ListFirewallDomainListsResponse,
+    input: ListFirewallDomainListsRequest,
+    output: ListFirewallDomainListsResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1452,14 +1626,45 @@ const listFirewallDomainsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListFirewallDomainsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListFirewallDomainsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListFirewallDomainsRequest,
-    output: Schemas.ListFirewallDomainsResponse,
+    input: ListFirewallDomainsRequest,
+    output: ListFirewallDomainsResponse,
+    errors: [
+      route53ResolverErrorAccessDeniedException,
+      route53ResolverErrorInternalServiceErrorException,
+      route53ResolverErrorResourceNotFoundException,
+      route53ResolverErrorThrottlingException,
+      route53ResolverErrorValidationException,
+    ],
+  }) as const;
+
+const listFirewallRuleDomainsOperation = () =>
+  ({
+    name: "ListFirewallRuleDomains",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Route53Resolver.ListFirewallRuleDomains",
+      "content-type": "application/x-amz-json-1.1",
+    },
+    pagination: {
+      inputToken: "NextToken",
+      outputToken: "NextToken",
+    },
+    requestFields: {
+      payload: ListFirewallRuleDomainsRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.1",
+        }),
+      ),
+    },
+    input: ListFirewallRuleDomainsRequest,
+    output: ListFirewallRuleDomainsResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1483,14 +1688,14 @@ const listFirewallRuleGroupAssociationsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListFirewallRuleGroupAssociationsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListFirewallRuleGroupAssociationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListFirewallRuleGroupAssociationsRequest,
-    output: Schemas.ListFirewallRuleGroupAssociationsResponse,
+    input: ListFirewallRuleGroupAssociationsRequest,
+    output: ListFirewallRuleGroupAssociationsResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1513,14 +1718,14 @@ const listFirewallRuleGroupsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListFirewallRuleGroupsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListFirewallRuleGroupsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListFirewallRuleGroupsRequest,
-    output: Schemas.ListFirewallRuleGroupsResponse,
+    input: ListFirewallRuleGroupsRequest,
+    output: ListFirewallRuleGroupsResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1543,14 +1748,14 @@ const listFirewallRuleTypesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListFirewallRuleTypesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListFirewallRuleTypesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListFirewallRuleTypesRequest,
-    output: Schemas.ListFirewallRuleTypesResponse,
+    input: ListFirewallRuleTypesRequest,
+    output: ListFirewallRuleTypesResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1573,14 +1778,14 @@ const listFirewallRulesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListFirewallRulesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListFirewallRulesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListFirewallRulesRequest,
-    output: Schemas.ListFirewallRulesResponse,
+    input: ListFirewallRulesRequest,
+    output: ListFirewallRulesResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1604,14 +1809,14 @@ const listOutpostResolversOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListOutpostResolversRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListOutpostResolversRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListOutpostResolversRequest,
-    output: Schemas.ListOutpostResolversResponse,
+    input: ListOutpostResolversRequest,
+    output: ListOutpostResolversResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1635,14 +1840,14 @@ const listResolverConfigsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListResolverConfigsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListResolverConfigsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListResolverConfigsRequest,
-    output: Schemas.ListResolverConfigsResponse,
+    input: ListResolverConfigsRequest,
+    output: ListResolverConfigsResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1668,14 +1873,14 @@ const listResolverDnssecConfigsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListResolverDnssecConfigsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListResolverDnssecConfigsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListResolverDnssecConfigsRequest,
-    output: Schemas.ListResolverDnssecConfigsResponse,
+    input: ListResolverDnssecConfigsRequest,
+    output: ListResolverDnssecConfigsResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1700,15 +1905,16 @@ const listResolverEndpointIpAddressesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListResolverEndpointIpAddressesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListResolverEndpointIpAddressesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListResolverEndpointIpAddressesRequest,
-    output: Schemas.ListResolverEndpointIpAddressesResponse,
+    input: ListResolverEndpointIpAddressesRequest,
+    output: ListResolverEndpointIpAddressesResponse,
     errors: [
+      route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
       route53ResolverErrorInvalidNextTokenException,
       route53ResolverErrorInvalidParameterException,
@@ -1731,15 +1937,16 @@ const listResolverEndpointsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListResolverEndpointsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListResolverEndpointsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListResolverEndpointsRequest,
-    output: Schemas.ListResolverEndpointsResponse,
+    input: ListResolverEndpointsRequest,
+    output: ListResolverEndpointsResponse,
     errors: [
+      route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
       route53ResolverErrorInvalidNextTokenException,
       route53ResolverErrorInvalidParameterException,
@@ -1762,14 +1969,14 @@ const listResolverQueryLogConfigAssociationsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListResolverQueryLogConfigAssociationsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListResolverQueryLogConfigAssociationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListResolverQueryLogConfigAssociationsRequest,
-    output: Schemas.ListResolverQueryLogConfigAssociationsResponse,
+    input: ListResolverQueryLogConfigAssociationsRequest,
+    output: ListResolverQueryLogConfigAssociationsResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1794,14 +2001,14 @@ const listResolverQueryLogConfigsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListResolverQueryLogConfigsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListResolverQueryLogConfigsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListResolverQueryLogConfigsRequest,
-    output: Schemas.ListResolverQueryLogConfigsResponse,
+    input: ListResolverQueryLogConfigsRequest,
+    output: ListResolverQueryLogConfigsResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1826,15 +2033,16 @@ const listResolverRuleAssociationsOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListResolverRuleAssociationsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListResolverRuleAssociationsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListResolverRuleAssociationsRequest,
-    output: Schemas.ListResolverRuleAssociationsResponse,
+    input: ListResolverRuleAssociationsRequest,
+    output: ListResolverRuleAssociationsResponse,
     errors: [
+      route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
       route53ResolverErrorInvalidNextTokenException,
       route53ResolverErrorInvalidParameterException,
@@ -1857,15 +2065,16 @@ const listResolverRulesOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListResolverRulesRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListResolverRulesRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListResolverRulesRequest,
-    output: Schemas.ListResolverRulesResponse,
+    input: ListResolverRulesRequest,
+    output: ListResolverRulesResponse,
     errors: [
+      route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
       route53ResolverErrorInvalidNextTokenException,
       route53ResolverErrorInvalidParameterException,
@@ -1888,15 +2097,16 @@ const listTagsForResourceOperation = () =>
       outputToken: "NextToken",
     },
     requestFields: {
-      payload: Schemas.ListTagsForResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.ListTagsForResourceRequest,
-    output: Schemas.ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
+      route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
       route53ResolverErrorInvalidNextTokenException,
       route53ResolverErrorInvalidParameterException,
@@ -1916,14 +2126,14 @@ const putFirewallRuleGroupPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutFirewallRuleGroupPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutFirewallRuleGroupPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutFirewallRuleGroupPolicyRequest,
-    output: Schemas.PutFirewallRuleGroupPolicyResponse,
+    input: PutFirewallRuleGroupPolicyRequest,
+    output: PutFirewallRuleGroupPolicyResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1943,14 +2153,14 @@ const putResolverQueryLogConfigPolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutResolverQueryLogConfigPolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutResolverQueryLogConfigPolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutResolverQueryLogConfigPolicyRequest,
-    output: Schemas.PutResolverQueryLogConfigPolicyResponse,
+    input: PutResolverQueryLogConfigPolicyRequest,
+    output: PutResolverQueryLogConfigPolicyResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1971,14 +2181,14 @@ const putResolverRulePolicyOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.PutResolverRulePolicyRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: PutResolverRulePolicyRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.PutResolverRulePolicyRequest,
-    output: Schemas.PutResolverRulePolicyResponse,
+    input: PutResolverRulePolicyRequest,
+    output: PutResolverRulePolicyResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -1998,15 +2208,16 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.TagResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
+      route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
       route53ResolverErrorInvalidParameterException,
       route53ResolverErrorInvalidRequestException,
@@ -2027,15 +2238,16 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UntagResourceRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.1"),
     errors: [
+      route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
       route53ResolverErrorInvalidParameterException,
       route53ResolverErrorInvalidRequestException,
@@ -2054,14 +2266,14 @@ const updateFirewallConfigOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateFirewallConfigRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateFirewallConfigRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateFirewallConfigRequest,
-    output: Schemas.UpdateFirewallConfigResponse,
+    input: UpdateFirewallConfigRequest,
+    output: UpdateFirewallConfigResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -2081,14 +2293,14 @@ const updateFirewallDomainsOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateFirewallDomainsRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateFirewallDomainsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateFirewallDomainsRequest,
-    output: Schemas.UpdateFirewallDomainsResponse,
+    input: UpdateFirewallDomainsRequest,
+    output: UpdateFirewallDomainsResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorConflictException,
@@ -2110,14 +2322,14 @@ const updateFirewallRuleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateFirewallRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateFirewallRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateFirewallRuleRequest,
-    output: Schemas.UpdateFirewallRuleResponse,
+    input: UpdateFirewallRuleRequest,
+    output: UpdateFirewallRuleResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorConflictException,
@@ -2138,14 +2350,14 @@ const updateFirewallRuleGroupAssociationOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateFirewallRuleGroupAssociationRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateFirewallRuleGroupAssociationRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateFirewallRuleGroupAssociationRequest,
-    output: Schemas.UpdateFirewallRuleGroupAssociationResponse,
+    input: UpdateFirewallRuleGroupAssociationRequest,
+    output: UpdateFirewallRuleGroupAssociationResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorConflictException,
@@ -2166,14 +2378,14 @@ const updateOutpostResolverOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateOutpostResolverRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateOutpostResolverRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateOutpostResolverRequest,
-    output: Schemas.UpdateOutpostResolverResponse,
+    input: UpdateOutpostResolverRequest,
+    output: UpdateOutpostResolverResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorConflictException,
@@ -2195,14 +2407,14 @@ const updateResolverConfigOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateResolverConfigRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateResolverConfigRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateResolverConfigRequest,
-    output: Schemas.UpdateResolverConfigResponse,
+    input: UpdateResolverConfigRequest,
+    output: UpdateResolverConfigResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -2226,14 +2438,14 @@ const updateResolverDnssecConfigOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateResolverDnssecConfigRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateResolverDnssecConfigRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateResolverDnssecConfigRequest,
-    output: Schemas.UpdateResolverDnssecConfigResponse,
+    input: UpdateResolverDnssecConfigRequest,
+    output: UpdateResolverDnssecConfigResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -2254,14 +2466,14 @@ const updateResolverEndpointOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateResolverEndpointRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateResolverEndpointRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateResolverEndpointRequest,
-    output: Schemas.UpdateResolverEndpointResponse,
+    input: UpdateResolverEndpointRequest,
+    output: UpdateResolverEndpointResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -2282,14 +2494,14 @@ const updateResolverRuleOperation = () =>
       "content-type": "application/x-amz-json-1.1",
     },
     requestFields: {
-      payload: Schemas.UpdateResolverRuleRequest.pipe(
-        HttpApiSchema.asJson({
+      payload: UpdateResolverRuleRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.1",
         }),
       ),
     },
-    input: Schemas.UpdateResolverRuleRequest,
-    output: Schemas.UpdateResolverRuleResponse,
+    input: UpdateResolverRuleRequest,
+    output: UpdateResolverRuleResponse,
     errors: [
       route53ResolverErrorAccessDeniedException,
       route53ResolverErrorInternalServiceErrorException,
@@ -2304,7 +2516,7 @@ const updateResolverRuleOperation = () =>
 
 /** Associates a FirewallRuleGroup with a VPC, to provide DNS filtering for the VPC. */
 export const makeAssociateFirewallRuleGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       associateFirewallRuleGroupOperation(),
     ),
@@ -2312,7 +2524,7 @@ export const makeAssociateFirewallRuleGroup = () =>
 
 /** Adds IP addresses to an inbound or an outbound Resolver endpoint. If you want to add more than one IP address, submit one AssociateResolverEndpointIpAddress request for each IP address. */
 export const makeAssociateResolverEndpointIpAddress = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       associateResolverEndpointIpAddressOperation(),
     ),
@@ -2320,7 +2532,7 @@ export const makeAssociateResolverEndpointIpAddress = () =>
 
 /** Associates an Amazon VPC with a specified query logging configuration. Route 53 Resolver logs DNS queries that originate in all of the Amazon VPCs that are associated with a specified query logging configuration. To associate more than one VPC with a configuration, submit one AssociateResolverQueryLogConfig request for each VPC. */
 export const makeAssociateResolverQueryLogConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       associateResolverQueryLogConfigOperation(),
     ),
@@ -2328,21 +2540,21 @@ export const makeAssociateResolverQueryLogConfig = () =>
 
 /** Associates a Resolver rule with a VPC. When you associate a rule with a VPC, Resolver forwards all DNS queries for the domain name that is specified in the rule and that originate in the VPC. The queries are forwarded to the IP addresses for the DNS resolvers that are specified in the rule. For more information about rules, see CreateResolverRule. */
 export const makeAssociateResolverRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(associateResolverRuleOperation()),
   );
 
 /** Creates multiple DNS Firewall rules in the specified rule group. */
 export const makeBatchCreateFirewallRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       batchCreateFirewallRuleOperation(),
     ),
   );
 
-/** Deletes multiple DNS Firewall rules from the specified rule group. */
+/** Deletes multiple DNS Firewall rules from the specified rule group. Deleting an AutoAllowlist rule also deletes its managed domain list and the domains that you allowed. */
 export const makeBatchDeleteFirewallRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       batchDeleteFirewallRuleOperation(),
     ),
@@ -2350,7 +2562,7 @@ export const makeBatchDeleteFirewallRule = () =>
 
 /** Updates multiple DNS Firewall rules in the specified rule group. */
 export const makeBatchUpdateFirewallRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       batchUpdateFirewallRuleOperation(),
     ),
@@ -2358,7 +2570,7 @@ export const makeBatchUpdateFirewallRule = () =>
 
 /** Creates an empty firewall domain list for use in DNS Firewall rules. You can populate the domains for the new list with a file, using ImportFirewallDomains, or with domain strings, using UpdateFirewallDomains. */
 export const makeCreateFirewallDomainList = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       createFirewallDomainListOperation(),
     ),
@@ -2366,13 +2578,13 @@ export const makeCreateFirewallDomainList = () =>
 
 /** Creates a single DNS Firewall rule in the specified rule group. The rule can use any one of the following match sources, and the chosen source must be supplied through the matching request field — they are mutually exclusive: */
 export const makeCreateFirewallRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(createFirewallRuleOperation()),
   );
 
 /** Creates an empty DNS Firewall rule group for filtering DNS network traffic in a VPC. You can add rules to the new rule group by calling CreateFirewallRule. */
 export const makeCreateFirewallRuleGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       createFirewallRuleGroupOperation(),
     ),
@@ -2380,13 +2592,13 @@ export const makeCreateFirewallRuleGroup = () =>
 
 /** Creates a Route 53 Resolver on an Outpost. */
 export const makeCreateOutpostResolver = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(createOutpostResolverOperation()),
   );
 
 /** Creates a Resolver endpoint. There are two types of Resolver endpoints, inbound and outbound: */
 export const makeCreateResolverEndpoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       createResolverEndpointOperation(),
     ),
@@ -2394,7 +2606,7 @@ export const makeCreateResolverEndpoint = () =>
 
 /** Creates a Resolver query logging configuration, which defines where you want Resolver to save DNS query logs that originate in your VPCs. Resolver can log queries only for VPCs that are in the same Region as the query logging configuration. */
 export const makeCreateResolverQueryLogConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       createResolverQueryLogConfigOperation(),
     ),
@@ -2402,13 +2614,13 @@ export const makeCreateResolverQueryLogConfig = () =>
 
 /** For DNS queries that originate in your VPCs, specifies which Resolver endpoint the queries pass through, one domain name that you want to forward to your network, and the IP addresses of the DNS resolvers in your network. */
 export const makeCreateResolverRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(createResolverRuleOperation()),
   );
 
 /** Deletes the specified domain list. */
 export const makeDeleteFirewallDomainList = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       deleteFirewallDomainListOperation(),
     ),
@@ -2416,13 +2628,13 @@ export const makeDeleteFirewallDomainList = () =>
 
 /** Deletes the specified firewall rule. Identify the rule using either FirewallDomainListId (for domain-list and DNS Firewall Advanced rules) or FirewallThreatProtectionId (for partner-managed and DNS Firewall Advanced rules) — together with FirewallRuleGroupId. */
 export const makeDeleteFirewallRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(deleteFirewallRuleOperation()),
   );
 
 /** Deletes the specified firewall rule group. */
 export const makeDeleteFirewallRuleGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       deleteFirewallRuleGroupOperation(),
     ),
@@ -2430,13 +2642,13 @@ export const makeDeleteFirewallRuleGroup = () =>
 
 /** Deletes a Resolver on the Outpost. */
 export const makeDeleteOutpostResolver = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(deleteOutpostResolverOperation()),
   );
 
 /** Deletes a Resolver endpoint. The effect of deleting a Resolver endpoint depends on whether it's an inbound or an outbound Resolver endpoint: */
 export const makeDeleteResolverEndpoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       deleteResolverEndpointOperation(),
     ),
@@ -2444,7 +2656,7 @@ export const makeDeleteResolverEndpoint = () =>
 
 /** Deletes a query logging configuration. When you delete a configuration, Resolver stops logging DNS queries for all of the Amazon VPCs that are associated with the configuration. This also applies if the query logging configuration is shared with other Amazon Web Services accounts, and the other accounts have associated VPCs with the shared configuration. */
 export const makeDeleteResolverQueryLogConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       deleteResolverQueryLogConfigOperation(),
     ),
@@ -2452,13 +2664,13 @@ export const makeDeleteResolverQueryLogConfig = () =>
 
 /** Deletes a Resolver rule. Before you can delete a Resolver rule, you must disassociate it from all the VPCs that you associated the Resolver rule with. For more information, see DisassociateResolverRule. */
 export const makeDeleteResolverRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(deleteResolverRuleOperation()),
   );
 
 /** Disassociates a FirewallRuleGroup from a VPC, to remove DNS filtering from the VPC. */
 export const makeDisassociateFirewallRuleGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       disassociateFirewallRuleGroupOperation(),
     ),
@@ -2466,7 +2678,7 @@ export const makeDisassociateFirewallRuleGroup = () =>
 
 /** Removes IP addresses from an inbound or an outbound Resolver endpoint. If you want to remove more than one IP address, submit one DisassociateResolverEndpointIpAddress request for each IP address. */
 export const makeDisassociateResolverEndpointIpAddress = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       disassociateResolverEndpointIpAddressOperation(),
     ),
@@ -2474,7 +2686,7 @@ export const makeDisassociateResolverEndpointIpAddress = () =>
 
 /** Disassociates a VPC from a query logging configuration. */
 export const makeDisassociateResolverQueryLogConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       disassociateResolverQueryLogConfigOperation(),
     ),
@@ -2482,7 +2694,7 @@ export const makeDisassociateResolverQueryLogConfig = () =>
 
 /** Removes the association between a specified Resolver rule and a specified VPC. */
 export const makeDisassociateResolverRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       disassociateResolverRuleOperation(),
     ),
@@ -2490,25 +2702,25 @@ export const makeDisassociateResolverRule = () =>
 
 /** Retrieves the configuration of the firewall behavior provided by DNS Firewall for a single VPC from Amazon Virtual Private Cloud (Amazon VPC). */
 export const makeGetFirewallConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(getFirewallConfigOperation()),
   );
 
 /** Retrieves the specified firewall domain list. */
 export const makeGetFirewallDomainList = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(getFirewallDomainListOperation()),
   );
 
 /** Retrieves the specified firewall rule group. */
 export const makeGetFirewallRuleGroup = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(getFirewallRuleGroupOperation()),
   );
 
 /** Retrieves a firewall rule group association, which enables DNS filtering for a VPC with one rule group. A VPC can have more than one firewall rule group association, and a rule group can be associated with more than one VPC. */
 export const makeGetFirewallRuleGroupAssociation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       getFirewallRuleGroupAssociationOperation(),
     ),
@@ -2516,7 +2728,7 @@ export const makeGetFirewallRuleGroupAssociation = () =>
 
 /** Returns the Identity and Access Management (Amazon Web Services IAM) policy for sharing the specified rule group. You can use the policy to share the rule group using Resource Access Manager (RAM). */
 export const makeGetFirewallRuleGroupPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       getFirewallRuleGroupPolicyOperation(),
     ),
@@ -2524,19 +2736,19 @@ export const makeGetFirewallRuleGroupPolicy = () =>
 
 /** Gets information about a specified Resolver on the Outpost, such as its instance count and type, name, and the current status of the Resolver. */
 export const makeGetOutpostResolver = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(getOutpostResolverOperation()),
   );
 
 /** Retrieves the behavior configuration of Route 53 Resolver behavior for a single VPC from Amazon Virtual Private Cloud. */
 export const makeGetResolverConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(getResolverConfigOperation()),
   );
 
 /** Gets DNSSEC validation information for a specified resource. */
 export const makeGetResolverDnssecConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       getResolverDnssecConfigOperation(),
     ),
@@ -2544,13 +2756,13 @@ export const makeGetResolverDnssecConfig = () =>
 
 /** Gets information about a specified Resolver endpoint, such as whether it's an inbound or an outbound Resolver endpoint, and the current status of the endpoint. */
 export const makeGetResolverEndpoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(getResolverEndpointOperation()),
   );
 
 /** Gets information about a specified Resolver query logging configuration, such as the number of VPCs that the configuration is logging queries for and the location that logs are sent to. */
 export const makeGetResolverQueryLogConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       getResolverQueryLogConfigOperation(),
     ),
@@ -2558,7 +2770,7 @@ export const makeGetResolverQueryLogConfig = () =>
 
 /** Gets information about a specified association between a Resolver query logging configuration and an Amazon VPC. When you associate a VPC with a query logging configuration, Resolver logs DNS queries that originate in that VPC. */
 export const makeGetResolverQueryLogConfigAssociation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       getResolverQueryLogConfigAssociationOperation(),
     ),
@@ -2566,7 +2778,7 @@ export const makeGetResolverQueryLogConfigAssociation = () =>
 
 /** Gets information about a query logging policy. A query logging policy specifies the Resolver query logging operations and resources that you want to allow another Amazon Web Services account to be able to use. */
 export const makeGetResolverQueryLogConfigPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       getResolverQueryLogConfigPolicyOperation(),
     ),
@@ -2574,13 +2786,13 @@ export const makeGetResolverQueryLogConfigPolicy = () =>
 
 /** Gets information about a specified Resolver rule, such as the domain name that the rule forwards DNS queries for and the ID of the outbound Resolver endpoint that the rule is associated with. */
 export const makeGetResolverRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(getResolverRuleOperation()),
   );
 
 /** Gets information about an association between a specified Resolver rule and a VPC. You associate a Resolver rule and a VPC using AssociateResolverRule. */
 export const makeGetResolverRuleAssociation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       getResolverRuleAssociationOperation(),
     ),
@@ -2588,25 +2800,25 @@ export const makeGetResolverRuleAssociation = () =>
 
 /** Gets information about the Resolver rule policy for a specified rule. A Resolver rule policy includes the rule that you want to share with another account, the account that you want to share the rule with, and the Resolver operations that you want to allow the account to use. */
 export const makeGetResolverRulePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(getResolverRulePolicyOperation()),
   );
 
 /** Imports domain names from a file into a domain list, for use in a DNS firewall rule group. */
 export const makeImportFirewallDomains = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(importFirewallDomainsOperation()),
   );
 
 /** Retrieves the firewall configurations that you have defined. DNS Firewall uses the configurations to manage firewall behavior for your VPCs. This call returns one page. Use listFirewallConfigsPages to read subsequent pages. */
 export const makeListFirewallConfigs = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(listFirewallConfigsOperation()),
   );
 
 /** Retrieves the firewall domain lists that you have defined. For each firewall domain list, you can retrieve the domains that are defined for a list by calling ListFirewallDomains. This call returns one page. Use listFirewallDomainListsPages to read subsequent pages. */
 export const makeListFirewallDomainLists = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       listFirewallDomainListsOperation(),
     ),
@@ -2614,13 +2826,21 @@ export const makeListFirewallDomainLists = () =>
 
 /** Retrieves the domains that you have defined for the specified firewall domain list. This call returns one page. Use listFirewallDomainsPages to read subsequent pages. */
 export const makeListFirewallDomains = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(listFirewallDomainsOperation()),
+  );
+
+/** Retrieves the domains of an AutoAllowlist firewall rule. Only the owner of the rule group can call this operation. Results are paginated. Use MaxResults and NextToken to retrieve additional domains. This call returns one page. Use listFirewallRuleDomainsPages to read subsequent pages. */
+export const makeListFirewallRuleDomains = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(route53ResolverService)(
+      listFirewallRuleDomainsOperation(),
+    ),
   );
 
 /** Retrieves the firewall rule group associations that you have defined. Each association enables DNS filtering for a VPC with one rule group. This call returns one page. Use listFirewallRuleGroupAssociationsPages to read subsequent pages. */
 export const makeListFirewallRuleGroupAssociations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       listFirewallRuleGroupAssociationsOperation(),
     ),
@@ -2628,7 +2848,7 @@ export const makeListFirewallRuleGroupAssociations = () =>
 
 /** Retrieves the minimal high-level information for the rule groups that you have defined. This call returns one page. Use listFirewallRuleGroupsPages to read subsequent pages. */
 export const makeListFirewallRuleGroups = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       listFirewallRuleGroupsOperation(),
     ),
@@ -2636,31 +2856,31 @@ export const makeListFirewallRuleGroups = () =>
 
 /** Retrieves the rule-type variants that can be used in the FirewallRuleType field of CreateFirewallRule and UpdateFirewallRule. Each returned FirewallRuleTypeDefinition identifies one variant + value combination — for example, FirewallAdvancedContentCategory + VIOLENCE_AND_HATE_SPEECH, or PartnerThreatProtection + a partner-managed feed. This call returns one page. Use listFirewallRuleTypesPages to read subsequent pages. */
 export const makeListFirewallRuleTypes = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(listFirewallRuleTypesOperation()),
   );
 
 /** Retrieves the firewall rules that you have defined for the specified firewall rule group. DNS Firewall uses the rules in a rule group to filter DNS network traffic for a VPC. This call returns one page. Use listFirewallRulesPages to read subsequent pages. */
 export const makeListFirewallRules = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(listFirewallRulesOperation()),
   );
 
 /** Lists all the Resolvers on Outposts that were created using the current Amazon Web Services account. This call returns one page. Use listOutpostResolversPages to read subsequent pages. */
 export const makeListOutpostResolvers = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(listOutpostResolversOperation()),
   );
 
 /** Retrieves the Resolver configurations that you have defined. Route 53 Resolver uses the configurations to manage DNS resolution behavior for your VPCs. This call returns one page. Use listResolverConfigsPages to read subsequent pages. */
 export const makeListResolverConfigs = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(listResolverConfigsOperation()),
   );
 
 /** Lists the configurations for DNSSEC validation that are associated with the current Amazon Web Services account. This call returns one page. Use listResolverDnssecConfigsPages to read subsequent pages. */
 export const makeListResolverDnssecConfigs = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       listResolverDnssecConfigsOperation(),
     ),
@@ -2668,7 +2888,7 @@ export const makeListResolverDnssecConfigs = () =>
 
 /** Gets the IP addresses for a specified Resolver endpoint. This call returns one page. Use listResolverEndpointIpAddressesPages to read subsequent pages. */
 export const makeListResolverEndpointIpAddresses = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       listResolverEndpointIpAddressesOperation(),
     ),
@@ -2676,13 +2896,13 @@ export const makeListResolverEndpointIpAddresses = () =>
 
 /** Lists all the Resolver endpoints that were created using the current Amazon Web Services account. This call returns one page. Use listResolverEndpointsPages to read subsequent pages. */
 export const makeListResolverEndpoints = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(listResolverEndpointsOperation()),
   );
 
 /** Lists information about associations between Amazon VPCs and query logging configurations. This call returns one page. Use listResolverQueryLogConfigAssociationsPages to read subsequent pages. */
 export const makeListResolverQueryLogConfigAssociations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       listResolverQueryLogConfigAssociationsOperation(),
     ),
@@ -2690,7 +2910,7 @@ export const makeListResolverQueryLogConfigAssociations = () =>
 
 /** Lists information about the specified query logging configurations. Each configuration defines where you want Resolver to save DNS query logs and specifies the VPCs that you want to log queries for. This call returns one page. Use listResolverQueryLogConfigsPages to read subsequent pages. */
 export const makeListResolverQueryLogConfigs = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       listResolverQueryLogConfigsOperation(),
     ),
@@ -2698,7 +2918,7 @@ export const makeListResolverQueryLogConfigs = () =>
 
 /** Lists the associations that were created between Resolver rules and VPCs using the current Amazon Web Services account. This call returns one page. Use listResolverRuleAssociationsPages to read subsequent pages. */
 export const makeListResolverRuleAssociations = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       listResolverRuleAssociationsOperation(),
     ),
@@ -2706,19 +2926,19 @@ export const makeListResolverRuleAssociations = () =>
 
 /** Lists the Resolver rules that were created using the current Amazon Web Services account. This call returns one page. Use listResolverRulesPages to read subsequent pages. */
 export const makeListResolverRules = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(listResolverRulesOperation()),
   );
 
 /** Lists the tags that you associated with the specified resource. This call returns one page. Use listTagsForResourcePages to read subsequent pages. */
 export const makeListTagsForResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(listTagsForResourceOperation()),
   );
 
 /** Attaches an Identity and Access Management (Amazon Web Services IAM) policy for sharing the rule group. You can use the policy to share the rule group using Resource Access Manager (RAM). */
 export const makePutFirewallRuleGroupPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       putFirewallRuleGroupPolicyOperation(),
     ),
@@ -2726,7 +2946,7 @@ export const makePutFirewallRuleGroupPolicy = () =>
 
 /** Specifies an Amazon Web Services account that you want to share a query logging configuration with, the query logging configuration that you want to share, and the operations that you want the account to be able to perform on the configuration. */
 export const makePutResolverQueryLogConfigPolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       putResolverQueryLogConfigPolicyOperation(),
     ),
@@ -2734,43 +2954,43 @@ export const makePutResolverQueryLogConfigPolicy = () =>
 
 /** Specifies an Amazon Web Services rule that you want to share with another account, the account that you want to share the rule with, and the operations that you want the account to be able to perform on the rule. */
 export const makePutResolverRulePolicy = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(putResolverRulePolicyOperation()),
   );
 
 /** Adds one or more tags to a specified resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(tagResourceOperation()),
   );
 
 /** Removes one or more tags from a specified resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(untagResourceOperation()),
   );
 
 /** Updates the configuration of the firewall behavior provided by DNS Firewall for a single VPC from Amazon Virtual Private Cloud (Amazon VPC). */
 export const makeUpdateFirewallConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(updateFirewallConfigOperation()),
   );
 
 /** Updates the firewall domain list from an array of domain specifications. */
 export const makeUpdateFirewallDomains = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(updateFirewallDomainsOperation()),
   );
 
 /** Updates the specified firewall rule. The rule's FirewallRuleType, FirewallDomainListId, and top-level DnsThreatProtection match source cannot be changed after creation. Rules whose Status is CREATING or CREATION_FAILED cannot be updated; remove a failed rule with DeleteFirewallRule. */
 export const makeUpdateFirewallRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(updateFirewallRuleOperation()),
   );
 
 /** Changes the association of a FirewallRuleGroup with a VPC. The association enables DNS filtering for the VPC. */
 export const makeUpdateFirewallRuleGroupAssociation = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       updateFirewallRuleGroupAssociationOperation(),
     ),
@@ -2778,19 +2998,19 @@ export const makeUpdateFirewallRuleGroupAssociation = () =>
 
 /** You can use UpdateOutpostResolver to update the instance count, type, or name of a Resolver on an Outpost. */
 export const makeUpdateOutpostResolver = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(updateOutpostResolverOperation()),
   );
 
 /** Updates the behavior configuration of Route 53 Resolver behavior for a single VPC from Amazon Virtual Private Cloud. */
 export const makeUpdateResolverConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(updateResolverConfigOperation()),
   );
 
 /** Updates an existing DNSSEC validation configuration. If there is no existing DNSSEC validation configuration, one is created. */
 export const makeUpdateResolverDnssecConfig = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       updateResolverDnssecConfigOperation(),
     ),
@@ -2798,7 +3018,7 @@ export const makeUpdateResolverDnssecConfig = () =>
 
 /** Updates the name, or endpoint type for an inbound or an outbound Resolver endpoint. You can only update between IPV4 and DUALSTACK, IPV6 endpoint type can't be updated to other type. */
 export const makeUpdateResolverEndpoint = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(
       updateResolverEndpointOperation(),
     ),
@@ -2806,12 +3026,12 @@ export const makeUpdateResolverEndpoint = () =>
 
 /** Updates settings for a specified Resolver rule. ResolverRuleId is required, and all other parameters are optional. If you don't specify a parameter, it retains its current value. */
 export const makeUpdateResolverRule = () =>
-  FxEffect.map(AwsClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(route53ResolverService)(updateResolverRuleOperation()),
   );
 
 /** The makeRoute53ResolverClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeRoute53ResolverClient = /* @__PURE__ */ FxEffect.map(
+export const makeRoute53ResolverClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(route53ResolverService);
@@ -2822,6 +3042,8 @@ export const makeRoute53ResolverClient = /* @__PURE__ */ FxEffect.map(
       listFirewallDomainListsOperation();
     const listFirewallDomainsOperationDefinition =
       listFirewallDomainsOperation();
+    const listFirewallRuleDomainsOperationDefinition =
+      listFirewallRuleDomainsOperation();
     const listFirewallRuleGroupAssociationsOperationDefinition =
       listFirewallRuleGroupAssociationsOperation();
     const listFirewallRuleGroupsOperationDefinition =
@@ -2867,7 +3089,7 @@ export const makeRoute53ResolverClient = /* @__PURE__ */ FxEffect.map(
       batchCreateFirewallRule: bindOperation(
         batchCreateFirewallRuleOperation(),
       ),
-      /** Deletes multiple DNS Firewall rules from the specified rule group. */
+      /** Deletes multiple DNS Firewall rules from the specified rule group. Deleting an AutoAllowlist rule also deletes its managed domain list and the domains that you allowed. */
       batchDeleteFirewallRule: bindOperation(
         batchDeleteFirewallRuleOperation(),
       ),
@@ -2989,6 +3211,10 @@ export const makeRoute53ResolverClient = /* @__PURE__ */ FxEffect.map(
       listFirewallDomains: bindOperation(
         listFirewallDomainsOperationDefinition,
       ),
+      /** Retrieves the domains of an AutoAllowlist firewall rule. Only the owner of the rule group can call this operation. Results are paginated. Use MaxResults and NextToken to retrieve additional domains. This call returns one page. Use listFirewallRuleDomainsPages to read subsequent pages. */
+      listFirewallRuleDomains: bindOperation(
+        listFirewallRuleDomainsOperationDefinition,
+      ),
       /** Retrieves the firewall rule group associations that you have defined. Each association enables DNS filtering for a VPC with one rule group. This call returns one page. Use listFirewallRuleGroupAssociationsPages to read subsequent pages. */
       listFirewallRuleGroupAssociations: bindOperation(
         listFirewallRuleGroupAssociationsOperationDefinition,
@@ -3088,6 +3314,10 @@ export const makeRoute53ResolverClient = /* @__PURE__ */ FxEffect.map(
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listFirewallDomainsPages: bindOperationPages(
         listFirewallDomainsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listFirewallRuleDomainsPages: bindOperationPages(
+        listFirewallRuleDomainsOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listFirewallRuleGroupAssociationsPages: bindOperationPages(

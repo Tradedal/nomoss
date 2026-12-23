@@ -8,7 +8,7 @@ import {
   Stripetreasury_financial_account,
   Stripetreasury_financial_account_features,
 } from "./models/treasury.js";
-import { schemaPattern_51 } from "./schemaPatterns.js";
+import { schemaPattern_55 } from "./schemaPatterns.js";
 
 const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
 export const GetTreasuryFinancialAccountsInput =
@@ -243,7 +243,10 @@ export const PostTreasuryFinancialAccountsInput =
         }),
       ),
       metadata: Schema.optionalKey(
-        Schema.Record(Schema.String, Schema.String).annotate({
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ).annotate({
           description:
             "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
         }),
@@ -520,7 +523,10 @@ export const PostTreasuryFinancialAccountsFinancialAccountInput =
         }),
       ),
       metadata: Schema.optionalKey(
-        Schema.Record(Schema.String, Schema.String).annotate({
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ).annotate({
           description:
             "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
         }),
@@ -842,7 +848,7 @@ export const GetTreasuryFinancialAccountsOutput =
         }),
         url: Schema.String.annotate({
           description: "The URL where this list can be accessed.",
-        }).check(Schema.isMaxCodePoints(5000), schemaPattern_51),
+        }).check(Schema.isMaxCodePoints(5000), schemaPattern_55),
       }),
       [
         Schema.Record(

@@ -2,8 +2,8 @@
   "serviceName": "Kinesis",
   "smithy": {
     "specification": "refs/aws-api-models/models/kinesis/service/2013-12-02/kinesis-2013-12-02.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "156f6bde03b979d270b23bb55b0d0b8307b4e4c780febd3a0749f50c4c2b766b",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "60883fbd3be4e916d8049e1250154552e478a8bf85a37d1cc3d4172f332624c0",
     "serviceId": "com.amazonaws.kinesis#Kinesis_20131202",
     "corrections": [
       {

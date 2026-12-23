@@ -1,0 +1,9 @@
+{
+  "serviceName": "APIPortal",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/apiportal/service/2026-04-30/apiportal-2026-04-30.json",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "f8a7813b969edb502195f45b58b7d1cc495529bb2a3921c66e94a707c1c36f65",
+    "serviceId": "com.amazonaws.apiportal#APIPortalControlService"
+  }
+}

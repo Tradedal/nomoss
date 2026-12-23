@@ -2,8 +2,8 @@
   "serviceName": "Athena",
   "smithy": {
     "specification": "refs/aws-api-models/models/athena/service/2017-05-18/athena-2017-05-18.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "bd1b3de55549f9de8c1ff8856c0623af35b4c9ed272c6f2dfbdf930beb2ccbdd",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "35927e3cfc3f00d32398ef21fab9770645001f831abe1cf687fdaad98f3a8143",
     "serviceId": "com.amazonaws.athena#AmazonAthena"
   }
 }

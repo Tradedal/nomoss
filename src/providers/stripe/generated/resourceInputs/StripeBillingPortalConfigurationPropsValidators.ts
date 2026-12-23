@@ -21,6 +21,8 @@ export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlterna
 export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputItems =
   globalThis.ReadonlyArray<string>;
 export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_1 =
+  { readonly enabled: boolean } & { readonly [x: string]: Schema.Json };
+export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_2 =
   {
     readonly allowed_updates?:
       | globalThis.ReadonlyArray<
@@ -29,9 +31,9 @@ export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputPropert
       | "";
     readonly enabled: boolean;
   } & { readonly [x: string]: Schema.Json };
-export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_2 =
-  { readonly enabled: boolean } & { readonly [x: string]: Schema.Json };
 export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_3 =
+  { readonly enabled: boolean } & { readonly [x: string]: Schema.Json };
+export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_4 =
   {
     readonly enabled: boolean;
     readonly payment_method_configuration?: string | "";
@@ -55,7 +57,7 @@ export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlterna
   | "always_invoice"
   | "create_prorations"
   | "none";
-export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_4 =
+export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_5 =
   {
     readonly duration?: {
       readonly interval_options?:
@@ -76,7 +78,7 @@ export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlterna
 export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives_5 =
   | globalThis.ReadonlyArray<"price" | "promotion_code" | "quantity">
   | "";
-export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_5 =
+export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_6 =
   {
     readonly enabled: boolean;
     readonly maximum?: number;
@@ -86,7 +88,7 @@ export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlterna
   | "always_invoice"
   | "create_prorations"
   | "none";
-export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_6 =
+export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_7 =
   {
     readonly conditions?: globalThis.ReadonlyArray<
       { readonly type: "decreasing_item_amount" | "shortening_interval" } & {
@@ -97,9 +99,9 @@ export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputPropert
 export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives_7 =
   | "continue_trial"
   | "end_trial";
-export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_7 =
-  { readonly enabled: boolean } & { readonly [x: string]: Schema.Json };
 export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_8 =
+  { readonly enabled: boolean } & { readonly [x: string]: Schema.Json };
+export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_9 =
   { readonly [x: string]: string };
 export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives_8 =
   | string
@@ -113,7 +115,7 @@ export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlterna
       }>
     >
   | "";
-export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_10 =
+export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_11 =
   {
     readonly enabled: boolean;
     readonly feedback_options?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives_9;
@@ -123,16 +125,16 @@ export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputPropert
       | ResourceInputJson
       | StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives_9;
   };
-export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_9 =
+export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_10 =
   {
-    readonly cancellation_reason?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_10;
+    readonly cancellation_reason?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_11;
     readonly enabled: boolean;
     readonly mode?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives_2;
     readonly proration_behavior?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives_3;
   } & {
     readonly [x: string]:
       | ResourceInputJson
-      | StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_10;
+      | StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_11;
   };
 export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputItems_1 =
   globalThis.ReadonlyArray<
@@ -151,7 +153,7 @@ export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlterna
 export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives_10 =
   | globalThis.ReadonlyArray<
       {
-        readonly adjustable_quantity?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_5;
+        readonly adjustable_quantity?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_6;
         readonly prices: StripeBillingPortalConfigurationPropsSchemaInputResourceInputItems_1;
         readonly product: StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives_11;
       } & {
@@ -162,14 +164,14 @@ export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlterna
       }
     >
   | "";
-export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_11 =
+export type StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_12 =
   {
     readonly billing_cycle_anchor?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives_4;
     readonly default_allowed_updates?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives_5;
     readonly enabled: boolean;
     readonly products?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives_10;
     readonly proration_behavior?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives_6;
-    readonly schedule_at_period_end?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_6;
+    readonly schedule_at_period_end?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_7;
     readonly trial_update_behavior?: StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives_7;
   } & {
     readonly [x: string]:
@@ -190,8 +192,28 @@ export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProper
           Schema.Literal(""),
         ]),
       ),
-      privacy_policy_url: Schema.optionalKey(Schema.String),
-      terms_of_service_url: Schema.optionalKey(Schema.String),
+      privacy_policy_url: Schema.optionalKey(
+        Schema.String.check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        ).check(
+          Schema.isMaxCodePoints(2048).annotate({
+            expected: "a string with at most 2048 code points",
+          }),
+        ),
+      ),
+      terms_of_service_url: Schema.optionalKey(
+        Schema.String.check(
+          Schema.isMinLength(1).annotate({
+            expected: "a value with a length of at least 1",
+          }),
+        ).check(
+          Schema.isMaxCodePoints(2048).annotate({
+            expected: "a string with at most 2048 code points",
+          }),
+        ),
+      ),
     }),
     [
       Schema.Record(
@@ -204,7 +226,18 @@ export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProper
     description: "The business information shown to customers in the portal.",
   });
 export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives =
-  Schema.Union([Schema.String, Schema.Literal("")]).annotate({
+  Schema.Union([
+    Schema.String.check(
+      Schema.isMinLength(1).annotate({
+        expected: "a value with a length of at least 1",
+      }),
+    ).check(
+      Schema.isMaxCodePoints(2048).annotate({
+        expected: "a string with at most 2048 code points",
+      }),
+    ),
+    Schema.Literal(""),
+  ]).annotate({
     description:
       "The default URL to redirect customers to when they click on the portal's link to return to your website. This can be [overridden](https://docs.stripe.com/api/customer_portal/sessions/create#create_portal_session-return_url) when creating the session.",
   });
@@ -219,6 +252,13 @@ export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputItems 
     description: "Specifies which fields in the response should be expanded.",
   });
 export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_1 =
+  Schema.StructWithRest(Schema.Struct({ enabled: Schema.Boolean }), [
+    Schema.Record(
+      Schema.String,
+      Schema.Json.annotate({ expected: "JSON value" }),
+    ),
+  ]).annotate({ title: "browser_binding_param" });
+export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_2 =
   Schema.StructWithRest(
     Schema.Struct({
       allowed_updates: Schema.optionalKey(
@@ -245,14 +285,14 @@ export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProper
       ),
     ],
   ).annotate({ title: "customer_update_creation_param" });
-export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_2 =
+export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_3 =
   Schema.StructWithRest(Schema.Struct({ enabled: Schema.Boolean }), [
     Schema.Record(
       Schema.String,
       Schema.Json.annotate({ expected: "JSON value" }),
     ),
   ]).annotate({ title: "invoice_list_param" });
-export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_3 =
+export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_4 =
   Schema.StructWithRest(
     Schema.Struct({
       enabled: Schema.Boolean,
@@ -294,7 +334,7 @@ export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputAltern
   Schema.Literals(["at_period_end", "immediately"]);
 export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives_3 =
   Schema.Literals(["always_invoice", "create_prorations", "none"]);
-export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_4 =
+export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_5 =
   Schema.StructWithRest(
     Schema.Struct({
       duration: Schema.optionalKey(
@@ -311,7 +351,13 @@ export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProper
                         "week",
                         "year",
                       ]),
-                      interval_count: Schema.optionalKey(Schema.Int),
+                      interval_count: Schema.optionalKey(
+                        Schema.Int.check(
+                          Schema.isGreaterThanOrEqualTo(1).annotate({
+                            expected: "a value greater than or equal to 1",
+                          }),
+                        ),
+                      ),
                     }),
                     [
                       Schema.Record(
@@ -352,12 +398,24 @@ export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputAltern
     Schema.Array(Schema.Literals(["price", "promotion_code", "quantity"])),
     Schema.Literal(""),
   ]);
-export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_5 =
+export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_6 =
   Schema.StructWithRest(
     Schema.Struct({
       enabled: Schema.Boolean,
-      maximum: Schema.optionalKey(Schema.Int),
-      minimum: Schema.optionalKey(Schema.Int),
+      maximum: Schema.optionalKey(
+        Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(2).annotate({
+            expected: "a value greater than or equal to 2",
+          }),
+        ),
+      ),
+      minimum: Schema.optionalKey(
+        Schema.Int.check(
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
+      ),
     }),
     [
       Schema.Record(
@@ -370,7 +428,7 @@ export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProper
   });
 export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives_6 =
   Schema.Literals(["always_invoice", "create_prorations", "none"]);
-export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_6 =
+export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_7 =
   Schema.StructWithRest(
     Schema.Struct({
       conditions: Schema.optionalKey(
@@ -403,7 +461,7 @@ export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProper
   ).annotate({ title: "schedule_update_at_period_end_creating_param" });
 export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives_7 =
   Schema.Literals(["continue_trial", "end_trial"]);
-export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_7 =
+export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_8 =
   Schema.StructWithRest(Schema.Struct({ enabled: Schema.Boolean }), [
     Schema.Record(
       Schema.String,
@@ -412,10 +470,17 @@ export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProper
   ]).annotate({
     title: "login_page_create_param",
     description:
-      "The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://stripe.com/docs/billing/subscriptions/integrating-customer-portal#share).",
+      "The hosted login page for this configuration. Learn more about the portal login page in our [integration docs](https://docs.stripe.com/customer-management/activate-no-code-customer-portal#share).",
   });
-export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_8 =
-  Schema.Record(Schema.String, Schema.String).annotate({
+export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_9 =
+  Schema.Record(
+    Schema.String,
+    Schema.String.check(
+      Schema.isMaxCodePoints(500).annotate({
+        expected: "a string with at most 500 code points",
+      }),
+    ),
+  ).annotate({
     description:
       "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
   });
@@ -454,7 +519,7 @@ export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputAltern
     ),
     Schema.Literal(""),
   ]);
-export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_10 =
+export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_11 =
   Schema.StructWithRest(
     Schema.Struct({
       enabled: Schema.Boolean,
@@ -474,11 +539,11 @@ export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProper
       ),
     ],
   ).annotate({ title: "subscription_cancellation_reason_creation_param" });
-export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_9 =
+export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_10 =
   Schema.StructWithRest(
     Schema.Struct({
       cancellation_reason: Schema.optionalKey(
-        StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_10,
+        StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_11,
       ),
       enabled: Schema.Boolean,
       mode: Schema.optionalKey(
@@ -493,7 +558,7 @@ export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProper
         Schema.String,
         Schema.Union([
           ResourceInputJsonSchema,
-          StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_10,
+          StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_11,
         ]),
       ),
     ],
@@ -548,7 +613,7 @@ export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputAltern
       Schema.StructWithRest(
         Schema.Struct({
           adjustable_quantity: Schema.optionalKey(
-            StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_5,
+            StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_6,
           ),
           prices:
             StripeBillingPortalConfigurationPropsSchemaInputResourceInputItems_1,
@@ -569,7 +634,7 @@ export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputAltern
     ),
     Schema.Literal(""),
   ]);
-export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_11 =
+export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_12 =
   Schema.StructWithRest(
     Schema.Struct({
       billing_cycle_anchor: Schema.optionalKey(
@@ -586,7 +651,7 @@ export const StripeBillingPortalConfigurationPropsSchemaInputResourceInputProper
         StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives_6,
       ),
       schedule_at_period_end: Schema.optionalKey(
-        StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_6,
+        StripeBillingPortalConfigurationPropsSchemaInputResourceInputProperties_7,
       ),
       trial_update_behavior: Schema.optionalKey(
         StripeBillingPortalConfigurationPropsSchemaInputResourceInputAlternatives_7,

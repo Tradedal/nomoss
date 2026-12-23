@@ -1,19 +1,19 @@
 import { awsHttpOperationClient as AwsClient } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  AssumeRoleForPodIdentityRequest as Schemas_AssumeRoleForPodIdentityRequest,
-  AssumeRoleForPodIdentityResponseContent as Schemas_AssumeRoleForPodIdentityResponseContent,
-  ExpiredTokenException as Schemas_ExpiredTokenException,
-  InternalServerException as Schemas_InternalServerException,
-  InvalidParameterException as Schemas_InvalidParameterException,
-  InvalidRequestException as Schemas_InvalidRequestException,
-  InvalidTokenException as Schemas_InvalidTokenException,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceUnavailableException as Schemas_ServiceUnavailableException,
-  ThrottlingException as Schemas_ThrottlingException,
+  AccessDeniedException,
+  AssumeRoleForPodIdentityRequest,
+  AssumeRoleForPodIdentityResponseContent,
+  ExpiredTokenException,
+  InternalServerException,
+  InvalidParameterException,
+  InvalidRequestException,
+  InvalidTokenException,
+  ResourceNotFoundException,
+  ServiceUnavailableException,
+  ThrottlingException,
 } from "./schemas.js";
 
 export const eksAuthService: AwsServiceDefinition = {
@@ -96,55 +96,55 @@ export const eksAuthService: AwsServiceDefinition = {
 const eksAuthErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const eksAuthErrorExpiredTokenException = {
   name: "ExpiredTokenException",
   retryable: null,
-  schema: Schemas_ExpiredTokenException,
+  schema: ExpiredTokenException,
 };
 
 const eksAuthErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const eksAuthErrorInvalidParameterException = {
   name: "InvalidParameterException",
   retryable: null,
-  schema: Schemas_InvalidParameterException,
+  schema: InvalidParameterException,
 };
 
 const eksAuthErrorInvalidRequestException = {
   name: "InvalidRequestException",
   retryable: null,
-  schema: Schemas_InvalidRequestException,
+  schema: InvalidRequestException,
 };
 
 const eksAuthErrorInvalidTokenException = {
   name: "InvalidTokenException",
   retryable: null,
-  schema: Schemas_InvalidTokenException,
+  schema: InvalidTokenException,
 };
 
 const eksAuthErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const eksAuthErrorServiceUnavailableException = {
   name: "ServiceUnavailableException",
   retryable: null,
-  schema: Schemas_ServiceUnavailableException,
+  schema: ServiceUnavailableException,
 };
 
 const eksAuthErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const assumeRoleForPodIdentityOperation = () =>
@@ -156,15 +156,13 @@ const assumeRoleForPodIdentityOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_AssumeRoleForPodIdentityRequest.mapFields(
-        FxStruct_pick(["clusterName"]),
-      ),
-      payload: Schemas_AssumeRoleForPodIdentityRequest.mapFields(
-        FxStruct_pick(["instanceId", "zone", "eksNodeName", "token"]),
+      params: AssumeRoleForPodIdentityRequest.mapFields(pick(["clusterName"])),
+      payload: AssumeRoleForPodIdentityRequest.mapFields(
+        pick(["instanceId", "zone", "eksNodeName", "token"]),
       ),
     },
-    input: Schemas_AssumeRoleForPodIdentityRequest,
-    output: Schemas_AssumeRoleForPodIdentityResponseContent,
+    input: AssumeRoleForPodIdentityRequest,
+    output: AssumeRoleForPodIdentityResponseContent,
     errors: [
       eksAuthErrorAccessDeniedException,
       eksAuthErrorExpiredTokenException,
@@ -180,20 +178,17 @@ const assumeRoleForPodIdentityOperation = () =>
 
 /** The Amazon EKS Auth API and the AssumeRoleForPodIdentity action are only used by the EKS Pod Identity Agent. */
 export const makeAssumeRoleForPodIdentity = () =>
-  FxEffect_map(AwsClient, (aws) =>
+  map(AwsClient, (aws) =>
     aws.bindOperation(eksAuthService)(assumeRoleForPodIdentityOperation()),
   );
 
 /** The makeEKSAuthClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeEKSAuthClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(eksAuthService);
-    return {
-      /** The Amazon EKS Auth API and the AssumeRoleForPodIdentity action are only used by the EKS Pod Identity Agent. */
-      assumeRoleForPodIdentity: bindOperation(
-        assumeRoleForPodIdentityOperation(),
-      ),
-    };
-  },
-);
+export const makeEKSAuthClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(eksAuthService);
+  return {
+    /** The Amazon EKS Auth API and the AssumeRoleForPodIdentity action are only used by the EKS Pod Identity Agent. */
+    assumeRoleForPodIdentity: bindOperation(
+      assumeRoleForPodIdentityOperation(),
+    ),
+  };
+});

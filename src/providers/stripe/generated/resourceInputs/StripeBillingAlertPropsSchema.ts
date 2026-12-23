@@ -73,7 +73,11 @@ export const StripeBillingAlertPropsSchema = annotateResourceSchema(
               ).annotate({ title: "usage_alert_filter" }),
             ),
           ),
-          gte: Schema.Int,
+          gte: Schema.Int.check(
+            Schema.isGreaterThanOrEqualTo(1).annotate({
+              expected: "a value greater than or equal to 1",
+            }),
+          ),
           meter: Schema.String.check(
             Schema.isMaxCodePoints(5000).annotate({
               expected: "a string with at most 5000 code points",

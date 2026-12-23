@@ -3,216 +3,216 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { encodeKeys as FxSchema_encodeKeys } from "effect/Schema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { encodeKeys } from "effect/Schema";
+import { pick } from "effect/Struct";
 import {
-  AddBridgeOutputsRequest as Schemas_AddBridgeOutputsRequest,
-  AddBridgeOutputsResponseContent as Schemas_AddBridgeOutputsResponseContent,
-  AddBridgeSourcesRequest as Schemas_AddBridgeSourcesRequest,
-  AddBridgeSourcesResponseContent as Schemas_AddBridgeSourcesResponseContent,
-  AddFlowMediaStreamsRequest as Schemas_AddFlowMediaStreamsRequest,
-  AddFlowMediaStreamsResponseContent as Schemas_AddFlowMediaStreamsResponseContent,
-  AddFlowOutputs420Exception as Schemas_AddFlowOutputs420Exception,
-  AddFlowOutputsRequest as Schemas_AddFlowOutputsRequest,
-  AddFlowOutputsResponseContent as Schemas_AddFlowOutputsResponseContent,
-  AddFlowSourcesRequest as Schemas_AddFlowSourcesRequest,
-  AddFlowSourcesResponseContent as Schemas_AddFlowSourcesResponseContent,
-  AddFlowVpcInterfacesRequest as Schemas_AddFlowVpcInterfacesRequest,
-  AddFlowVpcInterfacesResponseContent as Schemas_AddFlowVpcInterfacesResponseContent,
-  BadRequestException as Schemas_BadRequestException,
-  BatchGetDestinationEndpointRequest as Schemas_BatchGetDestinationEndpointRequest,
-  BatchGetDestinationEndpointResponseContent as Schemas_BatchGetDestinationEndpointResponseContent,
-  BatchGetRouterInputRequest as Schemas_BatchGetRouterInputRequest,
-  BatchGetRouterInputResponseContent as Schemas_BatchGetRouterInputResponseContent,
-  BatchGetRouterNetworkInterfaceRequest as Schemas_BatchGetRouterNetworkInterfaceRequest,
-  BatchGetRouterNetworkInterfaceResponseContent as Schemas_BatchGetRouterNetworkInterfaceResponseContent,
-  BatchGetRouterOutputRequest as Schemas_BatchGetRouterOutputRequest,
-  BatchGetRouterOutputResponseContent as Schemas_BatchGetRouterOutputResponseContent,
-  BatchGetSourceEndpointRequest as Schemas_BatchGetSourceEndpointRequest,
-  BatchGetSourceEndpointResponseContent as Schemas_BatchGetSourceEndpointResponseContent,
-  ConflictException as Schemas_ConflictException,
-  ConnectEndpointsRequest as Schemas_ConnectEndpointsRequest,
-  ConnectEndpointsResponseContent as Schemas_ConnectEndpointsResponseContent,
-  CreateBridge420Exception as Schemas_CreateBridge420Exception,
-  CreateBridgeRequest as Schemas_CreateBridgeRequest,
-  CreateBridgeResponseContent as Schemas_CreateBridgeResponseContent,
-  CreateFlow420Exception as Schemas_CreateFlow420Exception,
-  CreateFlowRequest as Schemas_CreateFlowRequest,
-  CreateFlowResponseContent as Schemas_CreateFlowResponseContent,
-  CreateGateway420Exception as Schemas_CreateGateway420Exception,
-  CreateGatewayRequest as Schemas_CreateGatewayRequest,
-  CreateGatewayResponseContent as Schemas_CreateGatewayResponseContent,
-  CreateRouterInputRequest as Schemas_CreateRouterInputRequest,
-  CreateRouterInputResponseContent as Schemas_CreateRouterInputResponseContent,
-  CreateRouterNetworkInterfaceRequest as Schemas_CreateRouterNetworkInterfaceRequest,
-  CreateRouterNetworkInterfaceResponseContent as Schemas_CreateRouterNetworkInterfaceResponseContent,
-  CreateRouterOutputRequest as Schemas_CreateRouterOutputRequest,
-  CreateRouterOutputResponseContent as Schemas_CreateRouterOutputResponseContent,
-  DeleteBridgeRequest as Schemas_DeleteBridgeRequest,
-  DeleteBridgeResponseContent as Schemas_DeleteBridgeResponseContent,
-  DeleteFlowRequest as Schemas_DeleteFlowRequest,
-  DeleteFlowResponseContent as Schemas_DeleteFlowResponseContent,
-  DeleteGatewayRequest as Schemas_DeleteGatewayRequest,
-  DeleteGatewayResponseContent as Schemas_DeleteGatewayResponseContent,
-  DeleteRouterInputRequest as Schemas_DeleteRouterInputRequest,
-  DeleteRouterInputResponseContent as Schemas_DeleteRouterInputResponseContent,
-  DeleteRouterNetworkInterfaceRequest as Schemas_DeleteRouterNetworkInterfaceRequest,
-  DeleteRouterNetworkInterfaceResponseContent as Schemas_DeleteRouterNetworkInterfaceResponseContent,
-  DeleteRouterOutputRequest as Schemas_DeleteRouterOutputRequest,
-  DeleteRouterOutputResponseContent as Schemas_DeleteRouterOutputResponseContent,
-  DeregisterDestinationEndpointRequest as Schemas_DeregisterDestinationEndpointRequest,
-  DeregisterDestinationEndpointResponseContent as Schemas_DeregisterDestinationEndpointResponseContent,
-  DeregisterGatewayInstanceRequest as Schemas_DeregisterGatewayInstanceRequest,
-  DeregisterGatewayInstanceResponseContent as Schemas_DeregisterGatewayInstanceResponseContent,
-  DeregisterSourceEndpointRequest as Schemas_DeregisterSourceEndpointRequest,
-  DeregisterSourceEndpointResponseContent as Schemas_DeregisterSourceEndpointResponseContent,
-  DescribeBridgeRequest as Schemas_DescribeBridgeRequest,
-  DescribeBridgeResponseContent as Schemas_DescribeBridgeResponseContent,
-  DescribeFlowRequest as Schemas_DescribeFlowRequest,
-  DescribeFlowResponseContent as Schemas_DescribeFlowResponseContent,
-  DescribeFlowSourceMetadataRequest as Schemas_DescribeFlowSourceMetadataRequest,
-  DescribeFlowSourceMetadataResponseContent as Schemas_DescribeFlowSourceMetadataResponseContent,
-  DescribeFlowSourceThumbnailRequest as Schemas_DescribeFlowSourceThumbnailRequest,
-  DescribeFlowSourceThumbnailResponseContent as Schemas_DescribeFlowSourceThumbnailResponseContent,
-  DescribeGatewayInstanceRequest as Schemas_DescribeGatewayInstanceRequest,
-  DescribeGatewayInstanceResponseContent as Schemas_DescribeGatewayInstanceResponseContent,
-  DescribeGatewayRequest as Schemas_DescribeGatewayRequest,
-  DescribeGatewayResponseContent as Schemas_DescribeGatewayResponseContent,
-  DescribeOfferingRequest as Schemas_DescribeOfferingRequest,
-  DescribeOfferingResponseContent as Schemas_DescribeOfferingResponseContent,
-  DescribeReservationRequest as Schemas_DescribeReservationRequest,
-  DescribeReservationResponseContent as Schemas_DescribeReservationResponseContent,
-  DestinationEndpointServiceQuotaExceededException as Schemas_DestinationEndpointServiceQuotaExceededException,
-  DisconnectEndpointsRequest as Schemas_DisconnectEndpointsRequest,
-  DisconnectEndpointsResponseContent as Schemas_DisconnectEndpointsResponseContent,
-  ForbiddenException as Schemas_ForbiddenException,
-  GetDestinationEndpointRequest as Schemas_GetDestinationEndpointRequest,
-  GetDestinationEndpointResponseContent as Schemas_GetDestinationEndpointResponseContent,
-  GetRouterInputRequest as Schemas_GetRouterInputRequest,
-  GetRouterInputResponseContent as Schemas_GetRouterInputResponseContent,
-  GetRouterInputSourceMetadataRequest as Schemas_GetRouterInputSourceMetadataRequest,
-  GetRouterInputSourceMetadataResponseContent as Schemas_GetRouterInputSourceMetadataResponseContent,
-  GetRouterInputThumbnailRequest as Schemas_GetRouterInputThumbnailRequest,
-  GetRouterInputThumbnailResponseContent as Schemas_GetRouterInputThumbnailResponseContent,
-  GetRouterNetworkInterfaceRequest as Schemas_GetRouterNetworkInterfaceRequest,
-  GetRouterNetworkInterfaceResponseContent as Schemas_GetRouterNetworkInterfaceResponseContent,
-  GetRouterOutputRequest as Schemas_GetRouterOutputRequest,
-  GetRouterOutputResponseContent as Schemas_GetRouterOutputResponseContent,
-  GetSourceEndpointRequest as Schemas_GetSourceEndpointRequest,
-  GetSourceEndpointResponseContent as Schemas_GetSourceEndpointResponseContent,
-  GrantFlowEntitlements420Exception as Schemas_GrantFlowEntitlements420Exception,
-  GrantFlowEntitlementsRequest as Schemas_GrantFlowEntitlementsRequest,
-  GrantFlowEntitlementsResponseContent as Schemas_GrantFlowEntitlementsResponseContent,
-  InternalServerErrorException as Schemas_InternalServerErrorException,
-  ListBridgesRequest as Schemas_ListBridgesRequest,
-  ListBridgesResponseContent as Schemas_ListBridgesResponseContent,
-  ListDestinationEndpointsRequest as Schemas_ListDestinationEndpointsRequest,
-  ListDestinationEndpointsResponseContent as Schemas_ListDestinationEndpointsResponseContent,
-  ListEntitlementsRequest as Schemas_ListEntitlementsRequest,
-  ListEntitlementsResponseContent as Schemas_ListEntitlementsResponseContent,
-  ListFlowsRequest as Schemas_ListFlowsRequest,
-  ListFlowsResponseContent as Schemas_ListFlowsResponseContent,
-  ListGatewayInstancesRequest as Schemas_ListGatewayInstancesRequest,
-  ListGatewayInstancesResponseContent as Schemas_ListGatewayInstancesResponseContent,
-  ListGatewaysRequest as Schemas_ListGatewaysRequest,
-  ListGatewaysResponseContent as Schemas_ListGatewaysResponseContent,
-  ListOfferingsRequest as Schemas_ListOfferingsRequest,
-  ListOfferingsResponseContent as Schemas_ListOfferingsResponseContent,
-  ListReservationsRequest as Schemas_ListReservationsRequest,
-  ListReservationsResponseContent as Schemas_ListReservationsResponseContent,
-  ListRouterInputsRequest as Schemas_ListRouterInputsRequest,
-  ListRouterInputsResponseContent as Schemas_ListRouterInputsResponseContent,
-  ListRouterNetworkInterfacesRequest as Schemas_ListRouterNetworkInterfacesRequest,
-  ListRouterNetworkInterfacesResponseContent as Schemas_ListRouterNetworkInterfacesResponseContent,
-  ListRouterOutputsRequest as Schemas_ListRouterOutputsRequest,
-  ListRouterOutputsResponseContent as Schemas_ListRouterOutputsResponseContent,
-  ListSourceEndpointsRequest as Schemas_ListSourceEndpointsRequest,
-  ListSourceEndpointsResponseContent as Schemas_ListSourceEndpointsResponseContent,
-  ListTagsForGlobalResourceRequest as Schemas_ListTagsForGlobalResourceRequest,
-  ListTagsForGlobalResourceResponseContent as Schemas_ListTagsForGlobalResourceResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  NotFoundException as Schemas_NotFoundException,
-  PurchaseOfferingRequest as Schemas_PurchaseOfferingRequest,
-  PurchaseOfferingResponseContent as Schemas_PurchaseOfferingResponseContent,
-  RegisterDestinationEndpointRequest as Schemas_RegisterDestinationEndpointRequest,
-  RegisterDestinationEndpointResponseContent as Schemas_RegisterDestinationEndpointResponseContent,
-  RegisterSourceEndpointRequest as Schemas_RegisterSourceEndpointRequest,
-  RegisterSourceEndpointResponseContent as Schemas_RegisterSourceEndpointResponseContent,
-  RemoveBridgeOutputRequest as Schemas_RemoveBridgeOutputRequest,
-  RemoveBridgeOutputResponseContent as Schemas_RemoveBridgeOutputResponseContent,
-  RemoveBridgeSourceRequest as Schemas_RemoveBridgeSourceRequest,
-  RemoveBridgeSourceResponseContent as Schemas_RemoveBridgeSourceResponseContent,
-  RemoveFlowMediaStreamRequest as Schemas_RemoveFlowMediaStreamRequest,
-  RemoveFlowMediaStreamResponseContent as Schemas_RemoveFlowMediaStreamResponseContent,
-  RemoveFlowOutputRequest as Schemas_RemoveFlowOutputRequest,
-  RemoveFlowOutputResponseContent as Schemas_RemoveFlowOutputResponseContent,
-  RemoveFlowSourceRequest as Schemas_RemoveFlowSourceRequest,
-  RemoveFlowSourceResponseContent as Schemas_RemoveFlowSourceResponseContent,
-  RemoveFlowVpcInterfaceRequest as Schemas_RemoveFlowVpcInterfaceRequest,
-  RemoveFlowVpcInterfaceResponseContent as Schemas_RemoveFlowVpcInterfaceResponseContent,
-  RestartRouterInputRequest as Schemas_RestartRouterInputRequest,
-  RestartRouterInputResponseContent as Schemas_RestartRouterInputResponseContent,
-  RestartRouterOutputRequest as Schemas_RestartRouterOutputRequest,
-  RestartRouterOutputResponseContent as Schemas_RestartRouterOutputResponseContent,
-  RevokeFlowEntitlementRequest as Schemas_RevokeFlowEntitlementRequest,
-  RevokeFlowEntitlementResponseContent as Schemas_RevokeFlowEntitlementResponseContent,
-  RouterInputServiceQuotaExceededException as Schemas_RouterInputServiceQuotaExceededException,
-  RouterNetworkInterfaceServiceQuotaExceededException as Schemas_RouterNetworkInterfaceServiceQuotaExceededException,
-  RouterOutputServiceQuotaExceededException as Schemas_RouterOutputServiceQuotaExceededException,
-  ServiceUnavailableException as Schemas_ServiceUnavailableException,
-  SourceEndpointServiceQuotaExceededException as Schemas_SourceEndpointServiceQuotaExceededException,
-  StartFlowRequest as Schemas_StartFlowRequest,
-  StartFlowResponseContent as Schemas_StartFlowResponseContent,
-  StartRouterInputRequest as Schemas_StartRouterInputRequest,
-  StartRouterInputResponseContent as Schemas_StartRouterInputResponseContent,
-  StartRouterOutputRequest as Schemas_StartRouterOutputRequest,
-  StartRouterOutputResponseContent as Schemas_StartRouterOutputResponseContent,
-  StopFlowRequest as Schemas_StopFlowRequest,
-  StopFlowResponseContent as Schemas_StopFlowResponseContent,
-  StopRouterInputRequest as Schemas_StopRouterInputRequest,
-  StopRouterInputResponseContent as Schemas_StopRouterInputResponseContent,
-  StopRouterOutputRequest as Schemas_StopRouterOutputRequest,
-  StopRouterOutputResponseContent as Schemas_StopRouterOutputResponseContent,
-  TagGlobalResourceRequest as Schemas_TagGlobalResourceRequest,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  TakeRouterInputRequest as Schemas_TakeRouterInputRequest,
-  TakeRouterInputResponseContent as Schemas_TakeRouterInputResponseContent,
-  TooManyRequestsException as Schemas_TooManyRequestsException,
-  UntagGlobalResourceRequest as Schemas_UntagGlobalResourceRequest,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateBridgeOutputRequest as Schemas_UpdateBridgeOutputRequest,
-  UpdateBridgeOutputResponseContent as Schemas_UpdateBridgeOutputResponseContent,
-  UpdateBridgeRequest as Schemas_UpdateBridgeRequest,
-  UpdateBridgeResponseContent as Schemas_UpdateBridgeResponseContent,
-  UpdateBridgeSourceRequest as Schemas_UpdateBridgeSourceRequest,
-  UpdateBridgeSourceResponseContent as Schemas_UpdateBridgeSourceResponseContent,
-  UpdateBridgeStateRequest as Schemas_UpdateBridgeStateRequest,
-  UpdateBridgeStateResponseContent as Schemas_UpdateBridgeStateResponseContent,
-  UpdateDestinationEndpointRequest as Schemas_UpdateDestinationEndpointRequest,
-  UpdateDestinationEndpointResponseContent as Schemas_UpdateDestinationEndpointResponseContent,
-  UpdateFlowEntitlementRequest as Schemas_UpdateFlowEntitlementRequest,
-  UpdateFlowEntitlementResponseContent as Schemas_UpdateFlowEntitlementResponseContent,
-  UpdateFlowMediaStreamRequest as Schemas_UpdateFlowMediaStreamRequest,
-  UpdateFlowMediaStreamResponseContent as Schemas_UpdateFlowMediaStreamResponseContent,
-  UpdateFlowOutputRequest as Schemas_UpdateFlowOutputRequest,
-  UpdateFlowOutputResponseContent as Schemas_UpdateFlowOutputResponseContent,
-  UpdateFlowRequest as Schemas_UpdateFlowRequest,
-  UpdateFlowResponseContent as Schemas_UpdateFlowResponseContent,
-  UpdateFlowSourceRequest as Schemas_UpdateFlowSourceRequest,
-  UpdateFlowSourceResponseContent as Schemas_UpdateFlowSourceResponseContent,
-  UpdateGatewayInstanceRequest as Schemas_UpdateGatewayInstanceRequest,
-  UpdateGatewayInstanceResponseContent as Schemas_UpdateGatewayInstanceResponseContent,
-  UpdateRouterInputRequest as Schemas_UpdateRouterInputRequest,
-  UpdateRouterInputResponseContent as Schemas_UpdateRouterInputResponseContent,
-  UpdateRouterNetworkInterfaceRequest as Schemas_UpdateRouterNetworkInterfaceRequest,
-  UpdateRouterNetworkInterfaceResponseContent as Schemas_UpdateRouterNetworkInterfaceResponseContent,
-  UpdateRouterOutputRequest as Schemas_UpdateRouterOutputRequest,
-  UpdateRouterOutputResponseContent as Schemas_UpdateRouterOutputResponseContent,
-  UpdateSourceEndpointRequest as Schemas_UpdateSourceEndpointRequest,
-  UpdateSourceEndpointResponseContent as Schemas_UpdateSourceEndpointResponseContent,
+  AddBridgeOutputsRequest,
+  AddBridgeOutputsResponseContent,
+  AddBridgeSourcesRequest,
+  AddBridgeSourcesResponseContent,
+  AddFlowMediaStreamsRequest,
+  AddFlowMediaStreamsResponseContent,
+  AddFlowOutputs420Exception,
+  AddFlowOutputsRequest,
+  AddFlowOutputsResponseContent,
+  AddFlowSourcesRequest,
+  AddFlowSourcesResponseContent,
+  AddFlowVpcInterfacesRequest,
+  AddFlowVpcInterfacesResponseContent,
+  BadRequestException,
+  BatchGetDestinationEndpointRequest,
+  BatchGetDestinationEndpointResponseContent,
+  BatchGetRouterInputRequest,
+  BatchGetRouterInputResponseContent,
+  BatchGetRouterNetworkInterfaceRequest,
+  BatchGetRouterNetworkInterfaceResponseContent,
+  BatchGetRouterOutputRequest,
+  BatchGetRouterOutputResponseContent,
+  BatchGetSourceEndpointRequest,
+  BatchGetSourceEndpointResponseContent,
+  ConflictException,
+  ConnectEndpointsRequest,
+  ConnectEndpointsResponseContent,
+  CreateBridge420Exception,
+  CreateBridgeRequest,
+  CreateBridgeResponseContent,
+  CreateFlow420Exception,
+  CreateFlowRequest,
+  CreateFlowResponseContent,
+  CreateGateway420Exception,
+  CreateGatewayRequest,
+  CreateGatewayResponseContent,
+  CreateRouterInputRequest,
+  CreateRouterInputResponseContent,
+  CreateRouterNetworkInterfaceRequest,
+  CreateRouterNetworkInterfaceResponseContent,
+  CreateRouterOutputRequest,
+  CreateRouterOutputResponseContent,
+  DeleteBridgeRequest,
+  DeleteBridgeResponseContent,
+  DeleteFlowRequest,
+  DeleteFlowResponseContent,
+  DeleteGatewayRequest,
+  DeleteGatewayResponseContent,
+  DeleteRouterInputRequest,
+  DeleteRouterInputResponseContent,
+  DeleteRouterNetworkInterfaceRequest,
+  DeleteRouterNetworkInterfaceResponseContent,
+  DeleteRouterOutputRequest,
+  DeleteRouterOutputResponseContent,
+  DeregisterDestinationEndpointRequest,
+  DeregisterDestinationEndpointResponseContent,
+  DeregisterGatewayInstanceRequest,
+  DeregisterGatewayInstanceResponseContent,
+  DeregisterSourceEndpointRequest,
+  DeregisterSourceEndpointResponseContent,
+  DescribeBridgeRequest,
+  DescribeBridgeResponseContent,
+  DescribeFlowRequest,
+  DescribeFlowResponseContent,
+  DescribeFlowSourceMetadataRequest,
+  DescribeFlowSourceMetadataResponseContent,
+  DescribeFlowSourceThumbnailRequest,
+  DescribeFlowSourceThumbnailResponseContent,
+  DescribeGatewayInstanceRequest,
+  DescribeGatewayInstanceResponseContent,
+  DescribeGatewayRequest,
+  DescribeGatewayResponseContent,
+  DescribeOfferingRequest,
+  DescribeOfferingResponseContent,
+  DescribeReservationRequest,
+  DescribeReservationResponseContent,
+  DestinationEndpointServiceQuotaExceededException,
+  DisconnectEndpointsRequest,
+  DisconnectEndpointsResponseContent,
+  ForbiddenException,
+  GetDestinationEndpointRequest,
+  GetDestinationEndpointResponseContent,
+  GetRouterInputRequest,
+  GetRouterInputResponseContent,
+  GetRouterInputSourceMetadataRequest,
+  GetRouterInputSourceMetadataResponseContent,
+  GetRouterInputThumbnailRequest,
+  GetRouterInputThumbnailResponseContent,
+  GetRouterNetworkInterfaceRequest,
+  GetRouterNetworkInterfaceResponseContent,
+  GetRouterOutputRequest,
+  GetRouterOutputResponseContent,
+  GetSourceEndpointRequest,
+  GetSourceEndpointResponseContent,
+  GrantFlowEntitlements420Exception,
+  GrantFlowEntitlementsRequest,
+  GrantFlowEntitlementsResponseContent,
+  InternalServerErrorException,
+  ListBridgesRequest,
+  ListBridgesResponseContent,
+  ListDestinationEndpointsRequest,
+  ListDestinationEndpointsResponseContent,
+  ListEntitlementsRequest,
+  ListEntitlementsResponseContent,
+  ListFlowsRequest,
+  ListFlowsResponseContent,
+  ListGatewayInstancesRequest,
+  ListGatewayInstancesResponseContent,
+  ListGatewaysRequest,
+  ListGatewaysResponseContent,
+  ListOfferingsRequest,
+  ListOfferingsResponseContent,
+  ListReservationsRequest,
+  ListReservationsResponseContent,
+  ListRouterInputsRequest,
+  ListRouterInputsResponseContent,
+  ListRouterNetworkInterfacesRequest,
+  ListRouterNetworkInterfacesResponseContent,
+  ListRouterOutputsRequest,
+  ListRouterOutputsResponseContent,
+  ListSourceEndpointsRequest,
+  ListSourceEndpointsResponseContent,
+  ListTagsForGlobalResourceRequest,
+  ListTagsForGlobalResourceResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  NotFoundException,
+  PurchaseOfferingRequest,
+  PurchaseOfferingResponseContent,
+  RegisterDestinationEndpointRequest,
+  RegisterDestinationEndpointResponseContent,
+  RegisterSourceEndpointRequest,
+  RegisterSourceEndpointResponseContent,
+  RemoveBridgeOutputRequest,
+  RemoveBridgeOutputResponseContent,
+  RemoveBridgeSourceRequest,
+  RemoveBridgeSourceResponseContent,
+  RemoveFlowMediaStreamRequest,
+  RemoveFlowMediaStreamResponseContent,
+  RemoveFlowOutputRequest,
+  RemoveFlowOutputResponseContent,
+  RemoveFlowSourceRequest,
+  RemoveFlowSourceResponseContent,
+  RemoveFlowVpcInterfaceRequest,
+  RemoveFlowVpcInterfaceResponseContent,
+  RestartRouterInputRequest,
+  RestartRouterInputResponseContent,
+  RestartRouterOutputRequest,
+  RestartRouterOutputResponseContent,
+  RevokeFlowEntitlementRequest,
+  RevokeFlowEntitlementResponseContent,
+  RouterInputServiceQuotaExceededException,
+  RouterNetworkInterfaceServiceQuotaExceededException,
+  RouterOutputServiceQuotaExceededException,
+  ServiceUnavailableException,
+  SourceEndpointServiceQuotaExceededException,
+  StartFlowRequest,
+  StartFlowResponseContent,
+  StartRouterInputRequest,
+  StartRouterInputResponseContent,
+  StartRouterOutputRequest,
+  StartRouterOutputResponseContent,
+  StopFlowRequest,
+  StopFlowResponseContent,
+  StopRouterInputRequest,
+  StopRouterInputResponseContent,
+  StopRouterOutputRequest,
+  StopRouterOutputResponseContent,
+  TagGlobalResourceRequest,
+  TagResourceRequest,
+  TakeRouterInputRequest,
+  TakeRouterInputResponseContent,
+  TooManyRequestsException,
+  UntagGlobalResourceRequest,
+  UntagResourceRequest,
+  UpdateBridgeOutputRequest,
+  UpdateBridgeOutputResponseContent,
+  UpdateBridgeRequest,
+  UpdateBridgeResponseContent,
+  UpdateBridgeSourceRequest,
+  UpdateBridgeSourceResponseContent,
+  UpdateBridgeStateRequest,
+  UpdateBridgeStateResponseContent,
+  UpdateDestinationEndpointRequest,
+  UpdateDestinationEndpointResponseContent,
+  UpdateFlowEntitlementRequest,
+  UpdateFlowEntitlementResponseContent,
+  UpdateFlowMediaStreamRequest,
+  UpdateFlowMediaStreamResponseContent,
+  UpdateFlowOutputRequest,
+  UpdateFlowOutputResponseContent,
+  UpdateFlowRequest,
+  UpdateFlowResponseContent,
+  UpdateFlowSourceRequest,
+  UpdateFlowSourceResponseContent,
+  UpdateGatewayInstanceRequest,
+  UpdateGatewayInstanceResponseContent,
+  UpdateRouterInputRequest,
+  UpdateRouterInputResponseContent,
+  UpdateRouterNetworkInterfaceRequest,
+  UpdateRouterNetworkInterfaceResponseContent,
+  UpdateRouterOutputRequest,
+  UpdateRouterOutputResponseContent,
+  UpdateSourceEndpointRequest,
+  UpdateSourceEndpointResponseContent,
 } from "./schemas.js";
 
 export const mediaConnectService: AwsServiceDefinition = {
@@ -345,103 +345,103 @@ export const mediaConnectService: AwsServiceDefinition = {
 const mediaConnectErrorBadRequestException = {
   name: "BadRequestException",
   retryable: null,
-  schema: Schemas_BadRequestException,
+  schema: BadRequestException,
 };
 
 const mediaConnectErrorConflictException = {
   name: "ConflictException",
   retryable: {},
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const mediaConnectErrorForbiddenException = {
   name: "ForbiddenException",
   retryable: null,
-  schema: Schemas_ForbiddenException,
+  schema: ForbiddenException,
 };
 
 const mediaConnectErrorInternalServerErrorException = {
   name: "InternalServerErrorException",
   retryable: {},
-  schema: Schemas_InternalServerErrorException,
+  schema: InternalServerErrorException,
 };
 
 const mediaConnectErrorNotFoundException = {
   name: "NotFoundException",
   retryable: null,
-  schema: Schemas_NotFoundException,
+  schema: NotFoundException,
 };
 
 const mediaConnectErrorServiceUnavailableException = {
   name: "ServiceUnavailableException",
   retryable: {},
-  schema: Schemas_ServiceUnavailableException,
+  schema: ServiceUnavailableException,
 };
 
 const mediaConnectErrorTooManyRequestsException = {
   name: "TooManyRequestsException",
   retryable: {},
-  schema: Schemas_TooManyRequestsException,
+  schema: TooManyRequestsException,
 };
 
 const mediaConnectErrorAddFlowOutputs420Exception = {
   name: "AddFlowOutputs420Exception",
   retryable: null,
-  schema: Schemas_AddFlowOutputs420Exception,
+  schema: AddFlowOutputs420Exception,
 };
 
 const mediaConnectErrorCreateBridge420Exception = {
   name: "CreateBridge420Exception",
   retryable: null,
-  schema: Schemas_CreateBridge420Exception,
+  schema: CreateBridge420Exception,
 };
 
 const mediaConnectErrorCreateFlow420Exception = {
   name: "CreateFlow420Exception",
   retryable: null,
-  schema: Schemas_CreateFlow420Exception,
+  schema: CreateFlow420Exception,
 };
 
 const mediaConnectErrorCreateGateway420Exception = {
   name: "CreateGateway420Exception",
   retryable: null,
-  schema: Schemas_CreateGateway420Exception,
+  schema: CreateGateway420Exception,
 };
 
 const mediaConnectErrorRouterInputServiceQuotaExceededException = {
   name: "RouterInputServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_RouterInputServiceQuotaExceededException,
+  schema: RouterInputServiceQuotaExceededException,
 };
 
 const mediaConnectErrorRouterNetworkInterfaceServiceQuotaExceededException = {
   name: "RouterNetworkInterfaceServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_RouterNetworkInterfaceServiceQuotaExceededException,
+  schema: RouterNetworkInterfaceServiceQuotaExceededException,
 };
 
 const mediaConnectErrorRouterOutputServiceQuotaExceededException = {
   name: "RouterOutputServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_RouterOutputServiceQuotaExceededException,
+  schema: RouterOutputServiceQuotaExceededException,
 };
 
 const mediaConnectErrorGrantFlowEntitlements420Exception = {
   name: "GrantFlowEntitlements420Exception",
   retryable: null,
-  schema: Schemas_GrantFlowEntitlements420Exception,
+  schema: GrantFlowEntitlements420Exception,
 };
 
 const mediaConnectErrorDestinationEndpointServiceQuotaExceededException = {
   name: "DestinationEndpointServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_DestinationEndpointServiceQuotaExceededException,
+  schema: DestinationEndpointServiceQuotaExceededException,
 };
 
 const mediaConnectErrorSourceEndpointServiceQuotaExceededException = {
   name: "SourceEndpointServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_SourceEndpointServiceQuotaExceededException,
+  schema: SourceEndpointServiceQuotaExceededException,
 };
 
 const addBridgeOutputsOperation = () =>
@@ -453,15 +453,11 @@ const addBridgeOutputsOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_AddBridgeOutputsRequest.mapFields(
-        FxStruct_pick(["BridgeArn"]),
-      ),
-      payload: Schemas_AddBridgeOutputsRequest.mapFields(
-        FxStruct_pick(["outputs"]),
-      ),
+      params: AddBridgeOutputsRequest.mapFields(pick(["BridgeArn"])),
+      payload: AddBridgeOutputsRequest.mapFields(pick(["outputs"])),
     },
-    input: Schemas_AddBridgeOutputsRequest,
-    output: Schemas_AddBridgeOutputsResponseContent,
+    input: AddBridgeOutputsRequest,
+    output: AddBridgeOutputsResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -482,15 +478,11 @@ const addBridgeSourcesOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_AddBridgeSourcesRequest.mapFields(
-        FxStruct_pick(["BridgeArn"]),
-      ),
-      payload: Schemas_AddBridgeSourcesRequest.mapFields(
-        FxStruct_pick(["sources"]),
-      ),
+      params: AddBridgeSourcesRequest.mapFields(pick(["BridgeArn"])),
+      payload: AddBridgeSourcesRequest.mapFields(pick(["sources"])),
     },
-    input: Schemas_AddBridgeSourcesRequest,
-    output: Schemas_AddBridgeSourcesResponseContent,
+    input: AddBridgeSourcesRequest,
+    output: AddBridgeSourcesResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -511,15 +503,11 @@ const addFlowMediaStreamsOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_AddFlowMediaStreamsRequest.mapFields(
-        FxStruct_pick(["FlowArn"]),
-      ),
-      payload: Schemas_AddFlowMediaStreamsRequest.mapFields(
-        FxStruct_pick(["mediaStreams"]),
-      ),
+      params: AddFlowMediaStreamsRequest.mapFields(pick(["FlowArn"])),
+      payload: AddFlowMediaStreamsRequest.mapFields(pick(["mediaStreams"])),
     },
-    input: Schemas_AddFlowMediaStreamsRequest,
-    output: Schemas_AddFlowMediaStreamsResponseContent,
+    input: AddFlowMediaStreamsRequest,
+    output: AddFlowMediaStreamsResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -539,15 +527,11 @@ const addFlowOutputsOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_AddFlowOutputsRequest.mapFields(
-        FxStruct_pick(["FlowArn"]),
-      ),
-      payload: Schemas_AddFlowOutputsRequest.mapFields(
-        FxStruct_pick(["outputs"]),
-      ),
+      params: AddFlowOutputsRequest.mapFields(pick(["FlowArn"])),
+      payload: AddFlowOutputsRequest.mapFields(pick(["outputs"])),
     },
-    input: Schemas_AddFlowOutputsRequest,
-    output: Schemas_AddFlowOutputsResponseContent,
+    input: AddFlowOutputsRequest,
+    output: AddFlowOutputsResponseContent,
     errors: [
       mediaConnectErrorAddFlowOutputs420Exception,
       mediaConnectErrorBadRequestException,
@@ -568,15 +552,11 @@ const addFlowSourcesOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_AddFlowSourcesRequest.mapFields(
-        FxStruct_pick(["FlowArn"]),
-      ),
-      payload: Schemas_AddFlowSourcesRequest.mapFields(
-        FxStruct_pick(["sources"]),
-      ),
+      params: AddFlowSourcesRequest.mapFields(pick(["FlowArn"])),
+      payload: AddFlowSourcesRequest.mapFields(pick(["sources"])),
     },
-    input: Schemas_AddFlowSourcesRequest,
-    output: Schemas_AddFlowSourcesResponseContent,
+    input: AddFlowSourcesRequest,
+    output: AddFlowSourcesResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -596,15 +576,11 @@ const addFlowVpcInterfacesOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_AddFlowVpcInterfacesRequest.mapFields(
-        FxStruct_pick(["FlowArn"]),
-      ),
-      payload: Schemas_AddFlowVpcInterfacesRequest.mapFields(
-        FxStruct_pick(["vpcInterfaces"]),
-      ),
+      params: AddFlowVpcInterfacesRequest.mapFields(pick(["FlowArn"])),
+      payload: AddFlowVpcInterfacesRequest.mapFields(pick(["vpcInterfaces"])),
     },
-    input: Schemas_AddFlowVpcInterfacesRequest,
-    output: Schemas_AddFlowVpcInterfacesResponseContent,
+    input: AddFlowVpcInterfacesRequest,
+    output: AddFlowVpcInterfacesResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -624,16 +600,14 @@ const batchGetDestinationEndpointOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_BatchGetDestinationEndpointRequest.mapFields(
-        FxStruct_pick(["Arns"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      query: BatchGetDestinationEndpointRequest.mapFields(pick(["Arns"])).pipe(
+        encodeKeys({
           Arns: "arns",
         }),
       ),
     },
-    input: Schemas_BatchGetDestinationEndpointRequest,
-    output: Schemas_BatchGetDestinationEndpointResponseContent,
+    input: BatchGetDestinationEndpointRequest,
+    output: BatchGetDestinationEndpointResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -652,16 +626,14 @@ const batchGetRouterInputOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_BatchGetRouterInputRequest.mapFields(
-        FxStruct_pick(["Arns"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      query: BatchGetRouterInputRequest.mapFields(pick(["Arns"])).pipe(
+        encodeKeys({
           Arns: "arns",
         }),
       ),
     },
-    input: Schemas_BatchGetRouterInputRequest,
-    output: Schemas_BatchGetRouterInputResponseContent,
+    input: BatchGetRouterInputRequest,
+    output: BatchGetRouterInputResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -680,16 +652,16 @@ const batchGetRouterNetworkInterfaceOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_BatchGetRouterNetworkInterfaceRequest.mapFields(
-        FxStruct_pick(["Arns"]),
+      query: BatchGetRouterNetworkInterfaceRequest.mapFields(
+        pick(["Arns"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           Arns: "arns",
         }),
       ),
     },
-    input: Schemas_BatchGetRouterNetworkInterfaceRequest,
-    output: Schemas_BatchGetRouterNetworkInterfaceResponseContent,
+    input: BatchGetRouterNetworkInterfaceRequest,
+    output: BatchGetRouterNetworkInterfaceResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -708,16 +680,14 @@ const batchGetRouterOutputOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_BatchGetRouterOutputRequest.mapFields(
-        FxStruct_pick(["Arns"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      query: BatchGetRouterOutputRequest.mapFields(pick(["Arns"])).pipe(
+        encodeKeys({
           Arns: "arns",
         }),
       ),
     },
-    input: Schemas_BatchGetRouterOutputRequest,
-    output: Schemas_BatchGetRouterOutputResponseContent,
+    input: BatchGetRouterOutputRequest,
+    output: BatchGetRouterOutputResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -736,16 +706,14 @@ const batchGetSourceEndpointOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_BatchGetSourceEndpointRequest.mapFields(
-        FxStruct_pick(["Arns"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      query: BatchGetSourceEndpointRequest.mapFields(pick(["Arns"])).pipe(
+        encodeKeys({
           Arns: "arns",
         }),
       ),
     },
-    input: Schemas_BatchGetSourceEndpointRequest,
-    output: Schemas_BatchGetSourceEndpointResponseContent,
+    input: BatchGetSourceEndpointRequest,
+    output: BatchGetSourceEndpointResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -764,15 +732,13 @@ const connectEndpointsOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_ConnectEndpointsRequest.mapFields(
-        FxStruct_pick(["DestinationEndpointArn"]),
+      params: ConnectEndpointsRequest.mapFields(
+        pick(["DestinationEndpointArn"]),
       ),
-      payload: Schemas_ConnectEndpointsRequest.mapFields(
-        FxStruct_pick(["sourceEndpointArn"]),
-      ),
+      payload: ConnectEndpointsRequest.mapFields(pick(["sourceEndpointArn"])),
     },
-    input: Schemas_ConnectEndpointsRequest,
-    output: Schemas_ConnectEndpointsResponseContent,
+    input: ConnectEndpointsRequest,
+    output: ConnectEndpointsResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -793,8 +759,8 @@ const createBridgeOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateBridgeRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateBridgeRequest.mapFields(
+        pick([
           "sourceFailoverConfig",
           "egressGatewayBridge",
           "ingressGatewayBridge",
@@ -805,8 +771,8 @@ const createBridgeOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateBridgeRequest,
-    output: Schemas_CreateBridgeResponseContent,
+    input: CreateBridgeRequest,
+    output: CreateBridgeResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -827,8 +793,8 @@ const createFlowOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateFlowRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateFlowRequest.mapFields(
+        pick([
           "sourceFailoverConfig",
           "mediaStreams",
           "availabilityZone",
@@ -847,8 +813,8 @@ const createFlowOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateFlowRequest,
-    output: Schemas_CreateFlowResponseContent,
+    input: CreateFlowRequest,
+    output: CreateFlowResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorCreateFlow420Exception,
@@ -868,12 +834,12 @@ const createGatewayOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateGatewayRequest.mapFields(
-        FxStruct_pick(["networks", "egressCidrBlocks", "name"]),
+      payload: CreateGatewayRequest.mapFields(
+        pick(["networks", "egressCidrBlocks", "name"]),
       ),
     },
-    input: Schemas_CreateGatewayRequest,
-    output: Schemas_CreateGatewayResponseContent,
+    input: CreateGatewayRequest,
+    output: CreateGatewayResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -895,8 +861,8 @@ const createRouterInputOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateRouterInputRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateRouterInputRequest.mapFields(
+        pick([
           "routingScope",
           "contentQualityAnalysisConfiguration",
           "transitEncryption",
@@ -912,8 +878,8 @@ const createRouterInputOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateRouterInputRequest,
-    output: Schemas_CreateRouterInputResponseContent,
+    input: CreateRouterInputRequest,
+    output: CreateRouterInputResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -935,18 +901,12 @@ const createRouterNetworkInterfaceOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateRouterNetworkInterfaceRequest.mapFields(
-        FxStruct_pick([
-          "configuration",
-          "regionName",
-          "clientToken",
-          "tags",
-          "name",
-        ]),
+      payload: CreateRouterNetworkInterfaceRequest.mapFields(
+        pick(["configuration", "regionName", "clientToken", "tags", "name"]),
       ),
     },
-    input: Schemas_CreateRouterNetworkInterfaceRequest,
-    output: Schemas_CreateRouterNetworkInterfaceResponseContent,
+    input: CreateRouterNetworkInterfaceRequest,
+    output: CreateRouterNetworkInterfaceResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -968,8 +928,8 @@ const createRouterOutputOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateRouterOutputRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateRouterOutputRequest.mapFields(
+        pick([
           "routingScope",
           "configuration",
           "tier",
@@ -978,14 +938,15 @@ const createRouterOutputOperation = () =>
           "availabilityZone",
           "maintenanceConfiguration",
           "clientToken",
+          "processors",
           "tags",
           "fabricConfiguration",
           "name",
         ]),
       ),
     },
-    input: Schemas_CreateRouterOutputRequest,
-    output: Schemas_CreateRouterOutputResponseContent,
+    input: CreateRouterOutputRequest,
+    output: CreateRouterOutputResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1006,12 +967,10 @@ const deleteBridgeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteBridgeRequest.mapFields(
-        FxStruct_pick(["BridgeArn"]),
-      ),
+      params: DeleteBridgeRequest.mapFields(pick(["BridgeArn"])),
     },
-    input: Schemas_DeleteBridgeRequest,
-    output: Schemas_DeleteBridgeResponseContent,
+    input: DeleteBridgeRequest,
+    output: DeleteBridgeResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1032,10 +991,10 @@ const deleteFlowOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteFlowRequest.mapFields(FxStruct_pick(["FlowArn"])),
+      params: DeleteFlowRequest.mapFields(pick(["FlowArn"])),
     },
-    input: Schemas_DeleteFlowRequest,
-    output: Schemas_DeleteFlowResponseContent,
+    input: DeleteFlowRequest,
+    output: DeleteFlowResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -1055,12 +1014,10 @@ const deleteGatewayOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteGatewayRequest.mapFields(
-        FxStruct_pick(["GatewayArn"]),
-      ),
+      params: DeleteGatewayRequest.mapFields(pick(["GatewayArn"])),
     },
-    input: Schemas_DeleteGatewayRequest,
-    output: Schemas_DeleteGatewayResponseContent,
+    input: DeleteGatewayRequest,
+    output: DeleteGatewayResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1081,12 +1038,10 @@ const deleteRouterInputOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteRouterInputRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
+      params: DeleteRouterInputRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_DeleteRouterInputRequest,
-    output: Schemas_DeleteRouterInputResponseContent,
+    input: DeleteRouterInputRequest,
+    output: DeleteRouterInputResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1107,12 +1062,10 @@ const deleteRouterNetworkInterfaceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteRouterNetworkInterfaceRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
+      params: DeleteRouterNetworkInterfaceRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_DeleteRouterNetworkInterfaceRequest,
-    output: Schemas_DeleteRouterNetworkInterfaceResponseContent,
+    input: DeleteRouterNetworkInterfaceRequest,
+    output: DeleteRouterNetworkInterfaceResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1133,12 +1086,10 @@ const deleteRouterOutputOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteRouterOutputRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
+      params: DeleteRouterOutputRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_DeleteRouterOutputRequest,
-    output: Schemas_DeleteRouterOutputResponseContent,
+    input: DeleteRouterOutputRequest,
+    output: DeleteRouterOutputResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1159,12 +1110,10 @@ const deregisterDestinationEndpointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeregisterDestinationEndpointRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
+      params: DeregisterDestinationEndpointRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_DeregisterDestinationEndpointRequest,
-    output: Schemas_DeregisterDestinationEndpointResponseContent,
+    input: DeregisterDestinationEndpointRequest,
+    output: DeregisterDestinationEndpointResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1185,19 +1134,17 @@ const deregisterGatewayInstanceOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeregisterGatewayInstanceRequest.mapFields(
-        FxStruct_pick(["GatewayInstanceArn"]),
+      params: DeregisterGatewayInstanceRequest.mapFields(
+        pick(["GatewayInstanceArn"]),
       ),
-      query: Schemas_DeregisterGatewayInstanceRequest.mapFields(
-        FxStruct_pick(["Force"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      query: DeregisterGatewayInstanceRequest.mapFields(pick(["Force"])).pipe(
+        encodeKeys({
           Force: "force",
         }),
       ),
     },
-    input: Schemas_DeregisterGatewayInstanceRequest,
-    output: Schemas_DeregisterGatewayInstanceResponseContent,
+    input: DeregisterGatewayInstanceRequest,
+    output: DeregisterGatewayInstanceResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1218,12 +1165,10 @@ const deregisterSourceEndpointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeregisterSourceEndpointRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
+      params: DeregisterSourceEndpointRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_DeregisterSourceEndpointRequest,
-    output: Schemas_DeregisterSourceEndpointResponseContent,
+    input: DeregisterSourceEndpointRequest,
+    output: DeregisterSourceEndpointResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1244,12 +1189,10 @@ const describeBridgeOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeBridgeRequest.mapFields(
-        FxStruct_pick(["BridgeArn"]),
-      ),
+      params: DescribeBridgeRequest.mapFields(pick(["BridgeArn"])),
     },
-    input: Schemas_DescribeBridgeRequest,
-    output: Schemas_DescribeBridgeResponseContent,
+    input: DescribeBridgeRequest,
+    output: DescribeBridgeResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1270,10 +1213,10 @@ const describeFlowOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeFlowRequest.mapFields(FxStruct_pick(["FlowArn"])),
+      params: DescribeFlowRequest.mapFields(pick(["FlowArn"])),
     },
-    input: Schemas_DescribeFlowRequest,
-    output: Schemas_DescribeFlowResponseContent,
+    input: DescribeFlowRequest,
+    output: DescribeFlowResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -1293,12 +1236,10 @@ const describeFlowSourceMetadataOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeFlowSourceMetadataRequest.mapFields(
-        FxStruct_pick(["FlowArn"]),
-      ),
+      params: DescribeFlowSourceMetadataRequest.mapFields(pick(["FlowArn"])),
     },
-    input: Schemas_DescribeFlowSourceMetadataRequest,
-    output: Schemas_DescribeFlowSourceMetadataResponseContent,
+    input: DescribeFlowSourceMetadataRequest,
+    output: DescribeFlowSourceMetadataResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -1318,12 +1259,10 @@ const describeFlowSourceThumbnailOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeFlowSourceThumbnailRequest.mapFields(
-        FxStruct_pick(["FlowArn"]),
-      ),
+      params: DescribeFlowSourceThumbnailRequest.mapFields(pick(["FlowArn"])),
     },
-    input: Schemas_DescribeFlowSourceThumbnailRequest,
-    output: Schemas_DescribeFlowSourceThumbnailResponseContent,
+    input: DescribeFlowSourceThumbnailRequest,
+    output: DescribeFlowSourceThumbnailResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -1343,12 +1282,10 @@ const describeGatewayOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeGatewayRequest.mapFields(
-        FxStruct_pick(["GatewayArn"]),
-      ),
+      params: DescribeGatewayRequest.mapFields(pick(["GatewayArn"])),
     },
-    input: Schemas_DescribeGatewayRequest,
-    output: Schemas_DescribeGatewayResponseContent,
+    input: DescribeGatewayRequest,
+    output: DescribeGatewayResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1369,12 +1306,12 @@ const describeGatewayInstanceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeGatewayInstanceRequest.mapFields(
-        FxStruct_pick(["GatewayInstanceArn"]),
+      params: DescribeGatewayInstanceRequest.mapFields(
+        pick(["GatewayInstanceArn"]),
       ),
     },
-    input: Schemas_DescribeGatewayInstanceRequest,
-    output: Schemas_DescribeGatewayInstanceResponseContent,
+    input: DescribeGatewayInstanceRequest,
+    output: DescribeGatewayInstanceResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1395,12 +1332,10 @@ const describeOfferingOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeOfferingRequest.mapFields(
-        FxStruct_pick(["OfferingArn"]),
-      ),
+      params: DescribeOfferingRequest.mapFields(pick(["OfferingArn"])),
     },
-    input: Schemas_DescribeOfferingRequest,
-    output: Schemas_DescribeOfferingResponseContent,
+    input: DescribeOfferingRequest,
+    output: DescribeOfferingResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorInternalServerErrorException,
@@ -1419,12 +1354,10 @@ const describeReservationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DescribeReservationRequest.mapFields(
-        FxStruct_pick(["ReservationArn"]),
-      ),
+      params: DescribeReservationRequest.mapFields(pick(["ReservationArn"])),
     },
-    input: Schemas_DescribeReservationRequest,
-    output: Schemas_DescribeReservationResponseContent,
+    input: DescribeReservationRequest,
+    output: DescribeReservationResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorInternalServerErrorException,
@@ -1443,15 +1376,15 @@ const disconnectEndpointsOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DisconnectEndpointsRequest.mapFields(
-        FxStruct_pick(["DestinationEndpointArn"]),
+      params: DisconnectEndpointsRequest.mapFields(
+        pick(["DestinationEndpointArn"]),
       ),
-      payload: Schemas_DisconnectEndpointsRequest.mapFields(
-        FxStruct_pick(["sourceEndpointArn"]),
+      payload: DisconnectEndpointsRequest.mapFields(
+        pick(["sourceEndpointArn"]),
       ),
     },
-    input: Schemas_DisconnectEndpointsRequest,
-    output: Schemas_DisconnectEndpointsResponseContent,
+    input: DisconnectEndpointsRequest,
+    output: DisconnectEndpointsResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1472,12 +1405,10 @@ const getDestinationEndpointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetDestinationEndpointRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
+      params: GetDestinationEndpointRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_GetDestinationEndpointRequest,
-    output: Schemas_GetDestinationEndpointResponseContent,
+    input: GetDestinationEndpointRequest,
+    output: GetDestinationEndpointResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1498,10 +1429,10 @@ const getRouterInputOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetRouterInputRequest.mapFields(FxStruct_pick(["Arn"])),
+      params: GetRouterInputRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_GetRouterInputRequest,
-    output: Schemas_GetRouterInputResponseContent,
+    input: GetRouterInputRequest,
+    output: GetRouterInputResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1522,12 +1453,10 @@ const getRouterInputSourceMetadataOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetRouterInputSourceMetadataRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
+      params: GetRouterInputSourceMetadataRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_GetRouterInputSourceMetadataRequest,
-    output: Schemas_GetRouterInputSourceMetadataResponseContent,
+    input: GetRouterInputSourceMetadataRequest,
+    output: GetRouterInputSourceMetadataResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -1547,12 +1476,10 @@ const getRouterInputThumbnailOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetRouterInputThumbnailRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
+      params: GetRouterInputThumbnailRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_GetRouterInputThumbnailRequest,
-    output: Schemas_GetRouterInputThumbnailResponseContent,
+    input: GetRouterInputThumbnailRequest,
+    output: GetRouterInputThumbnailResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -1572,12 +1499,10 @@ const getRouterNetworkInterfaceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetRouterNetworkInterfaceRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
+      params: GetRouterNetworkInterfaceRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_GetRouterNetworkInterfaceRequest,
-    output: Schemas_GetRouterNetworkInterfaceResponseContent,
+    input: GetRouterNetworkInterfaceRequest,
+    output: GetRouterNetworkInterfaceResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1598,10 +1523,10 @@ const getRouterOutputOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetRouterOutputRequest.mapFields(FxStruct_pick(["Arn"])),
+      params: GetRouterOutputRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_GetRouterOutputRequest,
-    output: Schemas_GetRouterOutputResponseContent,
+    input: GetRouterOutputRequest,
+    output: GetRouterOutputResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1622,12 +1547,10 @@ const getSourceEndpointOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetSourceEndpointRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
+      params: GetSourceEndpointRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_GetSourceEndpointRequest,
-    output: Schemas_GetSourceEndpointResponseContent,
+    input: GetSourceEndpointRequest,
+    output: GetSourceEndpointResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -1647,15 +1570,11 @@ const grantFlowEntitlementsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GrantFlowEntitlementsRequest.mapFields(
-        FxStruct_pick(["FlowArn"]),
-      ),
-      payload: Schemas_GrantFlowEntitlementsRequest.mapFields(
-        FxStruct_pick(["entitlements"]),
-      ),
+      params: GrantFlowEntitlementsRequest.mapFields(pick(["FlowArn"])),
+      payload: GrantFlowEntitlementsRequest.mapFields(pick(["entitlements"])),
     },
-    input: Schemas_GrantFlowEntitlementsRequest,
-    output: Schemas_GrantFlowEntitlementsResponseContent,
+    input: GrantFlowEntitlementsRequest,
+    output: GrantFlowEntitlementsResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -1680,18 +1599,18 @@ const listBridgesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListBridgesRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults", "FilterArn"]),
+      query: ListBridgesRequest.mapFields(
+        pick(["NextToken", "MaxResults", "FilterArn"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
           FilterArn: "filterArn",
         }),
       ),
     },
-    input: Schemas_ListBridgesRequest,
-    output: Schemas_ListBridgesResponseContent,
+    input: ListBridgesRequest,
+    output: ListBridgesResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1714,20 +1633,18 @@ const listDestinationEndpointsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListDestinationEndpointsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListDestinationEndpointsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
-      payload: Schemas_ListDestinationEndpointsRequest.mapFields(
-        FxStruct_pick(["filters"]),
-      ),
+      payload: ListDestinationEndpointsRequest.mapFields(pick(["filters"])),
     },
-    input: Schemas_ListDestinationEndpointsRequest,
-    output: Schemas_ListDestinationEndpointsResponseContent,
+    input: ListDestinationEndpointsRequest,
+    output: ListDestinationEndpointsResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1750,17 +1667,17 @@ const listEntitlementsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListEntitlementsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListEntitlementsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListEntitlementsRequest,
-    output: Schemas_ListEntitlementsResponseContent,
+    input: ListEntitlementsRequest,
+    output: ListEntitlementsResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorInternalServerErrorException,
@@ -1782,17 +1699,15 @@ const listFlowsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListFlowsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      query: ListFlowsRequest.mapFields(pick(["NextToken", "MaxResults"])).pipe(
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListFlowsRequest,
-    output: Schemas_ListFlowsResponseContent,
+    input: ListFlowsRequest,
+    output: ListFlowsResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorInternalServerErrorException,
@@ -1814,18 +1729,18 @@ const listGatewayInstancesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListGatewayInstancesRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults", "FilterArn"]),
+      query: ListGatewayInstancesRequest.mapFields(
+        pick(["NextToken", "MaxResults", "FilterArn"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
           FilterArn: "filterArn",
         }),
       ),
     },
-    input: Schemas_ListGatewayInstancesRequest,
-    output: Schemas_ListGatewayInstancesResponseContent,
+    input: ListGatewayInstancesRequest,
+    output: ListGatewayInstancesResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1848,17 +1763,17 @@ const listGatewaysOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListGatewaysRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListGatewaysRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListGatewaysRequest,
-    output: Schemas_ListGatewaysResponseContent,
+    input: ListGatewaysRequest,
+    output: ListGatewaysResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1881,17 +1796,17 @@ const listOfferingsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListOfferingsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListOfferingsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListOfferingsRequest,
-    output: Schemas_ListOfferingsResponseContent,
+    input: ListOfferingsRequest,
+    output: ListOfferingsResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorInternalServerErrorException,
@@ -1913,17 +1828,17 @@ const listReservationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListReservationsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListReservationsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
     },
-    input: Schemas_ListReservationsRequest,
-    output: Schemas_ListReservationsResponseContent,
+    input: ListReservationsRequest,
+    output: ListReservationsResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorInternalServerErrorException,
@@ -1945,20 +1860,18 @@ const listRouterInputsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListRouterInputsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListRouterInputsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
-      payload: Schemas_ListRouterInputsRequest.mapFields(
-        FxStruct_pick(["filters"]),
-      ),
+      payload: ListRouterInputsRequest.mapFields(pick(["filters"])),
     },
-    input: Schemas_ListRouterInputsRequest,
-    output: Schemas_ListRouterInputsResponseContent,
+    input: ListRouterInputsRequest,
+    output: ListRouterInputsResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -1981,20 +1894,18 @@ const listRouterNetworkInterfacesOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListRouterNetworkInterfacesRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListRouterNetworkInterfacesRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
-      payload: Schemas_ListRouterNetworkInterfacesRequest.mapFields(
-        FxStruct_pick(["filters"]),
-      ),
+      payload: ListRouterNetworkInterfacesRequest.mapFields(pick(["filters"])),
     },
-    input: Schemas_ListRouterNetworkInterfacesRequest,
-    output: Schemas_ListRouterNetworkInterfacesResponseContent,
+    input: ListRouterNetworkInterfacesRequest,
+    output: ListRouterNetworkInterfacesResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -2017,20 +1928,18 @@ const listRouterOutputsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListRouterOutputsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListRouterOutputsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
-      payload: Schemas_ListRouterOutputsRequest.mapFields(
-        FxStruct_pick(["filters"]),
-      ),
+      payload: ListRouterOutputsRequest.mapFields(pick(["filters"])),
     },
-    input: Schemas_ListRouterOutputsRequest,
-    output: Schemas_ListRouterOutputsResponseContent,
+    input: ListRouterOutputsRequest,
+    output: ListRouterOutputsResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -2053,20 +1962,18 @@ const listSourceEndpointsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListSourceEndpointsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      query: ListSourceEndpointsRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           NextToken: "nextToken",
           MaxResults: "maxResults",
         }),
       ),
-      payload: Schemas_ListSourceEndpointsRequest.mapFields(
-        FxStruct_pick(["filters"]),
-      ),
+      payload: ListSourceEndpointsRequest.mapFields(pick(["filters"])),
     },
-    input: Schemas_ListSourceEndpointsRequest,
-    output: Schemas_ListSourceEndpointsResponseContent,
+    input: ListSourceEndpointsRequest,
+    output: ListSourceEndpointsResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -2085,12 +1992,10 @@ const listTagsForGlobalResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForGlobalResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
+      params: ListTagsForGlobalResourceRequest.mapFields(pick(["ResourceArn"])),
     },
-    input: Schemas_ListTagsForGlobalResourceRequest,
-    output: Schemas_ListTagsForGlobalResourceResponseContent,
+    input: ListTagsForGlobalResourceRequest,
+    output: ListTagsForGlobalResourceResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorInternalServerErrorException,
@@ -2107,12 +2012,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["ResourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorInternalServerErrorException,
@@ -2129,15 +2032,13 @@ const purchaseOfferingOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_PurchaseOfferingRequest.mapFields(
-        FxStruct_pick(["OfferingArn"]),
-      ),
-      payload: Schemas_PurchaseOfferingRequest.mapFields(
-        FxStruct_pick(["start", "reservationName"]),
+      params: PurchaseOfferingRequest.mapFields(pick(["OfferingArn"])),
+      payload: PurchaseOfferingRequest.mapFields(
+        pick(["start", "reservationName"]),
       ),
     },
-    input: Schemas_PurchaseOfferingRequest,
-    output: Schemas_PurchaseOfferingResponseContent,
+    input: PurchaseOfferingRequest,
+    output: PurchaseOfferingResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -2158,8 +2059,8 @@ const registerDestinationEndpointOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_RegisterDestinationEndpointRequest.mapFields(
-        FxStruct_pick([
+      payload: RegisterDestinationEndpointRequest.mapFields(
+        pick([
           "description",
           "configuration",
           "regionName",
@@ -2168,8 +2069,8 @@ const registerDestinationEndpointOperation = () =>
         ]),
       ),
     },
-    input: Schemas_RegisterDestinationEndpointRequest,
-    output: Schemas_RegisterDestinationEndpointResponseContent,
+    input: RegisterDestinationEndpointRequest,
+    output: RegisterDestinationEndpointResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -2191,8 +2092,8 @@ const registerSourceEndpointOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_RegisterSourceEndpointRequest.mapFields(
-        FxStruct_pick([
+      payload: RegisterSourceEndpointRequest.mapFields(
+        pick([
           "description",
           "configuration",
           "regionName",
@@ -2201,8 +2102,8 @@ const registerSourceEndpointOperation = () =>
         ]),
       ),
     },
-    input: Schemas_RegisterSourceEndpointRequest,
-    output: Schemas_RegisterSourceEndpointResponseContent,
+    input: RegisterSourceEndpointRequest,
+    output: RegisterSourceEndpointResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -2223,12 +2124,12 @@ const removeBridgeOutputOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_RemoveBridgeOutputRequest.mapFields(
-        FxStruct_pick(["BridgeArn", "OutputName"]),
+      params: RemoveBridgeOutputRequest.mapFields(
+        pick(["BridgeArn", "OutputName"]),
       ),
     },
-    input: Schemas_RemoveBridgeOutputRequest,
-    output: Schemas_RemoveBridgeOutputResponseContent,
+    input: RemoveBridgeOutputRequest,
+    output: RemoveBridgeOutputResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -2249,12 +2150,12 @@ const removeBridgeSourceOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_RemoveBridgeSourceRequest.mapFields(
-        FxStruct_pick(["BridgeArn", "SourceName"]),
+      params: RemoveBridgeSourceRequest.mapFields(
+        pick(["BridgeArn", "SourceName"]),
       ),
     },
-    input: Schemas_RemoveBridgeSourceRequest,
-    output: Schemas_RemoveBridgeSourceResponseContent,
+    input: RemoveBridgeSourceRequest,
+    output: RemoveBridgeSourceResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -2275,12 +2176,12 @@ const removeFlowMediaStreamOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_RemoveFlowMediaStreamRequest.mapFields(
-        FxStruct_pick(["MediaStreamName", "FlowArn"]),
+      params: RemoveFlowMediaStreamRequest.mapFields(
+        pick(["MediaStreamName", "FlowArn"]),
       ),
     },
-    input: Schemas_RemoveFlowMediaStreamRequest,
-    output: Schemas_RemoveFlowMediaStreamResponseContent,
+    input: RemoveFlowMediaStreamRequest,
+    output: RemoveFlowMediaStreamResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -2300,12 +2201,10 @@ const removeFlowOutputOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_RemoveFlowOutputRequest.mapFields(
-        FxStruct_pick(["OutputArn", "FlowArn"]),
-      ),
+      params: RemoveFlowOutputRequest.mapFields(pick(["OutputArn", "FlowArn"])),
     },
-    input: Schemas_RemoveFlowOutputRequest,
-    output: Schemas_RemoveFlowOutputResponseContent,
+    input: RemoveFlowOutputRequest,
+    output: RemoveFlowOutputResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -2325,12 +2224,10 @@ const removeFlowSourceOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_RemoveFlowSourceRequest.mapFields(
-        FxStruct_pick(["SourceArn", "FlowArn"]),
-      ),
+      params: RemoveFlowSourceRequest.mapFields(pick(["SourceArn", "FlowArn"])),
     },
-    input: Schemas_RemoveFlowSourceRequest,
-    output: Schemas_RemoveFlowSourceResponseContent,
+    input: RemoveFlowSourceRequest,
+    output: RemoveFlowSourceResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -2350,12 +2247,12 @@ const removeFlowVpcInterfaceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_RemoveFlowVpcInterfaceRequest.mapFields(
-        FxStruct_pick(["VpcInterfaceName", "FlowArn"]),
+      params: RemoveFlowVpcInterfaceRequest.mapFields(
+        pick(["VpcInterfaceName", "FlowArn"]),
       ),
     },
-    input: Schemas_RemoveFlowVpcInterfaceRequest,
-    output: Schemas_RemoveFlowVpcInterfaceResponseContent,
+    input: RemoveFlowVpcInterfaceRequest,
+    output: RemoveFlowVpcInterfaceResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -2375,12 +2272,10 @@ const restartRouterInputOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_RestartRouterInputRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
+      params: RestartRouterInputRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_RestartRouterInputRequest,
-    output: Schemas_RestartRouterInputResponseContent,
+    input: RestartRouterInputRequest,
+    output: RestartRouterInputResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -2401,12 +2296,10 @@ const restartRouterOutputOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_RestartRouterOutputRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
+      params: RestartRouterOutputRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_RestartRouterOutputRequest,
-    output: Schemas_RestartRouterOutputResponseContent,
+    input: RestartRouterOutputRequest,
+    output: RestartRouterOutputResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -2427,12 +2320,12 @@ const revokeFlowEntitlementOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_RevokeFlowEntitlementRequest.mapFields(
-        FxStruct_pick(["EntitlementArn", "FlowArn"]),
+      params: RevokeFlowEntitlementRequest.mapFields(
+        pick(["EntitlementArn", "FlowArn"]),
       ),
     },
-    input: Schemas_RevokeFlowEntitlementRequest,
-    output: Schemas_RevokeFlowEntitlementResponseContent,
+    input: RevokeFlowEntitlementRequest,
+    output: RevokeFlowEntitlementResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -2452,10 +2345,10 @@ const startFlowOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_StartFlowRequest.mapFields(FxStruct_pick(["FlowArn"])),
+      params: StartFlowRequest.mapFields(pick(["FlowArn"])),
     },
-    input: Schemas_StartFlowRequest,
-    output: Schemas_StartFlowResponseContent,
+    input: StartFlowRequest,
+    output: StartFlowResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -2475,10 +2368,10 @@ const startRouterInputOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_StartRouterInputRequest.mapFields(FxStruct_pick(["Arn"])),
+      params: StartRouterInputRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_StartRouterInputRequest,
-    output: Schemas_StartRouterInputResponseContent,
+    input: StartRouterInputRequest,
+    output: StartRouterInputResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -2499,12 +2392,10 @@ const startRouterOutputOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_StartRouterOutputRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
+      params: StartRouterOutputRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_StartRouterOutputRequest,
-    output: Schemas_StartRouterOutputResponseContent,
+    input: StartRouterOutputRequest,
+    output: StartRouterOutputResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -2525,10 +2416,10 @@ const stopFlowOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_StopFlowRequest.mapFields(FxStruct_pick(["FlowArn"])),
+      params: StopFlowRequest.mapFields(pick(["FlowArn"])),
     },
-    input: Schemas_StopFlowRequest,
-    output: Schemas_StopFlowResponseContent,
+    input: StopFlowRequest,
+    output: StopFlowResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -2548,10 +2439,10 @@ const stopRouterInputOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_StopRouterInputRequest.mapFields(FxStruct_pick(["Arn"])),
+      params: StopRouterInputRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_StopRouterInputRequest,
-    output: Schemas_StopRouterInputResponseContent,
+    input: StopRouterInputRequest,
+    output: StopRouterInputResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -2572,10 +2463,10 @@ const stopRouterOutputOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_StopRouterOutputRequest.mapFields(FxStruct_pick(["Arn"])),
+      params: StopRouterOutputRequest.mapFields(pick(["Arn"])),
     },
-    input: Schemas_StopRouterOutputRequest,
-    output: Schemas_StopRouterOutputResponseContent,
+    input: StopRouterOutputRequest,
+    output: StopRouterOutputResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -2596,15 +2487,11 @@ const tagGlobalResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_TagGlobalResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      payload: Schemas_TagGlobalResourceRequest.mapFields(
-        FxStruct_pick(["tags"]),
-      ),
+      params: TagGlobalResourceRequest.mapFields(pick(["ResourceArn"])),
+      payload: TagGlobalResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagGlobalResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: TagGlobalResourceRequest,
+    output: Empty(204),
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorInternalServerErrorException,
@@ -2621,13 +2508,11 @@ const tagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["ResourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: TagResourceRequest,
+    output: Empty(204),
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorInternalServerErrorException,
@@ -2644,15 +2529,11 @@ const takeRouterInputOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_TakeRouterInputRequest.mapFields(
-        FxStruct_pick(["RouterOutputArn"]),
-      ),
-      payload: Schemas_TakeRouterInputRequest.mapFields(
-        FxStruct_pick(["routerInputArn"]),
-      ),
+      params: TakeRouterInputRequest.mapFields(pick(["RouterOutputArn"])),
+      payload: TakeRouterInputRequest.mapFields(pick(["routerInputArn"])),
     },
-    input: Schemas_TakeRouterInputRequest,
-    output: Schemas_TakeRouterInputResponseContent,
+    input: TakeRouterInputRequest,
+    output: TakeRouterInputResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -2673,19 +2554,15 @@ const untagGlobalResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_UntagGlobalResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      query: Schemas_UntagGlobalResourceRequest.mapFields(
-        FxStruct_pick(["TagKeys"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: UntagGlobalResourceRequest.mapFields(pick(["ResourceArn"])),
+      query: UntagGlobalResourceRequest.mapFields(pick(["TagKeys"])).pipe(
+        encodeKeys({
           TagKeys: "tagKeys",
         }),
       ),
     },
-    input: Schemas_UntagGlobalResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: UntagGlobalResourceRequest,
+    output: Empty(204),
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorInternalServerErrorException,
@@ -2702,19 +2579,15 @@ const untagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["TagKeys"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: UntagResourceRequest.mapFields(pick(["ResourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["TagKeys"])).pipe(
+        encodeKeys({
           TagKeys: "tagKeys",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: UntagResourceRequest,
+    output: Empty(204),
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorInternalServerErrorException,
@@ -2731,19 +2604,17 @@ const updateBridgeOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateBridgeRequest.mapFields(
-        FxStruct_pick(["BridgeArn"]),
-      ),
-      payload: Schemas_UpdateBridgeRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateBridgeRequest.mapFields(pick(["BridgeArn"])),
+      payload: UpdateBridgeRequest.mapFields(
+        pick([
           "sourceFailoverConfig",
           "egressGatewayBridge",
           "ingressGatewayBridge",
         ]),
       ),
     },
-    input: Schemas_UpdateBridgeRequest,
-    output: Schemas_UpdateBridgeResponseContent,
+    input: UpdateBridgeRequest,
+    output: UpdateBridgeResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -2764,15 +2635,13 @@ const updateBridgeOutputOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateBridgeOutputRequest.mapFields(
-        FxStruct_pick(["BridgeArn", "OutputName"]),
+      params: UpdateBridgeOutputRequest.mapFields(
+        pick(["BridgeArn", "OutputName"]),
       ),
-      payload: Schemas_UpdateBridgeOutputRequest.mapFields(
-        FxStruct_pick(["networkOutput"]),
-      ),
+      payload: UpdateBridgeOutputRequest.mapFields(pick(["networkOutput"])),
     },
-    input: Schemas_UpdateBridgeOutputRequest,
-    output: Schemas_UpdateBridgeOutputResponseContent,
+    input: UpdateBridgeOutputRequest,
+    output: UpdateBridgeOutputResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -2793,15 +2662,15 @@ const updateBridgeSourceOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateBridgeSourceRequest.mapFields(
-        FxStruct_pick(["BridgeArn", "SourceName"]),
+      params: UpdateBridgeSourceRequest.mapFields(
+        pick(["BridgeArn", "SourceName"]),
       ),
-      payload: Schemas_UpdateBridgeSourceRequest.mapFields(
-        FxStruct_pick(["networkSource", "flowSource"]),
+      payload: UpdateBridgeSourceRequest.mapFields(
+        pick(["networkSource", "flowSource"]),
       ),
     },
-    input: Schemas_UpdateBridgeSourceRequest,
-    output: Schemas_UpdateBridgeSourceResponseContent,
+    input: UpdateBridgeSourceRequest,
+    output: UpdateBridgeSourceResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -2822,15 +2691,11 @@ const updateBridgeStateOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateBridgeStateRequest.mapFields(
-        FxStruct_pick(["BridgeArn"]),
-      ),
-      payload: Schemas_UpdateBridgeStateRequest.mapFields(
-        FxStruct_pick(["desiredState"]),
-      ),
+      params: UpdateBridgeStateRequest.mapFields(pick(["BridgeArn"])),
+      payload: UpdateBridgeStateRequest.mapFields(pick(["desiredState"])),
     },
-    input: Schemas_UpdateBridgeStateRequest,
-    output: Schemas_UpdateBridgeStateResponseContent,
+    input: UpdateBridgeStateRequest,
+    output: UpdateBridgeStateResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -2851,15 +2716,13 @@ const updateDestinationEndpointOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateDestinationEndpointRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
-      payload: Schemas_UpdateDestinationEndpointRequest.mapFields(
-        FxStruct_pick(["description", "configuration"]),
+      params: UpdateDestinationEndpointRequest.mapFields(pick(["Arn"])),
+      payload: UpdateDestinationEndpointRequest.mapFields(
+        pick(["description", "configuration"]),
       ),
     },
-    input: Schemas_UpdateDestinationEndpointRequest,
-    output: Schemas_UpdateDestinationEndpointResponseContent,
+    input: UpdateDestinationEndpointRequest,
+    output: UpdateDestinationEndpointResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -2880,9 +2743,9 @@ const updateFlowOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateFlowRequest.mapFields(FxStruct_pick(["FlowArn"])),
-      payload: Schemas_UpdateFlowRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateFlowRequest.mapFields(pick(["FlowArn"])),
+      payload: UpdateFlowRequest.mapFields(
+        pick([
           "sourceMonitoringConfig",
           "sourceFailoverConfig",
           "ndiConfig",
@@ -2892,8 +2755,8 @@ const updateFlowOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateFlowRequest,
-    output: Schemas_UpdateFlowResponseContent,
+    input: UpdateFlowRequest,
+    output: UpdateFlowResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -2913,20 +2776,15 @@ const updateFlowEntitlementOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateFlowEntitlementRequest.mapFields(
-        FxStruct_pick(["EntitlementArn", "FlowArn"]),
+      params: UpdateFlowEntitlementRequest.mapFields(
+        pick(["EntitlementArn", "FlowArn"]),
       ),
-      payload: Schemas_UpdateFlowEntitlementRequest.mapFields(
-        FxStruct_pick([
-          "description",
-          "encryption",
-          "subscribers",
-          "entitlementStatus",
-        ]),
+      payload: UpdateFlowEntitlementRequest.mapFields(
+        pick(["description", "encryption", "subscribers", "entitlementStatus"]),
       ),
     },
-    input: Schemas_UpdateFlowEntitlementRequest,
-    output: Schemas_UpdateFlowEntitlementResponseContent,
+    input: UpdateFlowEntitlementRequest,
+    output: UpdateFlowEntitlementResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -2946,11 +2804,11 @@ const updateFlowMediaStreamOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateFlowMediaStreamRequest.mapFields(
-        FxStruct_pick(["MediaStreamName", "FlowArn"]),
+      params: UpdateFlowMediaStreamRequest.mapFields(
+        pick(["MediaStreamName", "FlowArn"]),
       ),
-      payload: Schemas_UpdateFlowMediaStreamRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateFlowMediaStreamRequest.mapFields(
+        pick([
           "mediaStreamType",
           "description",
           "attributes",
@@ -2959,8 +2817,8 @@ const updateFlowMediaStreamOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateFlowMediaStreamRequest,
-    output: Schemas_UpdateFlowMediaStreamResponseContent,
+    input: UpdateFlowMediaStreamRequest,
+    output: UpdateFlowMediaStreamResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -2980,38 +2838,37 @@ const updateFlowOutputOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateFlowOutputRequest.mapFields(
-        FxStruct_pick(["OutputArn", "FlowArn"]),
-      ),
-      payload: Schemas_UpdateFlowOutputRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateFlowOutputRequest.mapFields(pick(["OutputArn", "FlowArn"])),
+      payload: UpdateFlowOutputRequest.mapFields(
+        pick([
           "destination",
-          "smoothingLatency",
           "streamId",
           "description",
-          "senderIpAddress",
           "ndiSpeedHqQuality",
           "port",
-          "remoteId",
           "ndiAudioReferenceLevel",
-          "mediaStreamOutputConfigurations",
           "encryption",
-          "senderControlPort",
           "routerIntegrationState",
           "outputStatus",
           "vpcInterfaceAttachment",
           "ndiOutputTimecodeSource",
-          "minLatency",
-          "routerIntegrationTransitEncryption",
+          "rtmpPushSettings",
           "protocol",
           "ndiProgramName",
           "maxLatency",
           "cidrAllowList",
+          "smoothingLatency",
+          "senderIpAddress",
+          "remoteId",
+          "mediaStreamOutputConfigurations",
+          "senderControlPort",
+          "minLatency",
+          "routerIntegrationTransitEncryption",
         ]),
       ),
     },
-    input: Schemas_UpdateFlowOutputRequest,
-    output: Schemas_UpdateFlowOutputResponseContent,
+    input: UpdateFlowOutputRequest,
+    output: UpdateFlowOutputResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -3031,11 +2888,9 @@ const updateFlowSourceOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateFlowSourceRequest.mapFields(
-        FxStruct_pick(["SourceArn", "FlowArn"]),
-      ),
-      payload: Schemas_UpdateFlowSourceRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateFlowSourceRequest.mapFields(pick(["SourceArn", "FlowArn"])),
+      payload: UpdateFlowSourceRequest.mapFields(
+        pick([
           "maxSyncBuffer",
           "streamId",
           "description",
@@ -3054,14 +2909,15 @@ const updateFlowSourceOperation = () =>
           "entitlementArn",
           "minLatency",
           "vpcInterfaceName",
+          "rtmpPushSettings",
           "maxBitrate",
           "protocol",
           "maxLatency",
         ]),
       ),
     },
-    input: Schemas_UpdateFlowSourceRequest,
-    output: Schemas_UpdateFlowSourceResponseContent,
+    input: UpdateFlowSourceRequest,
+    output: UpdateFlowSourceResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorForbiddenException,
@@ -3081,15 +2937,15 @@ const updateGatewayInstanceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateGatewayInstanceRequest.mapFields(
-        FxStruct_pick(["GatewayInstanceArn"]),
+      params: UpdateGatewayInstanceRequest.mapFields(
+        pick(["GatewayInstanceArn"]),
       ),
-      payload: Schemas_UpdateGatewayInstanceRequest.mapFields(
-        FxStruct_pick(["bridgePlacement"]),
+      payload: UpdateGatewayInstanceRequest.mapFields(
+        pick(["bridgePlacement"]),
       ),
     },
-    input: Schemas_UpdateGatewayInstanceRequest,
-    output: Schemas_UpdateGatewayInstanceResponseContent,
+    input: UpdateGatewayInstanceRequest,
+    output: UpdateGatewayInstanceResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -3110,11 +2966,9 @@ const updateRouterInputOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateRouterInputRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
-      payload: Schemas_UpdateRouterInputRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateRouterInputRequest.mapFields(pick(["Arn"])),
+      payload: UpdateRouterInputRequest.mapFields(
+        pick([
           "routingScope",
           "contentQualityAnalysisConfiguration",
           "transitEncryption",
@@ -3126,8 +2980,8 @@ const updateRouterInputOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateRouterInputRequest,
-    output: Schemas_UpdateRouterInputResponseContent,
+    input: UpdateRouterInputRequest,
+    output: UpdateRouterInputResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -3148,15 +3002,13 @@ const updateRouterNetworkInterfaceOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateRouterNetworkInterfaceRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
-      payload: Schemas_UpdateRouterNetworkInterfaceRequest.mapFields(
-        FxStruct_pick(["configuration", "name"]),
+      params: UpdateRouterNetworkInterfaceRequest.mapFields(pick(["Arn"])),
+      payload: UpdateRouterNetworkInterfaceRequest.mapFields(
+        pick(["configuration", "name"]),
       ),
     },
-    input: Schemas_UpdateRouterNetworkInterfaceRequest,
-    output: Schemas_UpdateRouterNetworkInterfaceResponseContent,
+    input: UpdateRouterNetworkInterfaceRequest,
+    output: UpdateRouterNetworkInterfaceResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -3176,23 +3028,22 @@ const updateRouterOutputOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateRouterOutputRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
-      payload: Schemas_UpdateRouterOutputRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateRouterOutputRequest.mapFields(pick(["Arn"])),
+      payload: UpdateRouterOutputRequest.mapFields(
+        pick([
           "routingScope",
           "configuration",
           "tier",
           "maximumBitrate",
           "maintenanceConfiguration",
+          "processors",
           "fabricConfiguration",
           "name",
         ]),
       ),
     },
-    input: Schemas_UpdateRouterOutputRequest,
-    output: Schemas_UpdateRouterOutputResponseContent,
+    input: UpdateRouterOutputRequest,
+    output: UpdateRouterOutputResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -3213,15 +3064,13 @@ const updateSourceEndpointOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateSourceEndpointRequest.mapFields(
-        FxStruct_pick(["Arn"]),
-      ),
-      payload: Schemas_UpdateSourceEndpointRequest.mapFields(
-        FxStruct_pick(["description", "configuration"]),
+      params: UpdateSourceEndpointRequest.mapFields(pick(["Arn"])),
+      payload: UpdateSourceEndpointRequest.mapFields(
+        pick(["description", "configuration"]),
       ),
     },
-    input: Schemas_UpdateSourceEndpointRequest,
-    output: Schemas_UpdateSourceEndpointResponseContent,
+    input: UpdateSourceEndpointRequest,
+    output: UpdateSourceEndpointResponseContent,
     errors: [
       mediaConnectErrorBadRequestException,
       mediaConnectErrorConflictException,
@@ -3235,43 +3084,43 @@ const updateSourceEndpointOperation = () =>
 
 /** Adds outputs to an existing bridge. */
 export const makeAddBridgeOutputs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(addBridgeOutputsOperation()),
   );
 
 /** Adds sources to an existing bridge. */
 export const makeAddBridgeSources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(addBridgeSourcesOperation()),
   );
 
 /** Adds media streams to an existing flow. After you add a media stream to a flow, you can associate it with a source and/or an output that uses the ST 2110 JPEG XS or CDI protocol. */
 export const makeAddFlowMediaStreams = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(addFlowMediaStreamsOperation()),
   );
 
 /** Adds outputs to an existing flow. You can create up to 50 outputs per flow. */
 export const makeAddFlowOutputs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(addFlowOutputsOperation()),
   );
 
 /** Adds sources to a flow. */
 export const makeAddFlowSources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(addFlowSourcesOperation()),
   );
 
 /** Adds VPC interfaces to a flow. */
 export const makeAddFlowVpcInterfaces = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(addFlowVpcInterfacesOperation()),
   );
 
 /** Retrieves information about multiple destination endpoints in a single request. */
 export const makeBatchGetDestinationEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(
       batchGetDestinationEndpointOperation(),
     ),
@@ -3279,13 +3128,13 @@ export const makeBatchGetDestinationEndpoint = () =>
 
 /** Retrieves information about multiple router inputs in AWS Elemental MediaConnect. */
 export const makeBatchGetRouterInput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(batchGetRouterInputOperation()),
   );
 
 /** Retrieves information about multiple router network interfaces in AWS Elemental MediaConnect. */
 export const makeBatchGetRouterNetworkInterface = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(
       batchGetRouterNetworkInterfaceOperation(),
     ),
@@ -3293,49 +3142,49 @@ export const makeBatchGetRouterNetworkInterface = () =>
 
 /** Retrieves information about multiple router outputs in AWS Elemental MediaConnect. */
 export const makeBatchGetRouterOutput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(batchGetRouterOutputOperation()),
   );
 
 /** Retrieves information about multiple source endpoints in a single request. */
 export const makeBatchGetSourceEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(batchGetSourceEndpointOperation()),
   );
 
 /** Connects a source endpoint to a destination endpoint. */
 export const makeConnectEndpoints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(connectEndpointsOperation()),
   );
 
 /** Creates a new bridge. The request must include one source. */
 export const makeCreateBridge = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(createBridgeOperation()),
   );
 
 /** Creates a new flow. The request must include one source. The request optionally can include outputs (up to 50) and entitlements (up to 50). */
 export const makeCreateFlow = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(createFlowOperation()),
   );
 
 /** Creates a new gateway. The request must include at least one network (up to four). */
 export const makeCreateGateway = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(createGatewayOperation()),
   );
 
 /** Creates a new router input in AWS Elemental MediaConnect. */
 export const makeCreateRouterInput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(createRouterInputOperation()),
   );
 
 /** Creates a new router network interface in AWS Elemental MediaConnect. */
 export const makeCreateRouterNetworkInterface = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(
       createRouterNetworkInterfaceOperation(),
     ),
@@ -3343,37 +3192,37 @@ export const makeCreateRouterNetworkInterface = () =>
 
 /** Creates a new router output in AWS Elemental MediaConnect. */
 export const makeCreateRouterOutput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(createRouterOutputOperation()),
   );
 
 /** Deletes a bridge. Before you can delete a bridge, you must stop the bridge. */
 export const makeDeleteBridge = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(deleteBridgeOperation()),
   );
 
 /** Deletes a flow. Before you can delete a flow, you must stop the flow. */
 export const makeDeleteFlow = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(deleteFlowOperation()),
   );
 
 /** Deletes a gateway. Before you can delete a gateway, you must deregister its instances and delete its bridges. */
 export const makeDeleteGateway = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(deleteGatewayOperation()),
   );
 
 /** Deletes a router input from AWS Elemental MediaConnect. */
 export const makeDeleteRouterInput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(deleteRouterInputOperation()),
   );
 
 /** Deletes a router network interface from AWS Elemental MediaConnect. */
 export const makeDeleteRouterNetworkInterface = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(
       deleteRouterNetworkInterfaceOperation(),
     ),
@@ -3381,13 +3230,13 @@ export const makeDeleteRouterNetworkInterface = () =>
 
 /** Deletes a router output from AWS Elemental MediaConnect. */
 export const makeDeleteRouterOutput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(deleteRouterOutputOperation()),
   );
 
 /** Deregisters a destination endpoint from MediaConnect. */
 export const makeDeregisterDestinationEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(
       deregisterDestinationEndpointOperation(),
     ),
@@ -3395,7 +3244,7 @@ export const makeDeregisterDestinationEndpoint = () =>
 
 /** Deregisters an instance. Before you deregister an instance, all bridges running on the instance must be stopped. If you want to deregister an instance without stopping the bridges, you must use the --force option. */
 export const makeDeregisterGatewayInstance = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(
       deregisterGatewayInstanceOperation(),
     ),
@@ -3403,25 +3252,25 @@ export const makeDeregisterGatewayInstance = () =>
 
 /** Deregisters a source endpoint from MediaConnect. */
 export const makeDeregisterSourceEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(deregisterSourceEndpointOperation()),
   );
 
 /** Displays the details of a bridge. */
 export const makeDescribeBridge = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(describeBridgeOperation()),
   );
 
 /** Displays the details of a flow. The response includes the flow Amazon Resource Name (ARN), name, and Availability Zone, as well as details about the source, outputs, and entitlements. */
 export const makeDescribeFlow = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(describeFlowOperation()),
   );
 
 /** The DescribeFlowSourceMetadata API is used to view information about the flow's source transport stream and programs. This API displays status messages about the flow's source as well as details about the program's video, audio, and other data. */
 export const makeDescribeFlowSourceMetadata = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(
       describeFlowSourceMetadataOperation(),
     ),
@@ -3429,7 +3278,7 @@ export const makeDescribeFlowSourceMetadata = () =>
 
 /** Describes the thumbnail for the flow source. */
 export const makeDescribeFlowSourceThumbnail = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(
       describeFlowSourceThumbnailOperation(),
     ),
@@ -3437,49 +3286,49 @@ export const makeDescribeFlowSourceThumbnail = () =>
 
 /** Displays the details of a gateway. The response includes the gateway Amazon Resource Name (ARN), name, and CIDR blocks, as well as details about the networks. */
 export const makeDescribeGateway = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(describeGatewayOperation()),
   );
 
 /** Displays the details of an instance. */
 export const makeDescribeGatewayInstance = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(describeGatewayInstanceOperation()),
   );
 
 /** Displays the details of an offering. The response includes the offering description, duration, outbound bandwidth, price, and Amazon Resource Name (ARN). */
 export const makeDescribeOffering = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(describeOfferingOperation()),
   );
 
 /** Displays the details of a reservation. The response includes the reservation name, state, start date and time, and the details of the offering that make up the rest of the reservation (such as price, duration, and outbound bandwidth). */
 export const makeDescribeReservation = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(describeReservationOperation()),
   );
 
 /** Disconnects a source endpoint from a destination endpoint. */
 export const makeDisconnectEndpoints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(disconnectEndpointsOperation()),
   );
 
 /** Retrieves information about a destination endpoint. */
 export const makeGetDestinationEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(getDestinationEndpointOperation()),
   );
 
 /** Retrieves information about a specific router input in AWS Elemental MediaConnect. */
 export const makeGetRouterInput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(getRouterInputOperation()),
   );
 
 /** Retrieves detailed metadata information about a specific router input source, including stream details and connection state. */
 export const makeGetRouterInputSourceMetadata = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(
       getRouterInputSourceMetadataOperation(),
     ),
@@ -3487,13 +3336,13 @@ export const makeGetRouterInputSourceMetadata = () =>
 
 /** Retrieves the thumbnail for a router input in AWS Elemental MediaConnect. */
 export const makeGetRouterInputThumbnail = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(getRouterInputThumbnailOperation()),
   );
 
 /** Retrieves information about a specific router network interface in AWS Elemental MediaConnect. */
 export const makeGetRouterNetworkInterface = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(
       getRouterNetworkInterfaceOperation(),
     ),
@@ -3501,79 +3350,79 @@ export const makeGetRouterNetworkInterface = () =>
 
 /** Retrieves information about a specific router output in AWS Elemental MediaConnect. */
 export const makeGetRouterOutput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(getRouterOutputOperation()),
   );
 
 /** Retrieves information about a source endpoint. */
 export const makeGetSourceEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(getSourceEndpointOperation()),
   );
 
 /** Grants entitlements to an existing flow. */
 export const makeGrantFlowEntitlements = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(grantFlowEntitlementsOperation()),
   );
 
 /** Displays a list of bridges that are associated with this account and an optionally specified Amazon Resource Name (ARN). This request returns a paginated result. This call returns one page. Use listBridgesPages to read subsequent pages. */
 export const makeListBridges = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(listBridgesOperation()),
   );
 
 /** Retrieves a list of the destination endpoints in your account. The results are paginated. Use the NextToken value that's returned to retrieve additional results. This call returns one page. Use listDestinationEndpointsPages to read subsequent pages. */
 export const makeListDestinationEndpoints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(listDestinationEndpointsOperation()),
   );
 
 /** Displays a list of all entitlements that have been granted to this account. This request returns 20 results per page. This call returns one page. Use listEntitlementsPages to read subsequent pages. */
 export const makeListEntitlements = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(listEntitlementsOperation()),
   );
 
 /** Displays a list of flows that are associated with this account. This request returns a paginated result. This call returns one page. Use listFlowsPages to read subsequent pages. */
 export const makeListFlows = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(listFlowsOperation()),
   );
 
 /** Displays a list of instances associated with the Amazon Web Services account. This request returns a paginated result. You can use the filterArn property to display only the instances associated with the selected Gateway Amazon Resource Name (ARN). This call returns one page. Use listGatewayInstancesPages to read subsequent pages. */
 export const makeListGatewayInstances = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(listGatewayInstancesOperation()),
   );
 
 /** Displays a list of gateways that are associated with this account. This request returns a paginated result. This call returns one page. Use listGatewaysPages to read subsequent pages. */
 export const makeListGateways = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(listGatewaysOperation()),
   );
 
 /** Displays a list of all offerings that are available to this account in the current Amazon Web Services Region. If you have an active reservation (which means you've purchased an offering that has already started and hasn't expired yet), your account isn't eligible for other offerings. This call returns one page. Use listOfferingsPages to read subsequent pages. */
 export const makeListOfferings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(listOfferingsOperation()),
   );
 
 /** Displays a list of all reservations that have been purchased by this account in the current Amazon Web Services Region. This list includes all reservations in all states (such as active and expired). This call returns one page. Use listReservationsPages to read subsequent pages. */
 export const makeListReservations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(listReservationsOperation()),
   );
 
 /** Retrieves a list of router inputs in AWS Elemental MediaConnect. This call returns one page. Use listRouterInputsPages to read subsequent pages. */
 export const makeListRouterInputs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(listRouterInputsOperation()),
   );
 
 /** Retrieves a list of router network interfaces in AWS Elemental MediaConnect. This call returns one page. Use listRouterNetworkInterfacesPages to read subsequent pages. */
 export const makeListRouterNetworkInterfaces = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(
       listRouterNetworkInterfacesOperation(),
     ),
@@ -3581,19 +3430,19 @@ export const makeListRouterNetworkInterfaces = () =>
 
 /** Retrieves a list of router outputs in AWS Elemental MediaConnect. This call returns one page. Use listRouterOutputsPages to read subsequent pages. */
 export const makeListRouterOutputs = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(listRouterOutputsOperation()),
   );
 
 /** Retrieves a list of the source endpoints in your account. The results are paginated. Use the NextToken value that's returned to retrieve additional results. This call returns one page. Use listSourceEndpointsPages to read subsequent pages. */
 export const makeListSourceEndpoints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(listSourceEndpointsOperation()),
   );
 
 /** Lists the tags associated with a global resource in AWS Elemental MediaConnect. The API supports the following global resources: router inputs, router outputs and router network interfaces. */
 export const makeListTagsForGlobalResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(
       listTagsForGlobalResourceOperation(),
     ),
@@ -3601,19 +3450,19 @@ export const makeListTagsForGlobalResource = () =>
 
 /** List all tags on a MediaConnect resource in the current region. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(listTagsForResourceOperation()),
   );
 
 /** Submits a request to purchase an offering. If you already have an active reservation, you can't purchase another offering. */
 export const makePurchaseOffering = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(purchaseOfferingOperation()),
   );
 
 /** Registers a new destination endpoint in MediaConnect. */
 export const makeRegisterDestinationEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(
       registerDestinationEndpointOperation(),
     ),
@@ -3621,157 +3470,157 @@ export const makeRegisterDestinationEndpoint = () =>
 
 /** Registers a new source endpoint in MediaConnect. */
 export const makeRegisterSourceEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(registerSourceEndpointOperation()),
   );
 
 /** Removes an output from a bridge. */
 export const makeRemoveBridgeOutput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(removeBridgeOutputOperation()),
   );
 
 /** Removes a source from a bridge. */
 export const makeRemoveBridgeSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(removeBridgeSourceOperation()),
   );
 
 /** Removes a media stream from a flow. This action is only available if the media stream is not associated with a source or output. */
 export const makeRemoveFlowMediaStream = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(removeFlowMediaStreamOperation()),
   );
 
 /** Removes an output from an existing flow. This request can be made only on an output that does not have an entitlement associated with it. If the output has an entitlement, you must revoke the entitlement instead. When an entitlement is revoked from a flow, the service automatically removes the associated output. */
 export const makeRemoveFlowOutput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(removeFlowOutputOperation()),
   );
 
 /** Removes a source from an existing flow. This request can be made only if there is more than one source on the flow. */
 export const makeRemoveFlowSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(removeFlowSourceOperation()),
   );
 
 /** Removes a VPC Interface from an existing flow. This request can be made only on a VPC interface that does not have a Source or Output associated with it. If the VPC interface is referenced by a Source or Output, you must first delete or update the Source or Output to no longer reference the VPC interface. */
 export const makeRemoveFlowVpcInterface = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(removeFlowVpcInterfaceOperation()),
   );
 
 /** Restarts a router input. This operation can be used to recover from errors or refresh the input state. */
 export const makeRestartRouterInput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(restartRouterInputOperation()),
   );
 
 /** Restarts a router output. This operation can be used to recover from errors or refresh the output state. */
 export const makeRestartRouterOutput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(restartRouterOutputOperation()),
   );
 
 /** Revokes an entitlement from a flow. Once an entitlement is revoked, the content becomes unavailable to the subscriber and the associated output is removed. */
 export const makeRevokeFlowEntitlement = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(revokeFlowEntitlementOperation()),
   );
 
 /** Starts a flow. */
 export const makeStartFlow = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(startFlowOperation()),
   );
 
 /** Starts a router input in AWS Elemental MediaConnect. */
 export const makeStartRouterInput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(startRouterInputOperation()),
   );
 
 /** Starts a router output in AWS Elemental MediaConnect. */
 export const makeStartRouterOutput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(startRouterOutputOperation()),
   );
 
 /** Stops a flow. */
 export const makeStopFlow = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(stopFlowOperation()),
   );
 
 /** Stops a router input in AWS Elemental MediaConnect. */
 export const makeStopRouterInput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(stopRouterInputOperation()),
   );
 
 /** Stops a router output in AWS Elemental MediaConnect. */
 export const makeStopRouterOutput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(stopRouterOutputOperation()),
   );
 
 /** Adds tags to a global resource in AWS Elemental MediaConnect. The API supports the following global resources: router inputs, router outputs and router network interfaces. Success means AWS accepted the request. */
 export const makeTagGlobalResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(tagGlobalResourceOperation()),
   );
 
 /** Associates the specified tags to a resource with the specified resourceArn in the current region. If existing tags on a resource are not specified in the request parameters, they are not changed. When a resource is deleted, the tags associated with that resource are deleted as well. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(tagResourceOperation()),
   );
 
 /** Associates a router input with a router output in AWS Elemental MediaConnect. */
 export const makeTakeRouterInput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(takeRouterInputOperation()),
   );
 
 /** Removes tags from a global resource in AWS Elemental MediaConnect. The API supports the following global resources: router inputs, router outputs and router network interfaces. Success means AWS accepted the request. */
 export const makeUntagGlobalResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(untagGlobalResourceOperation()),
   );
 
 /** Deletes specified tags from a resource in the current region. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(untagResourceOperation()),
   );
 
 /** Updates the bridge. */
 export const makeUpdateBridge = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(updateBridgeOperation()),
   );
 
 /** Updates an existing bridge output. */
 export const makeUpdateBridgeOutput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(updateBridgeOutputOperation()),
   );
 
 /** Updates an existing bridge source. */
 export const makeUpdateBridgeSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(updateBridgeSourceOperation()),
   );
 
 /** Updates the bridge state. */
 export const makeUpdateBridgeState = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(updateBridgeStateOperation()),
   );
 
 /** Updates the configuration of a destination endpoint. */
 export const makeUpdateDestinationEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(
       updateDestinationEndpointOperation(),
     ),
@@ -3779,49 +3628,49 @@ export const makeUpdateDestinationEndpoint = () =>
 
 /** Updates an existing flow. */
 export const makeUpdateFlow = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(updateFlowOperation()),
   );
 
 /** Updates an entitlement. You can change an entitlement's description, subscribers, and encryption. If you change the subscribers, the service will remove the outputs that are are used by the subscribers that are removed. */
 export const makeUpdateFlowEntitlement = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(updateFlowEntitlementOperation()),
   );
 
 /** Updates an existing media stream. */
 export const makeUpdateFlowMediaStream = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(updateFlowMediaStreamOperation()),
   );
 
 /** Updates an existing flow output. */
 export const makeUpdateFlowOutput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(updateFlowOutputOperation()),
   );
 
 /** Updates the source of a flow. */
 export const makeUpdateFlowSource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(updateFlowSourceOperation()),
   );
 
 /** Updates an existing gateway instance. */
 export const makeUpdateGatewayInstance = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(updateGatewayInstanceOperation()),
   );
 
 /** Updates the configuration of an existing router input in AWS Elemental MediaConnect. */
 export const makeUpdateRouterInput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(updateRouterInputOperation()),
   );
 
 /** Updates the configuration of an existing router network interface in AWS Elemental MediaConnect. */
 export const makeUpdateRouterNetworkInterface = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(
       updateRouterNetworkInterfaceOperation(),
     ),
@@ -3829,313 +3678,303 @@ export const makeUpdateRouterNetworkInterface = () =>
 
 /** Updates the configuration of an existing router output in AWS Elemental MediaConnect. */
 export const makeUpdateRouterOutput = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(updateRouterOutputOperation()),
   );
 
 /** Updates the configuration of a source endpoint. */
 export const makeUpdateSourceEndpoint = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(mediaConnectService)(updateSourceEndpointOperation()),
   );
 
 /** The makeMediaConnectClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeMediaConnectClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(mediaConnectService);
-    const bindOperationPages = aws.bindOperationPages(mediaConnectService);
-    const listBridgesOperationDefinition = listBridgesOperation();
-    const listDestinationEndpointsOperationDefinition =
-      listDestinationEndpointsOperation();
-    const listEntitlementsOperationDefinition = listEntitlementsOperation();
-    const listFlowsOperationDefinition = listFlowsOperation();
-    const listGatewayInstancesOperationDefinition =
-      listGatewayInstancesOperation();
-    const listGatewaysOperationDefinition = listGatewaysOperation();
-    const listOfferingsOperationDefinition = listOfferingsOperation();
-    const listReservationsOperationDefinition = listReservationsOperation();
-    const listRouterInputsOperationDefinition = listRouterInputsOperation();
-    const listRouterNetworkInterfacesOperationDefinition =
-      listRouterNetworkInterfacesOperation();
-    const listRouterOutputsOperationDefinition = listRouterOutputsOperation();
-    const listSourceEndpointsOperationDefinition =
-      listSourceEndpointsOperation();
-    return {
-      /** Adds outputs to an existing bridge. */
-      addBridgeOutputs: bindOperation(addBridgeOutputsOperation()),
-      /** Adds sources to an existing bridge. */
-      addBridgeSources: bindOperation(addBridgeSourcesOperation()),
-      /** Adds media streams to an existing flow. After you add a media stream to a flow, you can associate it with a source and/or an output that uses the ST 2110 JPEG XS or CDI protocol. */
-      addFlowMediaStreams: bindOperation(addFlowMediaStreamsOperation()),
-      /** Adds outputs to an existing flow. You can create up to 50 outputs per flow. */
-      addFlowOutputs: bindOperation(addFlowOutputsOperation()),
-      /** Adds sources to a flow. */
-      addFlowSources: bindOperation(addFlowSourcesOperation()),
-      /** Adds VPC interfaces to a flow. */
-      addFlowVpcInterfaces: bindOperation(addFlowVpcInterfacesOperation()),
-      /** Retrieves information about multiple destination endpoints in a single request. */
-      batchGetDestinationEndpoint: bindOperation(
-        batchGetDestinationEndpointOperation(),
-      ),
-      /** Retrieves information about multiple router inputs in AWS Elemental MediaConnect. */
-      batchGetRouterInput: bindOperation(batchGetRouterInputOperation()),
-      /** Retrieves information about multiple router network interfaces in AWS Elemental MediaConnect. */
-      batchGetRouterNetworkInterface: bindOperation(
-        batchGetRouterNetworkInterfaceOperation(),
-      ),
-      /** Retrieves information about multiple router outputs in AWS Elemental MediaConnect. */
-      batchGetRouterOutput: bindOperation(batchGetRouterOutputOperation()),
-      /** Retrieves information about multiple source endpoints in a single request. */
-      batchGetSourceEndpoint: bindOperation(batchGetSourceEndpointOperation()),
-      /** Connects a source endpoint to a destination endpoint. */
-      connectEndpoints: bindOperation(connectEndpointsOperation()),
-      /** Creates a new bridge. The request must include one source. */
-      createBridge: bindOperation(createBridgeOperation()),
-      /** Creates a new flow. The request must include one source. The request optionally can include outputs (up to 50) and entitlements (up to 50). */
-      createFlow: bindOperation(createFlowOperation()),
-      /** Creates a new gateway. The request must include at least one network (up to four). */
-      createGateway: bindOperation(createGatewayOperation()),
-      /** Creates a new router input in AWS Elemental MediaConnect. */
-      createRouterInput: bindOperation(createRouterInputOperation()),
-      /** Creates a new router network interface in AWS Elemental MediaConnect. */
-      createRouterNetworkInterface: bindOperation(
-        createRouterNetworkInterfaceOperation(),
-      ),
-      /** Creates a new router output in AWS Elemental MediaConnect. */
-      createRouterOutput: bindOperation(createRouterOutputOperation()),
-      /** Deletes a bridge. Before you can delete a bridge, you must stop the bridge. */
-      deleteBridge: bindOperation(deleteBridgeOperation()),
-      /** Deletes a flow. Before you can delete a flow, you must stop the flow. */
-      deleteFlow: bindOperation(deleteFlowOperation()),
-      /** Deletes a gateway. Before you can delete a gateway, you must deregister its instances and delete its bridges. */
-      deleteGateway: bindOperation(deleteGatewayOperation()),
-      /** Deletes a router input from AWS Elemental MediaConnect. */
-      deleteRouterInput: bindOperation(deleteRouterInputOperation()),
-      /** Deletes a router network interface from AWS Elemental MediaConnect. */
-      deleteRouterNetworkInterface: bindOperation(
-        deleteRouterNetworkInterfaceOperation(),
-      ),
-      /** Deletes a router output from AWS Elemental MediaConnect. */
-      deleteRouterOutput: bindOperation(deleteRouterOutputOperation()),
-      /** Deregisters a destination endpoint from MediaConnect. */
-      deregisterDestinationEndpoint: bindOperation(
-        deregisterDestinationEndpointOperation(),
-      ),
-      /** Deregisters an instance. Before you deregister an instance, all bridges running on the instance must be stopped. If you want to deregister an instance without stopping the bridges, you must use the --force option. */
-      deregisterGatewayInstance: bindOperation(
-        deregisterGatewayInstanceOperation(),
-      ),
-      /** Deregisters a source endpoint from MediaConnect. */
-      deregisterSourceEndpoint: bindOperation(
-        deregisterSourceEndpointOperation(),
-      ),
-      /** Displays the details of a bridge. */
-      describeBridge: bindOperation(describeBridgeOperation()),
-      /** Displays the details of a flow. The response includes the flow Amazon Resource Name (ARN), name, and Availability Zone, as well as details about the source, outputs, and entitlements. */
-      describeFlow: bindOperation(describeFlowOperation()),
-      /** The DescribeFlowSourceMetadata API is used to view information about the flow's source transport stream and programs. This API displays status messages about the flow's source as well as details about the program's video, audio, and other data. */
-      describeFlowSourceMetadata: bindOperation(
-        describeFlowSourceMetadataOperation(),
-      ),
-      /** Describes the thumbnail for the flow source. */
-      describeFlowSourceThumbnail: bindOperation(
-        describeFlowSourceThumbnailOperation(),
-      ),
-      /** Displays the details of a gateway. The response includes the gateway Amazon Resource Name (ARN), name, and CIDR blocks, as well as details about the networks. */
-      describeGateway: bindOperation(describeGatewayOperation()),
-      /** Displays the details of an instance. */
-      describeGatewayInstance: bindOperation(
-        describeGatewayInstanceOperation(),
-      ),
-      /** Displays the details of an offering. The response includes the offering description, duration, outbound bandwidth, price, and Amazon Resource Name (ARN). */
-      describeOffering: bindOperation(describeOfferingOperation()),
-      /** Displays the details of a reservation. The response includes the reservation name, state, start date and time, and the details of the offering that make up the rest of the reservation (such as price, duration, and outbound bandwidth). */
-      describeReservation: bindOperation(describeReservationOperation()),
-      /** Disconnects a source endpoint from a destination endpoint. */
-      disconnectEndpoints: bindOperation(disconnectEndpointsOperation()),
-      /** Retrieves information about a destination endpoint. */
-      getDestinationEndpoint: bindOperation(getDestinationEndpointOperation()),
-      /** Retrieves information about a specific router input in AWS Elemental MediaConnect. */
-      getRouterInput: bindOperation(getRouterInputOperation()),
-      /** Retrieves detailed metadata information about a specific router input source, including stream details and connection state. */
-      getRouterInputSourceMetadata: bindOperation(
-        getRouterInputSourceMetadataOperation(),
-      ),
-      /** Retrieves the thumbnail for a router input in AWS Elemental MediaConnect. */
-      getRouterInputThumbnail: bindOperation(
-        getRouterInputThumbnailOperation(),
-      ),
-      /** Retrieves information about a specific router network interface in AWS Elemental MediaConnect. */
-      getRouterNetworkInterface: bindOperation(
-        getRouterNetworkInterfaceOperation(),
-      ),
-      /** Retrieves information about a specific router output in AWS Elemental MediaConnect. */
-      getRouterOutput: bindOperation(getRouterOutputOperation()),
-      /** Retrieves information about a source endpoint. */
-      getSourceEndpoint: bindOperation(getSourceEndpointOperation()),
-      /** Grants entitlements to an existing flow. */
-      grantFlowEntitlements: bindOperation(grantFlowEntitlementsOperation()),
-      /** Displays a list of bridges that are associated with this account and an optionally specified Amazon Resource Name (ARN). This request returns a paginated result. This call returns one page. Use listBridgesPages to read subsequent pages. */
-      listBridges: bindOperation(listBridgesOperationDefinition),
-      /** Retrieves a list of the destination endpoints in your account. The results are paginated. Use the NextToken value that's returned to retrieve additional results. This call returns one page. Use listDestinationEndpointsPages to read subsequent pages. */
-      listDestinationEndpoints: bindOperation(
-        listDestinationEndpointsOperationDefinition,
-      ),
-      /** Displays a list of all entitlements that have been granted to this account. This request returns 20 results per page. This call returns one page. Use listEntitlementsPages to read subsequent pages. */
-      listEntitlements: bindOperation(listEntitlementsOperationDefinition),
-      /** Displays a list of flows that are associated with this account. This request returns a paginated result. This call returns one page. Use listFlowsPages to read subsequent pages. */
-      listFlows: bindOperation(listFlowsOperationDefinition),
-      /** Displays a list of instances associated with the Amazon Web Services account. This request returns a paginated result. You can use the filterArn property to display only the instances associated with the selected Gateway Amazon Resource Name (ARN). This call returns one page. Use listGatewayInstancesPages to read subsequent pages. */
-      listGatewayInstances: bindOperation(
-        listGatewayInstancesOperationDefinition,
-      ),
-      /** Displays a list of gateways that are associated with this account. This request returns a paginated result. This call returns one page. Use listGatewaysPages to read subsequent pages. */
-      listGateways: bindOperation(listGatewaysOperationDefinition),
-      /** Displays a list of all offerings that are available to this account in the current Amazon Web Services Region. If you have an active reservation (which means you've purchased an offering that has already started and hasn't expired yet), your account isn't eligible for other offerings. This call returns one page. Use listOfferingsPages to read subsequent pages. */
-      listOfferings: bindOperation(listOfferingsOperationDefinition),
-      /** Displays a list of all reservations that have been purchased by this account in the current Amazon Web Services Region. This list includes all reservations in all states (such as active and expired). This call returns one page. Use listReservationsPages to read subsequent pages. */
-      listReservations: bindOperation(listReservationsOperationDefinition),
-      /** Retrieves a list of router inputs in AWS Elemental MediaConnect. This call returns one page. Use listRouterInputsPages to read subsequent pages. */
-      listRouterInputs: bindOperation(listRouterInputsOperationDefinition),
-      /** Retrieves a list of router network interfaces in AWS Elemental MediaConnect. This call returns one page. Use listRouterNetworkInterfacesPages to read subsequent pages. */
-      listRouterNetworkInterfaces: bindOperation(
-        listRouterNetworkInterfacesOperationDefinition,
-      ),
-      /** Retrieves a list of router outputs in AWS Elemental MediaConnect. This call returns one page. Use listRouterOutputsPages to read subsequent pages. */
-      listRouterOutputs: bindOperation(listRouterOutputsOperationDefinition),
-      /** Retrieves a list of the source endpoints in your account. The results are paginated. Use the NextToken value that's returned to retrieve additional results. This call returns one page. Use listSourceEndpointsPages to read subsequent pages. */
-      listSourceEndpoints: bindOperation(
-        listSourceEndpointsOperationDefinition,
-      ),
-      /** Lists the tags associated with a global resource in AWS Elemental MediaConnect. The API supports the following global resources: router inputs, router outputs and router network interfaces. */
-      listTagsForGlobalResource: bindOperation(
-        listTagsForGlobalResourceOperation(),
-      ),
-      /** List all tags on a MediaConnect resource in the current region. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Submits a request to purchase an offering. If you already have an active reservation, you can't purchase another offering. */
-      purchaseOffering: bindOperation(purchaseOfferingOperation()),
-      /** Registers a new destination endpoint in MediaConnect. */
-      registerDestinationEndpoint: bindOperation(
-        registerDestinationEndpointOperation(),
-      ),
-      /** Registers a new source endpoint in MediaConnect. */
-      registerSourceEndpoint: bindOperation(registerSourceEndpointOperation()),
-      /** Removes an output from a bridge. */
-      removeBridgeOutput: bindOperation(removeBridgeOutputOperation()),
-      /** Removes a source from a bridge. */
-      removeBridgeSource: bindOperation(removeBridgeSourceOperation()),
-      /** Removes a media stream from a flow. This action is only available if the media stream is not associated with a source or output. */
-      removeFlowMediaStream: bindOperation(removeFlowMediaStreamOperation()),
-      /** Removes an output from an existing flow. This request can be made only on an output that does not have an entitlement associated with it. If the output has an entitlement, you must revoke the entitlement instead. When an entitlement is revoked from a flow, the service automatically removes the associated output. */
-      removeFlowOutput: bindOperation(removeFlowOutputOperation()),
-      /** Removes a source from an existing flow. This request can be made only if there is more than one source on the flow. */
-      removeFlowSource: bindOperation(removeFlowSourceOperation()),
-      /** Removes a VPC Interface from an existing flow. This request can be made only on a VPC interface that does not have a Source or Output associated with it. If the VPC interface is referenced by a Source or Output, you must first delete or update the Source or Output to no longer reference the VPC interface. */
-      removeFlowVpcInterface: bindOperation(removeFlowVpcInterfaceOperation()),
-      /** Restarts a router input. This operation can be used to recover from errors or refresh the input state. */
-      restartRouterInput: bindOperation(restartRouterInputOperation()),
-      /** Restarts a router output. This operation can be used to recover from errors or refresh the output state. */
-      restartRouterOutput: bindOperation(restartRouterOutputOperation()),
-      /** Revokes an entitlement from a flow. Once an entitlement is revoked, the content becomes unavailable to the subscriber and the associated output is removed. */
-      revokeFlowEntitlement: bindOperation(revokeFlowEntitlementOperation()),
-      /** Starts a flow. */
-      startFlow: bindOperation(startFlowOperation()),
-      /** Starts a router input in AWS Elemental MediaConnect. */
-      startRouterInput: bindOperation(startRouterInputOperation()),
-      /** Starts a router output in AWS Elemental MediaConnect. */
-      startRouterOutput: bindOperation(startRouterOutputOperation()),
-      /** Stops a flow. */
-      stopFlow: bindOperation(stopFlowOperation()),
-      /** Stops a router input in AWS Elemental MediaConnect. */
-      stopRouterInput: bindOperation(stopRouterInputOperation()),
-      /** Stops a router output in AWS Elemental MediaConnect. */
-      stopRouterOutput: bindOperation(stopRouterOutputOperation()),
-      /** Adds tags to a global resource in AWS Elemental MediaConnect. The API supports the following global resources: router inputs, router outputs and router network interfaces. Success means AWS accepted the request. */
-      tagGlobalResource: bindOperation(tagGlobalResourceOperation()),
-      /** Associates the specified tags to a resource with the specified resourceArn in the current region. If existing tags on a resource are not specified in the request parameters, they are not changed. When a resource is deleted, the tags associated with that resource are deleted as well. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Associates a router input with a router output in AWS Elemental MediaConnect. */
-      takeRouterInput: bindOperation(takeRouterInputOperation()),
-      /** Removes tags from a global resource in AWS Elemental MediaConnect. The API supports the following global resources: router inputs, router outputs and router network interfaces. Success means AWS accepted the request. */
-      untagGlobalResource: bindOperation(untagGlobalResourceOperation()),
-      /** Deletes specified tags from a resource in the current region. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Updates the bridge. */
-      updateBridge: bindOperation(updateBridgeOperation()),
-      /** Updates an existing bridge output. */
-      updateBridgeOutput: bindOperation(updateBridgeOutputOperation()),
-      /** Updates an existing bridge source. */
-      updateBridgeSource: bindOperation(updateBridgeSourceOperation()),
-      /** Updates the bridge state. */
-      updateBridgeState: bindOperation(updateBridgeStateOperation()),
-      /** Updates the configuration of a destination endpoint. */
-      updateDestinationEndpoint: bindOperation(
-        updateDestinationEndpointOperation(),
-      ),
-      /** Updates an existing flow. */
-      updateFlow: bindOperation(updateFlowOperation()),
-      /** Updates an entitlement. You can change an entitlement's description, subscribers, and encryption. If you change the subscribers, the service will remove the outputs that are are used by the subscribers that are removed. */
-      updateFlowEntitlement: bindOperation(updateFlowEntitlementOperation()),
-      /** Updates an existing media stream. */
-      updateFlowMediaStream: bindOperation(updateFlowMediaStreamOperation()),
-      /** Updates an existing flow output. */
-      updateFlowOutput: bindOperation(updateFlowOutputOperation()),
-      /** Updates the source of a flow. */
-      updateFlowSource: bindOperation(updateFlowSourceOperation()),
-      /** Updates an existing gateway instance. */
-      updateGatewayInstance: bindOperation(updateGatewayInstanceOperation()),
-      /** Updates the configuration of an existing router input in AWS Elemental MediaConnect. */
-      updateRouterInput: bindOperation(updateRouterInputOperation()),
-      /** Updates the configuration of an existing router network interface in AWS Elemental MediaConnect. */
-      updateRouterNetworkInterface: bindOperation(
-        updateRouterNetworkInterfaceOperation(),
-      ),
-      /** Updates the configuration of an existing router output in AWS Elemental MediaConnect. */
-      updateRouterOutput: bindOperation(updateRouterOutputOperation()),
-      /** Updates the configuration of a source endpoint. */
-      updateSourceEndpoint: bindOperation(updateSourceEndpointOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listBridgesPages: bindOperationPages(listBridgesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDestinationEndpointsPages: bindOperationPages(
-        listDestinationEndpointsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listEntitlementsPages: bindOperationPages(
-        listEntitlementsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listFlowsPages: bindOperationPages(listFlowsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listGatewayInstancesPages: bindOperationPages(
-        listGatewayInstancesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listGatewaysPages: bindOperationPages(listGatewaysOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listOfferingsPages: bindOperationPages(listOfferingsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listReservationsPages: bindOperationPages(
-        listReservationsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRouterInputsPages: bindOperationPages(
-        listRouterInputsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRouterNetworkInterfacesPages: bindOperationPages(
-        listRouterNetworkInterfacesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRouterOutputsPages: bindOperationPages(
-        listRouterOutputsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listSourceEndpointsPages: bindOperationPages(
-        listSourceEndpointsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeMediaConnectClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(mediaConnectService);
+  const bindOperationPages = aws.bindOperationPages(mediaConnectService);
+  const listBridgesOperationDefinition = listBridgesOperation();
+  const listDestinationEndpointsOperationDefinition =
+    listDestinationEndpointsOperation();
+  const listEntitlementsOperationDefinition = listEntitlementsOperation();
+  const listFlowsOperationDefinition = listFlowsOperation();
+  const listGatewayInstancesOperationDefinition =
+    listGatewayInstancesOperation();
+  const listGatewaysOperationDefinition = listGatewaysOperation();
+  const listOfferingsOperationDefinition = listOfferingsOperation();
+  const listReservationsOperationDefinition = listReservationsOperation();
+  const listRouterInputsOperationDefinition = listRouterInputsOperation();
+  const listRouterNetworkInterfacesOperationDefinition =
+    listRouterNetworkInterfacesOperation();
+  const listRouterOutputsOperationDefinition = listRouterOutputsOperation();
+  const listSourceEndpointsOperationDefinition = listSourceEndpointsOperation();
+  return {
+    /** Adds outputs to an existing bridge. */
+    addBridgeOutputs: bindOperation(addBridgeOutputsOperation()),
+    /** Adds sources to an existing bridge. */
+    addBridgeSources: bindOperation(addBridgeSourcesOperation()),
+    /** Adds media streams to an existing flow. After you add a media stream to a flow, you can associate it with a source and/or an output that uses the ST 2110 JPEG XS or CDI protocol. */
+    addFlowMediaStreams: bindOperation(addFlowMediaStreamsOperation()),
+    /** Adds outputs to an existing flow. You can create up to 50 outputs per flow. */
+    addFlowOutputs: bindOperation(addFlowOutputsOperation()),
+    /** Adds sources to a flow. */
+    addFlowSources: bindOperation(addFlowSourcesOperation()),
+    /** Adds VPC interfaces to a flow. */
+    addFlowVpcInterfaces: bindOperation(addFlowVpcInterfacesOperation()),
+    /** Retrieves information about multiple destination endpoints in a single request. */
+    batchGetDestinationEndpoint: bindOperation(
+      batchGetDestinationEndpointOperation(),
+    ),
+    /** Retrieves information about multiple router inputs in AWS Elemental MediaConnect. */
+    batchGetRouterInput: bindOperation(batchGetRouterInputOperation()),
+    /** Retrieves information about multiple router network interfaces in AWS Elemental MediaConnect. */
+    batchGetRouterNetworkInterface: bindOperation(
+      batchGetRouterNetworkInterfaceOperation(),
+    ),
+    /** Retrieves information about multiple router outputs in AWS Elemental MediaConnect. */
+    batchGetRouterOutput: bindOperation(batchGetRouterOutputOperation()),
+    /** Retrieves information about multiple source endpoints in a single request. */
+    batchGetSourceEndpoint: bindOperation(batchGetSourceEndpointOperation()),
+    /** Connects a source endpoint to a destination endpoint. */
+    connectEndpoints: bindOperation(connectEndpointsOperation()),
+    /** Creates a new bridge. The request must include one source. */
+    createBridge: bindOperation(createBridgeOperation()),
+    /** Creates a new flow. The request must include one source. The request optionally can include outputs (up to 50) and entitlements (up to 50). */
+    createFlow: bindOperation(createFlowOperation()),
+    /** Creates a new gateway. The request must include at least one network (up to four). */
+    createGateway: bindOperation(createGatewayOperation()),
+    /** Creates a new router input in AWS Elemental MediaConnect. */
+    createRouterInput: bindOperation(createRouterInputOperation()),
+    /** Creates a new router network interface in AWS Elemental MediaConnect. */
+    createRouterNetworkInterface: bindOperation(
+      createRouterNetworkInterfaceOperation(),
+    ),
+    /** Creates a new router output in AWS Elemental MediaConnect. */
+    createRouterOutput: bindOperation(createRouterOutputOperation()),
+    /** Deletes a bridge. Before you can delete a bridge, you must stop the bridge. */
+    deleteBridge: bindOperation(deleteBridgeOperation()),
+    /** Deletes a flow. Before you can delete a flow, you must stop the flow. */
+    deleteFlow: bindOperation(deleteFlowOperation()),
+    /** Deletes a gateway. Before you can delete a gateway, you must deregister its instances and delete its bridges. */
+    deleteGateway: bindOperation(deleteGatewayOperation()),
+    /** Deletes a router input from AWS Elemental MediaConnect. */
+    deleteRouterInput: bindOperation(deleteRouterInputOperation()),
+    /** Deletes a router network interface from AWS Elemental MediaConnect. */
+    deleteRouterNetworkInterface: bindOperation(
+      deleteRouterNetworkInterfaceOperation(),
+    ),
+    /** Deletes a router output from AWS Elemental MediaConnect. */
+    deleteRouterOutput: bindOperation(deleteRouterOutputOperation()),
+    /** Deregisters a destination endpoint from MediaConnect. */
+    deregisterDestinationEndpoint: bindOperation(
+      deregisterDestinationEndpointOperation(),
+    ),
+    /** Deregisters an instance. Before you deregister an instance, all bridges running on the instance must be stopped. If you want to deregister an instance without stopping the bridges, you must use the --force option. */
+    deregisterGatewayInstance: bindOperation(
+      deregisterGatewayInstanceOperation(),
+    ),
+    /** Deregisters a source endpoint from MediaConnect. */
+    deregisterSourceEndpoint: bindOperation(
+      deregisterSourceEndpointOperation(),
+    ),
+    /** Displays the details of a bridge. */
+    describeBridge: bindOperation(describeBridgeOperation()),
+    /** Displays the details of a flow. The response includes the flow Amazon Resource Name (ARN), name, and Availability Zone, as well as details about the source, outputs, and entitlements. */
+    describeFlow: bindOperation(describeFlowOperation()),
+    /** The DescribeFlowSourceMetadata API is used to view information about the flow's source transport stream and programs. This API displays status messages about the flow's source as well as details about the program's video, audio, and other data. */
+    describeFlowSourceMetadata: bindOperation(
+      describeFlowSourceMetadataOperation(),
+    ),
+    /** Describes the thumbnail for the flow source. */
+    describeFlowSourceThumbnail: bindOperation(
+      describeFlowSourceThumbnailOperation(),
+    ),
+    /** Displays the details of a gateway. The response includes the gateway Amazon Resource Name (ARN), name, and CIDR blocks, as well as details about the networks. */
+    describeGateway: bindOperation(describeGatewayOperation()),
+    /** Displays the details of an instance. */
+    describeGatewayInstance: bindOperation(describeGatewayInstanceOperation()),
+    /** Displays the details of an offering. The response includes the offering description, duration, outbound bandwidth, price, and Amazon Resource Name (ARN). */
+    describeOffering: bindOperation(describeOfferingOperation()),
+    /** Displays the details of a reservation. The response includes the reservation name, state, start date and time, and the details of the offering that make up the rest of the reservation (such as price, duration, and outbound bandwidth). */
+    describeReservation: bindOperation(describeReservationOperation()),
+    /** Disconnects a source endpoint from a destination endpoint. */
+    disconnectEndpoints: bindOperation(disconnectEndpointsOperation()),
+    /** Retrieves information about a destination endpoint. */
+    getDestinationEndpoint: bindOperation(getDestinationEndpointOperation()),
+    /** Retrieves information about a specific router input in AWS Elemental MediaConnect. */
+    getRouterInput: bindOperation(getRouterInputOperation()),
+    /** Retrieves detailed metadata information about a specific router input source, including stream details and connection state. */
+    getRouterInputSourceMetadata: bindOperation(
+      getRouterInputSourceMetadataOperation(),
+    ),
+    /** Retrieves the thumbnail for a router input in AWS Elemental MediaConnect. */
+    getRouterInputThumbnail: bindOperation(getRouterInputThumbnailOperation()),
+    /** Retrieves information about a specific router network interface in AWS Elemental MediaConnect. */
+    getRouterNetworkInterface: bindOperation(
+      getRouterNetworkInterfaceOperation(),
+    ),
+    /** Retrieves information about a specific router output in AWS Elemental MediaConnect. */
+    getRouterOutput: bindOperation(getRouterOutputOperation()),
+    /** Retrieves information about a source endpoint. */
+    getSourceEndpoint: bindOperation(getSourceEndpointOperation()),
+    /** Grants entitlements to an existing flow. */
+    grantFlowEntitlements: bindOperation(grantFlowEntitlementsOperation()),
+    /** Displays a list of bridges that are associated with this account and an optionally specified Amazon Resource Name (ARN). This request returns a paginated result. This call returns one page. Use listBridgesPages to read subsequent pages. */
+    listBridges: bindOperation(listBridgesOperationDefinition),
+    /** Retrieves a list of the destination endpoints in your account. The results are paginated. Use the NextToken value that's returned to retrieve additional results. This call returns one page. Use listDestinationEndpointsPages to read subsequent pages. */
+    listDestinationEndpoints: bindOperation(
+      listDestinationEndpointsOperationDefinition,
+    ),
+    /** Displays a list of all entitlements that have been granted to this account. This request returns 20 results per page. This call returns one page. Use listEntitlementsPages to read subsequent pages. */
+    listEntitlements: bindOperation(listEntitlementsOperationDefinition),
+    /** Displays a list of flows that are associated with this account. This request returns a paginated result. This call returns one page. Use listFlowsPages to read subsequent pages. */
+    listFlows: bindOperation(listFlowsOperationDefinition),
+    /** Displays a list of instances associated with the Amazon Web Services account. This request returns a paginated result. You can use the filterArn property to display only the instances associated with the selected Gateway Amazon Resource Name (ARN). This call returns one page. Use listGatewayInstancesPages to read subsequent pages. */
+    listGatewayInstances: bindOperation(
+      listGatewayInstancesOperationDefinition,
+    ),
+    /** Displays a list of gateways that are associated with this account. This request returns a paginated result. This call returns one page. Use listGatewaysPages to read subsequent pages. */
+    listGateways: bindOperation(listGatewaysOperationDefinition),
+    /** Displays a list of all offerings that are available to this account in the current Amazon Web Services Region. If you have an active reservation (which means you've purchased an offering that has already started and hasn't expired yet), your account isn't eligible for other offerings. This call returns one page. Use listOfferingsPages to read subsequent pages. */
+    listOfferings: bindOperation(listOfferingsOperationDefinition),
+    /** Displays a list of all reservations that have been purchased by this account in the current Amazon Web Services Region. This list includes all reservations in all states (such as active and expired). This call returns one page. Use listReservationsPages to read subsequent pages. */
+    listReservations: bindOperation(listReservationsOperationDefinition),
+    /** Retrieves a list of router inputs in AWS Elemental MediaConnect. This call returns one page. Use listRouterInputsPages to read subsequent pages. */
+    listRouterInputs: bindOperation(listRouterInputsOperationDefinition),
+    /** Retrieves a list of router network interfaces in AWS Elemental MediaConnect. This call returns one page. Use listRouterNetworkInterfacesPages to read subsequent pages. */
+    listRouterNetworkInterfaces: bindOperation(
+      listRouterNetworkInterfacesOperationDefinition,
+    ),
+    /** Retrieves a list of router outputs in AWS Elemental MediaConnect. This call returns one page. Use listRouterOutputsPages to read subsequent pages. */
+    listRouterOutputs: bindOperation(listRouterOutputsOperationDefinition),
+    /** Retrieves a list of the source endpoints in your account. The results are paginated. Use the NextToken value that's returned to retrieve additional results. This call returns one page. Use listSourceEndpointsPages to read subsequent pages. */
+    listSourceEndpoints: bindOperation(listSourceEndpointsOperationDefinition),
+    /** Lists the tags associated with a global resource in AWS Elemental MediaConnect. The API supports the following global resources: router inputs, router outputs and router network interfaces. */
+    listTagsForGlobalResource: bindOperation(
+      listTagsForGlobalResourceOperation(),
+    ),
+    /** List all tags on a MediaConnect resource in the current region. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Submits a request to purchase an offering. If you already have an active reservation, you can't purchase another offering. */
+    purchaseOffering: bindOperation(purchaseOfferingOperation()),
+    /** Registers a new destination endpoint in MediaConnect. */
+    registerDestinationEndpoint: bindOperation(
+      registerDestinationEndpointOperation(),
+    ),
+    /** Registers a new source endpoint in MediaConnect. */
+    registerSourceEndpoint: bindOperation(registerSourceEndpointOperation()),
+    /** Removes an output from a bridge. */
+    removeBridgeOutput: bindOperation(removeBridgeOutputOperation()),
+    /** Removes a source from a bridge. */
+    removeBridgeSource: bindOperation(removeBridgeSourceOperation()),
+    /** Removes a media stream from a flow. This action is only available if the media stream is not associated with a source or output. */
+    removeFlowMediaStream: bindOperation(removeFlowMediaStreamOperation()),
+    /** Removes an output from an existing flow. This request can be made only on an output that does not have an entitlement associated with it. If the output has an entitlement, you must revoke the entitlement instead. When an entitlement is revoked from a flow, the service automatically removes the associated output. */
+    removeFlowOutput: bindOperation(removeFlowOutputOperation()),
+    /** Removes a source from an existing flow. This request can be made only if there is more than one source on the flow. */
+    removeFlowSource: bindOperation(removeFlowSourceOperation()),
+    /** Removes a VPC Interface from an existing flow. This request can be made only on a VPC interface that does not have a Source or Output associated with it. If the VPC interface is referenced by a Source or Output, you must first delete or update the Source or Output to no longer reference the VPC interface. */
+    removeFlowVpcInterface: bindOperation(removeFlowVpcInterfaceOperation()),
+    /** Restarts a router input. This operation can be used to recover from errors or refresh the input state. */
+    restartRouterInput: bindOperation(restartRouterInputOperation()),
+    /** Restarts a router output. This operation can be used to recover from errors or refresh the output state. */
+    restartRouterOutput: bindOperation(restartRouterOutputOperation()),
+    /** Revokes an entitlement from a flow. Once an entitlement is revoked, the content becomes unavailable to the subscriber and the associated output is removed. */
+    revokeFlowEntitlement: bindOperation(revokeFlowEntitlementOperation()),
+    /** Starts a flow. */
+    startFlow: bindOperation(startFlowOperation()),
+    /** Starts a router input in AWS Elemental MediaConnect. */
+    startRouterInput: bindOperation(startRouterInputOperation()),
+    /** Starts a router output in AWS Elemental MediaConnect. */
+    startRouterOutput: bindOperation(startRouterOutputOperation()),
+    /** Stops a flow. */
+    stopFlow: bindOperation(stopFlowOperation()),
+    /** Stops a router input in AWS Elemental MediaConnect. */
+    stopRouterInput: bindOperation(stopRouterInputOperation()),
+    /** Stops a router output in AWS Elemental MediaConnect. */
+    stopRouterOutput: bindOperation(stopRouterOutputOperation()),
+    /** Adds tags to a global resource in AWS Elemental MediaConnect. The API supports the following global resources: router inputs, router outputs and router network interfaces. Success means AWS accepted the request. */
+    tagGlobalResource: bindOperation(tagGlobalResourceOperation()),
+    /** Associates the specified tags to a resource with the specified resourceArn in the current region. If existing tags on a resource are not specified in the request parameters, they are not changed. When a resource is deleted, the tags associated with that resource are deleted as well. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Associates a router input with a router output in AWS Elemental MediaConnect. */
+    takeRouterInput: bindOperation(takeRouterInputOperation()),
+    /** Removes tags from a global resource in AWS Elemental MediaConnect. The API supports the following global resources: router inputs, router outputs and router network interfaces. Success means AWS accepted the request. */
+    untagGlobalResource: bindOperation(untagGlobalResourceOperation()),
+    /** Deletes specified tags from a resource in the current region. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Updates the bridge. */
+    updateBridge: bindOperation(updateBridgeOperation()),
+    /** Updates an existing bridge output. */
+    updateBridgeOutput: bindOperation(updateBridgeOutputOperation()),
+    /** Updates an existing bridge source. */
+    updateBridgeSource: bindOperation(updateBridgeSourceOperation()),
+    /** Updates the bridge state. */
+    updateBridgeState: bindOperation(updateBridgeStateOperation()),
+    /** Updates the configuration of a destination endpoint. */
+    updateDestinationEndpoint: bindOperation(
+      updateDestinationEndpointOperation(),
+    ),
+    /** Updates an existing flow. */
+    updateFlow: bindOperation(updateFlowOperation()),
+    /** Updates an entitlement. You can change an entitlement's description, subscribers, and encryption. If you change the subscribers, the service will remove the outputs that are are used by the subscribers that are removed. */
+    updateFlowEntitlement: bindOperation(updateFlowEntitlementOperation()),
+    /** Updates an existing media stream. */
+    updateFlowMediaStream: bindOperation(updateFlowMediaStreamOperation()),
+    /** Updates an existing flow output. */
+    updateFlowOutput: bindOperation(updateFlowOutputOperation()),
+    /** Updates the source of a flow. */
+    updateFlowSource: bindOperation(updateFlowSourceOperation()),
+    /** Updates an existing gateway instance. */
+    updateGatewayInstance: bindOperation(updateGatewayInstanceOperation()),
+    /** Updates the configuration of an existing router input in AWS Elemental MediaConnect. */
+    updateRouterInput: bindOperation(updateRouterInputOperation()),
+    /** Updates the configuration of an existing router network interface in AWS Elemental MediaConnect. */
+    updateRouterNetworkInterface: bindOperation(
+      updateRouterNetworkInterfaceOperation(),
+    ),
+    /** Updates the configuration of an existing router output in AWS Elemental MediaConnect. */
+    updateRouterOutput: bindOperation(updateRouterOutputOperation()),
+    /** Updates the configuration of a source endpoint. */
+    updateSourceEndpoint: bindOperation(updateSourceEndpointOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listBridgesPages: bindOperationPages(listBridgesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDestinationEndpointsPages: bindOperationPages(
+      listDestinationEndpointsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listEntitlementsPages: bindOperationPages(
+      listEntitlementsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listFlowsPages: bindOperationPages(listFlowsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listGatewayInstancesPages: bindOperationPages(
+      listGatewayInstancesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listGatewaysPages: bindOperationPages(listGatewaysOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listOfferingsPages: bindOperationPages(listOfferingsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listReservationsPages: bindOperationPages(
+      listReservationsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRouterInputsPages: bindOperationPages(
+      listRouterInputsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRouterNetworkInterfacesPages: bindOperationPages(
+      listRouterNetworkInterfacesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRouterOutputsPages: bindOperationPages(
+      listRouterOutputsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listSourceEndpointsPages: bindOperationPages(
+      listSourceEndpointsOperationDefinition,
+    ),
+  };
+});

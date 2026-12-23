@@ -1463,8 +1463,9 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
                 "strict-position-effect-validation": Schema.optionalKey(
                   Schema.Boolean.annotate({
                     description:
-                      "If the order should be rejected the open/close position effect is not valid",
+                      "When `true`, the order is rejected if its Open/Close position effect does not match your positions (for example `Sell to Close` with no position to close), instead of being corrected to an opening order when routed. Defaults to `false`.",
                     default: false,
+                    examples: [true],
                   }),
                 ),
               }),
@@ -1474,7 +1475,10 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ),
+            ).annotate({
+              description:
+                "Optional routing instructions. By default, a closing action with no position to close is corrected to the matching opening action when routed: `Buy to Close` with no position routes as `Buy to Open`, and `Sell to Close` routes as `Sell to Open`. Set `strict-position-effect-validation` to `true` to have the order rejected instead. See [Open/Close correction](/docs/concepts/orders-and-order-types#openclose-correction).",
+            }),
           ),
         }),
         [
@@ -1763,8 +1767,9 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
                 "strict-position-effect-validation": Schema.optionalKey(
                   Schema.Boolean.annotate({
                     description:
-                      "If the order should be rejected the open/close position effect is not valid",
+                      "When `true`, the order is rejected if its Open/Close position effect does not match your positions (for example `Sell to Close` with no position to close), instead of being corrected to an opening order when routed. Defaults to `false`.",
                     default: false,
+                    examples: [true],
                   }),
                 ),
               }),
@@ -1774,7 +1779,10 @@ export const PostAccountsAccountNumberComplexOrders = Schema.StructWithRest(
                   Schema.Json.annotate({ expected: "JSON value" }),
                 ),
               ],
-            ),
+            ).annotate({
+              description:
+                "Optional routing instructions. By default, a closing action with no position to close is corrected to the matching opening action when routed: `Buy to Close` with no position routes as `Buy to Open`, and `Sell to Close` routes as `Sell to Open`. Set `strict-position-effect-validation` to `true` to have the order rejected instead. See [Open/Close correction](/docs/concepts/orders-and-order-types#openclose-correction).",
+            }),
           ),
         }),
         [
@@ -4043,8 +4051,9 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
                   "strict-position-effect-validation": Schema.optionalKey(
                     Schema.Boolean.annotate({
                       description:
-                        "If the order should be rejected the open/close position effect is not valid",
+                        "When `true`, the order is rejected if its Open/Close position effect does not match your positions (for example `Sell to Close` with no position to close), instead of being corrected to an opening order when routed. Defaults to `false`.",
                       default: false,
+                      examples: [true],
                     }),
                   ),
                 }),
@@ -4054,7 +4063,10 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
                     Schema.Json.annotate({ expected: "JSON value" }),
                   ),
                 ],
-              ),
+              ).annotate({
+                description:
+                  "Optional routing instructions. By default, a closing action with no position to close is corrected to the matching opening action when routed: `Buy to Close` with no position routes as `Buy to Open`, and `Sell to Close` routes as `Sell to Open`. Set `strict-position-effect-validation` to `true` to have the order rejected instead. See [Open/Close correction](/docs/concepts/orders-and-order-types#openclose-correction).",
+              }),
             ),
           }),
           [
@@ -4347,8 +4359,9 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
                   "strict-position-effect-validation": Schema.optionalKey(
                     Schema.Boolean.annotate({
                       description:
-                        "If the order should be rejected the open/close position effect is not valid",
+                        "When `true`, the order is rejected if its Open/Close position effect does not match your positions (for example `Sell to Close` with no position to close), instead of being corrected to an opening order when routed. Defaults to `false`.",
                       default: false,
+                      examples: [true],
                     }),
                   ),
                 }),
@@ -4358,7 +4371,10 @@ export const PostAccountsAccountNumberComplexOrdersDryRun =
                     Schema.Json.annotate({ expected: "JSON value" }),
                   ),
                 ],
-              ),
+              ).annotate({
+                description:
+                  "Optional routing instructions. By default, a closing action with no position to close is corrected to the matching opening action when routed: `Buy to Close` with no position routes as `Buy to Open`, and `Sell to Close` routes as `Sell to Open`. Set `strict-position-effect-validation` to `true` to have the order rejected instead. See [Open/Close correction](/docs/concepts/orders-and-order-types#openclose-correction).",
+              }),
             ),
           }),
           [
@@ -4869,8 +4885,9 @@ export const PostAccountsAccountNumberOrders = Schema.StructWithRest(
           "strict-position-effect-validation": Schema.optionalKey(
             Schema.Boolean.annotate({
               description:
-                "If the order should be rejected the open/close position effect is not valid",
+                "When `true`, the order is rejected if its Open/Close position effect does not match your positions (for example `Sell to Close` with no position to close), instead of being corrected to an opening order when routed. Defaults to `false`.",
               default: false,
+              examples: [true],
             }),
           ),
         }),
@@ -4880,7 +4897,10 @@ export const PostAccountsAccountNumberOrders = Schema.StructWithRest(
             Schema.Json.annotate({ expected: "JSON value" }),
           ),
         ],
-      ),
+      ).annotate({
+        description:
+          "Optional routing instructions. By default, a closing action with no position to close is corrected to the matching opening action when routed: `Buy to Close` with no position routes as `Buy to Open`, and `Sell to Close` routes as `Sell to Open`. Set `strict-position-effect-validation` to `true` to have the order rejected instead. See [Open/Close correction](/docs/concepts/orders-and-order-types#openclose-correction).",
+      }),
     ),
   }),
   [
@@ -5281,8 +5301,9 @@ export const PostAccountsAccountNumberOrdersDryRun = Schema.StructWithRest(
           "strict-position-effect-validation": Schema.optionalKey(
             Schema.Boolean.annotate({
               description:
-                "If the order should be rejected the open/close position effect is not valid",
+                "When `true`, the order is rejected if its Open/Close position effect does not match your positions (for example `Sell to Close` with no position to close), instead of being corrected to an opening order when routed. Defaults to `false`.",
               default: false,
+              examples: [true],
             }),
           ),
         }),
@@ -5292,7 +5313,10 @@ export const PostAccountsAccountNumberOrdersDryRun = Schema.StructWithRest(
             Schema.Json.annotate({ expected: "JSON value" }),
           ),
         ],
-      ),
+      ).annotate({
+        description:
+          "Optional routing instructions. By default, a closing action with no position to close is corrected to the matching opening action when routed: `Buy to Close` with no position routes as `Buy to Open`, and `Sell to Close` routes as `Sell to Open`. Set `strict-position-effect-validation` to `true` to have the order rejected instead. See [Open/Close correction](/docs/concepts/orders-and-order-types#openclose-correction).",
+      }),
     ),
   }),
   [

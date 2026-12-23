@@ -4,52 +4,53 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ApprovePlanExecutionStepRequest as Schemas_ApprovePlanExecutionStepRequest,
-  CancelPlanExecutionRequest as Schemas_CancelPlanExecutionRequest,
-  ConflictException as Schemas_ConflictException,
-  CreatePlanRequest as Schemas_CreatePlanRequest,
-  CreatePlanResponse as Schemas_CreatePlanResponse,
-  DeletePlanRequest as Schemas_DeletePlanRequest,
-  GetPlanEvaluationStatusRequest as Schemas_GetPlanEvaluationStatusRequest,
-  GetPlanEvaluationStatusResponse as Schemas_GetPlanEvaluationStatusResponse,
-  GetPlanExecutionRequest as Schemas_GetPlanExecutionRequest,
-  GetPlanExecutionResponse as Schemas_GetPlanExecutionResponse,
-  GetPlanInRegionRequest as Schemas_GetPlanInRegionRequest,
-  GetPlanInRegionResponse as Schemas_GetPlanInRegionResponse,
-  GetPlanRequest as Schemas_GetPlanRequest,
-  GetPlanResponse as Schemas_GetPlanResponse,
-  IllegalArgumentException as Schemas_IllegalArgumentException,
-  IllegalStateException as Schemas_IllegalStateException,
-  InternalServerException as Schemas_InternalServerException,
-  ListPlanExecutionEventsRequest as Schemas_ListPlanExecutionEventsRequest,
-  ListPlanExecutionEventsResponse as Schemas_ListPlanExecutionEventsResponse,
-  ListPlanExecutionsRequest as Schemas_ListPlanExecutionsRequest,
-  ListPlanExecutionsResponse as Schemas_ListPlanExecutionsResponse,
-  ListPlansInRegionRequest as Schemas_ListPlansInRegionRequest,
-  ListPlansInRegionResponse as Schemas_ListPlansInRegionResponse,
-  ListPlansRequest as Schemas_ListPlansRequest,
-  ListPlansResponse as Schemas_ListPlansResponse,
-  ListRoute53HealthChecksInRegionRequest as Schemas_ListRoute53HealthChecksInRegionRequest,
-  ListRoute53HealthChecksInRegionResponse as Schemas_ListRoute53HealthChecksInRegionResponse,
-  ListRoute53HealthChecksRequest as Schemas_ListRoute53HealthChecksRequest,
-  ListRoute53HealthChecksResponse as Schemas_ListRoute53HealthChecksResponse,
-  ListServiceQuotaWarningsRequest as Schemas_ListServiceQuotaWarningsRequest,
-  ListServiceQuotaWarningsResponse as Schemas_ListServiceQuotaWarningsResponse,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  StartPlanExecutionRequest as Schemas_StartPlanExecutionRequest,
-  StartPlanExecutionResponse as Schemas_StartPlanExecutionResponse,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdatePlanExecutionRequest as Schemas_UpdatePlanExecutionRequest,
-  UpdatePlanExecutionStepRequest as Schemas_UpdatePlanExecutionStepRequest,
-  UpdatePlanRequest as Schemas_UpdatePlanRequest,
-  UpdatePlanResponse as Schemas_UpdatePlanResponse,
+  AccessDeniedException,
+  ApprovePlanExecutionStepRequest,
+  CancelPlanExecutionRequest,
+  ConflictException,
+  CreatePlanRequest,
+  CreatePlanResponse,
+  DeletePlanRequest,
+  GetPlanEvaluationStatusRequest,
+  GetPlanEvaluationStatusResponse,
+  GetPlanExecutionRequest,
+  GetPlanExecutionResponse,
+  GetPlanInRegionRequest,
+  GetPlanInRegionResponse,
+  GetPlanRequest,
+  GetPlanResponse,
+  IllegalArgumentException,
+  IllegalStateException,
+  InternalServerException,
+  ListPlanExecutionEventsRequest,
+  ListPlanExecutionEventsResponse,
+  ListPlanExecutionsRequest,
+  ListPlanExecutionsResponse,
+  ListPlansInRegionRequest,
+  ListPlansInRegionResponse,
+  ListPlansRequest,
+  ListPlansResponse,
+  ListRoute53HealthChecksInRegionRequest,
+  ListRoute53HealthChecksInRegionResponse,
+  ListRoute53HealthChecksRequest,
+  ListRoute53HealthChecksResponse,
+  ListServiceQuotaWarningsRequest,
+  ListServiceQuotaWarningsResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  ResourceNotFoundException,
+  RetryableConflictException,
+  StartPlanExecutionRequest,
+  StartPlanExecutionResponse,
+  TagResourceRequest,
+  UntagResourceRequest,
+  UpdatePlanExecutionRequest,
+  UpdatePlanExecutionStepRequest,
+  UpdatePlanRequest,
+  UpdatePlanResponse,
 } from "./schemas.js";
 
 export const arcRegionSwitchService: AwsServiceDefinition = {
@@ -285,37 +286,43 @@ export const arcRegionSwitchService: AwsServiceDefinition = {
 const arcRegionSwitchErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const arcRegionSwitchErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const arcRegionSwitchErrorIllegalStateException = {
   name: "IllegalStateException",
   retryable: null,
-  schema: Schemas_IllegalStateException,
+  schema: IllegalStateException,
 };
 
 const arcRegionSwitchErrorIllegalArgumentException = {
   name: "IllegalArgumentException",
   retryable: null,
-  schema: Schemas_IllegalArgumentException,
+  schema: IllegalArgumentException,
 };
 
 const arcRegionSwitchErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const arcRegionSwitchErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
+};
+
+const arcRegionSwitchErrorRetryableConflictException = {
+  name: "RetryableConflictException",
+  retryable: {},
+  schema: RetryableConflictException,
 };
 
 const approvePlanExecutionStepOperation = () =>
@@ -328,13 +335,13 @@ const approvePlanExecutionStepOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ApprovePlanExecutionStepRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ApprovePlanExecutionStepRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ApprovePlanExecutionStepRequest,
+    input: ApprovePlanExecutionStepRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       arcRegionSwitchErrorAccessDeniedException,
@@ -352,13 +359,13 @@ const cancelPlanExecutionOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_CancelPlanExecutionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CancelPlanExecutionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CancelPlanExecutionRequest,
+    input: CancelPlanExecutionRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       arcRegionSwitchErrorAccessDeniedException,
@@ -376,14 +383,14 @@ const createPlanOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_CreatePlanRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreatePlanRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreatePlanRequest,
-    output: Schemas_CreatePlanResponse,
+    input: CreatePlanRequest,
+    output: CreatePlanResponse,
     errors: [],
   }) as const;
 
@@ -397,13 +404,13 @@ const deletePlanOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DeletePlanRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeletePlanRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeletePlanRequest,
+    input: DeletePlanRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       arcRegionSwitchErrorIllegalStateException,
@@ -421,14 +428,14 @@ const getPlanOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetPlanRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetPlanRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetPlanRequest,
-    output: Schemas_GetPlanResponse,
+    input: GetPlanRequest,
+    output: GetPlanResponse,
     errors: [arcRegionSwitchErrorResourceNotFoundException],
   }) as const;
 
@@ -446,14 +453,14 @@ const getPlanEvaluationStatusOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_GetPlanEvaluationStatusRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetPlanEvaluationStatusRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetPlanEvaluationStatusRequest,
-    output: Schemas_GetPlanEvaluationStatusResponse,
+    input: GetPlanEvaluationStatusRequest,
+    output: GetPlanEvaluationStatusResponse,
     errors: [
       arcRegionSwitchErrorAccessDeniedException,
       arcRegionSwitchErrorResourceNotFoundException,
@@ -474,14 +481,14 @@ const getPlanExecutionOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_GetPlanExecutionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetPlanExecutionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetPlanExecutionRequest,
-    output: Schemas_GetPlanExecutionResponse,
+    input: GetPlanExecutionRequest,
+    output: GetPlanExecutionResponse,
     errors: [
       arcRegionSwitchErrorAccessDeniedException,
       arcRegionSwitchErrorResourceNotFoundException,
@@ -498,14 +505,14 @@ const getPlanInRegionOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetPlanInRegionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetPlanInRegionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetPlanInRegionRequest,
-    output: Schemas_GetPlanInRegionResponse,
+    input: GetPlanInRegionRequest,
+    output: GetPlanInRegionResponse,
     errors: [
       arcRegionSwitchErrorAccessDeniedException,
       arcRegionSwitchErrorResourceNotFoundException,
@@ -526,14 +533,14 @@ const listPlanExecutionEventsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListPlanExecutionEventsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListPlanExecutionEventsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListPlanExecutionEventsRequest,
-    output: Schemas_ListPlanExecutionEventsResponse,
+    input: ListPlanExecutionEventsRequest,
+    output: ListPlanExecutionEventsResponse,
     errors: [
       arcRegionSwitchErrorAccessDeniedException,
       arcRegionSwitchErrorResourceNotFoundException,
@@ -554,14 +561,14 @@ const listPlanExecutionsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListPlanExecutionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListPlanExecutionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListPlanExecutionsRequest,
-    output: Schemas_ListPlanExecutionsResponse,
+    input: ListPlanExecutionsRequest,
+    output: ListPlanExecutionsResponse,
     errors: [
       arcRegionSwitchErrorAccessDeniedException,
       arcRegionSwitchErrorResourceNotFoundException,
@@ -582,14 +589,14 @@ const listPlansOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListPlansRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListPlansRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListPlansRequest,
-    output: Schemas_ListPlansResponse,
+    input: ListPlansRequest,
+    output: ListPlansResponse,
     errors: [],
   }) as const;
 
@@ -607,14 +614,14 @@ const listPlansInRegionOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListPlansInRegionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListPlansInRegionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListPlansInRegionRequest,
-    output: Schemas_ListPlansInRegionResponse,
+    input: ListPlansInRegionRequest,
+    output: ListPlansInRegionResponse,
     errors: [arcRegionSwitchErrorAccessDeniedException],
   }) as const;
 
@@ -632,14 +639,14 @@ const listRoute53HealthChecksOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListRoute53HealthChecksRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListRoute53HealthChecksRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListRoute53HealthChecksRequest,
-    output: Schemas_ListRoute53HealthChecksResponse,
+    input: ListRoute53HealthChecksRequest,
+    output: ListRoute53HealthChecksResponse,
     errors: [
       arcRegionSwitchErrorIllegalArgumentException,
       arcRegionSwitchErrorAccessDeniedException,
@@ -662,14 +669,14 @@ const listRoute53HealthChecksInRegionOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListRoute53HealthChecksInRegionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListRoute53HealthChecksInRegionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListRoute53HealthChecksInRegionRequest,
-    output: Schemas_ListRoute53HealthChecksInRegionResponse,
+    input: ListRoute53HealthChecksInRegionRequest,
+    output: ListRoute53HealthChecksInRegionResponse,
     errors: [
       arcRegionSwitchErrorIllegalArgumentException,
       arcRegionSwitchErrorAccessDeniedException,
@@ -692,14 +699,14 @@ const listServiceQuotaWarningsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListServiceQuotaWarningsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListServiceQuotaWarningsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListServiceQuotaWarningsRequest,
-    output: Schemas_ListServiceQuotaWarningsResponse,
+    input: ListServiceQuotaWarningsRequest,
+    output: ListServiceQuotaWarningsResponse,
     errors: [
       arcRegionSwitchErrorAccessDeniedException,
       arcRegionSwitchErrorInternalServerException,
@@ -716,14 +723,14 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       arcRegionSwitchErrorResourceNotFoundException,
       arcRegionSwitchErrorInternalServerException,
@@ -741,14 +748,14 @@ const startPlanExecutionOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_StartPlanExecutionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: StartPlanExecutionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_StartPlanExecutionRequest,
-    output: Schemas_StartPlanExecutionResponse,
+    input: StartPlanExecutionRequest,
+    output: StartPlanExecutionResponse,
     errors: [
       arcRegionSwitchErrorIllegalArgumentException,
       arcRegionSwitchErrorIllegalStateException,
@@ -768,13 +775,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       arcRegionSwitchErrorResourceNotFoundException,
@@ -792,13 +799,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       arcRegionSwitchErrorResourceNotFoundException,
@@ -816,15 +823,18 @@ const updatePlanOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdatePlanRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdatePlanRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdatePlanRequest,
-    output: Schemas_UpdatePlanResponse,
-    errors: [arcRegionSwitchErrorResourceNotFoundException],
+    input: UpdatePlanRequest,
+    output: UpdatePlanResponse,
+    errors: [
+      arcRegionSwitchErrorResourceNotFoundException,
+      arcRegionSwitchErrorRetryableConflictException,
+    ],
   }) as const;
 
 const updatePlanExecutionOperation = () =>
@@ -837,13 +847,13 @@ const updatePlanExecutionOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdatePlanExecutionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdatePlanExecutionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdatePlanExecutionRequest,
+    input: UpdatePlanExecutionRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       arcRegionSwitchErrorIllegalStateException,
@@ -862,13 +872,13 @@ const updatePlanExecutionStepOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UpdatePlanExecutionStepRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdatePlanExecutionStepRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdatePlanExecutionStepRequest,
+    input: UpdatePlanExecutionStepRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       arcRegionSwitchErrorAccessDeniedException,
@@ -878,7 +888,7 @@ const updatePlanExecutionStepOperation = () =>
 
 /** Approves a step in a plan execution that requires manual approval. When you create a plan, you can include approval steps that require manual intervention before the execution can proceed. This operation allows you to provide that approval. Success means AWS accepted the request. */
 export const makeApprovePlanExecutionStep = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(
       approvePlanExecutionStepOperation(),
     ),
@@ -886,31 +896,31 @@ export const makeApprovePlanExecutionStep = () =>
 
 /** Cancels an in-progress plan execution. This operation stops the execution of the plan and prevents any further steps from being processed. Success means AWS accepted the request. */
 export const makeCancelPlanExecution = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(cancelPlanExecutionOperation()),
   );
 
 /** Creates a new Region switch plan. A plan defines the steps required to shift traffic from one Amazon Web Services Region to another. */
 export const makeCreatePlan = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(createPlanOperation()),
   );
 
 /** Deletes a Region switch plan. You must specify the ARN of the plan to delete. Success means AWS accepted the request. */
 export const makeDeletePlan = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(deletePlanOperation()),
   );
 
 /** Retrieves detailed information about a Region switch plan. You must specify the ARN of the plan. */
 export const makeGetPlan = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(getPlanOperation()),
   );
 
 /** Retrieves the evaluation status of a Region switch plan. The evaluation status provides information about the last time the plan was evaluated and any warnings or issues detected. This call returns one page. Use getPlanEvaluationStatusPages to read subsequent pages. */
 export const makeGetPlanEvaluationStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(
       getPlanEvaluationStatusOperation(),
     ),
@@ -918,19 +928,19 @@ export const makeGetPlanEvaluationStatus = () =>
 
 /** Retrieves detailed information about a specific plan execution. You must specify the plan ARN and execution ID. This call returns one page. Use getPlanExecutionPages to read subsequent pages. */
 export const makeGetPlanExecution = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(getPlanExecutionOperation()),
   );
 
 /** Retrieves information about a Region switch plan in a specific Amazon Web Services Region. This operation is useful for getting Region-specific information about a plan. */
 export const makeGetPlanInRegion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(getPlanInRegionOperation()),
   );
 
 /** Lists the events that occurred during a plan execution. These events provide a detailed timeline of the execution process. This call returns one page. Use listPlanExecutionEventsPages to read subsequent pages. */
 export const makeListPlanExecutionEvents = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(
       listPlanExecutionEventsOperation(),
     ),
@@ -938,25 +948,25 @@ export const makeListPlanExecutionEvents = () =>
 
 /** Lists the executions of a Region switch plan. This operation returns information about both current and historical executions. This call returns one page. Use listPlanExecutionsPages to read subsequent pages. */
 export const makeListPlanExecutions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(listPlanExecutionsOperation()),
   );
 
 /** Lists all Region switch plans in your Amazon Web Services account. This call returns one page. Use listPlansPages to read subsequent pages. */
 export const makeListPlans = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(listPlansOperation()),
   );
 
 /** Lists all Region switch plans in your Amazon Web Services account that are available in the current Amazon Web Services Region. This call returns one page. Use listPlansInRegionPages to read subsequent pages. */
 export const makeListPlansInRegion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(listPlansInRegionOperation()),
   );
 
 /** List the Amazon Route 53 health checks. This call returns one page. Use listRoute53HealthChecksPages to read subsequent pages. */
 export const makeListRoute53HealthChecks = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(
       listRoute53HealthChecksOperation(),
     ),
@@ -964,7 +974,7 @@ export const makeListRoute53HealthChecks = () =>
 
 /** List the Amazon Route 53 health checks in a specific Amazon Web Services Region. This call returns one page. Use listRoute53HealthChecksInRegionPages to read subsequent pages. */
 export const makeListRoute53HealthChecksInRegion = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(
       listRoute53HealthChecksInRegionOperation(),
     ),
@@ -972,7 +982,7 @@ export const makeListRoute53HealthChecksInRegion = () =>
 
 /** Lists the service quota warnings for the plans that you can access. Region switch creates a warning when the applied quota value in one Region of a plan is lower than the value required for the matching resource in another Region or account in the plan. This call returns one page. Use listServiceQuotaWarningsPages to read subsequent pages. */
 export const makeListServiceQuotaWarnings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(
       listServiceQuotaWarningsOperation(),
     ),
@@ -980,50 +990,50 @@ export const makeListServiceQuotaWarnings = () =>
 
 /** Lists the tags attached to a Region switch resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(listTagsForResourceOperation()),
   );
 
 /** Starts the execution of a Region switch plan. You can execute a plan in either graceful or ungraceful mode. */
 export const makeStartPlanExecution = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(startPlanExecutionOperation()),
   );
 
 /** Adds or updates tags for a Region switch resource. You can assign metadata to your resources in the form of tags, which are key-value pairs. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(tagResourceOperation()),
   );
 
 /** Removes tags from a Region switch resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(untagResourceOperation()),
   );
 
 /** Updates an existing Region switch plan. You can modify the plan's description, workflows, execution role, recovery time objective, associated alarms, and triggers. */
 export const makeUpdatePlan = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(updatePlanOperation()),
   );
 
 /** Updates an in-progress plan execution. This operation allows you to modify certain aspects of the execution, such as adding a comment or changing the action. Success means AWS accepted the request. */
 export const makeUpdatePlanExecution = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(updatePlanExecutionOperation()),
   );
 
 /** Updates a specific step in an in-progress plan execution. This operation allows you to modify the step's comment or action. Success means AWS accepted the request. */
 export const makeUpdatePlanExecutionStep = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(arcRegionSwitchService)(
       updatePlanExecutionStepOperation(),
     ),
   );
 
 /** The makeARCRegionSwitchClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeARCRegionSwitchClient = /* @__PURE__ */ FxEffect_map(
+export const makeARCRegionSwitchClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(arcRegionSwitchService);

@@ -53,14 +53,34 @@ export const PostChargesInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.Number.annotate({
         description:
           "Amount intended to be collected by this payment. A positive integer representing how much to charge in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) (e.g., 100 cents to charge $1.00 or 100 to charge \u00A5100, a zero-decimal currency). The minimum amount is $0.50 US or [equivalent in charge currency](https://docs.stripe.com/currencies#minimum-and-maximum-charge-amounts). The amount value supports up to eight digits (e.g., a value of 99999999 for a USD charge of $999,999.99).",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     ),
-    application_fee: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+    application_fee: Schema.optionalKey(
+      Schema.Number.check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+        Schema.isLessThanOrEqualTo(999999999999).annotate({
+          expected: "a value less than or equal to 999999999999",
+        }),
+      ),
+    ),
     application_fee_amount: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "A fee in cents (or local equivalent) that will be applied to the charge and transferred to the application owner's Stripe account. The request must be made with an OAuth key or the `Stripe-Account` header in order to take an application fee. For more information, see the application fees [documentation](https://docs.stripe.com/connect/direct-charges#collect-fees).",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
     ),
     capture: Schema.optionalKey(
       Schema.Boolean.annotate({
@@ -99,7 +119,10 @@ export const PostChargesInput = /* @__PURE__ */ initializeSchema(() =>
             exp_month: Schema.Number.check(Schema.isInt()),
             exp_year: Schema.Number.check(Schema.isInt()),
             metadata: Schema.optionalKey(
-              Schema.Record(Schema.String, Schema.String),
+              Schema.Record(
+                Schema.String,
+                Schema.String.check(Schema.isMaxCodePoints(500)),
+              ),
             ),
             name: Schema.optionalKey(
               Schema.String.check(Schema.isMaxCodePoints(5000)),
@@ -182,7 +205,10 @@ export const PostChargesInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -218,7 +244,7 @@ export const PostChargesInput = /* @__PURE__ */ initializeSchema(() =>
       Schema.String.annotate({
         description:
           "The email address to which this charge's [receipt](https://docs.stripe.com/dashboard/receipts) will be sent. The receipt will not be sent until the charge is paid, and receipts are only sent for payments in live mode. If this charge is for a [Customer](https://docs.stripe.com/api/customers/object), the email address specified here will override the customer's email address. If `receipt_email` is specified for a charge in live mode, a receipt will be sent regardless of your [email settings](https://dashboard.stripe.com/account/emails).",
-      }).check(Schema.isMaxCodePoints(800)),
+      }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(800)),
     ),
     shipping: Schema.optionalKey(
       Schema.StructWithRest(
@@ -295,7 +321,14 @@ export const PostChargesInput = /* @__PURE__ */ initializeSchema(() =>
     transfer_data: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
-          amount: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+          amount: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+            ),
+          ),
           description: Schema.optionalKey(
             Schema.String.check(Schema.isMaxCodePoints(5000)),
           ),
@@ -327,7 +360,17 @@ export const GetChargesSearchInput = /* @__PURE__ */ initializeSchema(() =>
     expand: Schema.optionalKey(
       Schema.Array(Schema.String.check(Schema.isMaxCodePoints(5000))),
     ),
-    limit: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+    limit: Schema.optionalKey(
+      Schema.Number.check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        Schema.isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
+    ),
     page: Schema.optionalKey(Schema.String.check(Schema.isMaxCodePoints(5000))),
     query: Schema.String.check(Schema.isMaxCodePoints(5000)),
   }),
@@ -385,7 +428,10 @@ export const PostChargesChargeInput = /* @__PURE__ */ initializeSchema(() =>
     ),
     metadata: Schema.optionalKey(
       Schema.Union([
-        Schema.Record(Schema.String, Schema.String),
+        Schema.Record(
+          Schema.String,
+          Schema.String.check(Schema.isMaxCodePoints(500)),
+        ),
         Schema.Literal(""),
       ]).annotate({
         description:
@@ -469,18 +515,33 @@ export const PostChargesChargeCaptureInput = /* @__PURE__ */ initializeSchema(
         Schema.Number.annotate({
           description:
             "The amount to capture, which must be less than or equal to the original amount.",
-        }).check(Schema.isInt()),
+        }).check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
       ),
       application_fee: Schema.optionalKey(
         Schema.Number.annotate({
           description: "An application fee to add on to this charge.",
-        }).check(Schema.isInt()),
+        }).check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
       ),
       application_fee_amount: Schema.optionalKey(
         Schema.Number.annotate({
           description:
             "An application fee amount to add on to this charge, which must be less than or equal to the original amount.",
-        }).check(Schema.isInt()),
+        }).check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(0).annotate({
+            expected: "a value greater than or equal to 0",
+          }),
+        ),
       ),
       expand: Schema.optionalKey(
         Schema.Array(
@@ -494,7 +555,7 @@ export const PostChargesChargeCaptureInput = /* @__PURE__ */ initializeSchema(
         Schema.String.annotate({
           description:
             "The email address to send this charge's receipt to. This will override the previously-specified email address for this charge, if one was set. Receipts are only sent for payments in live mode.",
-        }).check(Schema.isMaxCodePoints(800)),
+        }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(800)),
       ),
       statement_descriptor: Schema.optionalKey(
         Schema.String.annotate({
@@ -511,7 +572,14 @@ export const PostChargesChargeCaptureInput = /* @__PURE__ */ initializeSchema(
       transfer_data: Schema.optionalKey(
         Schema.StructWithRest(
           Schema.Struct({
-            amount: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+            amount: Schema.optionalKey(
+              Schema.Number.check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+              ),
+            ),
           }),
           [
             Schema.Record(
@@ -566,7 +634,9 @@ export const PostChargesChargeDisputeInput = /* @__PURE__ */ initializeSchema(
                             ),
                             supporting_files: Schema.optionalKey(
                               Schema.Union([
-                                Schema.Array(Schema.String),
+                                Schema.Array(Schema.String).check(
+                                  Schema.isMaxLength(5),
+                                ),
                                 Schema.Literal(""),
                               ]),
                             ),
@@ -1004,7 +1074,10 @@ export const PostChargesChargeDisputeInput = /* @__PURE__ */ initializeSchema(
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -1045,7 +1118,12 @@ export const PostChargesChargeRefundInput = /* @__PURE__ */ initializeSchema(
         Schema.Number.annotate({
           description:
             "A positive integer in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal) representing how much of this charge to refund. Can refund only up to the remaining, unrefunded amount of the charge.",
-        }).check(Schema.isInt()),
+        }).check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
       ),
       expand: Schema.optionalKey(
         Schema.Array(
@@ -1059,11 +1137,14 @@ export const PostChargesChargeRefundInput = /* @__PURE__ */ initializeSchema(
         Schema.String.annotate({
           description:
             "For payment methods without native refund support (e.g., Konbini, PromptPay), use this email from the customer to receive refund instructions.",
-        }).check(Schema.isMaxCodePoints(800)),
+        }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(800)),
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -1119,7 +1200,14 @@ export type GetChargesChargeRefundsInput =
 export const PostChargesChargeRefundsInput = /* @__PURE__ */ initializeSchema(
   () =>
     Schema.Struct({
-      amount: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      amount: Schema.optionalKey(
+        Schema.Number.check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+        ),
+      ),
       currency: Schema.optionalKey(
         Schema.String.annotate({
           description:
@@ -1144,11 +1232,14 @@ export const PostChargesChargeRefundsInput = /* @__PURE__ */ initializeSchema(
         Schema.String.annotate({
           description:
             "For payment methods without native refund support (e.g., Konbini, PromptPay), use this email from the customer to receive refund instructions.",
-        }).check(Schema.isMaxCodePoints(800)),
+        }).check(Schema.isMinLength(1), Schema.isMaxCodePoints(800)),
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -1217,7 +1308,10 @@ export const PostChargesChargeRefundsRefundInput =
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]),
       ),

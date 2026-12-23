@@ -2,12 +2,36 @@
 // biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
 import { apply } from "effect/Function";
-import * as Schema from "effect/Schema";
+import {
+  type Codec,
+  isGreaterThanOrEqualTo,
+  isInt,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  isPattern,
+  isUnique,
+  Json,
+  Literal,
+  Never,
+  optionalKey,
+  Array as Schema_Array,
+  Boolean as Schema_Boolean,
+  isFinite as Schema_isFinite,
+  Number as Schema_Number,
+  Record as Schema_Record,
+  String as Schema_String,
+  Struct,
+  suspend,
+  Union,
+} from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
       "u",
@@ -16,7 +40,7 @@ const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+$",
       "u",
@@ -25,16 +49,16 @@ const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
-      "^([a-z0-9]([a-z0-9-]*[a-z0-9])?\\.)*[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+      "^((?!-)[a-z0-9-]{0,62}[a-z0-9]\\.)+(?!-)[a-z0-9-]{1,62}[a-z0-9]$",
       "u",
     ),
   ),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-domain-validation\\/[a-zA-Z0-9-]+$",
       "u",
@@ -43,13 +67,13 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp("^arn:aws[a-z-]*:iam::[0-9]{12}:role\\/.+$", "u"),
   ),
 );
 
 const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint\\/[a-zA-Z0-9-]+\\/acme-external-account-binding\\/[a-zA-Z0-9-]+$",
       "u",
@@ -58,62 +82,7 @@ const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
 );
 
 const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp(
-      "^-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}(\\u000D?\\u000A)?$",
-      "u",
-    ),
-  ),
-);
-
-const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp(
-      "^(-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}\\u000D?\\u000A)*-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}(\\u000D?\\u000A)?$",
-      "u",
-    ),
-  ),
-);
-
-const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp(
-      "^-{5}BEGIN PRIVATE KEY-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END PRIVATE KEY-{5}(\\u000D?\\u000A)?$",
-      "u",
-    ),
-  ),
-);
-
-const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp(
-      "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:certificate\\/[\\w+=,.@-]+",
-      "u",
-    ),
-  ),
-);
-
-const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]*$", "u"),
-  ),
-);
-
-const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^\\w+$", "u")),
-);
-
-const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp(
-      "^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
-      "u",
-    ),
-  ),
-);
-
-const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
+  isPattern(
     new globalThis.RegExp(
       "^arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]+:[\\w+=,.@-]+(\\/[\\w+=,.@-]+)*$",
       "u",
@@ -121,147 +90,277 @@ const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
+const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}(\\u000D?\\u000A)?$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^(-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}\\u000D?\\u000A)*-{5}BEGIN CERTIFICATE-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END CERTIFICATE-{5}(\\u000D?\\u000A)?$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^-{5}BEGIN PRIVATE KEY-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END PRIVATE KEY-{5}(\\u000D?\\u000A)?$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]+:certificate\\/[\\w+=,.@-]+",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_12 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp("^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]*$", "u"),
+  ),
+);
+
+const schemaPattern_13 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[a-z0-9]{1,64}$", "u")),
+);
+
+const schemaPattern_14 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^\\w+$", "u")),
+);
+
 const schemaPattern_15 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u"),
+  isPattern(
+    new globalThis.RegExp(
+      "^(\\*\\.)?(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])$",
+      "u",
+    ),
   ),
 );
 
 const schemaPattern_16 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(new globalThis.RegExp("^Z[A-Z0-9]+$", "u")),
+  isPattern(new globalThis.RegExp("^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$", "u")),
 );
 
 const schemaPattern_17 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.isPattern(
-    new globalThis.RegExp("^[0-9a-f]{2}(:[0-9a-f]{2}){1,19}$", "u"),
+  isPattern(new globalThis.RegExp("^[a-z]{2,4}(-[a-z]+)+-[0-9]+$", "u")),
+);
+
+const schemaPattern_18 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[a-z0-9]+$", "u")),
+);
+
+const schemaPattern_19 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp("^arn:[a-z0-9-]+:[a-z0-9-]+:[^:]*:[^:]*:.+$", "u"),
+  ),
+);
+
+const schemaPattern_20 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[0-9]{12}$", "u")),
+);
+
+const schemaPattern_21 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$", "u")),
+);
+
+const schemaPattern_22 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^arn:aws(-[a-z]+)*:sns:[a-z]{2,}(-[a-z]+)+-[0-9]+:[0-9]{12}:([A-Za-z0-9_-]{1,256}|[A-Za-z0-9_-]{1,251}\\.fifo)$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_23 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[-a-zA-Z0-9;/?:@&=+$,%_.!~*()']*$", "u")),
+);
+
+const schemaPattern_24 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^(\\/|[-a-zA-Z0-9;?:@&=+$,%_.!~*()']+(\\/[-a-zA-Z0-9;?:@&=+$,%_.!~*()']+)*)$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_25 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^Z[A-Z0-9]+$", "u")),
+);
+
+const schemaPattern_26 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[0-9a-f]{2}(:[0-9a-f]{2}){1,19}$", "u")),
+);
+
+const schemaPattern_27 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]+:certificate-authority\\/[\\w+=,.@-]+\\/certificate\\/[\\w+=,.@-]+$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_28 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]{12}:acme-endpoint\\/.+$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_29 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^arn:[\\w+=/,.@-]+:acm:[\\w+=/,.@-]*:[0-9]{12}:certificate\\/.+$",
+      "u",
+    ),
   ),
 );
 
 export const InvalidArnException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    message: Schema.optionalKey(Schema.String),
+  Struct({
+    message: optionalKey(Schema_String),
   }),
 );
 
 export type InvalidArnException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const InvalidParameterException = InvalidArnException;
 
 export type InvalidParameterException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const InvalidTagException = InvalidArnException;
 
 export type InvalidTagException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const ResourceNotFoundException = InvalidArnException;
 
 export type ResourceNotFoundException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const TagPolicyException = InvalidArnException;
 
 export type TagPolicyException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const TooManyTagsException = InvalidArnException;
 
 export type TooManyTagsException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const ValidationException = InvalidArnException;
 
 export type ValidationException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const ConflictException = InvalidArnException;
 
 export type ConflictException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const ServiceQuotaExceededException = InvalidArnException;
 
 export type ServiceQuotaExceededException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Message: Schema.optionalKey(Schema.String),
+  Struct({
+    Message: optionalKey(Schema_String),
   }),
 );
 
 export type AccessDeniedException = {
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const InternalServerException = InvalidArnException;
 
 export type InternalServerException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const ResourceInUseException = InvalidArnException;
 
 export type ResourceInUseException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const RequestInProgressException = InvalidArnException;
 
 export type RequestInProgressException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const Unit = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Record(Schema.String, Schema.Never),
+  Schema_Record(Schema_String, Never),
 );
 
 export type Unit = Readonly<
-  Record<typeof Schema.String.Type, typeof Schema.Never.Type>
+  Record<typeof Schema_String.Type, typeof Never.Type>
 >;
 
 export const GetAcmeExternalAccountBindingCredentialsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      KeyId: Schema.optionalKey(Schema.String),
-      MacKey: Schema.optionalKey(
-        Schema.String.annotate({ format: "password" }),
-      ),
+    Struct({
+      KeyId: optionalKey(Schema_String),
+      MacKey: optionalKey(Schema_String.annotate({ format: "password" })),
     }),
   );
 
 export type GetAcmeExternalAccountBindingCredentialsResponse = {
-  readonly KeyId?: typeof Schema.String.Type;
-  readonly MacKey?: typeof Schema.String.Type;
+  readonly KeyId?: typeof Schema_String.Type;
+  readonly MacKey?: typeof Schema_String.Type;
 };
+
+export const GetInventoryConfigurationInput = Unit;
+
+export type GetInventoryConfigurationInput = Readonly<
+  Record<typeof Schema_String.Type, typeof Never.Type>
+>;
 
 export const LimitExceededException = InvalidArnException;
 
 export type LimitExceededException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const ListAcmeEndpointsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    NextToken: Schema.optionalKey(Schema.String),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    NextToken: optionalKey(Schema_String),
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
@@ -270,205 +369,182 @@ export const ListAcmeEndpointsRequest = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type ListAcmeEndpointsRequest = {
-  readonly NextToken?: typeof Schema.String.Type;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
 };
 
 export const InvalidArgsException = InvalidArnException;
 
 export type InvalidArgsException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const InvalidDomainValidationOptionsException = InvalidArnException;
 
 export type InvalidDomainValidationOptionsException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const InvalidStateException = InvalidArnException;
 
 export type InvalidStateException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
 };
 
 export const Arn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(20),
+    isMaxCodePoints(2048),
     schemaPattern.annotate({ identifier: "Arn" }),
   ),
 );
 
-export type Arn = typeof Schema.String.Type;
+export type Arn = typeof Schema_String.Type;
 
 export const ThrottlingReason = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    reason: Schema.optionalKey(Schema.String),
-    resource: Schema.optionalKey(Schema.String),
+  Struct({
+    reason: optionalKey(Schema_String),
+    resource: optionalKey(Schema_String),
   }).annotate({ identifier: "ThrottlingReason" }),
 );
 
 export type ThrottlingReason = {
-  readonly reason?: typeof Schema.String.Type;
-  readonly resource?: typeof Schema.String.Type;
+  readonly reason?: typeof Schema_String.Type;
+  readonly resource?: typeof Schema_String.Type;
 };
 
 export const AcmeEndpointArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(200).annotate({
-      expected: "a string with at most 200 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(200),
     schemaPattern_2.annotate({ identifier: "AcmeEndpointArn" }),
   ),
 );
 
-export type AcmeEndpointArn = typeof Schema.String.Type;
+export type AcmeEndpointArn = typeof Schema_String.Type;
 
 export const DomainName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(253).annotate({
-      expected: "a string with at most 253 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(253),
     schemaPattern_3.annotate({ identifier: "DomainName" }),
   ),
 );
 
-export type DomainName = typeof Schema.String.Type;
+export type DomainName = typeof Schema_String.Type;
 
 export const AcmeDomainValidationArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(200).annotate({
-      expected: "a string with at most 200 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(200),
     schemaPattern_4.annotate({ identifier: "AcmeDomainValidationArn" }),
   ),
 );
 
-export type AcmeDomainValidationArn = typeof Schema.String.Type;
+export type AcmeDomainValidationArn = typeof Schema_String.Type;
 
 export const AcmeAuthorizationBehavior = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("PRE_APPROVED").annotate({
-    identifier: "AcmeAuthorizationBehavior",
-  }),
+  Literal("PRE_APPROVED").annotate({ identifier: "AcmeAuthorizationBehavior" }),
 );
 
 export type AcmeAuthorizationBehavior = "PRE_APPROVED";
 
-export const AcmeContact: Schema.Codec<AcmeContact> =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("REQUIRED"),
-      Schema.Literal("NOT_REQUIRED"),
-    ]).annotate({ identifier: "AcmeContact" }),
-  );
+export const AcmeContact: Codec<AcmeContact> = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union([Literal("REQUIRED"), Literal("NOT_REQUIRED")]).annotate({
+      identifier: "AcmeContact",
+    }),
+);
 
 export type AcmeContact = "REQUIRED" | "NOT_REQUIRED";
 
 export const RoleArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(2048),
     schemaPattern_5.annotate({ identifier: "RoleArn" }),
   ),
 );
 
-export type RoleArn = typeof Schema.String.Type;
+export type RoleArn = typeof Schema_String.Type;
 
 export const AcmeExternalAccountBindingArn = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.String.check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxCodePoints(200).annotate({
-        expected: "a string with at most 200 code points",
-      }),
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(200),
       schemaPattern_6.annotate({ identifier: "AcmeExternalAccountBindingArn" }),
     ),
 );
 
-export type AcmeExternalAccountBindingArn = typeof Schema.String.Type;
+export type AcmeExternalAccountBindingArn = typeof Schema_String.Type;
+
+export const MemberCertificateArn = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(20),
+    isMaxCodePoints(2048),
+    schemaPattern.annotate({ identifier: "MemberCertificateArn" }),
+  ),
+);
+
+export type MemberCertificateArn = typeof Schema_String.Type;
+
+export const MemberCertificateAuthorityArn = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_String.check(
+      isMinCodePoints(5),
+      isMaxCodePoints(200),
+      schemaPattern_7.annotate({ identifier: "MemberCertificateAuthorityArn" }),
+    ),
+);
+
+export type MemberCertificateAuthorityArn = typeof Schema_String.Type;
 
 export const PassphraseBlob = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(4).annotate({
-      expected: "a string with at least 4 code points",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      identifier: "PassphraseBlob",
-      expected: "a string with at most 128 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(4),
+    isMaxCodePoints(128).annotate({ identifier: "PassphraseBlob" }),
   ),
 );
 
-export type PassphraseBlob = typeof Schema.String.Type;
+export type PassphraseBlob = typeof Schema_String.Type;
 
 export const CertificateBody = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(32768).annotate({
-      expected: "a string with at most 32768 code points",
-    }),
-    schemaPattern_7.annotate({ identifier: "CertificateBody" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(32768),
+    schemaPattern_8.annotate({ identifier: "CertificateBody" }),
   ),
 );
 
-export type CertificateBody = typeof Schema.String.Type;
+export type CertificateBody = typeof Schema_String.Type;
 
 export const CertificateChain = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(2097152).annotate({
-      expected: "a string with at most 2097152 code points",
-    }),
-    schemaPattern_8.annotate({ identifier: "CertificateChain" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(2097152),
+    schemaPattern_9.annotate({ identifier: "CertificateChain" }),
   ),
 );
 
-export type CertificateChain = typeof Schema.String.Type;
+export type CertificateChain = typeof Schema_String.Type;
 
 export const PrivateKey = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.annotate({ format: "password" }).check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(524288).annotate({
-      expected: "a string with at most 524288 code points",
-    }),
-    schemaPattern_9.annotate({ identifier: "PrivateKey" }),
+  Schema_String.annotate({ format: "password" }).check(
+    isMinLength(1),
+    isMaxCodePoints(524288),
+    schemaPattern_10.annotate({ identifier: "PrivateKey" }),
   ),
 );
 
-export type PrivateKey = typeof Schema.String.Type;
+export type PrivateKey = typeof Schema_String.Type;
 
 export const ExpiryEventsConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DaysBeforeExpiry: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    DaysBeforeExpiry: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
       ),
@@ -477,88 +553,65 @@ export const ExpiryEventsConfiguration = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type ExpiryEventsConfiguration = {
-  readonly DaysBeforeExpiry?: typeof Schema.Number.Type;
+  readonly DaysBeforeExpiry?: typeof Schema_Number.Type;
 };
 
 export const CertificateBodyBlob = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(32768).annotate({
-      identifier: "CertificateBodyBlob",
-      expected: "a string with at most 32768 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(32768).annotate({ identifier: "CertificateBodyBlob" }),
   ),
 );
 
-export type CertificateBodyBlob = typeof Schema.String.Type;
+export type CertificateBodyBlob = typeof Schema_String.Type;
 
 export const PrivateKeyBlob = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(8192).annotate({
-      identifier: "PrivateKeyBlob",
-      expected: "a string with at most 8192 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(8192).annotate({ identifier: "PrivateKeyBlob" }),
   ),
 );
 
-export type PrivateKeyBlob = typeof Schema.String.Type;
+export type PrivateKeyBlob = typeof Schema_String.Type;
 
 export const CertificateChainBlob = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(2097152).annotate({
-      identifier: "CertificateChainBlob",
-      expected: "a string with at most 2097152 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(2097152).annotate({ identifier: "CertificateChainBlob" }),
   ),
 );
 
-export type CertificateChainBlob = typeof Schema.String.Type;
+export type CertificateChainBlob = typeof Schema_String.Type;
 
 export const CertificateArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-    schemaPattern_10.annotate({ identifier: "CertificateArn" }),
+  Schema_String.check(
+    isMinCodePoints(20),
+    isMaxCodePoints(2048),
+    schemaPattern_11.annotate({ identifier: "CertificateArn" }),
   ),
 );
 
-export type CertificateArn = typeof Schema.String.Type;
+export type CertificateArn = typeof Schema_String.Type;
 
 export const NextToken = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(10000).annotate({
-      expected: "a string with at most 10000 code points",
-    }),
-    schemaPattern_11.annotate({ identifier: "NextToken" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(10000),
+    schemaPattern_12.annotate({ identifier: "NextToken" }),
   ),
 );
 
-export type NextToken = typeof Schema.String.Type;
+export type NextToken = typeof Schema_String.Type;
 
 export const CertificateStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("PENDING_VALIDATION"),
-    Schema.Literal("ISSUED"),
-    Schema.Literal("INACTIVE"),
-    Schema.Literal("EXPIRED"),
-    Schema.Literal("VALIDATION_TIMED_OUT"),
-    Schema.Literal("REVOKED"),
-    Schema.Literal("FAILED"),
+  Union([
+    Literal("PENDING_VALIDATION"),
+    Literal("ISSUED"),
+    Literal("INACTIVE"),
+    Literal("EXPIRED"),
+    Literal("VALIDATION_TIMED_OUT"),
+    Literal("REVOKED"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "CertificateStatus" }),
 );
 
@@ -572,10 +625,10 @@ export type CertificateStatus =
   | "FAILED";
 
 export const CertificateKeyPairOrigin = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("AWS_MANAGED"),
-    Schema.Literal("ACME"),
-    Schema.Literal("CUSTOMER_PROVIDED"),
+  Union([
+    Literal("AWS_MANAGED"),
+    Literal("ACME"),
+    Literal("CUSTOMER_PROVIDED"),
   ]).annotate({ identifier: "CertificateKeyPairOrigin" }),
 );
 
@@ -584,82 +637,150 @@ export type CertificateKeyPairOrigin =
   | "ACME"
   | "CUSTOMER_PROVIDED";
 
+export const RootHierarchyType = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("N2_AMAZON_MANAGED"),
+    Literal("N2_SFG2_AMAZON_MANAGED"),
+  ]).annotate({ identifier: "RootHierarchyType" }),
+);
+
+export type RootHierarchyType = "N2_AMAZON_MANAGED" | "N2_SFG2_AMAZON_MANAGED";
+
 export const SortBy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("CREATED_AT").annotate({ identifier: "SortBy" }),
+  Literal("CREATED_AT").annotate({ identifier: "SortBy" }),
 );
 
 export type SortBy = "CREATED_AT";
 
 export const SortOrder = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ASCENDING"),
-    Schema.Literal("DESCENDING"),
-  ]).annotate({ identifier: "SortOrder" }),
+  Union([Literal("ASCENDING"), Literal("DESCENDING")]).annotate({
+    identifier: "SortOrder",
+  }),
 );
 
 export type SortOrder = "ASCENDING" | "DESCENDING";
 
-export const IdempotencyToken = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(32).annotate({
-      expected: "a string with at most 32 code points",
-    }),
-    schemaPattern_12.annotate({ identifier: "IdempotencyToken" }),
+export const ContentHashIdentifier = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(64),
+    schemaPattern_13.annotate({ identifier: "ContentHashIdentifier" }),
   ),
 );
 
-export type IdempotencyToken = typeof Schema.String.Type;
+export type ContentHashIdentifier = typeof Schema_String.Type;
+
+export const FindingSeverity = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("CRITICAL"),
+    Literal("HIGH"),
+    Literal("MEDIUM"),
+    Literal("LOW"),
+    Literal("INFORMATIONAL"),
+  ]).annotate({ identifier: "FindingSeverity" }),
+);
+
+export type FindingSeverity =
+  | "CRITICAL"
+  | "HIGH"
+  | "MEDIUM"
+  | "LOW"
+  | "INFORMATIONAL";
+
+export const CertificateHealthSeverity = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("CRITICAL"),
+    Literal("HIGH"),
+    Literal("MEDIUM"),
+    Literal("LOW"),
+    Literal("INFORMATIONAL"),
+    Literal("HEALTHY"),
+    Literal("NOT_APPLICABLE"),
+    Literal("NOT_EVALUATED"),
+  ]).annotate({ identifier: "CertificateHealthSeverity" }),
+);
+
+export type CertificateHealthSeverity =
+  | "CRITICAL"
+  | "HIGH"
+  | "MEDIUM"
+  | "LOW"
+  | "INFORMATIONAL"
+  | "HEALTHY"
+  | "NOT_APPLICABLE"
+  | "NOT_EVALUATED";
+
+export const TotalCountRelation = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("EXACT"), Literal("AT_LEAST")]).annotate({
+    identifier: "TotalCountRelation",
+  }),
+);
+
+export type TotalCountRelation = "EXACT" | "AT_LEAST";
+
+export const IdempotencyToken = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(32),
+    schemaPattern_14.annotate({ identifier: "IdempotencyToken" }),
+  ),
+);
+
+export type IdempotencyToken = typeof Schema_String.Type;
+
+export const InventoryStatus = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("ENABLED"), Literal("DISABLED")]).annotate({
+    identifier: "InventoryStatus",
+  }),
+);
+
+export type InventoryStatus = "ENABLED" | "DISABLED";
+
+export const InventoryTier = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("ESSENTIALS"), Literal("PRO")]).annotate({
+    identifier: "InventoryTier",
+  }),
+);
+
+export type InventoryTier = "ESSENTIALS" | "PRO";
 
 export const DomainNameString = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(253).annotate({
-      expected: "a string with at most 253 code points",
-    }),
-    schemaPattern_13.annotate({ identifier: "DomainNameString" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(253),
+    schemaPattern_15.annotate({ identifier: "DomainNameString" }),
   ),
 );
 
-export type DomainNameString = typeof Schema.String.Type;
+export type DomainNameString = typeof Schema_String.Type;
 
 export const ValidationMethod = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("EMAIL"),
-    Schema.Literal("DNS"),
-    Schema.Literal("HTTP"),
-  ]).annotate({ identifier: "ValidationMethod" }),
+  Union([Literal("EMAIL"), Literal("DNS"), Literal("HTTP")]).annotate({
+    identifier: "ValidationMethod",
+  }),
 );
 
 export type ValidationMethod = "EMAIL" | "DNS" | "HTTP";
 
 export const PcaArn = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(20).annotate({
-      expected: "a string with at least 20 code points",
-    }),
-    Schema.isMaxCodePoints(2048).annotate({
-      expected: "a string with at most 2048 code points",
-    }),
-    schemaPattern_14.annotate({ identifier: "PcaArn" }),
+  Schema_String.check(
+    isMinCodePoints(20),
+    isMaxCodePoints(2048),
+    schemaPattern_7.annotate({ identifier: "PcaArn" }),
   ),
 );
 
-export type PcaArn = typeof Schema.String.Type;
+export type PcaArn = typeof Schema_String.Type;
 
 export const KeyAlgorithm = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("RSA_1024"),
-    Schema.Literal("RSA_2048"),
-    Schema.Literal("RSA_3072"),
-    Schema.Literal("RSA_4096"),
-    Schema.Literal("EC_prime256v1"),
-    Schema.Literal("EC_secp384r1"),
-    Schema.Literal("EC_secp521r1"),
+  Union([
+    Literal("RSA_1024"),
+    Literal("RSA_2048"),
+    Literal("RSA_3072"),
+    Literal("RSA_4096"),
+    Literal("EC_prime256v1"),
+    Literal("EC_secp384r1"),
+    Literal("EC_secp521r1"),
   ]).annotate({ identifier: "KeyAlgorithm" }),
 );
 
@@ -673,24 +794,33 @@ export type KeyAlgorithm =
   | "EC_secp521r1";
 
 export const CertificateManagedBy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("CLOUDFRONT").annotate({ identifier: "CertificateManagedBy" }),
+  Literal("CLOUDFRONT").annotate({ identifier: "CertificateManagedBy" }),
 );
 
 export type CertificateManagedBy = "CLOUDFRONT";
 
+export const CertificateUsage = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("CLIENT_AND_SERVER_AUTH"),
+    Literal("CLIENT_AUTH_ONLY"),
+  ]).annotate({ identifier: "CertificateUsage" }),
+);
+
+export type CertificateUsage = "CLIENT_AND_SERVER_AUTH" | "CLIENT_AUTH_ONLY";
+
 export const RevocationReason = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("UNSPECIFIED"),
-    Schema.Literal("KEY_COMPROMISE"),
-    Schema.Literal("CA_COMPROMISE"),
-    Schema.Literal("AFFILIATION_CHANGED"),
-    Schema.Literal("SUPERCEDED"),
-    Schema.Literal("SUPERSEDED"),
-    Schema.Literal("CESSATION_OF_OPERATION"),
-    Schema.Literal("CERTIFICATE_HOLD"),
-    Schema.Literal("REMOVE_FROM_CRL"),
-    Schema.Literal("PRIVILEGE_WITHDRAWN"),
-    Schema.Literal("A_A_COMPROMISE"),
+  Union([
+    Literal("UNSPECIFIED"),
+    Literal("KEY_COMPROMISE"),
+    Literal("CA_COMPROMISE"),
+    Literal("AFFILIATION_CHANGED"),
+    Literal("SUPERCEDED"),
+    Literal("SUPERSEDED"),
+    Literal("CESSATION_OF_OPERATION"),
+    Literal("CERTIFICATE_HOLD"),
+    Literal("REMOVE_FROM_CRL"),
+    Literal("PRIVILEGE_WITHDRAWN"),
+    Literal("A_A_COMPROMISE"),
   ]).annotate({ identifier: "RevocationReason" }),
 );
 
@@ -707,30 +837,91 @@ export type RevocationReason =
   | "PRIVILEGE_WITHDRAWN"
   | "A_A_COMPROMISE";
 
-export const SearchCertificatesSortBy: Schema.Codec<SearchCertificatesSortBy> =
+export const AcmRevocationReason = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("UNSPECIFIED"),
+    Literal("KEY_COMPROMISE"),
+    Literal("CA_COMPROMISE"),
+    Literal("AFFILIATION_CHANGED"),
+    Literal("SUPERCEDED"),
+    Literal("SUPERSEDED"),
+    Literal("CESSATION_OF_OPERATION"),
+    Literal("CERTIFICATE_HOLD"),
+    Literal("REMOVE_FROM_CRL"),
+    Literal("PRIVILEGE_WITHDRAWN"),
+    Literal("A_A_COMPROMISE"),
+  ]).annotate({ identifier: "AcmRevocationReason" }),
+);
+
+export type AcmRevocationReason =
+  | "UNSPECIFIED"
+  | "KEY_COMPROMISE"
+  | "CA_COMPROMISE"
+  | "AFFILIATION_CHANGED"
+  | "SUPERCEDED"
+  | "SUPERSEDED"
+  | "CESSATION_OF_OPERATION"
+  | "CERTIFICATE_HOLD"
+  | "REMOVE_FROM_CRL"
+  | "PRIVILEGE_WITHDRAWN"
+  | "A_A_COMPROMISE";
+
+export const CertificateSerialNumber = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(0),
+    isMaxCodePoints(128).annotate({ identifier: "CertificateSerialNumber" }),
+  ),
+);
+
+export type CertificateSerialNumber = typeof Schema_String.Type;
+
+export const PrivateCaRevocationReason = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("UNSPECIFIED"),
+    Literal("KEY_COMPROMISE"),
+    Literal("CERTIFICATE_AUTHORITY_COMPROMISE"),
+    Literal("AFFILIATION_CHANGED"),
+    Literal("SUPERSEDED"),
+    Literal("CESSATION_OF_OPERATION"),
+    Literal("PRIVILEGE_WITHDRAWN"),
+    Literal("A_A_COMPROMISE"),
+  ]).annotate({ identifier: "PrivateCaRevocationReason" }),
+);
+
+export type PrivateCaRevocationReason =
+  | "UNSPECIFIED"
+  | "KEY_COMPROMISE"
+  | "CERTIFICATE_AUTHORITY_COMPROMISE"
+  | "AFFILIATION_CHANGED"
+  | "SUPERSEDED"
+  | "CESSATION_OF_OPERATION"
+  | "PRIVILEGE_WITHDRAWN"
+  | "A_A_COMPROMISE";
+
+export const SearchCertificatesSortBy: Codec<SearchCertificatesSortBy> =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("CREATED_AT"),
-      Schema.Literal("NOT_AFTER"),
-      Schema.Literal("STATUS"),
-      Schema.Literal("RENEWAL_STATUS"),
-      Schema.Literal("EXPORTED"),
-      Schema.Literal("IN_USE"),
-      Schema.Literal("NOT_BEFORE"),
-      Schema.Literal("KEY_ALGORITHM"),
-      Schema.Literal("TYPE"),
-      Schema.Literal("CERTIFICATE_ARN"),
-      Schema.Literal("COMMON_NAME"),
-      Schema.Literal("REVOKED_AT"),
-      Schema.Literal("RENEWAL_ELIGIBILITY"),
-      Schema.Literal("ISSUED_AT"),
-      Schema.Literal("MANAGED_BY"),
-      Schema.Literal("EXPORT_OPTION"),
-      Schema.Literal("VALIDATION_METHOD"),
-      Schema.Literal("IMPORTED_AT"),
-      Schema.Literal("ACME_ENDPOINT_ARN"),
-      Schema.Literal("ACME_ACCOUNT_ID"),
-      Schema.Literal("CERTIFICATE_KEY_PAIR_ORIGIN"),
+    Union([
+      Literal("CREATED_AT"),
+      Literal("NOT_AFTER"),
+      Literal("STATUS"),
+      Literal("RENEWAL_STATUS"),
+      Literal("EXPORTED"),
+      Literal("IN_USE"),
+      Literal("NOT_BEFORE"),
+      Literal("KEY_ALGORITHM"),
+      Literal("TYPE"),
+      Literal("CERTIFICATE_ARN"),
+      Literal("COMMON_NAME"),
+      Literal("REVOKED_AT"),
+      Literal("RENEWAL_ELIGIBILITY"),
+      Literal("ISSUED_AT"),
+      Literal("MANAGED_BY"),
+      Literal("EXPORT_OPTION"),
+      Literal("VALIDATION_METHOD"),
+      Literal("IMPORTED_AT"),
+      Literal("ACME_ENDPOINT_ARN"),
+      Literal("ACME_ACCOUNT_ID"),
+      Literal("CERTIFICATE_KEY_PAIR_ORIGIN"),
     ]).annotate({ identifier: "SearchCertificatesSortBy" }),
   );
 
@@ -757,75 +948,113 @@ export type SearchCertificatesSortBy =
   | "ACME_ACCOUNT_ID"
   | "CERTIFICATE_KEY_PAIR_ORIGIN";
 
-export const SearchCertificatesSortOrder: Schema.Codec<SearchCertificatesSortOrder> =
+export const SearchCertificatesSortOrder: Codec<SearchCertificatesSortOrder> =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("ASCENDING"),
-      Schema.Literal("DESCENDING"),
-    ]).annotate({ identifier: "SearchCertificatesSortOrder" }),
+    Union([Literal("ASCENDING"), Literal("DESCENDING")]).annotate({
+      identifier: "SearchCertificatesSortOrder",
+    }),
   );
 
 export type SearchCertificatesSortOrder = "ASCENDING" | "DESCENDING";
 
+export const SortField = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("NOT_AFTER"),
+    Literal("NOT_BEFORE"),
+    Literal("USAGE_COUNT"),
+    Literal("SUBJECT"),
+    Literal("HIGHEST_FINDING_SEVERITY"),
+  ]).annotate({ identifier: "SortField" }),
+);
+
+export type SortField =
+  | "NOT_AFTER"
+  | "NOT_BEFORE"
+  | "USAGE_COUNT"
+  | "SUBJECT"
+  | "HIGHEST_FINDING_SEVERITY";
+
+export const InventorySortOrder = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("ASCENDING"), Literal("DESCENDING")]).annotate({
+    identifier: "InventorySortOrder",
+  }),
+);
+
+export type InventorySortOrder = "ASCENDING" | "DESCENDING";
+
 export const TagKey = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(128).annotate({
-      expected: "a string with at most 128 code points",
-    }),
-    schemaPattern_15.annotate({ identifier: "TagKey" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(128),
+    schemaPattern_16.annotate({ identifier: "TagKey" }),
   ),
 );
 
-export type TagKey = typeof Schema.String.Type;
+export type TagKey = typeof Schema_String.Type;
+
+export const PrivateCaCertificateAuthorityStatus =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([
+      Literal("CREATING"),
+      Literal("PENDING_CERTIFICATE"),
+      Literal("ACTIVE"),
+      Literal("DELETED"),
+      Literal("DISABLED"),
+      Literal("EXPIRED"),
+      Literal("FAILED"),
+    ]).annotate({ identifier: "PrivateCaCertificateAuthorityStatus" }),
+  );
+
+export type PrivateCaCertificateAuthorityStatus =
+  | "CREATING"
+  | "PENDING_CERTIFICATE"
+  | "ACTIVE"
+  | "DELETED"
+  | "DISABLED"
+  | "EXPIRED"
+  | "FAILED";
 
 export const TagValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMaxCodePoints(256).annotate({
-      expected: "a string with at most 256 code points",
-    }),
-    schemaPattern_15.annotate({ identifier: "TagValue" }),
+  Schema_String.check(
+    isMaxCodePoints(256),
+    schemaPattern_16.annotate({ identifier: "TagValue" }),
   ),
 );
 
-export type TagValue = typeof Schema.String.Type;
+export type TagValue = typeof Schema_String.Type;
 
 export const TimeType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("MINUTES"),
-    Schema.Literal("HOURS"),
-    Schema.Literal("DAYS"),
-  ]).annotate({ identifier: "TimeType" }),
+  Union([Literal("MINUTES"), Literal("HOURS"), Literal("DAYS")]).annotate({
+    identifier: "TimeType",
+  }),
 );
 
 export type TimeType = "MINUTES" | "HOURS" | "DAYS";
 
 export const AcmeAccountStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("VALID"),
-    Schema.Literal("DEACTIVATED"),
-    Schema.Literal("REVOKED"),
+  Union([
+    Literal("VALID"),
+    Literal("DEACTIVATED"),
+    Literal("REVOKED"),
   ]).annotate({ identifier: "AcmeAccountStatus" }),
 );
 
 export type AcmeAccountStatus = "VALID" | "DEACTIVATED" | "REVOKED";
 
 export const PrevalidationType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("DNS_PREVALIDATION").annotate({
+  Union([Literal("DNS_PREVALIDATION"), Literal("DNS")]).annotate({
     identifier: "PrevalidationType",
   }),
 );
 
-export type PrevalidationType = "DNS_PREVALIDATION";
+export type PrevalidationType = "DNS_PREVALIDATION" | "DNS";
 
 export const AcmeDomainValidationStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("VALIDATING"),
-    Schema.Literal("VALID"),
-    Schema.Literal("INVALID"),
-    Schema.Literal("DELETING"),
+  Union([
+    Literal("VALIDATING"),
+    Literal("VALID"),
+    Literal("INVALID"),
+    Literal("DELETING"),
   ]).annotate({ identifier: "AcmeDomainValidationStatus" }),
 );
 
@@ -836,35 +1065,35 @@ export type AcmeDomainValidationStatus =
   | "DELETING";
 
 export const AcmeEndpointStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("CREATING"),
-    Schema.Literal("ACTIVE"),
-    Schema.Literal("DELETING"),
-    Schema.Literal("FAILED"),
+  Union([
+    Literal("CREATING"),
+    Literal("ACTIVE"),
+    Literal("DELETING"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "AcmeEndpointStatus" }),
 );
 
 export type AcmeEndpointStatus = "CREATING" | "ACTIVE" | "DELETING" | "FAILED";
 
 export const FailureReason = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("NO_AVAILABLE_CONTACTS"),
-    Schema.Literal("ADDITIONAL_VERIFICATION_REQUIRED"),
-    Schema.Literal("DOMAIN_NOT_ALLOWED"),
-    Schema.Literal("INVALID_PUBLIC_DOMAIN"),
-    Schema.Literal("DOMAIN_VALIDATION_DENIED"),
-    Schema.Literal("CAA_ERROR"),
-    Schema.Literal("PCA_LIMIT_EXCEEDED"),
-    Schema.Literal("PCA_INVALID_ARN"),
-    Schema.Literal("PCA_INVALID_STATE"),
-    Schema.Literal("PCA_REQUEST_FAILED"),
-    Schema.Literal("PCA_NAME_CONSTRAINTS_VALIDATION"),
-    Schema.Literal("PCA_RESOURCE_NOT_FOUND"),
-    Schema.Literal("PCA_INVALID_ARGS"),
-    Schema.Literal("PCA_INVALID_DURATION"),
-    Schema.Literal("PCA_ACCESS_DENIED"),
-    Schema.Literal("SLR_NOT_FOUND"),
-    Schema.Literal("OTHER"),
+  Union([
+    Literal("NO_AVAILABLE_CONTACTS"),
+    Literal("ADDITIONAL_VERIFICATION_REQUIRED"),
+    Literal("DOMAIN_NOT_ALLOWED"),
+    Literal("INVALID_PUBLIC_DOMAIN"),
+    Literal("DOMAIN_VALIDATION_DENIED"),
+    Literal("CAA_ERROR"),
+    Literal("PCA_LIMIT_EXCEEDED"),
+    Literal("PCA_INVALID_ARN"),
+    Literal("PCA_INVALID_STATE"),
+    Literal("PCA_REQUEST_FAILED"),
+    Literal("PCA_NAME_CONSTRAINTS_VALIDATION"),
+    Literal("PCA_RESOURCE_NOT_FOUND"),
+    Literal("PCA_INVALID_ARGS"),
+    Literal("PCA_INVALID_DURATION"),
+    Literal("PCA_ACCESS_DENIED"),
+    Literal("SLR_NOT_FOUND"),
+    Literal("OTHER"),
   ]).annotate({ identifier: "FailureReason" }),
 );
 
@@ -888,52 +1117,180 @@ export type FailureReason =
   | "OTHER";
 
 export const CertificateType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("IMPORTED"),
-    Schema.Literal("AMAZON_ISSUED"),
-    Schema.Literal("PRIVATE"),
+  Union([
+    Literal("IMPORTED"),
+    Literal("AMAZON_ISSUED"),
+    Literal("PRIVATE"),
   ]).annotate({ identifier: "CertificateType" }),
 );
 
 export type CertificateType = "IMPORTED" | "AMAZON_ISSUED" | "PRIVATE";
 
 export const RenewalEligibility = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ELIGIBLE"),
-    Schema.Literal("INELIGIBLE"),
-  ]).annotate({ identifier: "RenewalEligibility" }),
+  Union([Literal("ELIGIBLE"), Literal("INELIGIBLE")]).annotate({
+    identifier: "RenewalEligibility",
+  }),
 );
 
 export type RenewalEligibility = "ELIGIBLE" | "INELIGIBLE";
 
 export const AcmeAccountId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(36).annotate({
-      expected: "a string with at least 36 code points",
-    }),
-    Schema.isMaxCodePoints(36).annotate({
-      identifier: "AcmeAccountId",
-      expected: "a string with at most 36 code points",
-    }),
+  Schema_String.check(
+    isMinCodePoints(36),
+    isMaxCodePoints(36).annotate({ identifier: "AcmeAccountId" }),
   ),
 );
 
-export type AcmeAccountId = typeof Schema.String.Type;
+export type AcmeAccountId = typeof Schema_String.Type;
+
+export const ProvisioningStatus = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("ENABLING"),
+    Literal("ENABLED"),
+    Literal("DISABLING"),
+    Literal("DISABLED"),
+    Literal("FAILED"),
+  ]).annotate({ identifier: "ProvisioningStatus" }),
+);
+
+export type ProvisioningStatus =
+  | "ENABLING"
+  | "ENABLED"
+  | "DISABLING"
+  | "DISABLED"
+  | "FAILED";
+
+export const Region = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(6),
+    isMaxCodePoints(32),
+    schemaPattern_17.annotate({ identifier: "Region" }),
+  ),
+);
+
+export type Region = typeof Schema_String.Type;
+
+export const InventoryExpiryWindowOptions = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_Record(
+      Schema_String,
+      Json.annotate({ expected: "JSON value" }),
+    ).annotate({ identifier: "InventoryExpiryWindowOptions" }),
+);
+
+export type InventoryExpiryWindowOptions = Readonly<
+  Record<typeof Schema_String.Type, typeof Json.Type>
+>;
+
+export const InventoryIssuanceTypeOptions = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_Record(
+      Schema_String,
+      Json.annotate({ expected: "JSON value" }),
+    ).annotate({ identifier: "InventoryIssuanceTypeOptions" }),
+);
+
+export type InventoryIssuanceTypeOptions = Readonly<
+  Record<typeof Schema_String.Type, typeof Json.Type>
+>;
+
+export const InventoryRegionOptions = /* @__PURE__ */ initializeSchema(() =>
+  Schema_Record(
+    Schema_String,
+    Json.annotate({ expected: "JSON value" }),
+  ).annotate({ identifier: "InventoryRegionOptions" }),
+);
+
+export type InventoryRegionOptions = Readonly<
+  Record<typeof Schema_String.Type, typeof Json.Type>
+>;
+
+export const InventoryInUseOptions = /* @__PURE__ */ initializeSchema(() =>
+  Schema_Record(
+    Schema_String,
+    Json.annotate({ expected: "JSON value" }),
+  ).annotate({ identifier: "InventoryInUseOptions" }),
+);
+
+export type InventoryInUseOptions = Readonly<
+  Record<typeof Schema_String.Type, typeof Json.Type>
+>;
+
+export const InventoryKeyAlgorithmOptions = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_Record(
+      Schema_String,
+      Json.annotate({ expected: "JSON value" }),
+    ).annotate({ identifier: "InventoryKeyAlgorithmOptions" }),
+);
+
+export type InventoryKeyAlgorithmOptions = Readonly<
+  Record<typeof Schema_String.Type, typeof Json.Type>
+>;
+
+export const InventoryAggregate = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("EXPIRY_WINDOW"),
+    Literal("ISSUANCE_TYPE"),
+    Literal("REGION"),
+    Literal("IN_USE"),
+    Literal("KEY_ALGORITHM"),
+    Literal("HIGHEST_FINDING_SEVERITY"),
+  ]).annotate({ identifier: "InventoryAggregate" }),
+);
+
+export type InventoryAggregate =
+  | "EXPIRY_WINDOW"
+  | "ISSUANCE_TYPE"
+  | "REGION"
+  | "IN_USE"
+  | "KEY_ALGORITHM"
+  | "HIGHEST_FINDING_SEVERITY";
+
+export const InventoryAggregateStatus = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("COMPLETE"), Literal("FAILED")]).annotate({
+    identifier: "InventoryAggregateStatus",
+  }),
+);
+
+export type InventoryAggregateStatus = "COMPLETE" | "FAILED";
+
+export const InventoryAggregateGroup = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Value: optionalKey(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+    ),
+    Count: Schema_Number.annotate({ format: "int64" }).check(isInt()),
+    MinDays: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
+    ),
+    MaxDays: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(isInt()),
+    ),
+  }).annotate({ identifier: "InventoryAggregateGroup" }),
+);
+
+export type InventoryAggregateGroup = {
+  readonly Value?: typeof Schema_String.Type;
+  readonly Count: typeof Schema_Number.Type;
+  readonly MinDays?: typeof Schema_Number.Type;
+  readonly MaxDays?: typeof Schema_Number.Type;
+};
 
 export const ExtendedKeyUsageName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("TLS_WEB_SERVER_AUTHENTICATION"),
-    Schema.Literal("TLS_WEB_CLIENT_AUTHENTICATION"),
-    Schema.Literal("CODE_SIGNING"),
-    Schema.Literal("EMAIL_PROTECTION"),
-    Schema.Literal("TIME_STAMPING"),
-    Schema.Literal("OCSP_SIGNING"),
-    Schema.Literal("IPSEC_END_SYSTEM"),
-    Schema.Literal("IPSEC_TUNNEL"),
-    Schema.Literal("IPSEC_USER"),
-    Schema.Literal("ANY"),
-    Schema.Literal("NONE"),
-    Schema.Literal("CUSTOM"),
+  Union([
+    Literal("TLS_WEB_SERVER_AUTHENTICATION"),
+    Literal("TLS_WEB_CLIENT_AUTHENTICATION"),
+    Literal("CODE_SIGNING"),
+    Literal("EMAIL_PROTECTION"),
+    Literal("TIME_STAMPING"),
+    Literal("OCSP_SIGNING"),
+    Literal("IPSEC_END_SYSTEM"),
+    Literal("IPSEC_TUNNEL"),
+    Literal("IPSEC_USER"),
+    Literal("ANY"),
+    Literal("NONE"),
+    Literal("CUSTOM"),
   ]).annotate({ identifier: "ExtendedKeyUsageName" }),
 );
 
@@ -952,18 +1309,18 @@ export type ExtendedKeyUsageName =
   | "CUSTOM";
 
 export const KeyUsageName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("DIGITAL_SIGNATURE"),
-    Schema.Literal("NON_REPUDIATION"),
-    Schema.Literal("KEY_ENCIPHERMENT"),
-    Schema.Literal("DATA_ENCIPHERMENT"),
-    Schema.Literal("KEY_AGREEMENT"),
-    Schema.Literal("CERTIFICATE_SIGNING"),
-    Schema.Literal("CRL_SIGNING"),
-    Schema.Literal("ENCIPHER_ONLY"),
-    Schema.Literal("DECIPHER_ONLY"),
-    Schema.Literal("ANY"),
-    Schema.Literal("CUSTOM"),
+  Union([
+    Literal("DIGITAL_SIGNATURE"),
+    Literal("NON_REPUDIATION"),
+    Literal("KEY_ENCIPHERMENT"),
+    Literal("DATA_ENCIPHERMENT"),
+    Literal("KEY_AGREEMENT"),
+    Literal("CERTIFICATE_SIGNING"),
+    Literal("CRL_SIGNING"),
+    Literal("ENCIPHER_ONLY"),
+    Literal("DECIPHER_ONLY"),
+    Literal("ANY"),
+    Literal("CUSTOM"),
   ]).annotate({ identifier: "KeyUsageName" }),
 );
 
@@ -981,43 +1338,315 @@ export type KeyUsageName =
   | "CUSTOM";
 
 export const CertificateExport = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ENABLED"),
-    Schema.Literal("DISABLED"),
-  ]).annotate({ identifier: "CertificateExport" }),
+  Union([Literal("ENABLED"), Literal("DISABLED")]).annotate({
+    identifier: "CertificateExport",
+  }),
 );
 
 export type CertificateExport = "ENABLED" | "DISABLED";
 
+export const FindingId = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(64),
+    schemaPattern_18.annotate({ identifier: "FindingId" }),
+  ),
+);
+
+export type FindingId = typeof Schema_String.Type;
+
+export const FindingRuleId = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("NO_VALID_CERTIFICATE"),
+    Literal("ACM_RENEWAL_OVERDUE"),
+    Literal("EXPIRING_SOON"),
+    Literal("NO_USAGE_EVIDENCE"),
+    Literal("EXPIRED_CERTIFICATE_IN_USE"),
+  ]).annotate({ identifier: "FindingRuleId" }),
+);
+
+export type FindingRuleId =
+  | "NO_VALID_CERTIFICATE"
+  | "ACM_RENEWAL_OVERDUE"
+  | "EXPIRING_SOON"
+  | "NO_USAGE_EVIDENCE"
+  | "EXPIRED_CERTIFICATE_IN_USE";
+
+export const FindingReason = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("USAGE_NOT_OBSERVABLE"),
+    Literal("EXPIRED_NOT_IN_USE"),
+    Literal("NOT_IN_USE"),
+  ]).annotate({ identifier: "FindingReason" }),
+);
+
+export type FindingReason =
+  | "USAGE_NOT_OBSERVABLE"
+  | "EXPIRED_NOT_IN_USE"
+  | "NOT_IN_USE";
+
+export const RelatedResourceType = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("ACM_CERTIFICATE"),
+    Literal("PCA_CERTIFICATE"),
+    Literal("PCA_CERTIFICATE_AUTHORITY"),
+  ]).annotate({ identifier: "RelatedResourceType" }),
+);
+
+export type RelatedResourceType =
+  | "ACM_CERTIFICATE"
+  | "PCA_CERTIFICATE"
+  | "PCA_CERTIFICATE_AUTHORITY";
+
+export const ResourceArn = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(11),
+    isMaxCodePoints(2048),
+    schemaPattern_19.annotate({ identifier: "ResourceArn" }),
+  ),
+);
+
+export type ResourceArn = typeof Schema_String.Type;
+
+export const IssuanceType = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("AMAZON_ISSUED"),
+    Literal("PRIVATE_CA_ISSUED"),
+    Literal("IMPORTED"),
+    Literal("EXTERNAL"),
+    Literal("PRIVATE_CA_DIRECT"),
+  ]).annotate({ identifier: "IssuanceType" }),
+);
+
+export type IssuanceType =
+  | "AMAZON_ISSUED"
+  | "PRIVATE_CA_ISSUED"
+  | "IMPORTED"
+  | "EXTERNAL"
+  | "PRIVATE_CA_DIRECT";
+
+export const InventoryAssociationStatus = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("CURRENT"), Literal("REPLACED")]).annotate({
+    identifier: "InventoryAssociationStatus",
+  }),
+);
+
+export type InventoryAssociationStatus = "CURRENT" | "REPLACED";
+
+export const AccountId = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(12),
+    isMaxCodePoints(12),
+    schemaPattern_20.annotate({ identifier: "AccountId" }),
+  ),
+);
+
+export type AccountId = typeof Schema_String.Type;
+
+export const RegionalScopeMode = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("ALL_REGIONS"),
+    Literal("INCLUDE"),
+    Literal("EXCLUDE"),
+  ]).annotate({ identifier: "RegionalScopeMode" }),
+);
+
+export type RegionalScopeMode = "ALL_REGIONS" | "INCLUDE" | "EXCLUDE";
+
+export const AccountScopeMode = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("ALL_ACCOUNTS"),
+    Literal("INCLUDE"),
+    Literal("EXCLUDE"),
+  ]).annotate({ identifier: "AccountScopeMode" }),
+);
+
+export type AccountScopeMode = "ALL_ACCOUNTS" | "INCLUDE" | "EXCLUDE";
+
+export const OrganizationalUnitId = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(16),
+    isMaxCodePoints(68),
+    schemaPattern_21.annotate({ identifier: "OrganizationalUnitId" }),
+  ),
+);
+
+export type OrganizationalUnitId = typeof Schema_String.Type;
+
+export const LifecycleManagementStatus = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("ENABLED"), Literal("DISABLED")]).annotate({
+    identifier: "LifecycleManagementStatus",
+  }),
+);
+
+export type LifecycleManagementStatus = "ENABLED" | "DISABLED";
+
+export const InventoryNotificationChannel = /* @__PURE__ */ initializeSchema(
+  () => Literal("SNS").annotate({ identifier: "InventoryNotificationChannel" }),
+);
+
+export type InventoryNotificationChannel = "SNS";
+
+export const InventoryNotificationTopicArn = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(1024),
+      schemaPattern_22.annotate({
+        identifier: "InventoryNotificationTopicArn",
+      }),
+    ),
+);
+
+export type InventoryNotificationTopicArn = typeof Schema_String.Type;
+
+export const InventoryNotificationFrequency = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union([Literal("ONCE"), Literal("DAILY"), Literal("WEEKLY")]).annotate({
+      identifier: "InventoryNotificationFrequency",
+    }),
+);
+
+export type InventoryNotificationFrequency = "ONCE" | "DAILY" | "WEEKLY";
+
 export const CertificateTransparencyLoggingPreference =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("ENABLED"),
-      Schema.Literal("DISABLED"),
-    ]).annotate({ identifier: "CertificateTransparencyLoggingPreference" }),
+    Union([Literal("ENABLED"), Literal("DISABLED")]).annotate({
+      identifier: "CertificateTransparencyLoggingPreference",
+    }),
   );
 
 export type CertificateTransparencyLoggingPreference = "ENABLED" | "DISABLED";
 
+export const MaterialType = /* @__PURE__ */ initializeSchema(() =>
+  Literal("X509_CERTIFICATE").annotate({ identifier: "MaterialType" }),
+);
+
+export type MaterialType = "X509_CERTIFICATE";
+
+export const ValidityWindow = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    NotBefore: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
+    ),
+    NotAfter: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
+    ),
+  }).annotate({ identifier: "ValidityWindow" }),
+);
+
+export type ValidityWindow = {
+  readonly NotBefore: typeof Schema_Number.Type;
+  readonly NotAfter: typeof Schema_Number.Type;
+};
+
+export const InventoryCertificateIdentity = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Subject: optionalKey(Schema_String),
+      Identifiers: Schema_Array(Schema_String).check(isMaxLength(100)),
+      HasAdditionalIdentifiers: optionalKey(Schema_Boolean),
+    }).annotate({ identifier: "InventoryCertificateIdentity" }),
+);
+
+export type InventoryCertificateIdentity = {
+  readonly Subject?: typeof Schema_String.Type;
+  readonly Identifiers: ReadonlyArray<typeof Schema_String.Type>;
+  readonly HasAdditionalIdentifiers?: typeof Schema_Boolean.Type;
+};
+
+export const FindingCounts = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Critical: Schema_Number.annotate({ format: "int64" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ),
+    High: Schema_Number.annotate({ format: "int64" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ),
+    Medium: Schema_Number.annotate({ format: "int64" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ),
+    Low: Schema_Number.annotate({ format: "int64" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ),
+    Informational: Schema_Number.annotate({ format: "int64" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(0).annotate({
+        expected: "a value greater than or equal to 0",
+      }),
+    ),
+  }).annotate({ identifier: "FindingCounts" }),
+);
+
+export type FindingCounts = {
+  readonly Critical: typeof Schema_Number.Type;
+  readonly High: typeof Schema_Number.Type;
+  readonly Medium: typeof Schema_Number.Type;
+  readonly Low: typeof Schema_Number.Type;
+  readonly Informational: typeof Schema_Number.Type;
+};
+
+export const PrivateCaOcspConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Enabled: Schema_Boolean,
+    OcspCustomCname: optionalKey(
+      Schema_String.check(
+        isMinCodePoints(0),
+        isMaxCodePoints(253),
+        schemaPattern_23,
+      ),
+    ),
+  }).annotate({ identifier: "PrivateCaOcspConfiguration" }),
+);
+
+export type PrivateCaOcspConfiguration = {
+  readonly Enabled: typeof Schema_Boolean.Type;
+  readonly OcspCustomCname?: typeof Schema_String.Type;
+};
+
+export const AcmCertificateExport = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("ENABLED"), Literal("DISABLED")]).annotate({
+    identifier: "AcmCertificateExport",
+  }),
+);
+
+export type AcmCertificateExport = "ENABLED" | "DISABLED";
+
+export const AcmValidationMethod = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("EMAIL"), Literal("DNS"), Literal("HTTP")]).annotate({
+    identifier: "AcmValidationMethod",
+  }),
+);
+
+export type AcmValidationMethod = "EMAIL" | "DNS" | "HTTP";
+
 export const HostedZoneId = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(32).annotate({
-      expected: "a string with at most 32 code points",
-    }),
-    schemaPattern_16.annotate({ identifier: "HostedZoneId" }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(32),
+    schemaPattern_25.annotate({ identifier: "HostedZoneId" }),
   ),
 );
 
-export type HostedZoneId = typeof Schema.String.Type;
+export type HostedZoneId = typeof Schema_String.Type;
 
 export const PublicKeyAlgorithm = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("RSA_2048"),
-    Schema.Literal("EC_prime256v1"),
-    Schema.Literal("EC_secp384r1"),
+  Union([
+    Literal("RSA_2048"),
+    Literal("EC_prime256v1"),
+    Literal("EC_secp384r1"),
   ]).annotate({ identifier: "PublicKeyAlgorithm" }),
 );
 
@@ -1025,16 +1654,16 @@ export type PublicKeyAlgorithm = "RSA_2048" | "EC_prime256v1" | "EC_secp384r1";
 
 export const AcmeDomainValidationFailureReason =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("ACCESS_DENIED"),
-      Schema.Literal("DOMAIN_MISMATCH"),
-      Schema.Literal("DOMAIN_NOT_ALLOWED"),
-      Schema.Literal("ENDPOINT_NOT_ACTIVE"),
-      Schema.Literal("HOSTED_ZONE_NOT_FOUND"),
-      Schema.Literal("INTERNAL_FAILURE"),
-      Schema.Literal("INVALID_CHANGE_BATCH"),
-      Schema.Literal("INVALID_PUBLIC_DOMAIN"),
-      Schema.Literal("TIMED_OUT"),
+    Union([
+      Literal("ACCESS_DENIED"),
+      Literal("DOMAIN_MISMATCH"),
+      Literal("DOMAIN_NOT_ALLOWED"),
+      Literal("ENDPOINT_NOT_ACTIVE"),
+      Literal("HOSTED_ZONE_NOT_FOUND"),
+      Literal("INTERNAL_FAILURE"),
+      Literal("INVALID_CHANGE_BATCH"),
+      Literal("INVALID_PUBLIC_DOMAIN"),
+      Literal("TIMED_OUT"),
     ]).annotate({ identifier: "AcmeDomainValidationFailureReason" }),
   );
 
@@ -1050,33 +1679,33 @@ export type AcmeDomainValidationFailureReason =
   | "TIMED_OUT";
 
 export const DomainStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("PENDING_VALIDATION"),
-    Schema.Literal("SUCCESS"),
-    Schema.Literal("FAILED"),
+  Union([
+    Literal("PENDING_VALIDATION"),
+    Literal("SUCCESS"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "DomainStatus" }),
 );
 
 export type DomainStatus = "PENDING_VALIDATION" | "SUCCESS" | "FAILED";
 
 export const HttpRedirect = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RedirectFrom: Schema.optionalKey(Schema.String),
-    RedirectTo: Schema.optionalKey(Schema.String),
+  Struct({
+    RedirectFrom: optionalKey(Schema_String),
+    RedirectTo: optionalKey(Schema_String),
   }).annotate({ identifier: "HttpRedirect" }),
 );
 
 export type HttpRedirect = {
-  readonly RedirectFrom?: typeof Schema.String.Type;
-  readonly RedirectTo?: typeof Schema.String.Type;
+  readonly RedirectFrom?: typeof Schema_String.Type;
+  readonly RedirectTo?: typeof Schema_String.Type;
 };
 
 export const RenewalStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("PENDING_AUTO_RENEWAL"),
-    Schema.Literal("PENDING_VALIDATION"),
-    Schema.Literal("SUCCESS"),
-    Schema.Literal("FAILED"),
+  Union([
+    Literal("PENDING_AUTO_RENEWAL"),
+    Literal("PENDING_VALIDATION"),
+    Literal("SUCCESS"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "RenewalStatus" }),
 );
 
@@ -1087,120 +1716,649 @@ export type RenewalStatus =
   | "FAILED";
 
 export const UpdateStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("PENDING_DOMAIN_VALIDATION"),
-    Schema.Literal("SUCCESS"),
-    Schema.Literal("FAILED"),
+  Union([
+    Literal("PENDING_DOMAIN_VALIDATION"),
+    Literal("SUCCESS"),
+    Literal("FAILED"),
   ]).annotate({ identifier: "UpdateStatus" }),
 );
 
 export type UpdateStatus = "PENDING_DOMAIN_VALIDATION" | "SUCCESS" | "FAILED";
 
 export const UpdateType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("DOMAIN_VALIDATION_METHOD").annotate({
-    identifier: "UpdateType",
-  }),
+  Literal("DOMAIN_VALIDATION_METHOD").annotate({ identifier: "UpdateType" }),
 );
 
 export type UpdateType = "DOMAIN_VALIDATION_METHOD";
 
+export const ProvisioningStatusReasonCode = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union([
+      Literal("TRUSTED_ACCESS_DISABLED"),
+      Literal("INTERNAL_FAILURE"),
+    ]).annotate({ identifier: "ProvisioningStatusReasonCode" }),
+);
+
+export type ProvisioningStatusReasonCode =
+  | "TRUSTED_ACCESS_DISABLED"
+  | "INTERNAL_FAILURE";
+
+export const InventoryNotificationDeliveryStatusCode =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([
+      Literal("PENDING_VERIFICATION"),
+      Literal("VERIFIED"),
+      Literal("VERIFICATION_FAILED"),
+      Literal("DELIVERED"),
+      Literal("DELIVERY_FAILED"),
+    ]).annotate({ identifier: "InventoryNotificationDeliveryStatusCode" }),
+  );
+
+export type InventoryNotificationDeliveryStatusCode =
+  | "PENDING_VERIFICATION"
+  | "VERIFIED"
+  | "VERIFICATION_FAILED"
+  | "DELIVERED"
+  | "DELIVERY_FAILED";
+
+export const InventoryTierStatus = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("PENDING"), Literal("ACTIVE")]).annotate({
+    identifier: "InventoryTierStatus",
+  }),
+);
+
+export type InventoryTierStatus = "PENDING" | "ACTIVE";
+
+export const InventoryHighestFindingSeverityGroupBy =
+  /* @__PURE__ */ initializeSchema(() =>
+    Literal("CERTIFICATE_TYPE").annotate({
+      identifier: "InventoryHighestFindingSeverityGroupBy",
+    }),
+  );
+
+export type InventoryHighestFindingSeverityGroupBy = "CERTIFICATE_TYPE";
+
+export const InventoryCertificateType = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("PUBLIC_TLS"),
+    Literal("PRIVATE_TLS"),
+    Literal("ACME"),
+    Literal("IMPORTED"),
+    Literal("OTHER"),
+  ]).annotate({ identifier: "InventoryCertificateType" }),
+);
+
+export type InventoryCertificateType =
+  | "PUBLIC_TLS"
+  | "PRIVATE_TLS"
+  | "ACME"
+  | "IMPORTED"
+  | "OTHER";
+
+export const AgentDiscoveryDetail = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Port: Schema_Number.annotate({ format: "int32" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(1).annotate({
+        expected: "a value greater than or equal to 1",
+      }),
+      isLessThanOrEqualTo(65535).annotate({
+        expected: "a value less than or equal to 65535",
+      }),
+    ),
+    ServerName: optionalKey(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(255)),
+    ),
+  }).annotate({ identifier: "AgentDiscoveryDetail" }),
+);
+
+export type AgentDiscoveryDetail = {
+  readonly Port: typeof Schema_Number.Type;
+  readonly ServerName?: typeof Schema_String.Type;
+};
+
 export const SerialNumber = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinCodePoints(2).annotate({
-      expected: "a string with at least 2 code points",
-    }),
-    Schema.isMaxCodePoints(59).annotate({
-      expected: "a string with at most 59 code points",
-    }),
-    schemaPattern_17.annotate({ identifier: "SerialNumber" }),
+  Schema_String.check(
+    isMinCodePoints(2),
+    isMaxCodePoints(59),
+    schemaPattern_26.annotate({ identifier: "SerialNumber" }),
   ),
 );
 
-export type SerialNumber = typeof Schema.String.Type;
+export type SerialNumber = typeof Schema_String.Type;
+
+export const InventoryAccountId = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(12),
+    isMaxCodePoints(12),
+    schemaPattern_20.annotate({ identifier: "InventoryAccountId" }),
+  ),
+);
+
+export type InventoryAccountId = typeof Schema_String.Type;
+
+export const InventoryRegion = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(32),
+    schemaPattern_17.annotate({ identifier: "InventoryRegion" }),
+  ),
+);
+
+export type InventoryRegion = typeof Schema_String.Type;
+
+export const InventoryKeyAlgorithm = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("RSA_1024"),
+    Literal("RSA_2048"),
+    Literal("RSA_3072"),
+    Literal("RSA_4096"),
+    Literal("EC_prime256v1"),
+    Literal("EC_secp384r1"),
+    Literal("EC_secp521r1"),
+    Literal("ED25519"),
+    Literal("ED448"),
+    Literal("OTHER"),
+  ]).annotate({ identifier: "InventoryKeyAlgorithm" }),
+);
+
+export type InventoryKeyAlgorithm =
+  | "RSA_1024"
+  | "RSA_2048"
+  | "RSA_3072"
+  | "RSA_4096"
+  | "EC_prime256v1"
+  | "EC_secp384r1"
+  | "EC_secp521r1"
+  | "ED25519"
+  | "ED448"
+  | "OTHER";
+
+export const InventoryUsageStatus = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("IN_USE"), Literal("NOT_IN_USE")]).annotate({
+    identifier: "InventoryUsageStatus",
+  }),
+);
+
+export type InventoryUsageStatus = "IN_USE" | "NOT_IN_USE";
+
+export const InventoryIssuerDn = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(1024).annotate({ identifier: "InventoryIssuerDn" }),
+  ),
+);
+
+export type InventoryIssuerDn = typeof Schema_String.Type;
+
+export const InventoryTimeRange = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    After: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    Before: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+  }).annotate({ identifier: "InventoryTimeRange" }),
+);
+
+export type InventoryTimeRange = {
+  readonly After?: typeof Schema_Number.Type;
+  readonly Before?: typeof Schema_Number.Type;
+};
+
+export const PrivateCaCertificateArn = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(5),
+    isMaxCodePoints(200),
+    schemaPattern_27.annotate({ identifier: "PrivateCaCertificateArn" }),
+  ),
+);
+
+export type PrivateCaCertificateArn = typeof Schema_String.Type;
+
+export const InventorySignatureAlgorithm = /* @__PURE__ */ initializeSchema(
+  () =>
+    Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(128).annotate({
+        identifier: "InventorySignatureAlgorithm",
+      }),
+    ),
+);
+
+export type InventorySignatureAlgorithm = typeof Schema_String.Type;
+
+export const PrivateCaS3ObjectAcl = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("PUBLIC_READ"),
+    Literal("BUCKET_OWNER_FULL_CONTROL"),
+  ]).annotate({ identifier: "PrivateCaS3ObjectAcl" }),
+);
+
+export type PrivateCaS3ObjectAcl = "PUBLIC_READ" | "BUCKET_OWNER_FULL_CONTROL";
+
+export const PrivateCaCrlDistributionPointExtensionConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      OmitExtension: Schema_Boolean,
+    }).annotate({
+      identifier: "PrivateCaCrlDistributionPointExtensionConfiguration",
+    }),
+  );
+
+export type PrivateCaCrlDistributionPointExtensionConfiguration = {
+  readonly OmitExtension: typeof Schema_Boolean.Type;
+};
+
+export const PrivateCaCrlType = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("COMPLETE"), Literal("PARTITIONED")]).annotate({
+    identifier: "PrivateCaCrlType",
+  }),
+);
+
+export type PrivateCaCrlType = "COMPLETE" | "PARTITIONED";
 
 export const DomainScopeOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ENABLED"),
-    Schema.Literal("DISABLED"),
-  ]).annotate({ identifier: "DomainScopeOption" }),
+  Union([Literal("ENABLED"), Literal("DISABLED")]).annotate({
+    identifier: "DomainScopeOption",
+  }),
 );
 
 export type DomainScopeOption = "ENABLED" | "DISABLED";
 
 export const RecordType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("CNAME").annotate({ identifier: "RecordType" }),
+  Literal("CNAME").annotate({ identifier: "RecordType" }),
 );
 
 export type RecordType = "CNAME";
 
-export const TimestampRange = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Start: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+export const InventoryDomainName = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(253).annotate({ identifier: "InventoryDomainName" }),
+  ),
+);
+
+export type InventoryDomainName = typeof Schema_String.Type;
+
+export const AcmCertificateStatus = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("PENDING_VALIDATION"),
+    Literal("ISSUED"),
+    Literal("INACTIVE"),
+    Literal("EXPIRED"),
+    Literal("VALIDATION_TIMED_OUT"),
+    Literal("REVOKED"),
+    Literal("FAILED"),
+  ]).annotate({ identifier: "AcmCertificateStatus" }),
+);
+
+export type AcmCertificateStatus =
+  | "PENDING_VALIDATION"
+  | "ISSUED"
+  | "INACTIVE"
+  | "EXPIRED"
+  | "VALIDATION_TIMED_OUT"
+  | "REVOKED"
+  | "FAILED";
+
+export const AcmCertificateType = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("IMPORTED"),
+    Literal("AMAZON_ISSUED"),
+    Literal("PRIVATE"),
+  ]).annotate({ identifier: "AcmCertificateType" }),
+);
+
+export type AcmCertificateType = "IMPORTED" | "AMAZON_ISSUED" | "PRIVATE";
+
+export const AcmRenewalEligibility = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("ELIGIBLE"), Literal("INELIGIBLE")]).annotate({
+    identifier: "AcmRenewalEligibility",
+  }),
+);
+
+export type AcmRenewalEligibility = "ELIGIBLE" | "INELIGIBLE";
+
+export const AcmCertificateKeyPairOrigin = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union([
+      Literal("AWS_MANAGED"),
+      Literal("ACME"),
+      Literal("CUSTOMER_PROVIDED"),
+    ]).annotate({ identifier: "AcmCertificateKeyPairOrigin" }),
+);
+
+export type AcmCertificateKeyPairOrigin =
+  | "AWS_MANAGED"
+  | "ACME"
+  | "CUSTOMER_PROVIDED";
+
+export const AcmCertificateManagedBy = /* @__PURE__ */ initializeSchema(() =>
+  Literal("CLOUDFRONT").annotate({ identifier: "AcmCertificateManagedBy" }),
+);
+
+export type AcmCertificateManagedBy = "CLOUDFRONT";
+
+export const AcmMetadataRevocationReason = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union([
+      Literal("UNSPECIFIED"),
+      Literal("KEY_COMPROMISE"),
+      Literal("CA_COMPROMISE"),
+      Literal("AFFILIATION_CHANGED"),
+      Literal("SUPERCEDED"),
+      Literal("SUPERSEDED"),
+      Literal("CESSATION_OF_OPERATION"),
+      Literal("CERTIFICATE_HOLD"),
+      Literal("REMOVE_FROM_CRL"),
+      Literal("PRIVILEGE_WITHDRAWN"),
+      Literal("A_A_COMPROMISE"),
+    ]).annotate({ identifier: "AcmMetadataRevocationReason" }),
+);
+
+export type AcmMetadataRevocationReason =
+  | "UNSPECIFIED"
+  | "KEY_COMPROMISE"
+  | "CA_COMPROMISE"
+  | "AFFILIATION_CHANGED"
+  | "SUPERCEDED"
+  | "SUPERSEDED"
+  | "CESSATION_OF_OPERATION"
+  | "CERTIFICATE_HOLD"
+  | "REMOVE_FROM_CRL"
+  | "PRIVILEGE_WITHDRAWN"
+  | "A_A_COMPROMISE";
+
+export const InventoryCertificateAuthorityArn =
+  /* @__PURE__ */ initializeSchema(() =>
+    Schema_String.check(
+      isMinCodePoints(5),
+      isMaxCodePoints(200),
+      schemaPattern_7.annotate({
+        identifier: "InventoryCertificateAuthorityArn",
+      }),
     ),
-    End: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  );
+
+export type InventoryCertificateAuthorityArn = typeof Schema_String.Type;
+
+export const InventoryAcmeEndpointArn = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(2048),
+    schemaPattern_28.annotate({ identifier: "InventoryAcmeEndpointArn" }),
+  ),
+);
+
+export type InventoryAcmeEndpointArn = typeof Schema_String.Type;
+
+export const InventoryAcmeAccountId = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256).annotate({ identifier: "InventoryAcmeAccountId" }),
+  ),
+);
+
+export type InventoryAcmeAccountId = typeof Schema_String.Type;
+
+export const PrivateCaMetadataCertificateAuthorityStatus =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([
+      Literal("CREATING"),
+      Literal("PENDING_CERTIFICATE"),
+      Literal("ACTIVE"),
+      Literal("DELETED"),
+      Literal("DISABLED"),
+      Literal("EXPIRED"),
+      Literal("FAILED"),
+    ]).annotate({ identifier: "PrivateCaMetadataCertificateAuthorityStatus" }),
+  );
+
+export type PrivateCaMetadataCertificateAuthorityStatus =
+  | "CREATING"
+  | "PENDING_CERTIFICATE"
+  | "ACTIVE"
+  | "DELETED"
+  | "DISABLED"
+  | "EXPIRED"
+  | "FAILED";
+
+export const PrivateCaCertificateAuthorityType =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([Literal("ROOT"), Literal("SUBORDINATE")]).annotate({
+      identifier: "PrivateCaCertificateAuthorityType",
+    }),
+  );
+
+export type PrivateCaCertificateAuthorityType = "ROOT" | "SUBORDINATE";
+
+export const PrivateCaCertificateAuthorityUsageMode =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([
+      Literal("GENERAL_PURPOSE"),
+      Literal("SHORT_LIVED_CERTIFICATE"),
+    ]).annotate({ identifier: "PrivateCaCertificateAuthorityUsageMode" }),
+  );
+
+export type PrivateCaCertificateAuthorityUsageMode =
+  | "GENERAL_PURPOSE"
+  | "SHORT_LIVED_CERTIFICATE";
+
+export const PrivateCaKeyStorageSecurityStandard =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([
+      Literal("FIPS_140_2_LEVEL_2_OR_HIGHER"),
+      Literal("FIPS_140_2_LEVEL_3_OR_HIGHER"),
+      Literal("CCPC_LEVEL_1_OR_HIGHER"),
+    ]).annotate({ identifier: "PrivateCaKeyStorageSecurityStandard" }),
+  );
+
+export type PrivateCaKeyStorageSecurityStandard =
+  | "FIPS_140_2_LEVEL_2_OR_HIGHER"
+  | "FIPS_140_2_LEVEL_3_OR_HIGHER"
+  | "CCPC_LEVEL_1_OR_HIGHER";
+
+export const UsageTargetResourceType = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("HOST"), Literal("EKS_POD")]).annotate({
+    identifier: "UsageTargetResourceType",
+  }),
+);
+
+export type UsageTargetResourceType = "HOST" | "EKS_POD";
+
+export const InventoryAcmCertificateArn = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.check(
+    isMinCodePoints(20),
+    isMaxCodePoints(2048),
+    schemaPattern_29.annotate({ identifier: "InventoryAcmCertificateArn" }),
+  ),
+);
+
+export type InventoryAcmCertificateArn = typeof Schema_String.Type;
+
+export const TimestampRange = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Start: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    End: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "TimestampRange" }),
 );
 
 export type TimestampRange = {
-  readonly Start?: typeof Schema.Number.Type;
-  readonly End?: typeof Schema.Number.Type;
+  readonly Start?: typeof Schema_Number.Type;
+  readonly End?: typeof Schema_Number.Type;
 };
 
 export const CustomAttribute = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ObjectIdentifier: Schema.optionalKey(Schema.String),
-    Value: Schema.optionalKey(Schema.String),
+  Struct({
+    ObjectIdentifier: optionalKey(Schema_String),
+    Value: optionalKey(Schema_String),
   }).annotate({ identifier: "CustomAttribute" }),
 );
 
 export type CustomAttribute = {
-  readonly ObjectIdentifier?: typeof Schema.String.Type;
-  readonly Value?: typeof Schema.String.Type;
+  readonly ObjectIdentifier?: typeof Schema_String.Type;
+  readonly Value?: typeof Schema_String.Type;
 };
 
 export const OtherName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ObjectIdentifier: Schema.optionalKey(Schema.String),
-    Value: Schema.optionalKey(Schema.String),
+  Struct({
+    ObjectIdentifier: optionalKey(Schema_String),
+    Value: optionalKey(Schema_String),
   }).annotate({ identifier: "OtherName" }),
 );
 
 export type OtherName = {
-  readonly ObjectIdentifier?: typeof Schema.String.Type;
-  readonly Value?: typeof Schema.String.Type;
+  readonly ObjectIdentifier?: typeof Schema_String.Type;
+  readonly Value?: typeof Schema_String.Type;
 };
 
+export const DomainMatch = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("EQUALS"),
+    Literal("IN_DOMAIN"),
+    Literal("CONTAINS"),
+  ]).annotate({ identifier: "DomainMatch" }),
+);
+
+export type DomainMatch = "EQUALS" | "IN_DOMAIN" | "CONTAINS";
+
+export const AcmCertificateArnMatch = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("CURRENT"), Literal("ANY")]).annotate({
+    identifier: "AcmCertificateArnMatch",
+  }),
+);
+
+export type AcmCertificateArnMatch = "CURRENT" | "ANY";
+
+export const PrivateCaCertificateAuthorityRelationship =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([Literal("ISSUED_BY"), Literal("CA_CERTIFICATE")]).annotate({
+      identifier: "PrivateCaCertificateAuthorityRelationship",
+    }),
+  );
+
+export type PrivateCaCertificateAuthorityRelationship =
+  | "ISSUED_BY"
+  | "CA_CERTIFICATE";
+
+export const AcmRenewalStatus = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("PENDING_AUTO_RENEWAL"),
+    Literal("PENDING_VALIDATION"),
+    Literal("SUCCESS"),
+    Literal("FAILED"),
+  ]).annotate({ identifier: "AcmRenewalStatus" }),
+);
+
+export type AcmRenewalStatus =
+  | "PENDING_AUTO_RENEWAL"
+  | "PENDING_VALIDATION"
+  | "SUCCESS"
+  | "FAILED";
+
+export const AcmFailureReason = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("NO_AVAILABLE_CONTACTS"),
+    Literal("ADDITIONAL_VERIFICATION_REQUIRED"),
+    Literal("DOMAIN_NOT_ALLOWED"),
+    Literal("INVALID_PUBLIC_DOMAIN"),
+    Literal("DOMAIN_VALIDATION_DENIED"),
+    Literal("CAA_ERROR"),
+    Literal("PCA_LIMIT_EXCEEDED"),
+    Literal("PCA_INVALID_ARN"),
+    Literal("PCA_INVALID_STATE"),
+    Literal("PCA_REQUEST_FAILED"),
+    Literal("PCA_NAME_CONSTRAINTS_VALIDATION"),
+    Literal("PCA_RESOURCE_NOT_FOUND"),
+    Literal("PCA_INVALID_ARGS"),
+    Literal("PCA_INVALID_DURATION"),
+    Literal("PCA_ACCESS_DENIED"),
+    Literal("SLR_NOT_FOUND"),
+    Literal("OTHER"),
+  ]).annotate({ identifier: "AcmFailureReason" }),
+);
+
+export type AcmFailureReason =
+  | "NO_AVAILABLE_CONTACTS"
+  | "ADDITIONAL_VERIFICATION_REQUIRED"
+  | "DOMAIN_NOT_ALLOWED"
+  | "INVALID_PUBLIC_DOMAIN"
+  | "DOMAIN_VALIDATION_DENIED"
+  | "CAA_ERROR"
+  | "PCA_LIMIT_EXCEEDED"
+  | "PCA_INVALID_ARN"
+  | "PCA_INVALID_STATE"
+  | "PCA_REQUEST_FAILED"
+  | "PCA_NAME_CONSTRAINTS_VALIDATION"
+  | "PCA_RESOURCE_NOT_FOUND"
+  | "PCA_INVALID_ARGS"
+  | "PCA_INVALID_DURATION"
+  | "PCA_ACCESS_DENIED"
+  | "SLR_NOT_FOUND"
+  | "OTHER";
+
+export const AcmMetadataCertificateExport = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union([Literal("ENABLED"), Literal("DISABLED")]).annotate({
+      identifier: "AcmMetadataCertificateExport",
+    }),
+);
+
+export type AcmMetadataCertificateExport = "ENABLED" | "DISABLED";
+
+export const AcmMetadataValidationMethod = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union([Literal("EMAIL"), Literal("DNS"), Literal("HTTP")]).annotate({
+      identifier: "AcmMetadataValidationMethod",
+    }),
+);
+
+export type AcmMetadataValidationMethod = "EMAIL" | "DNS" | "HTTP";
+
+export const AcmUpdateStatus = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("PENDING_DOMAIN_VALIDATION"),
+    Literal("SUCCESS"),
+    Literal("FAILED"),
+  ]).annotate({ identifier: "AcmUpdateStatus" }),
+);
+
+export type AcmUpdateStatus =
+  | "PENDING_DOMAIN_VALIDATION"
+  | "SUCCESS"
+  | "FAILED";
+
+export const AcmUpdateType = /* @__PURE__ */ initializeSchema(() =>
+  Literal("DOMAIN_VALIDATION_METHOD").annotate({ identifier: "AcmUpdateType" }),
+);
+
+export type AcmUpdateType = "DOMAIN_VALIDATION_METHOD";
+
 export const FilterString = /* @__PURE__ */ initializeSchema(() =>
-  Schema.String.check(
-    Schema.isMinLength(1).annotate({
-      expected: "a value with a length of at least 1",
-    }),
-    Schema.isMaxCodePoints(256).annotate({
-      identifier: "FilterString",
-      expected: "a string with at most 256 code points",
-    }),
+  Schema_String.check(
+    isMinLength(1),
+    isMaxCodePoints(256).annotate({ identifier: "FilterString" }),
   ),
 );
 
-export type FilterString = typeof Schema.String.Type;
+export type FilterString = typeof Schema_String.Type;
 
 export const ComparisonOperator = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("CONTAINS"), Schema.Literal("EQUALS")]).annotate(
-    { identifier: "ComparisonOperator" },
-  ),
+  Union([Literal("CONTAINS"), Literal("EQUALS")]).annotate({
+    identifier: "ComparisonOperator",
+  }),
 );
 
 export type ComparisonOperator = "CONTAINS" | "EQUALS";
 
 export const DeleteCertificateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     CertificateArn: Arn,
   }),
 );
@@ -1222,8 +2380,8 @@ export type GetCertificateRequest = {
 };
 
 export const ImportCertificateResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CertificateArn: Schema.optionalKey(Arn),
+  Struct({
+    CertificateArn: optionalKey(Arn),
   }),
 );
 
@@ -1238,7 +2396,7 @@ export type ListTagsForCertificateRequest = {
 };
 
 export const ListTagsForResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceArn: Arn,
   }),
 );
@@ -1266,20 +2424,20 @@ export type RevokeCertificateResponse = {
 };
 
 export const ThrottlingException = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    message: Schema.optionalKey(Schema.String),
-    throttlingReasons: Schema.optionalKey(Schema.Array(ThrottlingReason)),
+  Struct({
+    message: optionalKey(Schema_String),
+    throttlingReasons: optionalKey(Schema_Array(ThrottlingReason)),
   }),
 );
 
 export type ThrottlingException = {
-  readonly message?: typeof Schema.String.Type;
+  readonly message?: typeof Schema_String.Type;
   readonly throttlingReasons?: ReadonlyArray<ThrottlingReason>;
 };
 
 export const CreateAcmeEndpointResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AcmeEndpointArn: Schema.optionalKey(AcmeEndpointArn),
+  Struct({
+    AcmeEndpointArn: optionalKey(AcmeEndpointArn),
   }),
 );
 
@@ -1288,7 +2446,7 @@ export type CreateAcmeEndpointResponse = {
 };
 
 export const DeleteAcmeEndpointRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     AcmeEndpointArn: AcmeEndpointArn,
   }),
 );
@@ -1298,15 +2456,15 @@ export type DeleteAcmeEndpointRequest = {
 };
 
 export const DescribeAcmeAccountRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     AcmeEndpointArn: AcmeEndpointArn,
-    AccountUrl: Schema.String,
+    AccountUrl: Schema_String,
   }),
 );
 
 export type DescribeAcmeAccountRequest = {
   readonly AcmeEndpointArn: AcmeEndpointArn;
-  readonly AccountUrl: typeof Schema.String.Type;
+  readonly AccountUrl: typeof Schema_String.Type;
 };
 
 export const DescribeAcmeEndpointRequest = DeleteAcmeEndpointRequest;
@@ -1316,15 +2474,15 @@ export type DescribeAcmeEndpointRequest = {
 };
 
 export const ListAcmeAccountsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    NextToken: Schema.optionalKey(Schema.String),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    NextToken: optionalKey(Schema_String),
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(100).annotate({
+        isLessThanOrEqualTo(100).annotate({
           expected: "a value less than or equal to 100",
         }),
       ),
@@ -1334,24 +2492,24 @@ export const ListAcmeAccountsRequest = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type ListAcmeAccountsRequest = {
-  readonly NextToken?: typeof Schema.String.Type;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
   readonly AcmeEndpointArn: AcmeEndpointArn;
 };
 
 export const ListAcmeDomainValidationsRequest = ListAcmeAccountsRequest;
 
 export type ListAcmeDomainValidationsRequest = {
-  readonly NextToken?: typeof Schema.String.Type;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
   readonly AcmeEndpointArn: AcmeEndpointArn;
 };
 
 export const ListAcmeExternalAccountBindingsRequest = ListAcmeAccountsRequest;
 
 export type ListAcmeExternalAccountBindingsRequest = {
-  readonly NextToken?: typeof Schema.String.Type;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
   readonly AcmeEndpointArn: AcmeEndpointArn;
 };
 
@@ -1359,12 +2517,12 @@ export const RevokeAcmeAccountRequest = DescribeAcmeAccountRequest;
 
 export type RevokeAcmeAccountRequest = {
   readonly AcmeEndpointArn: AcmeEndpointArn;
-  readonly AccountUrl: typeof Schema.String.Type;
+  readonly AccountUrl: typeof Schema_String.Type;
 };
 
 export const CreateAcmeDomainValidationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       AcmeDomainValidationArn: AcmeDomainValidationArn,
     }),
   );
@@ -1389,7 +2547,7 @@ export type DescribeAcmeDomainValidationRequest = {
 
 export const DeleteAcmeExternalAccountBindingRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       AcmeExternalAccountBindingArn: AcmeExternalAccountBindingArn,
     }),
   );
@@ -1420,36 +2578,24 @@ export type RevokeAcmeExternalAccountBindingRequest = {
 };
 
 export const AcmeExternalAccountBinding = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AcmeExternalAccountBindingArn: Schema.optionalKey(
-      AcmeExternalAccountBindingArn,
+  Struct({
+    AcmeExternalAccountBindingArn: optionalKey(AcmeExternalAccountBindingArn),
+    AcmeEndpointArn: optionalKey(AcmeEndpointArn),
+    RoleArn: optionalKey(RoleArn),
+    ExpiresAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    AcmeEndpointArn: Schema.optionalKey(AcmeEndpointArn),
-    RoleArn: Schema.optionalKey(RoleArn),
-    ExpiresAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    RevokedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    RevokedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    LastUsedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    LastUsedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    CreatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    CreatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
-    ),
-    UpdatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    UpdatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "AcmeExternalAccountBinding" }),
 );
@@ -1458,45 +2604,33 @@ export type AcmeExternalAccountBinding = {
   readonly AcmeExternalAccountBindingArn?: AcmeExternalAccountBindingArn;
   readonly AcmeEndpointArn?: AcmeEndpointArn;
   readonly RoleArn?: RoleArn;
-  readonly ExpiresAt?: typeof Schema.Number.Type;
-  readonly RevokedAt?: typeof Schema.Number.Type;
-  readonly LastUsedAt?: typeof Schema.Number.Type;
-  readonly CreatedAt?: typeof Schema.Number.Type;
-  readonly UpdatedAt?: typeof Schema.Number.Type;
+  readonly ExpiresAt?: typeof Schema_Number.Type;
+  readonly RevokedAt?: typeof Schema_Number.Type;
+  readonly LastUsedAt?: typeof Schema_Number.Type;
+  readonly CreatedAt?: typeof Schema_Number.Type;
+  readonly UpdatedAt?: typeof Schema_Number.Type;
 };
 
 export const AcmeExternalAccountBindingSummary =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AcmeExternalAccountBindingArn: Schema.optionalKey(
-        AcmeExternalAccountBindingArn,
+    Struct({
+      AcmeExternalAccountBindingArn: optionalKey(AcmeExternalAccountBindingArn),
+      AcmeEndpointArn: optionalKey(AcmeEndpointArn),
+      RoleArn: optionalKey(RoleArn),
+      ExpiresAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      AcmeEndpointArn: Schema.optionalKey(AcmeEndpointArn),
-      RoleArn: Schema.optionalKey(RoleArn),
-      ExpiresAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      RevokedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      RevokedAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      LastUsedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      LastUsedAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      CreatedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      CreatedAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
-      ),
-      UpdatedAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      UpdatedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "AcmeExternalAccountBindingSummary" }),
   );
@@ -1505,15 +2639,77 @@ export type AcmeExternalAccountBindingSummary = {
   readonly AcmeExternalAccountBindingArn?: AcmeExternalAccountBindingArn;
   readonly AcmeEndpointArn?: AcmeEndpointArn;
   readonly RoleArn?: RoleArn;
-  readonly ExpiresAt?: typeof Schema.Number.Type;
-  readonly RevokedAt?: typeof Schema.Number.Type;
-  readonly LastUsedAt?: typeof Schema.Number.Type;
-  readonly CreatedAt?: typeof Schema.Number.Type;
-  readonly UpdatedAt?: typeof Schema.Number.Type;
+  readonly ExpiresAt?: typeof Schema_Number.Type;
+  readonly RevokedAt?: typeof Schema_Number.Type;
+  readonly LastUsedAt?: typeof Schema_Number.Type;
+  readonly CreatedAt?: typeof Schema_Number.Type;
+  readonly UpdatedAt?: typeof Schema_Number.Type;
+};
+
+export const DeleteMemberCertificateInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      CertificateArn: MemberCertificateArn,
+    }),
+);
+
+export type DeleteMemberCertificateInput = {
+  readonly CertificateArn: MemberCertificateArn;
+};
+
+export const RenewMemberCertificateInput = DeleteMemberCertificateInput;
+
+export type RenewMemberCertificateInput = {
+  readonly CertificateArn: MemberCertificateArn;
+};
+
+export const RevokeMemberCertificateOutput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      CertificateArn: optionalKey(MemberCertificateArn),
+    }),
+);
+
+export type RevokeMemberCertificateOutput = {
+  readonly CertificateArn?: MemberCertificateArn;
+};
+
+export const DeleteMemberCertificateAuthorityInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      CertificateAuthorityArn: MemberCertificateAuthorityArn,
+      PermanentDeletionTimeInDays: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(7).annotate({
+            expected: "a value greater than or equal to 7",
+          }),
+          isLessThanOrEqualTo(30).annotate({
+            expected: "a value less than or equal to 30",
+          }),
+        ),
+      ),
+    }),
+  );
+
+export type DeleteMemberCertificateAuthorityInput = {
+  readonly CertificateAuthorityArn: MemberCertificateAuthorityArn;
+  readonly PermanentDeletionTimeInDays?: typeof Schema_Number.Type;
+};
+
+export const RestoreMemberCertificateAuthorityInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      CertificateAuthorityArn: MemberCertificateAuthorityArn,
+    }),
+  );
+
+export type RestoreMemberCertificateAuthorityInput = {
+  readonly CertificateAuthorityArn: MemberCertificateAuthorityArn;
 };
 
 export const ExportCertificateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     CertificateArn: Arn,
     Passphrase: PassphraseBlob,
   }),
@@ -1525,9 +2721,9 @@ export type ExportCertificateRequest = {
 };
 
 export const GetCertificateResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Certificate: Schema.optionalKey(CertificateBody),
-    CertificateChain: Schema.optionalKey(CertificateChain),
+  Struct({
+    Certificate: optionalKey(CertificateBody),
+    CertificateChain: optionalKey(CertificateChain),
   }),
 );
 
@@ -1537,10 +2733,10 @@ export type GetCertificateResponse = {
 };
 
 export const ExportCertificateResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Certificate: Schema.optionalKey(CertificateBody),
-    CertificateChain: Schema.optionalKey(CertificateChain),
-    PrivateKey: Schema.optionalKey(PrivateKey),
+  Struct({
+    Certificate: optionalKey(CertificateBody),
+    CertificateChain: optionalKey(CertificateChain),
+    PrivateKey: optionalKey(PrivateKey),
   }),
 );
 
@@ -1552,8 +2748,8 @@ export type ExportCertificateResponse = {
 
 export const GetAccountConfigurationResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ExpiryEvents: Schema.optionalKey(ExpiryEventsConfiguration),
+    Struct({
+      ExpiryEvents: optionalKey(ExpiryEventsConfiguration),
     }),
 );
 
@@ -1563,16 +2759,16 @@ export type GetAccountConfigurationResponse = {
 
 export const ListCertificateDomainValidationsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       CertificateArn: CertificateArn,
-      NextToken: Schema.optionalKey(NextToken),
-      MaxItems: Schema.optionalKey(
-        Schema.Number.annotate({ format: "int32" }).check(
-          Schema.isInt().annotate({ expected: "an integer" }),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      NextToken: optionalKey(NextToken),
+      MaxItems: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(1000).annotate({
+          isLessThanOrEqualTo(1000).annotate({
             expected: "a value less than or equal to 1000",
           }),
         ),
@@ -1583,13 +2779,76 @@ export const ListCertificateDomainValidationsRequest =
 export type ListCertificateDomainValidationsRequest = {
   readonly CertificateArn: CertificateArn;
   readonly NextToken?: NextToken;
-  readonly MaxItems?: typeof Schema.Number.Type;
+  readonly MaxItems?: typeof Schema_Number.Type;
+};
+
+export const ListInventoryRelatedResourcesInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      CertificateIdentifier: ContentHashIdentifier,
+      MaxResults: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(1).annotate({
+            expected: "a value greater than or equal to 1",
+          }),
+          isLessThanOrEqualTo(100).annotate({
+            expected: "a value less than or equal to 100",
+          }),
+        ),
+      ),
+      NextToken: optionalKey(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+      ),
+    }),
+  );
+
+export type ListInventoryRelatedResourcesInput = {
+  readonly CertificateIdentifier: ContentHashIdentifier;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
+export const ListInventoryUsagesInput = ListInventoryRelatedResourcesInput;
+
+export type ListInventoryUsagesInput = {
+  readonly CertificateIdentifier: ContentHashIdentifier;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
+export const ListInventoryFindingsInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    CertificateIdentifier: ContentHashIdentifier,
+    Severity: optionalKey(FindingSeverity),
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
+    ),
+    NextToken: optionalKey(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+    ),
+  }),
+);
+
+export type ListInventoryFindingsInput = {
+  readonly CertificateIdentifier: ContentHashIdentifier;
+  readonly Severity?: FindingSeverity;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: typeof Schema_String.Type;
 };
 
 export const PutAccountConfigurationRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ExpiryEvents: Schema.optionalKey(ExpiryEventsConfiguration),
+    Struct({
+      ExpiryEvents: optionalKey(ExpiryEventsConfiguration),
       IdempotencyToken: IdempotencyToken,
     }),
 );
@@ -1599,9 +2858,24 @@ export type PutAccountConfigurationRequest = {
   readonly IdempotencyToken: IdempotencyToken;
 };
 
+export const InventoryTierScheduledChange = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Tier: optionalKey(InventoryTier),
+      EffectiveAt: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
+      ),
+    }).annotate({ identifier: "InventoryTierScheduledChange" }),
+);
+
+export type InventoryTierScheduledChange = {
+  readonly Tier?: InventoryTier;
+  readonly EffectiveAt: typeof Schema_Number.Type;
+};
+
 export const ResendValidationEmailRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       CertificateArn: Arn,
       Domain: DomainNameString,
       ValidationDomain: DomainNameString,
@@ -1615,7 +2889,7 @@ export type ResendValidationEmailRequest = {
 };
 
 export const DomainValidationOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     DomainName: DomainNameString,
     ValidationDomain: DomainNameString,
   }).annotate({ identifier: "DomainValidationOption" }),
@@ -1627,22 +2901,22 @@ export type DomainValidationOption = {
 };
 
 export const EmailValidationChallenge = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ValidationEmails: Schema.optionalKey(Schema.Array(Schema.String)),
-    ValidationDomain: Schema.optionalKey(DomainNameString),
+  Struct({
+    ValidationEmails: optionalKey(Schema_Array(Schema_String)),
+    ValidationDomain: optionalKey(DomainNameString),
   }).annotate({ identifier: "EmailValidationChallenge" }),
 );
 
 export type EmailValidationChallenge = {
-  readonly ValidationEmails?: ReadonlyArray<typeof Schema.String.Type>;
+  readonly ValidationEmails?: ReadonlyArray<typeof Schema_String.Type>;
   readonly ValidationDomain?: DomainNameString;
 };
 
 export const DomainValidationMethodUpdateSummary =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      From: Schema.optionalKey(ValidationMethod),
-      To: Schema.optionalKey(ValidationMethod),
+    Struct({
+      From: optionalKey(ValidationMethod),
+      To: optionalKey(ValidationMethod),
     }).annotate({ identifier: "DomainValidationMethodUpdateSummary" }),
   );
 
@@ -1652,7 +2926,7 @@ export type DomainValidationMethodUpdateSummary = {
 };
 
 export const RevokeCertificateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     CertificateArn: Arn,
     RevocationReason: RevocationReason,
   }),
@@ -1663,17 +2937,38 @@ export type RevokeCertificateRequest = {
   readonly RevocationReason: RevocationReason;
 };
 
+export const RevokeMemberCertificateInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      CertificateArn: MemberCertificateArn,
+      RevocationReason: AcmRevocationReason,
+    }),
+);
+
+export type RevokeMemberCertificateInput = {
+  readonly CertificateArn: MemberCertificateArn;
+  readonly RevocationReason: AcmRevocationReason;
+};
+
+export const RevokeMemberIssuedCertificateInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      CertificateAuthorityArn: MemberCertificateAuthorityArn,
+      CertificateSerial: CertificateSerialNumber,
+      RevocationReason: PrivateCaRevocationReason,
+    }),
+  );
+
+export type RevokeMemberIssuedCertificateInput = {
+  readonly CertificateAuthorityArn: MemberCertificateAuthorityArn;
+  readonly CertificateSerial: CertificateSerialNumber;
+  readonly RevocationReason: PrivateCaRevocationReason;
+};
+
 export const UntagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceArn: Arn,
-    TagKeys: Schema.Array(TagKey).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+    TagKeys: Schema_Array(TagKey).check(isMinLength(1), isMaxLength(50)),
   }),
 );
 
@@ -1683,9 +2978,9 @@ export type UntagResourceRequest = {
 };
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Key: TagKey,
-    Value: Schema.optionalKey(TagValue),
+    Value: optionalKey(TagValue),
   }).annotate({ identifier: "Tag" }),
 );
 
@@ -1695,10 +2990,10 @@ export type Tag = {
 };
 
 export const Expiration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Value: Schema.Number.annotate({ format: "int64" }).check(
-      Schema.isInt().annotate({ expected: "an integer" }),
-      Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    Value: Schema_Number.annotate({ format: "int64" }).check(
+      isInt(),
+      isGreaterThanOrEqualTo(1).annotate({
         expected: "a value greater than or equal to 1",
       }),
     ),
@@ -1707,81 +3002,73 @@ export const Expiration = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type Expiration = {
-  readonly Value: typeof Schema.Number.Type;
+  readonly Value: typeof Schema_Number.Type;
   readonly Type: TimeType;
 };
 
 export const AcmeAccount = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AccountUrl: Schema.optionalKey(Schema.String),
-    PublicKeyThumbprint: Schema.optionalKey(Schema.String),
-    Status: Schema.optionalKey(AcmeAccountStatus),
-    CreatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    AccountUrl: optionalKey(Schema_String),
+    PublicKeyThumbprint: optionalKey(Schema_String),
+    Status: optionalKey(AcmeAccountStatus),
+    CreatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    AcmeExternalAccountBindingArn: Schema.optionalKey(
-      AcmeExternalAccountBindingArn,
-    ),
-    Contacts: Schema.optionalKey(
-      Schema.Array(Schema.String).annotate({ format: "password" }),
+    AcmeExternalAccountBindingArn: optionalKey(AcmeExternalAccountBindingArn),
+    Contacts: optionalKey(
+      Schema_Array(Schema_String).annotate({ format: "password" }),
     ),
   }).annotate({ identifier: "AcmeAccount" }),
 );
 
 export type AcmeAccount = {
-  readonly AccountUrl?: typeof Schema.String.Type;
-  readonly PublicKeyThumbprint?: typeof Schema.String.Type;
+  readonly AccountUrl?: typeof Schema_String.Type;
+  readonly PublicKeyThumbprint?: typeof Schema_String.Type;
   readonly Status?: AcmeAccountStatus;
-  readonly CreatedAt?: typeof Schema.Number.Type;
+  readonly CreatedAt?: typeof Schema_Number.Type;
   readonly AcmeExternalAccountBindingArn?: AcmeExternalAccountBindingArn;
-  readonly Contacts?: ReadonlyArray<typeof Schema.String.Type>;
+  readonly Contacts?: ReadonlyArray<typeof Schema_String.Type>;
 };
 
 export const AcmeAccountSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AccountUrl: Schema.optionalKey(Schema.String),
-    PublicKeyThumbprint: Schema.optionalKey(Schema.String),
-    Status: Schema.optionalKey(AcmeAccountStatus),
-    CreatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    AccountUrl: optionalKey(Schema_String),
+    PublicKeyThumbprint: optionalKey(Schema_String),
+    Status: optionalKey(AcmeAccountStatus),
+    CreatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    AcmeExternalAccountBindingArn: Schema.optionalKey(
-      AcmeExternalAccountBindingArn,
-    ),
-    Contacts: Schema.optionalKey(
-      Schema.Array(Schema.String).annotate({ format: "password" }),
+    AcmeExternalAccountBindingArn: optionalKey(AcmeExternalAccountBindingArn),
+    Contacts: optionalKey(
+      Schema_Array(Schema_String).annotate({ format: "password" }),
     ),
   }).annotate({ identifier: "AcmeAccountSummary" }),
 );
 
 export type AcmeAccountSummary = {
-  readonly AccountUrl?: typeof Schema.String.Type;
-  readonly PublicKeyThumbprint?: typeof Schema.String.Type;
+  readonly AccountUrl?: typeof Schema_String.Type;
+  readonly PublicKeyThumbprint?: typeof Schema_String.Type;
   readonly Status?: AcmeAccountStatus;
-  readonly CreatedAt?: typeof Schema.Number.Type;
+  readonly CreatedAt?: typeof Schema_Number.Type;
   readonly AcmeExternalAccountBindingArn?: AcmeExternalAccountBindingArn;
-  readonly Contacts?: ReadonlyArray<typeof Schema.String.Type>;
+  readonly Contacts?: ReadonlyArray<typeof Schema_String.Type>;
 };
 
 export const ExtendedKeyUsage = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Name: Schema.optionalKey(ExtendedKeyUsageName),
-    OID: Schema.optionalKey(Schema.String),
+  Struct({
+    Name: optionalKey(ExtendedKeyUsageName),
+    OID: optionalKey(Schema_String),
   }).annotate({ identifier: "ExtendedKeyUsage" }),
 );
 
 export type ExtendedKeyUsage = {
   readonly Name?: ExtendedKeyUsageName;
-  readonly OID?: typeof Schema.String.Type;
+  readonly OID?: typeof Schema_String.Type;
 };
 
 export const KeyUsage = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Name: Schema.optionalKey(KeyUsageName),
+  Struct({
+    Name: optionalKey(KeyUsageName),
   }).annotate({ identifier: "KeyUsage" }),
 );
 
@@ -1790,12 +3077,12 @@ export type KeyUsage = {
 };
 
 export const Filters = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    extendedKeyUsage: Schema.optionalKey(Schema.Array(ExtendedKeyUsageName)),
-    keyUsage: Schema.optionalKey(Schema.Array(KeyUsageName)),
-    keyTypes: Schema.optionalKey(Schema.Array(KeyAlgorithm)),
-    exportOption: Schema.optionalKey(CertificateExport),
-    managedBy: Schema.optionalKey(CertificateManagedBy),
+  Struct({
+    extendedKeyUsage: optionalKey(Schema_Array(ExtendedKeyUsageName)),
+    keyUsage: optionalKey(Schema_Array(KeyUsageName)),
+    keyTypes: optionalKey(Schema_Array(KeyAlgorithm)),
+    exportOption: optionalKey(CertificateExport),
+    managedBy: optionalKey(CertificateManagedBy),
   }).annotate({ identifier: "Filters" }),
 );
 
@@ -1808,61 +3095,44 @@ export type Filters = {
 };
 
 export const CertificateSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CertificateArn: Schema.optionalKey(Arn),
-    DomainName: Schema.optionalKey(DomainNameString),
-    SubjectAlternativeNameSummaries: Schema.optionalKey(
-      Schema.Array(DomainNameString).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
+  Struct({
+    CertificateArn: optionalKey(Arn),
+    DomainName: optionalKey(DomainNameString),
+    SubjectAlternativeNameSummaries: optionalKey(
+      Schema_Array(DomainNameString).check(isMinLength(1), isMaxLength(100)),
     ),
-    HasAdditionalSubjectAlternativeNames: Schema.optionalKey(Schema.Boolean),
-    Status: Schema.optionalKey(CertificateStatus),
-    Type: Schema.optionalKey(CertificateType),
-    KeyAlgorithm: Schema.optionalKey(Schema.String),
-    KeyUsages: Schema.optionalKey(Schema.Array(KeyUsageName)),
-    ExtendedKeyUsages: Schema.optionalKey(Schema.Array(ExtendedKeyUsageName)),
-    ExportOption: Schema.optionalKey(CertificateExport),
-    InUse: Schema.optionalKey(Schema.Boolean),
-    Exported: Schema.optionalKey(Schema.Boolean),
-    RenewalEligibility: Schema.optionalKey(RenewalEligibility),
-    NotBefore: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    HasAdditionalSubjectAlternativeNames: optionalKey(Schema_Boolean),
+    Status: optionalKey(CertificateStatus),
+    Type: optionalKey(CertificateType),
+    KeyAlgorithm: optionalKey(Schema_String),
+    KeyUsages: optionalKey(Schema_Array(KeyUsageName)),
+    ExtendedKeyUsages: optionalKey(Schema_Array(ExtendedKeyUsageName)),
+    ExportOption: optionalKey(CertificateExport),
+    InUse: optionalKey(Schema_Boolean),
+    Exported: optionalKey(Schema_Boolean),
+    RenewalEligibility: optionalKey(RenewalEligibility),
+    NotBefore: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    NotAfter: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    NotAfter: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    CreatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    CreatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    IssuedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    IssuedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ImportedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    ImportedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    RevokedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    RevokedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ManagedBy: Schema.optionalKey(CertificateManagedBy),
-    CertificateKeyPairOrigin: Schema.optionalKey(CertificateKeyPairOrigin),
+    ManagedBy: optionalKey(CertificateManagedBy),
+    CertificateKeyPairOrigin: optionalKey(CertificateKeyPairOrigin),
+    CertificateUsage: optionalKey(CertificateUsage),
+    RootHierarchyType: optionalKey(RootHierarchyType),
   }).annotate({ identifier: "CertificateSummary" }),
 );
 
@@ -1870,33 +3140,130 @@ export type CertificateSummary = {
   readonly CertificateArn?: Arn;
   readonly DomainName?: DomainNameString;
   readonly SubjectAlternativeNameSummaries?: ReadonlyArray<DomainNameString>;
-  readonly HasAdditionalSubjectAlternativeNames?: typeof Schema.Boolean.Type;
+  readonly HasAdditionalSubjectAlternativeNames?: typeof Schema_Boolean.Type;
   readonly Status?: CertificateStatus;
   readonly Type?: CertificateType;
-  readonly KeyAlgorithm?: typeof Schema.String.Type;
+  readonly KeyAlgorithm?: typeof Schema_String.Type;
   readonly KeyUsages?: ReadonlyArray<KeyUsageName>;
   readonly ExtendedKeyUsages?: ReadonlyArray<ExtendedKeyUsageName>;
   readonly ExportOption?: CertificateExport;
-  readonly InUse?: typeof Schema.Boolean.Type;
-  readonly Exported?: typeof Schema.Boolean.Type;
+  readonly InUse?: typeof Schema_Boolean.Type;
+  readonly Exported?: typeof Schema_Boolean.Type;
   readonly RenewalEligibility?: RenewalEligibility;
-  readonly NotBefore?: typeof Schema.Number.Type;
-  readonly NotAfter?: typeof Schema.Number.Type;
-  readonly CreatedAt?: typeof Schema.Number.Type;
-  readonly IssuedAt?: typeof Schema.Number.Type;
-  readonly ImportedAt?: typeof Schema.Number.Type;
-  readonly RevokedAt?: typeof Schema.Number.Type;
+  readonly NotBefore?: typeof Schema_Number.Type;
+  readonly NotAfter?: typeof Schema_Number.Type;
+  readonly CreatedAt?: typeof Schema_Number.Type;
+  readonly IssuedAt?: typeof Schema_Number.Type;
+  readonly ImportedAt?: typeof Schema_Number.Type;
+  readonly RevokedAt?: typeof Schema_Number.Type;
   readonly ManagedBy?: CertificateManagedBy;
   readonly CertificateKeyPairOrigin?: CertificateKeyPairOrigin;
+  readonly CertificateUsage?: CertificateUsage;
+  readonly RootHierarchyType?: RootHierarchyType;
+};
+
+export const SeriesFindingContext = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    CertificateArn: MemberCertificateArn,
+    AccountId: AccountId,
+    Region: Region,
+  }).annotate({ identifier: "SeriesFindingContext" }),
+);
+
+export type SeriesFindingContext = {
+  readonly CertificateArn: MemberCertificateArn;
+  readonly AccountId: AccountId;
+  readonly Region: Region;
+};
+
+export const RegionalScope = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Mode: RegionalScopeMode,
+    Regions: optionalKey(
+      Schema_Array(Region).check(
+        isMinLength(1),
+        isMaxLength(100),
+        isUnique().annotate({ expected: "an array with unique items" }),
+      ),
+    ),
+  }).annotate({ identifier: "RegionalScope" }),
+);
+
+export type RegionalScope = {
+  readonly Mode: RegionalScopeMode;
+  readonly Regions?: ReadonlyArray<Region>;
+};
+
+export const AccountScope = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Mode: AccountScopeMode,
+    OrganizationalUnitIds: optionalKey(
+      Schema_Array(OrganizationalUnitId).check(
+        isMaxLength(100),
+        isUnique().annotate({ expected: "an array with unique items" }),
+      ),
+    ),
+    AccountIds: optionalKey(
+      Schema_Array(AccountId).check(
+        isMaxLength(500),
+        isUnique().annotate({ expected: "an array with unique items" }),
+      ),
+    ),
+  }).annotate({ identifier: "AccountScope" }),
+);
+
+export type AccountScope = {
+  readonly Mode: AccountScopeMode;
+  readonly OrganizationalUnitIds?: ReadonlyArray<OrganizationalUnitId>;
+  readonly AccountIds?: ReadonlyArray<AccountId>;
+};
+
+export const LifecycleManagement = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Status: LifecycleManagementStatus,
+  }).annotate({ identifier: "LifecycleManagement" }),
+);
+
+export type LifecycleManagement = {
+  readonly Status: LifecycleManagementStatus;
+};
+
+export const InventoryExpiryNotification = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Enabled: optionalKey(Schema_Boolean),
+      Channel: optionalKey(InventoryNotificationChannel),
+      TopicArn: optionalKey(InventoryNotificationTopicArn),
+      LeadTimeDays: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(7).annotate({
+            expected: "a value greater than or equal to 7",
+          }),
+          isLessThanOrEqualTo(90).annotate({
+            expected: "a value less than or equal to 90",
+          }),
+        ),
+      ),
+      Frequency: optionalKey(InventoryNotificationFrequency),
+    }).annotate({ identifier: "InventoryExpiryNotification" }),
+);
+
+export type InventoryExpiryNotification = {
+  readonly Enabled?: typeof Schema_Boolean.Type;
+  readonly Channel?: InventoryNotificationChannel;
+  readonly TopicArn?: InventoryNotificationTopicArn;
+  readonly LeadTimeDays?: typeof Schema_Number.Type;
+  readonly Frequency?: InventoryNotificationFrequency;
 };
 
 export const CertificateOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CertificateTransparencyLoggingPreference: Schema.optionalKey(
+  Struct({
+    CertificateTransparencyLoggingPreference: optionalKey(
       CertificateTransparencyLoggingPreference,
     ),
-    Export: Schema.optionalKey(CertificateExport),
-    ValidationMethod: Schema.optionalKey(ValidationMethod),
+    Export: optionalKey(CertificateExport),
+    ValidationMethod: optionalKey(ValidationMethod),
   }).annotate({ identifier: "CertificateOptions" }),
 );
 
@@ -1906,9 +3273,21 @@ export type CertificateOptions = {
   readonly ValidationMethod?: ValidationMethod;
 };
 
+export const AcmCertificateOptions = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Export: optionalKey(AcmCertificateExport),
+    ValidationMethod: optionalKey(AcmValidationMethod),
+  }).annotate({ identifier: "AcmCertificateOptions" }),
+);
+
+export type AcmCertificateOptions = {
+  readonly Export?: AcmCertificateExport;
+  readonly ValidationMethod?: AcmValidationMethod;
+};
+
 export const PublicCertificateAuthority = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AllowedKeyAlgorithms: Schema.optionalKey(Schema.Array(PublicKeyAlgorithm)),
+  Struct({
+    AllowedKeyAlgorithms: optionalKey(Schema_Array(PublicKeyAlgorithm)),
   }).annotate({ identifier: "PublicCertificateAuthority" }),
 );
 
@@ -1917,54 +3296,57 @@ export type PublicCertificateAuthority = {
 };
 
 export const FailureDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Reason: Schema.optionalKey(AcmeDomainValidationFailureReason),
-    Message: Schema.optionalKey(Schema.String),
+  Struct({
+    Reason: optionalKey(AcmeDomainValidationFailureReason),
+    Message: optionalKey(Schema_String),
   }).annotate({ identifier: "FailureDetails" }),
 );
 
 export type FailureDetails = {
   readonly Reason?: AcmeDomainValidationFailureReason;
-  readonly Message?: typeof Schema.String.Type;
+  readonly Message?: typeof Schema_String.Type;
 };
 
 export const AcmCertificateMetadataFilter = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union(
+    Union(
       [
-        Schema.Struct({
+        Struct({
           Status: CertificateStatus,
         }).annotate({ title: "Status" }),
-        Schema.Struct({
+        Struct({
           RenewalStatus: RenewalStatus,
         }).annotate({ title: "RenewalStatus" }),
-        Schema.Struct({
+        Struct({
           Type: CertificateType,
         }).annotate({ title: "Type" }),
-        Schema.Struct({
-          InUse: Schema.Boolean,
+        Struct({
+          InUse: Schema_Boolean,
         }).annotate({ title: "InUse" }),
-        Schema.Struct({
-          Exported: Schema.Boolean,
+        Struct({
+          Exported: Schema_Boolean,
         }).annotate({ title: "Exported" }),
-        Schema.Struct({
+        Struct({
           ExportOption: CertificateExport,
         }).annotate({ title: "ExportOption" }),
-        Schema.Struct({
+        Struct({
           ManagedBy: CertificateManagedBy,
         }).annotate({ title: "ManagedBy" }),
-        Schema.Struct({
+        Struct({
           ValidationMethod: ValidationMethod,
         }).annotate({ title: "ValidationMethod" }),
-        Schema.Struct({
+        Struct({
           CertificateKeyPairOrigin: CertificateKeyPairOrigin,
         }).annotate({ title: "CertificateKeyPairOrigin" }),
-        Schema.Struct({
+        Struct({
           AcmeEndpointArn: Arn,
         }).annotate({ title: "AcmeEndpointArn" }),
-        Schema.Struct({
+        Struct({
           AcmeAccountId: AcmeAccountId,
         }).annotate({ title: "AcmeAccountId" }),
+        Struct({
+          RootHierarchyType: RootHierarchyType,
+        }).annotate({ title: "RootHierarchyType" }),
       ],
       {
         mode: "oneOf",
@@ -1983,10 +3365,10 @@ export type AcmCertificateMetadataFilter =
       readonly Type: CertificateType;
     }
   | {
-      readonly InUse: typeof Schema.Boolean.Type;
+      readonly InUse: typeof Schema_Boolean.Type;
     }
   | {
-      readonly Exported: typeof Schema.Boolean.Type;
+      readonly Exported: typeof Schema_Boolean.Type;
     }
   | {
       readonly ExportOption: CertificateExport;
@@ -2005,53 +3387,50 @@ export type AcmCertificateMetadataFilter =
     }
   | {
       readonly AcmeAccountId: AcmeAccountId;
+    }
+  | {
+      readonly RootHierarchyType: RootHierarchyType;
     };
 
 export const AcmCertificateMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CreatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    CreatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Exported: Schema.optionalKey(Schema.Boolean),
-    ImportedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    Exported: optionalKey(Schema_Boolean),
+    ImportedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    InUse: Schema.optionalKey(Schema.Boolean),
-    IssuedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    InUse: optionalKey(Schema_Boolean),
+    IssuedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    RenewalEligibility: Schema.optionalKey(RenewalEligibility),
-    RevokedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    RenewalEligibility: optionalKey(RenewalEligibility),
+    RevokedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Status: Schema.optionalKey(CertificateStatus),
-    RenewalStatus: Schema.optionalKey(RenewalStatus),
-    Type: Schema.optionalKey(CertificateType),
-    ExportOption: Schema.optionalKey(CertificateExport),
-    ManagedBy: Schema.optionalKey(CertificateManagedBy),
-    ValidationMethod: Schema.optionalKey(ValidationMethod),
-    CertificateKeyPairOrigin: Schema.optionalKey(CertificateKeyPairOrigin),
-    AcmeEndpointArn: Schema.optionalKey(Arn),
-    AcmeAccountId: Schema.optionalKey(AcmeAccountId),
+    Status: optionalKey(CertificateStatus),
+    RenewalStatus: optionalKey(RenewalStatus),
+    Type: optionalKey(CertificateType),
+    ExportOption: optionalKey(CertificateExport),
+    ManagedBy: optionalKey(CertificateManagedBy),
+    ValidationMethod: optionalKey(ValidationMethod),
+    CertificateKeyPairOrigin: optionalKey(CertificateKeyPairOrigin),
+    AcmeEndpointArn: optionalKey(Arn),
+    AcmeAccountId: optionalKey(AcmeAccountId),
+    CertificateUsage: optionalKey(CertificateUsage),
+    RootHierarchyType: optionalKey(RootHierarchyType),
   }).annotate({ identifier: "AcmCertificateMetadata" }),
 );
 
 export type AcmCertificateMetadata = {
-  readonly CreatedAt?: typeof Schema.Number.Type;
-  readonly Exported?: typeof Schema.Boolean.Type;
-  readonly ImportedAt?: typeof Schema.Number.Type;
-  readonly InUse?: typeof Schema.Boolean.Type;
-  readonly IssuedAt?: typeof Schema.Number.Type;
+  readonly CreatedAt?: typeof Schema_Number.Type;
+  readonly Exported?: typeof Schema_Boolean.Type;
+  readonly ImportedAt?: typeof Schema_Number.Type;
+  readonly InUse?: typeof Schema_Boolean.Type;
+  readonly IssuedAt?: typeof Schema_Number.Type;
   readonly RenewalEligibility?: RenewalEligibility;
-  readonly RevokedAt?: typeof Schema.Number.Type;
+  readonly RevokedAt?: typeof Schema_Number.Type;
   readonly Status?: CertificateStatus;
   readonly RenewalStatus?: RenewalStatus;
   readonly Type?: CertificateType;
@@ -2061,13 +3440,157 @@ export type AcmCertificateMetadata = {
   readonly CertificateKeyPairOrigin?: CertificateKeyPairOrigin;
   readonly AcmeEndpointArn?: Arn;
   readonly AcmeAccountId?: AcmeAccountId;
+  readonly CertificateUsage?: CertificateUsage;
+  readonly RootHierarchyType?: RootHierarchyType;
+};
+
+export const ProvisioningStatusReason = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Code: ProvisioningStatusReasonCode,
+    Message: optionalKey(Schema_String),
+  }).annotate({ identifier: "ProvisioningStatusReason" }),
+);
+
+export type ProvisioningStatusReason = {
+  readonly Code: ProvisioningStatusReasonCode;
+  readonly Message?: typeof Schema_String.Type;
+};
+
+export const InventoryNotificationDeliveryStatus =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Status: InventoryNotificationDeliveryStatusCode,
+      UpdatedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+      Message: optionalKey(Schema_String.check(isMaxCodePoints(1024))),
+    }).annotate({ identifier: "InventoryNotificationDeliveryStatus" }),
+  );
+
+export type InventoryNotificationDeliveryStatus = {
+  readonly Status: InventoryNotificationDeliveryStatusCode;
+  readonly UpdatedAt?: typeof Schema_Number.Type;
+  readonly Message?: typeof Schema_String.Type;
+};
+
+export const InventoryHighestFindingSeverityOptions =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      GroupBy: optionalKey(InventoryHighestFindingSeverityGroupBy),
+    }).annotate({ identifier: "InventoryHighestFindingSeverityOptions" }),
+  );
+
+export type InventoryHighestFindingSeverityOptions = {
+  readonly GroupBy?: InventoryHighestFindingSeverityGroupBy;
+};
+
+export const InventoryCertificateTypeGroup = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      CertificateType: InventoryCertificateType,
+      CertificateCount: Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+      ),
+      Groups: Schema_Array(InventoryAggregateGroup).check(isMaxLength(100)),
+    }).annotate({ identifier: "InventoryCertificateTypeGroup" }),
+);
+
+export type InventoryCertificateTypeGroup = {
+  readonly CertificateType: InventoryCertificateType;
+  readonly CertificateCount: typeof Schema_Number.Type;
+  readonly Groups: ReadonlyArray<InventoryAggregateGroup>;
+};
+
+export const InventoryX509Details = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Issuer: Schema_String,
+    SerialNumber: Schema_String,
+    NotBefore: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
+    ),
+    NotAfter: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
+    ),
+    SubjectAlternativeNames: Schema_Array(Schema_String).check(
+      isMaxLength(1000),
+    ),
+    KeyAlgorithm: InventoryKeyAlgorithm,
+    IssuanceType: IssuanceType,
+    SignatureAlgorithm: optionalKey(Schema_String),
+    KeySizeBits: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
+    ),
+  }).annotate({ identifier: "InventoryX509Details" }),
+);
+
+export type InventoryX509Details = {
+  readonly Issuer: typeof Schema_String.Type;
+  readonly SerialNumber: typeof Schema_String.Type;
+  readonly NotBefore: typeof Schema_Number.Type;
+  readonly NotAfter: typeof Schema_Number.Type;
+  readonly SubjectAlternativeNames: ReadonlyArray<typeof Schema_String.Type>;
+  readonly KeyAlgorithm: InventoryKeyAlgorithm;
+  readonly IssuanceType: IssuanceType;
+  readonly SignatureAlgorithm?: typeof Schema_String.Type;
+  readonly KeySizeBits?: typeof Schema_Number.Type;
+};
+
+export const PrivateCaCrlConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Enabled: Schema_Boolean,
+    ExpirationInDays: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        isLessThanOrEqualTo(5000).annotate({
+          expected: "a value less than or equal to 5000",
+        }),
+      ),
+    ),
+    CustomCname: optionalKey(
+      Schema_String.check(
+        isMinCodePoints(0),
+        isMaxCodePoints(253),
+        schemaPattern_23,
+      ),
+    ),
+    S3ObjectAcl: optionalKey(PrivateCaS3ObjectAcl),
+    CrlDistributionPointExtensionConfiguration: optionalKey(
+      PrivateCaCrlDistributionPointExtensionConfiguration,
+    ),
+    CrlType: optionalKey(PrivateCaCrlType),
+    CustomPath: optionalKey(
+      Schema_String.check(
+        isMinCodePoints(0),
+        isMaxCodePoints(253),
+        schemaPattern_24,
+      ),
+    ),
+  }).annotate({ identifier: "PrivateCaCrlConfiguration" }),
+);
+
+export type PrivateCaCrlConfiguration = {
+  readonly Enabled: typeof Schema_Boolean.Type;
+  readonly ExpirationInDays?: typeof Schema_Number.Type;
+  readonly CustomCname?: typeof Schema_String.Type;
+  readonly S3ObjectAcl?: PrivateCaS3ObjectAcl;
+  readonly CrlDistributionPointExtensionConfiguration?: PrivateCaCrlDistributionPointExtensionConfiguration;
+  readonly CrlType?: PrivateCaCrlType;
+  readonly CustomPath?: typeof Schema_String.Type;
 };
 
 export const DomainScope = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ExactDomain: Schema.optionalKey(DomainScopeOption),
-    Subdomains: Schema.optionalKey(DomainScopeOption),
-    Wildcards: Schema.optionalKey(DomainScopeOption),
+  Struct({
+    ExactDomain: optionalKey(DomainScopeOption),
+    Subdomains: optionalKey(DomainScopeOption),
+    Wildcards: optionalKey(DomainScopeOption),
   }).annotate({ identifier: "DomainScope" }),
 );
 
@@ -2078,61 +3601,216 @@ export type DomainScope = {
 };
 
 export const ResourceRecord = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Name: Schema.String,
+  Struct({
+    Name: Schema_String,
     Type: RecordType,
-    Value: Schema.String,
+    Value: Schema_String,
   }).annotate({ identifier: "ResourceRecord" }),
 );
 
 export type ResourceRecord = {
-  readonly Name: typeof Schema.String.Type;
+  readonly Name: typeof Schema_String.Type;
   readonly Type: RecordType;
-  readonly Value: typeof Schema.String.Type;
+  readonly Value: typeof Schema_String.Type;
+};
+
+export const PrivateCaMetadataCertificateAuthority =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      UpdatedAt: Schema_Number.annotate({ format: "double" }).check(
+        Schema_isFinite(),
+      ),
+      Status: optionalKey(PrivateCaMetadataCertificateAuthorityStatus),
+      Type: optionalKey(PrivateCaCertificateAuthorityType),
+      UsageMode: optionalKey(PrivateCaCertificateAuthorityUsageMode),
+      KeyStorageSecurityStandard: optionalKey(
+        PrivateCaKeyStorageSecurityStandard,
+      ),
+      Serial: optionalKey(
+        Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+      ),
+      NotBefore: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+      NotAfter: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+      CreatedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+      LastStateChangeAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+      RestorableUntil: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    }).annotate({ identifier: "PrivateCaMetadataCertificateAuthority" }),
+  );
+
+export type PrivateCaMetadataCertificateAuthority = {
+  readonly UpdatedAt: typeof Schema_Number.Type;
+  readonly Status?: PrivateCaMetadataCertificateAuthorityStatus;
+  readonly Type?: PrivateCaCertificateAuthorityType;
+  readonly UsageMode?: PrivateCaCertificateAuthorityUsageMode;
+  readonly KeyStorageSecurityStandard?: PrivateCaKeyStorageSecurityStandard;
+  readonly Serial?: typeof Schema_String.Type;
+  readonly NotBefore?: typeof Schema_Number.Type;
+  readonly NotAfter?: typeof Schema_Number.Type;
+  readonly CreatedAt?: typeof Schema_Number.Type;
+  readonly LastStateChangeAt?: typeof Schema_Number.Type;
+  readonly RestorableUntil?: typeof Schema_Number.Type;
+};
+
+export const ResourceIdentifier = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ResourceType: UsageTargetResourceType,
+    Value: Schema_String,
+  }).annotate({ identifier: "ResourceIdentifier" }),
+);
+
+export type ResourceIdentifier = {
+  readonly ResourceType: UsageTargetResourceType;
+  readonly Value: typeof Schema_String.Type;
+};
+
+export const AgentAutomationDetail = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    CertificateArn: InventoryAcmCertificateArn,
+  }).annotate({ identifier: "AgentAutomationDetail" }),
+);
+
+export type AgentAutomationDetail = {
+  readonly CertificateArn: InventoryAcmCertificateArn;
 };
 
 export const DistinguishedName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CommonName: Schema.optionalKey(Schema.String),
-    DomainComponents: Schema.optionalKey(Schema.Array(Schema.String)),
-    Country: Schema.optionalKey(Schema.String),
-    CustomAttributes: Schema.optionalKey(Schema.Array(CustomAttribute)),
-    DistinguishedNameQualifier: Schema.optionalKey(Schema.String),
-    GenerationQualifier: Schema.optionalKey(Schema.String),
-    GivenName: Schema.optionalKey(Schema.String),
-    Initials: Schema.optionalKey(Schema.String),
-    Locality: Schema.optionalKey(Schema.String),
-    Organization: Schema.optionalKey(Schema.String),
-    OrganizationalUnit: Schema.optionalKey(Schema.String),
-    Pseudonym: Schema.optionalKey(Schema.String),
-    SerialNumber: Schema.optionalKey(Schema.String),
-    State: Schema.optionalKey(Schema.String),
-    Surname: Schema.optionalKey(Schema.String),
-    Title: Schema.optionalKey(Schema.String),
+  Struct({
+    CommonName: optionalKey(Schema_String),
+    DomainComponents: optionalKey(Schema_Array(Schema_String)),
+    Country: optionalKey(Schema_String),
+    CustomAttributes: optionalKey(Schema_Array(CustomAttribute)),
+    DistinguishedNameQualifier: optionalKey(Schema_String),
+    GenerationQualifier: optionalKey(Schema_String),
+    GivenName: optionalKey(Schema_String),
+    Initials: optionalKey(Schema_String),
+    Locality: optionalKey(Schema_String),
+    Organization: optionalKey(Schema_String),
+    OrganizationalUnit: optionalKey(Schema_String),
+    Pseudonym: optionalKey(Schema_String),
+    SerialNumber: optionalKey(Schema_String),
+    State: optionalKey(Schema_String),
+    Surname: optionalKey(Schema_String),
+    Title: optionalKey(Schema_String),
   }).annotate({ identifier: "DistinguishedName" }),
 );
 
 export type DistinguishedName = {
-  readonly CommonName?: typeof Schema.String.Type;
-  readonly DomainComponents?: ReadonlyArray<typeof Schema.String.Type>;
-  readonly Country?: typeof Schema.String.Type;
+  readonly CommonName?: typeof Schema_String.Type;
+  readonly DomainComponents?: ReadonlyArray<typeof Schema_String.Type>;
+  readonly Country?: typeof Schema_String.Type;
   readonly CustomAttributes?: ReadonlyArray<CustomAttribute>;
-  readonly DistinguishedNameQualifier?: typeof Schema.String.Type;
-  readonly GenerationQualifier?: typeof Schema.String.Type;
-  readonly GivenName?: typeof Schema.String.Type;
-  readonly Initials?: typeof Schema.String.Type;
-  readonly Locality?: typeof Schema.String.Type;
-  readonly Organization?: typeof Schema.String.Type;
-  readonly OrganizationalUnit?: typeof Schema.String.Type;
-  readonly Pseudonym?: typeof Schema.String.Type;
-  readonly SerialNumber?: typeof Schema.String.Type;
-  readonly State?: typeof Schema.String.Type;
-  readonly Surname?: typeof Schema.String.Type;
-  readonly Title?: typeof Schema.String.Type;
+  readonly DistinguishedNameQualifier?: typeof Schema_String.Type;
+  readonly GenerationQualifier?: typeof Schema_String.Type;
+  readonly GivenName?: typeof Schema_String.Type;
+  readonly Initials?: typeof Schema_String.Type;
+  readonly Locality?: typeof Schema_String.Type;
+  readonly Organization?: typeof Schema_String.Type;
+  readonly OrganizationalUnit?: typeof Schema_String.Type;
+  readonly Pseudonym?: typeof Schema_String.Type;
+  readonly SerialNumber?: typeof Schema_String.Type;
+  readonly State?: typeof Schema_String.Type;
+  readonly Surname?: typeof Schema_String.Type;
+  readonly Title?: typeof Schema_String.Type;
+};
+
+export const DomainPredicate = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Value: InventoryDomainName,
+    Match: DomainMatch,
+  }).annotate({ identifier: "DomainPredicate" }),
+);
+
+export type DomainPredicate = {
+  readonly Value: InventoryDomainName;
+  readonly Match: DomainMatch;
+};
+
+export const AcmCertificateArnPredicate = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Value: MemberCertificateArn,
+    Match: AcmCertificateArnMatch,
+  }).annotate({ identifier: "AcmCertificateArnPredicate" }),
+);
+
+export type AcmCertificateArnPredicate = {
+  readonly Value: MemberCertificateArn;
+  readonly Match: AcmCertificateArnMatch;
+};
+
+export const PrivateCaCertificateAuthorityArnPredicate =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Value: InventoryCertificateAuthorityArn,
+      Relationship: PrivateCaCertificateAuthorityRelationship,
+    }).annotate({ identifier: "PrivateCaCertificateAuthorityArnPredicate" }),
+  );
+
+export type PrivateCaCertificateAuthorityArnPredicate = {
+  readonly Value: InventoryCertificateAuthorityArn;
+  readonly Relationship: PrivateCaCertificateAuthorityRelationship;
+};
+
+export const AcmRenewalSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    RenewalStatus: AcmRenewalStatus,
+    RenewalStatusReason: optionalKey(AcmFailureReason),
+    UpdatedAt: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
+    ),
+  }).annotate({ identifier: "AcmRenewalSummary" }),
+);
+
+export type AcmRenewalSummary = {
+  readonly RenewalStatus: AcmRenewalStatus;
+  readonly RenewalStatusReason?: AcmFailureReason;
+  readonly UpdatedAt: typeof Schema_Number.Type;
+};
+
+export const AcmMetadataCertificateOptions = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Export: optionalKey(AcmMetadataCertificateExport),
+      ValidationMethod: optionalKey(AcmMetadataValidationMethod),
+    }).annotate({ identifier: "AcmMetadataCertificateOptions" }),
+);
+
+export type AcmMetadataCertificateOptions = {
+  readonly Export?: AcmMetadataCertificateExport;
+  readonly ValidationMethod?: AcmMetadataValidationMethod;
+};
+
+export const AcmUpdateSummary = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Status: optionalKey(AcmUpdateStatus),
+    Type: optionalKey(AcmUpdateType),
+    RequestedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    UpdatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+  }).annotate({ identifier: "AcmUpdateSummary" }),
+);
+
+export type AcmUpdateSummary = {
+  readonly Status?: AcmUpdateStatus;
+  readonly Type?: AcmUpdateType;
+  readonly RequestedAt?: typeof Schema_Number.Type;
+  readonly UpdatedAt?: typeof Schema_Number.Type;
 };
 
 export const CommonNameFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Value: FilterString,
     ComparisonOperator: ComparisonOperator,
   }).annotate({ identifier: "CommonNameFilter" }),
@@ -2144,7 +3822,7 @@ export type CommonNameFilter = {
 };
 
 export const DnsNameFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Value: FilterString,
     ComparisonOperator: ComparisonOperator,
   }).annotate({ identifier: "DnsNameFilter" }),
@@ -2157,8 +3835,8 @@ export type DnsNameFilter = {
 
 export const CreateAcmeExternalAccountBindingResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ExternalAccountBinding: Schema.optionalKey(AcmeExternalAccountBinding),
+    Struct({
+      ExternalAccountBinding: optionalKey(AcmeExternalAccountBinding),
     }),
   );
 
@@ -2175,35 +3853,45 @@ export type DescribeAcmeExternalAccountBindingResponse = {
 
 export const ListAcmeExternalAccountBindingsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ExternalAccountBindings: Schema.optionalKey(
-        Schema.Array(AcmeExternalAccountBindingSummary),
+    Struct({
+      ExternalAccountBindings: optionalKey(
+        Schema_Array(AcmeExternalAccountBindingSummary),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
 export type ListAcmeExternalAccountBindingsResponse = {
   readonly ExternalAccountBindings?: ReadonlyArray<AcmeExternalAccountBindingSummary>;
-  readonly NextToken?: typeof Schema.String.Type;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
+export const InventoryTierConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Tier: InventoryTier,
+    Status: InventoryTierStatus,
+    ScheduledChange: optionalKey(InventoryTierScheduledChange),
+  }).annotate({ identifier: "InventoryTierConfiguration" }),
+);
+
+export type InventoryTierConfiguration = {
+  readonly Tier: InventoryTier;
+  readonly Status: InventoryTierStatus;
+  readonly ScheduledChange?: InventoryTierScheduledChange;
 };
 
 export const UpdateSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Status: Schema.optionalKey(UpdateStatus),
-    Type: Schema.optionalKey(UpdateType),
-    DomainValidationMethodUpdateSummary: Schema.optionalKey(
+  Struct({
+    Status: optionalKey(UpdateStatus),
+    Type: optionalKey(UpdateType),
+    DomainValidationMethodUpdateSummary: optionalKey(
       DomainValidationMethodUpdateSummary,
     ),
-    RequestedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    RequestedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    UpdatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    UpdatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "UpdateSummary" }),
 );
@@ -2212,22 +3900,15 @@ export type UpdateSummary = {
   readonly Status?: UpdateStatus;
   readonly Type?: UpdateType;
   readonly DomainValidationMethodUpdateSummary?: DomainValidationMethodUpdateSummary;
-  readonly RequestedAt?: typeof Schema.Number.Type;
-  readonly UpdatedAt?: typeof Schema.Number.Type;
+  readonly RequestedAt?: typeof Schema_Number.Type;
+  readonly UpdatedAt?: typeof Schema_Number.Type;
 };
 
 export const AddTagsToCertificateRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       CertificateArn: Arn,
-      Tags: Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+      Tags: Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
     }),
 );
 
@@ -2237,21 +3918,12 @@ export type AddTagsToCertificateRequest = {
 };
 
 export const ImportCertificateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CertificateArn: Schema.optionalKey(Arn),
+  Struct({
+    CertificateArn: optionalKey(Arn),
     Certificate: CertificateBodyBlob,
     PrivateKey: PrivateKeyBlob,
-    CertificateChain: Schema.optionalKey(CertificateChainBlob),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
+    CertificateChain: optionalKey(CertificateChainBlob),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
   }),
 );
 
@@ -2265,16 +3937,9 @@ export type ImportCertificateRequest = {
 
 export const ListTagsForCertificateResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+    Struct({
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
       ),
     }),
 );
@@ -2297,16 +3962,9 @@ export type RemoveTagsFromCertificateRequest = {
 };
 
 export const TagResourceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     ResourceArn: Arn,
-    Tags: Schema.Array(Tag).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxLength(50).annotate({
-        expected: "a value with a length of at most 50",
-      }),
-    ),
+    Tags: Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
   }),
 );
 
@@ -2317,26 +3975,19 @@ export type TagResourceRequest = {
 
 export const CreateAcmeExternalAccountBindingRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      IdempotencyToken: Schema.optionalKey(Schema.String),
+    Struct({
+      IdempotencyToken: optionalKey(Schema_String),
       AcmeEndpointArn: AcmeEndpointArn,
       RoleArn: RoleArn,
-      Expiration: Schema.optionalKey(Expiration),
-      Tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      Expiration: optionalKey(Expiration),
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
       ),
     }),
   );
 
 export type CreateAcmeExternalAccountBindingRequest = {
-  readonly IdempotencyToken?: typeof Schema.String.Type;
+  readonly IdempotencyToken?: typeof Schema_String.Type;
   readonly AcmeEndpointArn: AcmeEndpointArn;
   readonly RoleArn: RoleArn;
   readonly Expiration?: Expiration;
@@ -2345,8 +3996,8 @@ export type CreateAcmeExternalAccountBindingRequest = {
 
 export const DescribeAcmeAccountResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AcmeAccount: Schema.optionalKey(AcmeAccount),
+    Struct({
+      AcmeAccount: optionalKey(AcmeAccount),
     }),
 );
 
@@ -2355,64 +4006,62 @@ export type DescribeAcmeAccountResponse = {
 };
 
 export const ListAcmeAccountsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AcmeAccounts: Schema.optionalKey(Schema.Array(AcmeAccountSummary)),
-    NextToken: Schema.optionalKey(Schema.String),
+  Struct({
+    AcmeAccounts: optionalKey(Schema_Array(AcmeAccountSummary)),
+    NextToken: optionalKey(Schema_String),
   }),
 );
 
 export type ListAcmeAccountsResponse = {
   readonly AcmeAccounts?: ReadonlyArray<AcmeAccountSummary>;
-  readonly NextToken?: typeof Schema.String.Type;
+  readonly NextToken?: typeof Schema_String.Type;
 };
 
 export const ListCertificatesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CertificateStatuses: Schema.optionalKey(Schema.Array(CertificateStatus)),
-    CertificateKeyPairOrigins: Schema.optionalKey(
-      Schema.Array(CertificateKeyPairOrigin).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(3).annotate({
-          expected: "a value with a length of at most 3",
-        }),
+  Struct({
+    CertificateStatuses: optionalKey(Schema_Array(CertificateStatus)),
+    CertificateKeyPairOrigins: optionalKey(
+      Schema_Array(CertificateKeyPairOrigin).check(
+        isMinLength(1),
+        isMaxLength(3),
       ),
     ),
-    Includes: Schema.optionalKey(Filters),
-    NextToken: Schema.optionalKey(NextToken),
-    MaxItems: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32" }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+    RootHierarchyTypes: optionalKey(
+      Schema_Array(RootHierarchyType).check(isMinLength(1), isMaxLength(5)),
+    ),
+    Includes: optionalKey(Filters),
+    NextToken: optionalKey(NextToken),
+    MaxItems: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(1000).annotate({
+        isLessThanOrEqualTo(1000).annotate({
           expected: "a value less than or equal to 1000",
         }),
       ),
     ),
-    SortBy: Schema.optionalKey(SortBy),
-    SortOrder: Schema.optionalKey(SortOrder),
+    SortBy: optionalKey(SortBy),
+    SortOrder: optionalKey(SortOrder),
   }),
 );
 
 export type ListCertificatesRequest = {
   readonly CertificateStatuses?: ReadonlyArray<CertificateStatus>;
   readonly CertificateKeyPairOrigins?: ReadonlyArray<CertificateKeyPairOrigin>;
+  readonly RootHierarchyTypes?: ReadonlyArray<RootHierarchyType>;
   readonly Includes?: Filters;
   readonly NextToken?: NextToken;
-  readonly MaxItems?: typeof Schema.Number.Type;
+  readonly MaxItems?: typeof Schema_Number.Type;
   readonly SortBy?: SortBy;
   readonly SortOrder?: SortOrder;
 };
 
 export const ListCertificatesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    NextToken: Schema.optionalKey(NextToken),
-    CertificateSummaryList: Schema.optionalKey(
-      Schema.Array(CertificateSummary),
-    ),
+  Struct({
+    NextToken: optionalKey(NextToken),
+    CertificateSummaryList: optionalKey(Schema_Array(CertificateSummary)),
   }),
 );
 
@@ -2421,45 +4070,77 @@ export type ListCertificatesResponse = {
   readonly CertificateSummaryList?: ReadonlyArray<CertificateSummary>;
 };
 
+export const FindingScope = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        Series: SeriesFindingContext,
+      }).annotate({ title: "Series" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "FindingScope" }),
+);
+
+export type FindingScope = {
+  readonly Series: SeriesFindingContext;
+};
+
+export const PutInventoryConfigurationInput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      RegionalScope: RegionalScope,
+      AccountScope: AccountScope,
+      DataRetentionDays: optionalKey(
+        Schema_Number.annotate({ format: "int32" }).check(
+          isInt(),
+          isGreaterThanOrEqualTo(90).annotate({
+            expected: "a value greater than or equal to 90",
+          }),
+          isLessThanOrEqualTo(365).annotate({
+            expected: "a value less than or equal to 365",
+          }),
+        ),
+      ),
+      Status: InventoryStatus,
+      LifecycleManagement: optionalKey(LifecycleManagement),
+      ExpiryNotification: optionalKey(InventoryExpiryNotification),
+      InventoryTier: optionalKey(InventoryTier),
+    }),
+);
+
+export type PutInventoryConfigurationInput = {
+  readonly RegionalScope: RegionalScope;
+  readonly AccountScope: AccountScope;
+  readonly DataRetentionDays?: typeof Schema_Number.Type;
+  readonly Status: InventoryStatus;
+  readonly LifecycleManagement?: LifecycleManagement;
+  readonly ExpiryNotification?: InventoryExpiryNotification;
+  readonly InventoryTier?: InventoryTier;
+};
+
 export const RequestCertificateRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     DomainName: DomainNameString,
-    ValidationMethod: Schema.optionalKey(ValidationMethod),
-    SubjectAlternativeNames: Schema.optionalKey(
-      Schema.Array(DomainNameString).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
+    ValidationMethod: optionalKey(ValidationMethod),
+    SubjectAlternativeNames: optionalKey(
+      Schema_Array(DomainNameString).check(isMinLength(1), isMaxLength(100)),
+    ),
+    IdempotencyToken: optionalKey(IdempotencyToken),
+    DomainValidationOptions: optionalKey(
+      Schema_Array(DomainValidationOption).check(
+        isMinLength(1),
+        isMaxLength(100),
       ),
     ),
-    IdempotencyToken: Schema.optionalKey(IdempotencyToken),
-    DomainValidationOptions: Schema.optionalKey(
-      Schema.Array(DomainValidationOption).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
-    ),
-    Options: Schema.optionalKey(CertificateOptions),
-    CertificateAuthorityArn: Schema.optionalKey(PcaArn),
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-    KeyAlgorithm: Schema.optionalKey(KeyAlgorithm),
-    ManagedBy: Schema.optionalKey(CertificateManagedBy),
+    Options: optionalKey(CertificateOptions),
+    CertificateAuthorityArn: optionalKey(PcaArn),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
+    KeyAlgorithm: optionalKey(KeyAlgorithm),
+    ManagedBy: optionalKey(CertificateManagedBy),
+    CertificateUsage: optionalKey(CertificateUsage),
+    RootHierarchyType: optionalKey(RootHierarchyType),
   }),
 );
 
@@ -2474,11 +4155,13 @@ export type RequestCertificateRequest = {
   readonly Tags?: ReadonlyArray<Tag>;
   readonly KeyAlgorithm?: KeyAlgorithm;
   readonly ManagedBy?: CertificateManagedBy;
+  readonly CertificateUsage?: CertificateUsage;
+  readonly RootHierarchyType?: RootHierarchyType;
 };
 
 export const UpdateCertificateOptionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       CertificateArn: Arn,
       Options: CertificateOptions,
     }),
@@ -2489,10 +4172,23 @@ export type UpdateCertificateOptionsRequest = {
   readonly Options: CertificateOptions;
 };
 
+export const UpdateMemberCertificateOptionsInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      CertificateArn: MemberCertificateArn,
+      Options: AcmCertificateOptions,
+    }),
+  );
+
+export type UpdateMemberCertificateOptionsInput = {
+  readonly CertificateArn: MemberCertificateArn;
+  readonly Options: AcmCertificateOptions;
+};
+
 export const CertificateAuthority = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union(
+  Union(
     [
-      Schema.Struct({
+      Struct({
         PublicCertificateAuthority: PublicCertificateAuthority,
       }).annotate({ title: "PublicCertificateAuthority" }),
     ],
@@ -2507,9 +4203,9 @@ export type CertificateAuthority = {
 };
 
 export const CertificateMetadata = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union(
+  Union(
     [
-      Schema.Struct({
+      Struct({
         AcmCertificateMetadata: AcmCertificateMetadata,
       }).annotate({ title: "AcmCertificateMetadata" }),
     ],
@@ -2523,10 +4219,147 @@ export type CertificateMetadata = {
   readonly AcmCertificateMetadata: AcmCertificateMetadata;
 };
 
+export const LifecycleManagementConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Status: LifecycleManagementStatus,
+      ProvisioningStatus: ProvisioningStatus,
+      ProvisioningStatusReason: optionalKey(ProvisioningStatusReason),
+    }).annotate({ identifier: "LifecycleManagementConfiguration" }),
+  );
+
+export type LifecycleManagementConfiguration = {
+  readonly Status: LifecycleManagementStatus;
+  readonly ProvisioningStatus: ProvisioningStatus;
+  readonly ProvisioningStatusReason?: ProvisioningStatusReason;
+};
+
+export const InventoryAggregateRequest = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        ExpiryWindow: InventoryExpiryWindowOptions,
+      }).annotate({ title: "ExpiryWindow" }),
+      Struct({
+        IssuanceType: InventoryIssuanceTypeOptions,
+      }).annotate({ title: "IssuanceType" }),
+      Struct({
+        Region: InventoryRegionOptions,
+      }).annotate({ title: "Region" }),
+      Struct({
+        InUse: InventoryInUseOptions,
+      }).annotate({ title: "InUse" }),
+      Struct({
+        KeyAlgorithm: InventoryKeyAlgorithmOptions,
+      }).annotate({ title: "KeyAlgorithm" }),
+      Struct({
+        HighestFindingSeverity: InventoryHighestFindingSeverityOptions,
+      }).annotate({ title: "HighestFindingSeverity" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "InventoryAggregateRequest" }),
+);
+
+export type InventoryAggregateRequest =
+  | {
+      readonly ExpiryWindow: InventoryExpiryWindowOptions;
+    }
+  | {
+      readonly IssuanceType: InventoryIssuanceTypeOptions;
+    }
+  | {
+      readonly Region: InventoryRegionOptions;
+    }
+  | {
+      readonly InUse: InventoryInUseOptions;
+    }
+  | {
+      readonly KeyAlgorithm: InventoryKeyAlgorithmOptions;
+    }
+  | {
+      readonly HighestFindingSeverity: InventoryHighestFindingSeverityOptions;
+    };
+
+export const InventoryAggregateResult = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Aggregate: InventoryAggregate,
+    Status: InventoryAggregateStatus,
+    UpdatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    Groups: optionalKey(
+      Schema_Array(InventoryAggregateGroup).check(isMaxLength(100)),
+    ),
+    OtherCount: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(isInt()),
+    ),
+    CertificateTypeGroups: optionalKey(
+      Schema_Array(InventoryCertificateTypeGroup).check(isMaxLength(100)),
+    ),
+  }).annotate({ identifier: "InventoryAggregateResult" }),
+);
+
+export type InventoryAggregateResult = {
+  readonly Aggregate: InventoryAggregate;
+  readonly Status: InventoryAggregateStatus;
+  readonly UpdatedAt?: typeof Schema_Number.Type;
+  readonly Groups?: ReadonlyArray<InventoryAggregateGroup>;
+  readonly OtherCount?: typeof Schema_Number.Type;
+  readonly CertificateTypeGroups?: ReadonlyArray<InventoryCertificateTypeGroup>;
+};
+
+export const InventoryCertificate = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Identifier: ContentHashIdentifier,
+    MaterialType: MaterialType,
+    Validity: ValidityWindow,
+    Identity: InventoryCertificateIdentity,
+    UsageCount: Schema_Number.annotate({ format: "int64" }).check(isInt()),
+    FindingCounts: optionalKey(FindingCounts),
+    X509Details: optionalKey(InventoryX509Details),
+    HighestFindingSeverity: optionalKey(CertificateHealthSeverity),
+    RelatedResourceCount: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
+    ),
+  }).annotate({ identifier: "InventoryCertificate" }),
+);
+
+export type InventoryCertificate = {
+  readonly Identifier: ContentHashIdentifier;
+  readonly MaterialType: MaterialType;
+  readonly Validity: ValidityWindow;
+  readonly Identity: InventoryCertificateIdentity;
+  readonly UsageCount: typeof Schema_Number.Type;
+  readonly FindingCounts?: FindingCounts;
+  readonly X509Details?: InventoryX509Details;
+  readonly HighestFindingSeverity?: CertificateHealthSeverity;
+  readonly RelatedResourceCount?: typeof Schema_Number.Type;
+};
+
+export const PrivateCaRevocationConfiguration =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      CrlConfiguration: optionalKey(PrivateCaCrlConfiguration),
+      OcspConfiguration: optionalKey(PrivateCaOcspConfiguration),
+    }).annotate({ identifier: "PrivateCaRevocationConfiguration" }),
+  );
+
+export type PrivateCaRevocationConfiguration = {
+  readonly CrlConfiguration?: PrivateCaCrlConfiguration;
+  readonly OcspConfiguration?: PrivateCaOcspConfiguration;
+};
+
 export const DnsPrevalidationOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DomainScope: Schema.optionalKey(DomainScope),
-    HostedZoneId: Schema.optionalKey(HostedZoneId),
+  Struct({
+    DomainScope: optionalKey(DomainScope),
+    HostedZoneId: optionalKey(HostedZoneId),
   }).annotate({ identifier: "DnsPrevalidationOptions" }),
 );
 
@@ -2536,20 +4369,20 @@ export type DnsPrevalidationOptions = {
 };
 
 export const DomainValidation = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     DomainName: DomainNameString,
-    ValidationEmails: Schema.optionalKey(Schema.Array(Schema.String)),
-    ValidationDomain: Schema.optionalKey(DomainNameString),
-    ValidationStatus: Schema.optionalKey(DomainStatus),
-    ResourceRecord: Schema.optionalKey(ResourceRecord),
-    HttpRedirect: Schema.optionalKey(HttpRedirect),
-    ValidationMethod: Schema.optionalKey(ValidationMethod),
+    ValidationEmails: optionalKey(Schema_Array(Schema_String)),
+    ValidationDomain: optionalKey(DomainNameString),
+    ValidationStatus: optionalKey(DomainStatus),
+    ResourceRecord: optionalKey(ResourceRecord),
+    HttpRedirect: optionalKey(HttpRedirect),
+    ValidationMethod: optionalKey(ValidationMethod),
   }).annotate({ identifier: "DomainValidation" }),
 );
 
 export type DomainValidation = {
   readonly DomainName: DomainNameString;
-  readonly ValidationEmails?: ReadonlyArray<typeof Schema.String.Type>;
+  readonly ValidationEmails?: ReadonlyArray<typeof Schema_String.Type>;
   readonly ValidationDomain?: DomainNameString;
   readonly ValidationStatus?: DomainStatus;
   readonly ResourceRecord?: ResourceRecord;
@@ -2558,10 +4391,10 @@ export type DomainValidation = {
 };
 
 export const DnsPrevalidationDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DomainScope: Schema.optionalKey(DomainScope),
-    HostedZoneId: Schema.optionalKey(HostedZoneId),
-    ResourceRecord: Schema.optionalKey(ResourceRecord),
+  Struct({
+    DomainScope: optionalKey(DomainScope),
+    HostedZoneId: optionalKey(HostedZoneId),
+    ResourceRecord: optionalKey(ResourceRecord),
   }).annotate({ identifier: "DnsPrevalidationDetails" }),
 );
 
@@ -2572,8 +4405,8 @@ export type DnsPrevalidationDetails = {
 };
 
 export const DnsValidationChallenge = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ResourceRecord: Schema.optionalKey(ResourceRecord),
+  Struct({
+    ResourceRecord: optionalKey(ResourceRecord),
   }).annotate({ identifier: "DnsValidationChallenge" }),
 );
 
@@ -2581,29 +4414,77 @@ export type DnsValidationChallenge = {
   readonly ResourceRecord?: ResourceRecord;
 };
 
-export const GeneralName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union(
+export const UsageTarget = /* @__PURE__ */ initializeSchema(() =>
+  Union(
     [
-      Schema.Struct({
+      Struct({
+        Arn: ResourceArn,
+      }).annotate({ title: "Arn" }),
+      Struct({
+        ResourceIdentifier: ResourceIdentifier,
+      }).annotate({ title: "ResourceIdentifier" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "UsageTarget" }),
+);
+
+export type UsageTarget =
+  | {
+      readonly Arn: ResourceArn;
+    }
+  | {
+      readonly ResourceIdentifier: ResourceIdentifier;
+    };
+
+export const AgentUsageDetail = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
+        Discovery: AgentDiscoveryDetail,
+      }).annotate({ title: "Discovery" }),
+      Struct({
+        Automation: AgentAutomationDetail,
+      }).annotate({ title: "Automation" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "AgentUsageDetail" }),
+);
+
+export type AgentUsageDetail =
+  | {
+      readonly Discovery: AgentDiscoveryDetail;
+    }
+  | {
+      readonly Automation: AgentAutomationDetail;
+    };
+
+export const GeneralName = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
         DirectoryName: DistinguishedName,
       }).annotate({ title: "DirectoryName" }),
-      Schema.Struct({
-        DnsName: Schema.String,
+      Struct({
+        DnsName: Schema_String,
       }).annotate({ title: "DnsName" }),
-      Schema.Struct({
-        IpAddress: Schema.String,
+      Struct({
+        IpAddress: Schema_String,
       }).annotate({ title: "IpAddress" }),
-      Schema.Struct({
+      Struct({
         OtherName: OtherName,
       }).annotate({ title: "OtherName" }),
-      Schema.Struct({
-        RegisteredId: Schema.String,
+      Struct({
+        RegisteredId: Schema_String,
       }).annotate({ title: "RegisteredId" }),
-      Schema.Struct({
-        Rfc822Name: Schema.String,
+      Struct({
+        Rfc822Name: Schema_String,
       }).annotate({ title: "Rfc822Name" }),
-      Schema.Struct({
-        UniformResourceIdentifier: Schema.String,
+      Struct({
+        UniformResourceIdentifier: Schema_String,
       }).annotate({ title: "UniformResourceIdentifier" }),
     ],
     {
@@ -2617,28 +4498,211 @@ export type GeneralName =
       readonly DirectoryName: DistinguishedName;
     }
   | {
-      readonly DnsName: typeof Schema.String.Type;
+      readonly DnsName: typeof Schema_String.Type;
     }
   | {
-      readonly IpAddress: typeof Schema.String.Type;
+      readonly IpAddress: typeof Schema_String.Type;
     }
   | {
       readonly OtherName: OtherName;
     }
   | {
-      readonly RegisteredId: typeof Schema.String.Type;
+      readonly RegisteredId: typeof Schema_String.Type;
     }
   | {
-      readonly Rfc822Name: typeof Schema.String.Type;
+      readonly Rfc822Name: typeof Schema_String.Type;
     }
   | {
-      readonly UniformResourceIdentifier: typeof Schema.String.Type;
+      readonly UniformResourceIdentifier: typeof Schema_String.Type;
     };
 
-export const SubjectFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union(
+export const InventoryFilterPredicate = /* @__PURE__ */ initializeSchema(() =>
+  Union(
     [
-      Schema.Struct({
+      Struct({
+        Identifier: ContentHashIdentifier,
+      }).annotate({ title: "Identifier" }),
+      Struct({
+        MaterialType: MaterialType,
+      }).annotate({ title: "MaterialType" }),
+      Struct({
+        AccountId: InventoryAccountId,
+      }).annotate({ title: "AccountId" }),
+      Struct({
+        Region: InventoryRegion,
+      }).annotate({ title: "Region" }),
+      Struct({
+        IssuanceType: IssuanceType,
+      }).annotate({ title: "IssuanceType" }),
+      Struct({
+        KeyAlgorithm: InventoryKeyAlgorithm,
+      }).annotate({ title: "KeyAlgorithm" }),
+      Struct({
+        UsageStatus: InventoryUsageStatus,
+      }).annotate({ title: "UsageStatus" }),
+      Struct({
+        Issuer: InventoryIssuerDn,
+      }).annotate({ title: "Issuer" }),
+      Struct({
+        Domain: DomainPredicate,
+      }).annotate({ title: "Domain" }),
+      Struct({
+        NotAfter: InventoryTimeRange,
+      }).annotate({ title: "NotAfter" }),
+      Struct({
+        RelatedResourceType: RelatedResourceType,
+      }).annotate({ title: "RelatedResourceType" }),
+      Struct({
+        HighestFindingSeverity: CertificateHealthSeverity,
+      }).annotate({ title: "HighestFindingSeverity" }),
+      Struct({
+        AcmCertificateArn: AcmCertificateArnPredicate,
+      }).annotate({ title: "AcmCertificateArn" }),
+      Struct({
+        PcaCertificateArn: PrivateCaCertificateArn,
+      }).annotate({ title: "PcaCertificateArn" }),
+      Struct({
+        PcaCertificateAuthorityArn: PrivateCaCertificateAuthorityArnPredicate,
+      }).annotate({ title: "PcaCertificateAuthorityArn" }),
+      Struct({
+        IssuerWords: InventoryIssuerDn,
+      }).annotate({ title: "IssuerWords" }),
+      Struct({
+        SignatureAlgorithm: InventorySignatureAlgorithm,
+      }).annotate({ title: "SignatureAlgorithm" }),
+    ],
+    {
+      mode: "oneOf",
+    },
+  ).annotate({ identifier: "InventoryFilterPredicate" }),
+);
+
+export type InventoryFilterPredicate =
+  | {
+      readonly Identifier: ContentHashIdentifier;
+    }
+  | {
+      readonly MaterialType: MaterialType;
+    }
+  | {
+      readonly AccountId: InventoryAccountId;
+    }
+  | {
+      readonly Region: InventoryRegion;
+    }
+  | {
+      readonly IssuanceType: IssuanceType;
+    }
+  | {
+      readonly KeyAlgorithm: InventoryKeyAlgorithm;
+    }
+  | {
+      readonly UsageStatus: InventoryUsageStatus;
+    }
+  | {
+      readonly Issuer: InventoryIssuerDn;
+    }
+  | {
+      readonly Domain: DomainPredicate;
+    }
+  | {
+      readonly NotAfter: InventoryTimeRange;
+    }
+  | {
+      readonly RelatedResourceType: RelatedResourceType;
+    }
+  | {
+      readonly HighestFindingSeverity: CertificateHealthSeverity;
+    }
+  | {
+      readonly AcmCertificateArn: AcmCertificateArnPredicate;
+    }
+  | {
+      readonly PcaCertificateArn: PrivateCaCertificateArn;
+    }
+  | {
+      readonly PcaCertificateAuthorityArn: PrivateCaCertificateAuthorityArnPredicate;
+    }
+  | {
+      readonly IssuerWords: InventoryIssuerDn;
+    }
+  | {
+      readonly SignatureAlgorithm: InventorySignatureAlgorithm;
+    };
+
+export const AcmMetadataCertificate = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    UpdatedAt: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
+    ),
+    DomainName: optionalKey(InventoryDomainName),
+    Serial: optionalKey(CertificateSerialNumber),
+    NotAfter: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    Status: optionalKey(AcmCertificateStatus),
+    Type: optionalKey(AcmCertificateType),
+    InUseByCount: optionalKey(
+      Schema_Number.annotate({ format: "int64" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(0).annotate({
+          expected: "a value greater than or equal to 0",
+        }),
+      ),
+    ),
+    RenewalEligibility: optionalKey(AcmRenewalEligibility),
+    RenewalSummary: optionalKey(AcmRenewalSummary),
+    Options: optionalKey(AcmMetadataCertificateOptions),
+    UpdateSummary: optionalKey(AcmUpdateSummary),
+    CertificateKeyPairOrigin: optionalKey(AcmCertificateKeyPairOrigin),
+    ManagedBy: optionalKey(AcmCertificateManagedBy),
+    CreatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    IssuedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    ImportedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    RevokedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    RevocationReason: optionalKey(AcmMetadataRevocationReason),
+    CertificateAuthorityArn: optionalKey(InventoryCertificateAuthorityArn),
+    AcmeEndpointArn: optionalKey(InventoryAcmeEndpointArn),
+    AcmeAccountId: optionalKey(InventoryAcmeAccountId),
+  }).annotate({ identifier: "AcmMetadataCertificate" }),
+);
+
+export type AcmMetadataCertificate = {
+  readonly UpdatedAt: typeof Schema_Number.Type;
+  readonly DomainName?: InventoryDomainName;
+  readonly Serial?: CertificateSerialNumber;
+  readonly NotAfter?: typeof Schema_Number.Type;
+  readonly Status?: AcmCertificateStatus;
+  readonly Type?: AcmCertificateType;
+  readonly InUseByCount?: typeof Schema_Number.Type;
+  readonly RenewalEligibility?: AcmRenewalEligibility;
+  readonly RenewalSummary?: AcmRenewalSummary;
+  readonly Options?: AcmMetadataCertificateOptions;
+  readonly UpdateSummary?: AcmUpdateSummary;
+  readonly CertificateKeyPairOrigin?: AcmCertificateKeyPairOrigin;
+  readonly ManagedBy?: AcmCertificateManagedBy;
+  readonly CreatedAt?: typeof Schema_Number.Type;
+  readonly IssuedAt?: typeof Schema_Number.Type;
+  readonly ImportedAt?: typeof Schema_Number.Type;
+  readonly RevokedAt?: typeof Schema_Number.Type;
+  readonly RevocationReason?: AcmMetadataRevocationReason;
+  readonly CertificateAuthorityArn?: InventoryCertificateAuthorityArn;
+  readonly AcmeEndpointArn?: InventoryAcmeEndpointArn;
+  readonly AcmeAccountId?: InventoryAcmeAccountId;
+};
+
+export const SubjectFilter = /* @__PURE__ */ initializeSchema(() =>
+  Union(
+    [
+      Struct({
         CommonName: CommonNameFilter,
       }).annotate({ title: "CommonName" }),
     ],
@@ -2654,9 +4718,9 @@ export type SubjectFilter = {
 
 export const SubjectAlternativeNameFilter = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union(
+    Union(
       [
-        Schema.Struct({
+        Struct({
           DnsName: DnsNameFilter,
         }).annotate({ title: "DnsName" }),
       ],
@@ -2670,41 +4734,61 @@ export type SubjectAlternativeNameFilter = {
   readonly DnsName: DnsNameFilter;
 };
 
+export const InventoryFinding = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    FindingId: FindingId,
+    CertificateIdentifier: ContentHashIdentifier,
+    RuleId: FindingRuleId,
+    Severity: FindingSeverity,
+    Scope: FindingScope,
+    Reason: optionalKey(FindingReason),
+    Expected: optionalKey(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+    ),
+    Actual: optionalKey(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+    ),
+    Remediation: optionalKey(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(1024)),
+    ),
+    EvaluatedAt: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
+    ),
+  }).annotate({ identifier: "InventoryFinding" }),
+);
+
+export type InventoryFinding = {
+  readonly FindingId: FindingId;
+  readonly CertificateIdentifier: ContentHashIdentifier;
+  readonly RuleId: FindingRuleId;
+  readonly Severity: FindingSeverity;
+  readonly Scope: FindingScope;
+  readonly Reason?: FindingReason;
+  readonly Expected?: typeof Schema_String.Type;
+  readonly Actual?: typeof Schema_String.Type;
+  readonly Remediation?: typeof Schema_String.Type;
+  readonly EvaluatedAt: typeof Schema_Number.Type;
+};
+
 export const CreateAcmeEndpointRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    IdempotencyToken: Schema.optionalKey(Schema.String),
+  Struct({
+    IdempotencyToken: optionalKey(Schema_String),
     AuthorizationBehavior: AcmeAuthorizationBehavior,
-    Contact: Schema.optionalKey(
-      Schema.suspend((): Schema.Codec<AcmeContact> => AcmeContact).annotate({
+    Contact: optionalKey(
+      suspend((): Codec<AcmeContact> => AcmeContact).annotate({
         default: "REQUIRED",
       }),
     ),
     CertificateAuthority: CertificateAuthority,
-    Tags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
-    ),
-    CertificateTags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+    Tags: optionalKey(Schema_Array(Tag).check(isMinLength(1), isMaxLength(50))),
+    CertificateTags: optionalKey(
+      Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
     ),
   }),
 );
 
 export type CreateAcmeEndpointRequest = {
-  readonly IdempotencyToken?: typeof Schema.String.Type;
+  readonly IdempotencyToken?: typeof Schema_String.Type;
   readonly AuthorizationBehavior: AcmeAuthorizationBehavior;
   readonly Contact?: AcmeContact;
   readonly CertificateAuthority: CertificateAuthority;
@@ -2713,11 +4797,11 @@ export type CreateAcmeEndpointRequest = {
 };
 
 export const UpdateAcmeEndpointRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     AcmeEndpointArn: AcmeEndpointArn,
-    AuthorizationBehavior: Schema.optionalKey(AcmeAuthorizationBehavior),
-    Contact: Schema.optionalKey(AcmeContact),
-    CertificateAuthority: Schema.optionalKey(CertificateAuthority),
+    AuthorizationBehavior: optionalKey(AcmeAuthorizationBehavior),
+    Contact: optionalKey(AcmeContact),
+    CertificateAuthority: optionalKey(CertificateAuthority),
   }),
 );
 
@@ -2729,99 +4813,174 @@ export type UpdateAcmeEndpointRequest = {
 };
 
 export const AcmeEndpoint = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AcmeEndpointArn: Schema.optionalKey(AcmeEndpointArn),
-    EndpointUrl: Schema.optionalKey(Schema.String),
-    Status: Schema.optionalKey(AcmeEndpointStatus),
-    FailureReason: Schema.optionalKey(Schema.String),
-    AuthorizationBehavior: Schema.optionalKey(AcmeAuthorizationBehavior),
-    Contact: Schema.optionalKey(AcmeContact),
-    CertificateAuthority: Schema.optionalKey(CertificateAuthority),
-    CertificateTags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+  Struct({
+    AcmeEndpointArn: optionalKey(AcmeEndpointArn),
+    EndpointUrl: optionalKey(Schema_String),
+    Status: optionalKey(AcmeEndpointStatus),
+    FailureReason: optionalKey(Schema_String),
+    AuthorizationBehavior: optionalKey(AcmeAuthorizationBehavior),
+    Contact: optionalKey(AcmeContact),
+    CertificateAuthority: optionalKey(CertificateAuthority),
+    CertificateTags: optionalKey(
+      Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
     ),
-    CreatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    CreatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    UpdatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    UpdatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "AcmeEndpoint" }),
 );
 
 export type AcmeEndpoint = {
   readonly AcmeEndpointArn?: AcmeEndpointArn;
-  readonly EndpointUrl?: typeof Schema.String.Type;
+  readonly EndpointUrl?: typeof Schema_String.Type;
   readonly Status?: AcmeEndpointStatus;
-  readonly FailureReason?: typeof Schema.String.Type;
+  readonly FailureReason?: typeof Schema_String.Type;
   readonly AuthorizationBehavior?: AcmeAuthorizationBehavior;
   readonly Contact?: AcmeContact;
   readonly CertificateAuthority?: CertificateAuthority;
   readonly CertificateTags?: ReadonlyArray<Tag>;
-  readonly CreatedAt?: typeof Schema.Number.Type;
-  readonly UpdatedAt?: typeof Schema.Number.Type;
+  readonly CreatedAt?: typeof Schema_Number.Type;
+  readonly UpdatedAt?: typeof Schema_Number.Type;
 };
 
 export const AcmeEndpointSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AcmeEndpointArn: Schema.optionalKey(AcmeEndpointArn),
-    EndpointUrl: Schema.optionalKey(Schema.String),
-    Status: Schema.optionalKey(AcmeEndpointStatus),
-    FailureReason: Schema.optionalKey(Schema.String),
-    AuthorizationBehavior: Schema.optionalKey(AcmeAuthorizationBehavior),
-    Contact: Schema.optionalKey(AcmeContact),
-    CertificateAuthority: Schema.optionalKey(CertificateAuthority),
-    CertificateTags: Schema.optionalKey(
-      Schema.Array(Tag).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(50).annotate({
-          expected: "a value with a length of at most 50",
-        }),
-      ),
+  Struct({
+    AcmeEndpointArn: optionalKey(AcmeEndpointArn),
+    EndpointUrl: optionalKey(Schema_String),
+    Status: optionalKey(AcmeEndpointStatus),
+    FailureReason: optionalKey(Schema_String),
+    AuthorizationBehavior: optionalKey(AcmeAuthorizationBehavior),
+    Contact: optionalKey(AcmeContact),
+    CertificateAuthority: optionalKey(CertificateAuthority),
+    CertificateTags: optionalKey(
+      Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
     ),
-    CreatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    CreatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    UpdatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    UpdatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "AcmeEndpointSummary" }),
 );
 
 export type AcmeEndpointSummary = {
   readonly AcmeEndpointArn?: AcmeEndpointArn;
-  readonly EndpointUrl?: typeof Schema.String.Type;
+  readonly EndpointUrl?: typeof Schema_String.Type;
   readonly Status?: AcmeEndpointStatus;
-  readonly FailureReason?: typeof Schema.String.Type;
+  readonly FailureReason?: typeof Schema_String.Type;
   readonly AuthorizationBehavior?: AcmeAuthorizationBehavior;
   readonly Contact?: AcmeContact;
   readonly CertificateAuthority?: CertificateAuthority;
   readonly CertificateTags?: ReadonlyArray<Tag>;
-  readonly CreatedAt?: typeof Schema.Number.Type;
-  readonly UpdatedAt?: typeof Schema.Number.Type;
+  readonly CreatedAt?: typeof Schema_Number.Type;
+  readonly UpdatedAt?: typeof Schema_Number.Type;
+};
+
+export const InventoryConfiguration = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    RegionalScope: RegionalScope,
+    AccountScope: AccountScope,
+    DataRetentionDays: Schema_Number.annotate({ format: "int32" }).check(
+      isInt(),
+    ),
+    Status: InventoryStatus,
+    ProvisioningStatus: ProvisioningStatus,
+    ProvisioningStatusReason: optionalKey(ProvisioningStatusReason),
+    HomeRegion: Region,
+    LifecycleManagement: LifecycleManagementConfiguration,
+    ExpiryNotification: InventoryExpiryNotification,
+    LastDeliveryStatus: optionalKey(InventoryNotificationDeliveryStatus),
+    InventoryTierConfiguration: optionalKey(InventoryTierConfiguration),
+  }).annotate({ identifier: "InventoryConfiguration" }),
+);
+
+export type InventoryConfiguration = {
+  readonly RegionalScope: RegionalScope;
+  readonly AccountScope: AccountScope;
+  readonly DataRetentionDays: typeof Schema_Number.Type;
+  readonly Status: InventoryStatus;
+  readonly ProvisioningStatus: ProvisioningStatus;
+  readonly ProvisioningStatusReason?: ProvisioningStatusReason;
+  readonly HomeRegion: Region;
+  readonly LifecycleManagement: LifecycleManagementConfiguration;
+  readonly ExpiryNotification: InventoryExpiryNotification;
+  readonly LastDeliveryStatus?: InventoryNotificationDeliveryStatus;
+  readonly InventoryTierConfiguration?: InventoryTierConfiguration;
+};
+
+export const GetInventoryInsightsInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    RequestedAggregates: Schema_Array(InventoryAggregateRequest).check(
+      isMinLength(0),
+      isMaxLength(25),
+    ),
+  }),
+);
+
+export type GetInventoryInsightsInput = {
+  readonly RequestedAggregates: ReadonlyArray<InventoryAggregateRequest>;
+};
+
+export const GetInventoryInsightsOutput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    CertificateCount: Schema_Number.annotate({ format: "int64" }).check(
+      isInt(),
+    ),
+    UpdatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    Aggregates: Schema_Array(InventoryAggregateResult).check(
+      isMinLength(0),
+      isMaxLength(25),
+    ),
+  }),
+);
+
+export type GetInventoryInsightsOutput = {
+  readonly CertificateCount: typeof Schema_Number.Type;
+  readonly UpdatedAt?: typeof Schema_Number.Type;
+  readonly Aggregates: ReadonlyArray<InventoryAggregateResult>;
+};
+
+export const SearchInventoryOutput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Certificates: Schema_Array(InventoryCertificate).check(isMaxLength(100)),
+    NextToken: optionalKey(Schema_String),
+    TotalCount: Schema_Number.annotate({ format: "int64" }).check(isInt()),
+    TotalCountRelation: TotalCountRelation,
+  }),
+);
+
+export type SearchInventoryOutput = {
+  readonly Certificates: ReadonlyArray<InventoryCertificate>;
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly TotalCount: typeof Schema_Number.Type;
+  readonly TotalCountRelation: TotalCountRelation;
+};
+
+export const UpdateMemberCertificateAuthorityInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      CertificateAuthorityArn: MemberCertificateAuthorityArn,
+      Status: optionalKey(PrivateCaCertificateAuthorityStatus),
+      RevocationConfiguration: optionalKey(PrivateCaRevocationConfiguration),
+    }),
+  );
+
+export type UpdateMemberCertificateAuthorityInput = {
+  readonly CertificateAuthorityArn: MemberCertificateAuthorityArn;
+  readonly Status?: PrivateCaCertificateAuthorityStatus;
+  readonly RevocationConfiguration?: PrivateCaRevocationConfiguration;
 };
 
 export const PrevalidationOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union(
+  Union(
     [
-      Schema.Struct({
+      Struct({
         DnsPrevalidation: DnsPrevalidationOptions,
       }).annotate({ title: "DnsPrevalidation" }),
     ],
@@ -2836,19 +4995,15 @@ export type PrevalidationOptions = {
 };
 
 export const RenewalSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     RenewalStatus: RenewalStatus,
-    DomainValidationOptions: Schema.Array(DomainValidation).check(
-      Schema.isMinLength(1).annotate({
-        expected: "a value with a length of at least 1",
-      }),
-      Schema.isMaxLength(1000).annotate({
-        expected: "a value with a length of at most 1000",
-      }),
+    DomainValidationOptions: Schema_Array(DomainValidation).check(
+      isMinLength(1),
+      isMaxLength(1000),
     ),
-    RenewalStatusReason: Schema.optionalKey(FailureReason),
-    UpdatedAt: Schema.Number.annotate({ format: "double" }).check(
-      Schema.isFinite().annotate({ expected: "a finite number" }),
+    RenewalStatusReason: optionalKey(FailureReason),
+    UpdatedAt: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
   }).annotate({ identifier: "RenewalSummary" }),
 );
@@ -2857,13 +5012,13 @@ export type RenewalSummary = {
   readonly RenewalStatus: RenewalStatus;
   readonly DomainValidationOptions: ReadonlyArray<DomainValidation>;
   readonly RenewalStatusReason?: FailureReason;
-  readonly UpdatedAt: typeof Schema.Number.Type;
+  readonly UpdatedAt: typeof Schema_Number.Type;
 };
 
 export const PrevalidationDetails = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union(
+  Union(
     [
-      Schema.Struct({
+      Struct({
         DnsPrevalidation: DnsPrevalidationDetails,
       }).annotate({ title: "DnsPrevalidation" }),
     ],
@@ -2878,12 +5033,12 @@ export type PrevalidationDetails = {
 };
 
 export const ValidationChallenge = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union(
+  Union(
     [
-      Schema.Struct({
+      Struct({
         EmailValidationChallenge: EmailValidationChallenge,
       }).annotate({ title: "EmailValidationChallenge" }),
-      Schema.Struct({
+      Struct({
         DnsValidationChallenge: DnsValidationChallenge,
       }).annotate({ title: "DnsValidationChallenge" }),
     ],
@@ -2901,24 +5056,42 @@ export type ValidationChallenge =
       readonly DnsValidationChallenge: DnsValidationChallenge;
     };
 
-export const X509Attributes = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Issuer: Schema.optionalKey(DistinguishedName),
-    Subject: Schema.optionalKey(DistinguishedName),
-    SubjectAlternativeNames: Schema.optionalKey(Schema.Array(GeneralName)),
-    ExtendedKeyUsages: Schema.optionalKey(Schema.Array(ExtendedKeyUsageName)),
-    KeyAlgorithm: Schema.optionalKey(KeyAlgorithm),
-    KeyUsages: Schema.optionalKey(Schema.Array(KeyUsageName)),
-    SerialNumber: Schema.optionalKey(SerialNumber),
-    NotAfter: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+export const InventoryUsage = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    CertificateIdentifier: ContentHashIdentifier,
+    Target: UsageTarget,
+    LastObservedAt: Schema_Number.annotate({ format: "double" }).check(
+      Schema_isFinite(),
     ),
-    NotBefore: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    AccountId: optionalKey(AccountId),
+    Region: optionalKey(Region),
+    AgentReported: optionalKey(AgentUsageDetail),
+  }).annotate({ identifier: "InventoryUsage" }),
+);
+
+export type InventoryUsage = {
+  readonly CertificateIdentifier: ContentHashIdentifier;
+  readonly Target: UsageTarget;
+  readonly LastObservedAt: typeof Schema_Number.Type;
+  readonly AccountId?: AccountId;
+  readonly Region?: Region;
+  readonly AgentReported?: AgentUsageDetail;
+};
+
+export const X509Attributes = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Issuer: optionalKey(DistinguishedName),
+    Subject: optionalKey(DistinguishedName),
+    SubjectAlternativeNames: optionalKey(Schema_Array(GeneralName)),
+    ExtendedKeyUsages: optionalKey(Schema_Array(ExtendedKeyUsageName)),
+    KeyAlgorithm: optionalKey(KeyAlgorithm),
+    KeyUsages: optionalKey(Schema_Array(KeyUsageName)),
+    SerialNumber: optionalKey(SerialNumber),
+    NotAfter: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+    ),
+    NotBefore: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "X509Attributes" }),
 );
@@ -2931,35 +5104,107 @@ export type X509Attributes = {
   readonly KeyAlgorithm?: KeyAlgorithm;
   readonly KeyUsages?: ReadonlyArray<KeyUsageName>;
   readonly SerialNumber?: SerialNumber;
-  readonly NotAfter?: typeof Schema.Number.Type;
-  readonly NotBefore?: typeof Schema.Number.Type;
+  readonly NotAfter?: typeof Schema_Number.Type;
+  readonly NotBefore?: typeof Schema_Number.Type;
 };
 
+export const InventoryFilterStatement: Codec<InventoryFilterStatement> =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union(
+      [
+        Struct({
+          And: Schema_Array(
+            suspend(
+              (): Codec<InventoryFilterStatement> => InventoryFilterStatement,
+            ),
+          ).check(isMinLength(1), isMaxLength(15)),
+        }).annotate({ title: "And" }),
+        Struct({
+          Or: Schema_Array(
+            suspend(
+              (): Codec<InventoryFilterStatement> => InventoryFilterStatement,
+            ),
+          ).check(isMinLength(1), isMaxLength(15)),
+        }).annotate({ title: "Or" }),
+        Struct({
+          Not: suspend(
+            (): Codec<InventoryFilterStatement> => InventoryFilterStatement,
+          ),
+        }).annotate({ title: "Not" }),
+        Struct({
+          Filter: InventoryFilterPredicate,
+        }).annotate({ title: "Filter" }),
+      ],
+      {
+        mode: "oneOf",
+      },
+    ).annotate({ identifier: "InventoryFilterStatement" }),
+  );
+
+export type InventoryFilterStatement =
+  | {
+      readonly And: ReadonlyArray<InventoryFilterStatement>;
+    }
+  | {
+      readonly Or: ReadonlyArray<InventoryFilterStatement>;
+    }
+  | {
+      readonly Not: InventoryFilterStatement;
+    }
+  | {
+      readonly Filter: InventoryFilterPredicate;
+    };
+
+export const InventoryRelatedResourceMetadata =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union(
+      [
+        Struct({
+          AcmCertificate: AcmMetadataCertificate,
+        }).annotate({ title: "AcmCertificate" }),
+        Struct({
+          PcaCertificateAuthority: PrivateCaMetadataCertificateAuthority,
+        }).annotate({ title: "PcaCertificateAuthority" }),
+      ],
+      {
+        mode: "oneOf",
+      },
+    ).annotate({ identifier: "InventoryRelatedResourceMetadata" }),
+  );
+
+export type InventoryRelatedResourceMetadata =
+  | {
+      readonly AcmCertificate: AcmMetadataCertificate;
+    }
+  | {
+      readonly PcaCertificateAuthority: PrivateCaMetadataCertificateAuthority;
+    };
+
 export const X509AttributeFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union(
+  Union(
     [
-      Schema.Struct({
+      Struct({
         Subject: SubjectFilter,
       }).annotate({ title: "Subject" }),
-      Schema.Struct({
+      Struct({
         SubjectAlternativeName: SubjectAlternativeNameFilter,
       }).annotate({ title: "SubjectAlternativeName" }),
-      Schema.Struct({
+      Struct({
         ExtendedKeyUsage: ExtendedKeyUsageName,
       }).annotate({ title: "ExtendedKeyUsage" }),
-      Schema.Struct({
+      Struct({
         KeyUsage: KeyUsageName,
       }).annotate({ title: "KeyUsage" }),
-      Schema.Struct({
+      Struct({
         KeyAlgorithm: KeyAlgorithm,
       }).annotate({ title: "KeyAlgorithm" }),
-      Schema.Struct({
+      Struct({
         SerialNumber: SerialNumber,
       }).annotate({ title: "SerialNumber" }),
-      Schema.Struct({
+      Struct({
         NotAfter: TimestampRange,
       }).annotate({ title: "NotAfter" }),
-      Schema.Struct({
+      Struct({
         NotBefore: TimestampRange,
       }).annotate({ title: "NotBefore" }),
     ],
@@ -2995,10 +5240,29 @@ export type X509AttributeFilter =
       readonly NotBefore: TimestampRange;
     };
 
+export const ListInventoryFindingsOutput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Findings: Schema_Array(InventoryFinding).check(isMaxLength(100)),
+      HighestFindingSeverity: CertificateHealthSeverity,
+      NextToken: optionalKey(Schema_String),
+      TotalCount: Schema_Number.annotate({ format: "int64" }).check(isInt()),
+      TotalCountRelation: TotalCountRelation,
+    }),
+);
+
+export type ListInventoryFindingsOutput = {
+  readonly Findings: ReadonlyArray<InventoryFinding>;
+  readonly HighestFindingSeverity: CertificateHealthSeverity;
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly TotalCount: typeof Schema_Number.Type;
+  readonly TotalCountRelation: TotalCountRelation;
+};
+
 export const DescribeAcmeEndpointResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AcmeEndpoint: Schema.optionalKey(AcmeEndpoint),
+    Struct({
+      AcmeEndpoint: optionalKey(AcmeEndpoint),
     }),
 );
 
@@ -3007,39 +5271,49 @@ export type DescribeAcmeEndpointResponse = {
 };
 
 export const ListAcmeEndpointsResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AcmeEndpoints: Schema.optionalKey(Schema.Array(AcmeEndpointSummary)),
-    NextToken: Schema.optionalKey(Schema.String),
+  Struct({
+    AcmeEndpoints: optionalKey(Schema_Array(AcmeEndpointSummary)),
+    NextToken: optionalKey(Schema_String),
   }),
 );
 
 export type ListAcmeEndpointsResponse = {
   readonly AcmeEndpoints?: ReadonlyArray<AcmeEndpointSummary>;
-  readonly NextToken?: typeof Schema.String.Type;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
+export const GetInventoryConfigurationOutput = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Configuration: InventoryConfiguration,
+    }),
+);
+
+export type GetInventoryConfigurationOutput = {
+  readonly Configuration: InventoryConfiguration;
+};
+
+export const PutInventoryConfigurationOutput = GetInventoryConfigurationOutput;
+
+export type PutInventoryConfigurationOutput = {
+  readonly Configuration: InventoryConfiguration;
 };
 
 export const CreateAcmeDomainValidationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      IdempotencyToken: Schema.optionalKey(Schema.String),
+    Struct({
+      IdempotencyToken: optionalKey(Schema_String),
       AcmeEndpointArn: AcmeEndpointArn,
       DomainName: DomainName,
       PrevalidationOptions: PrevalidationOptions,
-      Tags: Schema.optionalKey(
-        Schema.Array(Tag).check(
-          Schema.isMinLength(1).annotate({
-            expected: "a value with a length of at least 1",
-          }),
-          Schema.isMaxLength(50).annotate({
-            expected: "a value with a length of at most 50",
-          }),
-        ),
+      Tags: optionalKey(
+        Schema_Array(Tag).check(isMinLength(1), isMaxLength(50)),
       ),
     }),
   );
 
 export type CreateAcmeDomainValidationRequest = {
-  readonly IdempotencyToken?: typeof Schema.String.Type;
+  readonly IdempotencyToken?: typeof Schema_String.Type;
   readonly AcmeEndpointArn: AcmeEndpointArn;
   readonly DomainName: DomainName;
   readonly PrevalidationOptions: PrevalidationOptions;
@@ -3048,9 +5322,9 @@ export type CreateAcmeDomainValidationRequest = {
 
 export const UpdateAcmeDomainValidationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       AcmeDomainValidationArn: AcmeDomainValidationArn,
-      PrevalidationOptions: Schema.optionalKey(PrevalidationOptions),
+      PrevalidationOptions: optionalKey(PrevalidationOptions),
     }),
   );
 
@@ -3060,80 +5334,56 @@ export type UpdateAcmeDomainValidationRequest = {
 };
 
 export const CertificateDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CertificateArn: Schema.optionalKey(Arn),
-    DomainName: Schema.optionalKey(DomainNameString),
-    SubjectAlternativeNames: Schema.optionalKey(
-      Schema.Array(DomainNameString).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(100).annotate({
-          expected: "a value with a length of at most 100",
-        }),
-      ),
+  Struct({
+    CertificateArn: optionalKey(Arn),
+    DomainName: optionalKey(DomainNameString),
+    SubjectAlternativeNames: optionalKey(
+      Schema_Array(DomainNameString).check(isMinLength(1), isMaxLength(100)),
     ),
-    ManagedBy: Schema.optionalKey(CertificateManagedBy),
-    DomainValidationOptions: Schema.optionalKey(
-      Schema.Array(DomainValidation).check(
-        Schema.isMinLength(1).annotate({
-          expected: "a value with a length of at least 1",
-        }),
-        Schema.isMaxLength(1000).annotate({
-          expected: "a value with a length of at most 1000",
-        }),
-      ),
+    ManagedBy: optionalKey(CertificateManagedBy),
+    DomainValidationOptions: optionalKey(
+      Schema_Array(DomainValidation).check(isMinLength(1), isMaxLength(1000)),
     ),
-    Serial: Schema.optionalKey(Schema.String),
-    Subject: Schema.optionalKey(Schema.String),
-    Issuer: Schema.optionalKey(Schema.String),
-    CreatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    Serial: optionalKey(Schema_String),
+    Subject: optionalKey(Schema_String),
+    Issuer: optionalKey(Schema_String),
+    CreatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    IssuedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    IssuedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    ImportedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    ImportedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Status: Schema.optionalKey(CertificateStatus),
-    RevokedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    Status: optionalKey(CertificateStatus),
+    RevokedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    RevocationReason: Schema.optionalKey(RevocationReason),
-    NotBefore: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    RevocationReason: optionalKey(RevocationReason),
+    NotBefore: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    NotAfter: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    NotAfter: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    KeyAlgorithm: Schema.optionalKey(Schema.String),
-    SignatureAlgorithm: Schema.optionalKey(Schema.String),
-    InUseBy: Schema.optionalKey(Schema.Array(Schema.String)),
-    FailureReason: Schema.optionalKey(FailureReason),
-    Type: Schema.optionalKey(CertificateType),
-    RenewalSummary: Schema.optionalKey(RenewalSummary),
-    KeyUsages: Schema.optionalKey(Schema.Array(KeyUsage)),
-    ExtendedKeyUsages: Schema.optionalKey(Schema.Array(ExtendedKeyUsage)),
-    CertificateAuthorityArn: Schema.optionalKey(Arn),
-    RenewalEligibility: Schema.optionalKey(RenewalEligibility),
-    Options: Schema.optionalKey(CertificateOptions),
-    UpdateSummary: Schema.optionalKey(UpdateSummary),
-    CertificateKeyPairOrigin: Schema.optionalKey(CertificateKeyPairOrigin),
-    AcmeEndpointArn: Schema.optionalKey(Arn),
-    AcmeAccountId: Schema.optionalKey(AcmeAccountId),
+    KeyAlgorithm: optionalKey(Schema_String),
+    SignatureAlgorithm: optionalKey(Schema_String),
+    InUseBy: optionalKey(Schema_Array(Schema_String)),
+    FailureReason: optionalKey(FailureReason),
+    Type: optionalKey(CertificateType),
+    RenewalSummary: optionalKey(RenewalSummary),
+    KeyUsages: optionalKey(Schema_Array(KeyUsage)),
+    ExtendedKeyUsages: optionalKey(Schema_Array(ExtendedKeyUsage)),
+    CertificateAuthorityArn: optionalKey(Arn),
+    RenewalEligibility: optionalKey(RenewalEligibility),
+    Options: optionalKey(CertificateOptions),
+    UpdateSummary: optionalKey(UpdateSummary),
+    CertificateKeyPairOrigin: optionalKey(CertificateKeyPairOrigin),
+    AcmeEndpointArn: optionalKey(Arn),
+    AcmeAccountId: optionalKey(AcmeAccountId),
+    CertificateUsage: optionalKey(CertificateUsage),
+    RootHierarchyType: optionalKey(RootHierarchyType),
   }).annotate({ identifier: "CertificateDetail" }),
 );
 
@@ -3143,20 +5393,20 @@ export type CertificateDetail = {
   readonly SubjectAlternativeNames?: ReadonlyArray<DomainNameString>;
   readonly ManagedBy?: CertificateManagedBy;
   readonly DomainValidationOptions?: ReadonlyArray<DomainValidation>;
-  readonly Serial?: typeof Schema.String.Type;
-  readonly Subject?: typeof Schema.String.Type;
-  readonly Issuer?: typeof Schema.String.Type;
-  readonly CreatedAt?: typeof Schema.Number.Type;
-  readonly IssuedAt?: typeof Schema.Number.Type;
-  readonly ImportedAt?: typeof Schema.Number.Type;
+  readonly Serial?: typeof Schema_String.Type;
+  readonly Subject?: typeof Schema_String.Type;
+  readonly Issuer?: typeof Schema_String.Type;
+  readonly CreatedAt?: typeof Schema_Number.Type;
+  readonly IssuedAt?: typeof Schema_Number.Type;
+  readonly ImportedAt?: typeof Schema_Number.Type;
   readonly Status?: CertificateStatus;
-  readonly RevokedAt?: typeof Schema.Number.Type;
+  readonly RevokedAt?: typeof Schema_Number.Type;
   readonly RevocationReason?: RevocationReason;
-  readonly NotBefore?: typeof Schema.Number.Type;
-  readonly NotAfter?: typeof Schema.Number.Type;
-  readonly KeyAlgorithm?: typeof Schema.String.Type;
-  readonly SignatureAlgorithm?: typeof Schema.String.Type;
-  readonly InUseBy?: ReadonlyArray<typeof Schema.String.Type>;
+  readonly NotBefore?: typeof Schema_Number.Type;
+  readonly NotAfter?: typeof Schema_Number.Type;
+  readonly KeyAlgorithm?: typeof Schema_String.Type;
+  readonly SignatureAlgorithm?: typeof Schema_String.Type;
+  readonly InUseBy?: ReadonlyArray<typeof Schema_String.Type>;
   readonly FailureReason?: FailureReason;
   readonly Type?: CertificateType;
   readonly RenewalSummary?: RenewalSummary;
@@ -3169,26 +5419,24 @@ export type CertificateDetail = {
   readonly CertificateKeyPairOrigin?: CertificateKeyPairOrigin;
   readonly AcmeEndpointArn?: Arn;
   readonly AcmeAccountId?: AcmeAccountId;
+  readonly CertificateUsage?: CertificateUsage;
+  readonly RootHierarchyType?: RootHierarchyType;
 };
 
 export const AcmeDomainValidation = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AcmeDomainValidationArn: Schema.optionalKey(AcmeDomainValidationArn),
-    AcmeEndpointArn: Schema.optionalKey(AcmeEndpointArn),
-    DomainName: Schema.optionalKey(DomainName),
-    PrevalidationType: Schema.optionalKey(PrevalidationType),
-    PrevalidationDetails: Schema.optionalKey(PrevalidationDetails),
-    Status: Schema.optionalKey(AcmeDomainValidationStatus),
-    FailureDetails: Schema.optionalKey(FailureDetails),
-    CreatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+  Struct({
+    AcmeDomainValidationArn: optionalKey(AcmeDomainValidationArn),
+    AcmeEndpointArn: optionalKey(AcmeEndpointArn),
+    DomainName: optionalKey(DomainName),
+    PrevalidationType: optionalKey(PrevalidationType),
+    PrevalidationDetails: optionalKey(PrevalidationDetails),
+    Status: optionalKey(AcmeDomainValidationStatus),
+    FailureDetails: optionalKey(FailureDetails),
+    CreatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    UpdatedAt: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(
-        Schema.isFinite().annotate({ expected: "a finite number" }),
-      ),
+    UpdatedAt: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "AcmeDomainValidation" }),
 );
@@ -3201,29 +5449,25 @@ export type AcmeDomainValidation = {
   readonly PrevalidationDetails?: PrevalidationDetails;
   readonly Status?: AcmeDomainValidationStatus;
   readonly FailureDetails?: FailureDetails;
-  readonly CreatedAt?: typeof Schema.Number.Type;
-  readonly UpdatedAt?: typeof Schema.Number.Type;
+  readonly CreatedAt?: typeof Schema_Number.Type;
+  readonly UpdatedAt?: typeof Schema_Number.Type;
 };
 
 export const AcmeDomainValidationSummary = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AcmeDomainValidationArn: Schema.optionalKey(AcmeDomainValidationArn),
-      AcmeEndpointArn: Schema.optionalKey(AcmeEndpointArn),
-      DomainName: Schema.optionalKey(DomainName),
-      PrevalidationType: Schema.optionalKey(PrevalidationType),
-      PrevalidationDetails: Schema.optionalKey(PrevalidationDetails),
-      Status: Schema.optionalKey(AcmeDomainValidationStatus),
-      FailureDetails: Schema.optionalKey(FailureDetails),
-      CreatedAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+    Struct({
+      AcmeDomainValidationArn: optionalKey(AcmeDomainValidationArn),
+      AcmeEndpointArn: optionalKey(AcmeEndpointArn),
+      DomainName: optionalKey(DomainName),
+      PrevalidationType: optionalKey(PrevalidationType),
+      PrevalidationDetails: optionalKey(PrevalidationDetails),
+      Status: optionalKey(AcmeDomainValidationStatus),
+      FailureDetails: optionalKey(FailureDetails),
+      CreatedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      UpdatedAt: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite().annotate({ expected: "a finite number" }),
-        ),
+      UpdatedAt: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "AcmeDomainValidationSummary" }),
 );
@@ -3236,15 +5480,15 @@ export type AcmeDomainValidationSummary = {
   readonly PrevalidationDetails?: PrevalidationDetails;
   readonly Status?: AcmeDomainValidationStatus;
   readonly FailureDetails?: FailureDetails;
-  readonly CreatedAt?: typeof Schema.Number.Type;
-  readonly UpdatedAt?: typeof Schema.Number.Type;
+  readonly CreatedAt?: typeof Schema_Number.Type;
+  readonly UpdatedAt?: typeof Schema_Number.Type;
 };
 
 export const ValidationConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ValidationMethod: Schema.optionalKey(ValidationMethod),
-    ValidationChallenge: Schema.optionalKey(ValidationChallenge),
-    ValidationStatus: Schema.optionalKey(DomainStatus),
+  Struct({
+    ValidationMethod: optionalKey(ValidationMethod),
+    ValidationChallenge: optionalKey(ValidationChallenge),
+    ValidationStatus: optionalKey(DomainStatus),
   }).annotate({ identifier: "ValidationConfiguration" }),
 );
 
@@ -3254,11 +5498,27 @@ export type ValidationConfiguration = {
   readonly ValidationStatus?: DomainStatus;
 };
 
+export const ListInventoryUsagesOutput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Usages: Schema_Array(InventoryUsage).check(isMaxLength(100)),
+    NextToken: optionalKey(Schema_String),
+    TotalCount: Schema_Number.annotate({ format: "int64" }).check(isInt()),
+    TotalCountRelation: TotalCountRelation,
+  }),
+);
+
+export type ListInventoryUsagesOutput = {
+  readonly Usages: ReadonlyArray<InventoryUsage>;
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly TotalCount: typeof Schema_Number.Type;
+  readonly TotalCountRelation: TotalCountRelation;
+};
+
 export const CertificateSearchResult = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CertificateArn: Schema.optionalKey(Arn),
-    X509Attributes: Schema.optionalKey(X509Attributes),
-    CertificateMetadata: Schema.optionalKey(CertificateMetadata),
+  Struct({
+    CertificateArn: optionalKey(Arn),
+    X509Attributes: optionalKey(X509Attributes),
+    CertificateMetadata: optionalKey(CertificateMetadata),
   }).annotate({ identifier: "CertificateSearchResult" }),
 );
 
@@ -3268,16 +5528,64 @@ export type CertificateSearchResult = {
   readonly CertificateMetadata?: CertificateMetadata;
 };
 
+export const SearchInventoryInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Filter: optionalKey(InventoryFilterStatement),
+    SortBy: optionalKey(SortField),
+    SortOrder: optionalKey(InventorySortOrder),
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32" }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        isLessThanOrEqualTo(100).annotate({
+          expected: "a value less than or equal to 100",
+        }),
+      ),
+    ),
+    NextToken: optionalKey(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+    ),
+  }),
+);
+
+export type SearchInventoryInput = {
+  readonly Filter?: InventoryFilterStatement;
+  readonly SortBy?: SortField;
+  readonly SortOrder?: InventorySortOrder;
+  readonly MaxResults?: typeof Schema_Number.Type;
+  readonly NextToken?: typeof Schema_String.Type;
+};
+
+export const InventoryRelatedResource = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ResourceType: RelatedResourceType,
+    ResourceArn: ResourceArn,
+    IssuanceType: optionalKey(IssuanceType),
+    AssociationStatus: optionalKey(InventoryAssociationStatus),
+    Metadata: optionalKey(InventoryRelatedResourceMetadata),
+  }).annotate({ identifier: "InventoryRelatedResource" }),
+);
+
+export type InventoryRelatedResource = {
+  readonly ResourceType: RelatedResourceType;
+  readonly ResourceArn: ResourceArn;
+  readonly IssuanceType?: IssuanceType;
+  readonly AssociationStatus?: InventoryAssociationStatus;
+  readonly Metadata?: InventoryRelatedResourceMetadata;
+};
+
 export const CertificateFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union(
+  Union(
     [
-      Schema.Struct({
+      Struct({
         CertificateArn: Arn,
       }).annotate({ title: "CertificateArn" }),
-      Schema.Struct({
+      Struct({
         X509AttributeFilter: X509AttributeFilter,
       }).annotate({ title: "X509AttributeFilter" }),
-      Schema.Struct({
+      Struct({
         AcmCertificateMetadataFilter: AcmCertificateMetadataFilter,
       }).annotate({ title: "AcmCertificateMetadataFilter" }),
     ],
@@ -3300,8 +5608,8 @@ export type CertificateFilter =
 
 export const DescribeCertificateResponse = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Certificate: Schema.optionalKey(CertificateDetail),
+    Struct({
+      Certificate: optionalKey(CertificateDetail),
     }),
 );
 
@@ -3311,8 +5619,8 @@ export type DescribeCertificateResponse = {
 
 export const DescribeAcmeDomainValidationResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AcmeDomainValidation: Schema.optionalKey(AcmeDomainValidation),
+    Struct({
+      AcmeDomainValidation: optionalKey(AcmeDomainValidation),
     }),
   );
 
@@ -3322,26 +5630,24 @@ export type DescribeAcmeDomainValidationResponse = {
 
 export const ListAcmeDomainValidationsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AcmeDomainValidations: Schema.optionalKey(
-        Schema.Array(AcmeDomainValidationSummary),
+    Struct({
+      AcmeDomainValidations: optionalKey(
+        Schema_Array(AcmeDomainValidationSummary),
       ),
-      NextToken: Schema.optionalKey(Schema.String),
+      NextToken: optionalKey(Schema_String),
     }),
   );
 
 export type ListAcmeDomainValidationsResponse = {
   readonly AcmeDomainValidations?: ReadonlyArray<AcmeDomainValidationSummary>;
-  readonly NextToken?: typeof Schema.String.Type;
+  readonly NextToken?: typeof Schema_String.Type;
 };
 
 export const DomainValidationSummary = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     DomainName: DomainNameString,
-    ActiveValidationConfiguration: Schema.optionalKey(ValidationConfiguration),
-    RequestedValidationConfiguration: Schema.optionalKey(
-      ValidationConfiguration,
-    ),
+    ActiveValidationConfiguration: optionalKey(ValidationConfiguration),
+    RequestedValidationConfiguration: optionalKey(ValidationConfiguration),
   }).annotate({ identifier: "DomainValidationSummary" }),
 );
 
@@ -3352,9 +5658,9 @@ export type DomainValidationSummary = {
 };
 
 export const SearchCertificatesResponse = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Results: Schema.optionalKey(Schema.Array(CertificateSearchResult)),
-    NextToken: Schema.optionalKey(NextToken),
+  Struct({
+    Results: optionalKey(Schema_Array(CertificateSearchResult)),
+    NextToken: optionalKey(NextToken),
   }),
 );
 
@@ -3363,47 +5669,51 @@ export type SearchCertificatesResponse = {
   readonly NextToken?: NextToken;
 };
 
-export const CertificateFilterStatement: Schema.Codec<CertificateFilterStatement> =
+export const ListInventoryRelatedResourcesOutput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union(
+    Struct({
+      RelatedResources: Schema_Array(InventoryRelatedResource).check(
+        isMaxLength(100),
+      ),
+      NextToken: optionalKey(Schema_String),
+      TotalCount: Schema_Number.annotate({ format: "int64" }).check(isInt()),
+      TotalCountRelation: TotalCountRelation,
+    }),
+  );
+
+export type ListInventoryRelatedResourcesOutput = {
+  readonly RelatedResources: ReadonlyArray<InventoryRelatedResource>;
+  readonly NextToken?: typeof Schema_String.Type;
+  readonly TotalCount: typeof Schema_Number.Type;
+  readonly TotalCountRelation: TotalCountRelation;
+};
+
+export const CertificateFilterStatement: Codec<CertificateFilterStatement> =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union(
       [
-        Schema.Struct({
-          And: Schema.Array(
-            Schema.suspend(
-              (): Schema.Codec<CertificateFilterStatement> =>
+        Struct({
+          And: Schema_Array(
+            suspend(
+              (): Codec<CertificateFilterStatement> =>
                 CertificateFilterStatement,
             ),
-          ).check(
-            Schema.isMinLength(1).annotate({
-              expected: "a value with a length of at least 1",
-            }),
-            Schema.isMaxLength(15).annotate({
-              expected: "a value with a length of at most 15",
-            }),
-          ),
+          ).check(isMinLength(1), isMaxLength(15)),
         }).annotate({ title: "And" }),
-        Schema.Struct({
-          Or: Schema.Array(
-            Schema.suspend(
-              (): Schema.Codec<CertificateFilterStatement> =>
+        Struct({
+          Or: Schema_Array(
+            suspend(
+              (): Codec<CertificateFilterStatement> =>
                 CertificateFilterStatement,
             ),
-          ).check(
-            Schema.isMinLength(1).annotate({
-              expected: "a value with a length of at least 1",
-            }),
-            Schema.isMaxLength(15).annotate({
-              expected: "a value with a length of at most 15",
-            }),
-          ),
+          ).check(isMinLength(1), isMaxLength(15)),
         }).annotate({ title: "Or" }),
-        Schema.Struct({
-          Not: Schema.suspend(
-            (): Schema.Codec<CertificateFilterStatement> =>
-              CertificateFilterStatement,
+        Struct({
+          Not: suspend(
+            (): Codec<CertificateFilterStatement> => CertificateFilterStatement,
           ),
         }).annotate({ title: "Not" }),
-        Schema.Struct({
+        Struct({
           Filter: CertificateFilter,
         }).annotate({ title: "Filter" }),
       ],
@@ -3429,11 +5739,11 @@ export type CertificateFilterStatement =
 
 export const ListCertificateDomainValidationsResponse =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DomainValidationSummaryList: Schema.optionalKey(
-        Schema.Array(DomainValidationSummary),
+    Struct({
+      DomainValidationSummaryList: optionalKey(
+        Schema_Array(DomainValidationSummary),
       ),
-      NextToken: Schema.optionalKey(NextToken),
+      NextToken: optionalKey(NextToken),
     }),
   );
 
@@ -3443,29 +5753,28 @@ export type ListCertificateDomainValidationsResponse = {
 };
 
 export const SearchCertificatesRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FilterStatement: Schema.optionalKey(CertificateFilterStatement),
-    MaxResults: Schema.optionalKey(
-      Schema.Number.annotate({ format: "int32", default: 100 }).check(
-        Schema.isInt().annotate({ expected: "an integer" }),
-        Schema.isGreaterThanOrEqualTo(1).annotate({
+  Struct({
+    FilterStatement: optionalKey(CertificateFilterStatement),
+    MaxResults: optionalKey(
+      Schema_Number.annotate({ format: "int32", default: 100 }).check(
+        isInt(),
+        isGreaterThanOrEqualTo(1).annotate({
           expected: "a value greater than or equal to 1",
         }),
-        Schema.isLessThanOrEqualTo(500).annotate({
+        isLessThanOrEqualTo(500).annotate({
           expected: "a value less than or equal to 500",
         }),
       ),
     ),
-    NextToken: Schema.optionalKey(NextToken),
-    SortBy: Schema.optionalKey(
-      Schema.suspend(
-        (): Schema.Codec<SearchCertificatesSortBy> => SearchCertificatesSortBy,
+    NextToken: optionalKey(NextToken),
+    SortBy: optionalKey(
+      suspend(
+        (): Codec<SearchCertificatesSortBy> => SearchCertificatesSortBy,
       ).annotate({ default: "CREATED_AT" }),
     ),
-    SortOrder: Schema.optionalKey(
-      Schema.suspend(
-        (): Schema.Codec<SearchCertificatesSortOrder> =>
-          SearchCertificatesSortOrder,
+    SortOrder: optionalKey(
+      suspend(
+        (): Codec<SearchCertificatesSortOrder> => SearchCertificatesSortOrder,
       ).annotate({ default: "ASCENDING" }),
     ),
   }),
@@ -3473,7 +5782,7 @@ export const SearchCertificatesRequest = /* @__PURE__ */ initializeSchema(() =>
 
 export type SearchCertificatesRequest = {
   readonly FilterStatement?: CertificateFilterStatement;
-  readonly MaxResults?: typeof Schema.Number.Type;
+  readonly MaxResults?: typeof Schema_Number.Type;
   readonly NextToken?: NextToken;
   readonly SortBy?: SearchCertificatesSortBy;
   readonly SortOrder?: SearchCertificatesSortOrder;

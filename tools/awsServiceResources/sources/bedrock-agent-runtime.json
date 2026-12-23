@@ -2,8 +2,8 @@
   "serviceName": "BedrockAgentRuntime",
   "smithy": {
     "specification": "refs/aws-api-models/models/bedrock-agent-runtime/service/2023-07-26/bedrock-agent-runtime-2023-07-26.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "9a1113c477b1513f87350fb9ace378e4ad2a0810ec95cfbe064fc38cc41cb41a",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "3095ebe9cbba029571ce90aaf1321fb11cfb68c5ec53959c358422d6a44f0bac",
     "serviceId": "com.amazonaws.bedrockagentruntime#AmazonBedrockAgentRunTimeService",
     "corrections": [
       {

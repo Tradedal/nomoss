@@ -1,10 +1,3 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
 import type {
   GetCouponsCouponInput,
@@ -19,6 +12,13 @@ import {
   PostCouponsOperation,
   type PostCouponsOutput,
 } from "@nomoss/stripe-sdk/coupons";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import type { StripeCouponPropsEntity } from "../resourceInputs/StripeCouponPropsEntitySchema.js";
 import type { StripeCouponProps } from "../resourceInputs/StripeCouponPropsSchema.js";
 import {

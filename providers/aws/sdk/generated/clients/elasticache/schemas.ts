@@ -4,43 +4,43 @@
 import { awsXmlList, awsXmlStruct } from "@nomoss/aws-sdk/rest-xml-codecs";
 import { apply } from "effect/Function";
 import {
+  isMaxCodePoints,
+  isMaxLength,
+  isMinLength,
+  isPattern,
+  Literal,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  Literal as Schema_Literal,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   String as Schema_String,
-  Struct as Schema_Struct,
-  Union as Schema_Union,
+  Struct,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z][a-zA-Z0-9\\-]*$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z][a-zA-Z0-9\\-]*$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z]*$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z]*$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("\\S", "u")),
+  isPattern(new globalThis.RegExp("\\S", "u")),
 );
 
 const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^\\d+$", "u")),
+  isPattern(new globalThis.RegExp("^\\d+$", "u")),
 );
 
 export const CacheClusterNotFoundFault = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      message: Schema_optionalKey(Schema_String),
+    Struct({
+      message: optionalKey(Schema_String),
     }),
   ),
 );
@@ -131,7 +131,7 @@ export type UserNotFoundFault = typeof UserNotFoundFault.Type;
 
 export const AuthorizeCacheSecurityGroupIngressMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       CacheSecurityGroupName: Schema_String,
       EC2SecurityGroupName: Schema_String,
       EC2SecurityGroupOwnerId: Schema_String,
@@ -158,23 +158,17 @@ export type InvalidParameterCombinationException =
 
 export const BatchApplyUpdateActionMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      ReplicationGroupIds: Schema_optionalKey(
+    Struct({
+      ReplicationGroupIds: optionalKey(
         awsXmlList(
-          Schema_Array(Schema_String).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(20),
-          ),
+          Schema_Array(Schema_String).check(isMinLength(0), isMaxLength(20)),
           "member",
           true,
         ),
       ),
-      CacheClusterIds: Schema_optionalKey(
+      CacheClusterIds: optionalKey(
         awsXmlList(
-          Schema_Array(Schema_String).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(20),
-          ),
+          Schema_Array(Schema_String).check(isMinLength(0), isMaxLength(20)),
           "member",
           true,
         ),
@@ -197,10 +191,10 @@ export type BatchStopUpdateActionMessage =
 
 export const CompleteMigrationMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ReplicationGroupId: Schema_optionalKey(Schema_String),
-      ServerlessCacheName: Schema_optionalKey(Schema_String),
-      Force: Schema_optionalKey(Schema_Boolean),
+    Struct({
+      ReplicationGroupId: optionalKey(Schema_String),
+      ServerlessCacheName: optionalKey(Schema_String),
+      Force: optionalKey(Schema_Boolean),
     }),
   ),
 );
@@ -409,13 +403,13 @@ export type UserGroupQuotaExceededFault =
 
 export const DecreaseNodeGroupsInGlobalReplicationGroupMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       GlobalReplicationGroupId: Schema_String,
       NodeGroupCount: Schema_Number.check(Schema_isFinite()),
-      GlobalNodeGroupsToRemove: Schema_optionalKey(
+      GlobalNodeGroupsToRemove: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "GlobalNodeGroupId", true),
       ),
-      GlobalNodeGroupsToRetain: Schema_optionalKey(
+      GlobalNodeGroupsToRetain: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "GlobalNodeGroupId", true),
       ),
       ApplyImmediately: Schema_Boolean,
@@ -430,9 +424,9 @@ export const NoOperationFault = CacheClusterNotFoundFault;
 export type NoOperationFault = typeof NoOperationFault.Type;
 
 export const DeleteCacheClusterMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     CacheClusterId: Schema_String,
-    FinalSnapshotIdentifier: Schema_optionalKey(Schema_String),
+    FinalSnapshotIdentifier: optionalKey(Schema_String),
   }),
 );
 
@@ -440,7 +434,7 @@ export type DeleteCacheClusterMessage = typeof DeleteCacheClusterMessage.Type;
 
 export const DeleteCacheParameterGroupMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       CacheParameterGroupName: Schema_String,
     }),
   );
@@ -450,7 +444,7 @@ export type DeleteCacheParameterGroupMessage =
 
 export const DeleteCacheSecurityGroupMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       CacheSecurityGroupName: Schema_String,
     }),
 );
@@ -460,7 +454,7 @@ export type DeleteCacheSecurityGroupMessage =
 
 export const DeleteCacheSubnetGroupMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       CacheSubnetGroupName: Schema_String,
     }),
 );
@@ -474,7 +468,7 @@ export type CacheSubnetGroupInUse = typeof CacheSubnetGroupInUse.Type;
 
 export const DeleteGlobalReplicationGroupMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       GlobalReplicationGroupId: Schema_String,
       RetainPrimaryReplicationGroup: Schema_Boolean,
     }),
@@ -485,10 +479,10 @@ export type DeleteGlobalReplicationGroupMessage =
 
 export const DeleteReplicationGroupMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ReplicationGroupId: Schema_String,
-      RetainPrimaryCluster: Schema_optionalKey(Schema_Boolean),
-      FinalSnapshotIdentifier: Schema_optionalKey(Schema_String),
+      RetainPrimaryCluster: optionalKey(Schema_Boolean),
+      FinalSnapshotIdentifier: optionalKey(Schema_String),
     }),
 );
 
@@ -497,9 +491,9 @@ export type DeleteReplicationGroupMessage =
 
 export const DeleteServerlessCacheRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ServerlessCacheName: Schema_String,
-      FinalSnapshotName: Schema_optionalKey(Schema_String),
+      FinalSnapshotName: optionalKey(Schema_String),
     }),
 );
 
@@ -508,7 +502,7 @@ export type DeleteServerlessCacheRequest =
 
 export const DeleteServerlessCacheSnapshotRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ServerlessCacheSnapshotName: Schema_String,
     }),
   );
@@ -517,7 +511,7 @@ export type DeleteServerlessCacheSnapshotRequest =
   typeof DeleteServerlessCacheSnapshotRequest.Type;
 
 export const DeleteSnapshotMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     SnapshotName: Schema_String,
   }),
 );
@@ -534,7 +528,7 @@ export const InvalidUserStateFault = CacheClusterNotFoundFault;
 export type InvalidUserStateFault = typeof InvalidUserStateFault.Type;
 
 export const DeleteUserGroupMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     UserGroupId: Schema_String,
   }),
 );
@@ -544,13 +538,12 @@ export type DeleteUserGroupMessage = typeof DeleteUserGroupMessage.Type;
 export const DescribeCacheClustersMessage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        CacheClusterId: Schema_optionalKey(Schema_String),
-        MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        Marker: Schema_optionalKey(Schema_String),
-        ShowCacheNodeInfo: Schema_optionalKey(Schema_Boolean),
-        ShowCacheClustersNotInReplicationGroups:
-          Schema_optionalKey(Schema_Boolean),
+      Struct({
+        CacheClusterId: optionalKey(Schema_String),
+        MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Marker: optionalKey(Schema_String),
+        ShowCacheNodeInfo: optionalKey(Schema_Boolean),
+        ShowCacheClustersNotInReplicationGroups: optionalKey(Schema_Boolean),
       }),
     ),
 );
@@ -561,13 +554,13 @@ export type DescribeCacheClustersMessage =
 export const DescribeCacheEngineVersionsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        Engine: Schema_optionalKey(Schema_String),
-        EngineVersion: Schema_optionalKey(Schema_String),
-        CacheParameterGroupFamily: Schema_optionalKey(Schema_String),
-        MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        Marker: Schema_optionalKey(Schema_String),
-        DefaultOnly: Schema_optionalKey(Schema_Boolean),
+      Struct({
+        Engine: optionalKey(Schema_String),
+        EngineVersion: optionalKey(Schema_String),
+        CacheParameterGroupFamily: optionalKey(Schema_String),
+        MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Marker: optionalKey(Schema_String),
+        DefaultOnly: optionalKey(Schema_Boolean),
       }),
     ),
   );
@@ -578,10 +571,10 @@ export type DescribeCacheEngineVersionsMessage =
 export const DescribeCacheParameterGroupsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        CacheParameterGroupName: Schema_optionalKey(Schema_String),
-        MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        Marker: Schema_optionalKey(Schema_String),
+      Struct({
+        CacheParameterGroupName: optionalKey(Schema_String),
+        MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Marker: optionalKey(Schema_String),
       }),
     ),
   );
@@ -591,11 +584,11 @@ export type DescribeCacheParameterGroupsMessage =
 
 export const DescribeCacheParametersMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       CacheParameterGroupName: Schema_String,
-      Source: Schema_optionalKey(Schema_String),
-      MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Marker: Schema_optionalKey(Schema_String),
+      Source: optionalKey(Schema_String),
+      MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Marker: optionalKey(Schema_String),
     }),
 );
 
@@ -605,10 +598,10 @@ export type DescribeCacheParametersMessage =
 export const DescribeCacheSecurityGroupsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        CacheSecurityGroupName: Schema_optionalKey(Schema_String),
-        MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        Marker: Schema_optionalKey(Schema_String),
+      Struct({
+        CacheSecurityGroupName: optionalKey(Schema_String),
+        MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Marker: optionalKey(Schema_String),
       }),
     ),
   );
@@ -619,10 +612,10 @@ export type DescribeCacheSecurityGroupsMessage =
 export const DescribeCacheSubnetGroupsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        CacheSubnetGroupName: Schema_optionalKey(Schema_String),
-        MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        Marker: Schema_optionalKey(Schema_String),
+      Struct({
+        CacheSubnetGroupName: optionalKey(Schema_String),
+        MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Marker: optionalKey(Schema_String),
       }),
     ),
   );
@@ -632,10 +625,10 @@ export type DescribeCacheSubnetGroupsMessage =
 
 export const DescribeEngineDefaultParametersMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       CacheParameterGroupFamily: Schema_String,
-      MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Marker: Schema_optionalKey(Schema_String),
+      MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Marker: optionalKey(Schema_String),
     }),
   );
 
@@ -645,11 +638,11 @@ export type DescribeEngineDefaultParametersMessage =
 export const DescribeGlobalReplicationGroupsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        GlobalReplicationGroupId: Schema_optionalKey(Schema_String),
-        MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        Marker: Schema_optionalKey(Schema_String),
-        ShowMemberInfo: Schema_optionalKey(Schema_Boolean),
+      Struct({
+        GlobalReplicationGroupId: optionalKey(Schema_String),
+        MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Marker: optionalKey(Schema_String),
+        ShowMemberInfo: optionalKey(Schema_Boolean),
       }),
     ),
   );
@@ -660,10 +653,10 @@ export type DescribeGlobalReplicationGroupsMessage =
 export const DescribeReplicationGroupsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        ReplicationGroupId: Schema_optionalKey(Schema_String),
-        MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        Marker: Schema_optionalKey(Schema_String),
+      Struct({
+        ReplicationGroupId: optionalKey(Schema_String),
+        MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Marker: optionalKey(Schema_String),
       }),
     ),
   );
@@ -674,15 +667,15 @@ export type DescribeReplicationGroupsMessage =
 export const DescribeReservedCacheNodesMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        ReservedCacheNodeId: Schema_optionalKey(Schema_String),
-        ReservedCacheNodesOfferingId: Schema_optionalKey(Schema_String),
-        CacheNodeType: Schema_optionalKey(Schema_String),
-        Duration: Schema_optionalKey(Schema_String),
-        ProductDescription: Schema_optionalKey(Schema_String),
-        OfferingType: Schema_optionalKey(Schema_String),
-        MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        Marker: Schema_optionalKey(Schema_String),
+      Struct({
+        ReservedCacheNodeId: optionalKey(Schema_String),
+        ReservedCacheNodesOfferingId: optionalKey(Schema_String),
+        CacheNodeType: optionalKey(Schema_String),
+        Duration: optionalKey(Schema_String),
+        ProductDescription: optionalKey(Schema_String),
+        OfferingType: optionalKey(Schema_String),
+        MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Marker: optionalKey(Schema_String),
       }),
     ),
   );
@@ -693,14 +686,14 @@ export type DescribeReservedCacheNodesMessage =
 export const DescribeReservedCacheNodesOfferingsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        ReservedCacheNodesOfferingId: Schema_optionalKey(Schema_String),
-        CacheNodeType: Schema_optionalKey(Schema_String),
-        Duration: Schema_optionalKey(Schema_String),
-        ProductDescription: Schema_optionalKey(Schema_String),
-        OfferingType: Schema_optionalKey(Schema_String),
-        MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        Marker: Schema_optionalKey(Schema_String),
+      Struct({
+        ReservedCacheNodesOfferingId: optionalKey(Schema_String),
+        CacheNodeType: optionalKey(Schema_String),
+        Duration: optionalKey(Schema_String),
+        ProductDescription: optionalKey(Schema_String),
+        OfferingType: optionalKey(Schema_String),
+        MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Marker: optionalKey(Schema_String),
       }),
     ),
   );
@@ -717,12 +710,12 @@ export type ReservedCacheNodesOfferingNotFoundFault =
 export const DescribeServerlessCacheSnapshotsRequest =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        ServerlessCacheName: Schema_optionalKey(Schema_String),
-        ServerlessCacheSnapshotName: Schema_optionalKey(Schema_String),
-        SnapshotType: Schema_optionalKey(Schema_String),
-        NextToken: Schema_optionalKey(Schema_String),
-        MaxResults: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
+      Struct({
+        ServerlessCacheName: optionalKey(Schema_String),
+        ServerlessCacheSnapshotName: optionalKey(Schema_String),
+        SnapshotType: optionalKey(Schema_String),
+        NextToken: optionalKey(Schema_String),
+        MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
       }),
     ),
   );
@@ -733,10 +726,10 @@ export type DescribeServerlessCacheSnapshotsRequest =
 export const DescribeServerlessCachesRequest = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        ServerlessCacheName: Schema_optionalKey(Schema_String),
-        MaxResults: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        NextToken: Schema_optionalKey(Schema_String),
+      Struct({
+        ServerlessCacheName: optionalKey(Schema_String),
+        MaxResults: optionalKey(Schema_Number.check(Schema_isFinite())),
+        NextToken: optionalKey(Schema_String),
       }),
     ),
 );
@@ -746,14 +739,14 @@ export type DescribeServerlessCachesRequest =
 
 export const DescribeSnapshotsMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ReplicationGroupId: Schema_optionalKey(Schema_String),
-      CacheClusterId: Schema_optionalKey(Schema_String),
-      SnapshotName: Schema_optionalKey(Schema_String),
-      SnapshotSource: Schema_optionalKey(Schema_String),
-      Marker: Schema_optionalKey(Schema_String),
-      MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      ShowNodeGroupConfig: Schema_optionalKey(Schema_Boolean),
+    Struct({
+      ReplicationGroupId: optionalKey(Schema_String),
+      CacheClusterId: optionalKey(Schema_String),
+      SnapshotName: optionalKey(Schema_String),
+      SnapshotSource: optionalKey(Schema_String),
+      Marker: optionalKey(Schema_String),
+      MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+      ShowNodeGroupConfig: optionalKey(Schema_Boolean),
     }),
   ),
 );
@@ -762,10 +755,10 @@ export type DescribeSnapshotsMessage = typeof DescribeSnapshotsMessage.Type;
 
 export const DescribeUserGroupsMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      UserGroupId: Schema_optionalKey(Schema_String),
-      MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Marker: Schema_optionalKey(Schema_String),
+    Struct({
+      UserGroupId: optionalKey(Schema_String),
+      MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Marker: optionalKey(Schema_String),
     }),
   ),
 );
@@ -774,7 +767,7 @@ export type DescribeUserGroupsMessage = typeof DescribeUserGroupsMessage.Type;
 
 export const DisassociateGlobalReplicationGroupMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       GlobalReplicationGroupId: Schema_String,
       ReplicationGroupId: Schema_String,
       ReplicationGroupRegion: Schema_String,
@@ -786,7 +779,7 @@ export type DisassociateGlobalReplicationGroupMessage =
 
 export const ExportServerlessCacheSnapshotRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ServerlessCacheSnapshotName: Schema_String,
       S3BucketName: Schema_String,
     }),
@@ -797,7 +790,7 @@ export type ExportServerlessCacheSnapshotRequest =
 
 export const FailoverGlobalReplicationGroupMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       GlobalReplicationGroupId: Schema_String,
       PrimaryRegion: Schema_String,
       PrimaryReplicationGroupId: Schema_String,
@@ -814,9 +807,9 @@ export type InvalidKMSKeyFault = typeof InvalidKMSKeyFault.Type;
 export const ListAllowedNodeTypeModificationsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        CacheClusterId: Schema_optionalKey(Schema_String),
-        ReplicationGroupId: Schema_optionalKey(Schema_String),
+      Struct({
+        CacheClusterId: optionalKey(Schema_String),
+        ReplicationGroupId: optionalKey(Schema_String),
       }),
     ),
   );
@@ -827,11 +820,11 @@ export type ListAllowedNodeTypeModificationsMessage =
 export const AllowedNodeTypeModificationsMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        ScaleUpModifications: Schema_optionalKey(
+      Struct({
+        ScaleUpModifications: optionalKey(
           awsXmlList(Schema_Array(Schema_String), "member", true),
         ),
-        ScaleDownModifications: Schema_optionalKey(
+        ScaleDownModifications: optionalKey(
           awsXmlList(Schema_Array(Schema_String), "member", true),
         ),
       }),
@@ -842,7 +835,7 @@ export type AllowedNodeTypeModificationsMessage =
   typeof AllowedNodeTypeModificationsMessage.Type;
 
 export const ListTagsForResourceMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceName: Schema_String,
   }),
 );
@@ -852,8 +845,8 @@ export type ListTagsForResourceMessage = typeof ListTagsForResourceMessage.Type;
 export const CacheParameterGroupNameMessage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        CacheParameterGroupName: Schema_optionalKey(Schema_String),
+      Struct({
+        CacheParameterGroupName: optionalKey(Schema_String),
       }),
     ),
 );
@@ -863,10 +856,10 @@ export type CacheParameterGroupNameMessage =
 
 export const ModifyCacheSubnetGroupMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       CacheSubnetGroupName: Schema_String,
-      CacheSubnetGroupDescription: Schema_optionalKey(Schema_String),
-      SubnetIds: Schema_optionalKey(
+      CacheSubnetGroupDescription: optionalKey(Schema_String),
+      SubnetIds: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "SubnetIdentifier", true),
       ),
     }),
@@ -881,15 +874,15 @@ export type SubnetInUse = typeof SubnetInUse.Type;
 
 export const ModifyGlobalReplicationGroupMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       GlobalReplicationGroupId: Schema_String,
       ApplyImmediately: Schema_Boolean,
-      CacheNodeType: Schema_optionalKey(Schema_String),
-      Engine: Schema_optionalKey(Schema_String),
-      EngineVersion: Schema_optionalKey(Schema_String),
-      CacheParameterGroupName: Schema_optionalKey(Schema_String),
-      GlobalReplicationGroupDescription: Schema_optionalKey(Schema_String),
-      AutomaticFailoverEnabled: Schema_optionalKey(Schema_Boolean),
+      CacheNodeType: optionalKey(Schema_String),
+      Engine: optionalKey(Schema_String),
+      EngineVersion: optionalKey(Schema_String),
+      CacheParameterGroupName: optionalKey(Schema_String),
+      GlobalReplicationGroupDescription: optionalKey(Schema_String),
+      AutomaticFailoverEnabled: optionalKey(Schema_Boolean),
     }),
   );
 
@@ -914,7 +907,7 @@ export type ReservedCacheNodeQuotaExceededFault =
 
 export const RebalanceSlotsInGlobalReplicationGroupMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       GlobalReplicationGroupId: Schema_String,
       ApplyImmediately: Schema_Boolean,
     }),
@@ -924,7 +917,7 @@ export type RebalanceSlotsInGlobalReplicationGroupMessage =
   typeof RebalanceSlotsInGlobalReplicationGroupMessage.Type;
 
 export const RebootCacheClusterMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     CacheClusterId: Schema_String,
     CacheNodeIdsToReboot: awsXmlList(
       Schema_Array(Schema_String),
@@ -938,7 +931,7 @@ export type RebootCacheClusterMessage = typeof RebootCacheClusterMessage.Type;
 
 export const RemoveTagsFromResourceMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ResourceName: Schema_String,
       TagKeys: awsXmlList(Schema_Array(Schema_String), "member", true),
     }),
@@ -968,7 +961,7 @@ export type ReplicationGroupAlreadyUnderMigrationFault =
   typeof ReplicationGroupAlreadyUnderMigrationFault.Type;
 
 export const StopMigrationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ServerlessCacheName: Schema_String,
   }),
 );
@@ -991,9 +984,9 @@ export type TestFailoverNotAvailableFault =
 
 export const Tag = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Key: Schema_optionalKey(Schema_String),
-      Value: Schema_optionalKey(Schema_String),
+    Struct({
+      Key: optionalKey(Schema_String),
+      Value: optionalKey(Schema_String),
     }).annotate({ identifier: "Tag" }),
   ),
 );
@@ -1002,12 +995,12 @@ export type Tag = typeof Tag.Type;
 
 export const UnprocessedUpdateAction = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ReplicationGroupId: Schema_optionalKey(Schema_String),
-      CacheClusterId: Schema_optionalKey(Schema_String),
-      ServiceUpdateName: Schema_optionalKey(Schema_String),
-      ErrorType: Schema_optionalKey(Schema_String),
-      ErrorMessage: Schema_optionalKey(Schema_String),
+    Struct({
+      ReplicationGroupId: optionalKey(Schema_String),
+      CacheClusterId: optionalKey(Schema_String),
+      ServiceUpdateName: optionalKey(Schema_String),
+      ErrorType: optionalKey(Schema_String),
+      ErrorMessage: optionalKey(Schema_String),
     }).annotate({ identifier: "UnprocessedUpdateAction" }),
   ),
 );
@@ -1015,35 +1008,31 @@ export const UnprocessedUpdateAction = /* @__PURE__ */ initializeSchema(() =>
 export type UnprocessedUpdateAction = typeof UnprocessedUpdateAction.Type;
 
 export const AZMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("single-az"),
-    Schema_Literal("cross-az"),
-  ]).annotate({ identifier: "AZMode" }),
+  Union([Literal("single-az"), Literal("cross-az")]).annotate({
+    identifier: "AZMode",
+  }),
 );
 
 export type AZMode = typeof AZMode.Type;
 
 export const OutpostMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("single-outpost"),
-    Schema_Literal("cross-outpost"),
-  ]).annotate({ identifier: "OutpostMode" }),
+  Union([Literal("single-outpost"), Literal("cross-outpost")]).annotate({
+    identifier: "OutpostMode",
+  }),
 );
 
 export type OutpostMode = typeof OutpostMode.Type;
 
 export const NetworkType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("ipv4"),
-    Schema_Literal("ipv6"),
-    Schema_Literal("dual_stack"),
-  ]).annotate({ identifier: "NetworkType" }),
+  Union([Literal("ipv4"), Literal("ipv6"), Literal("dual_stack")]).annotate({
+    identifier: "NetworkType",
+  }),
 );
 
 export type NetworkType = typeof NetworkType.Type;
 
 export const IpDiscovery = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("ipv4"), Schema_Literal("ipv6")]).annotate({
+  Union([Literal("ipv4"), Literal("ipv6")]).annotate({
     identifier: "IpDiscovery",
   }),
 );
@@ -1052,12 +1041,12 @@ export type IpDiscovery = typeof IpDiscovery.Type;
 
 export const CacheParameterGroup = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      CacheParameterGroupName: Schema_optionalKey(Schema_String),
-      CacheParameterGroupFamily: Schema_optionalKey(Schema_String),
-      Description: Schema_optionalKey(Schema_String),
-      IsGlobal: Schema_optionalKey(Schema_Boolean),
-      ARN: Schema_optionalKey(Schema_String),
+    Struct({
+      CacheParameterGroupName: optionalKey(Schema_String),
+      CacheParameterGroupFamily: optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
+      IsGlobal: optionalKey(Schema_Boolean),
+      ARN: optionalKey(Schema_String),
     }).annotate({ identifier: "CacheParameterGroup" }),
   ),
 );
@@ -1066,7 +1055,7 @@ export type CacheParameterGroup = typeof CacheParameterGroup.Type;
 
 export const UserGroupId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
+    isMinLength(1),
     schemaPattern.annotate({ identifier: "UserGroupId" }),
   ),
 );
@@ -1074,37 +1063,36 @@ export const UserGroupId = /* @__PURE__ */ initializeSchema(() =>
 export type UserGroupId = typeof UserGroupId.Type;
 
 export const TransitEncryptionMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("preferred"),
-    Schema_Literal("required"),
-  ]).annotate({ identifier: "TransitEncryptionMode" }),
+  Union([Literal("preferred"), Literal("required")]).annotate({
+    identifier: "TransitEncryptionMode",
+  }),
 );
 
 export type TransitEncryptionMode = typeof TransitEncryptionMode.Type;
 
 export const ClusterMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("enabled"),
-    Schema_Literal("disabled"),
-    Schema_Literal("compatible"),
+  Union([
+    Literal("enabled"),
+    Literal("disabled"),
+    Literal("compatible"),
   ]).annotate({ identifier: "ClusterMode" }),
 );
 
 export type ClusterMode = typeof ClusterMode.Type;
 
 export const Durability = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("default"),
-    Schema_Literal("async"),
-    Schema_Literal("sync"),
-    Schema_Literal("disabled"),
+  Union([
+    Literal("default"),
+    Literal("async"),
+    Literal("sync"),
+    Literal("disabled"),
   ]).annotate({ identifier: "Durability" }),
 );
 
 export type Durability = typeof Durability.Type;
 
 export const ConnectionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("vpc"), Schema_Literal("public")]).annotate({
+  Union([Literal("vpc"), Literal("public")]).annotate({
     identifier: "ConnectionType",
   }),
 );
@@ -1113,7 +1101,7 @@ export type ConnectionType = typeof ConnectionType.Type;
 
 export const UserId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
+    isMinLength(1),
     schemaPattern.annotate({ identifier: "UserId" }),
   ),
 );
@@ -1121,9 +1109,7 @@ export const UserId = /* @__PURE__ */ initializeSchema(() =>
 export type UserId = typeof UserId.Type;
 
 export const UserName = /* @__PURE__ */ initializeSchema(() =>
-  Schema_String.check(
-    Schema_isMinLength(1).annotate({ identifier: "UserName" }),
-  ),
+  Schema_String.check(isMinLength(1).annotate({ identifier: "UserName" })),
 );
 
 export type UserName = typeof UserName.Type;
@@ -1142,12 +1128,12 @@ export type AccessString = typeof AccessString.Type;
 
 export const CacheEngineVersion = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Engine: Schema_optionalKey(Schema_String),
-      EngineVersion: Schema_optionalKey(Schema_String),
-      CacheParameterGroupFamily: Schema_optionalKey(Schema_String),
-      CacheEngineDescription: Schema_optionalKey(Schema_String),
-      CacheEngineVersionDescription: Schema_optionalKey(Schema_String),
+    Struct({
+      Engine: optionalKey(Schema_String),
+      EngineVersion: optionalKey(Schema_String),
+      CacheParameterGroupFamily: optionalKey(Schema_String),
+      CacheEngineDescription: optionalKey(Schema_String),
+      CacheEngineVersionDescription: optionalKey(Schema_String),
     }).annotate({ identifier: "CacheEngineVersion" }),
   ),
 );
@@ -1155,26 +1141,26 @@ export const CacheEngineVersion = /* @__PURE__ */ initializeSchema(() =>
 export type CacheEngineVersion = typeof CacheEngineVersion.Type;
 
 export const SourceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("cache-cluster"),
-    Schema_Literal("cache-parameter-group"),
-    Schema_Literal("cache-security-group"),
-    Schema_Literal("cache-subnet-group"),
-    Schema_Literal("replication-group"),
-    Schema_Literal("serverless-cache"),
-    Schema_Literal("serverless-cache-snapshot"),
-    Schema_Literal("user"),
-    Schema_Literal("user-group"),
+  Union([
+    Literal("cache-cluster"),
+    Literal("cache-parameter-group"),
+    Literal("cache-security-group"),
+    Literal("cache-subnet-group"),
+    Literal("replication-group"),
+    Literal("serverless-cache"),
+    Literal("serverless-cache-snapshot"),
+    Literal("user"),
+    Literal("user-group"),
   ]).annotate({ identifier: "SourceType" }),
 );
 
 export type SourceType = typeof SourceType.Type;
 
 export const ServiceUpdateStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("available"),
-    Schema_Literal("cancelled"),
-    Schema_Literal("expired"),
+  Union([
+    Literal("available"),
+    Literal("cancelled"),
+    Literal("expired"),
   ]).annotate({ identifier: "ServiceUpdateStatus" }),
 );
 
@@ -1182,13 +1168,9 @@ export type ServiceUpdateStatus = typeof ServiceUpdateStatus.Type;
 
 export const TimeRangeFilter = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      StartTime: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
-      EndTime: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
+    Struct({
+      StartTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      EndTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
     }).annotate({ identifier: "TimeRangeFilter" }),
   ),
 );
@@ -1196,16 +1178,16 @@ export const TimeRangeFilter = /* @__PURE__ */ initializeSchema(() =>
 export type TimeRangeFilter = typeof TimeRangeFilter.Type;
 
 export const UpdateActionStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("not-applied"),
-    Schema_Literal("waiting-to-start"),
-    Schema_Literal("in-progress"),
-    Schema_Literal("stopping"),
-    Schema_Literal("stopped"),
-    Schema_Literal("complete"),
-    Schema_Literal("scheduling"),
-    Schema_Literal("scheduled"),
-    Schema_Literal("not-applicable"),
+  Union([
+    Literal("not-applied"),
+    Literal("waiting-to-start"),
+    Literal("in-progress"),
+    Literal("stopping"),
+    Literal("stopped"),
+    Literal("complete"),
+    Literal("scheduling"),
+    Literal("scheduled"),
+    Literal("not-applicable"),
   ]).annotate({ identifier: "UpdateActionStatus" }),
 );
 
@@ -1213,11 +1195,9 @@ export type UpdateActionStatus = typeof UpdateActionStatus.Type;
 
 export const AuthTokenUpdateStrategyType = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("SET"),
-      Schema_Literal("ROTATE"),
-      Schema_Literal("DELETE"),
-    ]).annotate({ identifier: "AuthTokenUpdateStrategyType" }),
+    Union([Literal("SET"), Literal("ROTATE"), Literal("DELETE")]).annotate({
+      identifier: "AuthTokenUpdateStrategyType",
+    }),
 );
 
 export type AuthTokenUpdateStrategyType =
@@ -1225,13 +1205,9 @@ export type AuthTokenUpdateStrategyType =
 
 export const ScaleConfig = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ScalePercentage: Schema_optionalKey(
-        Schema_Number.check(Schema_isFinite()),
-      ),
-      ScaleIntervalMinutes: Schema_optionalKey(
-        Schema_Number.check(Schema_isFinite()),
-      ),
+    Struct({
+      ScalePercentage: optionalKey(Schema_Number.check(Schema_isFinite())),
+      ScaleIntervalMinutes: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).annotate({ identifier: "ScaleConfig" }),
   ),
 );
@@ -1240,9 +1216,9 @@ export type ScaleConfig = typeof ScaleConfig.Type;
 
 export const ParameterNameValue = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ParameterName: Schema_optionalKey(Schema_String),
-      ParameterValue: Schema_optionalKey(Schema_String),
+    Struct({
+      ParameterName: optionalKey(Schema_String),
+      ParameterValue: optionalKey(Schema_String),
     }).annotate({ identifier: "ParameterNameValue" }),
   ),
 );
@@ -1251,8 +1227,8 @@ export type ParameterNameValue = typeof ParameterNameValue.Type;
 
 export const AllowedNodeGroupId = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.check(
-    Schema_isMinLength(1),
-    Schema_isMaxCodePoints(4),
+    isMinLength(1),
+    isMaxCodePoints(4),
     schemaPattern_4.annotate({ identifier: "AllowedNodeGroupId" }),
   ),
 );
@@ -1261,9 +1237,9 @@ export type AllowedNodeGroupId = typeof AllowedNodeGroupId.Type;
 
 export const CustomerNodeEndpoint = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Address: Schema_optionalKey(Schema_String),
-      Port: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
+    Struct({
+      Address: optionalKey(Schema_String),
+      Port: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).annotate({ identifier: "CustomerNodeEndpoint" }),
   ),
 );
@@ -1272,10 +1248,10 @@ export type CustomerNodeEndpoint = typeof CustomerNodeEndpoint.Type;
 
 export const EC2SecurityGroup = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Status: Schema_optionalKey(Schema_String),
-      EC2SecurityGroupName: Schema_optionalKey(Schema_String),
-      EC2SecurityGroupOwnerId: Schema_optionalKey(Schema_String),
+    Struct({
+      Status: optionalKey(Schema_String),
+      EC2SecurityGroupName: optionalKey(Schema_String),
+      EC2SecurityGroupOwnerId: optionalKey(Schema_String),
     }).annotate({ identifier: "EC2SecurityGroup" }),
   ),
 );
@@ -1284,9 +1260,9 @@ export type EC2SecurityGroup = typeof EC2SecurityGroup.Type;
 
 export const GlobalReplicationGroupInfo = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      GlobalReplicationGroupId: Schema_optionalKey(Schema_String),
-      GlobalReplicationGroupMemberRole: Schema_optionalKey(Schema_String),
+    Struct({
+      GlobalReplicationGroupId: optionalKey(Schema_String),
+      GlobalReplicationGroupMemberRole: optionalKey(Schema_String),
     }).annotate({ identifier: "GlobalReplicationGroupInfo" }),
   ),
 );
@@ -1294,30 +1270,29 @@ export const GlobalReplicationGroupInfo = /* @__PURE__ */ initializeSchema(() =>
 export type GlobalReplicationGroupInfo = typeof GlobalReplicationGroupInfo.Type;
 
 export const AutomaticFailoverStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("enabled"),
-    Schema_Literal("disabled"),
-    Schema_Literal("enabling"),
-    Schema_Literal("disabling"),
+  Union([
+    Literal("enabled"),
+    Literal("disabled"),
+    Literal("enabling"),
+    Literal("disabling"),
   ]).annotate({ identifier: "AutomaticFailoverStatus" }),
 );
 
 export type AutomaticFailoverStatus = typeof AutomaticFailoverStatus.Type;
 
 export const MultiAZStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("enabled"),
-    Schema_Literal("disabled"),
-  ]).annotate({ identifier: "MultiAZStatus" }),
+  Union([Literal("enabled"), Literal("disabled")]).annotate({
+    identifier: "MultiAZStatus",
+  }),
 );
 
 export type MultiAZStatus = typeof MultiAZStatus.Type;
 
 export const Endpoint = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Address: Schema_optionalKey(Schema_String),
-      Port: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
+    Struct({
+      Address: optionalKey(Schema_String),
+      Port: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).annotate({ identifier: "Endpoint" }),
   ),
 );
@@ -1325,30 +1300,27 @@ export const Endpoint = /* @__PURE__ */ initializeSchema(() =>
 export type Endpoint = typeof Endpoint.Type;
 
 export const StorageEncryptionType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("none"),
-    Schema_Literal("sse-elasticache"),
-    Schema_Literal("sse-kms"),
+  Union([
+    Literal("none"),
+    Literal("sse-elasticache"),
+    Literal("sse-kms"),
   ]).annotate({ identifier: "StorageEncryptionType" }),
 );
 
 export type StorageEncryptionType = typeof StorageEncryptionType.Type;
 
 export const DataTieringStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("enabled"),
-    Schema_Literal("disabled"),
-  ]).annotate({ identifier: "DataTieringStatus" }),
+  Union([Literal("enabled"), Literal("disabled")]).annotate({
+    identifier: "DataTieringStatus",
+  }),
 );
 
 export type DataTieringStatus = typeof DataTieringStatus.Type;
 
 export const EffectiveDurability = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("async"),
-    Schema_Literal("sync"),
-    Schema_Literal("disabled"),
-  ]).annotate({ identifier: "EffectiveDurability" }),
+  Union([Literal("async"), Literal("sync"), Literal("disabled")]).annotate({
+    identifier: "EffectiveDurability",
+  }),
 );
 
 export type EffectiveDurability = typeof EffectiveDurability.Type;
@@ -1356,10 +1328,10 @@ export type EffectiveDurability = typeof EffectiveDurability.Type;
 export const ServerlessCacheConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        ServerlessCacheName: Schema_optionalKey(Schema_String),
-        Engine: Schema_optionalKey(Schema_String),
-        MajorEngineVersion: Schema_optionalKey(Schema_String),
+      Struct({
+        ServerlessCacheName: optionalKey(Schema_String),
+        Engine: optionalKey(Schema_String),
+        MajorEngineVersion: optionalKey(Schema_String),
       }).annotate({ identifier: "ServerlessCacheConfiguration" }),
     ),
 );
@@ -1368,25 +1340,23 @@ export type ServerlessCacheConfiguration =
   typeof ServerlessCacheConfiguration.Type;
 
 export const LogType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("slow-log"),
-    Schema_Literal("engine-log"),
-  ]).annotate({ identifier: "LogType" }),
+  Union([Literal("slow-log"), Literal("engine-log")]).annotate({
+    identifier: "LogType",
+  }),
 );
 
 export type LogType = typeof LogType.Type;
 
 export const DestinationType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("cloudwatch-logs"),
-    Schema_Literal("kinesis-firehose"),
-  ]).annotate({ identifier: "DestinationType" }),
+  Union([Literal("cloudwatch-logs"), Literal("kinesis-firehose")]).annotate({
+    identifier: "DestinationType",
+  }),
 );
 
 export type DestinationType = typeof DestinationType.Type;
 
 export const LogFormat = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("text"), Schema_Literal("json")]).annotate({
+  Union([Literal("text"), Literal("json")]).annotate({
     identifier: "LogFormat",
   }),
 );
@@ -1395,9 +1365,9 @@ export type LogFormat = typeof LogFormat.Type;
 
 export const NotificationConfiguration = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      TopicArn: Schema_optionalKey(Schema_String),
-      TopicStatus: Schema_optionalKey(Schema_String),
+    Struct({
+      TopicArn: optionalKey(Schema_String),
+      TopicStatus: optionalKey(Schema_String),
     }).annotate({ identifier: "NotificationConfiguration" }),
   ),
 );
@@ -1407,9 +1377,9 @@ export type NotificationConfiguration = typeof NotificationConfiguration.Type;
 export const CacheSecurityGroupMembership = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        CacheSecurityGroupName: Schema_optionalKey(Schema_String),
-        Status: Schema_optionalKey(Schema_String),
+      Struct({
+        CacheSecurityGroupName: optionalKey(Schema_String),
+        Status: optionalKey(Schema_String),
       }).annotate({ identifier: "CacheSecurityGroupMembership" }),
     ),
 );
@@ -1419,10 +1389,10 @@ export type CacheSecurityGroupMembership =
 
 export const CacheParameterGroupStatus = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      CacheParameterGroupName: Schema_optionalKey(Schema_String),
-      ParameterApplyStatus: Schema_optionalKey(Schema_String),
-      CacheNodeIdsToReboot: Schema_optionalKey(
+    Struct({
+      CacheParameterGroupName: optionalKey(Schema_String),
+      ParameterApplyStatus: optionalKey(Schema_String),
+      CacheNodeIdsToReboot: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "CacheNodeId", true),
       ),
     }).annotate({ identifier: "CacheParameterGroupStatus" }),
@@ -1433,9 +1403,9 @@ export type CacheParameterGroupStatus = typeof CacheParameterGroupStatus.Type;
 
 export const SecurityGroupMembership = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      SecurityGroupId: Schema_optionalKey(Schema_String),
-      Status: Schema_optionalKey(Schema_String),
+    Struct({
+      SecurityGroupId: optionalKey(Schema_String),
+      Status: optionalKey(Schema_String),
     }).annotate({ identifier: "SecurityGroupMembership" }),
   ),
 );
@@ -1444,9 +1414,9 @@ export type SecurityGroupMembership = typeof SecurityGroupMembership.Type;
 
 export const GlobalNodeGroup = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      GlobalNodeGroupId: Schema_optionalKey(Schema_String),
-      Slots: Schema_optionalKey(Schema_String),
+    Struct({
+      GlobalNodeGroupId: optionalKey(Schema_String),
+      Slots: optionalKey(Schema_String),
     }).annotate({ identifier: "GlobalNodeGroup" }),
   ),
 );
@@ -1455,49 +1425,52 @@ export type GlobalNodeGroup = typeof GlobalNodeGroup.Type;
 
 export const ECPUPerSecond = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Maximum: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Minimum: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
+    Struct({
+      Maximum: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Minimum: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).annotate({ identifier: "ECPUPerSecond" }),
   ),
 );
 
 export type ECPUPerSecond = typeof ECPUPerSecond.Type;
 
+export const IntegrationType = /* @__PURE__ */ initializeSchema(() =>
+  Literal("dynamodb").annotate({ identifier: "IntegrationType" }),
+);
+
+export type IntegrationType = typeof IntegrationType.Type;
+
 export const InputAuthenticationType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("password"),
-    Schema_Literal("no-password-required"),
-    Schema_Literal("iam"),
+  Union([
+    Literal("password"),
+    Literal("no-password-required"),
+    Literal("iam"),
   ]).annotate({ identifier: "InputAuthenticationType" }),
 );
 
 export type InputAuthenticationType = typeof InputAuthenticationType.Type;
 
 export const AuthenticationType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("password"),
-    Schema_Literal("no-password"),
-    Schema_Literal("iam"),
-  ]).annotate({ identifier: "AuthenticationType" }),
+  Union([Literal("password"), Literal("no-password"), Literal("iam")]).annotate(
+    { identifier: "AuthenticationType" },
+  ),
 );
 
 export type AuthenticationType = typeof AuthenticationType.Type;
 
 export const ChangeType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("immediate"),
-    Schema_Literal("requires-reboot"),
-  ]).annotate({ identifier: "ChangeType" }),
+  Union([Literal("immediate"), Literal("requires-reboot")]).annotate({
+    identifier: "ChangeType",
+  }),
 );
 
 export type ChangeType = typeof ChangeType.Type;
 
 export const CacheNodeTypeSpecificValue = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      CacheNodeType: Schema_optionalKey(Schema_String),
-      Value: Schema_optionalKey(Schema_String),
+    Struct({
+      CacheNodeType: optionalKey(Schema_String),
+      Value: optionalKey(Schema_String),
     }).annotate({ identifier: "CacheNodeTypeSpecificValue" }),
   ),
 );
@@ -1506,11 +1479,11 @@ export type CacheNodeTypeSpecificValue = typeof CacheNodeTypeSpecificValue.Type;
 
 export const RecurringCharge = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      RecurringChargeAmount: Schema_optionalKey(
+    Struct({
+      RecurringChargeAmount: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      RecurringChargeFrequency: Schema_optionalKey(Schema_String),
+      RecurringChargeFrequency: optionalKey(Schema_String),
     }).annotate({ identifier: "RecurringCharge" }),
   ),
 );
@@ -1518,30 +1491,26 @@ export const RecurringCharge = /* @__PURE__ */ initializeSchema(() =>
 export type RecurringCharge = typeof RecurringCharge.Type;
 
 export const ServiceUpdateSeverity = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("critical"),
-    Schema_Literal("important"),
-    Schema_Literal("medium"),
-    Schema_Literal("low"),
+  Union([
+    Literal("critical"),
+    Literal("important"),
+    Literal("medium"),
+    Literal("low"),
   ]).annotate({ identifier: "ServiceUpdateSeverity" }),
 );
 
 export type ServiceUpdateSeverity = typeof ServiceUpdateSeverity.Type;
 
 export const ServiceUpdateType = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("security-update").annotate({
-    identifier: "ServiceUpdateType",
-  }),
+  Literal("security-update").annotate({ identifier: "ServiceUpdateType" }),
 );
 
 export type ServiceUpdateType = typeof ServiceUpdateType.Type;
 
 export const SlaMet = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("yes"),
-    Schema_Literal("no"),
-    Schema_Literal("n/a"),
-  ]).annotate({ identifier: "SlaMet" }),
+  Union([Literal("yes"), Literal("no"), Literal("n/a")]).annotate({
+    identifier: "SlaMet",
+  }),
 );
 
 export type SlaMet = typeof SlaMet.Type;
@@ -1560,8 +1529,8 @@ export type FilterValue = typeof FilterValue.Type;
 
 export const SecretManagerAuthConfig = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      SecretArn: Schema_optionalKey(Schema_String),
+    Struct({
+      SecretArn: optionalKey(Schema_String),
     }).annotate({ identifier: "SecretManagerAuthConfig" }),
   ),
 );
@@ -1569,7 +1538,7 @@ export const SecretManagerAuthConfig = /* @__PURE__ */ initializeSchema(() =>
 export type SecretManagerAuthConfig = typeof SecretManagerAuthConfig.Type;
 
 export const TlsMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("none"), Schema_Literal("verify-ca")]).annotate({
+  Union([Literal("none"), Literal("verify-ca")]).annotate({
     identifier: "TlsMode",
   }),
 );
@@ -1578,43 +1547,53 @@ export type TlsMode = typeof TlsMode.Type;
 
 export const PendingAutomaticFailoverStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("enabled"),
-      Schema_Literal("disabled"),
-    ]).annotate({ identifier: "PendingAutomaticFailoverStatus" }),
+    Union([Literal("enabled"), Literal("disabled")]).annotate({
+      identifier: "PendingAutomaticFailoverStatus",
+    }),
 );
 
 export type PendingAutomaticFailoverStatus =
   typeof PendingAutomaticFailoverStatus.Type;
 
 export const AuthTokenUpdateStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("SETTING"),
-    Schema_Literal("ROTATING"),
-  ]).annotate({ identifier: "AuthTokenUpdateStatus" }),
+  Union([Literal("SETTING"), Literal("ROTATING")]).annotate({
+    identifier: "AuthTokenUpdateStatus",
+  }),
 );
 
 export type AuthTokenUpdateStatus = typeof AuthTokenUpdateStatus.Type;
 
 export const LogDeliveryConfigurationStatus = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Union([
-      Schema_Literal("active"),
-      Schema_Literal("enabling"),
-      Schema_Literal("modifying"),
-      Schema_Literal("disabling"),
-      Schema_Literal("error"),
+    Union([
+      Literal("active"),
+      Literal("enabling"),
+      Literal("modifying"),
+      Literal("disabling"),
+      Literal("error"),
     ]).annotate({ identifier: "LogDeliveryConfigurationStatus" }),
 );
 
 export type LogDeliveryConfigurationStatus =
   typeof LogDeliveryConfigurationStatus.Type;
 
+export const IntegrationStatus = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("enabled"),
+    Literal("disabled"),
+    Literal("enabling"),
+    Literal("disabling"),
+    Literal("failed"),
+  ]).annotate({ identifier: "IntegrationStatus" }),
+);
+
+export type IntegrationStatus = typeof IntegrationStatus.Type;
+
 export const CloudWatchLogsDestinationDetails =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        LogGroup: Schema_optionalKey(Schema_String),
+      Struct({
+        LogGroup: optionalKey(Schema_String),
       }).annotate({ identifier: "CloudWatchLogsDestinationDetails" }),
     ),
   );
@@ -1625,8 +1604,8 @@ export type CloudWatchLogsDestinationDetails =
 export const KinesisFirehoseDestinationDetails =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        DeliveryStream: Schema_optionalKey(Schema_String),
+      Struct({
+        DeliveryStream: optionalKey(Schema_String),
       }).annotate({ identifier: "KinesisFirehoseDestinationDetails" }),
     ),
   );
@@ -1636,8 +1615,8 @@ export type KinesisFirehoseDestinationDetails =
 
 export const AvailabilityZone = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Name: Schema_optionalKey(Schema_String),
+    Struct({
+      Name: optionalKey(Schema_String),
     }).annotate({ identifier: "AvailabilityZone" }),
   ),
 );
@@ -1646,8 +1625,8 @@ export type AvailabilityZone = typeof AvailabilityZone.Type;
 
 export const SubnetOutpost = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      SubnetOutpostArn: Schema_optionalKey(Schema_String),
+    Struct({
+      SubnetOutpostArn: optionalKey(Schema_String),
     }).annotate({ identifier: "SubnetOutpost" }),
   ),
 );
@@ -1655,36 +1634,36 @@ export const SubnetOutpost = /* @__PURE__ */ initializeSchema(() =>
 export type SubnetOutpost = typeof SubnetOutpost.Type;
 
 export const DataStorageUnit = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Literal("GB").annotate({ identifier: "DataStorageUnit" }),
+  Literal("GB").annotate({ identifier: "DataStorageUnit" }),
 );
 
 export type DataStorageUnit = typeof DataStorageUnit.Type;
 
 export const NodeUpdateStatus = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([
-    Schema_Literal("not-applied"),
-    Schema_Literal("waiting-to-start"),
-    Schema_Literal("in-progress"),
-    Schema_Literal("stopping"),
-    Schema_Literal("stopped"),
-    Schema_Literal("complete"),
+  Union([
+    Literal("not-applied"),
+    Literal("waiting-to-start"),
+    Literal("in-progress"),
+    Literal("stopping"),
+    Literal("stopped"),
+    Literal("complete"),
   ]).annotate({ identifier: "NodeUpdateStatus" }),
 );
 
 export type NodeUpdateStatus = typeof NodeUpdateStatus.Type;
 
 export const NodeUpdateInitiatedBy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Union([Schema_Literal("system"), Schema_Literal("customer")]).annotate(
-    { identifier: "NodeUpdateInitiatedBy" },
-  ),
+  Union([Literal("system"), Literal("customer")]).annotate({
+    identifier: "NodeUpdateInitiatedBy",
+  }),
 );
 
 export type NodeUpdateInitiatedBy = typeof NodeUpdateInitiatedBy.Type;
 
 export const SlotMigration = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ProgressPercentage: Schema_optionalKey(
+    Struct({
+      ProgressPercentage: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "SlotMigration" }),
@@ -1694,7 +1673,7 @@ export const SlotMigration = /* @__PURE__ */ initializeSchema(() =>
 export type SlotMigration = typeof SlotMigration.Type;
 
 export const AddTagsToResourceMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ResourceName: Schema_String,
     Tags: awsXmlList(Schema_Array(Tag), "Tag", true),
   }),
@@ -1704,8 +1683,8 @@ export type AddTagsToResourceMessage = typeof AddTagsToResourceMessage.Type;
 
 export const TagListMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      TagList: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+    Struct({
+      TagList: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
     }),
   ),
 );
@@ -1714,11 +1693,11 @@ export type TagListMessage = typeof TagListMessage.Type;
 
 export const CopyServerlessCacheSnapshotRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       SourceServerlessCacheSnapshotName: Schema_String,
       TargetServerlessCacheSnapshotName: Schema_String,
-      KmsKeyId: Schema_optionalKey(Schema_String),
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+      KmsKeyId: optionalKey(Schema_String),
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
     }),
   );
 
@@ -1726,12 +1705,12 @@ export type CopyServerlessCacheSnapshotRequest =
   typeof CopyServerlessCacheSnapshotRequest.Type;
 
 export const CopySnapshotMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     SourceSnapshotName: Schema_String,
     TargetSnapshotName: Schema_String,
-    TargetBucket: Schema_optionalKey(Schema_String),
-    KmsKeyId: Schema_optionalKey(Schema_String),
-    Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+    TargetBucket: optionalKey(Schema_String),
+    KmsKeyId: optionalKey(Schema_String),
+    Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
   }),
 );
 
@@ -1739,11 +1718,11 @@ export type CopySnapshotMessage = typeof CopySnapshotMessage.Type;
 
 export const CreateCacheParameterGroupMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       CacheParameterGroupName: Schema_String,
       CacheParameterGroupFamily: Schema_String,
       Description: Schema_String,
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
     }),
   );
 
@@ -1752,10 +1731,10 @@ export type CreateCacheParameterGroupMessage =
 
 export const CreateCacheSecurityGroupMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       CacheSecurityGroupName: Schema_String,
       Description: Schema_String,
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
     }),
 );
 
@@ -1764,7 +1743,7 @@ export type CreateCacheSecurityGroupMessage =
 
 export const CreateCacheSubnetGroupMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       CacheSubnetGroupName: Schema_String,
       CacheSubnetGroupDescription: Schema_String,
       SubnetIds: awsXmlList(
@@ -1772,7 +1751,7 @@ export const CreateCacheSubnetGroupMessage = /* @__PURE__ */ initializeSchema(
         "SubnetIdentifier",
         true,
       ),
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
     }),
 );
 
@@ -1781,11 +1760,11 @@ export type CreateCacheSubnetGroupMessage =
 
 export const CreateGlobalReplicationGroupMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       GlobalReplicationGroupIdSuffix: Schema_String,
-      GlobalReplicationGroupDescription: Schema_optionalKey(Schema_String),
+      GlobalReplicationGroupDescription: optionalKey(Schema_String),
       PrimaryReplicationGroupId: Schema_String,
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
     }),
   );
 
@@ -1794,11 +1773,11 @@ export type CreateGlobalReplicationGroupMessage =
 
 export const CreateServerlessCacheSnapshotRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ServerlessCacheSnapshotName: Schema_String,
       ServerlessCacheName: Schema_String,
-      KmsKeyId: Schema_optionalKey(Schema_String),
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+      KmsKeyId: optionalKey(Schema_String),
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
     }),
   );
 
@@ -1806,12 +1785,12 @@ export type CreateServerlessCacheSnapshotRequest =
   typeof CreateServerlessCacheSnapshotRequest.Type;
 
 export const CreateSnapshotMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    ReplicationGroupId: Schema_optionalKey(Schema_String),
-    CacheClusterId: Schema_optionalKey(Schema_String),
+  Struct({
+    ReplicationGroupId: optionalKey(Schema_String),
+    CacheClusterId: optionalKey(Schema_String),
     SnapshotName: Schema_String,
-    KmsKeyId: Schema_optionalKey(Schema_String),
-    Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+    KmsKeyId: optionalKey(Schema_String),
+    Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
   }),
 );
 
@@ -1819,13 +1798,11 @@ export type CreateSnapshotMessage = typeof CreateSnapshotMessage.Type;
 
 export const PurchaseReservedCacheNodesOfferingMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ReservedCacheNodesOfferingId: Schema_String,
-      ReservedCacheNodeId: Schema_optionalKey(Schema_String),
-      CacheNodeCount: Schema_optionalKey(
-        Schema_Number.check(Schema_isFinite()),
-      ),
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+      ReservedCacheNodeId: optionalKey(Schema_String),
+      CacheNodeCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
     }),
   );
 
@@ -1835,8 +1812,8 @@ export type PurchaseReservedCacheNodesOfferingMessage =
 export const CreateCacheParameterGroupResult = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        CacheParameterGroup: Schema_optionalKey(CacheParameterGroup),
+      Struct({
+        CacheParameterGroup: optionalKey(CacheParameterGroup),
       }),
     ),
 );
@@ -1847,9 +1824,9 @@ export type CreateCacheParameterGroupResult =
 export const CacheParameterGroupsMessage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        Marker: Schema_optionalKey(Schema_String),
-        CacheParameterGroups: Schema_optionalKey(
+      Struct({
+        Marker: optionalKey(Schema_String),
+        CacheParameterGroups: optionalKey(
           awsXmlList(
             Schema_Array(CacheParameterGroup),
             "CacheParameterGroup",
@@ -1865,11 +1842,11 @@ export type CacheParameterGroupsMessage =
 
 export const UserGroupsUpdateStatus = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      UserGroupIdsToAdd: Schema_optionalKey(
+    Struct({
+      UserGroupIdsToAdd: optionalKey(
         awsXmlList(Schema_Array(UserGroupId), "member", true),
       ),
-      UserGroupIdsToRemove: Schema_optionalKey(
+      UserGroupIdsToRemove: optionalKey(
         awsXmlList(Schema_Array(UserGroupId), "member", true),
       ),
     }).annotate({ identifier: "UserGroupsUpdateStatus" }),
@@ -1879,7 +1856,7 @@ export const UserGroupsUpdateStatus = /* @__PURE__ */ initializeSchema(() =>
 export type UserGroupsUpdateStatus = typeof UserGroupsUpdateStatus.Type;
 
 export const DeleteUserMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     UserId: UserId,
   }),
 );
@@ -1888,11 +1865,11 @@ export type DeleteUserMessage = typeof DeleteUserMessage.Type;
 
 export const UserGroupPendingChanges = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      UserIdsToRemove: Schema_optionalKey(
+    Struct({
+      UserIdsToRemove: optionalKey(
         awsXmlList(Schema_Array(UserId), "member", true),
       ),
-      UserIdsToAdd: Schema_optionalKey(
+      UserIdsToAdd: optionalKey(
         awsXmlList(Schema_Array(UserId), "member", true),
       ),
     }).annotate({ identifier: "UserGroupPendingChanges" }),
@@ -1902,40 +1879,28 @@ export const UserGroupPendingChanges = /* @__PURE__ */ initializeSchema(() =>
 export type UserGroupPendingChanges = typeof UserGroupPendingChanges.Type;
 
 export const CreateUserGroupMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     UserGroupId: Schema_String,
     Engine: EngineType,
-    UserIds: Schema_optionalKey(
-      awsXmlList(
-        Schema_Array(UserId).check(Schema_isMinLength(1)),
-        "member",
-        true,
-      ),
+    UserIds: optionalKey(
+      awsXmlList(Schema_Array(UserId).check(isMinLength(1)), "member", true),
     ),
-    Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+    Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
   }),
 );
 
 export type CreateUserGroupMessage = typeof CreateUserGroupMessage.Type;
 
 export const ModifyUserGroupMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     UserGroupId: Schema_String,
-    UserIdsToAdd: Schema_optionalKey(
-      awsXmlList(
-        Schema_Array(UserId).check(Schema_isMinLength(1)),
-        "member",
-        true,
-      ),
+    UserIdsToAdd: optionalKey(
+      awsXmlList(Schema_Array(UserId).check(isMinLength(1)), "member", true),
     ),
-    UserIdsToRemove: Schema_optionalKey(
-      awsXmlList(
-        Schema_Array(UserId).check(Schema_isMinLength(1)),
-        "member",
-        true,
-      ),
+    UserIdsToRemove: optionalKey(
+      awsXmlList(Schema_Array(UserId).check(isMinLength(1)), "member", true),
     ),
-    Engine: Schema_optionalKey(EngineType),
+    Engine: optionalKey(EngineType),
   }),
 );
 
@@ -1943,9 +1908,9 @@ export type ModifyUserGroupMessage = typeof ModifyUserGroupMessage.Type;
 
 export const CacheEngineVersionMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Marker: Schema_optionalKey(Schema_String),
-      CacheEngineVersions: Schema_optionalKey(
+    Struct({
+      Marker: optionalKey(Schema_String),
+      CacheEngineVersions: optionalKey(
         awsXmlList(
           Schema_Array(CacheEngineVersion),
           "CacheEngineVersion",
@@ -1960,18 +1925,14 @@ export type CacheEngineVersionMessage = typeof CacheEngineVersionMessage.Type;
 
 export const DescribeEventsMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      SourceIdentifier: Schema_optionalKey(Schema_String),
-      SourceType: Schema_optionalKey(SourceType),
-      StartTime: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
-      EndTime: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
-      Duration: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Marker: Schema_optionalKey(Schema_String),
+    Struct({
+      SourceIdentifier: optionalKey(Schema_String),
+      SourceType: optionalKey(SourceType),
+      StartTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      EndTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      Duration: optionalKey(Schema_Number.check(Schema_isFinite())),
+      MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Marker: optionalKey(Schema_String),
     }),
   ),
 );
@@ -1980,11 +1941,11 @@ export type DescribeEventsMessage = typeof DescribeEventsMessage.Type;
 
 export const Event = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      SourceIdentifier: Schema_optionalKey(Schema_String),
-      SourceType: Schema_optionalKey(SourceType),
-      Message: Schema_optionalKey(Schema_String),
-      Date: Schema_optionalKey(Schema_String.annotate({ format: "date-time" })),
+    Struct({
+      SourceIdentifier: optionalKey(Schema_String),
+      SourceType: optionalKey(SourceType),
+      Message: optionalKey(Schema_String),
+      Date: optionalKey(Schema_String.annotate({ format: "date-time" })),
     }).annotate({ identifier: "Event" }),
   ),
 );
@@ -1994,20 +1955,20 @@ export type Event = typeof Event.Type;
 export const DescribeServiceUpdatesMessage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        ServiceUpdateName: Schema_optionalKey(Schema_String),
-        ServiceUpdateStatus: Schema_optionalKey(
+      Struct({
+        ServiceUpdateName: optionalKey(Schema_String),
+        ServiceUpdateStatus: optionalKey(
           awsXmlList(
             Schema_Array(ServiceUpdateStatus).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(3),
+              isMinLength(0),
+              isMaxLength(3),
             ),
             "member",
             true,
           ),
         ),
-        MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        Marker: Schema_optionalKey(Schema_String),
+        MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Marker: optionalKey(Schema_String),
       }),
     ),
 );
@@ -2018,53 +1979,47 @@ export type DescribeServiceUpdatesMessage =
 export const DescribeUpdateActionsMessage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        ServiceUpdateName: Schema_optionalKey(Schema_String),
-        ReplicationGroupIds: Schema_optionalKey(
+      Struct({
+        ServiceUpdateName: optionalKey(Schema_String),
+        ReplicationGroupIds: optionalKey(
           awsXmlList(
-            Schema_Array(Schema_String).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(20),
-            ),
+            Schema_Array(Schema_String).check(isMinLength(0), isMaxLength(20)),
             "member",
             true,
           ),
         ),
-        CacheClusterIds: Schema_optionalKey(
+        CacheClusterIds: optionalKey(
           awsXmlList(
-            Schema_Array(Schema_String).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(20),
-            ),
+            Schema_Array(Schema_String).check(isMinLength(0), isMaxLength(20)),
             "member",
             true,
           ),
         ),
-        Engine: Schema_optionalKey(Schema_String),
-        ServiceUpdateStatus: Schema_optionalKey(
+        Engine: optionalKey(Schema_String),
+        ServiceUpdateStatus: optionalKey(
           awsXmlList(
             Schema_Array(ServiceUpdateStatus).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(3),
+              isMinLength(0),
+              isMaxLength(3),
             ),
             "member",
             true,
           ),
         ),
-        ServiceUpdateTimeRange: Schema_optionalKey(TimeRangeFilter),
-        UpdateActionStatus: Schema_optionalKey(
+        ServiceUpdateTimeRange: optionalKey(TimeRangeFilter),
+        UpdateActionStatus: optionalKey(
           awsXmlList(
             Schema_Array(UpdateActionStatus).check(
-              Schema_isMinLength(0),
-              Schema_isMaxLength(9),
+              isMinLength(0),
+              isMaxLength(9),
             ),
             "member",
             true,
           ),
         ),
-        ShowNodeLevelUpdateStatus: Schema_optionalKey(Schema_Boolean),
-        MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-        Marker: Schema_optionalKey(Schema_String),
+        ShowNodeLevelUpdateStatus: optionalKey(Schema_Boolean),
+        MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+        Marker: optionalKey(Schema_String),
       }),
     ),
 );
@@ -2074,11 +2029,11 @@ export type DescribeUpdateActionsMessage =
 
 export const ProcessedUpdateAction = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ReplicationGroupId: Schema_optionalKey(Schema_String),
-      CacheClusterId: Schema_optionalKey(Schema_String),
-      ServiceUpdateName: Schema_optionalKey(Schema_String),
-      UpdateActionStatus: Schema_optionalKey(UpdateActionStatus),
+    Struct({
+      ReplicationGroupId: optionalKey(Schema_String),
+      CacheClusterId: optionalKey(Schema_String),
+      ServiceUpdateName: optionalKey(Schema_String),
+      UpdateActionStatus: optionalKey(UpdateActionStatus),
     }).annotate({ identifier: "ProcessedUpdateAction" }),
   ),
 );
@@ -2087,7 +2042,7 @@ export type ProcessedUpdateAction = typeof ProcessedUpdateAction.Type;
 
 export const ModifyCacheParameterGroupMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       CacheParameterGroupName: Schema_String,
       ParameterNameValues: awsXmlList(
         Schema_Array(ParameterNameValue),
@@ -2102,10 +2057,10 @@ export type ModifyCacheParameterGroupMessage =
 
 export const ResetCacheParameterGroupMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       CacheParameterGroupName: Schema_String,
-      ResetAllParameters: Schema_optionalKey(Schema_Boolean),
-      ParameterNameValues: Schema_optionalKey(
+      ResetAllParameters: optionalKey(Schema_Boolean),
+      ParameterNameValues: optionalKey(
         awsXmlList(
           Schema_Array(ParameterNameValue),
           "ParameterNameValue",
@@ -2119,7 +2074,7 @@ export type ResetCacheParameterGroupMessage =
   typeof ResetCacheParameterGroupMessage.Type;
 
 export const TestFailoverMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ReplicationGroupId: Schema_String,
     NodeGroupId: AllowedNodeGroupId,
   }),
@@ -2129,16 +2084,16 @@ export type TestFailoverMessage = typeof TestFailoverMessage.Type;
 
 export const NodeGroupConfiguration = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      NodeGroupId: Schema_optionalKey(AllowedNodeGroupId),
-      Slots: Schema_optionalKey(Schema_String),
-      ReplicaCount: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      PrimaryAvailabilityZone: Schema_optionalKey(Schema_String),
-      ReplicaAvailabilityZones: Schema_optionalKey(
+    Struct({
+      NodeGroupId: optionalKey(AllowedNodeGroupId),
+      Slots: optionalKey(Schema_String),
+      ReplicaCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      PrimaryAvailabilityZone: optionalKey(Schema_String),
+      ReplicaAvailabilityZones: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "AvailabilityZone", true),
       ),
-      PrimaryOutpostArn: Schema_optionalKey(Schema_String),
-      ReplicaOutpostArns: Schema_optionalKey(
+      PrimaryOutpostArn: optionalKey(Schema_String),
+      ReplicaOutpostArns: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "OutpostArn", true),
       ),
     }).annotate({ identifier: "NodeGroupConfiguration" }),
@@ -2148,17 +2103,17 @@ export const NodeGroupConfiguration = /* @__PURE__ */ initializeSchema(() =>
 export type NodeGroupConfiguration = typeof NodeGroupConfiguration.Type;
 
 export const ConfigureShard = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     NodeGroupId: AllowedNodeGroupId,
     NewReplicaCount: Schema_Number.check(Schema_isFinite()),
-    PreferredAvailabilityZones: Schema_optionalKey(
+    PreferredAvailabilityZones: optionalKey(
       awsXmlList(
         Schema_Array(Schema_String),
         "PreferredAvailabilityZone",
         true,
       ),
     ),
-    PreferredOutpostArns: Schema_optionalKey(
+    PreferredOutpostArns: optionalKey(
       awsXmlList(Schema_Array(Schema_String), "PreferredOutpostArn", true),
     ),
   }).annotate({ identifier: "ConfigureShard" }),
@@ -2168,9 +2123,9 @@ export type ConfigureShard = typeof ConfigureShard.Type;
 
 export const ReshardingConfiguration = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      NodeGroupId: Schema_optionalKey(AllowedNodeGroupId),
-      PreferredAvailabilityZones: Schema_optionalKey(
+    Struct({
+      NodeGroupId: optionalKey(AllowedNodeGroupId),
+      PreferredAvailabilityZones: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "AvailabilityZone", true),
       ),
     }).annotate({ identifier: "ReshardingConfiguration" }),
@@ -2181,14 +2136,14 @@ export type ReshardingConfiguration = typeof ReshardingConfiguration.Type;
 
 export const StartMigrationMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ServerlessCacheName: Schema_optionalKey(Schema_String),
-      ReplicationGroupId: Schema_optionalKey(Schema_String),
-      CustomerNodeEndpointList: Schema_optionalKey(
+    Struct({
+      ServerlessCacheName: optionalKey(Schema_String),
+      ReplicationGroupId: optionalKey(Schema_String),
+      CustomerNodeEndpointList: optionalKey(
         awsXmlList(Schema_Array(CustomerNodeEndpoint), "member", true),
       ),
-      AutoCutover: Schema_optionalKey(Schema_Boolean),
-      ClearTargetCacheData: Schema_optionalKey(Schema_Boolean),
+      AutoCutover: optionalKey(Schema_Boolean),
+      ClearTargetCacheData: optionalKey(Schema_Boolean),
     }),
   ),
 );
@@ -2196,7 +2151,7 @@ export const StartMigrationMessage = /* @__PURE__ */ initializeSchema(() =>
 export type StartMigrationMessage = typeof StartMigrationMessage.Type;
 
 export const TestMigrationMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ReplicationGroupId: Schema_String,
     CustomerNodeEndpointList: awsXmlList(
       Schema_Array(CustomerNodeEndpoint),
@@ -2210,14 +2165,14 @@ export type TestMigrationMessage = typeof TestMigrationMessage.Type;
 
 export const CacheSecurityGroup = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      OwnerId: Schema_optionalKey(Schema_String),
-      CacheSecurityGroupName: Schema_optionalKey(Schema_String),
-      Description: Schema_optionalKey(Schema_String),
-      EC2SecurityGroups: Schema_optionalKey(
+    Struct({
+      OwnerId: optionalKey(Schema_String),
+      CacheSecurityGroupName: optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
+      EC2SecurityGroups: optionalKey(
         awsXmlList(Schema_Array(EC2SecurityGroup), "EC2SecurityGroup", true),
       ),
-      ARN: Schema_optionalKey(Schema_String),
+      ARN: optionalKey(Schema_String),
     }).annotate({ identifier: "CacheSecurityGroup" }),
   ),
 );
@@ -2227,12 +2182,12 @@ export type CacheSecurityGroup = typeof CacheSecurityGroup.Type;
 export const GlobalReplicationGroupMember = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        ReplicationGroupId: Schema_optionalKey(Schema_String),
-        ReplicationGroupRegion: Schema_optionalKey(Schema_String),
-        Role: Schema_optionalKey(Schema_String),
-        AutomaticFailover: Schema_optionalKey(AutomaticFailoverStatus),
-        Status: Schema_optionalKey(Schema_String),
+      Struct({
+        ReplicationGroupId: optionalKey(Schema_String),
+        ReplicationGroupRegion: optionalKey(Schema_String),
+        Role: optionalKey(Schema_String),
+        AutomaticFailover: optionalKey(AutomaticFailoverStatus),
+        Status: optionalKey(Schema_String),
       }).annotate({ identifier: "GlobalReplicationGroupMember" }),
     ),
 );
@@ -2242,10 +2197,10 @@ export type GlobalReplicationGroupMember =
 
 export const MigrationSummary = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Status: Schema_optionalKey(Schema_String),
-      MigrationEndpoint: Schema_optionalKey(Endpoint),
-      CutoverMode: Schema_optionalKey(Schema_String),
+    Struct({
+      Status: optionalKey(Schema_String),
+      MigrationEndpoint: optionalKey(Endpoint),
+      CutoverMode: optionalKey(Schema_String),
     }).annotate({ identifier: "MigrationSummary" }),
   ),
 );
@@ -2254,17 +2209,17 @@ export type MigrationSummary = typeof MigrationSummary.Type;
 
 export const CacheNode = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      CacheNodeId: Schema_optionalKey(Schema_String),
-      CacheNodeStatus: Schema_optionalKey(Schema_String),
-      CacheNodeCreateTime: Schema_optionalKey(
+    Struct({
+      CacheNodeId: optionalKey(Schema_String),
+      CacheNodeStatus: optionalKey(Schema_String),
+      CacheNodeCreateTime: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      Endpoint: Schema_optionalKey(Endpoint),
-      ParameterGroupStatus: Schema_optionalKey(Schema_String),
-      SourceCacheNodeId: Schema_optionalKey(Schema_String),
-      CustomerAvailabilityZone: Schema_optionalKey(Schema_String),
-      CustomerOutpostArn: Schema_optionalKey(Schema_String),
+      Endpoint: optionalKey(Endpoint),
+      ParameterGroupStatus: optionalKey(Schema_String),
+      SourceCacheNodeId: optionalKey(Schema_String),
+      CustomerAvailabilityZone: optionalKey(Schema_String),
+      CustomerOutpostArn: optionalKey(Schema_String),
     }).annotate({ identifier: "CacheNode" }),
   ),
 );
@@ -2273,13 +2228,13 @@ export type CacheNode = typeof CacheNode.Type;
 
 export const NodeGroupMember = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      CacheClusterId: Schema_optionalKey(Schema_String),
-      CacheNodeId: Schema_optionalKey(Schema_String),
-      ReadEndpoint: Schema_optionalKey(Endpoint),
-      PreferredAvailabilityZone: Schema_optionalKey(Schema_String),
-      PreferredOutpostArn: Schema_optionalKey(Schema_String),
-      CurrentRole: Schema_optionalKey(Schema_String),
+    Struct({
+      CacheClusterId: optionalKey(Schema_String),
+      CacheNodeId: optionalKey(Schema_String),
+      ReadEndpoint: optionalKey(Endpoint),
+      PreferredAvailabilityZone: optionalKey(Schema_String),
+      PreferredOutpostArn: optionalKey(Schema_String),
+      CurrentRole: optionalKey(Schema_String),
     }).annotate({ identifier: "NodeGroupMember" }),
   ),
 );
@@ -2288,35 +2243,39 @@ export type NodeGroupMember = typeof NodeGroupMember.Type;
 
 export const ServerlessCacheSnapshot = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ServerlessCacheSnapshotName: Schema_optionalKey(Schema_String),
-      ARN: Schema_optionalKey(Schema_String),
-      KmsKeyId: Schema_optionalKey(Schema_String),
-      SnapshotType: Schema_optionalKey(Schema_String),
-      Status: Schema_optionalKey(Schema_String),
-      CreateTime: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
-      ExpiryTime: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
-      BytesUsedForCache: Schema_optionalKey(Schema_String),
-      ServerlessCacheConfiguration: Schema_optionalKey(
-        ServerlessCacheConfiguration,
-      ),
+    Struct({
+      ServerlessCacheSnapshotName: optionalKey(Schema_String),
+      ARN: optionalKey(Schema_String),
+      KmsKeyId: optionalKey(Schema_String),
+      SnapshotType: optionalKey(Schema_String),
+      Status: optionalKey(Schema_String),
+      CreateTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      ExpiryTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      BytesUsedForCache: optionalKey(Schema_String),
+      ServerlessCacheConfiguration: optionalKey(ServerlessCacheConfiguration),
     }).annotate({ identifier: "ServerlessCacheSnapshot" }),
   ),
 );
 
 export type ServerlessCacheSnapshot = typeof ServerlessCacheSnapshot.Type;
 
+export const IntegrationRequest = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Struct({
+      IntegrationType: optionalKey(IntegrationType),
+    }).annotate({ identifier: "IntegrationRequest" }),
+  ),
+);
+
+export type IntegrationRequest = typeof IntegrationRequest.Type;
+
 export const AuthenticationMode = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Type: Schema_optionalKey(InputAuthenticationType),
-      Passwords: Schema_optionalKey(
+    Struct({
+      Type: optionalKey(InputAuthenticationType),
+      Passwords: optionalKey(
         awsXmlList(
-          Schema_Array(Schema_String).check(Schema_isMinLength(1)),
+          Schema_Array(Schema_String).check(isMinLength(1)),
           "member",
           true,
         ),
@@ -2329,9 +2288,9 @@ export type AuthenticationMode = typeof AuthenticationMode.Type;
 
 export const Authentication = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Type: Schema_optionalKey(AuthenticationType),
-      PasswordCount: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
+    Struct({
+      Type: optionalKey(AuthenticationType),
+      PasswordCount: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).annotate({ identifier: "Authentication" }),
   ),
 );
@@ -2340,16 +2299,16 @@ export type Authentication = typeof Authentication.Type;
 
 export const Parameter = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ParameterName: Schema_optionalKey(Schema_String),
-      ParameterValue: Schema_optionalKey(Schema_String),
-      Description: Schema_optionalKey(Schema_String),
-      Source: Schema_optionalKey(Schema_String),
-      DataType: Schema_optionalKey(Schema_String),
-      AllowedValues: Schema_optionalKey(Schema_String),
-      IsModifiable: Schema_optionalKey(Schema_Boolean),
-      MinimumEngineVersion: Schema_optionalKey(Schema_String),
-      ChangeType: Schema_optionalKey(ChangeType),
+    Struct({
+      ParameterName: optionalKey(Schema_String),
+      ParameterValue: optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
+      Source: optionalKey(Schema_String),
+      DataType: optionalKey(Schema_String),
+      AllowedValues: optionalKey(Schema_String),
+      IsModifiable: optionalKey(Schema_Boolean),
+      MinimumEngineVersion: optionalKey(Schema_String),
+      ChangeType: optionalKey(ChangeType),
     }).annotate({ identifier: "Parameter" }),
   ),
 );
@@ -2359,22 +2318,22 @@ export type Parameter = typeof Parameter.Type;
 export const CacheNodeTypeSpecificParameter = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        ParameterName: Schema_optionalKey(Schema_String),
-        Description: Schema_optionalKey(Schema_String),
-        Source: Schema_optionalKey(Schema_String),
-        DataType: Schema_optionalKey(Schema_String),
-        AllowedValues: Schema_optionalKey(Schema_String),
-        IsModifiable: Schema_optionalKey(Schema_Boolean),
-        MinimumEngineVersion: Schema_optionalKey(Schema_String),
-        CacheNodeTypeSpecificValues: Schema_optionalKey(
+      Struct({
+        ParameterName: optionalKey(Schema_String),
+        Description: optionalKey(Schema_String),
+        Source: optionalKey(Schema_String),
+        DataType: optionalKey(Schema_String),
+        AllowedValues: optionalKey(Schema_String),
+        IsModifiable: optionalKey(Schema_Boolean),
+        MinimumEngineVersion: optionalKey(Schema_String),
+        CacheNodeTypeSpecificValues: optionalKey(
           awsXmlList(
             Schema_Array(CacheNodeTypeSpecificValue),
             "CacheNodeTypeSpecificValue",
             true,
           ),
         ),
-        ChangeType: Schema_optionalKey(ChangeType),
+        ChangeType: optionalKey(ChangeType),
       }).annotate({ identifier: "CacheNodeTypeSpecificParameter" }),
     ),
 );
@@ -2384,30 +2343,26 @@ export type CacheNodeTypeSpecificParameter =
 
 export const ReservedCacheNode = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ReservedCacheNodeId: Schema_optionalKey(Schema_String),
-      ReservedCacheNodesOfferingId: Schema_optionalKey(Schema_String),
-      CacheNodeType: Schema_optionalKey(Schema_String),
-      StartTime: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
-      Duration: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      FixedPrice: Schema_optionalKey(
+    Struct({
+      ReservedCacheNodeId: optionalKey(Schema_String),
+      ReservedCacheNodesOfferingId: optionalKey(Schema_String),
+      CacheNodeType: optionalKey(Schema_String),
+      StartTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      Duration: optionalKey(Schema_Number.check(Schema_isFinite())),
+      FixedPrice: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      UsagePrice: Schema_optionalKey(
+      UsagePrice: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      CacheNodeCount: Schema_optionalKey(
-        Schema_Number.check(Schema_isFinite()),
-      ),
-      ProductDescription: Schema_optionalKey(Schema_String),
-      OfferingType: Schema_optionalKey(Schema_String),
-      State: Schema_optionalKey(Schema_String),
-      RecurringCharges: Schema_optionalKey(
+      CacheNodeCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      ProductDescription: optionalKey(Schema_String),
+      OfferingType: optionalKey(Schema_String),
+      State: optionalKey(Schema_String),
+      RecurringCharges: optionalKey(
         awsXmlList(Schema_Array(RecurringCharge), "RecurringCharge", true),
       ),
-      ReservationARN: Schema_optionalKey(Schema_String),
+      ReservationARN: optionalKey(Schema_String),
     }).annotate({ identifier: "ReservedCacheNode" }),
   ),
 );
@@ -2416,19 +2371,19 @@ export type ReservedCacheNode = typeof ReservedCacheNode.Type;
 
 export const ReservedCacheNodesOffering = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ReservedCacheNodesOfferingId: Schema_optionalKey(Schema_String),
-      CacheNodeType: Schema_optionalKey(Schema_String),
-      Duration: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      FixedPrice: Schema_optionalKey(
+    Struct({
+      ReservedCacheNodesOfferingId: optionalKey(Schema_String),
+      CacheNodeType: optionalKey(Schema_String),
+      Duration: optionalKey(Schema_Number.check(Schema_isFinite())),
+      FixedPrice: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      UsagePrice: Schema_optionalKey(
+      UsagePrice: optionalKey(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      ProductDescription: Schema_optionalKey(Schema_String),
-      OfferingType: Schema_optionalKey(Schema_String),
-      RecurringCharges: Schema_optionalKey(
+      ProductDescription: optionalKey(Schema_String),
+      OfferingType: optionalKey(Schema_String),
+      RecurringCharges: optionalKey(
         awsXmlList(Schema_Array(RecurringCharge), "RecurringCharge", true),
       ),
     }).annotate({ identifier: "ReservedCacheNodesOffering" }),
@@ -2439,25 +2394,25 @@ export type ReservedCacheNodesOffering = typeof ReservedCacheNodesOffering.Type;
 
 export const ServiceUpdate = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ServiceUpdateName: Schema_optionalKey(Schema_String),
-      ServiceUpdateReleaseDate: Schema_optionalKey(
+    Struct({
+      ServiceUpdateName: optionalKey(Schema_String),
+      ServiceUpdateReleaseDate: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      ServiceUpdateEndDate: Schema_optionalKey(
+      ServiceUpdateEndDate: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      ServiceUpdateSeverity: Schema_optionalKey(ServiceUpdateSeverity),
-      ServiceUpdateRecommendedApplyByDate: Schema_optionalKey(
+      ServiceUpdateSeverity: optionalKey(ServiceUpdateSeverity),
+      ServiceUpdateRecommendedApplyByDate: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      ServiceUpdateStatus: Schema_optionalKey(ServiceUpdateStatus),
-      ServiceUpdateDescription: Schema_optionalKey(Schema_String),
-      ServiceUpdateType: Schema_optionalKey(ServiceUpdateType),
-      Engine: Schema_optionalKey(Schema_String),
-      EngineVersion: Schema_optionalKey(Schema_String),
-      AutoUpdateAfterRecommendedApplyByDate: Schema_optionalKey(Schema_Boolean),
-      EstimatedUpdateTime: Schema_optionalKey(Schema_String),
+      ServiceUpdateStatus: optionalKey(ServiceUpdateStatus),
+      ServiceUpdateDescription: optionalKey(Schema_String),
+      ServiceUpdateType: optionalKey(ServiceUpdateType),
+      Engine: optionalKey(Schema_String),
+      EngineVersion: optionalKey(Schema_String),
+      AutoUpdateAfterRecommendedApplyByDate: optionalKey(Schema_Boolean),
+      EstimatedUpdateTime: optionalKey(Schema_String),
     }).annotate({ identifier: "ServiceUpdate" }),
   ),
 );
@@ -2465,10 +2420,10 @@ export const ServiceUpdate = /* @__PURE__ */ initializeSchema(() =>
 export type ServiceUpdate = typeof ServiceUpdate.Type;
 
 export const Filter = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Name: FilterName,
     Values: awsXmlList(
-      Schema_Array(FilterValue).check(Schema_isMinLength(1)),
+      Schema_Array(FilterValue).check(isMinLength(1)),
       "member",
       true,
     ),
@@ -2480,8 +2435,8 @@ export type Filter = typeof Filter.Type;
 export const SourceAuthenticationConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        SecretManagerConfig: Schema_optionalKey(SecretManagerAuthConfig),
+      Struct({
+        SecretManagerConfig: optionalKey(SecretManagerAuthConfig),
       }).annotate({ identifier: "SourceAuthenticationConfiguration" }),
     ),
   );
@@ -2491,24 +2446,31 @@ export type SourceAuthenticationConfiguration =
 
 export const SourceTlsConfiguration = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      SourceTlsMode: Schema_optionalKey(TlsMode),
-      SourceTlsCertificate: Schema_optionalKey(Schema_String),
+    Struct({
+      SourceTlsMode: optionalKey(TlsMode),
+      SourceTlsCertificate: optionalKey(Schema_String),
     }).annotate({ identifier: "SourceTlsConfiguration" }),
   ),
 );
 
 export type SourceTlsConfiguration = typeof SourceTlsConfiguration.Type;
 
+export const Integration = /* @__PURE__ */ initializeSchema(() =>
+  awsXmlStruct(
+    Struct({
+      IntegrationType: optionalKey(IntegrationType),
+      Status: optionalKey(IntegrationStatus),
+    }).annotate({ identifier: "Integration" }),
+  ),
+);
+
+export type Integration = typeof Integration.Type;
+
 export const DestinationDetails = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      CloudWatchLogsDetails: Schema_optionalKey(
-        CloudWatchLogsDestinationDetails,
-      ),
-      KinesisFirehoseDetails: Schema_optionalKey(
-        KinesisFirehoseDestinationDetails,
-      ),
+    Struct({
+      CloudWatchLogsDetails: optionalKey(CloudWatchLogsDestinationDetails),
+      KinesisFirehoseDetails: optionalKey(KinesisFirehoseDestinationDetails),
     }).annotate({ identifier: "DestinationDetails" }),
   ),
 );
@@ -2517,11 +2479,11 @@ export type DestinationDetails = typeof DestinationDetails.Type;
 
 export const Subnet = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      SubnetIdentifier: Schema_optionalKey(Schema_String),
-      SubnetAvailabilityZone: Schema_optionalKey(AvailabilityZone),
-      SubnetOutpost: Schema_optionalKey(SubnetOutpost),
-      SupportedNetworkTypes: Schema_optionalKey(
+    Struct({
+      SubnetIdentifier: optionalKey(Schema_String),
+      SubnetAvailabilityZone: optionalKey(AvailabilityZone),
+      SubnetOutpost: optionalKey(SubnetOutpost),
+      SupportedNetworkTypes: optionalKey(
         awsXmlList(Schema_Array(NetworkType), "member", true),
       ),
     }).annotate({ identifier: "Subnet" }),
@@ -2531,9 +2493,9 @@ export const Subnet = /* @__PURE__ */ initializeSchema(() =>
 export type Subnet = typeof Subnet.Type;
 
 export const DataStorage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Maximum: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-    Minimum: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
+  Struct({
+    Maximum: optionalKey(Schema_Number.check(Schema_isFinite())),
+    Minimum: optionalKey(Schema_Number.check(Schema_isFinite())),
     Unit: DataStorageUnit,
   }).annotate({ identifier: "DataStorage" }),
 );
@@ -2542,23 +2504,23 @@ export type DataStorage = typeof DataStorage.Type;
 
 export const CacheNodeUpdateStatus = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      CacheNodeId: Schema_optionalKey(Schema_String),
-      NodeUpdateStatus: Schema_optionalKey(NodeUpdateStatus),
-      NodeDeletionDate: Schema_optionalKey(
+    Struct({
+      CacheNodeId: optionalKey(Schema_String),
+      NodeUpdateStatus: optionalKey(NodeUpdateStatus),
+      NodeDeletionDate: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      NodeUpdateStartDate: Schema_optionalKey(
+      NodeUpdateStartDate: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      NodeUpdateEndDate: Schema_optionalKey(
+      NodeUpdateEndDate: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      NodeUpdateInitiatedBy: Schema_optionalKey(NodeUpdateInitiatedBy),
-      NodeUpdateInitiatedDate: Schema_optionalKey(
+      NodeUpdateInitiatedBy: optionalKey(NodeUpdateInitiatedBy),
+      NodeUpdateInitiatedDate: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      NodeUpdateStatusModifiedDate: Schema_optionalKey(
+      NodeUpdateStatusModifiedDate: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
     }).annotate({ identifier: "CacheNodeUpdateStatus" }),
@@ -2570,24 +2532,24 @@ export type CacheNodeUpdateStatus = typeof CacheNodeUpdateStatus.Type;
 export const NodeGroupMemberUpdateStatus = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        CacheClusterId: Schema_optionalKey(Schema_String),
-        CacheNodeId: Schema_optionalKey(Schema_String),
-        NodeUpdateStatus: Schema_optionalKey(NodeUpdateStatus),
-        NodeDeletionDate: Schema_optionalKey(
+      Struct({
+        CacheClusterId: optionalKey(Schema_String),
+        CacheNodeId: optionalKey(Schema_String),
+        NodeUpdateStatus: optionalKey(NodeUpdateStatus),
+        NodeDeletionDate: optionalKey(
           Schema_String.annotate({ format: "date-time" }),
         ),
-        NodeUpdateStartDate: Schema_optionalKey(
+        NodeUpdateStartDate: optionalKey(
           Schema_String.annotate({ format: "date-time" }),
         ),
-        NodeUpdateEndDate: Schema_optionalKey(
+        NodeUpdateEndDate: optionalKey(
           Schema_String.annotate({ format: "date-time" }),
         ),
-        NodeUpdateInitiatedBy: Schema_optionalKey(NodeUpdateInitiatedBy),
-        NodeUpdateInitiatedDate: Schema_optionalKey(
+        NodeUpdateInitiatedBy: optionalKey(NodeUpdateInitiatedBy),
+        NodeUpdateInitiatedDate: optionalKey(
           Schema_String.annotate({ format: "date-time" }),
         ),
-        NodeUpdateStatusModifiedDate: Schema_optionalKey(
+        NodeUpdateStatusModifiedDate: optionalKey(
           Schema_String.annotate({ format: "date-time" }),
         ),
       }).annotate({ identifier: "NodeGroupMemberUpdateStatus" }),
@@ -2599,8 +2561,8 @@ export type NodeGroupMemberUpdateStatus =
 
 export const ReshardingStatus = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      SlotMigration: Schema_optionalKey(SlotMigration),
+    Struct({
+      SlotMigration: optionalKey(SlotMigration),
     }).annotate({ identifier: "ReshardingStatus" }),
   ),
 );
@@ -2609,22 +2571,20 @@ export type ReshardingStatus = typeof ReshardingStatus.Type;
 
 export const UserGroup1 = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      UserGroupId: Schema_optionalKey(Schema_String),
-      Status: Schema_optionalKey(Schema_String),
-      Engine: Schema_optionalKey(EngineType),
-      UserIds: Schema_optionalKey(
-        awsXmlList(Schema_Array(UserId), "member", true),
-      ),
-      MinimumEngineVersion: Schema_optionalKey(Schema_String),
-      PendingChanges: Schema_optionalKey(UserGroupPendingChanges),
-      ReplicationGroups: Schema_optionalKey(
+    Struct({
+      UserGroupId: optionalKey(Schema_String),
+      Status: optionalKey(Schema_String),
+      Engine: optionalKey(EngineType),
+      UserIds: optionalKey(awsXmlList(Schema_Array(UserId), "member", true)),
+      MinimumEngineVersion: optionalKey(Schema_String),
+      PendingChanges: optionalKey(UserGroupPendingChanges),
+      ReplicationGroups: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
-      ServerlessCaches: Schema_optionalKey(
+      ServerlessCaches: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
-      ARN: Schema_optionalKey(Schema_String),
+      ARN: optionalKey(Schema_String),
     }),
   ),
 );
@@ -2633,22 +2593,20 @@ export type UserGroup1 = typeof UserGroup1.Type;
 
 export const UserGroup = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      UserGroupId: Schema_optionalKey(Schema_String),
-      Status: Schema_optionalKey(Schema_String),
-      Engine: Schema_optionalKey(EngineType),
-      UserIds: Schema_optionalKey(
-        awsXmlList(Schema_Array(UserId), "member", true),
-      ),
-      MinimumEngineVersion: Schema_optionalKey(Schema_String),
-      PendingChanges: Schema_optionalKey(UserGroupPendingChanges),
-      ReplicationGroups: Schema_optionalKey(
+    Struct({
+      UserGroupId: optionalKey(Schema_String),
+      Status: optionalKey(Schema_String),
+      Engine: optionalKey(EngineType),
+      UserIds: optionalKey(awsXmlList(Schema_Array(UserId), "member", true)),
+      MinimumEngineVersion: optionalKey(Schema_String),
+      PendingChanges: optionalKey(UserGroupPendingChanges),
+      ReplicationGroups: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
-      ServerlessCaches: Schema_optionalKey(
+      ServerlessCaches: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
-      ARN: Schema_optionalKey(Schema_String),
+      ARN: optionalKey(Schema_String),
     }).annotate({ identifier: "UserGroup" }),
   ),
 );
@@ -2657,11 +2615,9 @@ export type UserGroup = typeof UserGroup.Type;
 
 export const EventsMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Marker: Schema_optionalKey(Schema_String),
-      Events: Schema_optionalKey(
-        awsXmlList(Schema_Array(Event), "Event", true),
-      ),
+    Struct({
+      Marker: optionalKey(Schema_String),
+      Events: optionalKey(awsXmlList(Schema_Array(Event), "Event", true)),
     }),
   ),
 );
@@ -2670,15 +2626,15 @@ export type EventsMessage = typeof EventsMessage.Type;
 
 export const UpdateActionResultsMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ProcessedUpdateActions: Schema_optionalKey(
+    Struct({
+      ProcessedUpdateActions: optionalKey(
         awsXmlList(
           Schema_Array(ProcessedUpdateAction),
           "ProcessedUpdateAction",
           true,
         ),
       ),
-      UnprocessedUpdateActions: Schema_optionalKey(
+      UnprocessedUpdateActions: optionalKey(
         awsXmlList(
           Schema_Array(UnprocessedUpdateAction),
           "UnprocessedUpdateAction",
@@ -2693,16 +2649,16 @@ export type UpdateActionResultsMessage = typeof UpdateActionResultsMessage.Type;
 
 export const NodeSnapshot = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      CacheClusterId: Schema_optionalKey(Schema_String),
-      NodeGroupId: Schema_optionalKey(Schema_String),
-      CacheNodeId: Schema_optionalKey(Schema_String),
-      NodeGroupConfiguration: Schema_optionalKey(NodeGroupConfiguration),
-      CacheSize: Schema_optionalKey(Schema_String),
-      CacheNodeCreateTime: Schema_optionalKey(
+    Struct({
+      CacheClusterId: optionalKey(Schema_String),
+      NodeGroupId: optionalKey(Schema_String),
+      CacheNodeId: optionalKey(Schema_String),
+      NodeGroupConfiguration: optionalKey(NodeGroupConfiguration),
+      CacheSize: optionalKey(Schema_String),
+      CacheNodeCreateTime: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      SnapshotCreateTime: Schema_optionalKey(
+      SnapshotCreateTime: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
     }).annotate({ identifier: "NodeSnapshot" }),
@@ -2713,15 +2669,13 @@ export type NodeSnapshot = typeof NodeSnapshot.Type;
 
 export const DecreaseReplicaCountMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ReplicationGroupId: Schema_String,
-      NewReplicaCount: Schema_optionalKey(
-        Schema_Number.check(Schema_isFinite()),
-      ),
-      ReplicaConfiguration: Schema_optionalKey(
+      NewReplicaCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      ReplicaConfiguration: optionalKey(
         awsXmlList(Schema_Array(ConfigureShard), "ConfigureShard", true),
       ),
-      ReplicasToRemove: Schema_optionalKey(
+      ReplicasToRemove: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "member", true),
       ),
       ApplyImmediately: Schema_Boolean,
@@ -2733,12 +2687,10 @@ export type DecreaseReplicaCountMessage =
 
 export const IncreaseReplicaCountMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ReplicationGroupId: Schema_String,
-      NewReplicaCount: Schema_optionalKey(
-        Schema_Number.check(Schema_isFinite()),
-      ),
-      ReplicaConfiguration: Schema_optionalKey(
+      NewReplicaCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      ReplicaConfiguration: optionalKey(
         awsXmlList(Schema_Array(ConfigureShard), "ConfigureShard", true),
       ),
       ApplyImmediately: Schema_Boolean,
@@ -2750,21 +2702,21 @@ export type IncreaseReplicaCountMessage =
 
 export const ModifyReplicationGroupShardConfigurationMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       ReplicationGroupId: Schema_String,
       NodeGroupCount: Schema_Number.check(Schema_isFinite()),
       ApplyImmediately: Schema_Boolean,
-      ReshardingConfiguration: Schema_optionalKey(
+      ReshardingConfiguration: optionalKey(
         awsXmlList(
           Schema_Array(ReshardingConfiguration),
           "ReshardingConfiguration",
           true,
         ),
       ),
-      NodeGroupsToRemove: Schema_optionalKey(
+      NodeGroupsToRemove: optionalKey(
         awsXmlList(Schema_Array(AllowedNodeGroupId), "NodeGroupToRemove", true),
       ),
-      NodeGroupsToRetain: Schema_optionalKey(
+      NodeGroupsToRetain: optionalKey(
         awsXmlList(Schema_Array(AllowedNodeGroupId), "NodeGroupToRetain", true),
       ),
     }),
@@ -2774,7 +2726,7 @@ export type ModifyReplicationGroupShardConfigurationMessage =
   typeof ModifyReplicationGroupShardConfigurationMessage.Type;
 
 export const RegionalConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ReplicationGroupId: Schema_String,
     ReplicationGroupRegion: Schema_String,
     ReshardingConfiguration: awsXmlList(
@@ -2790,8 +2742,8 @@ export type RegionalConfiguration = typeof RegionalConfiguration.Type;
 export const AuthorizeCacheSecurityGroupIngressResult =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        CacheSecurityGroup: Schema_optionalKey(CacheSecurityGroup),
+      Struct({
+        CacheSecurityGroup: optionalKey(CacheSecurityGroup),
       }),
     ),
   );
@@ -2807,9 +2759,9 @@ export type CreateCacheSecurityGroupResult =
 
 export const CacheSecurityGroupMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Marker: Schema_optionalKey(Schema_String),
-      CacheSecurityGroups: Schema_optionalKey(
+    Struct({
+      Marker: optionalKey(Schema_String),
+      CacheSecurityGroups: optionalKey(
         awsXmlList(
           Schema_Array(CacheSecurityGroup),
           "CacheSecurityGroup",
@@ -2830,28 +2782,28 @@ export type RevokeCacheSecurityGroupIngressResult =
 
 export const GlobalReplicationGroup = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      GlobalReplicationGroupId: Schema_optionalKey(Schema_String),
-      GlobalReplicationGroupDescription: Schema_optionalKey(Schema_String),
-      Status: Schema_optionalKey(Schema_String),
-      CacheNodeType: Schema_optionalKey(Schema_String),
-      Engine: Schema_optionalKey(Schema_String),
-      EngineVersion: Schema_optionalKey(Schema_String),
-      Members: Schema_optionalKey(
+    Struct({
+      GlobalReplicationGroupId: optionalKey(Schema_String),
+      GlobalReplicationGroupDescription: optionalKey(Schema_String),
+      Status: optionalKey(Schema_String),
+      CacheNodeType: optionalKey(Schema_String),
+      Engine: optionalKey(Schema_String),
+      EngineVersion: optionalKey(Schema_String),
+      Members: optionalKey(
         awsXmlList(
           Schema_Array(GlobalReplicationGroupMember),
           "GlobalReplicationGroupMember",
           true,
         ),
       ),
-      ClusterEnabled: Schema_optionalKey(Schema_Boolean),
-      GlobalNodeGroups: Schema_optionalKey(
+      ClusterEnabled: optionalKey(Schema_Boolean),
+      GlobalNodeGroups: optionalKey(
         awsXmlList(Schema_Array(GlobalNodeGroup), "GlobalNodeGroup", true),
       ),
-      AuthTokenEnabled: Schema_optionalKey(Schema_Boolean),
-      TransitEncryptionEnabled: Schema_optionalKey(Schema_Boolean),
-      AtRestEncryptionEnabled: Schema_optionalKey(Schema_Boolean),
-      ARN: Schema_optionalKey(Schema_String),
+      AuthTokenEnabled: optionalKey(Schema_Boolean),
+      TransitEncryptionEnabled: optionalKey(Schema_Boolean),
+      AtRestEncryptionEnabled: optionalKey(Schema_Boolean),
+      ARN: optionalKey(Schema_String),
     }).annotate({ identifier: "GlobalReplicationGroup" }),
   ),
 );
@@ -2860,13 +2812,13 @@ export type GlobalReplicationGroup = typeof GlobalReplicationGroup.Type;
 
 export const NodeGroup = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      NodeGroupId: Schema_optionalKey(Schema_String),
-      Status: Schema_optionalKey(Schema_String),
-      PrimaryEndpoint: Schema_optionalKey(Endpoint),
-      ReaderEndpoint: Schema_optionalKey(Endpoint),
-      Slots: Schema_optionalKey(Schema_String),
-      NodeGroupMembers: Schema_optionalKey(
+    Struct({
+      NodeGroupId: optionalKey(Schema_String),
+      Status: optionalKey(Schema_String),
+      PrimaryEndpoint: optionalKey(Endpoint),
+      ReaderEndpoint: optionalKey(Endpoint),
+      Slots: optionalKey(Schema_String),
+      NodeGroupMembers: optionalKey(
         awsXmlList(Schema_Array(NodeGroupMember), "NodeGroupMember", true),
       ),
     }).annotate({ identifier: "NodeGroup" }),
@@ -2878,8 +2830,8 @@ export type NodeGroup = typeof NodeGroup.Type;
 export const CopyServerlessCacheSnapshotResponse =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        ServerlessCacheSnapshot: Schema_optionalKey(ServerlessCacheSnapshot),
+      Struct({
+        ServerlessCacheSnapshot: optionalKey(ServerlessCacheSnapshot),
       }),
     ),
   );
@@ -2902,9 +2854,9 @@ export type DeleteServerlessCacheSnapshotResponse =
 export const DescribeServerlessCacheSnapshotsResponse =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        NextToken: Schema_optionalKey(Schema_String),
-        ServerlessCacheSnapshots: Schema_optionalKey(
+      Struct({
+        NextToken: optionalKey(Schema_String),
+        ServerlessCacheSnapshots: optionalKey(
           awsXmlList(
             Schema_Array(ServerlessCacheSnapshot),
             "ServerlessCacheSnapshot",
@@ -2925,41 +2877,41 @@ export type ExportServerlessCacheSnapshotResponse =
   typeof ExportServerlessCacheSnapshotResponse.Type;
 
 export const CreateUserMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     UserId: UserId,
     UserName: UserName,
     Engine: EngineType,
-    Passwords: Schema_optionalKey(
+    Passwords: optionalKey(
       awsXmlList(
-        Schema_Array(Schema_String).check(Schema_isMinLength(1)),
+        Schema_Array(Schema_String).check(isMinLength(1)),
         "member",
         true,
       ),
     ),
     AccessString: AccessString,
-    NoPasswordRequired: Schema_optionalKey(Schema_Boolean),
-    Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
-    AuthenticationMode: Schema_optionalKey(AuthenticationMode),
+    NoPasswordRequired: optionalKey(Schema_Boolean),
+    Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+    AuthenticationMode: optionalKey(AuthenticationMode),
   }),
 );
 
 export type CreateUserMessage = typeof CreateUserMessage.Type;
 
 export const ModifyUserMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     UserId: UserId,
-    AccessString: Schema_optionalKey(AccessString),
-    AppendAccessString: Schema_optionalKey(AccessString),
-    Passwords: Schema_optionalKey(
+    AccessString: optionalKey(AccessString),
+    AppendAccessString: optionalKey(AccessString),
+    Passwords: optionalKey(
       awsXmlList(
-        Schema_Array(Schema_String).check(Schema_isMinLength(1)),
+        Schema_Array(Schema_String).check(isMinLength(1)),
         "member",
         true,
       ),
     ),
-    NoPasswordRequired: Schema_optionalKey(Schema_Boolean),
-    AuthenticationMode: Schema_optionalKey(AuthenticationMode),
-    Engine: Schema_optionalKey(EngineType),
+    NoPasswordRequired: optionalKey(Schema_Boolean),
+    AuthenticationMode: optionalKey(AuthenticationMode),
+    Engine: optionalKey(EngineType),
   }),
 );
 
@@ -2967,18 +2919,18 @@ export type ModifyUserMessage = typeof ModifyUserMessage.Type;
 
 export const User1 = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      UserId: Schema_optionalKey(Schema_String),
-      UserName: Schema_optionalKey(Schema_String),
-      Status: Schema_optionalKey(Schema_String),
-      Engine: Schema_optionalKey(EngineType),
-      MinimumEngineVersion: Schema_optionalKey(Schema_String),
-      AccessString: Schema_optionalKey(Schema_String),
-      UserGroupIds: Schema_optionalKey(
+    Struct({
+      UserId: optionalKey(Schema_String),
+      UserName: optionalKey(Schema_String),
+      Status: optionalKey(Schema_String),
+      Engine: optionalKey(EngineType),
+      MinimumEngineVersion: optionalKey(Schema_String),
+      AccessString: optionalKey(Schema_String),
+      UserGroupIds: optionalKey(
         awsXmlList(Schema_Array(UserGroupId), "member", true),
       ),
-      Authentication: Schema_optionalKey(Authentication),
-      ARN: Schema_optionalKey(Schema_String),
+      Authentication: optionalKey(Authentication),
+      ARN: optionalKey(Schema_String),
     }),
   ),
 );
@@ -2987,18 +2939,18 @@ export type User1 = typeof User1.Type;
 
 export const User = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      UserId: Schema_optionalKey(Schema_String),
-      UserName: Schema_optionalKey(Schema_String),
-      Status: Schema_optionalKey(Schema_String),
-      Engine: Schema_optionalKey(EngineType),
-      MinimumEngineVersion: Schema_optionalKey(Schema_String),
-      AccessString: Schema_optionalKey(Schema_String),
-      UserGroupIds: Schema_optionalKey(
+    Struct({
+      UserId: optionalKey(Schema_String),
+      UserName: optionalKey(Schema_String),
+      Status: optionalKey(Schema_String),
+      Engine: optionalKey(EngineType),
+      MinimumEngineVersion: optionalKey(Schema_String),
+      AccessString: optionalKey(Schema_String),
+      UserGroupIds: optionalKey(
         awsXmlList(Schema_Array(UserGroupId), "member", true),
       ),
-      Authentication: Schema_optionalKey(Authentication),
-      ARN: Schema_optionalKey(Schema_String),
+      Authentication: optionalKey(Authentication),
+      ARN: optionalKey(Schema_String),
     }).annotate({ identifier: "User" }),
   ),
 );
@@ -3007,12 +2959,12 @@ export type User = typeof User.Type;
 
 export const CacheParameterGroupDetails = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Marker: Schema_optionalKey(Schema_String),
-      Parameters: Schema_optionalKey(
+    Struct({
+      Marker: optionalKey(Schema_String),
+      Parameters: optionalKey(
         awsXmlList(Schema_Array(Parameter), "Parameter", true),
       ),
-      CacheNodeTypeSpecificParameters: Schema_optionalKey(
+      CacheNodeTypeSpecificParameters: optionalKey(
         awsXmlList(
           Schema_Array(CacheNodeTypeSpecificParameter),
           "CacheNodeTypeSpecificParameter",
@@ -3027,13 +2979,13 @@ export type CacheParameterGroupDetails = typeof CacheParameterGroupDetails.Type;
 
 export const EngineDefaults = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      CacheParameterGroupFamily: Schema_optionalKey(Schema_String),
-      Marker: Schema_optionalKey(Schema_String),
-      Parameters: Schema_optionalKey(
+    Struct({
+      CacheParameterGroupFamily: optionalKey(Schema_String),
+      Marker: optionalKey(Schema_String),
+      Parameters: optionalKey(
         awsXmlList(Schema_Array(Parameter), "Parameter", true),
       ),
-      CacheNodeTypeSpecificParameters: Schema_optionalKey(
+      CacheNodeTypeSpecificParameters: optionalKey(
         awsXmlList(
           Schema_Array(CacheNodeTypeSpecificParameter),
           "CacheNodeTypeSpecificParameter",
@@ -3048,9 +3000,9 @@ export type EngineDefaults = typeof EngineDefaults.Type;
 
 export const ReservedCacheNodeMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Marker: Schema_optionalKey(Schema_String),
-      ReservedCacheNodes: Schema_optionalKey(
+    Struct({
+      Marker: optionalKey(Schema_String),
+      ReservedCacheNodes: optionalKey(
         awsXmlList(Schema_Array(ReservedCacheNode), "ReservedCacheNode", true),
       ),
     }),
@@ -3062,8 +3014,8 @@ export type ReservedCacheNodeMessage = typeof ReservedCacheNodeMessage.Type;
 export const PurchaseReservedCacheNodesOfferingResult =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        ReservedCacheNode: Schema_optionalKey(ReservedCacheNode),
+      Struct({
+        ReservedCacheNode: optionalKey(ReservedCacheNode),
       }),
     ),
   );
@@ -3074,9 +3026,9 @@ export type PurchaseReservedCacheNodesOfferingResult =
 export const ReservedCacheNodesOfferingMessage =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        Marker: Schema_optionalKey(Schema_String),
-        ReservedCacheNodesOfferings: Schema_optionalKey(
+      Struct({
+        Marker: optionalKey(Schema_String),
+        ReservedCacheNodesOfferings: optionalKey(
           awsXmlList(
             Schema_Array(ReservedCacheNodesOffering),
             "ReservedCacheNodesOffering",
@@ -3092,9 +3044,9 @@ export type ReservedCacheNodesOfferingMessage =
 
 export const ServiceUpdatesMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Marker: Schema_optionalKey(Schema_String),
-      ServiceUpdates: Schema_optionalKey(
+    Struct({
+      Marker: optionalKey(Schema_String),
+      ServiceUpdates: optionalKey(
         awsXmlList(Schema_Array(ServiceUpdate), "ServiceUpdate", true),
       ),
     }),
@@ -3105,14 +3057,12 @@ export type ServiceUpdatesMessage = typeof ServiceUpdatesMessage.Type;
 
 export const DescribeUsersMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Engine: Schema_optionalKey(EngineType),
-      UserId: Schema_optionalKey(UserId),
-      Filters: Schema_optionalKey(
-        awsXmlList(Schema_Array(Filter), "member", true),
-      ),
-      MaxRecords: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      Marker: Schema_optionalKey(Schema_String),
+    Struct({
+      Engine: optionalKey(EngineType),
+      UserId: optionalKey(UserId),
+      Filters: optionalKey(awsXmlList(Schema_Array(Filter), "member", true)),
+      MaxRecords: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Marker: optionalKey(Schema_String),
     }),
   ),
 );
@@ -3120,17 +3070,17 @@ export const DescribeUsersMessage = /* @__PURE__ */ initializeSchema(() =>
 export type DescribeUsersMessage = typeof DescribeUsersMessage.Type;
 
 export const PrepareMigrationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     ServerlessCacheName: Schema_String,
     CustomerNodeEndpointList: awsXmlList(
       Schema_Array(CustomerNodeEndpoint),
       "member",
       true,
     ),
-    SourceAuthenticationConfiguration: Schema_optionalKey(
+    SourceAuthenticationConfiguration: optionalKey(
       SourceAuthenticationConfiguration,
     ),
-    SourceTlsConfiguration: Schema_optionalKey(SourceTlsConfiguration),
+    SourceTlsConfiguration: optionalKey(SourceTlsConfiguration),
   }),
 );
 
@@ -3139,12 +3089,12 @@ export type PrepareMigrationRequest = typeof PrepareMigrationRequest.Type;
 export const LogDeliveryConfigurationRequest = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        LogType: Schema_optionalKey(LogType),
-        DestinationType: Schema_optionalKey(DestinationType),
-        DestinationDetails: Schema_optionalKey(DestinationDetails),
-        LogFormat: Schema_optionalKey(LogFormat),
-        Enabled: Schema_optionalKey(Schema_Boolean),
+      Struct({
+        LogType: optionalKey(LogType),
+        DestinationType: optionalKey(DestinationType),
+        DestinationDetails: optionalKey(DestinationDetails),
+        LogFormat: optionalKey(LogFormat),
+        Enabled: optionalKey(Schema_Boolean),
       }).annotate({ identifier: "LogDeliveryConfigurationRequest" }),
     ),
 );
@@ -3154,13 +3104,13 @@ export type LogDeliveryConfigurationRequest =
 
 export const LogDeliveryConfiguration = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      LogType: Schema_optionalKey(LogType),
-      DestinationType: Schema_optionalKey(DestinationType),
-      DestinationDetails: Schema_optionalKey(DestinationDetails),
-      LogFormat: Schema_optionalKey(LogFormat),
-      Status: Schema_optionalKey(LogDeliveryConfigurationStatus),
-      Message: Schema_optionalKey(Schema_String),
+    Struct({
+      LogType: optionalKey(LogType),
+      DestinationType: optionalKey(DestinationType),
+      DestinationDetails: optionalKey(DestinationDetails),
+      LogFormat: optionalKey(LogFormat),
+      Status: optionalKey(LogDeliveryConfigurationStatus),
+      Message: optionalKey(Schema_String),
     }).annotate({ identifier: "LogDeliveryConfiguration" }),
   ),
 );
@@ -3170,11 +3120,11 @@ export type LogDeliveryConfiguration = typeof LogDeliveryConfiguration.Type;
 export const PendingLogDeliveryConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        LogType: Schema_optionalKey(LogType),
-        DestinationType: Schema_optionalKey(DestinationType),
-        DestinationDetails: Schema_optionalKey(DestinationDetails),
-        LogFormat: Schema_optionalKey(LogFormat),
+      Struct({
+        LogType: optionalKey(LogType),
+        DestinationType: optionalKey(DestinationType),
+        DestinationDetails: optionalKey(DestinationDetails),
+        LogFormat: optionalKey(LogFormat),
       }).annotate({ identifier: "PendingLogDeliveryConfiguration" }),
     ),
 );
@@ -3184,15 +3134,13 @@ export type PendingLogDeliveryConfiguration =
 
 export const CacheSubnetGroup = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      CacheSubnetGroupName: Schema_optionalKey(Schema_String),
-      CacheSubnetGroupDescription: Schema_optionalKey(Schema_String),
-      VpcId: Schema_optionalKey(Schema_String),
-      Subnets: Schema_optionalKey(
-        awsXmlList(Schema_Array(Subnet), "Subnet", true),
-      ),
-      ARN: Schema_optionalKey(Schema_String),
-      SupportedNetworkTypes: Schema_optionalKey(
+    Struct({
+      CacheSubnetGroupName: optionalKey(Schema_String),
+      CacheSubnetGroupDescription: optionalKey(Schema_String),
+      VpcId: optionalKey(Schema_String),
+      Subnets: optionalKey(awsXmlList(Schema_Array(Subnet), "Subnet", true)),
+      ARN: optionalKey(Schema_String),
+      SupportedNetworkTypes: optionalKey(
         awsXmlList(Schema_Array(NetworkType), "member", true),
       ),
     }).annotate({ identifier: "CacheSubnetGroup" }),
@@ -3203,9 +3151,9 @@ export type CacheSubnetGroup = typeof CacheSubnetGroup.Type;
 
 export const CacheUsageLimits = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      DataStorage: Schema_optionalKey(DataStorage),
-      ECPUPerSecond: Schema_optionalKey(ECPUPerSecond),
+    Struct({
+      DataStorage: optionalKey(DataStorage),
+      ECPUPerSecond: optionalKey(ECPUPerSecond),
     }).annotate({ identifier: "CacheUsageLimits" }),
   ),
 );
@@ -3214,9 +3162,9 @@ export type CacheUsageLimits = typeof CacheUsageLimits.Type;
 
 export const NodeGroupUpdateStatus = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      NodeGroupId: Schema_optionalKey(Schema_String),
-      NodeGroupMemberUpdateStatus: Schema_optionalKey(
+    Struct({
+      NodeGroupId: optionalKey(Schema_String),
+      NodeGroupMemberUpdateStatus: optionalKey(
         awsXmlList(
           Schema_Array(NodeGroupMemberUpdateStatus),
           "NodeGroupMemberUpdateStatus",
@@ -3231,11 +3179,11 @@ export type NodeGroupUpdateStatus = typeof NodeGroupUpdateStatus.Type;
 
 export const DescribeUserGroupsResult = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      UserGroups: Schema_optionalKey(
+    Struct({
+      UserGroups: optionalKey(
         awsXmlList(Schema_Array(UserGroup), "member", true),
       ),
-      Marker: Schema_optionalKey(Schema_String),
+      Marker: optionalKey(Schema_String),
     }),
   ),
 );
@@ -3244,42 +3192,42 @@ export type DescribeUserGroupsResult = typeof DescribeUserGroupsResult.Type;
 
 export const Snapshot = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      SnapshotName: Schema_optionalKey(Schema_String),
-      ReplicationGroupId: Schema_optionalKey(Schema_String),
-      ReplicationGroupDescription: Schema_optionalKey(Schema_String),
-      CacheClusterId: Schema_optionalKey(Schema_String),
-      SnapshotStatus: Schema_optionalKey(Schema_String),
-      SnapshotSource: Schema_optionalKey(Schema_String),
-      CacheNodeType: Schema_optionalKey(Schema_String),
-      Engine: Schema_optionalKey(Schema_String),
-      EngineVersion: Schema_optionalKey(Schema_String),
-      NumCacheNodes: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      PreferredAvailabilityZone: Schema_optionalKey(Schema_String),
-      PreferredOutpostArn: Schema_optionalKey(Schema_String),
-      CacheClusterCreateTime: Schema_optionalKey(
+    Struct({
+      SnapshotName: optionalKey(Schema_String),
+      ReplicationGroupId: optionalKey(Schema_String),
+      ReplicationGroupDescription: optionalKey(Schema_String),
+      CacheClusterId: optionalKey(Schema_String),
+      SnapshotStatus: optionalKey(Schema_String),
+      SnapshotSource: optionalKey(Schema_String),
+      CacheNodeType: optionalKey(Schema_String),
+      Engine: optionalKey(Schema_String),
+      EngineVersion: optionalKey(Schema_String),
+      NumCacheNodes: optionalKey(Schema_Number.check(Schema_isFinite())),
+      PreferredAvailabilityZone: optionalKey(Schema_String),
+      PreferredOutpostArn: optionalKey(Schema_String),
+      CacheClusterCreateTime: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      PreferredMaintenanceWindow: Schema_optionalKey(Schema_String),
-      TopicArn: Schema_optionalKey(Schema_String),
-      Port: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      CacheParameterGroupName: Schema_optionalKey(Schema_String),
-      CacheSubnetGroupName: Schema_optionalKey(Schema_String),
-      VpcId: Schema_optionalKey(Schema_String),
-      AutoMinorVersionUpgrade: Schema_optionalKey(Schema_Boolean),
-      SnapshotRetentionLimit: Schema_optionalKey(
+      PreferredMaintenanceWindow: optionalKey(Schema_String),
+      TopicArn: optionalKey(Schema_String),
+      Port: optionalKey(Schema_Number.check(Schema_isFinite())),
+      CacheParameterGroupName: optionalKey(Schema_String),
+      CacheSubnetGroupName: optionalKey(Schema_String),
+      VpcId: optionalKey(Schema_String),
+      AutoMinorVersionUpgrade: optionalKey(Schema_Boolean),
+      SnapshotRetentionLimit: optionalKey(
         Schema_Number.check(Schema_isFinite()),
       ),
-      SnapshotWindow: Schema_optionalKey(Schema_String),
-      NumNodeGroups: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      AutomaticFailover: Schema_optionalKey(AutomaticFailoverStatus),
-      NodeSnapshots: Schema_optionalKey(
+      SnapshotWindow: optionalKey(Schema_String),
+      NumNodeGroups: optionalKey(Schema_Number.check(Schema_isFinite())),
+      AutomaticFailover: optionalKey(AutomaticFailoverStatus),
+      NodeSnapshots: optionalKey(
         awsXmlList(Schema_Array(NodeSnapshot), "NodeSnapshot", true),
       ),
-      KmsKeyId: Schema_optionalKey(Schema_String),
-      ARN: Schema_optionalKey(Schema_String),
-      DataTiering: Schema_optionalKey(DataTieringStatus),
-      Durability: Schema_optionalKey(Durability),
+      KmsKeyId: optionalKey(Schema_String),
+      ARN: optionalKey(Schema_String),
+      DataTiering: optionalKey(DataTieringStatus),
+      Durability: optionalKey(Durability),
     }).annotate({ identifier: "Snapshot" }),
   ),
 );
@@ -3288,10 +3236,10 @@ export type Snapshot = typeof Snapshot.Type;
 
 export const IncreaseNodeGroupsInGlobalReplicationGroupMessage =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       GlobalReplicationGroupId: Schema_String,
       NodeGroupCount: Schema_Number.check(Schema_isFinite()),
-      RegionalConfigurations: Schema_optionalKey(
+      RegionalConfigurations: optionalKey(
         awsXmlList(
           Schema_Array(RegionalConfiguration),
           "RegionalConfiguration",
@@ -3308,8 +3256,8 @@ export type IncreaseNodeGroupsInGlobalReplicationGroupMessage =
 export const CreateGlobalReplicationGroupResult =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        GlobalReplicationGroup: Schema_optionalKey(GlobalReplicationGroup),
+      Struct({
+        GlobalReplicationGroup: optionalKey(GlobalReplicationGroup),
       }),
     ),
   );
@@ -3332,9 +3280,9 @@ export type DeleteGlobalReplicationGroupResult =
 export const DescribeGlobalReplicationGroupsResult =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        Marker: Schema_optionalKey(Schema_String),
-        GlobalReplicationGroups: Schema_optionalKey(
+      Struct({
+        Marker: optionalKey(Schema_String),
+        GlobalReplicationGroups: optionalKey(
           awsXmlList(
             Schema_Array(GlobalReplicationGroup),
             "GlobalReplicationGroup",
@@ -3380,9 +3328,9 @@ export type RebalanceSlotsInGlobalReplicationGroupResult =
 
 export const DescribeUsersResult = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Users: Schema_optionalKey(awsXmlList(Schema_Array(User), "member", true)),
-      Marker: Schema_optionalKey(Schema_String),
+    Struct({
+      Users: optionalKey(awsXmlList(Schema_Array(User), "member", true)),
+      Marker: optionalKey(Schema_String),
     }),
   ),
 );
@@ -3392,8 +3340,8 @@ export type DescribeUsersResult = typeof DescribeUsersResult.Type;
 export const DescribeEngineDefaultParametersResult =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        EngineDefaults: Schema_optionalKey(EngineDefaults),
+      Struct({
+        EngineDefaults: optionalKey(EngineDefaults),
       }),
     ),
   );
@@ -3402,59 +3350,57 @@ export type DescribeEngineDefaultParametersResult =
   typeof DescribeEngineDefaultParametersResult.Type;
 
 export const CreateCacheClusterMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     CacheClusterId: Schema_String,
-    ReplicationGroupId: Schema_optionalKey(Schema_String),
-    AZMode: Schema_optionalKey(AZMode),
-    PreferredAvailabilityZone: Schema_optionalKey(Schema_String),
-    PreferredAvailabilityZones: Schema_optionalKey(
+    ReplicationGroupId: optionalKey(Schema_String),
+    AZMode: optionalKey(AZMode),
+    PreferredAvailabilityZone: optionalKey(Schema_String),
+    PreferredAvailabilityZones: optionalKey(
       awsXmlList(
         Schema_Array(Schema_String),
         "PreferredAvailabilityZone",
         true,
       ),
     ),
-    NumCacheNodes: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-    CacheNodeType: Schema_optionalKey(Schema_String),
-    Engine: Schema_optionalKey(Schema_String),
-    EngineVersion: Schema_optionalKey(Schema_String),
-    CacheParameterGroupName: Schema_optionalKey(Schema_String),
-    CacheSubnetGroupName: Schema_optionalKey(Schema_String),
-    CacheSecurityGroupNames: Schema_optionalKey(
+    NumCacheNodes: optionalKey(Schema_Number.check(Schema_isFinite())),
+    CacheNodeType: optionalKey(Schema_String),
+    Engine: optionalKey(Schema_String),
+    EngineVersion: optionalKey(Schema_String),
+    CacheParameterGroupName: optionalKey(Schema_String),
+    CacheSubnetGroupName: optionalKey(Schema_String),
+    CacheSecurityGroupNames: optionalKey(
       awsXmlList(Schema_Array(Schema_String), "CacheSecurityGroupName", true),
     ),
-    SecurityGroupIds: Schema_optionalKey(
+    SecurityGroupIds: optionalKey(
       awsXmlList(Schema_Array(Schema_String), "SecurityGroupId", true),
     ),
-    Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
-    SnapshotArns: Schema_optionalKey(
+    Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+    SnapshotArns: optionalKey(
       awsXmlList(Schema_Array(Schema_String), "SnapshotArn", true),
     ),
-    SnapshotName: Schema_optionalKey(Schema_String),
-    PreferredMaintenanceWindow: Schema_optionalKey(Schema_String),
-    Port: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-    NotificationTopicArn: Schema_optionalKey(Schema_String),
-    AutoMinorVersionUpgrade: Schema_optionalKey(Schema_Boolean),
-    SnapshotRetentionLimit: Schema_optionalKey(
-      Schema_Number.check(Schema_isFinite()),
-    ),
-    SnapshotWindow: Schema_optionalKey(Schema_String),
-    AuthToken: Schema_optionalKey(Schema_String),
-    OutpostMode: Schema_optionalKey(OutpostMode),
-    PreferredOutpostArn: Schema_optionalKey(Schema_String),
-    PreferredOutpostArns: Schema_optionalKey(
+    SnapshotName: optionalKey(Schema_String),
+    PreferredMaintenanceWindow: optionalKey(Schema_String),
+    Port: optionalKey(Schema_Number.check(Schema_isFinite())),
+    NotificationTopicArn: optionalKey(Schema_String),
+    AutoMinorVersionUpgrade: optionalKey(Schema_Boolean),
+    SnapshotRetentionLimit: optionalKey(Schema_Number.check(Schema_isFinite())),
+    SnapshotWindow: optionalKey(Schema_String),
+    AuthToken: optionalKey(Schema_String),
+    OutpostMode: optionalKey(OutpostMode),
+    PreferredOutpostArn: optionalKey(Schema_String),
+    PreferredOutpostArns: optionalKey(
       awsXmlList(Schema_Array(Schema_String), "PreferredOutpostArn", true),
     ),
-    LogDeliveryConfigurations: Schema_optionalKey(
+    LogDeliveryConfigurations: optionalKey(
       awsXmlList(
         Schema_Array(LogDeliveryConfigurationRequest),
         "LogDeliveryConfigurationRequest",
         true,
       ),
     ),
-    TransitEncryptionEnabled: Schema_optionalKey(Schema_Boolean),
-    NetworkType: Schema_optionalKey(NetworkType),
-    IpDiscovery: Schema_optionalKey(IpDiscovery),
+    TransitEncryptionEnabled: optionalKey(Schema_Boolean),
+    NetworkType: optionalKey(NetworkType),
+    IpDiscovery: optionalKey(IpDiscovery),
   }),
 );
 
@@ -3462,79 +3408,75 @@ export type CreateCacheClusterMessage = typeof CreateCacheClusterMessage.Type;
 
 export const CreateReplicationGroupMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ReplicationGroupId: Schema_String,
       ReplicationGroupDescription: Schema_String,
-      GlobalReplicationGroupId: Schema_optionalKey(Schema_String),
-      PrimaryClusterId: Schema_optionalKey(Schema_String),
-      AutomaticFailoverEnabled: Schema_optionalKey(Schema_Boolean),
-      MultiAZEnabled: Schema_optionalKey(Schema_Boolean),
-      NumCacheClusters: Schema_optionalKey(
-        Schema_Number.check(Schema_isFinite()),
-      ),
-      PreferredCacheClusterAZs: Schema_optionalKey(
+      GlobalReplicationGroupId: optionalKey(Schema_String),
+      PrimaryClusterId: optionalKey(Schema_String),
+      AutomaticFailoverEnabled: optionalKey(Schema_Boolean),
+      MultiAZEnabled: optionalKey(Schema_Boolean),
+      NumCacheClusters: optionalKey(Schema_Number.check(Schema_isFinite())),
+      PreferredCacheClusterAZs: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "AvailabilityZone", true),
       ),
-      NumNodeGroups: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      ReplicasPerNodeGroup: Schema_optionalKey(
-        Schema_Number.check(Schema_isFinite()),
-      ),
-      NodeGroupConfiguration: Schema_optionalKey(
+      NumNodeGroups: optionalKey(Schema_Number.check(Schema_isFinite())),
+      ReplicasPerNodeGroup: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NodeGroupConfiguration: optionalKey(
         awsXmlList(
           Schema_Array(NodeGroupConfiguration),
           "NodeGroupConfiguration",
           true,
         ),
       ),
-      CacheNodeType: Schema_optionalKey(Schema_String),
-      Engine: Schema_optionalKey(Schema_String),
-      EngineVersion: Schema_optionalKey(Schema_String),
-      CacheParameterGroupName: Schema_optionalKey(Schema_String),
-      CacheSubnetGroupName: Schema_optionalKey(Schema_String),
-      CacheSecurityGroupNames: Schema_optionalKey(
+      CacheNodeType: optionalKey(Schema_String),
+      Engine: optionalKey(Schema_String),
+      EngineVersion: optionalKey(Schema_String),
+      CacheParameterGroupName: optionalKey(Schema_String),
+      CacheSubnetGroupName: optionalKey(Schema_String),
+      CacheSecurityGroupNames: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "CacheSecurityGroupName", true),
       ),
-      SecurityGroupIds: Schema_optionalKey(
+      SecurityGroupIds: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "SecurityGroupId", true),
       ),
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
-      SnapshotArns: Schema_optionalKey(
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+      SnapshotArns: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "SnapshotArn", true),
       ),
-      SnapshotName: Schema_optionalKey(Schema_String),
-      PreferredMaintenanceWindow: Schema_optionalKey(Schema_String),
-      Port: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      NotificationTopicArn: Schema_optionalKey(Schema_String),
-      AutoMinorVersionUpgrade: Schema_optionalKey(Schema_Boolean),
-      SnapshotRetentionLimit: Schema_optionalKey(
+      SnapshotName: optionalKey(Schema_String),
+      PreferredMaintenanceWindow: optionalKey(Schema_String),
+      Port: optionalKey(Schema_Number.check(Schema_isFinite())),
+      NotificationTopicArn: optionalKey(Schema_String),
+      AutoMinorVersionUpgrade: optionalKey(Schema_Boolean),
+      SnapshotRetentionLimit: optionalKey(
         Schema_Number.check(Schema_isFinite()),
       ),
-      SnapshotWindow: Schema_optionalKey(Schema_String),
-      AuthToken: Schema_optionalKey(Schema_String),
-      TransitEncryptionEnabled: Schema_optionalKey(Schema_Boolean),
-      AtRestEncryptionEnabled: Schema_optionalKey(Schema_Boolean),
-      KmsKeyId: Schema_optionalKey(Schema_String),
-      UserGroupIds: Schema_optionalKey(
+      SnapshotWindow: optionalKey(Schema_String),
+      AuthToken: optionalKey(Schema_String),
+      TransitEncryptionEnabled: optionalKey(Schema_Boolean),
+      AtRestEncryptionEnabled: optionalKey(Schema_Boolean),
+      KmsKeyId: optionalKey(Schema_String),
+      UserGroupIds: optionalKey(
         awsXmlList(
-          Schema_Array(UserGroupId).check(Schema_isMinLength(1)),
+          Schema_Array(UserGroupId).check(isMinLength(1)),
           "member",
           true,
         ),
       ),
-      LogDeliveryConfigurations: Schema_optionalKey(
+      LogDeliveryConfigurations: optionalKey(
         awsXmlList(
           Schema_Array(LogDeliveryConfigurationRequest),
           "LogDeliveryConfigurationRequest",
           true,
         ),
       ),
-      DataTieringEnabled: Schema_optionalKey(Schema_Boolean),
-      NetworkType: Schema_optionalKey(NetworkType),
-      IpDiscovery: Schema_optionalKey(IpDiscovery),
-      TransitEncryptionMode: Schema_optionalKey(TransitEncryptionMode),
-      ClusterMode: Schema_optionalKey(ClusterMode),
-      ServerlessCacheSnapshotName: Schema_optionalKey(Schema_String),
-      Durability: Schema_optionalKey(Durability),
+      DataTieringEnabled: optionalKey(Schema_Boolean),
+      NetworkType: optionalKey(NetworkType),
+      IpDiscovery: optionalKey(IpDiscovery),
+      TransitEncryptionMode: optionalKey(TransitEncryptionMode),
+      ClusterMode: optionalKey(ClusterMode),
+      ServerlessCacheSnapshotName: optionalKey(Schema_String),
+      Durability: optionalKey(Durability),
     }),
 );
 
@@ -3542,50 +3484,48 @@ export type CreateReplicationGroupMessage =
   typeof CreateReplicationGroupMessage.Type;
 
 export const ModifyCacheClusterMessage = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     CacheClusterId: Schema_String,
-    NumCacheNodes: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-    CacheNodeIdsToRemove: Schema_optionalKey(
+    NumCacheNodes: optionalKey(Schema_Number.check(Schema_isFinite())),
+    CacheNodeIdsToRemove: optionalKey(
       awsXmlList(Schema_Array(Schema_String), "CacheNodeId", true),
     ),
-    AZMode: Schema_optionalKey(AZMode),
-    NewAvailabilityZones: Schema_optionalKey(
+    AZMode: optionalKey(AZMode),
+    NewAvailabilityZones: optionalKey(
       awsXmlList(
         Schema_Array(Schema_String),
         "PreferredAvailabilityZone",
         true,
       ),
     ),
-    CacheSecurityGroupNames: Schema_optionalKey(
+    CacheSecurityGroupNames: optionalKey(
       awsXmlList(Schema_Array(Schema_String), "CacheSecurityGroupName", true),
     ),
-    SecurityGroupIds: Schema_optionalKey(
+    SecurityGroupIds: optionalKey(
       awsXmlList(Schema_Array(Schema_String), "SecurityGroupId", true),
     ),
-    PreferredMaintenanceWindow: Schema_optionalKey(Schema_String),
-    NotificationTopicArn: Schema_optionalKey(Schema_String),
-    CacheParameterGroupName: Schema_optionalKey(Schema_String),
-    NotificationTopicStatus: Schema_optionalKey(Schema_String),
-    ApplyImmediately: Schema_optionalKey(Schema_Boolean),
-    Engine: Schema_optionalKey(Schema_String),
-    EngineVersion: Schema_optionalKey(Schema_String),
-    AutoMinorVersionUpgrade: Schema_optionalKey(Schema_Boolean),
-    SnapshotRetentionLimit: Schema_optionalKey(
-      Schema_Number.check(Schema_isFinite()),
-    ),
-    SnapshotWindow: Schema_optionalKey(Schema_String),
-    CacheNodeType: Schema_optionalKey(Schema_String),
-    AuthToken: Schema_optionalKey(Schema_String),
-    AuthTokenUpdateStrategy: Schema_optionalKey(AuthTokenUpdateStrategyType),
-    LogDeliveryConfigurations: Schema_optionalKey(
+    PreferredMaintenanceWindow: optionalKey(Schema_String),
+    NotificationTopicArn: optionalKey(Schema_String),
+    CacheParameterGroupName: optionalKey(Schema_String),
+    NotificationTopicStatus: optionalKey(Schema_String),
+    ApplyImmediately: optionalKey(Schema_Boolean),
+    Engine: optionalKey(Schema_String),
+    EngineVersion: optionalKey(Schema_String),
+    AutoMinorVersionUpgrade: optionalKey(Schema_Boolean),
+    SnapshotRetentionLimit: optionalKey(Schema_Number.check(Schema_isFinite())),
+    SnapshotWindow: optionalKey(Schema_String),
+    CacheNodeType: optionalKey(Schema_String),
+    AuthToken: optionalKey(Schema_String),
+    AuthTokenUpdateStrategy: optionalKey(AuthTokenUpdateStrategyType),
+    LogDeliveryConfigurations: optionalKey(
       awsXmlList(
         Schema_Array(LogDeliveryConfigurationRequest),
         "LogDeliveryConfigurationRequest",
         true,
       ),
     ),
-    IpDiscovery: Schema_optionalKey(IpDiscovery),
-    ScaleConfig: Schema_optionalKey(ScaleConfig),
+    IpDiscovery: optionalKey(IpDiscovery),
+    ScaleConfig: optionalKey(ScaleConfig),
   }),
 );
 
@@ -3593,54 +3533,54 @@ export type ModifyCacheClusterMessage = typeof ModifyCacheClusterMessage.Type;
 
 export const ModifyReplicationGroupMessage = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ReplicationGroupId: Schema_String,
-      ReplicationGroupDescription: Schema_optionalKey(Schema_String),
-      PrimaryClusterId: Schema_optionalKey(Schema_String),
-      SnapshottingClusterId: Schema_optionalKey(Schema_String),
-      AutomaticFailoverEnabled: Schema_optionalKey(Schema_Boolean),
-      MultiAZEnabled: Schema_optionalKey(Schema_Boolean),
-      NodeGroupId: Schema_optionalKey(Schema_String),
-      CacheSecurityGroupNames: Schema_optionalKey(
+      ReplicationGroupDescription: optionalKey(Schema_String),
+      PrimaryClusterId: optionalKey(Schema_String),
+      SnapshottingClusterId: optionalKey(Schema_String),
+      AutomaticFailoverEnabled: optionalKey(Schema_Boolean),
+      MultiAZEnabled: optionalKey(Schema_Boolean),
+      NodeGroupId: optionalKey(Schema_String),
+      CacheSecurityGroupNames: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "CacheSecurityGroupName", true),
       ),
-      SecurityGroupIds: Schema_optionalKey(
+      SecurityGroupIds: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "SecurityGroupId", true),
       ),
-      PreferredMaintenanceWindow: Schema_optionalKey(Schema_String),
-      NotificationTopicArn: Schema_optionalKey(Schema_String),
-      CacheParameterGroupName: Schema_optionalKey(Schema_String),
-      NotificationTopicStatus: Schema_optionalKey(Schema_String),
-      ApplyImmediately: Schema_optionalKey(Schema_Boolean),
-      Engine: Schema_optionalKey(Schema_String),
-      EngineVersion: Schema_optionalKey(Schema_String),
-      AutoMinorVersionUpgrade: Schema_optionalKey(Schema_Boolean),
-      SnapshotRetentionLimit: Schema_optionalKey(
+      PreferredMaintenanceWindow: optionalKey(Schema_String),
+      NotificationTopicArn: optionalKey(Schema_String),
+      CacheParameterGroupName: optionalKey(Schema_String),
+      NotificationTopicStatus: optionalKey(Schema_String),
+      ApplyImmediately: optionalKey(Schema_Boolean),
+      Engine: optionalKey(Schema_String),
+      EngineVersion: optionalKey(Schema_String),
+      AutoMinorVersionUpgrade: optionalKey(Schema_Boolean),
+      SnapshotRetentionLimit: optionalKey(
         Schema_Number.check(Schema_isFinite()),
       ),
-      SnapshotWindow: Schema_optionalKey(Schema_String),
-      CacheNodeType: Schema_optionalKey(Schema_String),
-      AuthToken: Schema_optionalKey(Schema_String),
-      AuthTokenUpdateStrategy: Schema_optionalKey(AuthTokenUpdateStrategyType),
-      UserGroupIdsToAdd: Schema_optionalKey(
+      SnapshotWindow: optionalKey(Schema_String),
+      CacheNodeType: optionalKey(Schema_String),
+      AuthToken: optionalKey(Schema_String),
+      AuthTokenUpdateStrategy: optionalKey(AuthTokenUpdateStrategyType),
+      UserGroupIdsToAdd: optionalKey(
         awsXmlList(Schema_Array(UserGroupId), "member", true),
       ),
-      UserGroupIdsToRemove: Schema_optionalKey(
+      UserGroupIdsToRemove: optionalKey(
         awsXmlList(Schema_Array(UserGroupId), "member", true),
       ),
-      RemoveUserGroups: Schema_optionalKey(Schema_Boolean),
-      LogDeliveryConfigurations: Schema_optionalKey(
+      RemoveUserGroups: optionalKey(Schema_Boolean),
+      LogDeliveryConfigurations: optionalKey(
         awsXmlList(
           Schema_Array(LogDeliveryConfigurationRequest),
           "LogDeliveryConfigurationRequest",
           true,
         ),
       ),
-      IpDiscovery: Schema_optionalKey(IpDiscovery),
-      TransitEncryptionEnabled: Schema_optionalKey(Schema_Boolean),
-      TransitEncryptionMode: Schema_optionalKey(TransitEncryptionMode),
-      ClusterMode: Schema_optionalKey(ClusterMode),
-      Durability: Schema_optionalKey(Durability),
+      IpDiscovery: optionalKey(IpDiscovery),
+      TransitEncryptionEnabled: optionalKey(Schema_Boolean),
+      TransitEncryptionMode: optionalKey(TransitEncryptionMode),
+      ClusterMode: optionalKey(ClusterMode),
+      Durability: optionalKey(Durability),
     }),
 );
 
@@ -3650,24 +3590,22 @@ export type ModifyReplicationGroupMessage =
 export const ReplicationGroupPendingModifiedValues =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        PrimaryClusterId: Schema_optionalKey(Schema_String),
-        AutomaticFailoverStatus: Schema_optionalKey(
-          PendingAutomaticFailoverStatus,
-        ),
-        Resharding: Schema_optionalKey(ReshardingStatus),
-        AuthTokenStatus: Schema_optionalKey(AuthTokenUpdateStatus),
-        UserGroups: Schema_optionalKey(UserGroupsUpdateStatus),
-        LogDeliveryConfigurations: Schema_optionalKey(
+      Struct({
+        PrimaryClusterId: optionalKey(Schema_String),
+        AutomaticFailoverStatus: optionalKey(PendingAutomaticFailoverStatus),
+        Resharding: optionalKey(ReshardingStatus),
+        AuthTokenStatus: optionalKey(AuthTokenUpdateStatus),
+        UserGroups: optionalKey(UserGroupsUpdateStatus),
+        LogDeliveryConfigurations: optionalKey(
           awsXmlList(
             Schema_Array(PendingLogDeliveryConfiguration),
             "member",
             true,
           ),
         ),
-        TransitEncryptionEnabled: Schema_optionalKey(Schema_Boolean),
-        TransitEncryptionMode: Schema_optionalKey(TransitEncryptionMode),
-        ClusterMode: Schema_optionalKey(ClusterMode),
+        TransitEncryptionEnabled: optionalKey(Schema_Boolean),
+        TransitEncryptionMode: optionalKey(TransitEncryptionMode),
+        ClusterMode: optionalKey(ClusterMode),
       }).annotate({ identifier: "ReplicationGroupPendingModifiedValues" }),
     ),
   );
@@ -3677,24 +3615,24 @@ export type ReplicationGroupPendingModifiedValues =
 
 export const PendingModifiedValues = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      NumCacheNodes: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      CacheNodeIdsToRemove: Schema_optionalKey(
+    Struct({
+      NumCacheNodes: optionalKey(Schema_Number.check(Schema_isFinite())),
+      CacheNodeIdsToRemove: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "CacheNodeId", true),
       ),
-      EngineVersion: Schema_optionalKey(Schema_String),
-      CacheNodeType: Schema_optionalKey(Schema_String),
-      AuthTokenStatus: Schema_optionalKey(AuthTokenUpdateStatus),
-      LogDeliveryConfigurations: Schema_optionalKey(
+      EngineVersion: optionalKey(Schema_String),
+      CacheNodeType: optionalKey(Schema_String),
+      AuthTokenStatus: optionalKey(AuthTokenUpdateStatus),
+      LogDeliveryConfigurations: optionalKey(
         awsXmlList(
           Schema_Array(PendingLogDeliveryConfiguration),
           "member",
           true,
         ),
       ),
-      TransitEncryptionEnabled: Schema_optionalKey(Schema_Boolean),
-      TransitEncryptionMode: Schema_optionalKey(TransitEncryptionMode),
-      ScaleConfig: Schema_optionalKey(ScaleConfig),
+      TransitEncryptionEnabled: optionalKey(Schema_Boolean),
+      TransitEncryptionMode: optionalKey(TransitEncryptionMode),
+      ScaleConfig: optionalKey(ScaleConfig),
     }).annotate({ identifier: "PendingModifiedValues" }),
   ),
 );
@@ -3704,8 +3642,8 @@ export type PendingModifiedValues = typeof PendingModifiedValues.Type;
 export const CreateCacheSubnetGroupResult = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        CacheSubnetGroup: Schema_optionalKey(CacheSubnetGroup),
+      Struct({
+        CacheSubnetGroup: optionalKey(CacheSubnetGroup),
       }),
     ),
 );
@@ -3715,9 +3653,9 @@ export type CreateCacheSubnetGroupResult =
 
 export const CacheSubnetGroupMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Marker: Schema_optionalKey(Schema_String),
-      CacheSubnetGroups: Schema_optionalKey(
+    Struct({
+      Marker: optionalKey(Schema_String),
+      CacheSubnetGroups: optionalKey(
         awsXmlList(Schema_Array(CacheSubnetGroup), "CacheSubnetGroup", true),
       ),
     }),
@@ -3733,30 +3671,37 @@ export type ModifyCacheSubnetGroupResult =
 
 export const CreateServerlessCacheRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ServerlessCacheName: Schema_String,
-      Description: Schema_optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
       Engine: Schema_String,
-      MajorEngineVersion: Schema_optionalKey(Schema_String),
-      CacheUsageLimits: Schema_optionalKey(CacheUsageLimits),
-      KmsKeyId: Schema_optionalKey(Schema_String),
-      SecurityGroupIds: Schema_optionalKey(
+      MajorEngineVersion: optionalKey(Schema_String),
+      CacheUsageLimits: optionalKey(CacheUsageLimits),
+      KmsKeyId: optionalKey(Schema_String),
+      SecurityGroupIds: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "SecurityGroupId", true),
       ),
-      SnapshotArnsToRestore: Schema_optionalKey(
+      SnapshotArnsToRestore: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "SnapshotArn", true),
       ),
-      Tags: Schema_optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
-      UserGroupId: Schema_optionalKey(Schema_String),
-      SubnetIds: Schema_optionalKey(
+      Tags: optionalKey(awsXmlList(Schema_Array(Tag), "Tag", true)),
+      UserGroupId: optionalKey(Schema_String),
+      SubnetIds: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "SubnetId", true),
       ),
-      SnapshotRetentionLimit: Schema_optionalKey(
+      SnapshotRetentionLimit: optionalKey(
         Schema_Number.check(Schema_isFinite()),
       ),
-      DailySnapshotTime: Schema_optionalKey(Schema_String),
-      NetworkType: Schema_optionalKey(NetworkType),
-      ConnectionType: Schema_optionalKey(ConnectionType),
+      DailySnapshotTime: optionalKey(Schema_String),
+      NetworkType: optionalKey(NetworkType),
+      ConnectionType: optionalKey(ConnectionType),
+      Integrations: optionalKey(
+        awsXmlList(
+          Schema_Array(IntegrationRequest),
+          "IntegrationRequest",
+          true,
+        ),
+      ),
     }),
 );
 
@@ -3765,21 +3710,21 @@ export type CreateServerlessCacheRequest =
 
 export const ModifyServerlessCacheRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       ServerlessCacheName: Schema_String,
-      Description: Schema_optionalKey(Schema_String),
-      CacheUsageLimits: Schema_optionalKey(CacheUsageLimits),
-      RemoveUserGroup: Schema_optionalKey(Schema_Boolean),
-      UserGroupId: Schema_optionalKey(Schema_String),
-      SecurityGroupIds: Schema_optionalKey(
+      Description: optionalKey(Schema_String),
+      CacheUsageLimits: optionalKey(CacheUsageLimits),
+      RemoveUserGroup: optionalKey(Schema_Boolean),
+      UserGroupId: optionalKey(Schema_String),
+      SecurityGroupIds: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "SecurityGroupId", true),
       ),
-      SnapshotRetentionLimit: Schema_optionalKey(
+      SnapshotRetentionLimit: optionalKey(
         Schema_Number.check(Schema_isFinite()),
       ),
-      DailySnapshotTime: Schema_optionalKey(Schema_String),
-      Engine: Schema_optionalKey(Schema_String),
-      MajorEngineVersion: Schema_optionalKey(Schema_String),
+      DailySnapshotTime: optionalKey(Schema_String),
+      Engine: optionalKey(Schema_String),
+      MajorEngineVersion: optionalKey(Schema_String),
     }),
 );
 
@@ -3788,36 +3733,37 @@ export type ModifyServerlessCacheRequest =
 
 export const ServerlessCache = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ServerlessCacheName: Schema_optionalKey(Schema_String),
-      Description: Schema_optionalKey(Schema_String),
-      CreateTime: Schema_optionalKey(
-        Schema_String.annotate({ format: "date-time" }),
-      ),
-      Status: Schema_optionalKey(Schema_String),
-      Engine: Schema_optionalKey(Schema_String),
-      MajorEngineVersion: Schema_optionalKey(Schema_String),
-      FullEngineVersion: Schema_optionalKey(Schema_String),
-      CacheUsageLimits: Schema_optionalKey(CacheUsageLimits),
-      KmsKeyId: Schema_optionalKey(Schema_String),
-      StorageEncryptionType: Schema_optionalKey(StorageEncryptionType),
-      SecurityGroupIds: Schema_optionalKey(
+    Struct({
+      ServerlessCacheName: optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
+      CreateTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      Status: optionalKey(Schema_String),
+      Engine: optionalKey(Schema_String),
+      MajorEngineVersion: optionalKey(Schema_String),
+      FullEngineVersion: optionalKey(Schema_String),
+      CacheUsageLimits: optionalKey(CacheUsageLimits),
+      KmsKeyId: optionalKey(Schema_String),
+      StorageEncryptionType: optionalKey(StorageEncryptionType),
+      SecurityGroupIds: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "SecurityGroupId", true),
       ),
-      Endpoint: Schema_optionalKey(Endpoint),
-      ReaderEndpoint: Schema_optionalKey(Endpoint),
-      ARN: Schema_optionalKey(Schema_String),
-      UserGroupId: Schema_optionalKey(Schema_String),
-      SubnetIds: Schema_optionalKey(
+      Endpoint: optionalKey(Endpoint),
+      ReaderEndpoint: optionalKey(Endpoint),
+      ARN: optionalKey(Schema_String),
+      UserGroupId: optionalKey(Schema_String),
+      SubnetIds: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "SubnetId", true),
       ),
-      SnapshotRetentionLimit: Schema_optionalKey(
+      SnapshotRetentionLimit: optionalKey(
         Schema_Number.check(Schema_isFinite()),
       ),
-      DailySnapshotTime: Schema_optionalKey(Schema_String),
-      NetworkType: Schema_optionalKey(NetworkType),
-      ConnectionType: Schema_optionalKey(ConnectionType),
-      Migration: Schema_optionalKey(MigrationSummary),
+      DailySnapshotTime: optionalKey(Schema_String),
+      NetworkType: optionalKey(NetworkType),
+      ConnectionType: optionalKey(ConnectionType),
+      Migration: optionalKey(MigrationSummary),
+      Integrations: optionalKey(
+        awsXmlList(Schema_Array(Integration), "Integration", true),
+      ),
     }).annotate({ identifier: "ServerlessCache" }),
   ),
 );
@@ -3826,44 +3772,44 @@ export type ServerlessCache = typeof ServerlessCache.Type;
 
 export const UpdateAction = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ReplicationGroupId: Schema_optionalKey(Schema_String),
-      CacheClusterId: Schema_optionalKey(Schema_String),
-      ServiceUpdateName: Schema_optionalKey(Schema_String),
-      ServiceUpdateReleaseDate: Schema_optionalKey(
+    Struct({
+      ReplicationGroupId: optionalKey(Schema_String),
+      CacheClusterId: optionalKey(Schema_String),
+      ServiceUpdateName: optionalKey(Schema_String),
+      ServiceUpdateReleaseDate: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      ServiceUpdateSeverity: Schema_optionalKey(ServiceUpdateSeverity),
-      ServiceUpdateStatus: Schema_optionalKey(ServiceUpdateStatus),
-      ServiceUpdateRecommendedApplyByDate: Schema_optionalKey(
+      ServiceUpdateSeverity: optionalKey(ServiceUpdateSeverity),
+      ServiceUpdateStatus: optionalKey(ServiceUpdateStatus),
+      ServiceUpdateRecommendedApplyByDate: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      ServiceUpdateType: Schema_optionalKey(ServiceUpdateType),
-      UpdateActionAvailableDate: Schema_optionalKey(
+      ServiceUpdateType: optionalKey(ServiceUpdateType),
+      UpdateActionAvailableDate: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      UpdateActionStatus: Schema_optionalKey(UpdateActionStatus),
-      NodesUpdated: Schema_optionalKey(Schema_String),
-      UpdateActionStatusModifiedDate: Schema_optionalKey(
+      UpdateActionStatus: optionalKey(UpdateActionStatus),
+      NodesUpdated: optionalKey(Schema_String),
+      UpdateActionStatusModifiedDate: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      SlaMet: Schema_optionalKey(SlaMet),
-      NodeGroupUpdateStatus: Schema_optionalKey(
+      SlaMet: optionalKey(SlaMet),
+      NodeGroupUpdateStatus: optionalKey(
         awsXmlList(
           Schema_Array(NodeGroupUpdateStatus),
           "NodeGroupUpdateStatus",
           true,
         ),
       ),
-      CacheNodeUpdateStatus: Schema_optionalKey(
+      CacheNodeUpdateStatus: optionalKey(
         awsXmlList(
           Schema_Array(CacheNodeUpdateStatus),
           "CacheNodeUpdateStatus",
           true,
         ),
       ),
-      EstimatedUpdateTime: Schema_optionalKey(Schema_String),
-      Engine: Schema_optionalKey(Schema_String),
+      EstimatedUpdateTime: optionalKey(Schema_String),
+      Engine: optionalKey(Schema_String),
     }).annotate({ identifier: "UpdateAction" }),
   ),
 );
@@ -3872,8 +3818,8 @@ export type UpdateAction = typeof UpdateAction.Type;
 
 export const CopySnapshotResult = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Snapshot: Schema_optionalKey(Snapshot),
+    Struct({
+      Snapshot: optionalKey(Snapshot),
     }),
   ),
 );
@@ -3891,9 +3837,9 @@ export type DeleteSnapshotResult = typeof DeleteSnapshotResult.Type;
 export const DescribeSnapshotsListMessage = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        Marker: Schema_optionalKey(Schema_String),
-        Snapshots: Schema_optionalKey(
+      Struct({
+        Marker: optionalKey(Schema_String),
+        Snapshots: optionalKey(
           awsXmlList(Schema_Array(Snapshot), "Snapshot", true),
         ),
       }),
@@ -3905,70 +3851,66 @@ export type DescribeSnapshotsListMessage =
 
 export const ReplicationGroup = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ReplicationGroupId: Schema_optionalKey(Schema_String),
-      Description: Schema_optionalKey(Schema_String),
-      GlobalReplicationGroupInfo: Schema_optionalKey(
-        GlobalReplicationGroupInfo,
-      ),
-      Status: Schema_optionalKey(Schema_String),
-      PendingModifiedValues: Schema_optionalKey(
-        ReplicationGroupPendingModifiedValues,
-      ),
-      MemberClusters: Schema_optionalKey(
+    Struct({
+      ReplicationGroupId: optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
+      GlobalReplicationGroupInfo: optionalKey(GlobalReplicationGroupInfo),
+      Status: optionalKey(Schema_String),
+      PendingModifiedValues: optionalKey(ReplicationGroupPendingModifiedValues),
+      MemberClusters: optionalKey(
         awsXmlList(Schema_Array(Schema_String), "ClusterId", true),
       ),
-      NodeGroups: Schema_optionalKey(
+      NodeGroups: optionalKey(
         awsXmlList(Schema_Array(NodeGroup), "NodeGroup", true),
       ),
-      SnapshottingClusterId: Schema_optionalKey(Schema_String),
-      AutomaticFailover: Schema_optionalKey(AutomaticFailoverStatus),
-      MultiAZ: Schema_optionalKey(MultiAZStatus),
-      ConfigurationEndpoint: Schema_optionalKey(Endpoint),
-      SnapshotRetentionLimit: Schema_optionalKey(
+      SnapshottingClusterId: optionalKey(Schema_String),
+      AutomaticFailover: optionalKey(AutomaticFailoverStatus),
+      MultiAZ: optionalKey(MultiAZStatus),
+      ConfigurationEndpoint: optionalKey(Endpoint),
+      SnapshotRetentionLimit: optionalKey(
         Schema_Number.check(Schema_isFinite()),
       ),
-      SnapshotWindow: Schema_optionalKey(Schema_String),
-      ClusterEnabled: Schema_optionalKey(Schema_Boolean),
-      CacheNodeType: Schema_optionalKey(Schema_String),
-      AuthTokenEnabled: Schema_optionalKey(Schema_Boolean),
-      AuthTokenLastModifiedDate: Schema_optionalKey(
+      SnapshotWindow: optionalKey(Schema_String),
+      ClusterEnabled: optionalKey(Schema_Boolean),
+      CacheNodeType: optionalKey(Schema_String),
+      AuthTokenEnabled: optionalKey(Schema_Boolean),
+      AuthTokenLastModifiedDate: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      TransitEncryptionEnabled: Schema_optionalKey(Schema_Boolean),
-      AtRestEncryptionEnabled: Schema_optionalKey(Schema_Boolean),
-      MemberClustersOutpostArns: Schema_optionalKey(
+      TransitEncryptionEnabled: optionalKey(Schema_Boolean),
+      AtRestEncryptionEnabled: optionalKey(Schema_Boolean),
+      MemberClustersOutpostArns: optionalKey(
         awsXmlList(
           Schema_Array(Schema_String),
           "ReplicationGroupOutpostArn",
           true,
         ),
       ),
-      KmsKeyId: Schema_optionalKey(Schema_String),
-      StorageEncryptionType: Schema_optionalKey(StorageEncryptionType),
-      ARN: Schema_optionalKey(Schema_String),
-      UserGroupIds: Schema_optionalKey(
+      KmsKeyId: optionalKey(Schema_String),
+      StorageEncryptionType: optionalKey(StorageEncryptionType),
+      ARN: optionalKey(Schema_String),
+      UserGroupIds: optionalKey(
         awsXmlList(Schema_Array(UserGroupId), "member", true),
       ),
-      LogDeliveryConfigurations: Schema_optionalKey(
+      LogDeliveryConfigurations: optionalKey(
         awsXmlList(
           Schema_Array(LogDeliveryConfiguration),
           "LogDeliveryConfiguration",
           true,
         ),
       ),
-      ReplicationGroupCreateTime: Schema_optionalKey(
+      ReplicationGroupCreateTime: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      DataTiering: Schema_optionalKey(DataTieringStatus),
-      AutoMinorVersionUpgrade: Schema_optionalKey(Schema_Boolean),
-      NetworkType: Schema_optionalKey(NetworkType),
-      IpDiscovery: Schema_optionalKey(IpDiscovery),
-      TransitEncryptionMode: Schema_optionalKey(TransitEncryptionMode),
-      ClusterMode: Schema_optionalKey(ClusterMode),
-      Engine: Schema_optionalKey(Schema_String),
-      Durability: Schema_optionalKey(Durability),
-      EffectiveDurability: Schema_optionalKey(EffectiveDurability),
+      DataTiering: optionalKey(DataTieringStatus),
+      AutoMinorVersionUpgrade: optionalKey(Schema_Boolean),
+      NetworkType: optionalKey(NetworkType),
+      IpDiscovery: optionalKey(IpDiscovery),
+      TransitEncryptionMode: optionalKey(TransitEncryptionMode),
+      ClusterMode: optionalKey(ClusterMode),
+      Engine: optionalKey(Schema_String),
+      Durability: optionalKey(Durability),
+      EffectiveDurability: optionalKey(EffectiveDurability),
     }).annotate({ identifier: "ReplicationGroup" }),
   ),
 );
@@ -3977,62 +3919,62 @@ export type ReplicationGroup = typeof ReplicationGroup.Type;
 
 export const CacheCluster = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      CacheClusterId: Schema_optionalKey(Schema_String),
-      ConfigurationEndpoint: Schema_optionalKey(Endpoint),
-      ClientDownloadLandingPage: Schema_optionalKey(Schema_String),
-      CacheNodeType: Schema_optionalKey(Schema_String),
-      Engine: Schema_optionalKey(Schema_String),
-      EngineVersion: Schema_optionalKey(Schema_String),
-      CacheClusterStatus: Schema_optionalKey(Schema_String),
-      NumCacheNodes: Schema_optionalKey(Schema_Number.check(Schema_isFinite())),
-      PreferredAvailabilityZone: Schema_optionalKey(Schema_String),
-      PreferredOutpostArn: Schema_optionalKey(Schema_String),
-      CacheClusterCreateTime: Schema_optionalKey(
+    Struct({
+      CacheClusterId: optionalKey(Schema_String),
+      ConfigurationEndpoint: optionalKey(Endpoint),
+      ClientDownloadLandingPage: optionalKey(Schema_String),
+      CacheNodeType: optionalKey(Schema_String),
+      Engine: optionalKey(Schema_String),
+      EngineVersion: optionalKey(Schema_String),
+      CacheClusterStatus: optionalKey(Schema_String),
+      NumCacheNodes: optionalKey(Schema_Number.check(Schema_isFinite())),
+      PreferredAvailabilityZone: optionalKey(Schema_String),
+      PreferredOutpostArn: optionalKey(Schema_String),
+      CacheClusterCreateTime: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      PreferredMaintenanceWindow: Schema_optionalKey(Schema_String),
-      PendingModifiedValues: Schema_optionalKey(PendingModifiedValues),
-      NotificationConfiguration: Schema_optionalKey(NotificationConfiguration),
-      CacheSecurityGroups: Schema_optionalKey(
+      PreferredMaintenanceWindow: optionalKey(Schema_String),
+      PendingModifiedValues: optionalKey(PendingModifiedValues),
+      NotificationConfiguration: optionalKey(NotificationConfiguration),
+      CacheSecurityGroups: optionalKey(
         awsXmlList(
           Schema_Array(CacheSecurityGroupMembership),
           "CacheSecurityGroup",
           true,
         ),
       ),
-      CacheParameterGroup: Schema_optionalKey(CacheParameterGroupStatus),
-      CacheSubnetGroupName: Schema_optionalKey(Schema_String),
-      CacheNodes: Schema_optionalKey(
+      CacheParameterGroup: optionalKey(CacheParameterGroupStatus),
+      CacheSubnetGroupName: optionalKey(Schema_String),
+      CacheNodes: optionalKey(
         awsXmlList(Schema_Array(CacheNode), "CacheNode", true),
       ),
-      AutoMinorVersionUpgrade: Schema_optionalKey(Schema_Boolean),
-      SecurityGroups: Schema_optionalKey(
+      AutoMinorVersionUpgrade: optionalKey(Schema_Boolean),
+      SecurityGroups: optionalKey(
         awsXmlList(Schema_Array(SecurityGroupMembership), "member", true),
       ),
-      ReplicationGroupId: Schema_optionalKey(Schema_String),
-      SnapshotRetentionLimit: Schema_optionalKey(
+      ReplicationGroupId: optionalKey(Schema_String),
+      SnapshotRetentionLimit: optionalKey(
         Schema_Number.check(Schema_isFinite()),
       ),
-      SnapshotWindow: Schema_optionalKey(Schema_String),
-      AuthTokenEnabled: Schema_optionalKey(Schema_Boolean),
-      AuthTokenLastModifiedDate: Schema_optionalKey(
+      SnapshotWindow: optionalKey(Schema_String),
+      AuthTokenEnabled: optionalKey(Schema_Boolean),
+      AuthTokenLastModifiedDate: optionalKey(
         Schema_String.annotate({ format: "date-time" }),
       ),
-      TransitEncryptionEnabled: Schema_optionalKey(Schema_Boolean),
-      AtRestEncryptionEnabled: Schema_optionalKey(Schema_Boolean),
-      ARN: Schema_optionalKey(Schema_String),
-      ReplicationGroupLogDeliveryEnabled: Schema_optionalKey(Schema_Boolean),
-      LogDeliveryConfigurations: Schema_optionalKey(
+      TransitEncryptionEnabled: optionalKey(Schema_Boolean),
+      AtRestEncryptionEnabled: optionalKey(Schema_Boolean),
+      ARN: optionalKey(Schema_String),
+      ReplicationGroupLogDeliveryEnabled: optionalKey(Schema_Boolean),
+      LogDeliveryConfigurations: optionalKey(
         awsXmlList(
           Schema_Array(LogDeliveryConfiguration),
           "LogDeliveryConfiguration",
           true,
         ),
       ),
-      NetworkType: Schema_optionalKey(NetworkType),
-      IpDiscovery: Schema_optionalKey(IpDiscovery),
-      TransitEncryptionMode: Schema_optionalKey(TransitEncryptionMode),
+      NetworkType: optionalKey(NetworkType),
+      IpDiscovery: optionalKey(IpDiscovery),
+      TransitEncryptionMode: optionalKey(TransitEncryptionMode),
     }).annotate({ identifier: "CacheCluster" }),
   ),
 );
@@ -4042,8 +3984,8 @@ export type CacheCluster = typeof CacheCluster.Type;
 export const CreateServerlessCacheResponse = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        ServerlessCache: Schema_optionalKey(ServerlessCache),
+      Struct({
+        ServerlessCache: optionalKey(ServerlessCache),
       }),
     ),
 );
@@ -4059,9 +4001,9 @@ export type DeleteServerlessCacheResponse =
 export const DescribeServerlessCachesResponse =
   /* @__PURE__ */ initializeSchema(() =>
     awsXmlStruct(
-      Schema_Struct({
-        NextToken: Schema_optionalKey(Schema_String),
-        ServerlessCaches: Schema_optionalKey(
+      Struct({
+        NextToken: optionalKey(Schema_String),
+        ServerlessCaches: optionalKey(
           awsXmlList(Schema_Array(ServerlessCache), "member", true),
         ),
       }),
@@ -4086,9 +4028,9 @@ export type StopMigrationResponse = typeof StopMigrationResponse.Type;
 
 export const UpdateActionsMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Marker: Schema_optionalKey(Schema_String),
-      UpdateActions: Schema_optionalKey(
+    Struct({
+      Marker: optionalKey(Schema_String),
+      UpdateActions: optionalKey(
         awsXmlList(Schema_Array(UpdateAction), "UpdateAction", true),
       ),
     }),
@@ -4099,9 +4041,9 @@ export type UpdateActionsMessage = typeof UpdateActionsMessage.Type;
 
 export const CompleteMigrationResponse = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      ReplicationGroup: Schema_optionalKey(ReplicationGroup),
-      ServerlessCache: Schema_optionalKey(ServerlessCache),
+    Struct({
+      ReplicationGroup: optionalKey(ReplicationGroup),
+      ServerlessCache: optionalKey(ServerlessCache),
     }),
   ),
 );
@@ -4111,8 +4053,8 @@ export type CompleteMigrationResponse = typeof CompleteMigrationResponse.Type;
 export const CreateReplicationGroupResult = /* @__PURE__ */ initializeSchema(
   () =>
     awsXmlStruct(
-      Schema_Struct({
-        ReplicationGroup: Schema_optionalKey(ReplicationGroup),
+      Struct({
+        ReplicationGroup: optionalKey(ReplicationGroup),
       }),
     ),
 );
@@ -4131,9 +4073,9 @@ export type DeleteReplicationGroupResult =
 
 export const ReplicationGroupMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Marker: Schema_optionalKey(Schema_String),
-      ReplicationGroups: Schema_optionalKey(
+    Struct({
+      Marker: optionalKey(Schema_String),
+      ReplicationGroups: optionalKey(
         awsXmlList(Schema_Array(ReplicationGroup), "ReplicationGroup", true),
       ),
     }),
@@ -4171,8 +4113,8 @@ export type TestMigrationResponse = typeof TestMigrationResponse.Type;
 
 export const CreateCacheClusterResult = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      CacheCluster: Schema_optionalKey(CacheCluster),
+    Struct({
+      CacheCluster: optionalKey(CacheCluster),
     }),
   ),
 );
@@ -4185,9 +4127,9 @@ export type DeleteCacheClusterResult = typeof DeleteCacheClusterResult.Type;
 
 export const CacheClusterMessage = /* @__PURE__ */ initializeSchema(() =>
   awsXmlStruct(
-    Schema_Struct({
-      Marker: Schema_optionalKey(Schema_String),
-      CacheClusters: Schema_optionalKey(
+    Struct({
+      Marker: optionalKey(Schema_String),
+      CacheClusters: optionalKey(
         awsXmlList(Schema_Array(CacheCluster), "CacheCluster", true),
       ),
     }),

@@ -4,40 +4,47 @@ import {
 } from "@nomoss/aws-sdk-core/http-client";
 import { awsJsonRpcEmptyOutput } from "@nomoss/aws-sdk-core/json-codecs";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { asJson as HttpApiSchema_asJson } from "effect/http-api/HttpApiSchema";
+import { map } from "effect/Effect";
+import { asJson } from "effect/http-api/HttpApiSchema";
 import {
-  AcceptConnectionProposalRequest as Schemas_AcceptConnectionProposalRequest,
-  AcceptConnectionProposalResponse as Schemas_AcceptConnectionProposalResponse,
-  AccessDeniedException as Schemas_AccessDeniedException,
-  CreateConnectionRequest as Schemas_CreateConnectionRequest,
-  CreateConnectionResponse as Schemas_CreateConnectionResponse,
-  DeleteConnectionRequest as Schemas_DeleteConnectionRequest,
-  DeleteConnectionResponse as Schemas_DeleteConnectionResponse,
-  DescribeConnectionProposalRequest as Schemas_DescribeConnectionProposalRequest,
-  DescribeConnectionProposalResponse as Schemas_DescribeConnectionProposalResponse,
-  GetConnectionRequest as Schemas_GetConnectionRequest,
-  GetConnectionResponse as Schemas_GetConnectionResponse,
-  GetEnvironmentRequest as Schemas_GetEnvironmentRequest,
-  GetEnvironmentResponse as Schemas_GetEnvironmentResponse,
-  InterconnectClientException as Schemas_InterconnectClientException,
-  InterconnectServerException as Schemas_InterconnectServerException,
-  InterconnectValidationException as Schemas_InterconnectValidationException,
-  ListAttachPointsRequest as Schemas_ListAttachPointsRequest,
-  ListAttachPointsResponse as Schemas_ListAttachPointsResponse,
-  ListConnectionsRequest as Schemas_ListConnectionsRequest,
-  ListConnectionsResponse as Schemas_ListConnectionsResponse,
-  ListEnvironmentsRequest as Schemas_ListEnvironmentsRequest,
-  ListEnvironmentsResponse as Schemas_ListEnvironmentsResponse,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponse as Schemas_ListTagsForResourceResponse,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateConnectionRequest as Schemas_UpdateConnectionRequest,
-  UpdateConnectionResponse as Schemas_UpdateConnectionResponse,
+  AcceptConnectionProposalRequest,
+  AcceptConnectionProposalResponse,
+  AccessDeniedException,
+  ConflictException,
+  CreateConnectionRequest,
+  CreateConnectionResponse,
+  DeleteConnectionRequest,
+  DeleteConnectionResponse,
+  DescribeConnectionProposalRequest,
+  DescribeConnectionProposalResponse,
+  GetConnectionRequest,
+  GetConnectionResponse,
+  GetEnvironmentRequest,
+  GetEnvironmentResponse,
+  GetPartnerAvailabilitySearchRequest,
+  GetPartnerAvailabilitySearchResponse,
+  InterconnectClientException,
+  InterconnectServerException,
+  InterconnectValidationException,
+  ListAttachPointsRequest,
+  ListAttachPointsResponse,
+  ListConnectionsRequest,
+  ListConnectionsResponse,
+  ListEnvironmentsRequest,
+  ListEnvironmentsResponse,
+  ListPartnerAvailabilitySearchesRequest,
+  ListPartnerAvailabilitySearchesResponse,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponse,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  StartPartnerAvailabilitySearchRequest,
+  StartPartnerAvailabilitySearchResponse,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateConnectionRequest,
+  UpdateConnectionResponse,
 } from "./schemas.js";
 
 export const interconnectService: AwsServiceDefinition = {
@@ -120,43 +127,49 @@ export const interconnectService: AwsServiceDefinition = {
 const interconnectErrorInterconnectClientException = {
   name: "InterconnectClientException",
   retryable: null,
-  schema: Schemas_InterconnectClientException,
+  schema: InterconnectClientException,
 };
 
 const interconnectErrorInterconnectValidationException = {
   name: "InterconnectValidationException",
   retryable: null,
-  schema: Schemas_InterconnectValidationException,
+  schema: InterconnectValidationException,
 };
 
 const interconnectErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const interconnectErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const interconnectErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
+};
+
+const interconnectErrorConflictException = {
+  name: "ConflictException",
+  retryable: null,
+  schema: ConflictException,
 };
 
 const interconnectErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const interconnectErrorInterconnectServerException = {
   name: "InterconnectServerException",
   retryable: null,
-  schema: Schemas_InterconnectServerException,
+  schema: InterconnectServerException,
 };
 
 const acceptConnectionProposalOperation = () =>
@@ -170,20 +183,21 @@ const acceptConnectionProposalOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_AcceptConnectionProposalRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: AcceptConnectionProposalRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_AcceptConnectionProposalRequest,
-    output: Schemas_AcceptConnectionProposalResponse,
+    input: AcceptConnectionProposalRequest,
+    output: AcceptConnectionProposalResponse,
     errors: [
       interconnectErrorInterconnectClientException,
       interconnectErrorInterconnectValidationException,
       interconnectErrorServiceQuotaExceededException,
       interconnectErrorAccessDeniedException,
       interconnectErrorResourceNotFoundException,
+      interconnectErrorConflictException,
       interconnectErrorThrottlingException,
       interconnectErrorInterconnectServerException,
     ],
@@ -200,20 +214,21 @@ const createConnectionOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_CreateConnectionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: CreateConnectionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_CreateConnectionRequest,
-    output: Schemas_CreateConnectionResponse,
+    input: CreateConnectionRequest,
+    output: CreateConnectionResponse,
     errors: [
       interconnectErrorInterconnectClientException,
       interconnectErrorInterconnectValidationException,
       interconnectErrorServiceQuotaExceededException,
       interconnectErrorAccessDeniedException,
       interconnectErrorResourceNotFoundException,
+      interconnectErrorConflictException,
       interconnectErrorThrottlingException,
       interconnectErrorInterconnectServerException,
     ],
@@ -230,20 +245,21 @@ const deleteConnectionOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_DeleteConnectionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DeleteConnectionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DeleteConnectionRequest,
-    output: Schemas_DeleteConnectionResponse,
+    input: DeleteConnectionRequest,
+    output: DeleteConnectionResponse,
     errors: [
       interconnectErrorInterconnectClientException,
       interconnectErrorInterconnectValidationException,
       interconnectErrorServiceQuotaExceededException,
       interconnectErrorAccessDeniedException,
       interconnectErrorResourceNotFoundException,
+      interconnectErrorConflictException,
       interconnectErrorThrottlingException,
       interconnectErrorInterconnectServerException,
     ],
@@ -259,20 +275,21 @@ const describeConnectionProposalOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_DescribeConnectionProposalRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: DescribeConnectionProposalRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_DescribeConnectionProposalRequest,
-    output: Schemas_DescribeConnectionProposalResponse,
+    input: DescribeConnectionProposalRequest,
+    output: DescribeConnectionProposalResponse,
     errors: [
       interconnectErrorInterconnectClientException,
       interconnectErrorInterconnectValidationException,
       interconnectErrorServiceQuotaExceededException,
       interconnectErrorAccessDeniedException,
       interconnectErrorResourceNotFoundException,
+      interconnectErrorConflictException,
       interconnectErrorThrottlingException,
       interconnectErrorInterconnectServerException,
     ],
@@ -288,20 +305,21 @@ const getConnectionOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetConnectionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetConnectionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetConnectionRequest,
-    output: Schemas_GetConnectionResponse,
+    input: GetConnectionRequest,
+    output: GetConnectionResponse,
     errors: [
       interconnectErrorInterconnectClientException,
       interconnectErrorInterconnectValidationException,
       interconnectErrorServiceQuotaExceededException,
       interconnectErrorAccessDeniedException,
       interconnectErrorResourceNotFoundException,
+      interconnectErrorConflictException,
       interconnectErrorThrottlingException,
       interconnectErrorInterconnectServerException,
     ],
@@ -317,20 +335,51 @@ const getEnvironmentOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_GetEnvironmentRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: GetEnvironmentRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_GetEnvironmentRequest,
-    output: Schemas_GetEnvironmentResponse,
+    input: GetEnvironmentRequest,
+    output: GetEnvironmentResponse,
     errors: [
       interconnectErrorInterconnectClientException,
       interconnectErrorInterconnectValidationException,
       interconnectErrorServiceQuotaExceededException,
       interconnectErrorAccessDeniedException,
       interconnectErrorResourceNotFoundException,
+      interconnectErrorConflictException,
+      interconnectErrorThrottlingException,
+      interconnectErrorInterconnectServerException,
+    ],
+  }) as const;
+
+const getPartnerAvailabilitySearchOperation = () =>
+  ({
+    name: "GetPartnerAvailabilitySearch",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Interconnect.GetPartnerAvailabilitySearch",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    requestFields: {
+      payload: GetPartnerAvailabilitySearchRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: GetPartnerAvailabilitySearchRequest,
+    output: GetPartnerAvailabilitySearchResponse,
+    errors: [
+      interconnectErrorInterconnectClientException,
+      interconnectErrorInterconnectValidationException,
+      interconnectErrorServiceQuotaExceededException,
+      interconnectErrorAccessDeniedException,
+      interconnectErrorResourceNotFoundException,
+      interconnectErrorConflictException,
       interconnectErrorThrottlingException,
       interconnectErrorInterconnectServerException,
     ],
@@ -350,20 +399,21 @@ const listAttachPointsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListAttachPointsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListAttachPointsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListAttachPointsRequest,
-    output: Schemas_ListAttachPointsResponse,
+    input: ListAttachPointsRequest,
+    output: ListAttachPointsResponse,
     errors: [
       interconnectErrorInterconnectClientException,
       interconnectErrorInterconnectValidationException,
       interconnectErrorServiceQuotaExceededException,
       interconnectErrorAccessDeniedException,
       interconnectErrorResourceNotFoundException,
+      interconnectErrorConflictException,
       interconnectErrorThrottlingException,
       interconnectErrorInterconnectServerException,
     ],
@@ -383,20 +433,21 @@ const listConnectionsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListConnectionsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListConnectionsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListConnectionsRequest,
-    output: Schemas_ListConnectionsResponse,
+    input: ListConnectionsRequest,
+    output: ListConnectionsResponse,
     errors: [
       interconnectErrorInterconnectClientException,
       interconnectErrorInterconnectValidationException,
       interconnectErrorServiceQuotaExceededException,
       interconnectErrorAccessDeniedException,
       interconnectErrorResourceNotFoundException,
+      interconnectErrorConflictException,
       interconnectErrorThrottlingException,
       interconnectErrorInterconnectServerException,
     ],
@@ -416,20 +467,55 @@ const listEnvironmentsOperation = () =>
       outputToken: "nextToken",
     },
     requestFields: {
-      payload: Schemas_ListEnvironmentsRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListEnvironmentsRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListEnvironmentsRequest,
-    output: Schemas_ListEnvironmentsResponse,
+    input: ListEnvironmentsRequest,
+    output: ListEnvironmentsResponse,
     errors: [
       interconnectErrorInterconnectClientException,
       interconnectErrorInterconnectValidationException,
       interconnectErrorServiceQuotaExceededException,
       interconnectErrorAccessDeniedException,
       interconnectErrorResourceNotFoundException,
+      interconnectErrorConflictException,
+      interconnectErrorThrottlingException,
+      interconnectErrorInterconnectServerException,
+    ],
+  }) as const;
+
+const listPartnerAvailabilitySearchesOperation = () =>
+  ({
+    name: "ListPartnerAvailabilitySearches",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Interconnect.ListPartnerAvailabilitySearches",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    requestFields: {
+      payload: ListPartnerAvailabilitySearchesRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: ListPartnerAvailabilitySearchesRequest,
+    output: ListPartnerAvailabilitySearchesResponse,
+    errors: [
+      interconnectErrorInterconnectClientException,
+      interconnectErrorInterconnectValidationException,
+      interconnectErrorServiceQuotaExceededException,
+      interconnectErrorAccessDeniedException,
+      interconnectErrorResourceNotFoundException,
+      interconnectErrorConflictException,
       interconnectErrorThrottlingException,
       interconnectErrorInterconnectServerException,
     ],
@@ -445,20 +531,52 @@ const listTagsForResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_ListTagsForResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: ListTagsForResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponse,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponse,
     errors: [
       interconnectErrorInterconnectClientException,
       interconnectErrorInterconnectValidationException,
       interconnectErrorServiceQuotaExceededException,
       interconnectErrorAccessDeniedException,
       interconnectErrorResourceNotFoundException,
+      interconnectErrorConflictException,
+      interconnectErrorThrottlingException,
+      interconnectErrorInterconnectServerException,
+    ],
+  }) as const;
+
+const startPartnerAvailabilitySearchOperation = () =>
+  ({
+    name: "StartPartnerAvailabilitySearch",
+    method: "POST",
+    path: "/",
+    headers: {
+      "x-amz-target": "Interconnect.StartPartnerAvailabilitySearch",
+      "content-type": "application/x-amz-json-1.0",
+    },
+    idempotencyTokens: ["clientToken"],
+    requestFields: {
+      payload: StartPartnerAvailabilitySearchRequest.pipe(
+        asJson({
+          contentType: "application/x-amz-json-1.0",
+        }),
+      ),
+    },
+    input: StartPartnerAvailabilitySearchRequest,
+    output: StartPartnerAvailabilitySearchResponse,
+    errors: [
+      interconnectErrorInterconnectClientException,
+      interconnectErrorInterconnectValidationException,
+      interconnectErrorServiceQuotaExceededException,
+      interconnectErrorAccessDeniedException,
+      interconnectErrorResourceNotFoundException,
+      interconnectErrorConflictException,
       interconnectErrorThrottlingException,
       interconnectErrorInterconnectServerException,
     ],
@@ -474,13 +592,13 @@ const tagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_TagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: TagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_TagResourceRequest,
+    input: TagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       interconnectErrorInterconnectClientException,
@@ -488,6 +606,7 @@ const tagResourceOperation = () =>
       interconnectErrorServiceQuotaExceededException,
       interconnectErrorAccessDeniedException,
       interconnectErrorResourceNotFoundException,
+      interconnectErrorConflictException,
       interconnectErrorThrottlingException,
       interconnectErrorInterconnectServerException,
     ],
@@ -503,13 +622,13 @@ const untagResourceOperation = () =>
       "content-type": "application/x-amz-json-1.0",
     },
     requestFields: {
-      payload: Schemas_UntagResourceRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UntagResourceRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
+    input: UntagResourceRequest,
     output: awsJsonRpcEmptyOutput("application/x-amz-json-1.0"),
     errors: [
       interconnectErrorInterconnectClientException,
@@ -517,6 +636,7 @@ const untagResourceOperation = () =>
       interconnectErrorServiceQuotaExceededException,
       interconnectErrorAccessDeniedException,
       interconnectErrorResourceNotFoundException,
+      interconnectErrorConflictException,
       interconnectErrorThrottlingException,
       interconnectErrorInterconnectServerException,
     ],
@@ -533,20 +653,21 @@ const updateConnectionOperation = () =>
     },
     idempotencyTokens: ["clientToken"],
     requestFields: {
-      payload: Schemas_UpdateConnectionRequest.pipe(
-        HttpApiSchema_asJson({
+      payload: UpdateConnectionRequest.pipe(
+        asJson({
           contentType: "application/x-amz-json-1.0",
         }),
       ),
     },
-    input: Schemas_UpdateConnectionRequest,
-    output: Schemas_UpdateConnectionResponse,
+    input: UpdateConnectionRequest,
+    output: UpdateConnectionResponse,
     errors: [
       interconnectErrorInterconnectClientException,
       interconnectErrorInterconnectValidationException,
       interconnectErrorServiceQuotaExceededException,
       interconnectErrorAccessDeniedException,
       interconnectErrorResourceNotFoundException,
+      interconnectErrorConflictException,
       interconnectErrorThrottlingException,
       interconnectErrorInterconnectServerException,
     ],
@@ -554,25 +675,25 @@ const updateConnectionOperation = () =>
 
 /** Accepts a connection proposal which was generated at a supported partner's portal. */
 export const makeAcceptConnectionProposal = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(interconnectService)(acceptConnectionProposalOperation()),
   );
 
 /** Initiates the process to create a Connection across the specified Environment. */
 export const makeCreateConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(interconnectService)(createConnectionOperation()),
   );
 
 /** Deletes an existing Connection with the supplied identifier. */
 export const makeDeleteConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(interconnectService)(deleteConnectionOperation()),
   );
 
-/** Describes the details of a connection proposal generated at a partner's portal. */
+/** Describes the details of a connection proposal generated at a partner's portal. This proposal is delivered in the form of an Activation Key. */
 export const makeDescribeConnectionProposal = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(interconnectService)(
       describeConnectionProposalOperation(),
     ),
@@ -580,110 +701,149 @@ export const makeDescribeConnectionProposal = () =>
 
 /** Describes the current state of a Connection resource as specified by the identifier. */
 export const makeGetConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(interconnectService)(getConnectionOperation()),
   );
 
 /** Describes a specific Environment */
 export const makeGetEnvironment = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(interconnectService)(getEnvironmentOperation()),
   );
 
-/** Lists all Attach Points the caller has access to that are valid for the specified Environment. This call returns one page. Use listAttachPointsPages to read subsequent pages. */
+/** Retrieves the status and results of a partner availability search started with StartPartnerAvailabilitySearch. */
+export const makeGetPartnerAvailabilitySearch = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(interconnectService)(
+      getPartnerAvailabilitySearchOperation(),
+    ),
+  );
+
+/** Lists all AttachPoint options the caller has access to that are valid for the specified Environment. This call returns one page. Use listAttachPointsPages to read subsequent pages. */
 export const makeListAttachPoints = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(interconnectService)(listAttachPointsOperation()),
   );
 
 /** Lists all connection objects to which the caller has access. This call returns one page. Use listConnectionsPages to read subsequent pages. */
 export const makeListConnections = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(interconnectService)(listConnectionsOperation()),
   );
 
-/** Lists all of the environments that can produce connections that will land in the called AWS region. This call returns one page. Use listEnvironmentsPages to read subsequent pages. */
+/** Provides the list of all Environment objects known to the service. This call returns one page. Use listEnvironmentsPages to read subsequent pages. */
 export const makeListEnvironments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(interconnectService)(listEnvironmentsOperation()),
   );
 
-/** List all current tags on the specified resource. Currently this supports Connection resources. */
+/** Lists the partner availability searches that you started in the last 24 hours. Each item is a summary that doesn't include the searched address. For more information about the address and the partner results, see GetPartnerAvailabilitySearch. This call returns one page. Use listPartnerAvailabilitySearchesPages to read subsequent pages. */
+export const makeListPartnerAvailabilitySearches = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(interconnectService)(
+      listPartnerAvailabilitySearchesOperation(),
+    ),
+  );
+
+/** List all current tags on the specified resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(interconnectService)(listTagsForResourceOperation()),
+  );
+
+/** Starts a search for Last Mile partners that can provide connectivity at the specified address. */
+export const makeStartPartnerAvailabilitySearch = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(interconnectService)(
+      startPartnerAvailabilitySearchOperation(),
+    ),
   );
 
 /** Add new tags to the specified resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(interconnectService)(tagResourceOperation()),
   );
 
 /** Removes tags from the specified resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(interconnectService)(untagResourceOperation()),
   );
 
 /** Modifies an existing connection. Currently we support modifications to the connection's description and/or bandwidth. */
 export const makeUpdateConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(interconnectService)(updateConnectionOperation()),
   );
 
 /** The makeInterconnectClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeInterconnectClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(interconnectService);
-    const bindOperationPages = aws.bindOperationPages(interconnectService);
-    const listAttachPointsOperationDefinition = listAttachPointsOperation();
-    const listConnectionsOperationDefinition = listConnectionsOperation();
-    const listEnvironmentsOperationDefinition = listEnvironmentsOperation();
-    return {
-      /** Accepts a connection proposal which was generated at a supported partner's portal. */
-      acceptConnectionProposal: bindOperation(
-        acceptConnectionProposalOperation(),
-      ),
-      /** Initiates the process to create a Connection across the specified Environment. */
-      createConnection: bindOperation(createConnectionOperation()),
-      /** Deletes an existing Connection with the supplied identifier. */
-      deleteConnection: bindOperation(deleteConnectionOperation()),
-      /** Describes the details of a connection proposal generated at a partner's portal. */
-      describeConnectionProposal: bindOperation(
-        describeConnectionProposalOperation(),
-      ),
-      /** Describes the current state of a Connection resource as specified by the identifier. */
-      getConnection: bindOperation(getConnectionOperation()),
-      /** Describes a specific Environment */
-      getEnvironment: bindOperation(getEnvironmentOperation()),
-      /** Lists all Attach Points the caller has access to that are valid for the specified Environment. This call returns one page. Use listAttachPointsPages to read subsequent pages. */
-      listAttachPoints: bindOperation(listAttachPointsOperationDefinition),
-      /** Lists all connection objects to which the caller has access. This call returns one page. Use listConnectionsPages to read subsequent pages. */
-      listConnections: bindOperation(listConnectionsOperationDefinition),
-      /** Lists all of the environments that can produce connections that will land in the called AWS region. This call returns one page. Use listEnvironmentsPages to read subsequent pages. */
-      listEnvironments: bindOperation(listEnvironmentsOperationDefinition),
-      /** List all current tags on the specified resource. Currently this supports Connection resources. */
-      listTagsForResource: bindOperation(listTagsForResourceOperation()),
-      /** Add new tags to the specified resource. Success means AWS accepted the request. */
-      tagResource: bindOperation(tagResourceOperation()),
-      /** Removes tags from the specified resource. Success means AWS accepted the request. */
-      untagResource: bindOperation(untagResourceOperation()),
-      /** Modifies an existing connection. Currently we support modifications to the connection's description and/or bandwidth. */
-      updateConnection: bindOperation(updateConnectionOperation()),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listAttachPointsPages: bindOperationPages(
-        listAttachPointsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listConnectionsPages: bindOperationPages(
-        listConnectionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listEnvironmentsPages: bindOperationPages(
-        listEnvironmentsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeInterconnectClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(interconnectService);
+  const bindOperationPages = aws.bindOperationPages(interconnectService);
+  const listAttachPointsOperationDefinition = listAttachPointsOperation();
+  const listConnectionsOperationDefinition = listConnectionsOperation();
+  const listEnvironmentsOperationDefinition = listEnvironmentsOperation();
+  const listPartnerAvailabilitySearchesOperationDefinition =
+    listPartnerAvailabilitySearchesOperation();
+  return {
+    /** Accepts a connection proposal which was generated at a supported partner's portal. */
+    acceptConnectionProposal: bindOperation(
+      acceptConnectionProposalOperation(),
+    ),
+    /** Initiates the process to create a Connection across the specified Environment. */
+    createConnection: bindOperation(createConnectionOperation()),
+    /** Deletes an existing Connection with the supplied identifier. */
+    deleteConnection: bindOperation(deleteConnectionOperation()),
+    /** Describes the details of a connection proposal generated at a partner's portal. This proposal is delivered in the form of an Activation Key. */
+    describeConnectionProposal: bindOperation(
+      describeConnectionProposalOperation(),
+    ),
+    /** Describes the current state of a Connection resource as specified by the identifier. */
+    getConnection: bindOperation(getConnectionOperation()),
+    /** Describes a specific Environment */
+    getEnvironment: bindOperation(getEnvironmentOperation()),
+    /** Retrieves the status and results of a partner availability search started with StartPartnerAvailabilitySearch. */
+    getPartnerAvailabilitySearch: bindOperation(
+      getPartnerAvailabilitySearchOperation(),
+    ),
+    /** Lists all AttachPoint options the caller has access to that are valid for the specified Environment. This call returns one page. Use listAttachPointsPages to read subsequent pages. */
+    listAttachPoints: bindOperation(listAttachPointsOperationDefinition),
+    /** Lists all connection objects to which the caller has access. This call returns one page. Use listConnectionsPages to read subsequent pages. */
+    listConnections: bindOperation(listConnectionsOperationDefinition),
+    /** Provides the list of all Environment objects known to the service. This call returns one page. Use listEnvironmentsPages to read subsequent pages. */
+    listEnvironments: bindOperation(listEnvironmentsOperationDefinition),
+    /** Lists the partner availability searches that you started in the last 24 hours. Each item is a summary that doesn't include the searched address. For more information about the address and the partner results, see GetPartnerAvailabilitySearch. This call returns one page. Use listPartnerAvailabilitySearchesPages to read subsequent pages. */
+    listPartnerAvailabilitySearches: bindOperation(
+      listPartnerAvailabilitySearchesOperationDefinition,
+    ),
+    /** List all current tags on the specified resource. */
+    listTagsForResource: bindOperation(listTagsForResourceOperation()),
+    /** Starts a search for Last Mile partners that can provide connectivity at the specified address. */
+    startPartnerAvailabilitySearch: bindOperation(
+      startPartnerAvailabilitySearchOperation(),
+    ),
+    /** Add new tags to the specified resource. Success means AWS accepted the request. */
+    tagResource: bindOperation(tagResourceOperation()),
+    /** Removes tags from the specified resource. Success means AWS accepted the request. */
+    untagResource: bindOperation(untagResourceOperation()),
+    /** Modifies an existing connection. Currently we support modifications to the connection's description and/or bandwidth. */
+    updateConnection: bindOperation(updateConnectionOperation()),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listAttachPointsPages: bindOperationPages(
+      listAttachPointsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listConnectionsPages: bindOperationPages(
+      listConnectionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listEnvironmentsPages: bindOperationPages(
+      listEnvironmentsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listPartnerAvailabilitySearchesPages: bindOperationPages(
+      listPartnerAvailabilitySearchesOperationDefinition,
+    ),
+  };
+});

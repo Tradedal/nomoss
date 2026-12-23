@@ -2,27 +2,44 @@
 // biome-ignore-all lint/complexity/useRegexLiterals: Smithy patterns can include control characters such as tabs and newlines.
 
 import { Function as Fn } from "effect";
-import * as Schema from "effect/Schema";
-import { encodeKeys } from "effect/Schema";
 import {
-  schemaPattern_4,
-  schemaPattern_5,
+  encodeKeys,
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMinCodePoints,
+  isMinLength,
+  Literal,
+  optionalKey,
+  Array as Schema_Array,
+  Boolean as Schema_Boolean,
+  isFinite as Schema_isFinite,
+  Number as Schema_Number,
+  String as Schema_String,
+  Struct,
+  Union,
+} from "effect/Schema";
+import {
   schemaPattern_6,
+  schemaPattern_7,
+  schemaPattern_8,
+  schemaPattern_11,
 } from "./schemaPatterns.js";
 
 const initializeSchema = /* @__PURE__ */ Fn.apply(undefined);
 
 export const TargetConfigurationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    InstanceCount: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    OfferingId: Schema.String,
+  Struct({
+    InstanceCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+    OfferingId: Schema_String,
   }).annotate({ identifier: "TargetConfigurationRequest" }),
 );
 
 export type TargetConfigurationRequest = typeof TargetConfigurationRequest.Type;
 
 export const DomainType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("vpc"), Schema.Literal("standard")]).annotate({
+  Union([Literal("vpc"), Literal("standard")]).annotate({
     identifier: "DomainType",
   }),
 );
@@ -30,7 +47,7 @@ export const DomainType1 = /* @__PURE__ */ initializeSchema(() =>
 export type DomainType1 = typeof DomainType1.Type;
 
 export const HostRecovery1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("on"), Schema.Literal("off")]).annotate({
+  Union([Literal("on"), Literal("off")]).annotate({
     identifier: "HostRecovery",
   }),
 );
@@ -38,7 +55,7 @@ export const HostRecovery1 = /* @__PURE__ */ initializeSchema(() =>
 export type HostRecovery1 = typeof HostRecovery1.Type;
 
 export const HostMaintenance1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("on"), Schema.Literal("off")]).annotate({
+  Union([Literal("on"), Literal("off")]).annotate({
     identifier: "HostMaintenance",
   }),
 );
@@ -46,7 +63,7 @@ export const HostMaintenance1 = /* @__PURE__ */ initializeSchema(() =>
 export type HostMaintenance1 = typeof HostMaintenance1.Type;
 
 export const AutoPlacement1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("on"), Schema.Literal("off")]).annotate({
+  Union([Literal("on"), Literal("off")]).annotate({
     identifier: "AutoPlacement",
   }),
 );
@@ -55,9 +72,9 @@ export type AutoPlacement1 = typeof AutoPlacement1.Type;
 
 export const CustomTagKeyValueRequestPair = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Key: Schema.optionalKey(Schema.String),
-      Value: Schema.optionalKey(Schema.String),
+    Struct({
+      Key: optionalKey(Schema_String),
+      Value: optionalKey(Schema_String),
     }).annotate({ identifier: "CustomTagKeyValueRequestPair" }),
 );
 
@@ -66,9 +83,9 @@ export type CustomTagKeyValueRequestPair =
 
 export const IamInstanceProfileSpecification1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Arn: Schema.optionalKey(Schema.String),
-      Name: Schema.optionalKey(Schema.String),
+    Struct({
+      Arn: optionalKey(Schema_String),
+      Name: optionalKey(Schema_String),
     }).annotate({ identifier: "IamInstanceProfileSpecification" }),
   );
 
@@ -76,7 +93,7 @@ export type IamInstanceProfileSpecification1 =
   typeof IamInstanceProfileSpecification1.Type;
 
 export const ApplyCancellationCharges1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("commitment-wind-down").annotate({
+  Literal("commitment-wind-down").annotate({
     identifier: "ApplyCancellationCharges",
   }),
 );
@@ -84,30 +101,31 @@ export const ApplyCancellationCharges1 = /* @__PURE__ */ initializeSchema(() =>
 export type ApplyCancellationCharges1 = typeof ApplyCancellationCharges1.Type;
 
 export const VolumeType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("standard"),
-    Schema.Literal("io1"),
-    Schema.Literal("io2"),
-    Schema.Literal("gp2"),
-    Schema.Literal("sc1"),
-    Schema.Literal("st1"),
-    Schema.Literal("gp3"),
+  Union([
+    Literal("standard"),
+    Literal("io1"),
+    Literal("io2"),
+    Literal("gp2"),
+    Literal("sc1"),
+    Literal("st1"),
+    Literal("gp3"),
+    Literal("gp3a"),
+    Literal("io2a"),
   ]).annotate({ identifier: "VolumeType" }),
 );
 
 export type VolumeType1 = typeof VolumeType1.Type;
 
 export const AggregationStatusEnum1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("included"),
-    Schema.Literal("excluded"),
-  ]).annotate({ identifier: "AggregationStatusEnum" }),
+  Union([Literal("included"), Literal("excluded")]).annotate({
+    identifier: "AggregationStatusEnum",
+  }),
 );
 
 export type AggregationStatusEnum1 = typeof AggregationStatusEnum1.Type;
 
 export const NetworkProtocolEnum1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("http"), Schema.Literal("https")]).annotate({
+  Union([Literal("http"), Literal("https")]).annotate({
     identifier: "NetworkProtocolEnum",
   }),
 );
@@ -115,7 +133,7 @@ export const NetworkProtocolEnum1 = /* @__PURE__ */ initializeSchema(() =>
 export type NetworkProtocolEnum1 = typeof NetworkProtocolEnum1.Type;
 
 export const IpVersionEnum1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("ipv4"), Schema.Literal("ipv6")]).annotate({
+  Union([Literal("ipv4"), Literal("ipv6")]).annotate({
     identifier: "IpVersionEnum",
   }),
 );
@@ -123,19 +141,19 @@ export const IpVersionEnum1 = /* @__PURE__ */ initializeSchema(() =>
 export type IpVersionEnum1 = typeof IpVersionEnum1.Type;
 
 export const IpScopeEnum1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("private").annotate({ identifier: "IpScopeEnum" }),
+  Literal("private").annotate({ identifier: "IpScopeEnum" }),
 );
 
 export type IpScopeEnum1 = typeof IpScopeEnum1.Type;
 
 export const Schedule1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("hourly").annotate({ identifier: "Schedule" }),
+  Literal("hourly").annotate({ identifier: "Schedule" }),
 );
 
 export type Schedule1 = typeof Schedule1.Type;
 
 export const OutputFormat1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("csv"), Schema.Literal("parquet")]).annotate({
+  Union([Literal("csv"), Literal("parquet")]).annotate({
     identifier: "OutputFormat",
   }),
 );
@@ -144,25 +162,25 @@ export type OutputFormat1 = typeof OutputFormat1.Type;
 
 export const CapacityReservationInstancePlatform1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("Linux/UNIX"),
-      Schema.Literal("Red Hat Enterprise Linux"),
-      Schema.Literal("SUSE Linux"),
-      Schema.Literal("Windows"),
-      Schema.Literal("Windows with SQL Server"),
-      Schema.Literal("Windows with SQL Server Enterprise"),
-      Schema.Literal("Windows with SQL Server Standard"),
-      Schema.Literal("Windows with SQL Server Web"),
-      Schema.Literal("Linux with SQL Server Standard"),
-      Schema.Literal("Linux with SQL Server Web"),
-      Schema.Literal("Linux with SQL Server Enterprise"),
-      Schema.Literal("RHEL with SQL Server Standard"),
-      Schema.Literal("RHEL with SQL Server Enterprise"),
-      Schema.Literal("RHEL with SQL Server Web"),
-      Schema.Literal("RHEL with HA"),
-      Schema.Literal("RHEL with HA and SQL Server Standard"),
-      Schema.Literal("RHEL with HA and SQL Server Enterprise"),
-      Schema.Literal("Ubuntu Pro"),
+    Union([
+      Literal("Linux/UNIX"),
+      Literal("Red Hat Enterprise Linux"),
+      Literal("SUSE Linux"),
+      Literal("Windows"),
+      Literal("Windows with SQL Server"),
+      Literal("Windows with SQL Server Enterprise"),
+      Literal("Windows with SQL Server Standard"),
+      Literal("Windows with SQL Server Web"),
+      Literal("Linux with SQL Server Standard"),
+      Literal("Linux with SQL Server Web"),
+      Literal("Linux with SQL Server Enterprise"),
+      Literal("RHEL with SQL Server Standard"),
+      Literal("RHEL with SQL Server Enterprise"),
+      Literal("RHEL with SQL Server Web"),
+      Literal("RHEL with HA"),
+      Literal("RHEL with HA and SQL Server Standard"),
+      Literal("RHEL with HA and SQL Server Enterprise"),
+      Literal("Ubuntu Pro"),
     ]).annotate({ identifier: "CapacityReservationInstancePlatform" }),
   );
 
@@ -171,26 +189,24 @@ export type CapacityReservationInstancePlatform1 =
 
 export const CapacityReservationTenancy1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("default"),
-      Schema.Literal("dedicated"),
-    ]).annotate({ identifier: "CapacityReservationTenancy" }),
+    Union([Literal("default"), Literal("dedicated")]).annotate({
+      identifier: "CapacityReservationTenancy",
+    }),
 );
 
 export type CapacityReservationTenancy1 =
   typeof CapacityReservationTenancy1.Type;
 
 export const EndDateType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("unlimited"),
-    Schema.Literal("limited"),
-  ]).annotate({ identifier: "EndDateType" }),
+  Union([Literal("unlimited"), Literal("limited")]).annotate({
+    identifier: "EndDateType",
+  }),
 );
 
 export type EndDateType1 = typeof EndDateType1.Type;
 
 export const InstanceMatchCriteria1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("open"), Schema.Literal("targeted")]).annotate({
+  Union([Literal("open"), Literal("targeted")]).annotate({
     identifier: "InstanceMatchCriteria",
   }),
 );
@@ -199,10 +215,9 @@ export type InstanceMatchCriteria1 = typeof InstanceMatchCriteria1.Type;
 
 export const CapacityReservationDeliveryPreference1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("fixed"),
-      Schema.Literal("incremental"),
-    ]).annotate({ identifier: "CapacityReservationDeliveryPreference" }),
+    Union([Literal("fixed"), Literal("incremental")]).annotate({
+      identifier: "CapacityReservationDeliveryPreference",
+    }),
   );
 
 export type CapacityReservationDeliveryPreference1 =
@@ -210,7 +225,7 @@ export type CapacityReservationDeliveryPreference1 =
 
 export const FleetCapacityReservationTenancy1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Literal("default").annotate({
+    Literal("default").annotate({
       identifier: "FleetCapacityReservationTenancy",
     }),
   );
@@ -219,28 +234,25 @@ export type FleetCapacityReservationTenancy1 =
   typeof FleetCapacityReservationTenancy1.Type;
 
 export const FleetInstanceMatchCriteria1 = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema.Literal("open").annotate({
-      identifier: "FleetInstanceMatchCriteria",
-    }),
+  () => Literal("open").annotate({ identifier: "FleetInstanceMatchCriteria" }),
 );
 
 export type FleetInstanceMatchCriteria1 =
   typeof FleetInstanceMatchCriteria1.Type;
 
 export const ConnectionLogOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Enabled: Schema.optionalKey(Schema.Boolean),
-    CloudwatchLogGroup: Schema.optionalKey(Schema.String),
-    CloudwatchLogStream: Schema.optionalKey(Schema.String),
-    IncludeAuthorizationPolicyContext: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    Enabled: optionalKey(Schema_Boolean),
+    CloudwatchLogGroup: optionalKey(Schema_String),
+    CloudwatchLogStream: optionalKey(Schema_String),
+    IncludeAuthorizationPolicyContext: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "ConnectionLogOptions" }),
 );
 
 export type ConnectionLogOptions = typeof ConnectionLogOptions.Type;
 
 export const TransportProtocol1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("tcp"), Schema.Literal("udp")]).annotate({
+  Union([Literal("tcp"), Literal("udp")]).annotate({
     identifier: "TransportProtocol",
   }),
 );
@@ -248,27 +260,26 @@ export const TransportProtocol1 = /* @__PURE__ */ initializeSchema(() =>
 export type TransportProtocol1 = typeof TransportProtocol1.Type;
 
 export const SelfServicePortal = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("enabled"),
-    Schema.Literal("disabled"),
-  ]).annotate({ identifier: "SelfServicePortal" }),
+  Union([Literal("enabled"), Literal("disabled")]).annotate({
+    identifier: "SelfServicePortal",
+  }),
 );
 
 export type SelfServicePortal = typeof SelfServicePortal.Type;
 
 export const ClientConnectOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Enabled: Schema.optionalKey(Schema.Boolean),
-    LambdaFunctionArn: Schema.optionalKey(Schema.String),
+  Struct({
+    Enabled: optionalKey(Schema_Boolean),
+    LambdaFunctionArn: optionalKey(Schema_String),
   }).annotate({ identifier: "ClientConnectOptions" }),
 );
 
 export type ClientConnectOptions = typeof ClientConnectOptions.Type;
 
 export const ClientLoginBannerOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Enabled: Schema.optionalKey(Schema.Boolean),
-    BannerText: Schema.optionalKey(Schema.String),
+  Struct({
+    Enabled: optionalKey(Schema_Boolean),
+    BannerText: optionalKey(Schema_String),
   }).annotate({ identifier: "ClientLoginBannerOptions" }),
 );
 
@@ -276,8 +287,8 @@ export type ClientLoginBannerOptions = typeof ClientLoginBannerOptions.Type;
 
 export const ClientRouteEnforcementOptions = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Enforced: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      Enforced: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "ClientRouteEnforcementOptions" }),
 );
 
@@ -285,31 +296,27 @@ export type ClientRouteEnforcementOptions =
   typeof ClientRouteEnforcementOptions.Type;
 
 export const EndpointIpAddressType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ipv4"),
-    Schema.Literal("ipv6"),
-    Schema.Literal("dual-stack"),
-  ]).annotate({ identifier: "EndpointIpAddressType" }),
+  Union([Literal("ipv4"), Literal("ipv6"), Literal("dual-stack")]).annotate({
+    identifier: "EndpointIpAddressType",
+  }),
 );
 
 export type EndpointIpAddressType1 = typeof EndpointIpAddressType1.Type;
 
 export const TrafficIpAddressType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ipv4"),
-    Schema.Literal("ipv6"),
-    Schema.Literal("dual-stack"),
-  ]).annotate({ identifier: "TrafficIpAddressType" }),
+  Union([Literal("ipv4"), Literal("ipv6"), Literal("dual-stack")]).annotate({
+    identifier: "TrafficIpAddressType",
+  }),
 );
 
 export type TrafficIpAddressType1 = typeof TrafficIpAddressType1.Type;
 
 export const TransitGatewayConfigurationInputStructure =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TransitGatewayId: Schema.optionalKey(Schema.String),
-      AvailabilityZones: Schema.optionalKey(Schema.Array(Schema.String)),
-      AvailabilityZoneIds: Schema.optionalKey(Schema.Array(Schema.String)),
+    Struct({
+      TransitGatewayId: optionalKey(Schema_String),
+      AvailabilityZones: optionalKey(Schema_Array(Schema_String)),
+      AvailabilityZoneIds: optionalKey(Schema_Array(Schema_String)),
     })
       .annotate({ identifier: "TransitGatewayConfigurationInputStructure" })
       .pipe(
@@ -324,15 +331,15 @@ export type TransitGatewayConfigurationInputStructure =
   typeof TransitGatewayConfigurationInputStructure.Type;
 
 export const GatewayType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("ipsec.1").annotate({ identifier: "GatewayType" }),
+  Literal("ipsec.1").annotate({ identifier: "GatewayType" }),
 );
 
 export type GatewayType1 = typeof GatewayType1.Type;
 
 export const NewDhcpConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Key: Schema.optionalKey(Schema.String),
-    Values: Schema.optionalKey(Schema.Array(Schema.String)),
+  Struct({
+    Key: optionalKey(Schema_String),
+    Values: optionalKey(Schema_Array(Schema_String)),
   })
     .annotate({ identifier: "NewDhcpConfiguration" })
     .pipe(
@@ -346,69 +353,67 @@ export type NewDhcpConfiguration = typeof NewDhcpConfiguration.Type;
 
 export const FleetExcessCapacityTerminationPolicy1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("no-termination"),
-      Schema.Literal("termination"),
-    ]).annotate({ identifier: "FleetExcessCapacityTerminationPolicy" }),
+    Union([Literal("no-termination"), Literal("termination")]).annotate({
+      identifier: "FleetExcessCapacityTerminationPolicy",
+    }),
   );
 
 export type FleetExcessCapacityTerminationPolicy1 =
   typeof FleetExcessCapacityTerminationPolicy1.Type;
 
 export const FleetType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("request"),
-    Schema.Literal("maintain"),
-    Schema.Literal("instant"),
-  ]).annotate({ identifier: "FleetType" }),
+  Union([Literal("request"), Literal("maintain"), Literal("instant")]).annotate(
+    { identifier: "FleetType" },
+  ),
 );
 
 export type FleetType1 = typeof FleetType1.Type;
 
 export const FlowLogsResourceType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("VPC"),
-    Schema.Literal("Subnet"),
-    Schema.Literal("NetworkInterface"),
-    Schema.Literal("TransitGateway"),
-    Schema.Literal("TransitGatewayAttachment"),
-    Schema.Literal("RegionalNatGateway"),
+  Union([
+    Literal("VPC"),
+    Literal("Subnet"),
+    Literal("NetworkInterface"),
+    Literal("TransitGateway"),
+    Literal("TransitGatewayAttachment"),
+    Literal("RegionalNatGateway"),
+    Literal("CoreNetwork"),
+    Literal("CoreNetworkEdge"),
+    Literal("CoreNetworkAttachment"),
   ]).annotate({ identifier: "FlowLogsResourceType" }),
 );
 
 export type FlowLogsResourceType = typeof FlowLogsResourceType.Type;
 
 export const TrafficType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ACCEPT"),
-    Schema.Literal("REJECT"),
-    Schema.Literal("ALL"),
-  ]).annotate({ identifier: "TrafficType" }),
+  Union([Literal("ACCEPT"), Literal("REJECT"), Literal("ALL")]).annotate({
+    identifier: "TrafficType",
+  }),
 );
 
 export type TrafficType1 = typeof TrafficType1.Type;
 
 export const LogDestinationType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("cloud-watch-logs"),
-    Schema.Literal("s3"),
-    Schema.Literal("kinesis-data-firehose"),
+  Union([
+    Literal("cloud-watch-logs"),
+    Literal("s3"),
+    Literal("kinesis-data-firehose"),
   ]).annotate({ identifier: "LogDestinationType" }),
 );
 
 export type LogDestinationType1 = typeof LogDestinationType1.Type;
 
 export const StorageLocation = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Bucket: Schema.optionalKey(Schema.String),
-    Key: Schema.optionalKey(Schema.String),
+  Struct({
+    Bucket: optionalKey(Schema_String),
+    Key: optionalKey(Schema_String),
   }).annotate({ identifier: "StorageLocation" }),
 );
 
 export type StorageLocation = typeof StorageLocation.Type;
 
 export const SnapshotLocationEnum = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("regional"), Schema.Literal("local")]).annotate({
+  Union([Literal("regional"), Literal("local")]).annotate({
     identifier: "SnapshotLocationEnum",
   }),
 );
@@ -416,33 +421,29 @@ export const SnapshotLocationEnum = /* @__PURE__ */ initializeSchema(() =>
 export type SnapshotLocationEnum = typeof SnapshotLocationEnum.Type;
 
 export const BootModeOverrideValues = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("uefi").annotate({ identifier: "BootModeOverrideValues" }),
+  Literal("uefi").annotate({ identifier: "BootModeOverrideValues" }),
 );
 
 export type BootModeOverrideValues = typeof BootModeOverrideValues.Type;
 
 export const IpAddressType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ipv4"),
-    Schema.Literal("dualstack"),
-    Schema.Literal("ipv6"),
-  ]).annotate({ identifier: "IpAddressType" }),
+  Union([Literal("ipv4"), Literal("dualstack"), Literal("ipv6")]).annotate({
+    identifier: "IpAddressType",
+  }),
 );
 
 export type IpAddressType1 = typeof IpAddressType1.Type;
 
 export const ExportEnvironment1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("citrix"),
-    Schema.Literal("vmware"),
-    Schema.Literal("microsoft"),
-  ]).annotate({ identifier: "ExportEnvironment" }),
+  Union([Literal("citrix"), Literal("vmware"), Literal("microsoft")]).annotate({
+    identifier: "ExportEnvironment",
+  }),
 );
 
 export type ExportEnvironment1 = typeof ExportEnvironment1.Type;
 
 export const ZeroSizePreference1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("retain"), Schema.Literal("default")]).annotate({
+  Union([Literal("retain"), Literal("default")]).annotate({
     identifier: "ZeroSizePreference",
   }),
 );
@@ -450,15 +451,15 @@ export const ZeroSizePreference1 = /* @__PURE__ */ initializeSchema(() =>
 export type ZeroSizePreference1 = typeof ZeroSizePreference1.Type;
 
 export const AddIpamOperatingRegion = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RegionName: Schema.optionalKey(Schema.String),
+  Struct({
+    RegionName: optionalKey(Schema_String),
   }).annotate({ identifier: "AddIpamOperatingRegion" }),
 );
 
 export type AddIpamOperatingRegion = typeof AddIpamOperatingRegion.Type;
 
 export const IpamTier1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("free"), Schema.Literal("advanced")]).annotate({
+  Union([Literal("free"), Literal("advanced")]).annotate({
     identifier: "IpamTier",
   }),
 );
@@ -466,28 +467,27 @@ export const IpamTier1 = /* @__PURE__ */ initializeSchema(() =>
 export type IpamTier1 = typeof IpamTier1.Type;
 
 export const IpamMeteredAccount1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ipam-owner"),
-    Schema.Literal("resource-owner"),
-  ]).annotate({ identifier: "IpamMeteredAccount" }),
+  Union([Literal("ipam-owner"), Literal("resource-owner")]).annotate({
+    identifier: "IpamMeteredAccount",
+  }),
 );
 
 export type IpamMeteredAccount1 = typeof IpamMeteredAccount1.Type;
 
 export const Rir1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ripe"),
-    Schema.Literal("apnic"),
-    Schema.Literal("arin"),
-    Schema.Literal("lacnic"),
-    Schema.Literal("nicbr"),
+  Union([
+    Literal("ripe"),
+    Literal("apnic"),
+    Literal("arin"),
+    Literal("lacnic"),
+    Literal("nicbr"),
   ]).annotate({ identifier: "Rir" }),
 );
 
 export type Rir1 = typeof Rir1.Type;
 
 export const AddressFamily1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("ipv4"), Schema.Literal("ipv6")]).annotate({
+  Union([Literal("ipv4"), Literal("ipv6")]).annotate({
     identifier: "AddressFamily",
   }),
 );
@@ -495,25 +495,26 @@ export const AddressFamily1 = /* @__PURE__ */ initializeSchema(() =>
 export type AddressFamily1 = typeof AddressFamily1.Type;
 
 export const RequestIpamResourceTag = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Key: Schema.optionalKey(Schema.String),
-    Value: Schema.optionalKey(Schema.String),
+  Struct({
+    Key: optionalKey(Schema_String),
+    Value: optionalKey(Schema_String),
   }).annotate({ identifier: "RequestIpamResourceTag" }),
 );
 
 export type RequestIpamResourceTag = typeof RequestIpamResourceTag.Type;
 
 export const IpamPoolAwsService1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ec2"),
-    Schema.Literal("global-services"),
+  Union([
+    Literal("ec2"),
+    Literal("global-services"),
+    Literal("virtual-edge-network"),
   ]).annotate({ identifier: "IpamPoolAwsService" }),
 );
 
 export type IpamPoolAwsService1 = typeof IpamPoolAwsService1.Type;
 
 export const IpamPoolPublicIpSource1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("amazon"), Schema.Literal("byoip")]).annotate({
+  Union([Literal("amazon"), Literal("byoip")]).annotate({
     identifier: "IpamPoolPublicIpSource",
   }),
 );
@@ -521,7 +522,7 @@ export const IpamPoolPublicIpSource1 = /* @__PURE__ */ initializeSchema(() =>
 export type IpamPoolPublicIpSource1 = typeof IpamPoolPublicIpSource1.Type;
 
 export const KeyType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("rsa"), Schema.Literal("ed25519")]).annotate({
+  Union([Literal("rsa"), Literal("ed25519")]).annotate({
     identifier: "KeyType",
   }),
 );
@@ -529,16 +530,14 @@ export const KeyType1 = /* @__PURE__ */ initializeSchema(() =>
 export type KeyType1 = typeof KeyType1.Type;
 
 export const KeyFormat = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("pem"), Schema.Literal("ppk")]).annotate({
-    identifier: "KeyFormat",
-  }),
+  Union([Literal("pem"), Literal("ppk")]).annotate({ identifier: "KeyFormat" }),
 );
 
 export type KeyFormat = typeof KeyFormat.Type;
 
 export const OperatorRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Principal: Schema.optionalKey(Schema.String),
+  Struct({
+    Principal: optionalKey(Schema_String),
   }).annotate({ identifier: "OperatorRequest" }),
 );
 
@@ -546,10 +545,9 @@ export type OperatorRequest = typeof OperatorRequest.Type;
 
 export const LocalGatewayRouteTableMode1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("direct-vpc-routing"),
-      Schema.Literal("coip"),
-    ]).annotate({ identifier: "LocalGatewayRouteTableMode" }),
+    Union([Literal("direct-vpc-routing"), Literal("coip")]).annotate({
+      identifier: "LocalGatewayRouteTableMode",
+    }),
 );
 
 export type LocalGatewayRouteTableMode1 =
@@ -557,26 +555,25 @@ export type LocalGatewayRouteTableMode1 =
 
 export const MacSystemIntegrityProtectionSettingStatus1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("enabled"),
-      Schema.Literal("disabled"),
-    ]).annotate({ identifier: "MacSystemIntegrityProtectionSettingStatus" }),
+    Union([Literal("enabled"), Literal("disabled")]).annotate({
+      identifier: "MacSystemIntegrityProtectionSettingStatus",
+    }),
   );
 
 export type MacSystemIntegrityProtectionSettingStatus1 =
   typeof MacSystemIntegrityProtectionSettingStatus1.Type;
 
 export const AddPrefixListEntry = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Cidr: Schema.String,
-    Description: Schema.optionalKey(Schema.String),
+  Struct({
+    Cidr: Schema_String,
+    Description: optionalKey(Schema_String),
   }).annotate({ identifier: "AddPrefixListEntry" }),
 );
 
 export type AddPrefixListEntry = typeof AddPrefixListEntry.Type;
 
 export const AvailabilityMode1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("zonal"), Schema.Literal("regional")]).annotate({
+  Union([Literal("zonal"), Literal("regional")]).annotate({
     identifier: "AvailabilityMode",
   }),
 );
@@ -584,10 +581,10 @@ export const AvailabilityMode1 = /* @__PURE__ */ initializeSchema(() =>
 export type AvailabilityMode1 = typeof AvailabilityMode1.Type;
 
 export const AvailabilityZoneAddress = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AvailabilityZone: Schema.optionalKey(Schema.String),
-    AvailabilityZoneId: Schema.optionalKey(Schema.String),
-    AllocationIds: Schema.optionalKey(Schema.Array(Schema.String)),
+  Struct({
+    AvailabilityZone: optionalKey(Schema_String),
+    AvailabilityZoneId: optionalKey(Schema_String),
+    AllocationIds: optionalKey(Schema_Array(Schema_String)),
   })
     .annotate({ identifier: "AvailabilityZoneAddress" })
     .pipe(
@@ -600,7 +597,7 @@ export const AvailabilityZoneAddress = /* @__PURE__ */ initializeSchema(() =>
 export type AvailabilityZoneAddress = typeof AvailabilityZoneAddress.Type;
 
 export const ConnectivityType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("private"), Schema.Literal("public")]).annotate({
+  Union([Literal("private"), Literal("public")]).annotate({
     identifier: "ConnectivityType",
   }),
 );
@@ -608,7 +605,7 @@ export const ConnectivityType1 = /* @__PURE__ */ initializeSchema(() =>
 export type ConnectivityType1 = typeof ConnectivityType1.Type;
 
 export const RuleAction1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("allow"), Schema.Literal("deny")]).annotate({
+  Union([Literal("allow"), Literal("deny")]).annotate({
     identifier: "RuleAction",
   }),
 );
@@ -616,35 +613,33 @@ export const RuleAction1 = /* @__PURE__ */ initializeSchema(() =>
 export type RuleAction1 = typeof RuleAction1.Type;
 
 export const IcmpTypeCode1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Code: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    Type: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+  Struct({
+    Code: optionalKey(Schema_Number.check(Schema_isFinite())),
+    Type: optionalKey(Schema_Number.check(Schema_isFinite())),
   }).annotate({ identifier: "IcmpTypeCode" }),
 );
 
 export type IcmpTypeCode1 = typeof IcmpTypeCode1.Type;
 
 export const PortRange1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    From: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    To: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+  Struct({
+    From: optionalKey(Schema_Number.check(Schema_isFinite())),
+    To: optionalKey(Schema_Number.check(Schema_isFinite())),
   }).annotate({ identifier: "PortRange" }),
 );
 
 export type PortRange1 = typeof PortRange1.Type;
 
 export const Protocol1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("tcp"), Schema.Literal("udp")]).annotate({
-    identifier: "Protocol",
-  }),
+  Union([Literal("tcp"), Literal("udp")]).annotate({ identifier: "Protocol" }),
 );
 
 export type Protocol1 = typeof Protocol1.Type;
 
 export const Ipv4PrefixSpecificationRequest1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Ipv4Prefix: Schema.optionalKey(Schema.String),
+    Struct({
+      Ipv4Prefix: optionalKey(Schema_String),
     }).annotate({ identifier: "Ipv4PrefixSpecificationRequest" }),
 );
 
@@ -653,8 +648,8 @@ export type Ipv4PrefixSpecificationRequest1 =
 
 export const Ipv6PrefixSpecificationRequest1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Ipv6Prefix: Schema.optionalKey(Schema.String),
+    Struct({
+      Ipv6Prefix: optionalKey(Schema_String),
     }).annotate({ identifier: "Ipv6PrefixSpecificationRequest" }),
 );
 
@@ -663,11 +658,11 @@ export type Ipv6PrefixSpecificationRequest1 =
 
 export const NetworkInterfaceCreationType = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("efa"),
-      Schema.Literal("efa-only"),
-      Schema.Literal("branch"),
-      Schema.Literal("trunk"),
+    Union([
+      Literal("efa"),
+      Literal("efa-only"),
+      Literal("branch"),
+      Literal("trunk"),
     ]).annotate({ identifier: "NetworkInterfaceCreationType" }),
 );
 
@@ -676,14 +671,12 @@ export type NetworkInterfaceCreationType =
 
 export const ConnectionTrackingSpecificationRequest1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TcpEstablishedTimeout: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+    Struct({
+      TcpEstablishedTimeout: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      UdpStreamTimeout: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      UdpTimeout: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+      UdpStreamTimeout: optionalKey(Schema_Number.check(Schema_isFinite())),
+      UdpTimeout: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).annotate({ identifier: "ConnectionTrackingSpecificationRequest" }),
   );
 
@@ -692,9 +685,9 @@ export type ConnectionTrackingSpecificationRequest1 =
 
 export const PrivateIpAddressSpecification1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Primary: Schema.optionalKey(Schema.Boolean),
-      PrivateIpAddress: Schema.optionalKey(Schema.String),
+    Struct({
+      Primary: optionalKey(Schema_Boolean),
+      PrivateIpAddress: optionalKey(Schema_String),
     }).annotate({ identifier: "PrivateIpAddressSpecification" }),
 );
 
@@ -702,25 +695,34 @@ export type PrivateIpAddressSpecification1 =
   typeof PrivateIpAddressSpecification1.Type;
 
 export const InstanceIpv6Address1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Ipv6Address: Schema.optionalKey(Schema.String),
-    IsPrimaryIpv6: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    Ipv6Address: optionalKey(Schema_String),
+    IsPrimaryIpv6: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "InstanceIpv6Address" }),
 );
 
 export type InstanceIpv6Address1 = typeof InstanceIpv6Address1.Type;
 
 export const InterfacePermissionType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("INSTANCE-ATTACH"),
-    Schema.Literal("EIP-ASSOCIATE"),
-  ]).annotate({ identifier: "InterfacePermissionType" }),
+  Union([Literal("INSTANCE-ATTACH"), Literal("EIP-ASSOCIATE")]).annotate({
+    identifier: "InterfacePermissionType",
+  }),
 );
 
 export type InterfacePermissionType1 = typeof InterfacePermissionType1.Type;
 
+export const FlexCostAllocationNetworkResourceType1 =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([Literal("natgw"), Literal("pcx"), Literal("ec2")]).annotate({
+      identifier: "FlexCostAllocationNetworkResourceType",
+    }),
+  );
+
+export type FlexCostAllocationNetworkResourceType1 =
+  typeof FlexCostAllocationNetworkResourceType1.Type;
+
 export const SpreadLevel1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("host"), Schema.Literal("rack")]).annotate({
+  Union([Literal("host"), Literal("rack")]).annotate({
     identifier: "SpreadLevel",
   }),
 );
@@ -728,11 +730,11 @@ export const SpreadLevel1 = /* @__PURE__ */ initializeSchema(() =>
 export type SpreadLevel1 = typeof SpreadLevel1.Type;
 
 export const PlacementStrategy1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("cluster"),
-    Schema.Literal("spread"),
-    Schema.Literal("partition"),
-    Schema.Literal("precision-time"),
+  Union([
+    Literal("cluster"),
+    Literal("spread"),
+    Literal("partition"),
+    Literal("precision-time"),
   ]).annotate({ identifier: "PlacementStrategy" }),
 );
 
@@ -740,27 +742,43 @@ export type PlacementStrategy1 = typeof PlacementStrategy1.Type;
 
 export const RouteServerPersistRoutesAction = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("enable"),
-      Schema.Literal("disable"),
-      Schema.Literal("reset"),
-    ]).annotate({ identifier: "RouteServerPersistRoutesAction" }),
+    Union([Literal("enable"), Literal("disable"), Literal("reset")]).annotate({
+      identifier: "RouteServerPersistRoutesAction",
+    }),
 );
 
 export type RouteServerPersistRoutesAction =
   typeof RouteServerPersistRoutesAction.Type;
 
 export const SecondaryNetworkType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("rdma").annotate({ identifier: "SecondaryNetworkType" }),
+  Union([Literal("rdma"), Literal("virtual-edge")]).annotate({
+    identifier: "SecondaryNetworkType",
+  }),
 );
 
 export type SecondaryNetworkType1 = typeof SecondaryNetworkType1.Type;
 
+export const SecondaryNetworkVlanMode1 = /* @__PURE__ */ initializeSchema(() =>
+  Literal("access").annotate({ identifier: "SecondaryNetworkVlanMode" }),
+);
+
+export type SecondaryNetworkVlanMode1 = typeof SecondaryNetworkVlanMode1.Type;
+
+export const SecondaryNetworkAclAddressType1 = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union([Literal("ipv4"), Literal("ipv6")]).annotate({
+      identifier: "SecondaryNetworkAclAddressType",
+    }),
+);
+
+export type SecondaryNetworkAclAddressType1 =
+  typeof SecondaryNetworkAclAddressType1.Type;
+
 export const InstanceSpecification = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    InstanceId: Schema.String,
-    ExcludeBootVolume: Schema.optionalKey(Schema.Boolean),
-    ExcludeDataVolumeIds: Schema.optionalKey(Schema.Array(Schema.String)),
+  Struct({
+    InstanceId: Schema_String,
+    ExcludeBootVolume: optionalKey(Schema_Boolean),
+    ExcludeDataVolumeIds: optionalKey(Schema_Array(Schema_String)),
   })
     .annotate({ identifier: "InstanceSpecification" })
     .pipe(
@@ -773,39 +791,39 @@ export const InstanceSpecification = /* @__PURE__ */ initializeSchema(() =>
 export type InstanceSpecification = typeof InstanceSpecification.Type;
 
 export const CopyTagsFromSource = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("volume").annotate({ identifier: "CopyTagsFromSource" }),
+  Literal("volume").annotate({ identifier: "CopyTagsFromSource" }),
 );
 
 export type CopyTagsFromSource = typeof CopyTagsFromSource.Type;
 
 export const S3ObjectTag = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Key: Schema.optionalKey(Schema.String),
-    Value: Schema.optionalKey(Schema.String),
+  Struct({
+    Key: optionalKey(Schema_String),
+    Value: optionalKey(Schema_String),
   }).annotate({ identifier: "S3ObjectTag" }),
 );
 
 export type S3ObjectTag = typeof S3ObjectTag.Type;
 
 export const SubnetCidrReservationType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("prefix"), Schema.Literal("explicit")]).annotate(
-    { identifier: "SubnetCidrReservationType" },
-  ),
+  Union([Literal("prefix"), Literal("explicit")]).annotate({
+    identifier: "SubnetCidrReservationType",
+  }),
 );
 
 export type SubnetCidrReservationType1 = typeof SubnetCidrReservationType1.Type;
 
 export const Tag1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Key: Schema.optionalKey(Schema.String),
-    Value: Schema.optionalKey(Schema.String),
+  Struct({
+    Key: optionalKey(Schema_String),
+    Value: optionalKey(Schema_String),
   }).annotate({ identifier: "Tag" }),
 );
 
 export type Tag1 = typeof Tag1.Type;
 
 export const TrafficDirection1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("ingress"), Schema.Literal("egress")]).annotate({
+  Union([Literal("ingress"), Literal("egress")]).annotate({
     identifier: "TrafficDirection",
   }),
 );
@@ -813,7 +831,7 @@ export const TrafficDirection1 = /* @__PURE__ */ initializeSchema(() =>
 export type TrafficDirection1 = typeof TrafficDirection1.Type;
 
 export const TrafficMirrorRuleAction1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("accept"), Schema.Literal("reject")]).annotate({
+  Union([Literal("accept"), Literal("reject")]).annotate({
     identifier: "TrafficMirrorRuleAction",
   }),
 );
@@ -822,9 +840,9 @@ export type TrafficMirrorRuleAction1 = typeof TrafficMirrorRuleAction1.Type;
 
 export const TrafficMirrorPortRangeRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      FromPort: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      ToPort: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+    Struct({
+      FromPort: optionalKey(Schema_Number.check(Schema_isFinite())),
+      ToPort: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).annotate({ identifier: "TrafficMirrorPortRangeRequest" }),
 );
 
@@ -833,8 +851,8 @@ export type TrafficMirrorPortRangeRequest =
 
 export const TransitGatewayConnectRequestBgpOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      PeerAsn: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+    Struct({
+      PeerAsn: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).annotate({ identifier: "TransitGatewayConnectRequestBgpOptions" }),
   );
 
@@ -843,16 +861,17 @@ export type TransitGatewayConnectRequestBgpOptions =
 
 export const TransitGatewayAttachmentResourceType1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("vpc"),
-      Schema.Literal("vpn"),
-      Schema.Literal("vpn-concentrator"),
-      Schema.Literal("direct-connect-gateway"),
-      Schema.Literal("connect"),
-      Schema.Literal("peering"),
-      Schema.Literal("tgw-peering"),
-      Schema.Literal("network-function"),
-      Schema.Literal("client-vpn"),
+    Union([
+      Literal("vpc"),
+      Literal("vpn"),
+      Literal("vpn-concentrator"),
+      Literal("direct-connect-gateway"),
+      Literal("connect"),
+      Literal("peering"),
+      Literal("tgw-peering"),
+      Literal("network-function"),
+      Literal("client-vpn"),
+      Literal("sse-connect"),
     ]).annotate({ identifier: "TransitGatewayAttachmentResourceType" }),
   );
 
@@ -861,10 +880,10 @@ export type TransitGatewayAttachmentResourceType1 =
 
 export const TransitGatewayMeteringPayerType1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("source-attachment-owner"),
-      Schema.Literal("destination-attachment-owner"),
-      Schema.Literal("transit-gateway-owner"),
+    Union([
+      Literal("source-attachment-owner"),
+      Literal("destination-attachment-owner"),
+      Literal("transit-gateway-owner"),
     ]).annotate({ identifier: "TransitGatewayMeteringPayerType" }),
   );
 
@@ -873,11 +892,11 @@ export type TransitGatewayMeteringPayerType1 =
 
 export const VerifiedAccessEndpointType1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("load-balancer"),
-      Schema.Literal("network-interface"),
-      Schema.Literal("rds"),
-      Schema.Literal("cidr"),
+    Union([
+      Literal("load-balancer"),
+      Literal("network-interface"),
+      Literal("rds"),
+      Literal("cidr"),
     ]).annotate({ identifier: "VerifiedAccessEndpointType" }),
 );
 
@@ -886,7 +905,7 @@ export type VerifiedAccessEndpointType1 =
 
 export const VerifiedAccessEndpointAttachmentType1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Literal("vpc").annotate({
+    Literal("vpc").annotate({
       identifier: "VerifiedAccessEndpointAttachmentType",
     }),
   );
@@ -896,9 +915,9 @@ export type VerifiedAccessEndpointAttachmentType1 =
 
 export const VerifiedAccessSseSpecificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CustomerManagedKeyEnabled: Schema.optionalKey(Schema.Boolean),
-      KmsKeyArn: Schema.optionalKey(Schema.String),
+    Struct({
+      CustomerManagedKeyEnabled: optionalKey(Schema_Boolean),
+      KmsKeyArn: optionalKey(Schema_String),
     }).annotate({ identifier: "VerifiedAccessSseSpecificationRequest" }),
   );
 
@@ -906,7 +925,7 @@ export type VerifiedAccessSseSpecificationRequest =
   typeof VerifiedAccessSseSpecificationRequest.Type;
 
 export const TrustProviderType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("user"), Schema.Literal("device")]).annotate({
+  Union([Literal("user"), Literal("device")]).annotate({
     identifier: "TrustProviderType",
   }),
 );
@@ -914,19 +933,18 @@ export const TrustProviderType1 = /* @__PURE__ */ initializeSchema(() =>
 export type TrustProviderType1 = typeof TrustProviderType1.Type;
 
 export const UserTrustProviderType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("iam-identity-center"),
-    Schema.Literal("oidc"),
-  ]).annotate({ identifier: "UserTrustProviderType" }),
+  Union([Literal("iam-identity-center"), Literal("oidc")]).annotate({
+    identifier: "UserTrustProviderType",
+  }),
 );
 
 export type UserTrustProviderType1 = typeof UserTrustProviderType1.Type;
 
 export const DeviceTrustProviderType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("jamf"),
-    Schema.Literal("crowdstrike"),
-    Schema.Literal("jumpcloud"),
+  Union([
+    Literal("jamf"),
+    Literal("crowdstrike"),
+    Literal("jumpcloud"),
   ]).annotate({ identifier: "DeviceTrustProviderType" }),
 );
 
@@ -934,16 +952,14 @@ export type DeviceTrustProviderType1 = typeof DeviceTrustProviderType1.Type;
 
 export const CreateVerifiedAccessTrustProviderOidcOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Issuer: Schema.optionalKey(Schema.String),
-      AuthorizationEndpoint: Schema.optionalKey(Schema.String),
-      TokenEndpoint: Schema.optionalKey(Schema.String),
-      UserInfoEndpoint: Schema.optionalKey(Schema.String),
-      ClientId: Schema.optionalKey(Schema.String),
-      ClientSecret: Schema.optionalKey(
-        Schema.String.annotate({ format: "password" }),
-      ),
-      Scope: Schema.optionalKey(Schema.String),
+    Struct({
+      Issuer: optionalKey(Schema_String),
+      AuthorizationEndpoint: optionalKey(Schema_String),
+      TokenEndpoint: optionalKey(Schema_String),
+      UserInfoEndpoint: optionalKey(Schema_String),
+      ClientId: optionalKey(Schema_String),
+      ClientSecret: optionalKey(Schema_String.annotate({ format: "password" })),
+      Scope: optionalKey(Schema_String),
     }).annotate({ identifier: "CreateVerifiedAccessTrustProviderOidcOptions" }),
   );
 
@@ -952,9 +968,9 @@ export type CreateVerifiedAccessTrustProviderOidcOptions =
 
 export const CreateVerifiedAccessTrustProviderDeviceOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TenantId: Schema.optionalKey(Schema.String),
-      PublicSigningKeyUrl: Schema.optionalKey(Schema.String),
+    Struct({
+      TenantId: optionalKey(Schema_String),
+      PublicSigningKeyUrl: optionalKey(Schema_String),
     }).annotate({
       identifier: "CreateVerifiedAccessTrustProviderDeviceOptions",
     }),
@@ -965,17 +981,15 @@ export type CreateVerifiedAccessTrustProviderDeviceOptions =
 
 export const CreateVerifiedAccessNativeApplicationOidcOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      PublicSigningKeyEndpoint: Schema.optionalKey(Schema.String),
-      Issuer: Schema.optionalKey(Schema.String),
-      AuthorizationEndpoint: Schema.optionalKey(Schema.String),
-      TokenEndpoint: Schema.optionalKey(Schema.String),
-      UserInfoEndpoint: Schema.optionalKey(Schema.String),
-      ClientId: Schema.optionalKey(Schema.String),
-      ClientSecret: Schema.optionalKey(
-        Schema.String.annotate({ format: "password" }),
-      ),
-      Scope: Schema.optionalKey(Schema.String),
+    Struct({
+      PublicSigningKeyEndpoint: optionalKey(Schema_String),
+      Issuer: optionalKey(Schema_String),
+      AuthorizationEndpoint: optionalKey(Schema_String),
+      TokenEndpoint: optionalKey(Schema_String),
+      UserInfoEndpoint: optionalKey(Schema_String),
+      ClientId: optionalKey(Schema_String),
+      ClientSecret: optionalKey(Schema_String.annotate({ format: "password" })),
+      Scope: optionalKey(Schema_String),
     }).annotate({
       identifier: "CreateVerifiedAccessNativeApplicationOidcOptions",
     }),
@@ -984,61 +998,105 @@ export const CreateVerifiedAccessNativeApplicationOidcOptions =
 export type CreateVerifiedAccessNativeApplicationOidcOptions =
   typeof CreateVerifiedAccessNativeApplicationOidcOptions.Type;
 
+export const VirtualEdgeNetworkGatewayAllowedAdvertisementType1 =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([Literal("internet"), Literal("aws-global-network")]).annotate({
+      identifier: "VirtualEdgeNetworkGatewayAllowedAdvertisementType",
+    }),
+  );
+
+export type VirtualEdgeNetworkGatewayAllowedAdvertisementType1 =
+  typeof VirtualEdgeNetworkGatewayAllowedAdvertisementType1.Type;
+
+export const VirtualEdgeNetworkGatewayRouteTableAddressType1 =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([Literal("ipv4"), Literal("ipv6")]).annotate({
+      identifier: "VirtualEdgeNetworkGatewayRouteTableAddressType",
+    }),
+  );
+
+export type VirtualEdgeNetworkGatewayRouteTableAddressType1 =
+  typeof VirtualEdgeNetworkGatewayRouteTableAddressType1.Type;
+
+export const VirtualEdgeNetworkRouteServerPeerEndpoint1 =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([Literal("endpoint-1"), Literal("endpoint-2")]).annotate({
+      identifier: "VirtualEdgeNetworkRouteServerPeerEndpoint",
+    }),
+  );
+
+export type VirtualEdgeNetworkRouteServerPeerEndpoint1 =
+  typeof VirtualEdgeNetworkRouteServerPeerEndpoint1.Type;
+
+export const VolumePlacement1 = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    GroupId: optionalKey(Schema_String),
+    PartitionNumber: optionalKey(Schema_Number.check(Schema_isFinite())),
+  }).annotate({ identifier: "VolumePlacement" }),
+);
+
+export type VolumePlacement1 = typeof VolumePlacement1.Type;
+
+export const TrimOnAttach1 = /* @__PURE__ */ initializeSchema(() =>
+  Union([Literal("enabled"), Literal("disabled")]).annotate({
+    identifier: "TrimOnAttach",
+  }),
+);
+
+export type TrimOnAttach1 = typeof TrimOnAttach1.Type;
+
 export const Tenancy1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("default"),
-    Schema.Literal("dedicated"),
-    Schema.Literal("host"),
-  ]).annotate({ identifier: "Tenancy" }),
+  Union([Literal("default"), Literal("dedicated"), Literal("host")]).annotate({
+    identifier: "Tenancy",
+  }),
 );
 
 export type Tenancy1 = typeof Tenancy1.Type;
 
 export const InternetGatewayExclusionMode1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("allow-bidirectional"),
-      Schema.Literal("allow-egress"),
-    ]).annotate({ identifier: "InternetGatewayExclusionMode" }),
+    Union([Literal("allow-bidirectional"), Literal("allow-egress")]).annotate({
+      identifier: "InternetGatewayExclusionMode",
+    }),
 );
 
 export type InternetGatewayExclusionMode1 =
   typeof InternetGatewayExclusionMode1.Type;
 
 export const VpcEndpointType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("Interface"),
-    Schema.Literal("Gateway"),
-    Schema.Literal("GatewayLoadBalancer"),
-    Schema.Literal("Resource"),
-    Schema.Literal("ServiceNetwork"),
-    Schema.Literal("Tunnel"),
+  Union([
+    Literal("Interface"),
+    Literal("Gateway"),
+    Literal("GatewayLoadBalancer"),
+    Literal("Resource"),
+    Literal("ServiceNetwork"),
+    Literal("Tunnel"),
   ]).annotate({ identifier: "VpcEndpointType" }),
 );
 
 export type VpcEndpointType1 = typeof VpcEndpointType1.Type;
 
 export const SubnetConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    SubnetId: Schema.optionalKey(Schema.String),
-    Ipv4: Schema.optionalKey(Schema.String),
-    Ipv6: Schema.optionalKey(Schema.String),
+  Struct({
+    SubnetId: optionalKey(Schema_String),
+    Ipv4: optionalKey(Schema_String),
+    Ipv6: optionalKey(Schema_String),
   }).annotate({ identifier: "SubnetConfiguration" }),
 );
 
 export type SubnetConfiguration = typeof SubnetConfiguration.Type;
 
 export const VpnConcentratorType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("ipsec.1").annotate({ identifier: "VpnConcentratorType" }),
+  Literal("ipsec.1").annotate({ identifier: "VpnConcentratorType" }),
 );
 
 export type VpnConcentratorType = typeof VpnConcentratorType.Type;
 
 export const DeregisterInstanceTagAttributeRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      IncludeAllTagsOfInstance: Schema.optionalKey(Schema.Boolean),
-      InstanceTagKeys: Schema.optionalKey(Schema.Array(Schema.String)),
+    Struct({
+      IncludeAllTagsOfInstance: optionalKey(Schema_Boolean),
+      InstanceTagKeys: optionalKey(Schema_Array(Schema_String)),
     })
       .annotate({ identifier: "DeregisterInstanceTagAttributeRequest" })
       .pipe(
@@ -1052,18 +1110,17 @@ export type DeregisterInstanceTagAttributeRequest =
   typeof DeregisterInstanceTagAttributeRequest.Type;
 
 export const AccountAttributeName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("supported-platforms"),
-    Schema.Literal("default-vpc"),
-  ]).annotate({ identifier: "AccountAttributeName" }),
+  Union([Literal("supported-platforms"), Literal("default-vpc")]).annotate({
+    identifier: "AccountAttributeName",
+  }),
 );
 
 export type AccountAttributeName = typeof AccountAttributeName.Type;
 
 export const Filter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Name: Schema.optionalKey(Schema.String),
-    Values: Schema.optionalKey(Schema.Array(Schema.String)),
+  Struct({
+    Name: optionalKey(Schema_String),
+    Values: optionalKey(Schema_Array(Schema_String)),
   })
     .annotate({ identifier: "Filter" })
     .pipe(
@@ -1076,1590 +1133,1643 @@ export const Filter = /* @__PURE__ */ initializeSchema(() =>
 export type Filter = typeof Filter.Type;
 
 export const AddressAttributeName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("domain-name").annotate({
-    identifier: "AddressAttributeName",
-  }),
+  Literal("domain-name").annotate({ identifier: "AddressAttributeName" }),
 );
 
 export type AddressAttributeName = typeof AddressAttributeName.Type;
 
+export const CapacityBlockInstanceTypePreference =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      InstanceType: optionalKey(Schema_String),
+    }).annotate({ identifier: "CapacityBlockInstanceTypePreference" }),
+  );
+
+export type CapacityBlockInstanceTypePreference =
+  typeof CapacityBlockInstanceTypePreference.Type;
+
 export const CallerRole = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("odcr-owner"),
-    Schema.Literal("unused-reservation-billing-owner"),
+  Union([
+    Literal("odcr-owner"),
+    Literal("unused-reservation-billing-owner"),
   ]).annotate({ identifier: "CallerRole" }),
 );
 
 export type CallerRole = typeof CallerRole.Type;
 
 export const FleetEventType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("instance-change"),
-    Schema.Literal("fleet-change"),
-    Schema.Literal("service-error"),
+  Union([
+    Literal("instance-change"),
+    Literal("fleet-change"),
+    Literal("service-error"),
   ]).annotate({ identifier: "FleetEventType" }),
 );
 
 export type FleetEventType1 = typeof FleetEventType1.Type;
 
 export const FpgaImageAttributeName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("description"),
-    Schema.Literal("name"),
-    Schema.Literal("loadPermission"),
-    Schema.Literal("productCodes"),
+  Union([
+    Literal("description"),
+    Literal("name"),
+    Literal("loadPermission"),
+    Literal("productCodes"),
   ]).annotate({ identifier: "FpgaImageAttributeName" }),
 );
 
 export type FpgaImageAttributeName = typeof FpgaImageAttributeName.Type;
 
 export const ImageAttributeName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("description"),
-    Schema.Literal("kernel"),
-    Schema.Literal("ramdisk"),
-    Schema.Literal("launchPermission"),
-    Schema.Literal("productCodes"),
-    Schema.Literal("blockDeviceMapping"),
-    Schema.Literal("sriovNetSupport"),
-    Schema.Literal("bootMode"),
-    Schema.Literal("tpmSupport"),
-    Schema.Literal("uefiData"),
-    Schema.Literal("lastLaunchedTime"),
-    Schema.Literal("imdsSupport"),
-    Schema.Literal("deregistrationProtection"),
+  Union([
+    Literal("description"),
+    Literal("kernel"),
+    Literal("ramdisk"),
+    Literal("launchPermission"),
+    Literal("productCodes"),
+    Literal("blockDeviceMapping"),
+    Literal("sriovNetSupport"),
+    Literal("bootMode"),
+    Literal("tpmSupport"),
+    Literal("uefiData"),
+    Literal("lastLaunchedTime"),
+    Literal("imdsSupport"),
+    Literal("deregistrationProtection"),
   ]).annotate({ identifier: "ImageAttributeName" }),
 );
 
 export type ImageAttributeName = typeof ImageAttributeName.Type;
 
 export const InstanceAttributeName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("instanceType"),
-    Schema.Literal("kernel"),
-    Schema.Literal("ramdisk"),
-    Schema.Literal("userData"),
-    Schema.Literal("disableApiTermination"),
-    Schema.Literal("instanceInitiatedShutdownBehavior"),
-    Schema.Literal("rootDeviceName"),
-    Schema.Literal("blockDeviceMapping"),
-    Schema.Literal("productCodes"),
-    Schema.Literal("sourceDestCheck"),
-    Schema.Literal("groupSet"),
-    Schema.Literal("ebsOptimized"),
-    Schema.Literal("sriovNetSupport"),
-    Schema.Literal("enaSupport"),
-    Schema.Literal("enclaveOptions"),
-    Schema.Literal("disableApiStop"),
+  Union([
+    Literal("instanceType"),
+    Literal("kernel"),
+    Literal("ramdisk"),
+    Literal("userData"),
+    Literal("disableApiTermination"),
+    Literal("instanceInitiatedShutdownBehavior"),
+    Literal("rootDeviceName"),
+    Literal("blockDeviceMapping"),
+    Literal("productCodes"),
+    Literal("sourceDestCheck"),
+    Literal("groupSet"),
+    Literal("ebsOptimized"),
+    Literal("sriovNetSupport"),
+    Literal("enaSupport"),
+    Literal("enclaveOptions"),
+    Literal("disableApiStop"),
   ]).annotate({ identifier: "InstanceAttributeName" }),
 );
 
 export type InstanceAttributeName = typeof InstanceAttributeName.Type;
 
 export const LocationType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("region"),
-    Schema.Literal("availability-zone"),
-    Schema.Literal("availability-zone-id"),
-    Schema.Literal("outpost"),
+  Union([
+    Literal("region"),
+    Literal("availability-zone"),
+    Literal("availability-zone-id"),
+    Literal("outpost"),
   ]).annotate({ identifier: "LocationType" }),
 );
 
 export type LocationType1 = typeof LocationType1.Type;
 
 export const InstanceType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("a1.medium"),
-    Schema.Literal("a1.large"),
-    Schema.Literal("a1.xlarge"),
-    Schema.Literal("a1.2xlarge"),
-    Schema.Literal("a1.4xlarge"),
-    Schema.Literal("a1.metal"),
-    Schema.Literal("c1.medium"),
-    Schema.Literal("c1.xlarge"),
-    Schema.Literal("c3.large"),
-    Schema.Literal("c3.xlarge"),
-    Schema.Literal("c3.2xlarge"),
-    Schema.Literal("c3.4xlarge"),
-    Schema.Literal("c3.8xlarge"),
-    Schema.Literal("c4.large"),
-    Schema.Literal("c4.xlarge"),
-    Schema.Literal("c4.2xlarge"),
-    Schema.Literal("c4.4xlarge"),
-    Schema.Literal("c4.8xlarge"),
-    Schema.Literal("c5.large"),
-    Schema.Literal("c5.xlarge"),
-    Schema.Literal("c5.2xlarge"),
-    Schema.Literal("c5.4xlarge"),
-    Schema.Literal("c5.9xlarge"),
-    Schema.Literal("c5.12xlarge"),
-    Schema.Literal("c5.18xlarge"),
-    Schema.Literal("c5.24xlarge"),
-    Schema.Literal("c5.metal"),
-    Schema.Literal("c5a.large"),
-    Schema.Literal("c5a.xlarge"),
-    Schema.Literal("c5a.2xlarge"),
-    Schema.Literal("c5a.4xlarge"),
-    Schema.Literal("c5a.8xlarge"),
-    Schema.Literal("c5a.12xlarge"),
-    Schema.Literal("c5a.16xlarge"),
-    Schema.Literal("c5a.24xlarge"),
-    Schema.Literal("c5ad.large"),
-    Schema.Literal("c5ad.xlarge"),
-    Schema.Literal("c5ad.2xlarge"),
-    Schema.Literal("c5ad.4xlarge"),
-    Schema.Literal("c5ad.8xlarge"),
-    Schema.Literal("c5ad.12xlarge"),
-    Schema.Literal("c5ad.16xlarge"),
-    Schema.Literal("c5ad.24xlarge"),
-    Schema.Literal("c5d.large"),
-    Schema.Literal("c5d.xlarge"),
-    Schema.Literal("c5d.2xlarge"),
-    Schema.Literal("c5d.4xlarge"),
-    Schema.Literal("c5d.9xlarge"),
-    Schema.Literal("c5d.12xlarge"),
-    Schema.Literal("c5d.18xlarge"),
-    Schema.Literal("c5d.24xlarge"),
-    Schema.Literal("c5d.metal"),
-    Schema.Literal("c5n.large"),
-    Schema.Literal("c5n.xlarge"),
-    Schema.Literal("c5n.2xlarge"),
-    Schema.Literal("c5n.4xlarge"),
-    Schema.Literal("c5n.9xlarge"),
-    Schema.Literal("c5n.18xlarge"),
-    Schema.Literal("c5n.metal"),
-    Schema.Literal("c6g.medium"),
-    Schema.Literal("c6g.large"),
-    Schema.Literal("c6g.xlarge"),
-    Schema.Literal("c6g.2xlarge"),
-    Schema.Literal("c6g.4xlarge"),
-    Schema.Literal("c6g.8xlarge"),
-    Schema.Literal("c6g.12xlarge"),
-    Schema.Literal("c6g.16xlarge"),
-    Schema.Literal("c6g.metal"),
-    Schema.Literal("c6gd.medium"),
-    Schema.Literal("c6gd.large"),
-    Schema.Literal("c6gd.xlarge"),
-    Schema.Literal("c6gd.2xlarge"),
-    Schema.Literal("c6gd.4xlarge"),
-    Schema.Literal("c6gd.8xlarge"),
-    Schema.Literal("c6gd.12xlarge"),
-    Schema.Literal("c6gd.16xlarge"),
-    Schema.Literal("c6gd.metal"),
-    Schema.Literal("c6gn.medium"),
-    Schema.Literal("c6gn.large"),
-    Schema.Literal("c6gn.xlarge"),
-    Schema.Literal("c6gn.2xlarge"),
-    Schema.Literal("c6gn.4xlarge"),
-    Schema.Literal("c6gn.8xlarge"),
-    Schema.Literal("c6gn.12xlarge"),
-    Schema.Literal("c6gn.16xlarge"),
-    Schema.Literal("c6i.large"),
-    Schema.Literal("c6i.xlarge"),
-    Schema.Literal("c6i.2xlarge"),
-    Schema.Literal("c6i.4xlarge"),
-    Schema.Literal("c6i.8xlarge"),
-    Schema.Literal("c6i.12xlarge"),
-    Schema.Literal("c6i.16xlarge"),
-    Schema.Literal("c6i.24xlarge"),
-    Schema.Literal("c6i.32xlarge"),
-    Schema.Literal("c6i.metal"),
-    Schema.Literal("cc1.4xlarge"),
-    Schema.Literal("cc2.8xlarge"),
-    Schema.Literal("cg1.4xlarge"),
-    Schema.Literal("cr1.8xlarge"),
-    Schema.Literal("d2.xlarge"),
-    Schema.Literal("d2.2xlarge"),
-    Schema.Literal("d2.4xlarge"),
-    Schema.Literal("d2.8xlarge"),
-    Schema.Literal("d3.xlarge"),
-    Schema.Literal("d3.2xlarge"),
-    Schema.Literal("d3.4xlarge"),
-    Schema.Literal("d3.8xlarge"),
-    Schema.Literal("d3en.xlarge"),
-    Schema.Literal("d3en.2xlarge"),
-    Schema.Literal("d3en.4xlarge"),
-    Schema.Literal("d3en.6xlarge"),
-    Schema.Literal("d3en.8xlarge"),
-    Schema.Literal("d3en.12xlarge"),
-    Schema.Literal("dl1.24xlarge"),
-    Schema.Literal("f1.2xlarge"),
-    Schema.Literal("f1.4xlarge"),
-    Schema.Literal("f1.16xlarge"),
-    Schema.Literal("g2.2xlarge"),
-    Schema.Literal("g2.8xlarge"),
-    Schema.Literal("g3.4xlarge"),
-    Schema.Literal("g3.8xlarge"),
-    Schema.Literal("g3.16xlarge"),
-    Schema.Literal("g3s.xlarge"),
-    Schema.Literal("g4ad.xlarge"),
-    Schema.Literal("g4ad.2xlarge"),
-    Schema.Literal("g4ad.4xlarge"),
-    Schema.Literal("g4ad.8xlarge"),
-    Schema.Literal("g4ad.16xlarge"),
-    Schema.Literal("g4dn.xlarge"),
-    Schema.Literal("g4dn.2xlarge"),
-    Schema.Literal("g4dn.4xlarge"),
-    Schema.Literal("g4dn.8xlarge"),
-    Schema.Literal("g4dn.12xlarge"),
-    Schema.Literal("g4dn.16xlarge"),
-    Schema.Literal("g4dn.metal"),
-    Schema.Literal("g5.xlarge"),
-    Schema.Literal("g5.2xlarge"),
-    Schema.Literal("g5.4xlarge"),
-    Schema.Literal("g5.8xlarge"),
-    Schema.Literal("g5.12xlarge"),
-    Schema.Literal("g5.16xlarge"),
-    Schema.Literal("g5.24xlarge"),
-    Schema.Literal("g5.48xlarge"),
-    Schema.Literal("g5g.xlarge"),
-    Schema.Literal("g5g.2xlarge"),
-    Schema.Literal("g5g.4xlarge"),
-    Schema.Literal("g5g.8xlarge"),
-    Schema.Literal("g5g.16xlarge"),
-    Schema.Literal("g5g.metal"),
-    Schema.Literal("hi1.4xlarge"),
-    Schema.Literal("hpc6a.48xlarge"),
-    Schema.Literal("hs1.8xlarge"),
-    Schema.Literal("h1.2xlarge"),
-    Schema.Literal("h1.4xlarge"),
-    Schema.Literal("h1.8xlarge"),
-    Schema.Literal("h1.16xlarge"),
-    Schema.Literal("i2.xlarge"),
-    Schema.Literal("i2.2xlarge"),
-    Schema.Literal("i2.4xlarge"),
-    Schema.Literal("i2.8xlarge"),
-    Schema.Literal("i3.large"),
-    Schema.Literal("i3.xlarge"),
-    Schema.Literal("i3.2xlarge"),
-    Schema.Literal("i3.4xlarge"),
-    Schema.Literal("i3.8xlarge"),
-    Schema.Literal("i3.16xlarge"),
-    Schema.Literal("i3.metal"),
-    Schema.Literal("i3en.large"),
-    Schema.Literal("i3en.xlarge"),
-    Schema.Literal("i3en.2xlarge"),
-    Schema.Literal("i3en.3xlarge"),
-    Schema.Literal("i3en.6xlarge"),
-    Schema.Literal("i3en.12xlarge"),
-    Schema.Literal("i3en.24xlarge"),
-    Schema.Literal("i3en.metal"),
-    Schema.Literal("im4gn.large"),
-    Schema.Literal("im4gn.xlarge"),
-    Schema.Literal("im4gn.2xlarge"),
-    Schema.Literal("im4gn.4xlarge"),
-    Schema.Literal("im4gn.8xlarge"),
-    Schema.Literal("im4gn.16xlarge"),
-    Schema.Literal("inf1.xlarge"),
-    Schema.Literal("inf1.2xlarge"),
-    Schema.Literal("inf1.6xlarge"),
-    Schema.Literal("inf1.24xlarge"),
-    Schema.Literal("is4gen.medium"),
-    Schema.Literal("is4gen.large"),
-    Schema.Literal("is4gen.xlarge"),
-    Schema.Literal("is4gen.2xlarge"),
-    Schema.Literal("is4gen.4xlarge"),
-    Schema.Literal("is4gen.8xlarge"),
-    Schema.Literal("m1.small"),
-    Schema.Literal("m1.medium"),
-    Schema.Literal("m1.large"),
-    Schema.Literal("m1.xlarge"),
-    Schema.Literal("m2.xlarge"),
-    Schema.Literal("m2.2xlarge"),
-    Schema.Literal("m2.4xlarge"),
-    Schema.Literal("m3.medium"),
-    Schema.Literal("m3.large"),
-    Schema.Literal("m3.xlarge"),
-    Schema.Literal("m3.2xlarge"),
-    Schema.Literal("m4.large"),
-    Schema.Literal("m4.xlarge"),
-    Schema.Literal("m4.2xlarge"),
-    Schema.Literal("m4.4xlarge"),
-    Schema.Literal("m4.10xlarge"),
-    Schema.Literal("m4.16xlarge"),
-    Schema.Literal("m5.large"),
-    Schema.Literal("m5.xlarge"),
-    Schema.Literal("m5.2xlarge"),
-    Schema.Literal("m5.4xlarge"),
-    Schema.Literal("m5.8xlarge"),
-    Schema.Literal("m5.12xlarge"),
-    Schema.Literal("m5.16xlarge"),
-    Schema.Literal("m5.24xlarge"),
-    Schema.Literal("m5.metal"),
-    Schema.Literal("m5a.large"),
-    Schema.Literal("m5a.xlarge"),
-    Schema.Literal("m5a.2xlarge"),
-    Schema.Literal("m5a.4xlarge"),
-    Schema.Literal("m5a.8xlarge"),
-    Schema.Literal("m5a.12xlarge"),
-    Schema.Literal("m5a.16xlarge"),
-    Schema.Literal("m5a.24xlarge"),
-    Schema.Literal("m5ad.large"),
-    Schema.Literal("m5ad.xlarge"),
-    Schema.Literal("m5ad.2xlarge"),
-    Schema.Literal("m5ad.4xlarge"),
-    Schema.Literal("m5ad.8xlarge"),
-    Schema.Literal("m5ad.12xlarge"),
-    Schema.Literal("m5ad.16xlarge"),
-    Schema.Literal("m5ad.24xlarge"),
-    Schema.Literal("m5d.large"),
-    Schema.Literal("m5d.xlarge"),
-    Schema.Literal("m5d.2xlarge"),
-    Schema.Literal("m5d.4xlarge"),
-    Schema.Literal("m5d.8xlarge"),
-    Schema.Literal("m5d.12xlarge"),
-    Schema.Literal("m5d.16xlarge"),
-    Schema.Literal("m5d.24xlarge"),
-    Schema.Literal("m5d.metal"),
-    Schema.Literal("m5dn.large"),
-    Schema.Literal("m5dn.xlarge"),
-    Schema.Literal("m5dn.2xlarge"),
-    Schema.Literal("m5dn.4xlarge"),
-    Schema.Literal("m5dn.8xlarge"),
-    Schema.Literal("m5dn.12xlarge"),
-    Schema.Literal("m5dn.16xlarge"),
-    Schema.Literal("m5dn.24xlarge"),
-    Schema.Literal("m5dn.metal"),
-    Schema.Literal("m5n.large"),
-    Schema.Literal("m5n.xlarge"),
-    Schema.Literal("m5n.2xlarge"),
-    Schema.Literal("m5n.4xlarge"),
-    Schema.Literal("m5n.8xlarge"),
-    Schema.Literal("m5n.12xlarge"),
-    Schema.Literal("m5n.16xlarge"),
-    Schema.Literal("m5n.24xlarge"),
-    Schema.Literal("m5n.metal"),
-    Schema.Literal("m5zn.large"),
-    Schema.Literal("m5zn.xlarge"),
-    Schema.Literal("m5zn.2xlarge"),
-    Schema.Literal("m5zn.3xlarge"),
-    Schema.Literal("m5zn.6xlarge"),
-    Schema.Literal("m5zn.12xlarge"),
-    Schema.Literal("m5zn.metal"),
-    Schema.Literal("m6a.large"),
-    Schema.Literal("m6a.xlarge"),
-    Schema.Literal("m6a.2xlarge"),
-    Schema.Literal("m6a.4xlarge"),
-    Schema.Literal("m6a.8xlarge"),
-    Schema.Literal("m6a.12xlarge"),
-    Schema.Literal("m6a.16xlarge"),
-    Schema.Literal("m6a.24xlarge"),
-    Schema.Literal("m6a.32xlarge"),
-    Schema.Literal("m6a.48xlarge"),
-    Schema.Literal("m6g.metal"),
-    Schema.Literal("m6g.medium"),
-    Schema.Literal("m6g.large"),
-    Schema.Literal("m6g.xlarge"),
-    Schema.Literal("m6g.2xlarge"),
-    Schema.Literal("m6g.4xlarge"),
-    Schema.Literal("m6g.8xlarge"),
-    Schema.Literal("m6g.12xlarge"),
-    Schema.Literal("m6g.16xlarge"),
-    Schema.Literal("m6gd.metal"),
-    Schema.Literal("m6gd.medium"),
-    Schema.Literal("m6gd.large"),
-    Schema.Literal("m6gd.xlarge"),
-    Schema.Literal("m6gd.2xlarge"),
-    Schema.Literal("m6gd.4xlarge"),
-    Schema.Literal("m6gd.8xlarge"),
-    Schema.Literal("m6gd.12xlarge"),
-    Schema.Literal("m6gd.16xlarge"),
-    Schema.Literal("m6i.large"),
-    Schema.Literal("m6i.xlarge"),
-    Schema.Literal("m6i.2xlarge"),
-    Schema.Literal("m6i.4xlarge"),
-    Schema.Literal("m6i.8xlarge"),
-    Schema.Literal("m6i.12xlarge"),
-    Schema.Literal("m6i.16xlarge"),
-    Schema.Literal("m6i.24xlarge"),
-    Schema.Literal("m6i.32xlarge"),
-    Schema.Literal("m6i.metal"),
-    Schema.Literal("mac1.metal"),
-    Schema.Literal("p2.xlarge"),
-    Schema.Literal("p2.8xlarge"),
-    Schema.Literal("p2.16xlarge"),
-    Schema.Literal("p3.2xlarge"),
-    Schema.Literal("p3.8xlarge"),
-    Schema.Literal("p3.16xlarge"),
-    Schema.Literal("p3dn.24xlarge"),
-    Schema.Literal("p4d.24xlarge"),
-    Schema.Literal("r3.large"),
-    Schema.Literal("r3.xlarge"),
-    Schema.Literal("r3.2xlarge"),
-    Schema.Literal("r3.4xlarge"),
-    Schema.Literal("r3.8xlarge"),
-    Schema.Literal("r4.large"),
-    Schema.Literal("r4.xlarge"),
-    Schema.Literal("r4.2xlarge"),
-    Schema.Literal("r4.4xlarge"),
-    Schema.Literal("r4.8xlarge"),
-    Schema.Literal("r4.16xlarge"),
-    Schema.Literal("r5.large"),
-    Schema.Literal("r5.xlarge"),
-    Schema.Literal("r5.2xlarge"),
-    Schema.Literal("r5.4xlarge"),
-    Schema.Literal("r5.8xlarge"),
-    Schema.Literal("r5.12xlarge"),
-    Schema.Literal("r5.16xlarge"),
-    Schema.Literal("r5.24xlarge"),
-    Schema.Literal("r5.metal"),
-    Schema.Literal("r5a.large"),
-    Schema.Literal("r5a.xlarge"),
-    Schema.Literal("r5a.2xlarge"),
-    Schema.Literal("r5a.4xlarge"),
-    Schema.Literal("r5a.8xlarge"),
-    Schema.Literal("r5a.12xlarge"),
-    Schema.Literal("r5a.16xlarge"),
-    Schema.Literal("r5a.24xlarge"),
-    Schema.Literal("r5ad.large"),
-    Schema.Literal("r5ad.xlarge"),
-    Schema.Literal("r5ad.2xlarge"),
-    Schema.Literal("r5ad.4xlarge"),
-    Schema.Literal("r5ad.8xlarge"),
-    Schema.Literal("r5ad.12xlarge"),
-    Schema.Literal("r5ad.16xlarge"),
-    Schema.Literal("r5ad.24xlarge"),
-    Schema.Literal("r5b.large"),
-    Schema.Literal("r5b.xlarge"),
-    Schema.Literal("r5b.2xlarge"),
-    Schema.Literal("r5b.4xlarge"),
-    Schema.Literal("r5b.8xlarge"),
-    Schema.Literal("r5b.12xlarge"),
-    Schema.Literal("r5b.16xlarge"),
-    Schema.Literal("r5b.24xlarge"),
-    Schema.Literal("r5b.metal"),
-    Schema.Literal("r5d.large"),
-    Schema.Literal("r5d.xlarge"),
-    Schema.Literal("r5d.2xlarge"),
-    Schema.Literal("r5d.4xlarge"),
-    Schema.Literal("r5d.8xlarge"),
-    Schema.Literal("r5d.12xlarge"),
-    Schema.Literal("r5d.16xlarge"),
-    Schema.Literal("r5d.24xlarge"),
-    Schema.Literal("r5d.metal"),
-    Schema.Literal("r5dn.large"),
-    Schema.Literal("r5dn.xlarge"),
-    Schema.Literal("r5dn.2xlarge"),
-    Schema.Literal("r5dn.4xlarge"),
-    Schema.Literal("r5dn.8xlarge"),
-    Schema.Literal("r5dn.12xlarge"),
-    Schema.Literal("r5dn.16xlarge"),
-    Schema.Literal("r5dn.24xlarge"),
-    Schema.Literal("r5dn.metal"),
-    Schema.Literal("r5n.large"),
-    Schema.Literal("r5n.xlarge"),
-    Schema.Literal("r5n.2xlarge"),
-    Schema.Literal("r5n.4xlarge"),
-    Schema.Literal("r5n.8xlarge"),
-    Schema.Literal("r5n.12xlarge"),
-    Schema.Literal("r5n.16xlarge"),
-    Schema.Literal("r5n.24xlarge"),
-    Schema.Literal("r5n.metal"),
-    Schema.Literal("r6g.medium"),
-    Schema.Literal("r6g.large"),
-    Schema.Literal("r6g.xlarge"),
-    Schema.Literal("r6g.2xlarge"),
-    Schema.Literal("r6g.4xlarge"),
-    Schema.Literal("r6g.8xlarge"),
-    Schema.Literal("r6g.12xlarge"),
-    Schema.Literal("r6g.16xlarge"),
-    Schema.Literal("r6g.metal"),
-    Schema.Literal("r6gd.medium"),
-    Schema.Literal("r6gd.large"),
-    Schema.Literal("r6gd.xlarge"),
-    Schema.Literal("r6gd.2xlarge"),
-    Schema.Literal("r6gd.4xlarge"),
-    Schema.Literal("r6gd.8xlarge"),
-    Schema.Literal("r6gd.12xlarge"),
-    Schema.Literal("r6gd.16xlarge"),
-    Schema.Literal("r6gd.metal"),
-    Schema.Literal("r6i.large"),
-    Schema.Literal("r6i.xlarge"),
-    Schema.Literal("r6i.2xlarge"),
-    Schema.Literal("r6i.4xlarge"),
-    Schema.Literal("r6i.8xlarge"),
-    Schema.Literal("r6i.12xlarge"),
-    Schema.Literal("r6i.16xlarge"),
-    Schema.Literal("r6i.24xlarge"),
-    Schema.Literal("r6i.32xlarge"),
-    Schema.Literal("r6i.metal"),
-    Schema.Literal("t1.micro"),
-    Schema.Literal("t2.nano"),
-    Schema.Literal("t2.micro"),
-    Schema.Literal("t2.small"),
-    Schema.Literal("t2.medium"),
-    Schema.Literal("t2.large"),
-    Schema.Literal("t2.xlarge"),
-    Schema.Literal("t2.2xlarge"),
-    Schema.Literal("t3.nano"),
-    Schema.Literal("t3.micro"),
-    Schema.Literal("t3.small"),
-    Schema.Literal("t3.medium"),
-    Schema.Literal("t3.large"),
-    Schema.Literal("t3.xlarge"),
-    Schema.Literal("t3.2xlarge"),
-    Schema.Literal("t3a.nano"),
-    Schema.Literal("t3a.micro"),
-    Schema.Literal("t3a.small"),
-    Schema.Literal("t3a.medium"),
-    Schema.Literal("t3a.large"),
-    Schema.Literal("t3a.xlarge"),
-    Schema.Literal("t3a.2xlarge"),
-    Schema.Literal("t4g.nano"),
-    Schema.Literal("t4g.micro"),
-    Schema.Literal("t4g.small"),
-    Schema.Literal("t4g.medium"),
-    Schema.Literal("t4g.large"),
-    Schema.Literal("t4g.xlarge"),
-    Schema.Literal("t4g.2xlarge"),
-    Schema.Literal("u-6tb1.56xlarge"),
-    Schema.Literal("u-6tb1.112xlarge"),
-    Schema.Literal("u-9tb1.112xlarge"),
-    Schema.Literal("u-12tb1.112xlarge"),
-    Schema.Literal("u-6tb1.metal"),
-    Schema.Literal("u-9tb1.metal"),
-    Schema.Literal("u-12tb1.metal"),
-    Schema.Literal("u-18tb1.metal"),
-    Schema.Literal("u-24tb1.metal"),
-    Schema.Literal("vt1.3xlarge"),
-    Schema.Literal("vt1.6xlarge"),
-    Schema.Literal("vt1.24xlarge"),
-    Schema.Literal("x1.16xlarge"),
-    Schema.Literal("x1.32xlarge"),
-    Schema.Literal("x1e.xlarge"),
-    Schema.Literal("x1e.2xlarge"),
-    Schema.Literal("x1e.4xlarge"),
-    Schema.Literal("x1e.8xlarge"),
-    Schema.Literal("x1e.16xlarge"),
-    Schema.Literal("x1e.32xlarge"),
-    Schema.Literal("x2iezn.2xlarge"),
-    Schema.Literal("x2iezn.4xlarge"),
-    Schema.Literal("x2iezn.6xlarge"),
-    Schema.Literal("x2iezn.8xlarge"),
-    Schema.Literal("x2iezn.12xlarge"),
-    Schema.Literal("x2iezn.metal"),
-    Schema.Literal("x2gd.medium"),
-    Schema.Literal("x2gd.large"),
-    Schema.Literal("x2gd.xlarge"),
-    Schema.Literal("x2gd.2xlarge"),
-    Schema.Literal("x2gd.4xlarge"),
-    Schema.Literal("x2gd.8xlarge"),
-    Schema.Literal("x2gd.12xlarge"),
-    Schema.Literal("x2gd.16xlarge"),
-    Schema.Literal("x2gd.metal"),
-    Schema.Literal("z1d.large"),
-    Schema.Literal("z1d.xlarge"),
-    Schema.Literal("z1d.2xlarge"),
-    Schema.Literal("z1d.3xlarge"),
-    Schema.Literal("z1d.6xlarge"),
-    Schema.Literal("z1d.12xlarge"),
-    Schema.Literal("z1d.metal"),
-    Schema.Literal("x2idn.16xlarge"),
-    Schema.Literal("x2idn.24xlarge"),
-    Schema.Literal("x2idn.32xlarge"),
-    Schema.Literal("x2iedn.xlarge"),
-    Schema.Literal("x2iedn.2xlarge"),
-    Schema.Literal("x2iedn.4xlarge"),
-    Schema.Literal("x2iedn.8xlarge"),
-    Schema.Literal("x2iedn.16xlarge"),
-    Schema.Literal("x2iedn.24xlarge"),
-    Schema.Literal("x2iedn.32xlarge"),
-    Schema.Literal("c6a.large"),
-    Schema.Literal("c6a.xlarge"),
-    Schema.Literal("c6a.2xlarge"),
-    Schema.Literal("c6a.4xlarge"),
-    Schema.Literal("c6a.8xlarge"),
-    Schema.Literal("c6a.12xlarge"),
-    Schema.Literal("c6a.16xlarge"),
-    Schema.Literal("c6a.24xlarge"),
-    Schema.Literal("c6a.32xlarge"),
-    Schema.Literal("c6a.48xlarge"),
-    Schema.Literal("c6a.metal"),
-    Schema.Literal("m6a.metal"),
-    Schema.Literal("i4i.large"),
-    Schema.Literal("i4i.xlarge"),
-    Schema.Literal("i4i.2xlarge"),
-    Schema.Literal("i4i.4xlarge"),
-    Schema.Literal("i4i.8xlarge"),
-    Schema.Literal("i4i.16xlarge"),
-    Schema.Literal("i4i.32xlarge"),
-    Schema.Literal("i4i.metal"),
-    Schema.Literal("x2idn.metal"),
-    Schema.Literal("x2iedn.metal"),
-    Schema.Literal("c7g.medium"),
-    Schema.Literal("c7g.large"),
-    Schema.Literal("c7g.xlarge"),
-    Schema.Literal("c7g.2xlarge"),
-    Schema.Literal("c7g.4xlarge"),
-    Schema.Literal("c7g.8xlarge"),
-    Schema.Literal("c7g.12xlarge"),
-    Schema.Literal("c7g.16xlarge"),
-    Schema.Literal("mac2.metal"),
-    Schema.Literal("c6id.large"),
-    Schema.Literal("c6id.xlarge"),
-    Schema.Literal("c6id.2xlarge"),
-    Schema.Literal("c6id.4xlarge"),
-    Schema.Literal("c6id.8xlarge"),
-    Schema.Literal("c6id.12xlarge"),
-    Schema.Literal("c6id.16xlarge"),
-    Schema.Literal("c6id.24xlarge"),
-    Schema.Literal("c6id.32xlarge"),
-    Schema.Literal("c6id.metal"),
-    Schema.Literal("m6id.large"),
-    Schema.Literal("m6id.xlarge"),
-    Schema.Literal("m6id.2xlarge"),
-    Schema.Literal("m6id.4xlarge"),
-    Schema.Literal("m6id.8xlarge"),
-    Schema.Literal("m6id.12xlarge"),
-    Schema.Literal("m6id.16xlarge"),
-    Schema.Literal("m6id.24xlarge"),
-    Schema.Literal("m6id.32xlarge"),
-    Schema.Literal("m6id.metal"),
-    Schema.Literal("r6id.large"),
-    Schema.Literal("r6id.xlarge"),
-    Schema.Literal("r6id.2xlarge"),
-    Schema.Literal("r6id.4xlarge"),
-    Schema.Literal("r6id.8xlarge"),
-    Schema.Literal("r6id.12xlarge"),
-    Schema.Literal("r6id.16xlarge"),
-    Schema.Literal("r6id.24xlarge"),
-    Schema.Literal("r6id.32xlarge"),
-    Schema.Literal("r6id.metal"),
-    Schema.Literal("r6a.large"),
-    Schema.Literal("r6a.xlarge"),
-    Schema.Literal("r6a.2xlarge"),
-    Schema.Literal("r6a.4xlarge"),
-    Schema.Literal("r6a.8xlarge"),
-    Schema.Literal("r6a.12xlarge"),
-    Schema.Literal("r6a.16xlarge"),
-    Schema.Literal("r6a.24xlarge"),
-    Schema.Literal("r6a.32xlarge"),
-    Schema.Literal("r6a.48xlarge"),
-    Schema.Literal("r6a.metal"),
-    Schema.Literal("p4de.24xlarge"),
-    Schema.Literal("u-3tb1.56xlarge"),
-    Schema.Literal("u-18tb1.112xlarge"),
-    Schema.Literal("u-24tb1.112xlarge"),
-    Schema.Literal("trn1.2xlarge"),
-    Schema.Literal("trn1.32xlarge"),
-    Schema.Literal("hpc6id.32xlarge"),
-    Schema.Literal("c6in.large"),
-    Schema.Literal("c6in.xlarge"),
-    Schema.Literal("c6in.2xlarge"),
-    Schema.Literal("c6in.4xlarge"),
-    Schema.Literal("c6in.8xlarge"),
-    Schema.Literal("c6in.12xlarge"),
-    Schema.Literal("c6in.16xlarge"),
-    Schema.Literal("c6in.24xlarge"),
-    Schema.Literal("c6in.32xlarge"),
-    Schema.Literal("m6in.large"),
-    Schema.Literal("m6in.xlarge"),
-    Schema.Literal("m6in.2xlarge"),
-    Schema.Literal("m6in.4xlarge"),
-    Schema.Literal("m6in.8xlarge"),
-    Schema.Literal("m6in.12xlarge"),
-    Schema.Literal("m6in.16xlarge"),
-    Schema.Literal("m6in.24xlarge"),
-    Schema.Literal("m6in.32xlarge"),
-    Schema.Literal("m6idn.large"),
-    Schema.Literal("m6idn.xlarge"),
-    Schema.Literal("m6idn.2xlarge"),
-    Schema.Literal("m6idn.4xlarge"),
-    Schema.Literal("m6idn.8xlarge"),
-    Schema.Literal("m6idn.12xlarge"),
-    Schema.Literal("m6idn.16xlarge"),
-    Schema.Literal("m6idn.24xlarge"),
-    Schema.Literal("m6idn.32xlarge"),
-    Schema.Literal("r6in.large"),
-    Schema.Literal("r6in.xlarge"),
-    Schema.Literal("r6in.2xlarge"),
-    Schema.Literal("r6in.4xlarge"),
-    Schema.Literal("r6in.8xlarge"),
-    Schema.Literal("r6in.12xlarge"),
-    Schema.Literal("r6in.16xlarge"),
-    Schema.Literal("r6in.24xlarge"),
-    Schema.Literal("r6in.32xlarge"),
-    Schema.Literal("r6idn.large"),
-    Schema.Literal("r6idn.xlarge"),
-    Schema.Literal("r6idn.2xlarge"),
-    Schema.Literal("r6idn.4xlarge"),
-    Schema.Literal("r6idn.8xlarge"),
-    Schema.Literal("r6idn.12xlarge"),
-    Schema.Literal("r6idn.16xlarge"),
-    Schema.Literal("r6idn.24xlarge"),
-    Schema.Literal("r6idn.32xlarge"),
-    Schema.Literal("c7g.metal"),
-    Schema.Literal("m7g.medium"),
-    Schema.Literal("m7g.large"),
-    Schema.Literal("m7g.xlarge"),
-    Schema.Literal("m7g.2xlarge"),
-    Schema.Literal("m7g.4xlarge"),
-    Schema.Literal("m7g.8xlarge"),
-    Schema.Literal("m7g.12xlarge"),
-    Schema.Literal("m7g.16xlarge"),
-    Schema.Literal("m7g.metal"),
-    Schema.Literal("r7g.medium"),
-    Schema.Literal("r7g.large"),
-    Schema.Literal("r7g.xlarge"),
-    Schema.Literal("r7g.2xlarge"),
-    Schema.Literal("r7g.4xlarge"),
-    Schema.Literal("r7g.8xlarge"),
-    Schema.Literal("r7g.12xlarge"),
-    Schema.Literal("r7g.16xlarge"),
-    Schema.Literal("r7g.metal"),
-    Schema.Literal("c6in.metal"),
-    Schema.Literal("m6in.metal"),
-    Schema.Literal("m6idn.metal"),
-    Schema.Literal("r6in.metal"),
-    Schema.Literal("r6idn.metal"),
-    Schema.Literal("inf2.xlarge"),
-    Schema.Literal("inf2.8xlarge"),
-    Schema.Literal("inf2.24xlarge"),
-    Schema.Literal("inf2.48xlarge"),
-    Schema.Literal("trn1n.32xlarge"),
-    Schema.Literal("i4g.large"),
-    Schema.Literal("i4g.xlarge"),
-    Schema.Literal("i4g.2xlarge"),
-    Schema.Literal("i4g.4xlarge"),
-    Schema.Literal("i4g.8xlarge"),
-    Schema.Literal("i4g.16xlarge"),
-    Schema.Literal("hpc7g.4xlarge"),
-    Schema.Literal("hpc7g.8xlarge"),
-    Schema.Literal("hpc7g.16xlarge"),
-    Schema.Literal("c7gn.medium"),
-    Schema.Literal("c7gn.large"),
-    Schema.Literal("c7gn.xlarge"),
-    Schema.Literal("c7gn.2xlarge"),
-    Schema.Literal("c7gn.4xlarge"),
-    Schema.Literal("c7gn.8xlarge"),
-    Schema.Literal("c7gn.12xlarge"),
-    Schema.Literal("c7gn.16xlarge"),
-    Schema.Literal("p5.48xlarge"),
-    Schema.Literal("m7i.large"),
-    Schema.Literal("m7i.xlarge"),
-    Schema.Literal("m7i.2xlarge"),
-    Schema.Literal("m7i.4xlarge"),
-    Schema.Literal("m7i.8xlarge"),
-    Schema.Literal("m7i.12xlarge"),
-    Schema.Literal("m7i.16xlarge"),
-    Schema.Literal("m7i.24xlarge"),
-    Schema.Literal("m7i.48xlarge"),
-    Schema.Literal("m7i-flex.large"),
-    Schema.Literal("m7i-flex.xlarge"),
-    Schema.Literal("m7i-flex.2xlarge"),
-    Schema.Literal("m7i-flex.4xlarge"),
-    Schema.Literal("m7i-flex.8xlarge"),
-    Schema.Literal("m7a.medium"),
-    Schema.Literal("m7a.large"),
-    Schema.Literal("m7a.xlarge"),
-    Schema.Literal("m7a.2xlarge"),
-    Schema.Literal("m7a.4xlarge"),
-    Schema.Literal("m7a.8xlarge"),
-    Schema.Literal("m7a.12xlarge"),
-    Schema.Literal("m7a.16xlarge"),
-    Schema.Literal("m7a.24xlarge"),
-    Schema.Literal("m7a.32xlarge"),
-    Schema.Literal("m7a.48xlarge"),
-    Schema.Literal("m7a.metal-48xl"),
-    Schema.Literal("hpc7a.12xlarge"),
-    Schema.Literal("hpc7a.24xlarge"),
-    Schema.Literal("hpc7a.48xlarge"),
-    Schema.Literal("hpc7a.96xlarge"),
-    Schema.Literal("c7gd.medium"),
-    Schema.Literal("c7gd.large"),
-    Schema.Literal("c7gd.xlarge"),
-    Schema.Literal("c7gd.2xlarge"),
-    Schema.Literal("c7gd.4xlarge"),
-    Schema.Literal("c7gd.8xlarge"),
-    Schema.Literal("c7gd.12xlarge"),
-    Schema.Literal("c7gd.16xlarge"),
-    Schema.Literal("m7gd.medium"),
-    Schema.Literal("m7gd.large"),
-    Schema.Literal("m7gd.xlarge"),
-    Schema.Literal("m7gd.2xlarge"),
-    Schema.Literal("m7gd.4xlarge"),
-    Schema.Literal("m7gd.8xlarge"),
-    Schema.Literal("m7gd.12xlarge"),
-    Schema.Literal("m7gd.16xlarge"),
-    Schema.Literal("r7gd.medium"),
-    Schema.Literal("r7gd.large"),
-    Schema.Literal("r7gd.xlarge"),
-    Schema.Literal("r7gd.2xlarge"),
-    Schema.Literal("r7gd.4xlarge"),
-    Schema.Literal("r7gd.8xlarge"),
-    Schema.Literal("r7gd.12xlarge"),
-    Schema.Literal("r7gd.16xlarge"),
-    Schema.Literal("r7a.medium"),
-    Schema.Literal("r7a.large"),
-    Schema.Literal("r7a.xlarge"),
-    Schema.Literal("r7a.2xlarge"),
-    Schema.Literal("r7a.4xlarge"),
-    Schema.Literal("r7a.8xlarge"),
-    Schema.Literal("r7a.12xlarge"),
-    Schema.Literal("r7a.16xlarge"),
-    Schema.Literal("r7a.24xlarge"),
-    Schema.Literal("r7a.32xlarge"),
-    Schema.Literal("r7a.48xlarge"),
-    Schema.Literal("c7i.large"),
-    Schema.Literal("c7i.xlarge"),
-    Schema.Literal("c7i.2xlarge"),
-    Schema.Literal("c7i.4xlarge"),
-    Schema.Literal("c7i.8xlarge"),
-    Schema.Literal("c7i.12xlarge"),
-    Schema.Literal("c7i.16xlarge"),
-    Schema.Literal("c7i.24xlarge"),
-    Schema.Literal("c7i.48xlarge"),
-    Schema.Literal("mac2-m2pro.metal"),
-    Schema.Literal("r7iz.large"),
-    Schema.Literal("r7iz.xlarge"),
-    Schema.Literal("r7iz.2xlarge"),
-    Schema.Literal("r7iz.4xlarge"),
-    Schema.Literal("r7iz.8xlarge"),
-    Schema.Literal("r7iz.12xlarge"),
-    Schema.Literal("r7iz.16xlarge"),
-    Schema.Literal("r7iz.32xlarge"),
-    Schema.Literal("c7a.medium"),
-    Schema.Literal("c7a.large"),
-    Schema.Literal("c7a.xlarge"),
-    Schema.Literal("c7a.2xlarge"),
-    Schema.Literal("c7a.4xlarge"),
-    Schema.Literal("c7a.8xlarge"),
-    Schema.Literal("c7a.12xlarge"),
-    Schema.Literal("c7a.16xlarge"),
-    Schema.Literal("c7a.24xlarge"),
-    Schema.Literal("c7a.32xlarge"),
-    Schema.Literal("c7a.48xlarge"),
-    Schema.Literal("c7a.metal-48xl"),
-    Schema.Literal("r7a.metal-48xl"),
-    Schema.Literal("r7i.large"),
-    Schema.Literal("r7i.xlarge"),
-    Schema.Literal("r7i.2xlarge"),
-    Schema.Literal("r7i.4xlarge"),
-    Schema.Literal("r7i.8xlarge"),
-    Schema.Literal("r7i.12xlarge"),
-    Schema.Literal("r7i.16xlarge"),
-    Schema.Literal("r7i.24xlarge"),
-    Schema.Literal("r7i.48xlarge"),
-    Schema.Literal("dl2q.24xlarge"),
-    Schema.Literal("mac2-m2.metal"),
-    Schema.Literal("i4i.12xlarge"),
-    Schema.Literal("i4i.24xlarge"),
-    Schema.Literal("c7i.metal-24xl"),
-    Schema.Literal("c7i.metal-48xl"),
-    Schema.Literal("m7i.metal-24xl"),
-    Schema.Literal("m7i.metal-48xl"),
-    Schema.Literal("r7i.metal-24xl"),
-    Schema.Literal("r7i.metal-48xl"),
-    Schema.Literal("r7iz.metal-16xl"),
-    Schema.Literal("r7iz.metal-32xl"),
-    Schema.Literal("c7gd.metal"),
-    Schema.Literal("m7gd.metal"),
-    Schema.Literal("r7gd.metal"),
-    Schema.Literal("g6.xlarge"),
-    Schema.Literal("g6.2xlarge"),
-    Schema.Literal("g6.4xlarge"),
-    Schema.Literal("g6.8xlarge"),
-    Schema.Literal("g6.12xlarge"),
-    Schema.Literal("g6.16xlarge"),
-    Schema.Literal("g6.24xlarge"),
-    Schema.Literal("g6.48xlarge"),
-    Schema.Literal("gr6.4xlarge"),
-    Schema.Literal("gr6.8xlarge"),
-    Schema.Literal("c7i-flex.large"),
-    Schema.Literal("c7i-flex.xlarge"),
-    Schema.Literal("c7i-flex.2xlarge"),
-    Schema.Literal("c7i-flex.4xlarge"),
-    Schema.Literal("c7i-flex.8xlarge"),
-    Schema.Literal("u7i-12tb.224xlarge"),
-    Schema.Literal("u7in-16tb.224xlarge"),
-    Schema.Literal("u7in-24tb.224xlarge"),
-    Schema.Literal("u7in-32tb.224xlarge"),
-    Schema.Literal("u7ib-12tb.224xlarge"),
-    Schema.Literal("c7gn.metal"),
-    Schema.Literal("r8g.medium"),
-    Schema.Literal("r8g.large"),
-    Schema.Literal("r8g.xlarge"),
-    Schema.Literal("r8g.2xlarge"),
-    Schema.Literal("r8g.4xlarge"),
-    Schema.Literal("r8g.8xlarge"),
-    Schema.Literal("r8g.12xlarge"),
-    Schema.Literal("r8g.16xlarge"),
-    Schema.Literal("r8g.24xlarge"),
-    Schema.Literal("r8g.48xlarge"),
-    Schema.Literal("r8g.metal-24xl"),
-    Schema.Literal("r8g.metal-48xl"),
-    Schema.Literal("mac2-m1ultra.metal"),
-    Schema.Literal("g6e.xlarge"),
-    Schema.Literal("g6e.2xlarge"),
-    Schema.Literal("g6e.4xlarge"),
-    Schema.Literal("g6e.8xlarge"),
-    Schema.Literal("g6e.12xlarge"),
-    Schema.Literal("g6e.16xlarge"),
-    Schema.Literal("g6e.24xlarge"),
-    Schema.Literal("g6e.48xlarge"),
-    Schema.Literal("c8g.medium"),
-    Schema.Literal("c8g.large"),
-    Schema.Literal("c8g.xlarge"),
-    Schema.Literal("c8g.2xlarge"),
-    Schema.Literal("c8g.4xlarge"),
-    Schema.Literal("c8g.8xlarge"),
-    Schema.Literal("c8g.12xlarge"),
-    Schema.Literal("c8g.16xlarge"),
-    Schema.Literal("c8g.24xlarge"),
-    Schema.Literal("c8g.48xlarge"),
-    Schema.Literal("c8g.metal-24xl"),
-    Schema.Literal("c8g.metal-48xl"),
-    Schema.Literal("m8g.medium"),
-    Schema.Literal("m8g.large"),
-    Schema.Literal("m8g.xlarge"),
-    Schema.Literal("m8g.2xlarge"),
-    Schema.Literal("m8g.4xlarge"),
-    Schema.Literal("m8g.8xlarge"),
-    Schema.Literal("m8g.12xlarge"),
-    Schema.Literal("m8g.16xlarge"),
-    Schema.Literal("m8g.24xlarge"),
-    Schema.Literal("m8g.48xlarge"),
-    Schema.Literal("m8g.metal-24xl"),
-    Schema.Literal("m8g.metal-48xl"),
-    Schema.Literal("x8g.medium"),
-    Schema.Literal("x8g.large"),
-    Schema.Literal("x8g.xlarge"),
-    Schema.Literal("x8g.2xlarge"),
-    Schema.Literal("x8g.4xlarge"),
-    Schema.Literal("x8g.8xlarge"),
-    Schema.Literal("x8g.12xlarge"),
-    Schema.Literal("x8g.16xlarge"),
-    Schema.Literal("x8g.24xlarge"),
-    Schema.Literal("x8g.48xlarge"),
-    Schema.Literal("x8g.metal-24xl"),
-    Schema.Literal("x8g.metal-48xl"),
-    Schema.Literal("i7ie.large"),
-    Schema.Literal("i7ie.xlarge"),
-    Schema.Literal("i7ie.2xlarge"),
-    Schema.Literal("i7ie.3xlarge"),
-    Schema.Literal("i7ie.6xlarge"),
-    Schema.Literal("i7ie.12xlarge"),
-    Schema.Literal("i7ie.18xlarge"),
-    Schema.Literal("i7ie.24xlarge"),
-    Schema.Literal("i7ie.48xlarge"),
-    Schema.Literal("i8g.large"),
-    Schema.Literal("i8g.xlarge"),
-    Schema.Literal("i8g.2xlarge"),
-    Schema.Literal("i8g.4xlarge"),
-    Schema.Literal("i8g.8xlarge"),
-    Schema.Literal("i8g.12xlarge"),
-    Schema.Literal("i8g.16xlarge"),
-    Schema.Literal("i8g.24xlarge"),
-    Schema.Literal("i8g.metal-24xl"),
-    Schema.Literal("u7i-6tb.112xlarge"),
-    Schema.Literal("u7i-8tb.112xlarge"),
-    Schema.Literal("u7inh-32tb.480xlarge"),
-    Schema.Literal("p5e.48xlarge"),
-    Schema.Literal("p5en.48xlarge"),
-    Schema.Literal("f2.12xlarge"),
-    Schema.Literal("f2.48xlarge"),
-    Schema.Literal("trn2.48xlarge"),
-    Schema.Literal("c7i-flex.12xlarge"),
-    Schema.Literal("c7i-flex.16xlarge"),
-    Schema.Literal("m7i-flex.12xlarge"),
-    Schema.Literal("m7i-flex.16xlarge"),
-    Schema.Literal("i7ie.metal-24xl"),
-    Schema.Literal("i7ie.metal-48xl"),
-    Schema.Literal("i8g.48xlarge"),
-    Schema.Literal("c8gd.medium"),
-    Schema.Literal("c8gd.large"),
-    Schema.Literal("c8gd.xlarge"),
-    Schema.Literal("c8gd.2xlarge"),
-    Schema.Literal("c8gd.4xlarge"),
-    Schema.Literal("c8gd.8xlarge"),
-    Schema.Literal("c8gd.12xlarge"),
-    Schema.Literal("c8gd.16xlarge"),
-    Schema.Literal("c8gd.24xlarge"),
-    Schema.Literal("c8gd.48xlarge"),
-    Schema.Literal("c8gd.metal-24xl"),
-    Schema.Literal("c8gd.metal-48xl"),
-    Schema.Literal("i7i.large"),
-    Schema.Literal("i7i.xlarge"),
-    Schema.Literal("i7i.2xlarge"),
-    Schema.Literal("i7i.4xlarge"),
-    Schema.Literal("i7i.8xlarge"),
-    Schema.Literal("i7i.12xlarge"),
-    Schema.Literal("i7i.16xlarge"),
-    Schema.Literal("i7i.24xlarge"),
-    Schema.Literal("i7i.48xlarge"),
-    Schema.Literal("i7i.metal-24xl"),
-    Schema.Literal("i7i.metal-48xl"),
-    Schema.Literal("p6-b200.48xlarge"),
-    Schema.Literal("m8gd.medium"),
-    Schema.Literal("m8gd.large"),
-    Schema.Literal("m8gd.xlarge"),
-    Schema.Literal("m8gd.2xlarge"),
-    Schema.Literal("m8gd.4xlarge"),
-    Schema.Literal("m8gd.8xlarge"),
-    Schema.Literal("m8gd.12xlarge"),
-    Schema.Literal("m8gd.16xlarge"),
-    Schema.Literal("m8gd.24xlarge"),
-    Schema.Literal("m8gd.48xlarge"),
-    Schema.Literal("m8gd.metal-24xl"),
-    Schema.Literal("m8gd.metal-48xl"),
-    Schema.Literal("r8gd.medium"),
-    Schema.Literal("r8gd.large"),
-    Schema.Literal("r8gd.xlarge"),
-    Schema.Literal("r8gd.2xlarge"),
-    Schema.Literal("r8gd.4xlarge"),
-    Schema.Literal("r8gd.8xlarge"),
-    Schema.Literal("r8gd.12xlarge"),
-    Schema.Literal("r8gd.16xlarge"),
-    Schema.Literal("r8gd.24xlarge"),
-    Schema.Literal("r8gd.48xlarge"),
-    Schema.Literal("r8gd.metal-24xl"),
-    Schema.Literal("r8gd.metal-48xl"),
-    Schema.Literal("c8gn.medium"),
-    Schema.Literal("c8gn.large"),
-    Schema.Literal("c8gn.xlarge"),
-    Schema.Literal("c8gn.2xlarge"),
-    Schema.Literal("c8gn.4xlarge"),
-    Schema.Literal("c8gn.8xlarge"),
-    Schema.Literal("c8gn.12xlarge"),
-    Schema.Literal("c8gn.16xlarge"),
-    Schema.Literal("c8gn.24xlarge"),
-    Schema.Literal("c8gn.48xlarge"),
-    Schema.Literal("c8gn.metal-24xl"),
-    Schema.Literal("c8gn.metal-48xl"),
-    Schema.Literal("f2.6xlarge"),
-    Schema.Literal("p6e-gb200.36xlarge"),
-    Schema.Literal("g6f.large"),
-    Schema.Literal("g6f.xlarge"),
-    Schema.Literal("g6f.2xlarge"),
-    Schema.Literal("g6f.4xlarge"),
-    Schema.Literal("gr6f.4xlarge"),
-    Schema.Literal("p5.4xlarge"),
-    Schema.Literal("r8i.large"),
-    Schema.Literal("r8i.xlarge"),
-    Schema.Literal("r8i.2xlarge"),
-    Schema.Literal("r8i.4xlarge"),
-    Schema.Literal("r8i.8xlarge"),
-    Schema.Literal("r8i.12xlarge"),
-    Schema.Literal("r8i.16xlarge"),
-    Schema.Literal("r8i.24xlarge"),
-    Schema.Literal("r8i.32xlarge"),
-    Schema.Literal("r8i.48xlarge"),
-    Schema.Literal("r8i.96xlarge"),
-    Schema.Literal("r8i.metal-48xl"),
-    Schema.Literal("r8i.metal-96xl"),
-    Schema.Literal("r8i-flex.large"),
-    Schema.Literal("r8i-flex.xlarge"),
-    Schema.Literal("r8i-flex.2xlarge"),
-    Schema.Literal("r8i-flex.4xlarge"),
-    Schema.Literal("r8i-flex.8xlarge"),
-    Schema.Literal("r8i-flex.12xlarge"),
-    Schema.Literal("r8i-flex.16xlarge"),
-    Schema.Literal("m8i.large"),
-    Schema.Literal("m8i.xlarge"),
-    Schema.Literal("m8i.2xlarge"),
-    Schema.Literal("m8i.4xlarge"),
-    Schema.Literal("m8i.8xlarge"),
-    Schema.Literal("m8i.12xlarge"),
-    Schema.Literal("m8i.16xlarge"),
-    Schema.Literal("m8i.24xlarge"),
-    Schema.Literal("m8i.32xlarge"),
-    Schema.Literal("m8i.48xlarge"),
-    Schema.Literal("m8i.96xlarge"),
-    Schema.Literal("m8i.metal-48xl"),
-    Schema.Literal("m8i.metal-96xl"),
-    Schema.Literal("m8i-flex.large"),
-    Schema.Literal("m8i-flex.xlarge"),
-    Schema.Literal("m8i-flex.2xlarge"),
-    Schema.Literal("m8i-flex.4xlarge"),
-    Schema.Literal("m8i-flex.8xlarge"),
-    Schema.Literal("m8i-flex.12xlarge"),
-    Schema.Literal("m8i-flex.16xlarge"),
-    Schema.Literal("i8ge.large"),
-    Schema.Literal("i8ge.xlarge"),
-    Schema.Literal("i8ge.2xlarge"),
-    Schema.Literal("i8ge.3xlarge"),
-    Schema.Literal("i8ge.6xlarge"),
-    Schema.Literal("i8ge.12xlarge"),
-    Schema.Literal("i8ge.18xlarge"),
-    Schema.Literal("i8ge.24xlarge"),
-    Schema.Literal("i8ge.48xlarge"),
-    Schema.Literal("i8ge.metal-24xl"),
-    Schema.Literal("i8ge.metal-48xl"),
-    Schema.Literal("mac-m4.metal"),
-    Schema.Literal("mac-m4pro.metal"),
-    Schema.Literal("r8gn.medium"),
-    Schema.Literal("r8gn.large"),
-    Schema.Literal("r8gn.xlarge"),
-    Schema.Literal("r8gn.2xlarge"),
-    Schema.Literal("r8gn.4xlarge"),
-    Schema.Literal("r8gn.8xlarge"),
-    Schema.Literal("r8gn.12xlarge"),
-    Schema.Literal("r8gn.16xlarge"),
-    Schema.Literal("r8gn.24xlarge"),
-    Schema.Literal("r8gn.48xlarge"),
-    Schema.Literal("r8gn.metal-24xl"),
-    Schema.Literal("r8gn.metal-48xl"),
-    Schema.Literal("c8i.large"),
-    Schema.Literal("c8i.xlarge"),
-    Schema.Literal("c8i.2xlarge"),
-    Schema.Literal("c8i.4xlarge"),
-    Schema.Literal("c8i.8xlarge"),
-    Schema.Literal("c8i.12xlarge"),
-    Schema.Literal("c8i.16xlarge"),
-    Schema.Literal("c8i.24xlarge"),
-    Schema.Literal("c8i.32xlarge"),
-    Schema.Literal("c8i.48xlarge"),
-    Schema.Literal("c8i.96xlarge"),
-    Schema.Literal("c8i.metal-48xl"),
-    Schema.Literal("c8i.metal-96xl"),
-    Schema.Literal("c8i-flex.large"),
-    Schema.Literal("c8i-flex.xlarge"),
-    Schema.Literal("c8i-flex.2xlarge"),
-    Schema.Literal("c8i-flex.4xlarge"),
-    Schema.Literal("c8i-flex.8xlarge"),
-    Schema.Literal("c8i-flex.12xlarge"),
-    Schema.Literal("c8i-flex.16xlarge"),
-    Schema.Literal("r8gb.medium"),
-    Schema.Literal("r8gb.large"),
-    Schema.Literal("r8gb.xlarge"),
-    Schema.Literal("r8gb.2xlarge"),
-    Schema.Literal("r8gb.4xlarge"),
-    Schema.Literal("r8gb.8xlarge"),
-    Schema.Literal("r8gb.12xlarge"),
-    Schema.Literal("r8gb.16xlarge"),
-    Schema.Literal("r8gb.24xlarge"),
-    Schema.Literal("r8gb.metal-24xl"),
-    Schema.Literal("m8a.medium"),
-    Schema.Literal("m8a.large"),
-    Schema.Literal("m8a.xlarge"),
-    Schema.Literal("m8a.2xlarge"),
-    Schema.Literal("m8a.4xlarge"),
-    Schema.Literal("m8a.8xlarge"),
-    Schema.Literal("m8a.12xlarge"),
-    Schema.Literal("m8a.16xlarge"),
-    Schema.Literal("m8a.24xlarge"),
-    Schema.Literal("m8a.48xlarge"),
-    Schema.Literal("m8a.metal-24xl"),
-    Schema.Literal("m8a.metal-48xl"),
-    Schema.Literal("trn2.3xlarge"),
-    Schema.Literal("r8a.medium"),
-    Schema.Literal("r8a.large"),
-    Schema.Literal("r8a.xlarge"),
-    Schema.Literal("r8a.2xlarge"),
-    Schema.Literal("r8a.4xlarge"),
-    Schema.Literal("r8a.8xlarge"),
-    Schema.Literal("r8a.12xlarge"),
-    Schema.Literal("r8a.16xlarge"),
-    Schema.Literal("r8a.24xlarge"),
-    Schema.Literal("r8a.48xlarge"),
-    Schema.Literal("r8a.metal-24xl"),
-    Schema.Literal("r8a.metal-48xl"),
-    Schema.Literal("p6-b300.48xlarge"),
-    Schema.Literal("c8a.medium"),
-    Schema.Literal("c8a.large"),
-    Schema.Literal("c8a.xlarge"),
-    Schema.Literal("c8a.2xlarge"),
-    Schema.Literal("c8a.4xlarge"),
-    Schema.Literal("c8a.8xlarge"),
-    Schema.Literal("c8a.12xlarge"),
-    Schema.Literal("c8a.16xlarge"),
-    Schema.Literal("c8a.24xlarge"),
-    Schema.Literal("c8a.48xlarge"),
-    Schema.Literal("c8a.metal-24xl"),
-    Schema.Literal("c8a.metal-48xl"),
-    Schema.Literal("c8gb.12xlarge"),
-    Schema.Literal("c8gb.16xlarge"),
-    Schema.Literal("c8gb.24xlarge"),
-    Schema.Literal("c8gb.2xlarge"),
-    Schema.Literal("c8gb.4xlarge"),
-    Schema.Literal("c8gb.8xlarge"),
-    Schema.Literal("c8gb.large"),
-    Schema.Literal("c8gb.medium"),
-    Schema.Literal("c8gb.metal-24xl"),
-    Schema.Literal("c8gb.xlarge"),
-    Schema.Literal("c8gb.48xlarge"),
-    Schema.Literal("c8gb.metal-48xl"),
-    Schema.Literal("m8gb.12xlarge"),
-    Schema.Literal("m8gb.16xlarge"),
-    Schema.Literal("m8gb.24xlarge"),
-    Schema.Literal("m8gb.2xlarge"),
-    Schema.Literal("m8gb.4xlarge"),
-    Schema.Literal("m8gb.8xlarge"),
-    Schema.Literal("m8gb.large"),
-    Schema.Literal("m8gb.medium"),
-    Schema.Literal("m8gb.xlarge"),
-    Schema.Literal("m8gb.48xlarge"),
-    Schema.Literal("m8gb.metal-24xl"),
-    Schema.Literal("m8gb.metal-48xl"),
-    Schema.Literal("m8gn.12xlarge"),
-    Schema.Literal("m8gn.16xlarge"),
-    Schema.Literal("m8gn.24xlarge"),
-    Schema.Literal("m8gn.2xlarge"),
-    Schema.Literal("m8gn.48xlarge"),
-    Schema.Literal("m8gn.4xlarge"),
-    Schema.Literal("m8gn.8xlarge"),
-    Schema.Literal("m8gn.large"),
-    Schema.Literal("m8gn.medium"),
-    Schema.Literal("m8gn.xlarge"),
-    Schema.Literal("m8gn.metal-24xl"),
-    Schema.Literal("m8gn.metal-48xl"),
-    Schema.Literal("x8aedz.12xlarge"),
-    Schema.Literal("x8aedz.24xlarge"),
-    Schema.Literal("x8aedz.3xlarge"),
-    Schema.Literal("x8aedz.6xlarge"),
-    Schema.Literal("x8aedz.large"),
-    Schema.Literal("x8aedz.metal-12xl"),
-    Schema.Literal("x8aedz.metal-24xl"),
-    Schema.Literal("x8aedz.xlarge"),
-    Schema.Literal("m8azn.medium"),
-    Schema.Literal("m8azn.large"),
-    Schema.Literal("m8azn.xlarge"),
-    Schema.Literal("m8azn.3xlarge"),
-    Schema.Literal("m8azn.6xlarge"),
-    Schema.Literal("m8azn.12xlarge"),
-    Schema.Literal("m8azn.24xlarge"),
-    Schema.Literal("m8azn.metal-12xl"),
-    Schema.Literal("m8azn.metal-24xl"),
-    Schema.Literal("x8i.large"),
-    Schema.Literal("x8i.xlarge"),
-    Schema.Literal("x8i.2xlarge"),
-    Schema.Literal("x8i.4xlarge"),
-    Schema.Literal("x8i.8xlarge"),
-    Schema.Literal("x8i.12xlarge"),
-    Schema.Literal("x8i.16xlarge"),
-    Schema.Literal("x8i.24xlarge"),
-    Schema.Literal("x8i.32xlarge"),
-    Schema.Literal("x8i.48xlarge"),
-    Schema.Literal("x8i.64xlarge"),
-    Schema.Literal("x8i.96xlarge"),
-    Schema.Literal("x8i.metal-48xl"),
-    Schema.Literal("x8i.metal-96xl"),
-    Schema.Literal("mac-m4max.metal"),
-    Schema.Literal("g7e.2xlarge"),
-    Schema.Literal("g7e.4xlarge"),
-    Schema.Literal("g7e.8xlarge"),
-    Schema.Literal("g7e.12xlarge"),
-    Schema.Literal("g7e.24xlarge"),
-    Schema.Literal("g7e.48xlarge"),
-    Schema.Literal("r8id.large"),
-    Schema.Literal("r8id.xlarge"),
-    Schema.Literal("r8id.2xlarge"),
-    Schema.Literal("r8id.4xlarge"),
-    Schema.Literal("r8id.8xlarge"),
-    Schema.Literal("r8id.12xlarge"),
-    Schema.Literal("r8id.16xlarge"),
-    Schema.Literal("r8id.24xlarge"),
-    Schema.Literal("r8id.32xlarge"),
-    Schema.Literal("r8id.48xlarge"),
-    Schema.Literal("r8id.96xlarge"),
-    Schema.Literal("r8id.metal-48xl"),
-    Schema.Literal("r8id.metal-96xl"),
-    Schema.Literal("c8id.large"),
-    Schema.Literal("c8id.xlarge"),
-    Schema.Literal("c8id.2xlarge"),
-    Schema.Literal("c8id.4xlarge"),
-    Schema.Literal("c8id.8xlarge"),
-    Schema.Literal("c8id.12xlarge"),
-    Schema.Literal("c8id.16xlarge"),
-    Schema.Literal("c8id.24xlarge"),
-    Schema.Literal("c8id.32xlarge"),
-    Schema.Literal("c8id.48xlarge"),
-    Schema.Literal("c8id.96xlarge"),
-    Schema.Literal("c8id.metal-48xl"),
-    Schema.Literal("c8id.metal-96xl"),
-    Schema.Literal("m8id.large"),
-    Schema.Literal("m8id.xlarge"),
-    Schema.Literal("m8id.2xlarge"),
-    Schema.Literal("m8id.4xlarge"),
-    Schema.Literal("m8id.8xlarge"),
-    Schema.Literal("m8id.12xlarge"),
-    Schema.Literal("m8id.16xlarge"),
-    Schema.Literal("m8id.24xlarge"),
-    Schema.Literal("m8id.32xlarge"),
-    Schema.Literal("m8id.48xlarge"),
-    Schema.Literal("m8id.96xlarge"),
-    Schema.Literal("m8id.metal-48xl"),
-    Schema.Literal("m8id.metal-96xl"),
-    Schema.Literal("hpc8a.96xlarge"),
-    Schema.Literal("c8in.large"),
-    Schema.Literal("c8in.xlarge"),
-    Schema.Literal("c8in.2xlarge"),
-    Schema.Literal("c8in.4xlarge"),
-    Schema.Literal("c8in.8xlarge"),
-    Schema.Literal("c8in.12xlarge"),
-    Schema.Literal("c8in.16xlarge"),
-    Schema.Literal("c8in.24xlarge"),
-    Schema.Literal("c8in.32xlarge"),
-    Schema.Literal("c8in.48xlarge"),
-    Schema.Literal("c8in.96xlarge"),
-    Schema.Literal("c8in.metal-48xl"),
-    Schema.Literal("c8in.metal-96xl"),
-    Schema.Literal("c8ib.large"),
-    Schema.Literal("c8ib.xlarge"),
-    Schema.Literal("c8ib.2xlarge"),
-    Schema.Literal("c8ib.4xlarge"),
-    Schema.Literal("c8ib.8xlarge"),
-    Schema.Literal("c8ib.12xlarge"),
-    Schema.Literal("c8ib.16xlarge"),
-    Schema.Literal("c8ib.24xlarge"),
-    Schema.Literal("c8ib.32xlarge"),
-    Schema.Literal("c8ib.48xlarge"),
-    Schema.Literal("c8ib.96xlarge"),
-    Schema.Literal("c8ib.metal-48xl"),
-    Schema.Literal("c8ib.metal-96xl"),
-    Schema.Literal("r8in.large"),
-    Schema.Literal("r8in.xlarge"),
-    Schema.Literal("r8in.2xlarge"),
-    Schema.Literal("r8in.4xlarge"),
-    Schema.Literal("r8in.8xlarge"),
-    Schema.Literal("r8in.12xlarge"),
-    Schema.Literal("r8in.16xlarge"),
-    Schema.Literal("r8in.24xlarge"),
-    Schema.Literal("r8in.32xlarge"),
-    Schema.Literal("r8in.48xlarge"),
-    Schema.Literal("r8in.96xlarge"),
-    Schema.Literal("r8ib.large"),
-    Schema.Literal("r8ib.xlarge"),
-    Schema.Literal("r8ib.2xlarge"),
-    Schema.Literal("r8ib.4xlarge"),
-    Schema.Literal("r8ib.8xlarge"),
-    Schema.Literal("r8ib.12xlarge"),
-    Schema.Literal("r8ib.16xlarge"),
-    Schema.Literal("r8ib.24xlarge"),
-    Schema.Literal("r8ib.32xlarge"),
-    Schema.Literal("r8ib.48xlarge"),
-    Schema.Literal("r8ib.96xlarge"),
-    Schema.Literal("m8in.large"),
-    Schema.Literal("m8in.xlarge"),
-    Schema.Literal("m8in.2xlarge"),
-    Schema.Literal("m8in.4xlarge"),
-    Schema.Literal("m8in.8xlarge"),
-    Schema.Literal("m8in.12xlarge"),
-    Schema.Literal("m8in.16xlarge"),
-    Schema.Literal("m8in.24xlarge"),
-    Schema.Literal("m8in.32xlarge"),
-    Schema.Literal("m8in.48xlarge"),
-    Schema.Literal("m8in.96xlarge"),
-    Schema.Literal("m8ib.large"),
-    Schema.Literal("m8ib.xlarge"),
-    Schema.Literal("m8ib.2xlarge"),
-    Schema.Literal("m8ib.4xlarge"),
-    Schema.Literal("m8ib.8xlarge"),
-    Schema.Literal("m8ib.12xlarge"),
-    Schema.Literal("m8ib.16xlarge"),
-    Schema.Literal("m8ib.24xlarge"),
-    Schema.Literal("m8ib.32xlarge"),
-    Schema.Literal("m8ib.48xlarge"),
-    Schema.Literal("m8ib.96xlarge"),
-    Schema.Literal("m8ine.large"),
-    Schema.Literal("m8ine.xlarge"),
-    Schema.Literal("m8ine.2xlarge"),
-    Schema.Literal("m8ine.4xlarge"),
-    Schema.Literal("m8ine.8xlarge"),
-    Schema.Literal("m8ine.12xlarge"),
-    Schema.Literal("c8ine.large"),
-    Schema.Literal("c8ine.xlarge"),
-    Schema.Literal("c8ine.2xlarge"),
-    Schema.Literal("c8ine.4xlarge"),
-    Schema.Literal("c8ine.8xlarge"),
-    Schema.Literal("c8ine.12xlarge"),
-    Schema.Literal("m8idn.large"),
-    Schema.Literal("m8idn.xlarge"),
-    Schema.Literal("m8idn.2xlarge"),
-    Schema.Literal("m8idn.4xlarge"),
-    Schema.Literal("m8idn.8xlarge"),
-    Schema.Literal("m8idn.12xlarge"),
-    Schema.Literal("m8idn.16xlarge"),
-    Schema.Literal("m8idn.24xlarge"),
-    Schema.Literal("m8idn.32xlarge"),
-    Schema.Literal("m8idn.48xlarge"),
-    Schema.Literal("m8idn.96xlarge"),
-    Schema.Literal("r8idn.large"),
-    Schema.Literal("r8idn.xlarge"),
-    Schema.Literal("r8idn.2xlarge"),
-    Schema.Literal("r8idn.4xlarge"),
-    Schema.Literal("r8idn.8xlarge"),
-    Schema.Literal("r8idn.12xlarge"),
-    Schema.Literal("r8idn.16xlarge"),
-    Schema.Literal("r8idn.24xlarge"),
-    Schema.Literal("r8idn.32xlarge"),
-    Schema.Literal("r8idn.48xlarge"),
-    Schema.Literal("r8idn.96xlarge"),
-    Schema.Literal("m8idb.large"),
-    Schema.Literal("m8idb.xlarge"),
-    Schema.Literal("m8idb.2xlarge"),
-    Schema.Literal("m8idb.4xlarge"),
-    Schema.Literal("m8idb.8xlarge"),
-    Schema.Literal("m8idb.12xlarge"),
-    Schema.Literal("m8idb.16xlarge"),
-    Schema.Literal("m8idb.24xlarge"),
-    Schema.Literal("m8idb.32xlarge"),
-    Schema.Literal("m8idb.48xlarge"),
-    Schema.Literal("m8idb.96xlarge"),
-    Schema.Literal("r8idb.large"),
-    Schema.Literal("r8idb.xlarge"),
-    Schema.Literal("r8idb.2xlarge"),
-    Schema.Literal("r8idb.4xlarge"),
-    Schema.Literal("r8idb.8xlarge"),
-    Schema.Literal("r8idb.12xlarge"),
-    Schema.Literal("r8idb.16xlarge"),
-    Schema.Literal("r8idb.24xlarge"),
-    Schema.Literal("r8idb.32xlarge"),
-    Schema.Literal("r8idb.48xlarge"),
-    Schema.Literal("r8idb.96xlarge"),
-    Schema.Literal("mac-m3ultra.metal"),
-    Schema.Literal("m9g.large"),
-    Schema.Literal("m9g.xlarge"),
-    Schema.Literal("m9g.2xlarge"),
-    Schema.Literal("m9g.4xlarge"),
-    Schema.Literal("m9g.8xlarge"),
-    Schema.Literal("m9g.12xlarge"),
-    Schema.Literal("m9g.16xlarge"),
-    Schema.Literal("m9g.24xlarge"),
-    Schema.Literal("m9g.48xlarge"),
-    Schema.Literal("m9g.metal-24xl"),
-    Schema.Literal("m9g.metal-48xl"),
-    Schema.Literal("m9gd.large"),
-    Schema.Literal("m9gd.xlarge"),
-    Schema.Literal("m9gd.2xlarge"),
-    Schema.Literal("m9gd.4xlarge"),
-    Schema.Literal("m9gd.8xlarge"),
-    Schema.Literal("m9gd.12xlarge"),
-    Schema.Literal("m9gd.16xlarge"),
-    Schema.Literal("m9gd.24xlarge"),
-    Schema.Literal("m9gd.48xlarge"),
-    Schema.Literal("m9gd.metal-24xl"),
-    Schema.Literal("m9gd.metal-48xl"),
-    Schema.Literal("r8in.metal-48xl"),
-    Schema.Literal("r8in.metal-96xl"),
-    Schema.Literal("r8ib.metal-48xl"),
-    Schema.Literal("r8ib.metal-96xl"),
-    Schema.Literal("r8idn.metal-48xl"),
-    Schema.Literal("r8idn.metal-96xl"),
-    Schema.Literal("r8idb.metal-48xl"),
-    Schema.Literal("r8idb.metal-96xl"),
-    Schema.Literal("m8in.metal-48xl"),
-    Schema.Literal("m8in.metal-96xl"),
-    Schema.Literal("m8ib.metal-48xl"),
-    Schema.Literal("m8ib.metal-96xl"),
-    Schema.Literal("m8idn.metal-48xl"),
-    Schema.Literal("m8idn.metal-96xl"),
-    Schema.Literal("m8idb.metal-48xl"),
-    Schema.Literal("m8idb.metal-96xl"),
-    Schema.Literal("g7.2xlarge"),
-    Schema.Literal("g7.4xlarge"),
-    Schema.Literal("g7.8xlarge"),
-    Schema.Literal("g7.12xlarge"),
-    Schema.Literal("g7.24xlarge"),
-    Schema.Literal("g7.48xlarge"),
-    Schema.Literal("c9g.medium"),
-    Schema.Literal("c9g.large"),
-    Schema.Literal("c9g.xlarge"),
-    Schema.Literal("c9g.2xlarge"),
-    Schema.Literal("c9g.4xlarge"),
-    Schema.Literal("c9g.8xlarge"),
-    Schema.Literal("c9g.12xlarge"),
-    Schema.Literal("c9g.16xlarge"),
-    Schema.Literal("c9g.24xlarge"),
-    Schema.Literal("c9g.48xlarge"),
-    Schema.Literal("c9g.metal-48xl"),
-    Schema.Literal("c9gd.medium"),
-    Schema.Literal("c9gd.large"),
-    Schema.Literal("c9gd.xlarge"),
-    Schema.Literal("c9gd.2xlarge"),
-    Schema.Literal("c9gd.4xlarge"),
-    Schema.Literal("c9gd.8xlarge"),
-    Schema.Literal("c9gd.12xlarge"),
-    Schema.Literal("c9gd.16xlarge"),
-    Schema.Literal("c9gd.24xlarge"),
-    Schema.Literal("c9gd.48xlarge"),
-    Schema.Literal("c9gd.metal-48xl"),
-    Schema.Literal("r9g.medium"),
-    Schema.Literal("r9g.large"),
-    Schema.Literal("r9g.xlarge"),
-    Schema.Literal("r9g.2xlarge"),
-    Schema.Literal("r9g.4xlarge"),
-    Schema.Literal("r9g.8xlarge"),
-    Schema.Literal("r9g.12xlarge"),
-    Schema.Literal("r9g.16xlarge"),
-    Schema.Literal("r9g.24xlarge"),
-    Schema.Literal("r9g.48xlarge"),
-    Schema.Literal("r9g.metal-48xl"),
-    Schema.Literal("r9gd.medium"),
-    Schema.Literal("r9gd.large"),
-    Schema.Literal("r9gd.xlarge"),
-    Schema.Literal("r9gd.2xlarge"),
-    Schema.Literal("r9gd.4xlarge"),
-    Schema.Literal("r9gd.8xlarge"),
-    Schema.Literal("r9gd.12xlarge"),
-    Schema.Literal("r9gd.16xlarge"),
-    Schema.Literal("r9gd.24xlarge"),
-    Schema.Literal("r9gd.48xlarge"),
-    Schema.Literal("r9gd.metal-48xl"),
-    Schema.Literal("m9g.medium"),
-    Schema.Literal("t8i.nano"),
-    Schema.Literal("t8i.micro"),
-    Schema.Literal("t8i.small"),
-    Schema.Literal("t8i.medium"),
-    Schema.Literal("i8g.metal-48xl"),
-    Schema.Literal("r8gb.48xlarge"),
-    Schema.Literal("r8gb.metal-48xl"),
-    Schema.Literal("m9gd.medium"),
-    Schema.Literal("trn2u.48xlarge"),
+  Union([
+    Literal("a1.medium"),
+    Literal("a1.large"),
+    Literal("a1.xlarge"),
+    Literal("a1.2xlarge"),
+    Literal("a1.4xlarge"),
+    Literal("a1.metal"),
+    Literal("c1.medium"),
+    Literal("c1.xlarge"),
+    Literal("c3.large"),
+    Literal("c3.xlarge"),
+    Literal("c3.2xlarge"),
+    Literal("c3.4xlarge"),
+    Literal("c3.8xlarge"),
+    Literal("c4.large"),
+    Literal("c4.xlarge"),
+    Literal("c4.2xlarge"),
+    Literal("c4.4xlarge"),
+    Literal("c4.8xlarge"),
+    Literal("c5.large"),
+    Literal("c5.xlarge"),
+    Literal("c5.2xlarge"),
+    Literal("c5.4xlarge"),
+    Literal("c5.9xlarge"),
+    Literal("c5.12xlarge"),
+    Literal("c5.18xlarge"),
+    Literal("c5.24xlarge"),
+    Literal("c5.metal"),
+    Literal("c5a.large"),
+    Literal("c5a.xlarge"),
+    Literal("c5a.2xlarge"),
+    Literal("c5a.4xlarge"),
+    Literal("c5a.8xlarge"),
+    Literal("c5a.12xlarge"),
+    Literal("c5a.16xlarge"),
+    Literal("c5a.24xlarge"),
+    Literal("c5ad.large"),
+    Literal("c5ad.xlarge"),
+    Literal("c5ad.2xlarge"),
+    Literal("c5ad.4xlarge"),
+    Literal("c5ad.8xlarge"),
+    Literal("c5ad.12xlarge"),
+    Literal("c5ad.16xlarge"),
+    Literal("c5ad.24xlarge"),
+    Literal("c5d.large"),
+    Literal("c5d.xlarge"),
+    Literal("c5d.2xlarge"),
+    Literal("c5d.4xlarge"),
+    Literal("c5d.9xlarge"),
+    Literal("c5d.12xlarge"),
+    Literal("c5d.18xlarge"),
+    Literal("c5d.24xlarge"),
+    Literal("c5d.metal"),
+    Literal("c5n.large"),
+    Literal("c5n.xlarge"),
+    Literal("c5n.2xlarge"),
+    Literal("c5n.4xlarge"),
+    Literal("c5n.9xlarge"),
+    Literal("c5n.18xlarge"),
+    Literal("c5n.metal"),
+    Literal("c6g.medium"),
+    Literal("c6g.large"),
+    Literal("c6g.xlarge"),
+    Literal("c6g.2xlarge"),
+    Literal("c6g.4xlarge"),
+    Literal("c6g.8xlarge"),
+    Literal("c6g.12xlarge"),
+    Literal("c6g.16xlarge"),
+    Literal("c6g.metal"),
+    Literal("c6gd.medium"),
+    Literal("c6gd.large"),
+    Literal("c6gd.xlarge"),
+    Literal("c6gd.2xlarge"),
+    Literal("c6gd.4xlarge"),
+    Literal("c6gd.8xlarge"),
+    Literal("c6gd.12xlarge"),
+    Literal("c6gd.16xlarge"),
+    Literal("c6gd.metal"),
+    Literal("c6gn.medium"),
+    Literal("c6gn.large"),
+    Literal("c6gn.xlarge"),
+    Literal("c6gn.2xlarge"),
+    Literal("c6gn.4xlarge"),
+    Literal("c6gn.8xlarge"),
+    Literal("c6gn.12xlarge"),
+    Literal("c6gn.16xlarge"),
+    Literal("c6i.large"),
+    Literal("c6i.xlarge"),
+    Literal("c6i.2xlarge"),
+    Literal("c6i.4xlarge"),
+    Literal("c6i.8xlarge"),
+    Literal("c6i.12xlarge"),
+    Literal("c6i.16xlarge"),
+    Literal("c6i.24xlarge"),
+    Literal("c6i.32xlarge"),
+    Literal("c6i.metal"),
+    Literal("cc1.4xlarge"),
+    Literal("cc2.8xlarge"),
+    Literal("cg1.4xlarge"),
+    Literal("cr1.8xlarge"),
+    Literal("d2.xlarge"),
+    Literal("d2.2xlarge"),
+    Literal("d2.4xlarge"),
+    Literal("d2.8xlarge"),
+    Literal("d3.xlarge"),
+    Literal("d3.2xlarge"),
+    Literal("d3.4xlarge"),
+    Literal("d3.8xlarge"),
+    Literal("d3en.xlarge"),
+    Literal("d3en.2xlarge"),
+    Literal("d3en.4xlarge"),
+    Literal("d3en.6xlarge"),
+    Literal("d3en.8xlarge"),
+    Literal("d3en.12xlarge"),
+    Literal("dl1.24xlarge"),
+    Literal("f1.2xlarge"),
+    Literal("f1.4xlarge"),
+    Literal("f1.16xlarge"),
+    Literal("g2.2xlarge"),
+    Literal("g2.8xlarge"),
+    Literal("g3.4xlarge"),
+    Literal("g3.8xlarge"),
+    Literal("g3.16xlarge"),
+    Literal("g3s.xlarge"),
+    Literal("g4ad.xlarge"),
+    Literal("g4ad.2xlarge"),
+    Literal("g4ad.4xlarge"),
+    Literal("g4ad.8xlarge"),
+    Literal("g4ad.16xlarge"),
+    Literal("g4dn.xlarge"),
+    Literal("g4dn.2xlarge"),
+    Literal("g4dn.4xlarge"),
+    Literal("g4dn.8xlarge"),
+    Literal("g4dn.12xlarge"),
+    Literal("g4dn.16xlarge"),
+    Literal("g4dn.metal"),
+    Literal("g5.xlarge"),
+    Literal("g5.2xlarge"),
+    Literal("g5.4xlarge"),
+    Literal("g5.8xlarge"),
+    Literal("g5.12xlarge"),
+    Literal("g5.16xlarge"),
+    Literal("g5.24xlarge"),
+    Literal("g5.48xlarge"),
+    Literal("g5g.xlarge"),
+    Literal("g5g.2xlarge"),
+    Literal("g5g.4xlarge"),
+    Literal("g5g.8xlarge"),
+    Literal("g5g.16xlarge"),
+    Literal("g5g.metal"),
+    Literal("hi1.4xlarge"),
+    Literal("hpc6a.48xlarge"),
+    Literal("hs1.8xlarge"),
+    Literal("h1.2xlarge"),
+    Literal("h1.4xlarge"),
+    Literal("h1.8xlarge"),
+    Literal("h1.16xlarge"),
+    Literal("i2.xlarge"),
+    Literal("i2.2xlarge"),
+    Literal("i2.4xlarge"),
+    Literal("i2.8xlarge"),
+    Literal("i3.large"),
+    Literal("i3.xlarge"),
+    Literal("i3.2xlarge"),
+    Literal("i3.4xlarge"),
+    Literal("i3.8xlarge"),
+    Literal("i3.16xlarge"),
+    Literal("i3.metal"),
+    Literal("i3en.large"),
+    Literal("i3en.xlarge"),
+    Literal("i3en.2xlarge"),
+    Literal("i3en.3xlarge"),
+    Literal("i3en.6xlarge"),
+    Literal("i3en.12xlarge"),
+    Literal("i3en.24xlarge"),
+    Literal("i3en.metal"),
+    Literal("im4gn.large"),
+    Literal("im4gn.xlarge"),
+    Literal("im4gn.2xlarge"),
+    Literal("im4gn.4xlarge"),
+    Literal("im4gn.8xlarge"),
+    Literal("im4gn.16xlarge"),
+    Literal("inf1.xlarge"),
+    Literal("inf1.2xlarge"),
+    Literal("inf1.6xlarge"),
+    Literal("inf1.24xlarge"),
+    Literal("is4gen.medium"),
+    Literal("is4gen.large"),
+    Literal("is4gen.xlarge"),
+    Literal("is4gen.2xlarge"),
+    Literal("is4gen.4xlarge"),
+    Literal("is4gen.8xlarge"),
+    Literal("m1.small"),
+    Literal("m1.medium"),
+    Literal("m1.large"),
+    Literal("m1.xlarge"),
+    Literal("m2.xlarge"),
+    Literal("m2.2xlarge"),
+    Literal("m2.4xlarge"),
+    Literal("m3.medium"),
+    Literal("m3.large"),
+    Literal("m3.xlarge"),
+    Literal("m3.2xlarge"),
+    Literal("m4.large"),
+    Literal("m4.xlarge"),
+    Literal("m4.2xlarge"),
+    Literal("m4.4xlarge"),
+    Literal("m4.10xlarge"),
+    Literal("m4.16xlarge"),
+    Literal("m5.large"),
+    Literal("m5.xlarge"),
+    Literal("m5.2xlarge"),
+    Literal("m5.4xlarge"),
+    Literal("m5.8xlarge"),
+    Literal("m5.12xlarge"),
+    Literal("m5.16xlarge"),
+    Literal("m5.24xlarge"),
+    Literal("m5.metal"),
+    Literal("m5a.large"),
+    Literal("m5a.xlarge"),
+    Literal("m5a.2xlarge"),
+    Literal("m5a.4xlarge"),
+    Literal("m5a.8xlarge"),
+    Literal("m5a.12xlarge"),
+    Literal("m5a.16xlarge"),
+    Literal("m5a.24xlarge"),
+    Literal("m5ad.large"),
+    Literal("m5ad.xlarge"),
+    Literal("m5ad.2xlarge"),
+    Literal("m5ad.4xlarge"),
+    Literal("m5ad.8xlarge"),
+    Literal("m5ad.12xlarge"),
+    Literal("m5ad.16xlarge"),
+    Literal("m5ad.24xlarge"),
+    Literal("m5d.large"),
+    Literal("m5d.xlarge"),
+    Literal("m5d.2xlarge"),
+    Literal("m5d.4xlarge"),
+    Literal("m5d.8xlarge"),
+    Literal("m5d.12xlarge"),
+    Literal("m5d.16xlarge"),
+    Literal("m5d.24xlarge"),
+    Literal("m5d.metal"),
+    Literal("m5dn.large"),
+    Literal("m5dn.xlarge"),
+    Literal("m5dn.2xlarge"),
+    Literal("m5dn.4xlarge"),
+    Literal("m5dn.8xlarge"),
+    Literal("m5dn.12xlarge"),
+    Literal("m5dn.16xlarge"),
+    Literal("m5dn.24xlarge"),
+    Literal("m5dn.metal"),
+    Literal("m5n.large"),
+    Literal("m5n.xlarge"),
+    Literal("m5n.2xlarge"),
+    Literal("m5n.4xlarge"),
+    Literal("m5n.8xlarge"),
+    Literal("m5n.12xlarge"),
+    Literal("m5n.16xlarge"),
+    Literal("m5n.24xlarge"),
+    Literal("m5n.metal"),
+    Literal("m5zn.large"),
+    Literal("m5zn.xlarge"),
+    Literal("m5zn.2xlarge"),
+    Literal("m5zn.3xlarge"),
+    Literal("m5zn.6xlarge"),
+    Literal("m5zn.12xlarge"),
+    Literal("m5zn.metal"),
+    Literal("m6a.large"),
+    Literal("m6a.xlarge"),
+    Literal("m6a.2xlarge"),
+    Literal("m6a.4xlarge"),
+    Literal("m6a.8xlarge"),
+    Literal("m6a.12xlarge"),
+    Literal("m6a.16xlarge"),
+    Literal("m6a.24xlarge"),
+    Literal("m6a.32xlarge"),
+    Literal("m6a.48xlarge"),
+    Literal("m6g.metal"),
+    Literal("m6g.medium"),
+    Literal("m6g.large"),
+    Literal("m6g.xlarge"),
+    Literal("m6g.2xlarge"),
+    Literal("m6g.4xlarge"),
+    Literal("m6g.8xlarge"),
+    Literal("m6g.12xlarge"),
+    Literal("m6g.16xlarge"),
+    Literal("m6gd.metal"),
+    Literal("m6gd.medium"),
+    Literal("m6gd.large"),
+    Literal("m6gd.xlarge"),
+    Literal("m6gd.2xlarge"),
+    Literal("m6gd.4xlarge"),
+    Literal("m6gd.8xlarge"),
+    Literal("m6gd.12xlarge"),
+    Literal("m6gd.16xlarge"),
+    Literal("m6i.large"),
+    Literal("m6i.xlarge"),
+    Literal("m6i.2xlarge"),
+    Literal("m6i.4xlarge"),
+    Literal("m6i.8xlarge"),
+    Literal("m6i.12xlarge"),
+    Literal("m6i.16xlarge"),
+    Literal("m6i.24xlarge"),
+    Literal("m6i.32xlarge"),
+    Literal("m6i.metal"),
+    Literal("mac1.metal"),
+    Literal("p2.xlarge"),
+    Literal("p2.8xlarge"),
+    Literal("p2.16xlarge"),
+    Literal("p3.2xlarge"),
+    Literal("p3.8xlarge"),
+    Literal("p3.16xlarge"),
+    Literal("p3dn.24xlarge"),
+    Literal("p4d.24xlarge"),
+    Literal("r3.large"),
+    Literal("r3.xlarge"),
+    Literal("r3.2xlarge"),
+    Literal("r3.4xlarge"),
+    Literal("r3.8xlarge"),
+    Literal("r4.large"),
+    Literal("r4.xlarge"),
+    Literal("r4.2xlarge"),
+    Literal("r4.4xlarge"),
+    Literal("r4.8xlarge"),
+    Literal("r4.16xlarge"),
+    Literal("r5.large"),
+    Literal("r5.xlarge"),
+    Literal("r5.2xlarge"),
+    Literal("r5.4xlarge"),
+    Literal("r5.8xlarge"),
+    Literal("r5.12xlarge"),
+    Literal("r5.16xlarge"),
+    Literal("r5.24xlarge"),
+    Literal("r5.metal"),
+    Literal("r5a.large"),
+    Literal("r5a.xlarge"),
+    Literal("r5a.2xlarge"),
+    Literal("r5a.4xlarge"),
+    Literal("r5a.8xlarge"),
+    Literal("r5a.12xlarge"),
+    Literal("r5a.16xlarge"),
+    Literal("r5a.24xlarge"),
+    Literal("r5ad.large"),
+    Literal("r5ad.xlarge"),
+    Literal("r5ad.2xlarge"),
+    Literal("r5ad.4xlarge"),
+    Literal("r5ad.8xlarge"),
+    Literal("r5ad.12xlarge"),
+    Literal("r5ad.16xlarge"),
+    Literal("r5ad.24xlarge"),
+    Literal("r5b.large"),
+    Literal("r5b.xlarge"),
+    Literal("r5b.2xlarge"),
+    Literal("r5b.4xlarge"),
+    Literal("r5b.8xlarge"),
+    Literal("r5b.12xlarge"),
+    Literal("r5b.16xlarge"),
+    Literal("r5b.24xlarge"),
+    Literal("r5b.metal"),
+    Literal("r5d.large"),
+    Literal("r5d.xlarge"),
+    Literal("r5d.2xlarge"),
+    Literal("r5d.4xlarge"),
+    Literal("r5d.8xlarge"),
+    Literal("r5d.12xlarge"),
+    Literal("r5d.16xlarge"),
+    Literal("r5d.24xlarge"),
+    Literal("r5d.metal"),
+    Literal("r5dn.large"),
+    Literal("r5dn.xlarge"),
+    Literal("r5dn.2xlarge"),
+    Literal("r5dn.4xlarge"),
+    Literal("r5dn.8xlarge"),
+    Literal("r5dn.12xlarge"),
+    Literal("r5dn.16xlarge"),
+    Literal("r5dn.24xlarge"),
+    Literal("r5dn.metal"),
+    Literal("r5n.large"),
+    Literal("r5n.xlarge"),
+    Literal("r5n.2xlarge"),
+    Literal("r5n.4xlarge"),
+    Literal("r5n.8xlarge"),
+    Literal("r5n.12xlarge"),
+    Literal("r5n.16xlarge"),
+    Literal("r5n.24xlarge"),
+    Literal("r5n.metal"),
+    Literal("r6g.medium"),
+    Literal("r6g.large"),
+    Literal("r6g.xlarge"),
+    Literal("r6g.2xlarge"),
+    Literal("r6g.4xlarge"),
+    Literal("r6g.8xlarge"),
+    Literal("r6g.12xlarge"),
+    Literal("r6g.16xlarge"),
+    Literal("r6g.metal"),
+    Literal("r6gd.medium"),
+    Literal("r6gd.large"),
+    Literal("r6gd.xlarge"),
+    Literal("r6gd.2xlarge"),
+    Literal("r6gd.4xlarge"),
+    Literal("r6gd.8xlarge"),
+    Literal("r6gd.12xlarge"),
+    Literal("r6gd.16xlarge"),
+    Literal("r6gd.metal"),
+    Literal("r6i.large"),
+    Literal("r6i.xlarge"),
+    Literal("r6i.2xlarge"),
+    Literal("r6i.4xlarge"),
+    Literal("r6i.8xlarge"),
+    Literal("r6i.12xlarge"),
+    Literal("r6i.16xlarge"),
+    Literal("r6i.24xlarge"),
+    Literal("r6i.32xlarge"),
+    Literal("r6i.metal"),
+    Literal("t1.micro"),
+    Literal("t2.nano"),
+    Literal("t2.micro"),
+    Literal("t2.small"),
+    Literal("t2.medium"),
+    Literal("t2.large"),
+    Literal("t2.xlarge"),
+    Literal("t2.2xlarge"),
+    Literal("t3.nano"),
+    Literal("t3.micro"),
+    Literal("t3.small"),
+    Literal("t3.medium"),
+    Literal("t3.large"),
+    Literal("t3.xlarge"),
+    Literal("t3.2xlarge"),
+    Literal("t3a.nano"),
+    Literal("t3a.micro"),
+    Literal("t3a.small"),
+    Literal("t3a.medium"),
+    Literal("t3a.large"),
+    Literal("t3a.xlarge"),
+    Literal("t3a.2xlarge"),
+    Literal("t4g.nano"),
+    Literal("t4g.micro"),
+    Literal("t4g.small"),
+    Literal("t4g.medium"),
+    Literal("t4g.large"),
+    Literal("t4g.xlarge"),
+    Literal("t4g.2xlarge"),
+    Literal("u-6tb1.56xlarge"),
+    Literal("u-6tb1.112xlarge"),
+    Literal("u-9tb1.112xlarge"),
+    Literal("u-12tb1.112xlarge"),
+    Literal("u-6tb1.metal"),
+    Literal("u-9tb1.metal"),
+    Literal("u-12tb1.metal"),
+    Literal("u-18tb1.metal"),
+    Literal("u-24tb1.metal"),
+    Literal("vt1.3xlarge"),
+    Literal("vt1.6xlarge"),
+    Literal("vt1.24xlarge"),
+    Literal("x1.16xlarge"),
+    Literal("x1.32xlarge"),
+    Literal("x1e.xlarge"),
+    Literal("x1e.2xlarge"),
+    Literal("x1e.4xlarge"),
+    Literal("x1e.8xlarge"),
+    Literal("x1e.16xlarge"),
+    Literal("x1e.32xlarge"),
+    Literal("x2iezn.2xlarge"),
+    Literal("x2iezn.4xlarge"),
+    Literal("x2iezn.6xlarge"),
+    Literal("x2iezn.8xlarge"),
+    Literal("x2iezn.12xlarge"),
+    Literal("x2iezn.metal"),
+    Literal("x2gd.medium"),
+    Literal("x2gd.large"),
+    Literal("x2gd.xlarge"),
+    Literal("x2gd.2xlarge"),
+    Literal("x2gd.4xlarge"),
+    Literal("x2gd.8xlarge"),
+    Literal("x2gd.12xlarge"),
+    Literal("x2gd.16xlarge"),
+    Literal("x2gd.metal"),
+    Literal("z1d.large"),
+    Literal("z1d.xlarge"),
+    Literal("z1d.2xlarge"),
+    Literal("z1d.3xlarge"),
+    Literal("z1d.6xlarge"),
+    Literal("z1d.12xlarge"),
+    Literal("z1d.metal"),
+    Literal("x2idn.16xlarge"),
+    Literal("x2idn.24xlarge"),
+    Literal("x2idn.32xlarge"),
+    Literal("x2iedn.xlarge"),
+    Literal("x2iedn.2xlarge"),
+    Literal("x2iedn.4xlarge"),
+    Literal("x2iedn.8xlarge"),
+    Literal("x2iedn.16xlarge"),
+    Literal("x2iedn.24xlarge"),
+    Literal("x2iedn.32xlarge"),
+    Literal("c6a.large"),
+    Literal("c6a.xlarge"),
+    Literal("c6a.2xlarge"),
+    Literal("c6a.4xlarge"),
+    Literal("c6a.8xlarge"),
+    Literal("c6a.12xlarge"),
+    Literal("c6a.16xlarge"),
+    Literal("c6a.24xlarge"),
+    Literal("c6a.32xlarge"),
+    Literal("c6a.48xlarge"),
+    Literal("c6a.metal"),
+    Literal("m6a.metal"),
+    Literal("i4i.large"),
+    Literal("i4i.xlarge"),
+    Literal("i4i.2xlarge"),
+    Literal("i4i.4xlarge"),
+    Literal("i4i.8xlarge"),
+    Literal("i4i.16xlarge"),
+    Literal("i4i.32xlarge"),
+    Literal("i4i.metal"),
+    Literal("x2idn.metal"),
+    Literal("x2iedn.metal"),
+    Literal("c7g.medium"),
+    Literal("c7g.large"),
+    Literal("c7g.xlarge"),
+    Literal("c7g.2xlarge"),
+    Literal("c7g.4xlarge"),
+    Literal("c7g.8xlarge"),
+    Literal("c7g.12xlarge"),
+    Literal("c7g.16xlarge"),
+    Literal("mac2.metal"),
+    Literal("c6id.large"),
+    Literal("c6id.xlarge"),
+    Literal("c6id.2xlarge"),
+    Literal("c6id.4xlarge"),
+    Literal("c6id.8xlarge"),
+    Literal("c6id.12xlarge"),
+    Literal("c6id.16xlarge"),
+    Literal("c6id.24xlarge"),
+    Literal("c6id.32xlarge"),
+    Literal("c6id.metal"),
+    Literal("m6id.large"),
+    Literal("m6id.xlarge"),
+    Literal("m6id.2xlarge"),
+    Literal("m6id.4xlarge"),
+    Literal("m6id.8xlarge"),
+    Literal("m6id.12xlarge"),
+    Literal("m6id.16xlarge"),
+    Literal("m6id.24xlarge"),
+    Literal("m6id.32xlarge"),
+    Literal("m6id.metal"),
+    Literal("r6id.large"),
+    Literal("r6id.xlarge"),
+    Literal("r6id.2xlarge"),
+    Literal("r6id.4xlarge"),
+    Literal("r6id.8xlarge"),
+    Literal("r6id.12xlarge"),
+    Literal("r6id.16xlarge"),
+    Literal("r6id.24xlarge"),
+    Literal("r6id.32xlarge"),
+    Literal("r6id.metal"),
+    Literal("r6a.large"),
+    Literal("r6a.xlarge"),
+    Literal("r6a.2xlarge"),
+    Literal("r6a.4xlarge"),
+    Literal("r6a.8xlarge"),
+    Literal("r6a.12xlarge"),
+    Literal("r6a.16xlarge"),
+    Literal("r6a.24xlarge"),
+    Literal("r6a.32xlarge"),
+    Literal("r6a.48xlarge"),
+    Literal("r6a.metal"),
+    Literal("p4de.24xlarge"),
+    Literal("u-3tb1.56xlarge"),
+    Literal("u-18tb1.112xlarge"),
+    Literal("u-24tb1.112xlarge"),
+    Literal("trn1.2xlarge"),
+    Literal("trn1.32xlarge"),
+    Literal("hpc6id.32xlarge"),
+    Literal("c6in.large"),
+    Literal("c6in.xlarge"),
+    Literal("c6in.2xlarge"),
+    Literal("c6in.4xlarge"),
+    Literal("c6in.8xlarge"),
+    Literal("c6in.12xlarge"),
+    Literal("c6in.16xlarge"),
+    Literal("c6in.24xlarge"),
+    Literal("c6in.32xlarge"),
+    Literal("m6in.large"),
+    Literal("m6in.xlarge"),
+    Literal("m6in.2xlarge"),
+    Literal("m6in.4xlarge"),
+    Literal("m6in.8xlarge"),
+    Literal("m6in.12xlarge"),
+    Literal("m6in.16xlarge"),
+    Literal("m6in.24xlarge"),
+    Literal("m6in.32xlarge"),
+    Literal("m6idn.large"),
+    Literal("m6idn.xlarge"),
+    Literal("m6idn.2xlarge"),
+    Literal("m6idn.4xlarge"),
+    Literal("m6idn.8xlarge"),
+    Literal("m6idn.12xlarge"),
+    Literal("m6idn.16xlarge"),
+    Literal("m6idn.24xlarge"),
+    Literal("m6idn.32xlarge"),
+    Literal("r6in.large"),
+    Literal("r6in.xlarge"),
+    Literal("r6in.2xlarge"),
+    Literal("r6in.4xlarge"),
+    Literal("r6in.8xlarge"),
+    Literal("r6in.12xlarge"),
+    Literal("r6in.16xlarge"),
+    Literal("r6in.24xlarge"),
+    Literal("r6in.32xlarge"),
+    Literal("r6idn.large"),
+    Literal("r6idn.xlarge"),
+    Literal("r6idn.2xlarge"),
+    Literal("r6idn.4xlarge"),
+    Literal("r6idn.8xlarge"),
+    Literal("r6idn.12xlarge"),
+    Literal("r6idn.16xlarge"),
+    Literal("r6idn.24xlarge"),
+    Literal("r6idn.32xlarge"),
+    Literal("c7g.metal"),
+    Literal("m7g.medium"),
+    Literal("m7g.large"),
+    Literal("m7g.xlarge"),
+    Literal("m7g.2xlarge"),
+    Literal("m7g.4xlarge"),
+    Literal("m7g.8xlarge"),
+    Literal("m7g.12xlarge"),
+    Literal("m7g.16xlarge"),
+    Literal("m7g.metal"),
+    Literal("r7g.medium"),
+    Literal("r7g.large"),
+    Literal("r7g.xlarge"),
+    Literal("r7g.2xlarge"),
+    Literal("r7g.4xlarge"),
+    Literal("r7g.8xlarge"),
+    Literal("r7g.12xlarge"),
+    Literal("r7g.16xlarge"),
+    Literal("r7g.metal"),
+    Literal("c6in.metal"),
+    Literal("m6in.metal"),
+    Literal("m6idn.metal"),
+    Literal("r6in.metal"),
+    Literal("r6idn.metal"),
+    Literal("inf2.xlarge"),
+    Literal("inf2.8xlarge"),
+    Literal("inf2.24xlarge"),
+    Literal("inf2.48xlarge"),
+    Literal("trn1n.32xlarge"),
+    Literal("i4g.large"),
+    Literal("i4g.xlarge"),
+    Literal("i4g.2xlarge"),
+    Literal("i4g.4xlarge"),
+    Literal("i4g.8xlarge"),
+    Literal("i4g.16xlarge"),
+    Literal("hpc7g.4xlarge"),
+    Literal("hpc7g.8xlarge"),
+    Literal("hpc7g.16xlarge"),
+    Literal("c7gn.medium"),
+    Literal("c7gn.large"),
+    Literal("c7gn.xlarge"),
+    Literal("c7gn.2xlarge"),
+    Literal("c7gn.4xlarge"),
+    Literal("c7gn.8xlarge"),
+    Literal("c7gn.12xlarge"),
+    Literal("c7gn.16xlarge"),
+    Literal("p5.48xlarge"),
+    Literal("m7i.large"),
+    Literal("m7i.xlarge"),
+    Literal("m7i.2xlarge"),
+    Literal("m7i.4xlarge"),
+    Literal("m7i.8xlarge"),
+    Literal("m7i.12xlarge"),
+    Literal("m7i.16xlarge"),
+    Literal("m7i.24xlarge"),
+    Literal("m7i.48xlarge"),
+    Literal("m7i-flex.large"),
+    Literal("m7i-flex.xlarge"),
+    Literal("m7i-flex.2xlarge"),
+    Literal("m7i-flex.4xlarge"),
+    Literal("m7i-flex.8xlarge"),
+    Literal("m7a.medium"),
+    Literal("m7a.large"),
+    Literal("m7a.xlarge"),
+    Literal("m7a.2xlarge"),
+    Literal("m7a.4xlarge"),
+    Literal("m7a.8xlarge"),
+    Literal("m7a.12xlarge"),
+    Literal("m7a.16xlarge"),
+    Literal("m7a.24xlarge"),
+    Literal("m7a.32xlarge"),
+    Literal("m7a.48xlarge"),
+    Literal("m7a.metal-48xl"),
+    Literal("hpc7a.12xlarge"),
+    Literal("hpc7a.24xlarge"),
+    Literal("hpc7a.48xlarge"),
+    Literal("hpc7a.96xlarge"),
+    Literal("c7gd.medium"),
+    Literal("c7gd.large"),
+    Literal("c7gd.xlarge"),
+    Literal("c7gd.2xlarge"),
+    Literal("c7gd.4xlarge"),
+    Literal("c7gd.8xlarge"),
+    Literal("c7gd.12xlarge"),
+    Literal("c7gd.16xlarge"),
+    Literal("m7gd.medium"),
+    Literal("m7gd.large"),
+    Literal("m7gd.xlarge"),
+    Literal("m7gd.2xlarge"),
+    Literal("m7gd.4xlarge"),
+    Literal("m7gd.8xlarge"),
+    Literal("m7gd.12xlarge"),
+    Literal("m7gd.16xlarge"),
+    Literal("r7gd.medium"),
+    Literal("r7gd.large"),
+    Literal("r7gd.xlarge"),
+    Literal("r7gd.2xlarge"),
+    Literal("r7gd.4xlarge"),
+    Literal("r7gd.8xlarge"),
+    Literal("r7gd.12xlarge"),
+    Literal("r7gd.16xlarge"),
+    Literal("r7a.medium"),
+    Literal("r7a.large"),
+    Literal("r7a.xlarge"),
+    Literal("r7a.2xlarge"),
+    Literal("r7a.4xlarge"),
+    Literal("r7a.8xlarge"),
+    Literal("r7a.12xlarge"),
+    Literal("r7a.16xlarge"),
+    Literal("r7a.24xlarge"),
+    Literal("r7a.32xlarge"),
+    Literal("r7a.48xlarge"),
+    Literal("c7i.large"),
+    Literal("c7i.xlarge"),
+    Literal("c7i.2xlarge"),
+    Literal("c7i.4xlarge"),
+    Literal("c7i.8xlarge"),
+    Literal("c7i.12xlarge"),
+    Literal("c7i.16xlarge"),
+    Literal("c7i.24xlarge"),
+    Literal("c7i.48xlarge"),
+    Literal("mac2-m2pro.metal"),
+    Literal("r7iz.large"),
+    Literal("r7iz.xlarge"),
+    Literal("r7iz.2xlarge"),
+    Literal("r7iz.4xlarge"),
+    Literal("r7iz.8xlarge"),
+    Literal("r7iz.12xlarge"),
+    Literal("r7iz.16xlarge"),
+    Literal("r7iz.32xlarge"),
+    Literal("c7a.medium"),
+    Literal("c7a.large"),
+    Literal("c7a.xlarge"),
+    Literal("c7a.2xlarge"),
+    Literal("c7a.4xlarge"),
+    Literal("c7a.8xlarge"),
+    Literal("c7a.12xlarge"),
+    Literal("c7a.16xlarge"),
+    Literal("c7a.24xlarge"),
+    Literal("c7a.32xlarge"),
+    Literal("c7a.48xlarge"),
+    Literal("c7a.metal-48xl"),
+    Literal("r7a.metal-48xl"),
+    Literal("r7i.large"),
+    Literal("r7i.xlarge"),
+    Literal("r7i.2xlarge"),
+    Literal("r7i.4xlarge"),
+    Literal("r7i.8xlarge"),
+    Literal("r7i.12xlarge"),
+    Literal("r7i.16xlarge"),
+    Literal("r7i.24xlarge"),
+    Literal("r7i.48xlarge"),
+    Literal("dl2q.24xlarge"),
+    Literal("mac2-m2.metal"),
+    Literal("i4i.12xlarge"),
+    Literal("i4i.24xlarge"),
+    Literal("c7i.metal-24xl"),
+    Literal("c7i.metal-48xl"),
+    Literal("m7i.metal-24xl"),
+    Literal("m7i.metal-48xl"),
+    Literal("r7i.metal-24xl"),
+    Literal("r7i.metal-48xl"),
+    Literal("r7iz.metal-16xl"),
+    Literal("r7iz.metal-32xl"),
+    Literal("c7gd.metal"),
+    Literal("m7gd.metal"),
+    Literal("r7gd.metal"),
+    Literal("g6.xlarge"),
+    Literal("g6.2xlarge"),
+    Literal("g6.4xlarge"),
+    Literal("g6.8xlarge"),
+    Literal("g6.12xlarge"),
+    Literal("g6.16xlarge"),
+    Literal("g6.24xlarge"),
+    Literal("g6.48xlarge"),
+    Literal("gr6.4xlarge"),
+    Literal("gr6.8xlarge"),
+    Literal("c7i-flex.large"),
+    Literal("c7i-flex.xlarge"),
+    Literal("c7i-flex.2xlarge"),
+    Literal("c7i-flex.4xlarge"),
+    Literal("c7i-flex.8xlarge"),
+    Literal("u7i-12tb.224xlarge"),
+    Literal("u7in-16tb.224xlarge"),
+    Literal("u7in-24tb.224xlarge"),
+    Literal("u7in-32tb.224xlarge"),
+    Literal("u7ib-12tb.224xlarge"),
+    Literal("c7gn.metal"),
+    Literal("r8g.medium"),
+    Literal("r8g.large"),
+    Literal("r8g.xlarge"),
+    Literal("r8g.2xlarge"),
+    Literal("r8g.4xlarge"),
+    Literal("r8g.8xlarge"),
+    Literal("r8g.12xlarge"),
+    Literal("r8g.16xlarge"),
+    Literal("r8g.24xlarge"),
+    Literal("r8g.48xlarge"),
+    Literal("r8g.metal-24xl"),
+    Literal("r8g.metal-48xl"),
+    Literal("mac2-m1ultra.metal"),
+    Literal("g6e.xlarge"),
+    Literal("g6e.2xlarge"),
+    Literal("g6e.4xlarge"),
+    Literal("g6e.8xlarge"),
+    Literal("g6e.12xlarge"),
+    Literal("g6e.16xlarge"),
+    Literal("g6e.24xlarge"),
+    Literal("g6e.48xlarge"),
+    Literal("c8g.medium"),
+    Literal("c8g.large"),
+    Literal("c8g.xlarge"),
+    Literal("c8g.2xlarge"),
+    Literal("c8g.4xlarge"),
+    Literal("c8g.8xlarge"),
+    Literal("c8g.12xlarge"),
+    Literal("c8g.16xlarge"),
+    Literal("c8g.24xlarge"),
+    Literal("c8g.48xlarge"),
+    Literal("c8g.metal-24xl"),
+    Literal("c8g.metal-48xl"),
+    Literal("m8g.medium"),
+    Literal("m8g.large"),
+    Literal("m8g.xlarge"),
+    Literal("m8g.2xlarge"),
+    Literal("m8g.4xlarge"),
+    Literal("m8g.8xlarge"),
+    Literal("m8g.12xlarge"),
+    Literal("m8g.16xlarge"),
+    Literal("m8g.24xlarge"),
+    Literal("m8g.48xlarge"),
+    Literal("m8g.metal-24xl"),
+    Literal("m8g.metal-48xl"),
+    Literal("x8g.medium"),
+    Literal("x8g.large"),
+    Literal("x8g.xlarge"),
+    Literal("x8g.2xlarge"),
+    Literal("x8g.4xlarge"),
+    Literal("x8g.8xlarge"),
+    Literal("x8g.12xlarge"),
+    Literal("x8g.16xlarge"),
+    Literal("x8g.24xlarge"),
+    Literal("x8g.48xlarge"),
+    Literal("x8g.metal-24xl"),
+    Literal("x8g.metal-48xl"),
+    Literal("i7ie.large"),
+    Literal("i7ie.xlarge"),
+    Literal("i7ie.2xlarge"),
+    Literal("i7ie.3xlarge"),
+    Literal("i7ie.6xlarge"),
+    Literal("i7ie.12xlarge"),
+    Literal("i7ie.18xlarge"),
+    Literal("i7ie.24xlarge"),
+    Literal("i7ie.48xlarge"),
+    Literal("i8g.large"),
+    Literal("i8g.xlarge"),
+    Literal("i8g.2xlarge"),
+    Literal("i8g.4xlarge"),
+    Literal("i8g.8xlarge"),
+    Literal("i8g.12xlarge"),
+    Literal("i8g.16xlarge"),
+    Literal("i8g.24xlarge"),
+    Literal("i8g.metal-24xl"),
+    Literal("u7i-6tb.112xlarge"),
+    Literal("u7i-8tb.112xlarge"),
+    Literal("u7inh-32tb.480xlarge"),
+    Literal("p5e.48xlarge"),
+    Literal("p5en.48xlarge"),
+    Literal("f2.12xlarge"),
+    Literal("f2.48xlarge"),
+    Literal("trn2.48xlarge"),
+    Literal("c7i-flex.12xlarge"),
+    Literal("c7i-flex.16xlarge"),
+    Literal("m7i-flex.12xlarge"),
+    Literal("m7i-flex.16xlarge"),
+    Literal("i7ie.metal-24xl"),
+    Literal("i7ie.metal-48xl"),
+    Literal("i8g.48xlarge"),
+    Literal("c8gd.medium"),
+    Literal("c8gd.large"),
+    Literal("c8gd.xlarge"),
+    Literal("c8gd.2xlarge"),
+    Literal("c8gd.4xlarge"),
+    Literal("c8gd.8xlarge"),
+    Literal("c8gd.12xlarge"),
+    Literal("c8gd.16xlarge"),
+    Literal("c8gd.24xlarge"),
+    Literal("c8gd.48xlarge"),
+    Literal("c8gd.metal-24xl"),
+    Literal("c8gd.metal-48xl"),
+    Literal("i7i.large"),
+    Literal("i7i.xlarge"),
+    Literal("i7i.2xlarge"),
+    Literal("i7i.4xlarge"),
+    Literal("i7i.8xlarge"),
+    Literal("i7i.12xlarge"),
+    Literal("i7i.16xlarge"),
+    Literal("i7i.24xlarge"),
+    Literal("i7i.48xlarge"),
+    Literal("i7i.metal-24xl"),
+    Literal("i7i.metal-48xl"),
+    Literal("p6-b200.48xlarge"),
+    Literal("m8gd.medium"),
+    Literal("m8gd.large"),
+    Literal("m8gd.xlarge"),
+    Literal("m8gd.2xlarge"),
+    Literal("m8gd.4xlarge"),
+    Literal("m8gd.8xlarge"),
+    Literal("m8gd.12xlarge"),
+    Literal("m8gd.16xlarge"),
+    Literal("m8gd.24xlarge"),
+    Literal("m8gd.48xlarge"),
+    Literal("m8gd.metal-24xl"),
+    Literal("m8gd.metal-48xl"),
+    Literal("r8gd.medium"),
+    Literal("r8gd.large"),
+    Literal("r8gd.xlarge"),
+    Literal("r8gd.2xlarge"),
+    Literal("r8gd.4xlarge"),
+    Literal("r8gd.8xlarge"),
+    Literal("r8gd.12xlarge"),
+    Literal("r8gd.16xlarge"),
+    Literal("r8gd.24xlarge"),
+    Literal("r8gd.48xlarge"),
+    Literal("r8gd.metal-24xl"),
+    Literal("r8gd.metal-48xl"),
+    Literal("c8gn.medium"),
+    Literal("c8gn.large"),
+    Literal("c8gn.xlarge"),
+    Literal("c8gn.2xlarge"),
+    Literal("c8gn.4xlarge"),
+    Literal("c8gn.8xlarge"),
+    Literal("c8gn.12xlarge"),
+    Literal("c8gn.16xlarge"),
+    Literal("c8gn.24xlarge"),
+    Literal("c8gn.48xlarge"),
+    Literal("c8gn.metal-24xl"),
+    Literal("c8gn.metal-48xl"),
+    Literal("f2.6xlarge"),
+    Literal("p6e-gb200.36xlarge"),
+    Literal("g6f.large"),
+    Literal("g6f.xlarge"),
+    Literal("g6f.2xlarge"),
+    Literal("g6f.4xlarge"),
+    Literal("gr6f.4xlarge"),
+    Literal("p5.4xlarge"),
+    Literal("r8i.large"),
+    Literal("r8i.xlarge"),
+    Literal("r8i.2xlarge"),
+    Literal("r8i.4xlarge"),
+    Literal("r8i.8xlarge"),
+    Literal("r8i.12xlarge"),
+    Literal("r8i.16xlarge"),
+    Literal("r8i.24xlarge"),
+    Literal("r8i.32xlarge"),
+    Literal("r8i.48xlarge"),
+    Literal("r8i.96xlarge"),
+    Literal("r8i.metal-48xl"),
+    Literal("r8i.metal-96xl"),
+    Literal("r8i-flex.large"),
+    Literal("r8i-flex.xlarge"),
+    Literal("r8i-flex.2xlarge"),
+    Literal("r8i-flex.4xlarge"),
+    Literal("r8i-flex.8xlarge"),
+    Literal("r8i-flex.12xlarge"),
+    Literal("r8i-flex.16xlarge"),
+    Literal("m8i.large"),
+    Literal("m8i.xlarge"),
+    Literal("m8i.2xlarge"),
+    Literal("m8i.4xlarge"),
+    Literal("m8i.8xlarge"),
+    Literal("m8i.12xlarge"),
+    Literal("m8i.16xlarge"),
+    Literal("m8i.24xlarge"),
+    Literal("m8i.32xlarge"),
+    Literal("m8i.48xlarge"),
+    Literal("m8i.96xlarge"),
+    Literal("m8i.metal-48xl"),
+    Literal("m8i.metal-96xl"),
+    Literal("m8i-flex.large"),
+    Literal("m8i-flex.xlarge"),
+    Literal("m8i-flex.2xlarge"),
+    Literal("m8i-flex.4xlarge"),
+    Literal("m8i-flex.8xlarge"),
+    Literal("m8i-flex.12xlarge"),
+    Literal("m8i-flex.16xlarge"),
+    Literal("i8ge.large"),
+    Literal("i8ge.xlarge"),
+    Literal("i8ge.2xlarge"),
+    Literal("i8ge.3xlarge"),
+    Literal("i8ge.6xlarge"),
+    Literal("i8ge.12xlarge"),
+    Literal("i8ge.18xlarge"),
+    Literal("i8ge.24xlarge"),
+    Literal("i8ge.48xlarge"),
+    Literal("i8ge.metal-24xl"),
+    Literal("i8ge.metal-48xl"),
+    Literal("mac-m4.metal"),
+    Literal("mac-m4pro.metal"),
+    Literal("r8gn.medium"),
+    Literal("r8gn.large"),
+    Literal("r8gn.xlarge"),
+    Literal("r8gn.2xlarge"),
+    Literal("r8gn.4xlarge"),
+    Literal("r8gn.8xlarge"),
+    Literal("r8gn.12xlarge"),
+    Literal("r8gn.16xlarge"),
+    Literal("r8gn.24xlarge"),
+    Literal("r8gn.48xlarge"),
+    Literal("r8gn.metal-24xl"),
+    Literal("r8gn.metal-48xl"),
+    Literal("c8i.large"),
+    Literal("c8i.xlarge"),
+    Literal("c8i.2xlarge"),
+    Literal("c8i.4xlarge"),
+    Literal("c8i.8xlarge"),
+    Literal("c8i.12xlarge"),
+    Literal("c8i.16xlarge"),
+    Literal("c8i.24xlarge"),
+    Literal("c8i.32xlarge"),
+    Literal("c8i.48xlarge"),
+    Literal("c8i.96xlarge"),
+    Literal("c8i.metal-48xl"),
+    Literal("c8i.metal-96xl"),
+    Literal("c8i-flex.large"),
+    Literal("c8i-flex.xlarge"),
+    Literal("c8i-flex.2xlarge"),
+    Literal("c8i-flex.4xlarge"),
+    Literal("c8i-flex.8xlarge"),
+    Literal("c8i-flex.12xlarge"),
+    Literal("c8i-flex.16xlarge"),
+    Literal("r8gb.medium"),
+    Literal("r8gb.large"),
+    Literal("r8gb.xlarge"),
+    Literal("r8gb.2xlarge"),
+    Literal("r8gb.4xlarge"),
+    Literal("r8gb.8xlarge"),
+    Literal("r8gb.12xlarge"),
+    Literal("r8gb.16xlarge"),
+    Literal("r8gb.24xlarge"),
+    Literal("r8gb.metal-24xl"),
+    Literal("m8a.medium"),
+    Literal("m8a.large"),
+    Literal("m8a.xlarge"),
+    Literal("m8a.2xlarge"),
+    Literal("m8a.4xlarge"),
+    Literal("m8a.8xlarge"),
+    Literal("m8a.12xlarge"),
+    Literal("m8a.16xlarge"),
+    Literal("m8a.24xlarge"),
+    Literal("m8a.48xlarge"),
+    Literal("m8a.metal-24xl"),
+    Literal("m8a.metal-48xl"),
+    Literal("trn2.3xlarge"),
+    Literal("r8a.medium"),
+    Literal("r8a.large"),
+    Literal("r8a.xlarge"),
+    Literal("r8a.2xlarge"),
+    Literal("r8a.4xlarge"),
+    Literal("r8a.8xlarge"),
+    Literal("r8a.12xlarge"),
+    Literal("r8a.16xlarge"),
+    Literal("r8a.24xlarge"),
+    Literal("r8a.48xlarge"),
+    Literal("r8a.metal-24xl"),
+    Literal("r8a.metal-48xl"),
+    Literal("p6-b300.48xlarge"),
+    Literal("c8a.medium"),
+    Literal("c8a.large"),
+    Literal("c8a.xlarge"),
+    Literal("c8a.2xlarge"),
+    Literal("c8a.4xlarge"),
+    Literal("c8a.8xlarge"),
+    Literal("c8a.12xlarge"),
+    Literal("c8a.16xlarge"),
+    Literal("c8a.24xlarge"),
+    Literal("c8a.48xlarge"),
+    Literal("c8a.metal-24xl"),
+    Literal("c8a.metal-48xl"),
+    Literal("c8gb.12xlarge"),
+    Literal("c8gb.16xlarge"),
+    Literal("c8gb.24xlarge"),
+    Literal("c8gb.2xlarge"),
+    Literal("c8gb.4xlarge"),
+    Literal("c8gb.8xlarge"),
+    Literal("c8gb.large"),
+    Literal("c8gb.medium"),
+    Literal("c8gb.metal-24xl"),
+    Literal("c8gb.xlarge"),
+    Literal("c8gb.48xlarge"),
+    Literal("c8gb.metal-48xl"),
+    Literal("m8gb.12xlarge"),
+    Literal("m8gb.16xlarge"),
+    Literal("m8gb.24xlarge"),
+    Literal("m8gb.2xlarge"),
+    Literal("m8gb.4xlarge"),
+    Literal("m8gb.8xlarge"),
+    Literal("m8gb.large"),
+    Literal("m8gb.medium"),
+    Literal("m8gb.xlarge"),
+    Literal("m8gb.48xlarge"),
+    Literal("m8gb.metal-24xl"),
+    Literal("m8gb.metal-48xl"),
+    Literal("m8gn.12xlarge"),
+    Literal("m8gn.16xlarge"),
+    Literal("m8gn.24xlarge"),
+    Literal("m8gn.2xlarge"),
+    Literal("m8gn.48xlarge"),
+    Literal("m8gn.4xlarge"),
+    Literal("m8gn.8xlarge"),
+    Literal("m8gn.large"),
+    Literal("m8gn.medium"),
+    Literal("m8gn.xlarge"),
+    Literal("m8gn.metal-24xl"),
+    Literal("m8gn.metal-48xl"),
+    Literal("x8aedz.12xlarge"),
+    Literal("x8aedz.24xlarge"),
+    Literal("x8aedz.3xlarge"),
+    Literal("x8aedz.6xlarge"),
+    Literal("x8aedz.large"),
+    Literal("x8aedz.metal-12xl"),
+    Literal("x8aedz.metal-24xl"),
+    Literal("x8aedz.xlarge"),
+    Literal("m8azn.medium"),
+    Literal("m8azn.large"),
+    Literal("m8azn.xlarge"),
+    Literal("m8azn.3xlarge"),
+    Literal("m8azn.6xlarge"),
+    Literal("m8azn.12xlarge"),
+    Literal("m8azn.24xlarge"),
+    Literal("m8azn.metal-12xl"),
+    Literal("m8azn.metal-24xl"),
+    Literal("x8i.large"),
+    Literal("x8i.xlarge"),
+    Literal("x8i.2xlarge"),
+    Literal("x8i.4xlarge"),
+    Literal("x8i.8xlarge"),
+    Literal("x8i.12xlarge"),
+    Literal("x8i.16xlarge"),
+    Literal("x8i.24xlarge"),
+    Literal("x8i.32xlarge"),
+    Literal("x8i.48xlarge"),
+    Literal("x8i.64xlarge"),
+    Literal("x8i.96xlarge"),
+    Literal("x8i.metal-48xl"),
+    Literal("x8i.metal-96xl"),
+    Literal("mac-m4max.metal"),
+    Literal("g7e.2xlarge"),
+    Literal("g7e.4xlarge"),
+    Literal("g7e.8xlarge"),
+    Literal("g7e.12xlarge"),
+    Literal("g7e.24xlarge"),
+    Literal("g7e.48xlarge"),
+    Literal("r8id.large"),
+    Literal("r8id.xlarge"),
+    Literal("r8id.2xlarge"),
+    Literal("r8id.4xlarge"),
+    Literal("r8id.8xlarge"),
+    Literal("r8id.12xlarge"),
+    Literal("r8id.16xlarge"),
+    Literal("r8id.24xlarge"),
+    Literal("r8id.32xlarge"),
+    Literal("r8id.48xlarge"),
+    Literal("r8id.96xlarge"),
+    Literal("r8id.metal-48xl"),
+    Literal("r8id.metal-96xl"),
+    Literal("c8id.large"),
+    Literal("c8id.xlarge"),
+    Literal("c8id.2xlarge"),
+    Literal("c8id.4xlarge"),
+    Literal("c8id.8xlarge"),
+    Literal("c8id.12xlarge"),
+    Literal("c8id.16xlarge"),
+    Literal("c8id.24xlarge"),
+    Literal("c8id.32xlarge"),
+    Literal("c8id.48xlarge"),
+    Literal("c8id.96xlarge"),
+    Literal("c8id.metal-48xl"),
+    Literal("c8id.metal-96xl"),
+    Literal("m8id.large"),
+    Literal("m8id.xlarge"),
+    Literal("m8id.2xlarge"),
+    Literal("m8id.4xlarge"),
+    Literal("m8id.8xlarge"),
+    Literal("m8id.12xlarge"),
+    Literal("m8id.16xlarge"),
+    Literal("m8id.24xlarge"),
+    Literal("m8id.32xlarge"),
+    Literal("m8id.48xlarge"),
+    Literal("m8id.96xlarge"),
+    Literal("m8id.metal-48xl"),
+    Literal("m8id.metal-96xl"),
+    Literal("hpc8a.96xlarge"),
+    Literal("c8in.large"),
+    Literal("c8in.xlarge"),
+    Literal("c8in.2xlarge"),
+    Literal("c8in.4xlarge"),
+    Literal("c8in.8xlarge"),
+    Literal("c8in.12xlarge"),
+    Literal("c8in.16xlarge"),
+    Literal("c8in.24xlarge"),
+    Literal("c8in.32xlarge"),
+    Literal("c8in.48xlarge"),
+    Literal("c8in.96xlarge"),
+    Literal("c8in.metal-48xl"),
+    Literal("c8in.metal-96xl"),
+    Literal("c8ib.large"),
+    Literal("c8ib.xlarge"),
+    Literal("c8ib.2xlarge"),
+    Literal("c8ib.4xlarge"),
+    Literal("c8ib.8xlarge"),
+    Literal("c8ib.12xlarge"),
+    Literal("c8ib.16xlarge"),
+    Literal("c8ib.24xlarge"),
+    Literal("c8ib.32xlarge"),
+    Literal("c8ib.48xlarge"),
+    Literal("c8ib.96xlarge"),
+    Literal("c8ib.metal-48xl"),
+    Literal("c8ib.metal-96xl"),
+    Literal("r8in.large"),
+    Literal("r8in.xlarge"),
+    Literal("r8in.2xlarge"),
+    Literal("r8in.4xlarge"),
+    Literal("r8in.8xlarge"),
+    Literal("r8in.12xlarge"),
+    Literal("r8in.16xlarge"),
+    Literal("r8in.24xlarge"),
+    Literal("r8in.32xlarge"),
+    Literal("r8in.48xlarge"),
+    Literal("r8in.96xlarge"),
+    Literal("r8ib.large"),
+    Literal("r8ib.xlarge"),
+    Literal("r8ib.2xlarge"),
+    Literal("r8ib.4xlarge"),
+    Literal("r8ib.8xlarge"),
+    Literal("r8ib.12xlarge"),
+    Literal("r8ib.16xlarge"),
+    Literal("r8ib.24xlarge"),
+    Literal("r8ib.32xlarge"),
+    Literal("r8ib.48xlarge"),
+    Literal("r8ib.96xlarge"),
+    Literal("m8in.large"),
+    Literal("m8in.xlarge"),
+    Literal("m8in.2xlarge"),
+    Literal("m8in.4xlarge"),
+    Literal("m8in.8xlarge"),
+    Literal("m8in.12xlarge"),
+    Literal("m8in.16xlarge"),
+    Literal("m8in.24xlarge"),
+    Literal("m8in.32xlarge"),
+    Literal("m8in.48xlarge"),
+    Literal("m8in.96xlarge"),
+    Literal("m8ib.large"),
+    Literal("m8ib.xlarge"),
+    Literal("m8ib.2xlarge"),
+    Literal("m8ib.4xlarge"),
+    Literal("m8ib.8xlarge"),
+    Literal("m8ib.12xlarge"),
+    Literal("m8ib.16xlarge"),
+    Literal("m8ib.24xlarge"),
+    Literal("m8ib.32xlarge"),
+    Literal("m8ib.48xlarge"),
+    Literal("m8ib.96xlarge"),
+    Literal("m8ine.large"),
+    Literal("m8ine.xlarge"),
+    Literal("m8ine.2xlarge"),
+    Literal("m8ine.4xlarge"),
+    Literal("m8ine.8xlarge"),
+    Literal("m8ine.12xlarge"),
+    Literal("c8ine.large"),
+    Literal("c8ine.xlarge"),
+    Literal("c8ine.2xlarge"),
+    Literal("c8ine.4xlarge"),
+    Literal("c8ine.8xlarge"),
+    Literal("c8ine.12xlarge"),
+    Literal("m8idn.large"),
+    Literal("m8idn.xlarge"),
+    Literal("m8idn.2xlarge"),
+    Literal("m8idn.4xlarge"),
+    Literal("m8idn.8xlarge"),
+    Literal("m8idn.12xlarge"),
+    Literal("m8idn.16xlarge"),
+    Literal("m8idn.24xlarge"),
+    Literal("m8idn.32xlarge"),
+    Literal("m8idn.48xlarge"),
+    Literal("m8idn.96xlarge"),
+    Literal("r8idn.large"),
+    Literal("r8idn.xlarge"),
+    Literal("r8idn.2xlarge"),
+    Literal("r8idn.4xlarge"),
+    Literal("r8idn.8xlarge"),
+    Literal("r8idn.12xlarge"),
+    Literal("r8idn.16xlarge"),
+    Literal("r8idn.24xlarge"),
+    Literal("r8idn.32xlarge"),
+    Literal("r8idn.48xlarge"),
+    Literal("r8idn.96xlarge"),
+    Literal("m8idb.large"),
+    Literal("m8idb.xlarge"),
+    Literal("m8idb.2xlarge"),
+    Literal("m8idb.4xlarge"),
+    Literal("m8idb.8xlarge"),
+    Literal("m8idb.12xlarge"),
+    Literal("m8idb.16xlarge"),
+    Literal("m8idb.24xlarge"),
+    Literal("m8idb.32xlarge"),
+    Literal("m8idb.48xlarge"),
+    Literal("m8idb.96xlarge"),
+    Literal("r8idb.large"),
+    Literal("r8idb.xlarge"),
+    Literal("r8idb.2xlarge"),
+    Literal("r8idb.4xlarge"),
+    Literal("r8idb.8xlarge"),
+    Literal("r8idb.12xlarge"),
+    Literal("r8idb.16xlarge"),
+    Literal("r8idb.24xlarge"),
+    Literal("r8idb.32xlarge"),
+    Literal("r8idb.48xlarge"),
+    Literal("r8idb.96xlarge"),
+    Literal("mac-m3ultra.metal"),
+    Literal("m9g.large"),
+    Literal("m9g.xlarge"),
+    Literal("m9g.2xlarge"),
+    Literal("m9g.4xlarge"),
+    Literal("m9g.8xlarge"),
+    Literal("m9g.12xlarge"),
+    Literal("m9g.16xlarge"),
+    Literal("m9g.24xlarge"),
+    Literal("m9g.48xlarge"),
+    Literal("m9g.metal-24xl"),
+    Literal("m9g.metal-48xl"),
+    Literal("m9gd.large"),
+    Literal("m9gd.xlarge"),
+    Literal("m9gd.2xlarge"),
+    Literal("m9gd.4xlarge"),
+    Literal("m9gd.8xlarge"),
+    Literal("m9gd.12xlarge"),
+    Literal("m9gd.16xlarge"),
+    Literal("m9gd.24xlarge"),
+    Literal("m9gd.48xlarge"),
+    Literal("m9gd.metal-24xl"),
+    Literal("m9gd.metal-48xl"),
+    Literal("r8in.metal-48xl"),
+    Literal("r8in.metal-96xl"),
+    Literal("r8ib.metal-48xl"),
+    Literal("r8ib.metal-96xl"),
+    Literal("r8idn.metal-48xl"),
+    Literal("r8idn.metal-96xl"),
+    Literal("r8idb.metal-48xl"),
+    Literal("r8idb.metal-96xl"),
+    Literal("m8in.metal-48xl"),
+    Literal("m8in.metal-96xl"),
+    Literal("m8ib.metal-48xl"),
+    Literal("m8ib.metal-96xl"),
+    Literal("m8idn.metal-48xl"),
+    Literal("m8idn.metal-96xl"),
+    Literal("m8idb.metal-48xl"),
+    Literal("m8idb.metal-96xl"),
+    Literal("g7.2xlarge"),
+    Literal("g7.4xlarge"),
+    Literal("g7.8xlarge"),
+    Literal("g7.12xlarge"),
+    Literal("g7.24xlarge"),
+    Literal("g7.48xlarge"),
+    Literal("c9g.medium"),
+    Literal("c9g.large"),
+    Literal("c9g.xlarge"),
+    Literal("c9g.2xlarge"),
+    Literal("c9g.4xlarge"),
+    Literal("c9g.8xlarge"),
+    Literal("c9g.12xlarge"),
+    Literal("c9g.16xlarge"),
+    Literal("c9g.24xlarge"),
+    Literal("c9g.48xlarge"),
+    Literal("c9g.metal-48xl"),
+    Literal("c9gd.medium"),
+    Literal("c9gd.large"),
+    Literal("c9gd.xlarge"),
+    Literal("c9gd.2xlarge"),
+    Literal("c9gd.4xlarge"),
+    Literal("c9gd.8xlarge"),
+    Literal("c9gd.12xlarge"),
+    Literal("c9gd.16xlarge"),
+    Literal("c9gd.24xlarge"),
+    Literal("c9gd.48xlarge"),
+    Literal("c9gd.metal-48xl"),
+    Literal("r9g.medium"),
+    Literal("r9g.large"),
+    Literal("r9g.xlarge"),
+    Literal("r9g.2xlarge"),
+    Literal("r9g.4xlarge"),
+    Literal("r9g.8xlarge"),
+    Literal("r9g.12xlarge"),
+    Literal("r9g.16xlarge"),
+    Literal("r9g.24xlarge"),
+    Literal("r9g.48xlarge"),
+    Literal("r9g.metal-48xl"),
+    Literal("r9gd.medium"),
+    Literal("r9gd.large"),
+    Literal("r9gd.xlarge"),
+    Literal("r9gd.2xlarge"),
+    Literal("r9gd.4xlarge"),
+    Literal("r9gd.8xlarge"),
+    Literal("r9gd.12xlarge"),
+    Literal("r9gd.16xlarge"),
+    Literal("r9gd.24xlarge"),
+    Literal("r9gd.48xlarge"),
+    Literal("r9gd.metal-48xl"),
+    Literal("m9g.medium"),
+    Literal("t8i.nano"),
+    Literal("t8i.micro"),
+    Literal("t8i.small"),
+    Literal("t8i.medium"),
+    Literal("i8g.metal-48xl"),
+    Literal("r8gb.48xlarge"),
+    Literal("r8gb.metal-48xl"),
+    Literal("m9gd.medium"),
+    Literal("trn2u.48xlarge"),
+    Literal("t9g.nano"),
+    Literal("t9g.micro"),
+    Literal("t9g.small"),
+    Literal("t9g.medium"),
+    Literal("g7.metal"),
+    Literal("trn3.48xlarge"),
+    Literal("i9g.large"),
+    Literal("i9g.xlarge"),
+    Literal("i9g.2xlarge"),
+    Literal("i9g.4xlarge"),
+    Literal("i9g.8xlarge"),
+    Literal("i9g.12xlarge"),
+    Literal("i9g.16xlarge"),
+    Literal("i9g.24xlarge"),
+    Literal("i9g.48xlarge"),
+    Literal("i9g.metal-48xl"),
+    Literal("i9ge.large"),
+    Literal("i9ge.xlarge"),
+    Literal("i9ge.2xlarge"),
+    Literal("i9ge.3xlarge"),
+    Literal("i9ge.6xlarge"),
+    Literal("i9ge.12xlarge"),
+    Literal("i9ge.18xlarge"),
+    Literal("i9ge.24xlarge"),
+    Literal("i9ge.48xlarge"),
+    Literal("i9ge.metal-48xl"),
+    Literal("x9g.medium"),
+    Literal("x9g.large"),
+    Literal("x9g.xlarge"),
+    Literal("x9g.2xlarge"),
+    Literal("x9g.4xlarge"),
+    Literal("x9g.12xlarge"),
+    Literal("x9g.24xlarge"),
+    Literal("x9g.48xlarge"),
+    Literal("x9g.metal-48xl"),
+    Literal("x9gd.medium"),
+    Literal("x9gd.large"),
+    Literal("x9gd.xlarge"),
+    Literal("x9gd.2xlarge"),
+    Literal("x9gd.4xlarge"),
+    Literal("x9gd.12xlarge"),
+    Literal("x9gd.24xlarge"),
+    Literal("x9gd.48xlarge"),
+    Literal("x9gd.metal-48xl"),
+    Literal("p7-verarubin.88xlarge"),
+    Literal("p7-rubin.48xlarge"),
   ]).annotate({ identifier: "InstanceType" }),
 );
 
 export type InstanceType1 = typeof InstanceType1.Type;
 
 export const NetworkInterfaceAttribute = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("description"),
-    Schema.Literal("groupSet"),
-    Schema.Literal("sourceDestCheck"),
-    Schema.Literal("attachment"),
-    Schema.Literal("associatePublicIpAddress"),
+  Union([
+    Literal("description"),
+    Literal("groupSet"),
+    Literal("sourceDestCheck"),
+    Literal("attachment"),
+    Literal("associatePublicIpAddress"),
   ]).annotate({ identifier: "NetworkInterfaceAttribute" }),
 );
 
 export type NetworkInterfaceAttribute = typeof NetworkInterfaceAttribute.Type;
 
 export const OfferingClassType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("standard"),
-    Schema.Literal("convertible"),
-  ]).annotate({ identifier: "OfferingClassType" }),
+  Union([Literal("standard"), Literal("convertible")]).annotate({
+    identifier: "OfferingClassType",
+  }),
 );
 
 export type OfferingClassType1 = typeof OfferingClassType1.Type;
 
 export const OfferingTypeValues1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("Heavy Utilization"),
-    Schema.Literal("Medium Utilization"),
-    Schema.Literal("Light Utilization"),
-    Schema.Literal("No Upfront"),
-    Schema.Literal("Partial Upfront"),
-    Schema.Literal("All Upfront"),
+  Union([
+    Literal("Heavy Utilization"),
+    Literal("Medium Utilization"),
+    Literal("Light Utilization"),
+    Literal("No Upfront"),
+    Literal("Partial Upfront"),
+    Literal("All Upfront"),
   ]).annotate({ identifier: "OfferingTypeValues" }),
 );
 
 export type OfferingTypeValues1 = typeof OfferingTypeValues1.Type;
 
 export const RIProductDescription1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("Linux/UNIX"),
-    Schema.Literal("Linux/UNIX (Amazon VPC)"),
-    Schema.Literal("Windows"),
-    Schema.Literal("Windows (Amazon VPC)"),
+  Union([
+    Literal("Linux/UNIX"),
+    Literal("Linux/UNIX (Amazon VPC)"),
+    Literal("Windows"),
+    Literal("Windows (Amazon VPC)"),
   ]).annotate({ identifier: "RIProductDescription" }),
 );
 
 export type RIProductDescription1 = typeof RIProductDescription1.Type;
 
 export const SlotDateTimeRangeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    EarliestTime: Schema.String.annotate({ format: "date-time" }),
-    LatestTime: Schema.String.annotate({ format: "date-time" }),
+  Struct({
+    EarliestTime: Schema_String.annotate({ format: "date-time" }),
+    LatestTime: Schema_String.annotate({ format: "date-time" }),
   }).annotate({ identifier: "SlotDateTimeRangeRequest" }),
 );
 
@@ -2667,14 +2777,14 @@ export type SlotDateTimeRangeRequest = typeof SlotDateTimeRangeRequest.Type;
 
 export const ScheduledInstanceRecurrenceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Frequency: Schema.optionalKey(Schema.String),
-      Interval: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      OccurrenceDays: Schema.optionalKey(
-        Schema.Array(Schema.Number.check(Schema.isFinite())),
+    Struct({
+      Frequency: optionalKey(Schema_String),
+      Interval: optionalKey(Schema_Number.check(Schema_isFinite())),
+      OccurrenceDays: optionalKey(
+        Schema_Array(Schema_Number.check(Schema_isFinite())),
       ),
-      OccurrenceRelativeToEnd: Schema.optionalKey(Schema.Boolean),
-      OccurrenceUnit: Schema.optionalKey(Schema.String),
+      OccurrenceRelativeToEnd: optionalKey(Schema_Boolean),
+      OccurrenceUnit: optionalKey(Schema_String),
     })
       .annotate({ identifier: "ScheduledInstanceRecurrenceRequest" })
       .pipe(
@@ -2688,75 +2798,76 @@ export type ScheduledInstanceRecurrenceRequest =
   typeof ScheduledInstanceRecurrenceRequest.Type;
 
 export const SlotStartTimeRangeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    EarliestTime: Schema.optionalKey(
-      Schema.String.annotate({ format: "date-time" }),
-    ),
-    LatestTime: Schema.optionalKey(
-      Schema.String.annotate({ format: "date-time" }),
-    ),
+  Struct({
+    EarliestTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
+    LatestTime: optionalKey(Schema_String.annotate({ format: "date-time" })),
   }).annotate({ identifier: "SlotStartTimeRangeRequest" }),
 );
 
 export type SlotStartTimeRangeRequest = typeof SlotStartTimeRangeRequest.Type;
 
 export const SnapshotAttributeName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("productCodes"),
-    Schema.Literal("createVolumePermission"),
-  ]).annotate({ identifier: "SnapshotAttributeName" }),
+  Union([Literal("productCodes"), Literal("createVolumePermission")]).annotate({
+    identifier: "SnapshotAttributeName",
+  }),
 );
 
 export type SnapshotAttributeName = typeof SnapshotAttributeName.Type;
 
 export const EventType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("instanceChange"),
-    Schema.Literal("fleetRequestChange"),
-    Schema.Literal("error"),
-    Schema.Literal("information"),
+  Union([
+    Literal("instanceChange"),
+    Literal("fleetRequestChange"),
+    Literal("error"),
+    Literal("information"),
   ]).annotate({ identifier: "EventType" }),
 );
 
 export type EventType1 = typeof EventType1.Type;
 
 export const VolumeAttributeName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("autoEnableIO"),
-    Schema.Literal("productCodes"),
-  ]).annotate({ identifier: "VolumeAttributeName" }),
+  Union([Literal("autoEnableIO"), Literal("productCodes")]).annotate({
+    identifier: "VolumeAttributeName",
+  }),
 );
 
 export type VolumeAttributeName = typeof VolumeAttributeName.Type;
 
 export const VpcAttributeName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("enableDnsSupport"),
-    Schema.Literal("enableDnsHostnames"),
-    Schema.Literal("enableNetworkAddressUsageMetrics"),
+  Union([
+    Literal("enableDnsSupport"),
+    Literal("enableDnsHostnames"),
+    Literal("enableNetworkAddressUsageMetrics"),
   ]).annotate({ identifier: "VpcAttributeName" }),
 );
 
 export type VpcAttributeName = typeof VpcAttributeName.Type;
 
 export const MetricType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("aggregate-latency").annotate({ identifier: "MetricType" }),
+  Literal("aggregate-latency").annotate({ identifier: "MetricType" }),
 );
 
 export type MetricType1 = typeof MetricType1.Type;
 
 export const StatisticType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("p50").annotate({ identifier: "StatisticType" }),
+  Literal("p50").annotate({ identifier: "StatisticType" }),
 );
 
 export type StatisticType1 = typeof StatisticType1.Type;
 
+export const AwsOrganizationsFeature1 = /* @__PURE__ */ initializeSchema(() =>
+  Literal("image-organization-path-stamping").annotate({
+    identifier: "AwsOrganizationsFeature",
+  }),
+);
+
+export type AwsOrganizationsFeature1 = typeof AwsOrganizationsFeature1.Type;
+
 export const AllowedImagesSettingsEnabledState1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("enabled"),
-      Schema.Literal("audit-mode"),
-    ]).annotate({ identifier: "AllowedImagesSettingsEnabledState" }),
+    Union([Literal("enabled"), Literal("audit-mode")]).annotate({
+      identifier: "AllowedImagesSettingsEnabledState",
+    }),
   );
 
 export type AllowedImagesSettingsEnabledState1 =
@@ -2764,10 +2875,8 @@ export type AllowedImagesSettingsEnabledState1 =
 
 export const FastLaunchSnapshotConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TargetResourceCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
+    Struct({
+      TargetResourceCount: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).annotate({ identifier: "FastLaunchSnapshotConfigurationRequest" }),
   );
 
@@ -2776,10 +2885,10 @@ export type FastLaunchSnapshotConfigurationRequest =
 
 export const FastLaunchLaunchTemplateSpecificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LaunchTemplateId: Schema.optionalKey(Schema.String),
-      LaunchTemplateName: Schema.optionalKey(Schema.String),
-      Version: Schema.String,
+    Struct({
+      LaunchTemplateId: optionalKey(Schema_String),
+      LaunchTemplateName: optionalKey(Schema_String),
+      Version: Schema_String,
     }).annotate({ identifier: "FastLaunchLaunchTemplateSpecificationRequest" }),
   );
 
@@ -2788,7 +2897,7 @@ export type FastLaunchLaunchTemplateSpecificationRequest =
 
 export const ImageBlockPublicAccessEnabledState1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Literal("block-new-sharing").annotate({
+    Literal("block-new-sharing").annotate({
       identifier: "ImageBlockPublicAccessEnabledState",
     }),
   );
@@ -2798,10 +2907,10 @@ export type ImageBlockPublicAccessEnabledState1 =
 
 export const SnapshotBlockPublicAccessState1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("block-all-sharing"),
-      Schema.Literal("block-new-sharing"),
-      Schema.Literal("unblocked"),
+    Union([
+      Literal("block-all-sharing"),
+      Literal("block-new-sharing"),
+      Literal("unblocked"),
     ]).annotate({ identifier: "SnapshotBlockPublicAccessState" }),
 );
 
@@ -2809,20 +2918,18 @@ export type SnapshotBlockPublicAccessState1 =
   typeof SnapshotBlockPublicAccessState1.Type;
 
 export const DiskImageFormat1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("VMDK"),
-    Schema.Literal("RAW"),
-    Schema.Literal("VHD"),
-  ]).annotate({ identifier: "DiskImageFormat" }),
+  Union([Literal("VMDK"), Literal("RAW"), Literal("VHD")]).annotate({
+    identifier: "DiskImageFormat",
+  }),
 );
 
 export type DiskImageFormat1 = typeof DiskImageFormat1.Type;
 
 export const ExportTaskS3LocationRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      S3Bucket: Schema.String,
-      S3Prefix: Schema.optionalKey(Schema.String),
+    Struct({
+      S3Bucket: Schema_String,
+      S3Prefix: optionalKey(Schema_String),
     }).annotate({ identifier: "ExportTaskS3LocationRequest" }),
 );
 
@@ -2830,98 +2937,98 @@ export type ExportTaskS3LocationRequest =
   typeof ExportTaskS3LocationRequest.Type;
 
 export const Metric1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("reservation-total-capacity-hrs-vcpu"),
-    Schema.Literal("reservation-total-capacity-hrs-inst"),
-    Schema.Literal("reservation-max-size-vcpu"),
-    Schema.Literal("reservation-max-size-inst"),
-    Schema.Literal("reservation-min-size-vcpu"),
-    Schema.Literal("reservation-min-size-inst"),
-    Schema.Literal("reservation-unused-total-capacity-hrs-vcpu"),
-    Schema.Literal("reservation-unused-total-capacity-hrs-inst"),
-    Schema.Literal("reservation-unused-total-estimated-cost"),
-    Schema.Literal("reservation-max-unused-size-vcpu"),
-    Schema.Literal("reservation-max-unused-size-inst"),
-    Schema.Literal("reservation-min-unused-size-vcpu"),
-    Schema.Literal("reservation-min-unused-size-inst"),
-    Schema.Literal("reservation-max-utilization"),
-    Schema.Literal("reservation-min-utilization"),
-    Schema.Literal("reservation-avg-utilization-vcpu"),
-    Schema.Literal("reservation-avg-utilization-inst"),
-    Schema.Literal("reservation-total-count"),
-    Schema.Literal("reservation-total-estimated-cost"),
-    Schema.Literal("reservation-avg-future-size-vcpu"),
-    Schema.Literal("reservation-avg-future-size-inst"),
-    Schema.Literal("reservation-min-future-size-vcpu"),
-    Schema.Literal("reservation-min-future-size-inst"),
-    Schema.Literal("reservation-max-future-size-vcpu"),
-    Schema.Literal("reservation-max-future-size-inst"),
-    Schema.Literal("reservation-avg-committed-size-vcpu"),
-    Schema.Literal("reservation-avg-committed-size-inst"),
-    Schema.Literal("reservation-max-committed-size-vcpu"),
-    Schema.Literal("reservation-max-committed-size-inst"),
-    Schema.Literal("reservation-min-committed-size-vcpu"),
-    Schema.Literal("reservation-min-committed-size-inst"),
-    Schema.Literal("reserved-total-usage-hrs-vcpu"),
-    Schema.Literal("reserved-total-usage-hrs-inst"),
-    Schema.Literal("reserved-total-estimated-cost"),
-    Schema.Literal("unreserved-total-usage-hrs-vcpu"),
-    Schema.Literal("unreserved-total-usage-hrs-inst"),
-    Schema.Literal("unreserved-total-estimated-cost"),
-    Schema.Literal("spot-total-usage-hrs-vcpu"),
-    Schema.Literal("spot-total-usage-hrs-inst"),
-    Schema.Literal("spot-total-estimated-cost"),
-    Schema.Literal("spot-avg-run-time-before-interruption-inst"),
-    Schema.Literal("spot-max-run-time-before-interruption-inst"),
-    Schema.Literal("spot-min-run-time-before-interruption-inst"),
-    Schema.Literal("spot-total-interruptions-inst"),
-    Schema.Literal("spot-total-interruptions-vcpu"),
-    Schema.Literal("spot-total-count-inst"),
-    Schema.Literal("spot-total-count-vcpu"),
-    Schema.Literal("spot-interruption-rate-inst"),
-    Schema.Literal("spot-interruption-rate-vcpu"),
-    Schema.Literal("capacity-total-requested-vcpu"),
-    Schema.Literal("capacity-total-fulfilled-vcpu"),
-    Schema.Literal("spot-capacity-total-requested-vcpu"),
-    Schema.Literal("spot-capacity-total-fulfilled-vcpu"),
-    Schema.Literal("capacity-request-fulfillment-rate"),
-    Schema.Literal("avg-inst-az-count-per-requested-vcpu"),
-    Schema.Literal("inst-az-fulfillment-rate"),
-    Schema.Literal("spot-capacity-request-fulfillment-rate"),
-    Schema.Literal("spot-avg-inst-az-count-per-requested-vcpu"),
-    Schema.Literal("spot-inst-az-fulfillment-rate"),
+  Union([
+    Literal("reservation-total-capacity-hrs-vcpu"),
+    Literal("reservation-total-capacity-hrs-inst"),
+    Literal("reservation-max-size-vcpu"),
+    Literal("reservation-max-size-inst"),
+    Literal("reservation-min-size-vcpu"),
+    Literal("reservation-min-size-inst"),
+    Literal("reservation-unused-total-capacity-hrs-vcpu"),
+    Literal("reservation-unused-total-capacity-hrs-inst"),
+    Literal("reservation-unused-total-estimated-cost"),
+    Literal("reservation-max-unused-size-vcpu"),
+    Literal("reservation-max-unused-size-inst"),
+    Literal("reservation-min-unused-size-vcpu"),
+    Literal("reservation-min-unused-size-inst"),
+    Literal("reservation-max-utilization"),
+    Literal("reservation-min-utilization"),
+    Literal("reservation-avg-utilization-vcpu"),
+    Literal("reservation-avg-utilization-inst"),
+    Literal("reservation-total-count"),
+    Literal("reservation-total-estimated-cost"),
+    Literal("reservation-avg-future-size-vcpu"),
+    Literal("reservation-avg-future-size-inst"),
+    Literal("reservation-min-future-size-vcpu"),
+    Literal("reservation-min-future-size-inst"),
+    Literal("reservation-max-future-size-vcpu"),
+    Literal("reservation-max-future-size-inst"),
+    Literal("reservation-avg-committed-size-vcpu"),
+    Literal("reservation-avg-committed-size-inst"),
+    Literal("reservation-max-committed-size-vcpu"),
+    Literal("reservation-max-committed-size-inst"),
+    Literal("reservation-min-committed-size-vcpu"),
+    Literal("reservation-min-committed-size-inst"),
+    Literal("reserved-total-usage-hrs-vcpu"),
+    Literal("reserved-total-usage-hrs-inst"),
+    Literal("reserved-total-estimated-cost"),
+    Literal("unreserved-total-usage-hrs-vcpu"),
+    Literal("unreserved-total-usage-hrs-inst"),
+    Literal("unreserved-total-estimated-cost"),
+    Literal("spot-total-usage-hrs-vcpu"),
+    Literal("spot-total-usage-hrs-inst"),
+    Literal("spot-total-estimated-cost"),
+    Literal("spot-avg-run-time-before-interruption-inst"),
+    Literal("spot-max-run-time-before-interruption-inst"),
+    Literal("spot-min-run-time-before-interruption-inst"),
+    Literal("spot-total-interruptions-inst"),
+    Literal("spot-total-interruptions-vcpu"),
+    Literal("spot-total-count-inst"),
+    Literal("spot-total-count-vcpu"),
+    Literal("spot-interruption-rate-inst"),
+    Literal("spot-interruption-rate-vcpu"),
+    Literal("capacity-total-requested-vcpu"),
+    Literal("capacity-total-fulfilled-vcpu"),
+    Literal("spot-capacity-total-requested-vcpu"),
+    Literal("spot-capacity-total-fulfilled-vcpu"),
+    Literal("capacity-request-fulfillment-rate"),
+    Literal("avg-inst-az-count-per-requested-vcpu"),
+    Literal("inst-az-fulfillment-rate"),
+    Literal("spot-capacity-request-fulfillment-rate"),
+    Literal("spot-avg-inst-az-count-per-requested-vcpu"),
+    Literal("spot-inst-az-fulfillment-rate"),
   ]).annotate({ identifier: "Metric" }),
 );
 
 export type Metric1 = typeof Metric1.Type;
 
 export const GroupBy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("resource-region"),
-    Schema.Literal("availability-zone-id"),
-    Schema.Literal("account-id"),
-    Schema.Literal("account-name"),
-    Schema.Literal("instance-family"),
-    Schema.Literal("instance-type"),
-    Schema.Literal("instance-platform"),
-    Schema.Literal("reservation-arn"),
-    Schema.Literal("reservation-id"),
-    Schema.Literal("reservation-type"),
-    Schema.Literal("reservation-create-timestamp"),
-    Schema.Literal("reservation-start-timestamp"),
-    Schema.Literal("reservation-end-timestamp"),
-    Schema.Literal("reservation-end-date-type"),
-    Schema.Literal("tenancy"),
-    Schema.Literal("reservation-state"),
-    Schema.Literal("reservation-instance-match-criteria"),
-    Schema.Literal("reservation-unused-financial-owner"),
+  Union([
+    Literal("resource-region"),
+    Literal("availability-zone-id"),
+    Literal("account-id"),
+    Literal("account-name"),
+    Literal("instance-family"),
+    Literal("instance-type"),
+    Literal("instance-platform"),
+    Literal("reservation-arn"),
+    Literal("reservation-id"),
+    Literal("reservation-type"),
+    Literal("reservation-create-timestamp"),
+    Literal("reservation-start-timestamp"),
+    Literal("reservation-end-timestamp"),
+    Literal("reservation-end-date-type"),
+    Literal("tenancy"),
+    Literal("reservation-state"),
+    Literal("reservation-instance-match-criteria"),
+    Literal("reservation-unused-financial-owner"),
   ]).annotate({ identifier: "GroupBy" }),
 );
 
 export type GroupBy = typeof GroupBy.Type;
 
 export const SupportabilityMarketType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("on-demand"), Schema.Literal("spot")]).annotate({
+  Union([Literal("on-demand"), Literal("spot")]).annotate({
     identifier: "SupportabilityMarketType",
   }),
 );
@@ -2929,21 +3036,22 @@ export const SupportabilityMarketType = /* @__PURE__ */ initializeSchema(() =>
 export type SupportabilityMarketType = typeof SupportabilityMarketType.Type;
 
 export const CapacityUnit = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("vcpus"), Schema.Literal("instances")]).annotate(
-    { identifier: "CapacityUnit" },
-  ),
+  Union([Literal("vcpus"), Literal("instances")]).annotate({
+    identifier: "CapacityUnit",
+  }),
 );
 
 export type CapacityUnit = typeof CapacityUnit.Type;
 
 export const UnlimitedSupportedInstanceFamily1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("t2"),
-      Schema.Literal("t3"),
-      Schema.Literal("t3a"),
-      Schema.Literal("t4g"),
-      Schema.Literal("t8i"),
+    Union([
+      Literal("t2"),
+      Literal("t3"),
+      Literal("t3a"),
+      Literal("t4g"),
+      Literal("t8i"),
+      Literal("t9g"),
     ]).annotate({ identifier: "UnlimitedSupportedInstanceFamily" }),
   );
 
@@ -2951,16 +3059,15 @@ export type UnlimitedSupportedInstanceFamily1 =
   typeof UnlimitedSupportedInstanceFamily1.Type;
 
 export const EkPubKeyType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("rsa-2048"),
-    Schema.Literal("ecc-sec-p384"),
-  ]).annotate({ identifier: "EkPubKeyType" }),
+  Union([Literal("rsa-2048"), Literal("ecc-sec-p384")]).annotate({
+    identifier: "EkPubKeyType",
+  }),
 );
 
 export type EkPubKeyType1 = typeof EkPubKeyType1.Type;
 
 export const EkPubKeyFormat1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("der"), Schema.Literal("tpmt")]).annotate({
+  Union([Literal("der"), Literal("tpmt")]).annotate({
     identifier: "EkPubKeyFormat",
   }),
 );
@@ -2968,80 +3075,77 @@ export const EkPubKeyFormat1 = /* @__PURE__ */ initializeSchema(() =>
 export type EkPubKeyFormat1 = typeof EkPubKeyFormat1.Type;
 
 export const ArchitectureType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("i386"),
-    Schema.Literal("x86_64"),
-    Schema.Literal("arm64"),
-    Schema.Literal("x86_64_mac"),
-    Schema.Literal("arm64_mac"),
+  Union([
+    Literal("i386"),
+    Literal("x86_64"),
+    Literal("arm64"),
+    Literal("x86_64_mac"),
+    Literal("arm64_mac"),
   ]).annotate({ identifier: "ArchitectureType" }),
 );
 
 export type ArchitectureType1 = typeof ArchitectureType1.Type;
 
 export const VirtualizationType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("hvm"), Schema.Literal("paravirtual")]).annotate(
-    { identifier: "VirtualizationType" },
-  ),
+  Union([Literal("hvm"), Literal("paravirtual")]).annotate({
+    identifier: "VirtualizationType",
+  }),
 );
 
 export type VirtualizationType1 = typeof VirtualizationType1.Type;
 
 export const IpamPolicyResourceType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("alb"),
-    Schema.Literal("eip"),
-    Schema.Literal("rds"),
-    Schema.Literal("rnat"),
+  Union([
+    Literal("alb"),
+    Literal("eip"),
+    Literal("rds"),
+    Literal("rnat"),
+    Literal("lambda-network-connector"),
+    Literal("igw-firewall"),
+    Literal("nlb"),
   ]).annotate({ identifier: "IpamPolicyResourceType" }),
 );
 
 export type IpamPolicyResourceType1 = typeof IpamPolicyResourceType1.Type;
 
 export const IpamResourceType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("vpc"),
-    Schema.Literal("subnet"),
-    Schema.Literal("eip"),
-    Schema.Literal("public-ipv4-pool"),
-    Schema.Literal("ipv6-pool"),
-    Schema.Literal("eni"),
-    Schema.Literal("anycast-ip-list"),
+  Union([
+    Literal("vpc"),
+    Literal("subnet"),
+    Literal("eip"),
+    Literal("public-ipv4-pool"),
+    Literal("ipv6-pool"),
+    Literal("eni"),
+    Literal("anycast-ip-list"),
   ]).annotate({ identifier: "IpamResourceType" }),
 );
 
 export type IpamResourceType1 = typeof IpamResourceType1.Type;
 
 export const ChronologicalOrder = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("forward"), Schema.Literal("reverse")]).annotate(
-    { identifier: "ChronologicalOrder" },
-  ),
+  Union([Literal("forward"), Literal("reverse")]).annotate({
+    identifier: "ChronologicalOrder",
+  }),
 );
 
 export type ChronologicalOrder = typeof ChronologicalOrder.Type;
 
 export const TargetCapacityUnitType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("vcpu"),
-    Schema.Literal("memory-mib"),
-    Schema.Literal("units"),
-  ]).annotate({ identifier: "TargetCapacityUnitType" }),
+  Union([Literal("vcpu"), Literal("memory-mib"), Literal("units")]).annotate({
+    identifier: "TargetCapacityUnitType",
+  }),
 );
 
 export type TargetCapacityUnitType1 = typeof TargetCapacityUnitType1.Type;
 
 export const ClientData = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Comment: Schema.optionalKey(Schema.String),
-    UploadEnd: Schema.optionalKey(
-      Schema.String.annotate({ format: "date-time" }),
+  Struct({
+    Comment: optionalKey(Schema_String),
+    UploadEnd: optionalKey(Schema_String.annotate({ format: "date-time" })),
+    UploadSize: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    UploadSize: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
-    ),
-    UploadStart: Schema.optionalKey(
-      Schema.String.annotate({ format: "date-time" }),
-    ),
+    UploadStart: optionalKey(Schema_String.annotate({ format: "date-time" })),
   }).annotate({ identifier: "ClientData" }),
 );
 
@@ -3049,8 +3153,8 @@ export type ClientData = typeof ClientData.Type;
 
 export const ImportImageLicenseConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LicenseConfigurationArn: Schema.optionalKey(Schema.String),
+    Struct({
+      LicenseConfigurationArn: optionalKey(Schema_String),
     }).annotate({ identifier: "ImportImageLicenseConfigurationRequest" }),
   );
 
@@ -3058,44 +3162,43 @@ export type ImportImageLicenseConfigurationRequest =
   typeof ImportImageLicenseConfigurationRequest.Type;
 
 export const BootModeValues1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("legacy-bios"),
-    Schema.Literal("uefi"),
-    Schema.Literal("uefi-preferred"),
+  Union([
+    Literal("legacy-bios"),
+    Literal("uefi"),
+    Literal("uefi-preferred"),
   ]).annotate({ identifier: "BootModeValues" }),
 );
 
 export type BootModeValues1 = typeof BootModeValues1.Type;
 
 export const PlatformValues1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("Windows").annotate({ identifier: "PlatformValues" }),
+  Literal("Windows").annotate({ identifier: "PlatformValues" }),
 );
 
 export type PlatformValues1 = typeof PlatformValues1.Type;
 
 export const VolumeDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Size: Schema.Number.check(Schema.isFinite()),
+  Struct({
+    Size: Schema_Number.check(Schema_isFinite()),
   }).annotate({ identifier: "VolumeDetail" }),
 );
 
 export type VolumeDetail = typeof VolumeDetail.Type;
 
 export const LockMode = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("compliance"),
-    Schema.Literal("governance"),
-  ]).annotate({ identifier: "LockMode" }),
+  Union([Literal("compliance"), Literal("governance")]).annotate({
+    identifier: "LockMode",
+  }),
 );
 
 export type LockMode = typeof LockMode.Type;
 
 export const AccountVpcEncryptionControlMode1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("unmanaged"),
-      Schema.Literal("attempt-monitor"),
-      Schema.Literal("attempt-enforce"),
+    Union([
+      Literal("unmanaged"),
+      Literal("attempt-monitor"),
+      Literal("attempt-enforce"),
     ]).annotate({ identifier: "AccountVpcEncryptionControlMode" }),
   );
 
@@ -3104,10 +3207,9 @@ export type AccountVpcEncryptionControlMode1 =
 
 export const VpcEncryptionControlExclusionStateInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("enable"),
-      Schema.Literal("disable"),
-    ]).annotate({ identifier: "VpcEncryptionControlExclusionStateInput" }),
+    Union([Literal("enable"), Literal("disable")]).annotate({
+      identifier: "VpcEncryptionControlExclusionStateInput",
+    }),
   );
 
 export type VpcEncryptionControlExclusionStateInput =
@@ -3115,10 +3217,9 @@ export type VpcEncryptionControlExclusionStateInput =
 
 export const ModifyAvailabilityZoneOptInStatus =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("opted-in"),
-      Schema.Literal("not-opted-in"),
-    ]).annotate({ identifier: "ModifyAvailabilityZoneOptInStatus" }),
+    Union([Literal("opted-in"), Literal("not-opted-in")]).annotate({
+      identifier: "ModifyAvailabilityZoneOptInStatus",
+    }),
   );
 
 export type ModifyAvailabilityZoneOptInStatus =
@@ -3126,9 +3227,9 @@ export type ModifyAvailabilityZoneOptInStatus =
 
 export const DnsServersOptionsModifyStructure =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CustomDnsServers: Schema.optionalKey(Schema.Array(Schema.String)),
-      Enabled: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      CustomDnsServers: optionalKey(Schema_Array(Schema_String)),
+      Enabled: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "DnsServersOptionsModifyStructure" }),
   );
 
@@ -3137,17 +3238,16 @@ export type DnsServersOptionsModifyStructure =
 
 export const ClientVpnAuthorizationPolicyShadowMode1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("enabled"),
-      Schema.Literal("disabled"),
-    ]).annotate({ identifier: "ClientVpnAuthorizationPolicyShadowMode" }),
+    Union([Literal("enabled"), Literal("disabled")]).annotate({
+      identifier: "ClientVpnAuthorizationPolicyShadowMode",
+    }),
   );
 
 export type ClientVpnAuthorizationPolicyShadowMode1 =
   typeof ClientVpnAuthorizationPolicyShadowMode1.Type;
 
 export const OperationType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("add"), Schema.Literal("remove")]).annotate({
+  Union([Literal("add"), Literal("remove")]).annotate({
     identifier: "OperationType",
   }),
 );
@@ -3155,32 +3255,32 @@ export const OperationType = /* @__PURE__ */ initializeSchema(() =>
 export type OperationType = typeof OperationType.Type;
 
 export const AttributeValue1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Value: Schema.optionalKey(Schema.String),
+  Struct({
+    Value: optionalKey(Schema_String),
   }).annotate({ identifier: "AttributeValue" }),
 );
 
 export type AttributeValue1 = typeof AttributeValue1.Type;
 
 export const AttributeBooleanValue1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Value: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    Value: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "AttributeBooleanValue" }),
 );
 
 export type AttributeBooleanValue1 = typeof AttributeBooleanValue1.Type;
 
 export const EnclaveOptionsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Enabled: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    Enabled: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "EnclaveOptionsRequest" }),
 );
 
 export type EnclaveOptionsRequest = typeof EnclaveOptionsRequest.Type;
 
 export const SecureBlobAttributeValue = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Value: Schema.optionalKey(Schema.String),
+  Struct({
+    Value: optionalKey(Schema_String),
   }).annotate({ identifier: "SecureBlobAttributeValue" }),
 );
 
@@ -3188,10 +3288,9 @@ export type SecureBlobAttributeValue = typeof SecureBlobAttributeValue.Type;
 
 export const NestedVirtualizationSpecification1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("enabled"),
-      Schema.Literal("disabled"),
-    ]).annotate({ identifier: "NestedVirtualizationSpecification" }),
+    Union([Literal("enabled"), Literal("disabled")]).annotate({
+      identifier: "NestedVirtualizationSpecification",
+    }),
   );
 
 export type NestedVirtualizationSpecification1 =
@@ -3199,9 +3298,9 @@ export type NestedVirtualizationSpecification1 =
 
 export const InstanceCreditSpecificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      InstanceId: Schema.String,
-      CpuCredits: Schema.optionalKey(Schema.String),
+    Struct({
+      InstanceId: Schema_String,
+      CpuCredits: optionalKey(Schema_String),
     }).annotate({ identifier: "InstanceCreditSpecificationRequest" }),
   );
 
@@ -3209,20 +3308,18 @@ export type InstanceCreditSpecificationRequest =
   typeof InstanceCreditSpecificationRequest.Type;
 
 export const InstanceAutoRecoveryState1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("disabled"),
-    Schema.Literal("default"),
-  ]).annotate({ identifier: "InstanceAutoRecoveryState" }),
+  Union([Literal("disabled"), Literal("default")]).annotate({
+    identifier: "InstanceAutoRecoveryState",
+  }),
 );
 
 export type InstanceAutoRecoveryState1 = typeof InstanceAutoRecoveryState1.Type;
 
 export const InstanceRebootMigrationState1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("disabled"),
-      Schema.Literal("default"),
-    ]).annotate({ identifier: "InstanceRebootMigrationState" }),
+    Union([Literal("disabled"), Literal("default")]).annotate({
+      identifier: "InstanceRebootMigrationState",
+    }),
 );
 
 export type InstanceRebootMigrationState1 =
@@ -3230,10 +3327,10 @@ export type InstanceRebootMigrationState1 =
 
 export const MetadataDefaultHttpTokensState = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("optional"),
-      Schema.Literal("required"),
-      Schema.Literal("no-preference"),
+    Union([
+      Literal("optional"),
+      Literal("required"),
+      Literal("no-preference"),
     ]).annotate({ identifier: "MetadataDefaultHttpTokensState" }),
 );
 
@@ -3242,10 +3339,10 @@ export type MetadataDefaultHttpTokensState =
 
 export const DefaultInstanceMetadataEndpointState =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("disabled"),
-      Schema.Literal("enabled"),
-      Schema.Literal("no-preference"),
+    Union([
+      Literal("disabled"),
+      Literal("enabled"),
+      Literal("no-preference"),
     ]).annotate({ identifier: "DefaultInstanceMetadataEndpointState" }),
   );
 
@@ -3254,10 +3351,10 @@ export type DefaultInstanceMetadataEndpointState =
 
 export const DefaultInstanceMetadataTagsState =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("disabled"),
-      Schema.Literal("enabled"),
-      Schema.Literal("no-preference"),
+    Union([
+      Literal("disabled"),
+      Literal("enabled"),
+      Literal("no-preference"),
     ]).annotate({ identifier: "DefaultInstanceMetadataTagsState" }),
   );
 
@@ -3266,10 +3363,10 @@ export type DefaultInstanceMetadataTagsState =
 
 export const DefaultHttpTokensEnforcedState = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("disabled"),
-      Schema.Literal("enabled"),
-      Schema.Literal("no-preference"),
+    Union([
+      Literal("disabled"),
+      Literal("enabled"),
+      Literal("no-preference"),
     ]).annotate({ identifier: "DefaultHttpTokensEnforcedState" }),
 );
 
@@ -3277,20 +3374,18 @@ export type DefaultHttpTokensEnforcedState =
   typeof DefaultHttpTokensEnforcedState.Type;
 
 export const HttpTokensState1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("optional"),
-    Schema.Literal("required"),
-  ]).annotate({ identifier: "HttpTokensState" }),
+  Union([Literal("optional"), Literal("required")]).annotate({
+    identifier: "HttpTokensState",
+  }),
 );
 
 export type HttpTokensState1 = typeof HttpTokensState1.Type;
 
 export const InstanceMetadataEndpointState1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("disabled"),
-      Schema.Literal("enabled"),
-    ]).annotate({ identifier: "InstanceMetadataEndpointState" }),
+    Union([Literal("disabled"), Literal("enabled")]).annotate({
+      identifier: "InstanceMetadataEndpointState",
+    }),
 );
 
 export type InstanceMetadataEndpointState1 =
@@ -3298,48 +3393,42 @@ export type InstanceMetadataEndpointState1 =
 
 export const InstanceMetadataProtocolState1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("disabled"),
-      Schema.Literal("enabled"),
-    ]).annotate({ identifier: "InstanceMetadataProtocolState" }),
+    Union([Literal("disabled"), Literal("enabled")]).annotate({
+      identifier: "InstanceMetadataProtocolState",
+    }),
 );
 
 export type InstanceMetadataProtocolState1 =
   typeof InstanceMetadataProtocolState1.Type;
 
 export const InstanceMetadataTagsState1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("disabled"),
-    Schema.Literal("enabled"),
-  ]).annotate({ identifier: "InstanceMetadataTagsState" }),
+  Union([Literal("disabled"), Literal("enabled")]).annotate({
+    identifier: "InstanceMetadataTagsState",
+  }),
 );
 
 export type InstanceMetadataTagsState1 = typeof InstanceMetadataTagsState1.Type;
 
 export const InstanceBandwidthWeighting1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("default"),
-      Schema.Literal("vpc-1"),
-      Schema.Literal("ebs-1"),
-    ]).annotate({ identifier: "InstanceBandwidthWeighting" }),
+    Union([Literal("default"), Literal("vpc-1"), Literal("ebs-1")]).annotate({
+      identifier: "InstanceBandwidthWeighting",
+    }),
 );
 
 export type InstanceBandwidthWeighting1 =
   typeof InstanceBandwidthWeighting1.Type;
 
 export const HostTenancy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("default"),
-    Schema.Literal("dedicated"),
-    Schema.Literal("host"),
-  ]).annotate({ identifier: "HostTenancy" }),
+  Union([Literal("default"), Literal("dedicated"), Literal("host")]).annotate({
+    identifier: "HostTenancy",
+  }),
 );
 
 export type HostTenancy = typeof HostTenancy.Type;
 
 export const Affinity = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("default"), Schema.Literal("host")]).annotate({
+  Union([Literal("default"), Literal("host")]).annotate({
     identifier: "Affinity",
   }),
 );
@@ -3347,8 +3436,8 @@ export const Affinity = /* @__PURE__ */ initializeSchema(() =>
 export type Affinity = typeof Affinity.Type;
 
 export const RemoveIpamOperatingRegion = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    RegionName: Schema.optionalKey(Schema.String),
+  Struct({
+    RegionName: optionalKey(Schema_String),
   }).annotate({ identifier: "RemoveIpamOperatingRegion" }),
 );
 
@@ -3356,8 +3445,8 @@ export type RemoveIpamOperatingRegion = typeof RemoveIpamOperatingRegion.Type;
 
 export const IpamPolicyAllocationRuleRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      SourceIpamPoolId: Schema.optionalKey(Schema.String),
+    Struct({
+      SourceIpamPoolId: optionalKey(Schema_String),
     }).annotate({ identifier: "IpamPolicyAllocationRuleRequest" }),
 );
 
@@ -3366,8 +3455,8 @@ export type IpamPolicyAllocationRuleRequest =
 
 export const AddIpamOrganizationalUnitExclusion =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      OrganizationsEntityPath: Schema.optionalKey(Schema.String),
+    Struct({
+      OrganizationsEntityPath: optionalKey(Schema_String),
     }).annotate({ identifier: "AddIpamOrganizationalUnitExclusion" }),
   );
 
@@ -3376,8 +3465,8 @@ export type AddIpamOrganizationalUnitExclusion =
 
 export const RemoveIpamOrganizationalUnitExclusion =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      OrganizationsEntityPath: Schema.optionalKey(Schema.String),
+    Struct({
+      OrganizationsEntityPath: optionalKey(Schema_String),
     }).annotate({ identifier: "RemoveIpamOrganizationalUnitExclusion" }),
   );
 
@@ -3385,8 +3474,8 @@ export type RemoveIpamOrganizationalUnitExclusion =
   typeof RemoveIpamOrganizationalUnitExclusion.Type;
 
 export const RemovePrefixListEntry = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Cidr: Schema.String,
+  Struct({
+    Cidr: Schema_String,
   }).annotate({ identifier: "RemovePrefixListEntry" }),
 );
 
@@ -3394,10 +3483,9 @@ export type RemovePrefixListEntry = typeof RemovePrefixListEntry.Type;
 
 export const ManagedResourceDefaultVisibility1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("hidden"),
-      Schema.Literal("visible"),
-    ]).annotate({ identifier: "ManagedResourceDefaultVisibility" }),
+    Union([Literal("hidden"), Literal("visible")]).annotate({
+      identifier: "ManagedResourceDefaultVisibility",
+    }),
   );
 
 export type ManagedResourceDefaultVisibility1 =
@@ -3405,11 +3493,11 @@ export type ManagedResourceDefaultVisibility1 =
 
 export const NetworkInterfaceAttachmentChanges =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DefaultEnaQueueCount: Schema.optionalKey(Schema.Boolean),
-      EnaQueueCount: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      AttachmentId: Schema.optionalKey(Schema.String),
-      DeleteOnTermination: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      DefaultEnaQueueCount: optionalKey(Schema_Boolean),
+      EnaQueueCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      AttachmentId: optionalKey(Schema_String),
+      DeleteOnTermination: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "NetworkInterfaceAttachmentChanges" }),
   );
 
@@ -3417,36 +3505,34 @@ export type NetworkInterfaceAttachmentChanges =
   typeof NetworkInterfaceAttachmentChanges.Type;
 
 export const HostnameType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ip-name"),
-    Schema.Literal("resource-name"),
-  ]).annotate({ identifier: "HostnameType" }),
+  Union([Literal("ip-name"), Literal("resource-name")]).annotate({
+    identifier: "HostnameType",
+  }),
 );
 
 export type HostnameType1 = typeof HostnameType1.Type;
 
 export const PublicIpDnsOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("public-dual-stack-dns-name"),
-    Schema.Literal("public-ipv4-dns-name"),
-    Schema.Literal("public-ipv6-dns-name"),
+  Union([
+    Literal("public-dual-stack-dns-name"),
+    Literal("public-ipv4-dns-name"),
+    Literal("public-ipv6-dns-name"),
   ]).annotate({ identifier: "PublicIpDnsOption" }),
 );
 
 export type PublicIpDnsOption = typeof PublicIpDnsOption.Type;
 
 export const TargetStorageTier = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("archive").annotate({ identifier: "TargetStorageTier" }),
+  Literal("archive").annotate({ identifier: "TargetStorageTier" }),
 );
 
 export type TargetStorageTier = typeof TargetStorageTier.Type;
 
 export const ExcessCapacityTerminationPolicy1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("noTermination"),
-      Schema.Literal("default"),
-    ]).annotate({ identifier: "ExcessCapacityTerminationPolicy" }),
+    Union([Literal("noTermination"), Literal("default")]).annotate({
+      identifier: "ExcessCapacityTerminationPolicy",
+    }),
   );
 
 export type ExcessCapacityTerminationPolicy1 =
@@ -3454,7 +3540,7 @@ export type ExcessCapacityTerminationPolicy1 =
 
 export const TrafficMirrorNetworkService1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Literal("amazon-dns").annotate({
+    Literal("amazon-dns").annotate({
       identifier: "TrafficMirrorNetworkService",
     }),
 );
@@ -3464,11 +3550,11 @@ export type TrafficMirrorNetworkService1 =
 
 export const TrafficMirrorFilterRuleField = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("destination-port-range"),
-      Schema.Literal("source-port-range"),
-      Schema.Literal("protocol"),
-      Schema.Literal("description"),
+    Union([
+      Literal("destination-port-range"),
+      Literal("source-port-range"),
+      Literal("protocol"),
+      Literal("description"),
     ]).annotate({ identifier: "TrafficMirrorFilterRuleField" }),
 );
 
@@ -3476,10 +3562,10 @@ export type TrafficMirrorFilterRuleField =
   typeof TrafficMirrorFilterRuleField.Type;
 
 export const TrafficMirrorSessionField = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("packet-length"),
-    Schema.Literal("description"),
-    Schema.Literal("virtual-network-id"),
+  Union([
+    Literal("packet-length"),
+    Literal("description"),
+    Literal("virtual-network-id"),
   ]).annotate({ identifier: "TrafficMirrorSessionField" }),
 );
 
@@ -3487,10 +3573,7 @@ export type TrafficMirrorSessionField = typeof TrafficMirrorSessionField.Type;
 
 export const TransitGatewayAttachmentNatGatewaySupportValue =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("enable"),
-      Schema.Literal("disable"),
-    ]).annotate({
+    Union([Literal("enable"), Literal("disable")]).annotate({
       identifier: "TransitGatewayAttachmentNatGatewaySupportValue",
     }),
   );
@@ -3500,10 +3583,7 @@ export type TransitGatewayAttachmentNatGatewaySupportValue =
 
 export const TransitGatewayAttachmentNatSystemRouteSupportValue1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("enable"),
-      Schema.Literal("disable"),
-    ]).annotate({
+    Union([Literal("enable"), Literal("disable")]).annotate({
       identifier: "TransitGatewayAttachmentNatSystemRouteSupportValue",
     }),
   );
@@ -3513,10 +3593,10 @@ export type TransitGatewayAttachmentNatSystemRouteSupportValue1 =
 
 export const TransitGatewayNatRuleRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      RuleNumber: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      MatchSourceCidr: Schema.optionalKey(Schema.String),
-      NatCidr: Schema.optionalKey(Schema.String),
+    Struct({
+      RuleNumber: optionalKey(Schema_Number.check(Schema_isFinite())),
+      MatchSourceCidr: optionalKey(Schema_String),
+      NatCidr: optionalKey(Schema_String),
     }).annotate({ identifier: "TransitGatewayNatRuleRequest" }),
 );
 
@@ -3525,20 +3605,20 @@ export type TransitGatewayNatRuleRequest =
 
 export const ModifyVerifiedAccessEndpointRdsOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      SubnetIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Port: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      SubnetIds: optionalKey(Schema_Array(Schema_String)),
+      Port: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
-      RdsEndpoint: Schema.optionalKey(Schema.String),
+      RdsEndpoint: optionalKey(Schema_String),
     })
       .annotate({ identifier: "ModifyVerifiedAccessEndpointRdsOptions" })
       .pipe(
@@ -3553,16 +3633,14 @@ export type ModifyVerifiedAccessEndpointRdsOptions =
 
 export const ModifyVerifiedAccessTrustProviderOidcOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Issuer: Schema.optionalKey(Schema.String),
-      AuthorizationEndpoint: Schema.optionalKey(Schema.String),
-      TokenEndpoint: Schema.optionalKey(Schema.String),
-      UserInfoEndpoint: Schema.optionalKey(Schema.String),
-      ClientId: Schema.optionalKey(Schema.String),
-      ClientSecret: Schema.optionalKey(
-        Schema.String.annotate({ format: "password" }),
-      ),
-      Scope: Schema.optionalKey(Schema.String),
+    Struct({
+      Issuer: optionalKey(Schema_String),
+      AuthorizationEndpoint: optionalKey(Schema_String),
+      TokenEndpoint: optionalKey(Schema_String),
+      UserInfoEndpoint: optionalKey(Schema_String),
+      ClientId: optionalKey(Schema_String),
+      ClientSecret: optionalKey(Schema_String.annotate({ format: "password" })),
+      Scope: optionalKey(Schema_String),
     }).annotate({ identifier: "ModifyVerifiedAccessTrustProviderOidcOptions" }),
   );
 
@@ -3571,8 +3649,8 @@ export type ModifyVerifiedAccessTrustProviderOidcOptions =
 
 export const ModifyVerifiedAccessTrustProviderDeviceOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      PublicSigningKeyUrl: Schema.optionalKey(Schema.String),
+    Struct({
+      PublicSigningKeyUrl: optionalKey(Schema_String),
     }).annotate({
       identifier: "ModifyVerifiedAccessTrustProviderDeviceOptions",
     }),
@@ -3583,17 +3661,15 @@ export type ModifyVerifiedAccessTrustProviderDeviceOptions =
 
 export const ModifyVerifiedAccessNativeApplicationOidcOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      PublicSigningKeyEndpoint: Schema.optionalKey(Schema.String),
-      Issuer: Schema.optionalKey(Schema.String),
-      AuthorizationEndpoint: Schema.optionalKey(Schema.String),
-      TokenEndpoint: Schema.optionalKey(Schema.String),
-      UserInfoEndpoint: Schema.optionalKey(Schema.String),
-      ClientId: Schema.optionalKey(Schema.String),
-      ClientSecret: Schema.optionalKey(
-        Schema.String.annotate({ format: "password" }),
-      ),
-      Scope: Schema.optionalKey(Schema.String),
+    Struct({
+      PublicSigningKeyEndpoint: optionalKey(Schema_String),
+      Issuer: optionalKey(Schema_String),
+      AuthorizationEndpoint: optionalKey(Schema_String),
+      TokenEndpoint: optionalKey(Schema_String),
+      UserInfoEndpoint: optionalKey(Schema_String),
+      ClientId: optionalKey(Schema_String),
+      ClientSecret: optionalKey(Schema_String.annotate({ format: "password" })),
+      Scope: optionalKey(Schema_String),
     }).annotate({
       identifier: "ModifyVerifiedAccessNativeApplicationOidcOptions",
     }),
@@ -3603,74 +3679,65 @@ export type ModifyVerifiedAccessNativeApplicationOidcOptions =
   typeof ModifyVerifiedAccessNativeApplicationOidcOptions.Type;
 
 export const InternetGatewayBlockMode1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("off"),
-    Schema.Literal("block-bidirectional"),
-    Schema.Literal("block-ingress"),
+  Union([
+    Literal("off"),
+    Literal("block-bidirectional"),
+    Literal("block-ingress"),
   ]).annotate({ identifier: "InternetGatewayBlockMode" }),
 );
 
 export type InternetGatewayBlockMode1 = typeof InternetGatewayBlockMode1.Type;
 
 export const VpcEncryptionControlMode1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("monitor"), Schema.Literal("enforce")]).annotate(
-    { identifier: "VpcEncryptionControlMode" },
-  ),
+  Union([Literal("monitor"), Literal("enforce")]).annotate({
+    identifier: "VpcEncryptionControlMode",
+  }),
 );
 
 export type VpcEncryptionControlMode1 = typeof VpcEncryptionControlMode1.Type;
 
 export const PayerResponsibilityType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("vpc-endpoint-account"),
-    Schema.Literal("resource-gateway-account"),
-    Schema.Literal("vpc-endpoint-service-account"),
+  Union([
+    Literal("vpc-endpoint-account"),
+    Literal("resource-gateway-account"),
+    Literal("vpc-endpoint-service-account"),
   ]).annotate({ identifier: "PayerResponsibilityType" }),
 );
 
 export type PayerResponsibilityType1 = typeof PayerResponsibilityType1.Type;
 
 export const PayerResponsibilityScope1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("vpc-endpoint-charges"),
-    Schema.Literal("resource-gateway-charges"),
+  Union([
+    Literal("vpc-endpoint-charges"),
+    Literal("resource-gateway-charges"),
   ]).annotate({ identifier: "PayerResponsibilityScope" }),
 );
 
 export type PayerResponsibilityScope1 = typeof PayerResponsibilityScope1.Type;
 
 export const PayerResponsibility1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("ServiceOwner").annotate({
-    identifier: "PayerResponsibility",
-  }),
+  Literal("ServiceOwner").annotate({ identifier: "PayerResponsibility" }),
 );
 
 export type PayerResponsibility1 = typeof PayerResponsibility1.Type;
 
-export const PeeringConnectionOptionsRequest = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema.Struct({
-      AllowDnsResolutionFromRemoteVpc: Schema.optionalKey(Schema.Boolean),
-      AllowEgressFromLocalClassicLinkToRemoteVpc: Schema.optionalKey(
-        Schema.Boolean,
-      ),
-      AllowEgressFromLocalVpcToRemoteClassicLink: Schema.optionalKey(
-        Schema.Boolean,
-      ),
-    }).annotate({ identifier: "PeeringConnectionOptionsRequest" }),
+export const PermissionType1 = /* @__PURE__ */ initializeSchema(() =>
+  Union([
+    Literal("vpc-endpoint"),
+    Literal("transit-gateway-attachment"),
+  ]).annotate({ identifier: "PermissionType" }),
 );
 
-export type PeeringConnectionOptionsRequest =
-  typeof PeeringConnectionOptionsRequest.Type;
+export type PermissionType1 = typeof PermissionType1.Type;
 
 export const VpcTenancy = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("default").annotate({ identifier: "VpcTenancy" }),
+  Literal("default").annotate({ identifier: "VpcTenancy" }),
 );
 
 export type VpcTenancy = typeof VpcTenancy.Type;
 
 export const VpnTunnelBandwidth1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("standard"), Schema.Literal("large")]).annotate({
+  Union([Literal("standard"), Literal("large")]).annotate({
     identifier: "VpnTunnelBandwidth",
   }),
 );
@@ -3678,18 +3745,18 @@ export const VpnTunnelBandwidth1 = /* @__PURE__ */ initializeSchema(() =>
 export type VpnTunnelBandwidth1 = typeof VpnTunnelBandwidth1.Type;
 
 export const CidrAuthorizationContext = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Message: Schema.String,
-    Signature: Schema.String,
+  Struct({
+    Message: Schema_String,
+    Signature: Schema_String,
   }).annotate({ identifier: "CidrAuthorizationContext" }),
 );
 
 export type CidrAuthorizationContext = typeof CidrAuthorizationContext.Type;
 
 export const AsnAuthorizationContext = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Message: Schema.String,
-    Signature: Schema.String,
+  Struct({
+    Message: Schema_String,
+    Signature: Schema_String,
   }).annotate({ identifier: "AsnAuthorizationContext" }),
 );
 
@@ -3697,9 +3764,9 @@ export type AsnAuthorizationContext = typeof AsnAuthorizationContext.Type;
 
 export const IpamCidrAuthorizationContext = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Message: Schema.optionalKey(Schema.String),
-      Signature: Schema.optionalKey(Schema.String),
+    Struct({
+      Message: optionalKey(Schema_String),
+      Signature: optionalKey(Schema_String),
     }).annotate({ identifier: "IpamCidrAuthorizationContext" }),
 );
 
@@ -3707,48 +3774,47 @@ export type IpamCidrAuthorizationContext =
   typeof IpamCidrAuthorizationContext.Type;
 
 export const VerificationMethod = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("remarks-x509"),
-    Schema.Literal("dns-token"),
-  ]).annotate({ identifier: "VerificationMethod" }),
+  Union([Literal("remarks-x509"), Literal("dns-token")]).annotate({
+    identifier: "VerificationMethod",
+  }),
 );
 
 export type VerificationMethod = typeof VerificationMethod.Type;
 
 export const CurrencyCodeValues1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("USD").annotate({ identifier: "CurrencyCodeValues" }),
+  Literal("USD").annotate({ identifier: "CurrencyCodeValues" }),
 );
 
 export type CurrencyCodeValues1 = typeof CurrencyCodeValues1.Type;
 
 export const PurchaseRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    InstanceCount: Schema.Number.check(Schema.isFinite()),
-    PurchaseToken: Schema.String,
+  Struct({
+    InstanceCount: Schema_Number.check(Schema_isFinite()),
+    PurchaseToken: Schema_String,
   }).annotate({ identifier: "PurchaseRequest" }),
 );
 
 export type PurchaseRequest = typeof PurchaseRequest.Type;
 
 export const TpmSupportValues1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("v2.0").annotate({ identifier: "TpmSupportValues" }),
+  Literal("v2.0").annotate({ identifier: "TpmSupportValues" }),
 );
 
 export type TpmSupportValues1 = typeof TpmSupportValues1.Type;
 
 export const ImdsSupportValues1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("v2.0").annotate({ identifier: "ImdsSupportValues" }),
+  Literal("v2.0").annotate({ identifier: "ImdsSupportValues" }),
 );
 
 export type ImdsSupportValues1 = typeof ImdsSupportValues1.Type;
 
 export const ArchitectureValues1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("i386"),
-    Schema.Literal("x86_64"),
-    Schema.Literal("arm64"),
-    Schema.Literal("x86_64_mac"),
-    Schema.Literal("arm64_mac"),
+  Union([
+    Literal("i386"),
+    Literal("x86_64"),
+    Literal("arm64"),
+    Literal("x86_64_mac"),
+    Literal("arm64_mac"),
   ]).annotate({ identifier: "ArchitectureValues" }),
 );
 
@@ -3756,9 +3822,9 @@ export type ArchitectureValues1 = typeof ArchitectureValues1.Type;
 
 export const RegisterInstanceTagAttributeRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      IncludeAllTagsOfInstance: Schema.optionalKey(Schema.Boolean),
-      InstanceTagKeys: Schema.optionalKey(Schema.Array(Schema.String)),
+    Struct({
+      IncludeAllTagsOfInstance: optionalKey(Schema_Boolean),
+      InstanceTagKeys: optionalKey(Schema_Array(Schema_String)),
     })
       .annotate({ identifier: "RegisterInstanceTagAttributeRequest" })
       .pipe(
@@ -3773,22 +3839,16 @@ export type RegisterInstanceTagAttributeRequest =
 
 export const InstanceTypeSpecificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      SupportedInstanceTypes: Schema.optionalKey(
-        Schema.Array(
-          Schema.String.check(
-            Schema.isMinCodePoints(0),
-            Schema.isMaxCodePoints(24),
-          ),
-        ).check(Schema.isMinLength(0), Schema.isMaxLength(100)),
+    Struct({
+      SupportedInstanceTypes: optionalKey(
+        Schema_Array(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(24)),
+        ).check(isMinLength(0), isMaxLength(100)),
       ),
-      UnsupportedInstanceTypes: Schema.optionalKey(
-        Schema.Array(
-          Schema.String.check(
-            Schema.isMinCodePoints(0),
-            Schema.isMaxCodePoints(24),
-          ),
-        ).check(Schema.isMinLength(0), Schema.isMaxLength(100)),
+      UnsupportedInstanceTypes: optionalKey(
+        Schema_Array(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(24)),
+        ).check(isMinLength(0), isMaxLength(100)),
       ),
     })
       .annotate({ identifier: "InstanceTypeSpecificationRequest" })
@@ -3804,7 +3864,7 @@ export type InstanceTypeSpecificationRequest =
   typeof InstanceTypeSpecificationRequest.Type;
 
 export const ReportStatusType = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("ok"), Schema.Literal("impaired")]).annotate({
+  Union([Literal("ok"), Literal("impaired")]).annotate({
     identifier: "ReportStatusType",
   }),
 );
@@ -3812,16 +3872,16 @@ export const ReportStatusType = /* @__PURE__ */ initializeSchema(() =>
 export type ReportStatusType = typeof ReportStatusType.Type;
 
 export const ReportInstanceReasonCodes = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("instance-stuck-in-state"),
-    Schema.Literal("unresponsive"),
-    Schema.Literal("not-accepting-credentials"),
-    Schema.Literal("password-not-available"),
-    Schema.Literal("performance-network"),
-    Schema.Literal("performance-instance-store"),
-    Schema.Literal("performance-ebs-volume"),
-    Schema.Literal("performance-other"),
-    Schema.Literal("other"),
+  Union([
+    Literal("instance-stuck-in-state"),
+    Literal("unresponsive"),
+    Literal("not-accepting-credentials"),
+    Literal("password-not-available"),
+    Literal("performance-network"),
+    Literal("performance-instance-store"),
+    Literal("performance-ebs-volume"),
+    Literal("performance-other"),
+    Literal("other"),
   ]).annotate({ identifier: "ReportInstanceReasonCodes" }),
 );
 
@@ -3829,10 +3889,10 @@ export type ReportInstanceReasonCodes = typeof ReportInstanceReasonCodes.Type;
 
 export const InstanceInterruptionBehavior1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("hibernate"),
-      Schema.Literal("stop"),
-      Schema.Literal("terminate"),
+    Union([
+      Literal("hibernate"),
+      Literal("stop"),
+      Literal("terminate"),
     ]).annotate({ identifier: "InstanceInterruptionBehavior" }),
 );
 
@@ -3840,17 +3900,16 @@ export type InstanceInterruptionBehavior1 =
   typeof InstanceInterruptionBehavior1.Type;
 
 export const SpotInstanceType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("one-time"),
-    Schema.Literal("persistent"),
-  ]).annotate({ identifier: "SpotInstanceType" }),
+  Union([Literal("one-time"), Literal("persistent")]).annotate({
+    identifier: "SpotInstanceType",
+  }),
 );
 
 export type SpotInstanceType1 = typeof SpotInstanceType1.Type;
 
 export const ResetFpgaImageAttributeName = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Literal("loadPermission").annotate({
+    Literal("loadPermission").annotate({
       identifier: "ResetFpgaImageAttributeName",
     }),
 );
@@ -3859,26 +3918,39 @@ export type ResetFpgaImageAttributeName =
   typeof ResetFpgaImageAttributeName.Type;
 
 export const ResetImageAttributeName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("launchPermission").annotate({
+  Literal("launchPermission").annotate({
     identifier: "ResetImageAttributeName",
   }),
 );
 
 export type ResetImageAttributeName = typeof ResetImageAttributeName.Type;
 
+export const SecurityGroupAttributeName = /* @__PURE__ */ initializeSchema(() =>
+  Literal("maxRules").annotate({ identifier: "SecurityGroupAttributeName" }),
+);
+
+export type SecurityGroupAttributeName = typeof SecurityGroupAttributeName.Type;
+
 export const RunInstancesMonitoringEnabled1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Enabled: Schema.Boolean,
-    }).annotate({ identifier: "RunInstancesMonitoringEnabled" }),
+    Struct({
+      MetricCategoryIds: optionalKey(Schema_Array(Schema_String)),
+      Enabled: Schema_Boolean,
+    })
+      .annotate({ identifier: "RunInstancesMonitoringEnabled" })
+      .pipe(
+        encodeKeys({
+          MetricCategoryIds: "MetricCategoryId",
+        }),
+      ),
 );
 
 export type RunInstancesMonitoringEnabled1 =
   typeof RunInstancesMonitoringEnabled1.Type;
 
 export const ElasticGpuSpecification = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Type: Schema.String,
+  Struct({
+    Type: Schema_String,
   }).annotate({ identifier: "ElasticGpuSpecification" }),
 );
 
@@ -3886,12 +3958,12 @@ export type ElasticGpuSpecification = typeof ElasticGpuSpecification.Type;
 
 export const ElasticInferenceAccelerator = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Type: Schema.String,
-      Count: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      Type: Schema_String,
+      Count: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
@@ -3904,10 +3976,10 @@ export type ElasticInferenceAccelerator =
 
 export const LaunchTemplateSpecification = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      LaunchTemplateId: Schema.optionalKey(Schema.String),
-      LaunchTemplateName: Schema.optionalKey(Schema.String),
-      Version: Schema.optionalKey(Schema.String),
+    Struct({
+      LaunchTemplateId: optionalKey(Schema_String),
+      LaunchTemplateName: optionalKey(Schema_String),
+      Version: optionalKey(Schema_String),
     }).annotate({ identifier: "LaunchTemplateSpecification" }),
 );
 
@@ -3915,16 +3987,16 @@ export type LaunchTemplateSpecification =
   typeof LaunchTemplateSpecification.Type;
 
 export const CreditSpecificationRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CpuCredits: Schema.String,
+  Struct({
+    CpuCredits: Schema_String,
   }).annotate({ identifier: "CreditSpecificationRequest" }),
 );
 
 export type CreditSpecificationRequest = typeof CreditSpecificationRequest.Type;
 
 export const HibernationOptionsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Configured: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    Configured: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "HibernationOptionsRequest" }),
 );
 
@@ -3932,8 +4004,8 @@ export type HibernationOptionsRequest = typeof HibernationOptionsRequest.Type;
 
 export const LicenseConfigurationRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      LicenseConfigurationArn: Schema.optionalKey(Schema.String),
+    Struct({
+      LicenseConfigurationArn: optionalKey(Schema_String),
     }).annotate({ identifier: "LicenseConfigurationRequest" }),
 );
 
@@ -3941,7 +4013,7 @@ export type LicenseConfigurationRequest =
   typeof LicenseConfigurationRequest.Type;
 
 export const ShutdownBehavior1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("stop"), Schema.Literal("terminate")]).annotate({
+  Union([Literal("stop"), Literal("terminate")]).annotate({
     identifier: "ShutdownBehavior",
   }),
 );
@@ -3950,9 +4022,9 @@ export type ShutdownBehavior1 = typeof ShutdownBehavior1.Type;
 
 export const SecurityGroupRuleDescription = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      SecurityGroupRuleId: Schema.optionalKey(Schema.String),
-      Description: Schema.optionalKey(Schema.String),
+    Struct({
+      SecurityGroupRuleId: optionalKey(Schema_String),
+      Description: optionalKey(Schema_String),
     }).annotate({ identifier: "SecurityGroupRuleDescription" }),
 );
 
@@ -3960,192 +4032,207 @@ export type SecurityGroupRuleDescription =
   typeof SecurityGroupRuleDescription.Type;
 
 export const ResourceType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("capacity-reservation"),
-    Schema.Literal("client-vpn-endpoint"),
-    Schema.Literal("customer-gateway"),
-    Schema.Literal("carrier-gateway"),
-    Schema.Literal("coip-pool"),
-    Schema.Literal("declarative-policies-report"),
-    Schema.Literal("dedicated-host"),
-    Schema.Literal("dhcp-options"),
-    Schema.Literal("egress-only-internet-gateway"),
-    Schema.Literal("elastic-ip"),
-    Schema.Literal("elastic-gpu"),
-    Schema.Literal("export-image-task"),
-    Schema.Literal("export-instance-task"),
-    Schema.Literal("fleet"),
-    Schema.Literal("fpga-image"),
-    Schema.Literal("host-reservation"),
-    Schema.Literal("image"),
-    Schema.Literal("image-usage-report"),
-    Schema.Literal("import-image-task"),
-    Schema.Literal("import-snapshot-task"),
-    Schema.Literal("instance"),
-    Schema.Literal("instance-event-window"),
-    Schema.Literal("internet-gateway"),
-    Schema.Literal("ipam"),
-    Schema.Literal("ipam-pool"),
-    Schema.Literal("ipam-scope"),
-    Schema.Literal("ipv4pool-ec2"),
-    Schema.Literal("ipv6pool-ec2"),
-    Schema.Literal("key-pair"),
-    Schema.Literal("launch-template"),
-    Schema.Literal("local-gateway"),
-    Schema.Literal("local-gateway-route-table"),
-    Schema.Literal("local-gateway-virtual-interface"),
-    Schema.Literal("local-gateway-virtual-interface-group"),
-    Schema.Literal("local-gateway-route-table-vpc-association"),
-    Schema.Literal(
-      "local-gateway-route-table-virtual-interface-group-association",
-    ),
-    Schema.Literal("natgateway"),
-    Schema.Literal("network-acl"),
-    Schema.Literal("network-interface"),
-    Schema.Literal("network-insights-analysis"),
-    Schema.Literal("network-insights-path"),
-    Schema.Literal("network-insights-access-scope"),
-    Schema.Literal("network-insights-access-scope-analysis"),
-    Schema.Literal("outpost-lag"),
-    Schema.Literal("placement-group"),
-    Schema.Literal("prefix-list"),
-    Schema.Literal("replace-root-volume-task"),
-    Schema.Literal("reserved-instances"),
-    Schema.Literal("route-table"),
-    Schema.Literal("security-group"),
-    Schema.Literal("security-group-rule"),
-    Schema.Literal("service-link-virtual-interface"),
-    Schema.Literal("snapshot"),
-    Schema.Literal("spot-fleet-request"),
-    Schema.Literal("spot-instances-request"),
-    Schema.Literal("subnet"),
-    Schema.Literal("subnet-cidr-reservation"),
-    Schema.Literal("traffic-mirror-filter"),
-    Schema.Literal("traffic-mirror-session"),
-    Schema.Literal("traffic-mirror-target"),
-    Schema.Literal("transit-gateway"),
-    Schema.Literal("transit-gateway-attachment"),
-    Schema.Literal("transit-gateway-connect-peer"),
-    Schema.Literal("transit-gateway-multicast-domain"),
-    Schema.Literal("transit-gateway-policy-table"),
-    Schema.Literal("transit-gateway-metering-policy"),
-    Schema.Literal("transit-gateway-route-table"),
-    Schema.Literal("transit-gateway-route-table-announcement"),
-    Schema.Literal("volume"),
-    Schema.Literal("vpc"),
-    Schema.Literal("vpc-endpoint"),
-    Schema.Literal("vpc-endpoint-connection"),
-    Schema.Literal("vpc-endpoint-service"),
-    Schema.Literal("vpc-endpoint-service-permission"),
-    Schema.Literal("vpc-peering-connection"),
-    Schema.Literal("vpn-connection"),
-    Schema.Literal("vpn-gateway"),
-    Schema.Literal("vpc-flow-log"),
-    Schema.Literal("capacity-reservation-fleet"),
-    Schema.Literal("traffic-mirror-filter-rule"),
-    Schema.Literal("vpc-endpoint-connection-device-type"),
-    Schema.Literal("verified-access-instance"),
-    Schema.Literal("verified-access-group"),
-    Schema.Literal("verified-access-endpoint"),
-    Schema.Literal("verified-access-policy"),
-    Schema.Literal("verified-access-trust-provider"),
-    Schema.Literal("vpn-connection-device-type"),
-    Schema.Literal("vpc-block-public-access-exclusion"),
-    Schema.Literal("vpc-encryption-control"),
-    Schema.Literal("route-server"),
-    Schema.Literal("route-server-endpoint"),
-    Schema.Literal("route-server-peer"),
-    Schema.Literal("ipam-resource-discovery"),
-    Schema.Literal("ipam-resource-discovery-association"),
-    Schema.Literal("instance-connect-endpoint"),
-    Schema.Literal("verified-access-endpoint-target"),
-    Schema.Literal("ipam-external-resource-verification-token"),
-    Schema.Literal("capacity-block"),
-    Schema.Literal("mac-modification-task"),
-    Schema.Literal("ipam-prefix-list-resolver"),
-    Schema.Literal("ipam-policy"),
-    Schema.Literal("ipam-prefix-list-resolver-target"),
-    Schema.Literal("ipam-internet-registry-association"),
-    Schema.Literal("secondary-interface"),
-    Schema.Literal("secondary-network"),
-    Schema.Literal("secondary-subnet"),
-    Schema.Literal("capacity-manager-data-export"),
-    Schema.Literal("vpn-concentrator"),
-    Schema.Literal("ipam-pool-allocation"),
-    Schema.Literal("capacity-reservation-cancellation-quote"),
-    Schema.Literal("application-status-check"),
-    Schema.Literal("capacity-reservation-modification-quote"),
+  Union([
+    Literal("capacity-reservation"),
+    Literal("client-vpn-endpoint"),
+    Literal("customer-gateway"),
+    Literal("carrier-gateway"),
+    Literal("coip-pool"),
+    Literal("declarative-policies-report"),
+    Literal("dedicated-host"),
+    Literal("dhcp-options"),
+    Literal("egress-only-internet-gateway"),
+    Literal("elastic-ip"),
+    Literal("elastic-gpu"),
+    Literal("export-image-task"),
+    Literal("export-instance-task"),
+    Literal("fca-policy"),
+    Literal("fleet"),
+    Literal("fpga-image"),
+    Literal("host-reservation"),
+    Literal("image"),
+    Literal("image-usage-report"),
+    Literal("import-image-task"),
+    Literal("import-snapshot-task"),
+    Literal("instance"),
+    Literal("instance-event-window"),
+    Literal("internet-gateway"),
+    Literal("ipam"),
+    Literal("ipam-pool"),
+    Literal("ipam-scope"),
+    Literal("ipv4pool-ec2"),
+    Literal("ipv6pool-ec2"),
+    Literal("key-pair"),
+    Literal("launch-template"),
+    Literal("local-gateway"),
+    Literal("local-gateway-route-table"),
+    Literal("local-gateway-virtual-interface"),
+    Literal("local-gateway-virtual-interface-group"),
+    Literal("local-gateway-route-table-vpc-association"),
+    Literal("local-gateway-route-table-virtual-interface-group-association"),
+    Literal("natgateway"),
+    Literal("network-acl"),
+    Literal("network-interface"),
+    Literal("network-insights-analysis"),
+    Literal("network-insights-path"),
+    Literal("network-insights-access-scope"),
+    Literal("network-insights-access-scope-analysis"),
+    Literal("outpost-lag"),
+    Literal("placement-group"),
+    Literal("prefix-list"),
+    Literal("replace-root-volume-task"),
+    Literal("reserved-instances"),
+    Literal("route-table"),
+    Literal("security-group"),
+    Literal("security-group-rule"),
+    Literal("service-link-virtual-interface"),
+    Literal("snapshot"),
+    Literal("spot-fleet-request"),
+    Literal("spot-instances-request"),
+    Literal("subnet"),
+    Literal("subnet-cidr-reservation"),
+    Literal("traffic-mirror-filter"),
+    Literal("traffic-mirror-session"),
+    Literal("traffic-mirror-target"),
+    Literal("transit-gateway"),
+    Literal("transit-gateway-attachment"),
+    Literal("transit-gateway-connect-peer"),
+    Literal("transit-gateway-multicast-domain"),
+    Literal("transit-gateway-policy-table"),
+    Literal("transit-gateway-metering-policy"),
+    Literal("transit-gateway-route-table"),
+    Literal("transit-gateway-route-table-announcement"),
+    Literal("volume"),
+    Literal("vpc"),
+    Literal("vpc-endpoint"),
+    Literal("vpc-endpoint-connection"),
+    Literal("vpc-endpoint-service"),
+    Literal("vpc-endpoint-service-permission"),
+    Literal("vpc-peering-connection"),
+    Literal("vpn-connection"),
+    Literal("vpn-gateway"),
+    Literal("vpc-flow-log"),
+    Literal("capacity-reservation-fleet"),
+    Literal("traffic-mirror-filter-rule"),
+    Literal("vpc-endpoint-connection-device-type"),
+    Literal("verified-access-instance"),
+    Literal("verified-access-group"),
+    Literal("verified-access-endpoint"),
+    Literal("verified-access-policy"),
+    Literal("verified-access-trust-provider"),
+    Literal("vpn-connection-device-type"),
+    Literal("vpc-block-public-access-exclusion"),
+    Literal("vpc-encryption-control"),
+    Literal("route-server"),
+    Literal("route-server-endpoint"),
+    Literal("route-server-peer"),
+    Literal("ipam-resource-discovery"),
+    Literal("ipam-resource-discovery-association"),
+    Literal("instance-connect-endpoint"),
+    Literal("verified-access-endpoint-target"),
+    Literal("ipam-external-resource-verification-token"),
+    Literal("capacity-block"),
+    Literal("mac-modification-task"),
+    Literal("ipam-prefix-list-resolver"),
+    Literal("ipam-policy"),
+    Literal("ipam-prefix-list-resolver-target"),
+    Literal("ipam-internet-registry-association"),
+    Literal("secondary-interface"),
+    Literal("secondary-network"),
+    Literal("secondary-subnet"),
+    Literal("capacity-manager-data-export"),
+    Literal("vpn-concentrator"),
+    Literal("ipam-pool-allocation"),
+    Literal("capacity-reservation-cancellation-quote"),
+    Literal("application-status-check"),
+    Literal("capacity-reservation-modification-quote"),
+    Literal("secondary-network-acl"),
+    Literal("secondary-network-acl-association"),
+    Literal("metric-category"),
+    Literal("virtual-edge-network-gateway"),
+    Literal("virtual-edge-network-gateway-route-table"),
+    Literal("virtual-edge-network-gateway-route-table-association"),
+    Literal("virtual-edge-network-route-server-peer"),
   ]).annotate({ identifier: "ResourceType" }),
 );
 
 export type ResourceType1 = typeof ResourceType1.Type;
 
 export const AmdSevSnp1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("enabled"),
-    Schema.Literal("disabled"),
-  ]).annotate({ identifier: "AmdSevSnp" }),
+  Union([Literal("enabled"), Literal("disabled")]).annotate({
+    identifier: "AmdSevSnp",
+  }),
 );
 
 export type AmdSevSnp1 = typeof AmdSevSnp1.Type;
 
+export const FlexCostAllocationNetworkResourceScopeType =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([Literal("account"), Literal("vpc"), Literal("subnet")]).annotate({
+      identifier: "FlexCostAllocationNetworkResourceScopeType",
+    }),
+  );
+
+export type FlexCostAllocationNetworkResourceScopeType =
+  typeof FlexCostAllocationNetworkResourceScopeType.Type;
+
 export const EnaSrdUdpSpecification = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    EnaSrdUdpEnabled: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    EnaSrdUdpEnabled: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "EnaSrdUdpSpecification" }),
 );
 
 export type EnaSrdUdpSpecification = typeof EnaSrdUdpSpecification.Type;
 
 export const UserIdGroupPair1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Description: Schema.optionalKey(Schema.String),
-    UserId: Schema.optionalKey(Schema.String),
-    GroupName: Schema.optionalKey(Schema.String),
-    GroupId: Schema.optionalKey(Schema.String),
-    VpcId: Schema.optionalKey(Schema.String),
-    VpcPeeringConnectionId: Schema.optionalKey(Schema.String),
-    PeeringStatus: Schema.optionalKey(Schema.String),
+  Struct({
+    Description: optionalKey(Schema_String),
+    UserId: optionalKey(Schema_String),
+    GroupName: optionalKey(Schema_String),
+    GroupId: optionalKey(Schema_String),
+    VpcId: optionalKey(Schema_String),
+    VpcPeeringConnectionId: optionalKey(Schema_String),
+    PeeringStatus: optionalKey(Schema_String),
   }).annotate({ identifier: "UserIdGroupPair" }),
 );
 
 export type UserIdGroupPair1 = typeof UserIdGroupPair1.Type;
 
 export const IpRange1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Description: Schema.optionalKey(Schema.String),
-    CidrIp: Schema.optionalKey(Schema.String),
+  Struct({
+    Description: optionalKey(Schema_String),
+    CidrIp: optionalKey(Schema_String),
   }).annotate({ identifier: "IpRange" }),
 );
 
 export type IpRange1 = typeof IpRange1.Type;
 
 export const Ipv6Range1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Description: Schema.optionalKey(Schema.String),
-    CidrIpv6: Schema.optionalKey(Schema.String),
+  Struct({
+    Description: optionalKey(Schema_String),
+    CidrIpv6: optionalKey(Schema_String),
   }).annotate({ identifier: "Ipv6Range" }),
 );
 
 export type Ipv6Range1 = typeof Ipv6Range1.Type;
 
 export const PrefixListId1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Description: Schema.optionalKey(Schema.String),
-    PrefixListId: Schema.optionalKey(Schema.String),
+  Struct({
+    Description: optionalKey(Schema_String),
+    PrefixListId: optionalKey(Schema_String),
   }).annotate({ identifier: "PrefixListId" }),
 );
 
 export type PrefixListId1 = typeof PrefixListId1.Type;
 
 export const S3Storage1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AWSAccessKeyId: Schema.optionalKey(Schema.String),
-    Bucket: Schema.optionalKey(Schema.String),
-    Prefix: Schema.optionalKey(Schema.String),
-    UploadPolicy: Schema.optionalKey(Schema.String),
-    UploadPolicySignature: Schema.optionalKey(
-      Schema.String.annotate({ format: "password" }),
+  Struct({
+    AWSAccessKeyId: optionalKey(Schema_String),
+    Bucket: optionalKey(Schema_String),
+    Prefix: optionalKey(Schema_String),
+    UploadPolicy: optionalKey(Schema_String),
+    UploadPolicySignature: optionalKey(
+      Schema_String.annotate({ format: "password" }),
     ),
   }).annotate({ identifier: "S3Storage" }),
 );
@@ -4154,9 +4241,9 @@ export type S3Storage1 = typeof S3Storage1.Type;
 
 export const HealthCheckPathSourceRequestObject =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      SubnetId: Schema.optionalKey(Schema.String),
-      SecurityGroupId: Schema.optionalKey(Schema.String),
+    Struct({
+      SubnetId: optionalKey(Schema_String),
+      SecurityGroupId: optionalKey(Schema_String),
     }).annotate({ identifier: "HealthCheckPathSourceRequestObject" }),
   );
 
@@ -4165,9 +4252,9 @@ export type HealthCheckPathSourceRequestObject =
 
 export const HealthCheckPathDestinationRequestObject =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      SubnetId: Schema.optionalKey(Schema.String),
-      SecurityGroupId: Schema.optionalKey(Schema.String),
+    Struct({
+      SubnetId: optionalKey(Schema_String),
+      SecurityGroupId: optionalKey(Schema_String),
     }).annotate({ identifier: "HealthCheckPathDestinationRequestObject" }),
   );
 
@@ -4175,41 +4262,41 @@ export type HealthCheckPathDestinationRequestObject =
   typeof HealthCheckPathDestinationRequestObject.Type;
 
 export const VCpuCountRangeRequest1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Min: Schema.Number.check(Schema.isFinite()),
-    Max: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+  Struct({
+    Min: Schema_Number.check(Schema_isFinite()),
+    Max: optionalKey(Schema_Number.check(Schema_isFinite())),
   }).annotate({ identifier: "VCpuCountRangeRequest" }),
 );
 
 export type VCpuCountRangeRequest1 = typeof VCpuCountRangeRequest1.Type;
 
 export const MemoryMiBRequest1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Min: Schema.Number.check(Schema.isFinite()),
-    Max: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+  Struct({
+    Min: Schema_Number.check(Schema_isFinite()),
+    Max: optionalKey(Schema_Number.check(Schema_isFinite())),
   }).annotate({ identifier: "MemoryMiBRequest" }),
 );
 
 export type MemoryMiBRequest1 = typeof MemoryMiBRequest1.Type;
 
 export const CpuManufacturer1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("intel"),
-    Schema.Literal("amd"),
-    Schema.Literal("amazon-web-services"),
-    Schema.Literal("apple"),
+  Union([
+    Literal("intel"),
+    Literal("amd"),
+    Literal("amazon-web-services"),
+    Literal("apple"),
   ]).annotate({ identifier: "CpuManufacturer" }),
 );
 
 export type CpuManufacturer1 = typeof CpuManufacturer1.Type;
 
 export const MemoryGiBPerVCpuRequest1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Min: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
+  Struct({
+    Min: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Max: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
+    Max: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "MemoryGiBPerVCpuRequest" }),
 );
@@ -4217,29 +4304,28 @@ export const MemoryGiBPerVCpuRequest1 = /* @__PURE__ */ initializeSchema(() =>
 export type MemoryGiBPerVCpuRequest1 = typeof MemoryGiBPerVCpuRequest1.Type;
 
 export const InstanceGeneration1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("current"),
-    Schema.Literal("previous"),
-  ]).annotate({ identifier: "InstanceGeneration" }),
+  Union([Literal("current"), Literal("previous")]).annotate({
+    identifier: "InstanceGeneration",
+  }),
 );
 
 export type InstanceGeneration1 = typeof InstanceGeneration1.Type;
 
 export const BareMetal1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("included"),
-    Schema.Literal("required"),
-    Schema.Literal("excluded"),
+  Union([
+    Literal("included"),
+    Literal("required"),
+    Literal("excluded"),
   ]).annotate({ identifier: "BareMetal" }),
 );
 
 export type BareMetal1 = typeof BareMetal1.Type;
 
 export const BurstablePerformance1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("included"),
-    Schema.Literal("required"),
-    Schema.Literal("excluded"),
+  Union([
+    Literal("included"),
+    Literal("required"),
+    Literal("excluded"),
   ]).annotate({ identifier: "BurstablePerformance" }),
 );
 
@@ -4247,9 +4333,9 @@ export type BurstablePerformance1 = typeof BurstablePerformance1.Type;
 
 export const NetworkInterfaceCountRequest1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Min: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      Max: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+    Struct({
+      Min: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Max: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).annotate({ identifier: "NetworkInterfaceCountRequest" }),
 );
 
@@ -4257,17 +4343,17 @@ export type NetworkInterfaceCountRequest1 =
   typeof NetworkInterfaceCountRequest1.Type;
 
 export const LocalStorage1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("included"),
-    Schema.Literal("required"),
-    Schema.Literal("excluded"),
+  Union([
+    Literal("included"),
+    Literal("required"),
+    Literal("excluded"),
   ]).annotate({ identifier: "LocalStorage" }),
 );
 
 export type LocalStorage1 = typeof LocalStorage1.Type;
 
 export const LocalStorageType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("hdd"), Schema.Literal("ssd")]).annotate({
+  Union([Literal("hdd"), Literal("ssd")]).annotate({
     identifier: "LocalStorageType",
   }),
 );
@@ -4276,12 +4362,12 @@ export type LocalStorageType1 = typeof LocalStorageType1.Type;
 
 export const TotalLocalStorageGBRequest1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Min: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
+    Struct({
+      Min: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      Max: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
+      Max: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "TotalLocalStorageGBRequest" }),
 );
@@ -4291,9 +4377,9 @@ export type TotalLocalStorageGBRequest1 =
 
 export const BaselineEbsBandwidthMbpsRequest1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Min: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      Max: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+    Struct({
+      Min: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Max: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).annotate({ identifier: "BaselineEbsBandwidthMbpsRequest" }),
   );
 
@@ -4301,58 +4387,58 @@ export type BaselineEbsBandwidthMbpsRequest1 =
   typeof BaselineEbsBandwidthMbpsRequest1.Type;
 
 export const AcceleratorType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("gpu"),
-    Schema.Literal("fpga"),
-    Schema.Literal("inference"),
-    Schema.Literal("media"),
+  Union([
+    Literal("gpu"),
+    Literal("fpga"),
+    Literal("inference"),
+    Literal("media"),
   ]).annotate({ identifier: "AcceleratorType" }),
 );
 
 export type AcceleratorType1 = typeof AcceleratorType1.Type;
 
 export const AcceleratorCountRequest1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Min: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    Max: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+  Struct({
+    Min: optionalKey(Schema_Number.check(Schema_isFinite())),
+    Max: optionalKey(Schema_Number.check(Schema_isFinite())),
   }).annotate({ identifier: "AcceleratorCountRequest" }),
 );
 
 export type AcceleratorCountRequest1 = typeof AcceleratorCountRequest1.Type;
 
 export const AcceleratorManufacturer1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("amazon-web-services"),
-    Schema.Literal("amd"),
-    Schema.Literal("nvidia"),
-    Schema.Literal("xilinx"),
-    Schema.Literal("habana"),
+  Union([
+    Literal("amazon-web-services"),
+    Literal("amd"),
+    Literal("nvidia"),
+    Literal("xilinx"),
+    Literal("habana"),
   ]).annotate({ identifier: "AcceleratorManufacturer" }),
 );
 
 export type AcceleratorManufacturer1 = typeof AcceleratorManufacturer1.Type;
 
 export const AcceleratorName1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("a100"),
-    Schema.Literal("inferentia"),
-    Schema.Literal("k520"),
-    Schema.Literal("k80"),
-    Schema.Literal("m60"),
-    Schema.Literal("radeon-pro-v520"),
-    Schema.Literal("t4"),
-    Schema.Literal("vu9p"),
-    Schema.Literal("v100"),
-    Schema.Literal("a10g"),
-    Schema.Literal("h100"),
-    Schema.Literal("t4g"),
-    Schema.Literal("l40s"),
-    Schema.Literal("l4"),
-    Schema.Literal("gaudi-hl-205"),
-    Schema.Literal("inferentia2"),
-    Schema.Literal("trainium"),
-    Schema.Literal("trainium2"),
-    Schema.Literal("u30"),
+  Union([
+    Literal("a100"),
+    Literal("inferentia"),
+    Literal("k520"),
+    Literal("k80"),
+    Literal("m60"),
+    Literal("radeon-pro-v520"),
+    Literal("t4"),
+    Literal("vu9p"),
+    Literal("v100"),
+    Literal("a10g"),
+    Literal("h100"),
+    Literal("t4g"),
+    Literal("l40s"),
+    Literal("l4"),
+    Literal("gaudi-hl-205"),
+    Literal("inferentia2"),
+    Literal("trainium"),
+    Literal("trainium2"),
+    Literal("u30"),
   ]).annotate({ identifier: "AcceleratorName" }),
 );
 
@@ -4360,9 +4446,9 @@ export type AcceleratorName1 = typeof AcceleratorName1.Type;
 
 export const AcceleratorTotalMemoryMiBRequest1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Min: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      Max: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+    Struct({
+      Min: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Max: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).annotate({ identifier: "AcceleratorTotalMemoryMiBRequest" }),
   );
 
@@ -4371,12 +4457,12 @@ export type AcceleratorTotalMemoryMiBRequest1 =
 
 export const NetworkBandwidthGbpsRequest1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Min: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
+    Struct({
+      Min: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      Max: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
+      Max: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "NetworkBandwidthGbpsRequest" }),
 );
@@ -4386,10 +4472,10 @@ export type NetworkBandwidthGbpsRequest1 =
 
 export const ClientVpnAuthenticationType1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("certificate-authentication"),
-      Schema.Literal("directory-service-authentication"),
-      Schema.Literal("federated-authentication"),
+    Union([
+      Literal("certificate-authentication"),
+      Literal("directory-service-authentication"),
+      Literal("federated-authentication"),
     ]).annotate({ identifier: "ClientVpnAuthenticationType" }),
 );
 
@@ -4398,8 +4484,8 @@ export type ClientVpnAuthenticationType1 =
 
 export const DirectoryServiceAuthenticationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DirectoryId: Schema.optionalKey(Schema.String),
+    Struct({
+      DirectoryId: optionalKey(Schema_String),
     }).annotate({ identifier: "DirectoryServiceAuthenticationRequest" }),
   );
 
@@ -4408,8 +4494,8 @@ export type DirectoryServiceAuthenticationRequest =
 
 export const CertificateAuthenticationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ClientRootCertificateChainArn: Schema.optionalKey(Schema.String),
+    Struct({
+      ClientRootCertificateChainArn: optionalKey(Schema_String),
     }).annotate({ identifier: "CertificateAuthenticationRequest" }),
   );
 
@@ -4418,9 +4504,9 @@ export type CertificateAuthenticationRequest =
 
 export const FederatedAuthenticationRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      SAMLProviderArn: Schema.optionalKey(Schema.String),
-      SelfServiceSAMLProviderArn: Schema.optionalKey(Schema.String),
+    Struct({
+      SAMLProviderArn: optionalKey(Schema_String),
+      SelfServiceSAMLProviderArn: optionalKey(Schema_String),
     }).annotate({ identifier: "FederatedAuthenticationRequest" }),
 );
 
@@ -4428,12 +4514,12 @@ export type FederatedAuthenticationRequest =
   typeof FederatedAuthenticationRequest.Type;
 
 export const SpotAllocationStrategy1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("lowest-price"),
-    Schema.Literal("diversified"),
-    Schema.Literal("capacity-optimized"),
-    Schema.Literal("capacity-optimized-prioritized"),
-    Schema.Literal("price-capacity-optimized"),
+  Union([
+    Literal("lowest-price"),
+    Literal("diversified"),
+    Literal("capacity-optimized"),
+    Literal("capacity-optimized-prioritized"),
+    Literal("price-capacity-optimized"),
   ]).annotate({ identifier: "SpotAllocationStrategy" }),
 );
 
@@ -4441,10 +4527,10 @@ export type SpotAllocationStrategy1 = typeof SpotAllocationStrategy1.Type;
 
 export const SpotInstanceInterruptionBehavior1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("hibernate"),
-      Schema.Literal("stop"),
-      Schema.Literal("terminate"),
+    Union([
+      Literal("hibernate"),
+      Literal("stop"),
+      Literal("terminate"),
     ]).annotate({ identifier: "SpotInstanceInterruptionBehavior" }),
   );
 
@@ -4453,10 +4539,9 @@ export type SpotInstanceInterruptionBehavior1 =
 
 export const FleetOnDemandAllocationStrategy1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("lowest-price"),
-      Schema.Literal("prioritized"),
-    ]).annotate({ identifier: "FleetOnDemandAllocationStrategy" }),
+    Union([Literal("lowest-price"), Literal("prioritized")]).annotate({
+      identifier: "FleetOnDemandAllocationStrategy",
+    }),
   );
 
 export type FleetOnDemandAllocationStrategy1 =
@@ -4464,7 +4549,7 @@ export type FleetOnDemandAllocationStrategy1 =
 
 export const ReservedCapacityAllocationStrategy1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Literal("prioritized").annotate({
+    Literal("prioritized").annotate({
       identifier: "ReservedCapacityAllocationStrategy",
     }),
   );
@@ -4473,10 +4558,10 @@ export type ReservedCapacityAllocationStrategy1 =
   typeof ReservedCapacityAllocationStrategy1.Type;
 
 export const FleetReservationType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("on-demand-capacity-reservation"),
-    Schema.Literal("capacity-block"),
-    Schema.Literal("interruptible-capacity-reservation"),
+  Union([
+    Literal("on-demand-capacity-reservation"),
+    Literal("capacity-block"),
+    Literal("interruptible-capacity-reservation"),
   ]).annotate({ identifier: "FleetReservationType" }),
 );
 
@@ -4484,10 +4569,10 @@ export type FleetReservationType1 = typeof FleetReservationType1.Type;
 
 export const FleetCapacityReservationTargetRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CapacityReservationIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      CapacityReservationResourceGroupArns: Schema.optionalKey(
-        Schema.Array(Schema.String),
+    Struct({
+      CapacityReservationIds: optionalKey(Schema_Array(Schema_String)),
+      CapacityReservationResourceGroupArns: optionalKey(
+        Schema_Array(Schema_String),
       ),
     })
       .annotate({ identifier: "FleetCapacityReservationTargetRequest" })
@@ -4505,18 +4590,18 @@ export type FleetCapacityReservationTargetRequest =
 
 export const FleetLaunchTemplateSpecificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LaunchTemplateId: Schema.optionalKey(Schema.String),
-      LaunchTemplateName: Schema.optionalKey(
-        Schema.String.check(
-          Schema.isMinCodePoints(3),
-          Schema.isMaxCodePoints(128),
-          schemaPattern_4,
+    Struct({
+      LaunchTemplateId: optionalKey(Schema_String),
+      LaunchTemplateName: optionalKey(
+        Schema_String.check(
+          isMinCodePoints(3),
+          isMaxCodePoints(128),
+          schemaPattern_6,
         ),
       ),
-      Version: Schema.optionalKey(Schema.String),
-      LaunchTemplateSpecificationUserData: Schema.optionalKey(
-        Schema.String.annotate({ format: "password" }),
+      Version: optionalKey(Schema_String),
+      LaunchTemplateSpecificationUserData: optionalKey(
+        Schema_String.annotate({ format: "password" }),
       ),
     }).annotate({ identifier: "FleetLaunchTemplateSpecificationRequest" }),
   );
@@ -4525,30 +4610,29 @@ export type FleetLaunchTemplateSpecificationRequest =
   typeof FleetLaunchTemplateSpecificationRequest.Type;
 
 export const DefaultTargetCapacityType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("spot"),
-    Schema.Literal("on-demand"),
-    Schema.Literal("capacity-block"),
-    Schema.Literal("reserved-capacity"),
+  Union([
+    Literal("spot"),
+    Literal("on-demand"),
+    Literal("capacity-block"),
+    Literal("reserved-capacity"),
   ]).annotate({ identifier: "DefaultTargetCapacityType" }),
 );
 
 export type DefaultTargetCapacityType1 = typeof DefaultTargetCapacityType1.Type;
 
 export const DestinationFileFormat1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("plain-text"),
-    Schema.Literal("parquet"),
-  ]).annotate({ identifier: "DestinationFileFormat" }),
+  Union([Literal("plain-text"), Literal("parquet")]).annotate({
+    identifier: "DestinationFileFormat",
+  }),
 );
 
 export type DestinationFileFormat1 = typeof DestinationFileFormat1.Type;
 
 export const TaggableResourceType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("network-interface"),
-    Schema.Literal("instance"),
-    Schema.Literal("auto-scaling-group"),
+  Union([
+    Literal("network-interface"),
+    Literal("instance"),
+    Literal("auto-scaling-group"),
   ]).annotate({ identifier: "TaggableResourceType" }),
 );
 
@@ -4556,9 +4640,9 @@ export type TaggableResourceType1 = typeof TaggableResourceType1.Type;
 
 export const ImageUsageResourceTypeOptionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      OptionName: Schema.optionalKey(Schema.String),
-      OptionValues: Schema.optionalKey(Schema.Array(Schema.String)),
+    Struct({
+      OptionName: optionalKey(Schema_String),
+      OptionValues: optionalKey(Schema_Array(Schema_String)),
     })
       .annotate({ identifier: "ImageUsageResourceTypeOptionRequest" })
       .pipe(
@@ -4572,30 +4656,27 @@ export type ImageUsageResourceTypeOptionRequest =
   typeof ImageUsageResourceTypeOptionRequest.Type;
 
 export const WeekDay1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("sunday"),
-    Schema.Literal("monday"),
-    Schema.Literal("tuesday"),
-    Schema.Literal("wednesday"),
-    Schema.Literal("thursday"),
-    Schema.Literal("friday"),
-    Schema.Literal("saturday"),
+  Union([
+    Literal("sunday"),
+    Literal("monday"),
+    Literal("tuesday"),
+    Literal("wednesday"),
+    Literal("thursday"),
+    Literal("friday"),
+    Literal("saturday"),
   ]).annotate({ identifier: "WeekDay" }),
 );
 
 export type WeekDay1 = typeof WeekDay1.Type;
 
 export const ContainerFormat1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("ova").annotate({ identifier: "ContainerFormat" }),
+  Literal("ova").annotate({ identifier: "ContainerFormat" }),
 );
 
 export type ContainerFormat1 = typeof ContainerFormat1.Type;
 
 export const IpamPoolSourceResourceType1 = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema.Literal("vpc").annotate({
-      identifier: "IpamPoolSourceResourceType",
-    }),
+  () => Literal("vpc").annotate({ identifier: "IpamPoolSourceResourceType" }),
 );
 
 export type IpamPoolSourceResourceType1 =
@@ -4603,10 +4684,10 @@ export type IpamPoolSourceResourceType1 =
 
 export const IpamPrefixListResolverRuleType1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("static-cidr"),
-      Schema.Literal("ipam-resource-cidr"),
-      Schema.Literal("ipam-pool-cidr"),
+    Union([
+      Literal("static-cidr"),
+      Literal("ipam-resource-cidr"),
+      Literal("ipam-pool-cidr"),
     ]).annotate({ identifier: "IpamPrefixListResolverRuleType" }),
 );
 
@@ -4615,7 +4696,7 @@ export type IpamPrefixListResolverRuleType1 =
 
 export const IpamScopeExternalAuthorityType1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Literal("infoblox").annotate({
+    Literal("infoblox").annotate({
       identifier: "IpamScopeExternalAuthorityType",
     }),
 );
@@ -4625,9 +4706,9 @@ export type IpamScopeExternalAuthorityType1 =
 
 export const LaunchTemplateIamInstanceProfileSpecificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Arn: Schema.optionalKey(Schema.String),
-      Name: Schema.optionalKey(Schema.String),
+    Struct({
+      Arn: optionalKey(Schema_String),
+      Name: optionalKey(Schema_String),
     }).annotate({
       identifier: "LaunchTemplateIamInstanceProfileSpecificationRequest",
     }),
@@ -4638,9 +4719,16 @@ export type LaunchTemplateIamInstanceProfileSpecificationRequest =
 
 export const LaunchTemplatesMonitoringRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Enabled: Schema.optionalKey(Schema.Boolean),
-    }).annotate({ identifier: "LaunchTemplatesMonitoringRequest" }),
+    Struct({
+      Enabled: optionalKey(Schema_Boolean),
+      MetricCategoryIds: optionalKey(Schema_Array(Schema_String)),
+    })
+      .annotate({ identifier: "LaunchTemplatesMonitoringRequest" })
+      .pipe(
+        encodeKeys({
+          MetricCategoryIds: "MetricCategoryId",
+        }),
+      ),
   );
 
 export type LaunchTemplatesMonitoringRequest =
@@ -4648,12 +4736,12 @@ export type LaunchTemplatesMonitoringRequest =
 
 export const LaunchTemplateElasticInferenceAccelerator =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Type: Schema.String,
-      Count: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      Type: Schema_String,
+      Count: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
         ),
@@ -4666,8 +4754,8 @@ export type LaunchTemplateElasticInferenceAccelerator =
 
 export const LaunchTemplateLicenseConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LicenseConfigurationArn: Schema.optionalKey(Schema.String),
+    Struct({
+      LicenseConfigurationArn: optionalKey(Schema_String),
     }).annotate({ identifier: "LaunchTemplateLicenseConfigurationRequest" }),
   );
 
@@ -4676,8 +4764,8 @@ export type LaunchTemplateLicenseConfigurationRequest =
 
 export const LaunchTemplateHibernationOptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Configured: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      Configured: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "LaunchTemplateHibernationOptionsRequest" }),
   );
 
@@ -4686,8 +4774,8 @@ export type LaunchTemplateHibernationOptionsRequest =
 
 export const LaunchTemplateEnclaveOptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Enabled: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      Enabled: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "LaunchTemplateEnclaveOptionsRequest" }),
   );
 
@@ -4695,25 +4783,25 @@ export type LaunchTemplateEnclaveOptionsRequest =
   typeof LaunchTemplateEnclaveOptionsRequest.Type;
 
 export const RequestFilterPortRange = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FromPort: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+  Struct({
+    FromPort: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
     ),
-    ToPort: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    ToPort: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(65535).annotate({
+        isLessThanOrEqualTo(65535).annotate({
           expected: "a value less than or equal to 65535",
         }),
       ),
@@ -4723,23 +4811,89 @@ export const RequestFilterPortRange = /* @__PURE__ */ initializeSchema(() =>
 
 export type RequestFilterPortRange = typeof RequestFilterPortRange.Type;
 
+export const FlexCostAllocationReportingGranularity1 =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([
+      Literal("eni"),
+      Literal("ec2"),
+      Literal("subnet"),
+      Literal("vpc"),
+      Literal("account"),
+      Literal("peering-id"),
+      Literal("cidr"),
+    ]).annotate({ identifier: "FlexCostAllocationReportingGranularity" }),
+  );
+
+export type FlexCostAllocationReportingGranularity1 =
+  typeof FlexCostAllocationReportingGranularity1.Type;
+
+export const FlexCostAllocationCostDimension1 =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([Literal("data-transfer"), Literal("data-processing")]).annotate({
+      identifier: "FlexCostAllocationCostDimension",
+    }),
+  );
+
+export type FlexCostAllocationCostDimension1 =
+  typeof FlexCostAllocationCostDimension1.Type;
+
 export const RouteServerPeerLivenessMode1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("bfd"),
-      Schema.Literal("bgp-keepalive"),
-    ]).annotate({ identifier: "RouteServerPeerLivenessMode" }),
+    Union([Literal("bfd"), Literal("bgp-keepalive")]).annotate({
+      identifier: "RouteServerPeerLivenessMode",
+    }),
 );
 
 export type RouteServerPeerLivenessMode1 =
   typeof RouteServerPeerLivenessMode1.Type;
 
+export const SecondaryNetworkAclEntryAction1 = /* @__PURE__ */ initializeSchema(
+  () =>
+    Union([Literal("allow"), Literal("deny")]).annotate({
+      identifier: "SecondaryNetworkAclEntryAction",
+    }),
+);
+
+export type SecondaryNetworkAclEntryAction1 =
+  typeof SecondaryNetworkAclEntryAction1.Type;
+
+export const SecondaryNetworkAclEntryDirection1 =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([Literal("ingress"), Literal("egress")]).annotate({
+      identifier: "SecondaryNetworkAclEntryDirection",
+    }),
+  );
+
+export type SecondaryNetworkAclEntryDirection1 =
+  typeof SecondaryNetworkAclEntryDirection1.Type;
+
+export const SecondaryNetworkAclEntryIcmpTypeCodeRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Code: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Type: optionalKey(Schema_Number.check(Schema_isFinite())),
+    }).annotate({ identifier: "SecondaryNetworkAclEntryIcmpTypeCodeRequest" }),
+  );
+
+export type SecondaryNetworkAclEntryIcmpTypeCodeRequest =
+  typeof SecondaryNetworkAclEntryIcmpTypeCodeRequest.Type;
+
+export const SecondaryNetworkAclEntryPortRangeRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      From: optionalKey(Schema_Number.check(Schema_isFinite())),
+      To: optionalKey(Schema_Number.check(Schema_isFinite())),
+    }).annotate({ identifier: "SecondaryNetworkAclEntryPortRangeRequest" }),
+  );
+
+export type SecondaryNetworkAclEntryPortRangeRequest =
+  typeof SecondaryNetworkAclEntryPortRangeRequest.Type;
+
 export const AutoAcceptSharedAttachmentsValue1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("enable"),
-      Schema.Literal("disable"),
-    ]).annotate({ identifier: "AutoAcceptSharedAttachmentsValue" }),
+    Union([Literal("enable"), Literal("disable")]).annotate({
+      identifier: "AutoAcceptSharedAttachmentsValue",
+    }),
   );
 
 export type AutoAcceptSharedAttachmentsValue1 =
@@ -4747,10 +4901,9 @@ export type AutoAcceptSharedAttachmentsValue1 =
 
 export const DefaultRouteTableAssociationValue1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("enable"),
-      Schema.Literal("disable"),
-    ]).annotate({ identifier: "DefaultRouteTableAssociationValue" }),
+    Union([Literal("enable"), Literal("disable")]).annotate({
+      identifier: "DefaultRouteTableAssociationValue",
+    }),
   );
 
 export type DefaultRouteTableAssociationValue1 =
@@ -4758,17 +4911,16 @@ export type DefaultRouteTableAssociationValue1 =
 
 export const DefaultRouteTablePropagationValue1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("enable"),
-      Schema.Literal("disable"),
-    ]).annotate({ identifier: "DefaultRouteTablePropagationValue" }),
+    Union([Literal("enable"), Literal("disable")]).annotate({
+      identifier: "DefaultRouteTablePropagationValue",
+    }),
   );
 
 export type DefaultRouteTablePropagationValue1 =
   typeof DefaultRouteTablePropagationValue1.Type;
 
 export const VpnEcmpSupportValue1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("enable"), Schema.Literal("disable")]).annotate({
+  Union([Literal("enable"), Literal("disable")]).annotate({
     identifier: "VpnEcmpSupportValue",
   }),
 );
@@ -4776,7 +4928,7 @@ export const VpnEcmpSupportValue1 = /* @__PURE__ */ initializeSchema(() =>
 export type VpnEcmpSupportValue1 = typeof VpnEcmpSupportValue1.Type;
 
 export const DnsSupportValue1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("enable"), Schema.Literal("disable")]).annotate({
+  Union([Literal("enable"), Literal("disable")]).annotate({
     identifier: "DnsSupportValue",
   }),
 );
@@ -4785,17 +4937,16 @@ export type DnsSupportValue1 = typeof DnsSupportValue1.Type;
 
 export const SecurityGroupReferencingSupportValue1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("enable"),
-      Schema.Literal("disable"),
-    ]).annotate({ identifier: "SecurityGroupReferencingSupportValue" }),
+    Union([Literal("enable"), Literal("disable")]).annotate({
+      identifier: "SecurityGroupReferencingSupportValue",
+    }),
   );
 
 export type SecurityGroupReferencingSupportValue1 =
   typeof SecurityGroupReferencingSupportValue1.Type;
 
 export const MulticastSupportValue1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("enable"), Schema.Literal("disable")]).annotate({
+  Union([Literal("enable"), Literal("disable")]).annotate({
     identifier: "MulticastSupportValue",
   }),
 );
@@ -4803,13 +4954,13 @@ export const MulticastSupportValue1 = /* @__PURE__ */ initializeSchema(() =>
 export type MulticastSupportValue1 = typeof MulticastSupportValue1.Type;
 
 export const ProtocolValue1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("gre").annotate({ identifier: "ProtocolValue" }),
+  Literal("gre").annotate({ identifier: "ProtocolValue" }),
 );
 
 export type ProtocolValue1 = typeof ProtocolValue1.Type;
 
 export const Igmpv2SupportValue1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("enable"), Schema.Literal("disable")]).annotate({
+  Union([Literal("enable"), Literal("disable")]).annotate({
     identifier: "Igmpv2SupportValue",
   }),
 );
@@ -4817,7 +4968,7 @@ export const Igmpv2SupportValue1 = /* @__PURE__ */ initializeSchema(() =>
 export type Igmpv2SupportValue1 = typeof Igmpv2SupportValue1.Type;
 
 export const StaticSourcesSupportValue1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("enable"), Schema.Literal("disable")]).annotate({
+  Union([Literal("enable"), Literal("disable")]).annotate({
     identifier: "StaticSourcesSupportValue",
   }),
 );
@@ -4826,28 +4977,37 @@ export type StaticSourcesSupportValue1 = typeof StaticSourcesSupportValue1.Type;
 
 export const AutoAcceptSharedAssociationsValue1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("enable"),
-      Schema.Literal("disable"),
-    ]).annotate({ identifier: "AutoAcceptSharedAssociationsValue" }),
+    Union([Literal("enable"), Literal("disable")]).annotate({
+      identifier: "AutoAcceptSharedAssociationsValue",
+    }),
   );
 
 export type AutoAcceptSharedAssociationsValue1 =
   typeof AutoAcceptSharedAssociationsValue1.Type;
 
 export const DynamicRoutingValue1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("enable"), Schema.Literal("disable")]).annotate({
+  Union([Literal("enable"), Literal("disable")]).annotate({
     identifier: "DynamicRoutingValue",
   }),
 );
 
 export type DynamicRoutingValue1 = typeof DynamicRoutingValue1.Type;
 
+export const TransitGatewayPeeringAttachmentMultipathResilienceMode1 =
+  /* @__PURE__ */ initializeSchema(() =>
+    Literal("always-on").annotate({
+      identifier: "TransitGatewayPeeringAttachmentMultipathResilienceMode",
+    }),
+  );
+
+export type TransitGatewayPeeringAttachmentMultipathResilienceMode1 =
+  typeof TransitGatewayPeeringAttachmentMultipathResilienceMode1.Type;
+
 export const TransitGatewayRequestPolicyRuleMetaData =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      MetaDataKey: Schema.optionalKey(Schema.String),
-      MetaDataValue: Schema.optionalKey(Schema.String),
+    Struct({
+      MetaDataKey: optionalKey(Schema_String),
+      MetaDataValue: optionalKey(Schema_String),
     }).annotate({ identifier: "TransitGatewayRequestPolicyRuleMetaData" }),
   );
 
@@ -4855,7 +5015,7 @@ export type TransitGatewayRequestPolicyRuleMetaData =
   typeof TransitGatewayRequestPolicyRuleMetaData.Type;
 
 export const Ipv6SupportValue1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("enable"), Schema.Literal("disable")]).annotate({
+  Union([Literal("enable"), Literal("disable")]).annotate({
     identifier: "Ipv6SupportValue",
   }),
 );
@@ -4863,7 +5023,7 @@ export const Ipv6SupportValue1 = /* @__PURE__ */ initializeSchema(() =>
 export type Ipv6SupportValue1 = typeof Ipv6SupportValue1.Type;
 
 export const ApplianceModeSupportValue1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("enable"), Schema.Literal("disable")]).annotate({
+  Union([Literal("enable"), Literal("disable")]).annotate({
     identifier: "ApplianceModeSupportValue",
   }),
 );
@@ -4872,11 +5032,9 @@ export type ApplianceModeSupportValue1 = typeof ApplianceModeSupportValue1.Type;
 
 export const VerifiedAccessEndpointProtocol1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("http"),
-      Schema.Literal("https"),
-      Schema.Literal("tcp"),
-    ]).annotate({ identifier: "VerifiedAccessEndpointProtocol" }),
+    Union([Literal("http"), Literal("https"), Literal("tcp")]).annotate({
+      identifier: "VerifiedAccessEndpointProtocol",
+    }),
 );
 
 export type VerifiedAccessEndpointProtocol1 =
@@ -4884,25 +5042,25 @@ export type VerifiedAccessEndpointProtocol1 =
 
 export const CreateVerifiedAccessEndpointPortRange =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      FromPort: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      FromPort: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
-      ToPort: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      ToPort: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
@@ -4913,19 +5071,114 @@ export const CreateVerifiedAccessEndpointPortRange =
 export type CreateVerifiedAccessEndpointPortRange =
   typeof CreateVerifiedAccessEndpointPortRange.Type;
 
+export const VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      MaxPrefixLength: optionalKey(Schema_Number.check(Schema_isFinite())),
+    }).annotate({
+      identifier:
+        "VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest",
+    }),
+  );
+
+export type VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest =
+  typeof VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest.Type;
+
+export const VirtualEdgeNetworkGatewayRouteTargetType1 =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([
+      Literal("blackhole"),
+      Literal("internet"),
+      Literal("subnet"),
+    ]).annotate({ identifier: "VirtualEdgeNetworkGatewayRouteTargetType" }),
+  );
+
+export type VirtualEdgeNetworkGatewayRouteTargetType1 =
+  typeof VirtualEdgeNetworkGatewayRouteTargetType1.Type;
+
+export const VirtualEdgeNetworkGatewayRouteTargetRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      SecondarySubnetId: optionalKey(Schema_String),
+      SecondaryInterfaceId: optionalKey(Schema_String),
+      Ipv4Address: optionalKey(Schema_String),
+      Ipv6Address: optionalKey(Schema_String),
+      Weight: optionalKey(Schema_Number.check(Schema_isFinite())),
+    }).annotate({ identifier: "VirtualEdgeNetworkGatewayRouteTargetRequest" }),
+  );
+
+export type VirtualEdgeNetworkGatewayRouteTargetRequest =
+  typeof VirtualEdgeNetworkGatewayRouteTargetRequest.Type;
+
+export const VirtualEdgeNetworkGatewayRouteReachabilityScope1 =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([Literal("internet"), Literal("aws-global-network")]).annotate({
+      identifier: "VirtualEdgeNetworkGatewayRouteReachabilityScope",
+    }),
+  );
+
+export type VirtualEdgeNetworkGatewayRouteReachabilityScope1 =
+  typeof VirtualEdgeNetworkGatewayRouteReachabilityScope1.Type;
+
+export const VirtualEdgeNetworkRouteServerPeerLivenessDetection1 =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([Literal("bgp-keepalive"), Literal("bfd")]).annotate({
+      identifier: "VirtualEdgeNetworkRouteServerPeerLivenessDetection",
+    }),
+  );
+
+export type VirtualEdgeNetworkRouteServerPeerLivenessDetection1 =
+  typeof VirtualEdgeNetworkRouteServerPeerLivenessDetection1.Type;
+
+export const VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Duration: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Multiplier: optionalKey(Schema_Number.check(Schema_isFinite())),
+    }).annotate({
+      identifier: "VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest",
+    }),
+  );
+
+export type VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest =
+  typeof VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest.Type;
+
+export const MultiAzConfigurationType1 = /* @__PURE__ */ initializeSchema(() =>
+  Literal("multi-az-1").annotate({ identifier: "MultiAzConfigurationType" }),
+);
+
+export type MultiAzConfigurationType1 = typeof MultiAzConfigurationType1.Type;
+
+export const StandbyVolumeAvailabilityZoneRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      AvailabilityZone: optionalKey(Schema_String),
+      AvailabilityZoneId: optionalKey(Schema_String),
+    }).annotate({ identifier: "StandbyVolumeAvailabilityZoneRequest" }),
+  );
+
+export type StandbyVolumeAvailabilityZoneRequest =
+  typeof StandbyVolumeAvailabilityZoneRequest.Type;
+
 export const DnsRecordIpType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("ipv4"),
-    Schema.Literal("dualstack"),
-    Schema.Literal("ipv6"),
-    Schema.Literal("service-defined"),
+  Union([
+    Literal("ipv4"),
+    Literal("dualstack"),
+    Literal("ipv6"),
+    Literal("service-defined"),
   ]).annotate({ identifier: "DnsRecordIpType" }),
 );
 
 export type DnsRecordIpType1 = typeof DnsRecordIpType1.Type;
 
+export const MultipathResilienceMode1 = /* @__PURE__ */ initializeSchema(() =>
+  Literal("always-on").annotate({ identifier: "MultipathResilienceMode" }),
+);
+
+export type MultipathResilienceMode1 = typeof MultipathResilienceMode1.Type;
+
 export const TunnelInsideIpVersion1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("ipv4"), Schema.Literal("ipv6")]).annotate({
+  Union([Literal("ipv4"), Literal("ipv6")]).annotate({
     identifier: "TunnelInsideIpVersion",
   }),
 );
@@ -4934,12 +5187,12 @@ export type TunnelInsideIpVersion1 = typeof TunnelInsideIpVersion1.Type;
 
 export const ImageReferenceResourceType1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("ec2:Instance"),
-      Schema.Literal("ec2:LaunchTemplate"),
-      Schema.Literal("ssm:Parameter"),
-      Schema.Literal("imagebuilder:ImageRecipe"),
-      Schema.Literal("imagebuilder:ContainerRecipe"),
+    Union([
+      Literal("ec2:Instance"),
+      Literal("ec2:LaunchTemplate"),
+      Literal("ssm:Parameter"),
+      Literal("imagebuilder:ImageRecipe"),
+      Literal("imagebuilder:ContainerRecipe"),
     ]).annotate({ identifier: "ImageReferenceResourceType" }),
 );
 
@@ -4947,30 +5200,30 @@ export type ImageReferenceResourceType1 =
   typeof ImageReferenceResourceType1.Type;
 
 export const PeriodType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("five-minutes"),
-    Schema.Literal("fifteen-minutes"),
-    Schema.Literal("one-hour"),
-    Schema.Literal("three-hours"),
-    Schema.Literal("one-day"),
-    Schema.Literal("one-week"),
+  Union([
+    Literal("five-minutes"),
+    Literal("fifteen-minutes"),
+    Literal("one-hour"),
+    Literal("three-hours"),
+    Literal("one-day"),
+    Literal("one-week"),
   ]).annotate({ identifier: "PeriodType" }),
 );
 
 export type PeriodType1 = typeof PeriodType1.Type;
 
 export const UserBucket = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    S3Bucket: Schema.optionalKey(Schema.String),
-    S3Key: Schema.optionalKey(Schema.String),
+  Struct({
+    S3Bucket: optionalKey(Schema_String),
+    S3Key: optionalKey(Schema_String),
   }).annotate({ identifier: "UserBucket" }),
 );
 
 export type UserBucket = typeof UserBucket.Type;
 
 export const UserData = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Data: Schema.optionalKey(Schema.String),
+  Struct({
+    Data: optionalKey(Schema_String),
   }).annotate({ identifier: "UserData", format: "password" }),
 );
 
@@ -4978,9 +5231,9 @@ export type UserData = typeof UserData.Type;
 
 export const EbsInstanceBlockDeviceSpecification =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      VolumeId: Schema.optionalKey(Schema.String),
-      DeleteOnTermination: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      VolumeId: optionalKey(Schema_String),
+      DeleteOnTermination: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "EbsInstanceBlockDeviceSpecification" }),
   );
 
@@ -4989,10 +5242,10 @@ export type EbsInstanceBlockDeviceSpecification =
 
 export const CapacityReservationPreference1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("capacity-reservations-only"),
-      Schema.Literal("open"),
-      Schema.Literal("none"),
+    Union([
+      Literal("capacity-reservations-only"),
+      Literal("open"),
+      Literal("none"),
     ]).annotate({ identifier: "CapacityReservationPreference" }),
 );
 
@@ -5000,33 +5253,32 @@ export type CapacityReservationPreference1 =
   typeof CapacityReservationPreference1.Type;
 
 export const CapacityReservationTarget = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CapacityReservationId: Schema.optionalKey(Schema.String),
-    CapacityReservationResourceGroupArn: Schema.optionalKey(Schema.String),
+  Struct({
+    CapacityReservationId: optionalKey(Schema_String),
+    CapacityReservationResourceGroupArn: optionalKey(Schema_String),
   }).annotate({ identifier: "CapacityReservationTarget" }),
 );
 
 export type CapacityReservationTarget = typeof CapacityReservationTarget.Type;
 
 export const Scope1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("Availability Zone"),
-    Schema.Literal("Region"),
-  ]).annotate({ identifier: "scope" }),
+  Union([Literal("Availability Zone"), Literal("Region")]).annotate({
+    identifier: "scope",
+  }),
 );
 
 export type Scope1 = typeof Scope1.Type;
 
 export const SecurityGroupRuleRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    IpProtocol: Schema.optionalKey(Schema.String),
-    FromPort: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    ToPort: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    CidrIpv4: Schema.optionalKey(Schema.String),
-    CidrIpv6: Schema.optionalKey(Schema.String),
-    PrefixListId: Schema.optionalKey(Schema.String),
-    ReferencedGroupId: Schema.optionalKey(Schema.String),
-    Description: Schema.optionalKey(Schema.String),
+  Struct({
+    IpProtocol: optionalKey(Schema_String),
+    FromPort: optionalKey(Schema_Number.check(Schema_isFinite())),
+    ToPort: optionalKey(Schema_Number.check(Schema_isFinite())),
+    CidrIpv4: optionalKey(Schema_String),
+    CidrIpv6: optionalKey(Schema_String),
+    PrefixListId: optionalKey(Schema_String),
+    ReferencedGroupId: optionalKey(Schema_String),
+    Description: optionalKey(Schema_String),
   }).annotate({ identifier: "SecurityGroupRuleRequest" }),
 );
 
@@ -5034,16 +5286,16 @@ export type SecurityGroupRuleRequest = typeof SecurityGroupRuleRequest.Type;
 
 export const FleetLaunchTemplateSpecification1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LaunchTemplateId: Schema.optionalKey(Schema.String),
-      LaunchTemplateName: Schema.optionalKey(
-        Schema.String.check(
-          Schema.isMinCodePoints(3),
-          Schema.isMaxCodePoints(128),
-          schemaPattern_4,
+    Struct({
+      LaunchTemplateId: optionalKey(Schema_String),
+      LaunchTemplateName: optionalKey(
+        Schema_String.check(
+          isMinCodePoints(3),
+          isMaxCodePoints(128),
+          schemaPattern_6,
         ),
       ),
-      Version: Schema.optionalKey(Schema.String),
+      Version: optionalKey(Schema_String),
     }).annotate({ identifier: "FleetLaunchTemplateSpecification" }),
   );
 
@@ -5052,10 +5304,9 @@ export type FleetLaunchTemplateSpecification1 =
 
 export const EncryptionSupportOptionValue = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("enable"),
-      Schema.Literal("disable"),
-    ]).annotate({ identifier: "EncryptionSupportOptionValue" }),
+    Union([Literal("enable"), Literal("disable")]).annotate({
+      identifier: "EncryptionSupportOptionValue",
+    }),
 );
 
 export type EncryptionSupportOptionValue =
@@ -5063,25 +5314,25 @@ export type EncryptionSupportOptionValue =
 
 export const ModifyVerifiedAccessEndpointPortRange =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      FromPort: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      FromPort: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
-      ToPort: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+      ToPort: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
@@ -5094,11 +5345,11 @@ export type ModifyVerifiedAccessEndpointPortRange =
 
 export const VerifiedAccessLogS3DestinationOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Enabled: Schema.Boolean,
-      BucketName: Schema.optionalKey(Schema.String),
-      Prefix: Schema.optionalKey(Schema.String),
-      BucketOwner: Schema.optionalKey(Schema.String),
+    Struct({
+      Enabled: Schema_Boolean,
+      BucketName: optionalKey(Schema_String),
+      Prefix: optionalKey(Schema_String),
+      BucketOwner: optionalKey(Schema_String),
     }).annotate({ identifier: "VerifiedAccessLogS3DestinationOptions" }),
   );
 
@@ -5107,9 +5358,9 @@ export type VerifiedAccessLogS3DestinationOptions =
 
 export const VerifiedAccessLogCloudWatchLogsDestinationOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Enabled: Schema.Boolean,
-      LogGroup: Schema.optionalKey(Schema.String),
+    Struct({
+      Enabled: Schema_Boolean,
+      LogGroup: optionalKey(Schema_String),
     }).annotate({
       identifier: "VerifiedAccessLogCloudWatchLogsDestinationOptions",
     }),
@@ -5120,9 +5371,9 @@ export type VerifiedAccessLogCloudWatchLogsDestinationOptions =
 
 export const VerifiedAccessLogKinesisDataFirehoseDestinationOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Enabled: Schema.Boolean,
-      DeliveryStream: Schema.optionalKey(Schema.String),
+    Struct({
+      Enabled: Schema_Boolean,
+      DeliveryStream: optionalKey(Schema_String),
     }).annotate({
       identifier: "VerifiedAccessLogKinesisDataFirehoseDestinationOptions",
     }),
@@ -5133,8 +5384,8 @@ export type VerifiedAccessLogKinesisDataFirehoseDestinationOptions =
 
 export const Phase1EncryptionAlgorithmsRequestListValue =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Value: Schema.optionalKey(Schema.String),
+    Struct({
+      Value: optionalKey(Schema_String),
     }).annotate({ identifier: "Phase1EncryptionAlgorithmsRequestListValue" }),
   );
 
@@ -5143,8 +5394,8 @@ export type Phase1EncryptionAlgorithmsRequestListValue =
 
 export const Phase2EncryptionAlgorithmsRequestListValue =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Value: Schema.optionalKey(Schema.String),
+    Struct({
+      Value: optionalKey(Schema_String),
     }).annotate({ identifier: "Phase2EncryptionAlgorithmsRequestListValue" }),
   );
 
@@ -5153,8 +5404,8 @@ export type Phase2EncryptionAlgorithmsRequestListValue =
 
 export const Phase1IntegrityAlgorithmsRequestListValue =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Value: Schema.optionalKey(Schema.String),
+    Struct({
+      Value: optionalKey(Schema_String),
     }).annotate({ identifier: "Phase1IntegrityAlgorithmsRequestListValue" }),
   );
 
@@ -5163,8 +5414,8 @@ export type Phase1IntegrityAlgorithmsRequestListValue =
 
 export const Phase2IntegrityAlgorithmsRequestListValue =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Value: Schema.optionalKey(Schema.String),
+    Struct({
+      Value: optionalKey(Schema_String),
     }).annotate({ identifier: "Phase2IntegrityAlgorithmsRequestListValue" }),
   );
 
@@ -5173,8 +5424,8 @@ export type Phase2IntegrityAlgorithmsRequestListValue =
 
 export const Phase1DHGroupNumbersRequestListValue =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Value: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+    Struct({
+      Value: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).annotate({ identifier: "Phase1DHGroupNumbersRequestListValue" }),
   );
 
@@ -5183,8 +5434,8 @@ export type Phase1DHGroupNumbersRequestListValue =
 
 export const Phase2DHGroupNumbersRequestListValue =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Value: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+    Struct({
+      Value: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).annotate({ identifier: "Phase2DHGroupNumbersRequestListValue" }),
   );
 
@@ -5193,8 +5444,8 @@ export type Phase2DHGroupNumbersRequestListValue =
 
 export const IKEVersionsRequestListValue = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Value: Schema.optionalKey(Schema.String),
+    Struct({
+      Value: optionalKey(Schema_String),
     }).annotate({ identifier: "IKEVersionsRequestListValue" }),
 );
 
@@ -5203,14 +5454,14 @@ export type IKEVersionsRequestListValue =
 
 export const DeprecationTimeConditionRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      MaximumDaysSinceDeprecated: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      MaximumDaysSinceDeprecated: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
@@ -5223,14 +5474,14 @@ export type DeprecationTimeConditionRequest =
 
 export const CreationDateConditionRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      MaximumDaysSinceCreated: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      MaximumDaysSinceCreated: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(2147483647).annotate({
+          isLessThanOrEqualTo(2147483647).annotate({
             expected: "a value less than or equal to 2147483647",
           }),
         ),
@@ -5243,14 +5494,14 @@ export type CreationDateConditionRequest =
 
 export const ImageWatermarkFilterRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      WatermarkKey: Schema.optionalKey(Schema.String),
-      SourceImageRegion: Schema.optionalKey(Schema.String),
-      MaximumDaysSinceSourceImageCreated: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+    Struct({
+      WatermarkKey: optionalKey(Schema_String),
+      SourceImageRegion: optionalKey(Schema_String),
+      MaximumDaysSinceSourceImageCreated: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      MaximumDaysSinceWatermarkCreated: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      MaximumDaysSinceWatermarkCreated: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
     }).annotate({ identifier: "ImageWatermarkFilterRequest" }),
 );
@@ -5259,12 +5510,12 @@ export type ImageWatermarkFilterRequest =
   typeof ImageWatermarkFilterRequest.Type;
 
 export const AllocationStrategy1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("lowestPrice"),
-    Schema.Literal("diversified"),
-    Schema.Literal("capacityOptimized"),
-    Schema.Literal("capacityOptimizedPrioritized"),
-    Schema.Literal("priceCapacityOptimized"),
+  Union([
+    Literal("lowestPrice"),
+    Literal("diversified"),
+    Literal("capacityOptimized"),
+    Literal("capacityOptimizedPrioritized"),
+    Literal("priceCapacityOptimized"),
   ]).annotate({ identifier: "AllocationStrategy" }),
 );
 
@@ -5272,39 +5523,37 @@ export type AllocationStrategy1 = typeof AllocationStrategy1.Type;
 
 export const OnDemandAllocationStrategy1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("lowestPrice"),
-      Schema.Literal("prioritized"),
-    ]).annotate({ identifier: "OnDemandAllocationStrategy" }),
+    Union([Literal("lowestPrice"), Literal("prioritized")]).annotate({
+      identifier: "OnDemandAllocationStrategy",
+    }),
 );
 
 export type OnDemandAllocationStrategy1 =
   typeof OnDemandAllocationStrategy1.Type;
 
 export const MarketType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("spot"),
-    Schema.Literal("capacity-block"),
-    Schema.Literal("interruptible-capacity-reservation"),
-    Schema.Literal("on-demand"),
+  Union([
+    Literal("spot"),
+    Literal("capacity-block"),
+    Literal("interruptible-capacity-reservation"),
+    Literal("on-demand"),
   ]).annotate({ identifier: "MarketType" }),
 );
 
 export type MarketType1 = typeof MarketType1.Type;
 
 export const AmdSevSnpSpecification1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("enabled"),
-    Schema.Literal("disabled"),
-  ]).annotate({ identifier: "AmdSevSnpSpecification" }),
+  Union([Literal("enabled"), Literal("disabled")]).annotate({
+    identifier: "AmdSevSnpSpecification",
+  }),
 );
 
 export type AmdSevSnpSpecification1 = typeof AmdSevSnpSpecification1.Type;
 
 export const InstanceSecondaryInterfacePrivateIpAddressRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      PrivateIpAddress: Schema.String,
+    Struct({
+      PrivateIpAddress: Schema_String,
     }).annotate({
       identifier: "InstanceSecondaryInterfacePrivateIpAddressRequest",
     }),
@@ -5313,19 +5562,35 @@ export const InstanceSecondaryInterfacePrivateIpAddressRequest =
 export type InstanceSecondaryInterfacePrivateIpAddressRequest =
   typeof InstanceSecondaryInterfacePrivateIpAddressRequest.Type;
 
+export const InstanceSecondaryInterfaceIpv6AddressRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Ipv6Address: optionalKey(Schema_String),
+    }).annotate({ identifier: "InstanceSecondaryInterfaceIpv6AddressRequest" }),
+  );
+
+export type InstanceSecondaryInterfaceIpv6AddressRequest =
+  typeof InstanceSecondaryInterfaceIpv6AddressRequest.Type;
+
 export const SecondaryInterfaceType1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("secondary").annotate({
-    identifier: "SecondaryInterfaceType",
-  }),
+  Literal("secondary").annotate({ identifier: "SecondaryInterfaceType" }),
 );
 
 export type SecondaryInterfaceType1 = typeof SecondaryInterfaceType1.Type;
 
+export const SecondaryInterfaceVlanMode1 = /* @__PURE__ */ initializeSchema(
+  () =>
+    Literal("access").annotate({ identifier: "SecondaryInterfaceVlanMode" }),
+);
+
+export type SecondaryInterfaceVlanMode1 =
+  typeof SecondaryInterfaceVlanMode1.Type;
+
 export const ScheduledInstancesIamInstanceProfile =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Arn: Schema.optionalKey(Schema.String),
-      Name: Schema.optionalKey(Schema.String),
+    Struct({
+      Arn: optionalKey(Schema_String),
+      Name: optionalKey(Schema_String),
     }).annotate({ identifier: "ScheduledInstancesIamInstanceProfile" }),
   );
 
@@ -5334,8 +5599,8 @@ export type ScheduledInstancesIamInstanceProfile =
 
 export const ScheduledInstancesMonitoring = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Enabled: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      Enabled: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "ScheduledInstancesMonitoring" }),
 );
 
@@ -5344,9 +5609,9 @@ export type ScheduledInstancesMonitoring =
 
 export const ScheduledInstancesPlacement = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AvailabilityZone: Schema.optionalKey(Schema.String),
-      GroupName: Schema.optionalKey(Schema.String),
+    Struct({
+      AvailabilityZone: optionalKey(Schema_String),
+      GroupName: optionalKey(Schema_String),
     }).annotate({ identifier: "ScheduledInstancesPlacement" }),
 );
 
@@ -5355,10 +5620,10 @@ export type ScheduledInstancesPlacement =
 
 export const ClientVpnDeviceTrustProviderType1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("crowdstrike"),
-      Schema.Literal("jamf"),
-      Schema.Literal("jumpcloud"),
+    Union([
+      Literal("crowdstrike"),
+      Literal("jamf"),
+      Literal("jumpcloud"),
     ]).annotate({ identifier: "ClientVpnDeviceTrustProviderType" }),
   );
 
@@ -5367,7 +5632,7 @@ export type ClientVpnDeviceTrustProviderType1 =
 
 export const FleetCapacityReservationUsageStrategy1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Literal("use-capacity-reservations-first").annotate({
+    Literal("use-capacity-reservations-first").annotate({
       identifier: "FleetCapacityReservationUsageStrategy",
     }),
   );
@@ -5377,7 +5642,7 @@ export type FleetCapacityReservationUsageStrategy1 =
 
 export const ReservedCapacityFallbackMarketType1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Literal("on-demand").annotate({
+    Literal("on-demand").annotate({
       identifier: "ReservedCapacityFallbackMarketType",
     }),
   );
@@ -5387,9 +5652,9 @@ export type ReservedCapacityFallbackMarketType1 =
 
 export const FleetIamInstanceProfileSpecificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Arn: Schema.optionalKey(Schema.String),
-      Name: Schema.optionalKey(Schema.String),
+    Struct({
+      Arn: optionalKey(Schema_String),
+      Name: optionalKey(Schema_String),
     }).annotate({ identifier: "FleetIamInstanceProfileSpecificationRequest" }),
   );
 
@@ -5398,10 +5663,10 @@ export type FleetIamInstanceProfileSpecificationRequest =
 
 export const IpamPrefixListResolverRuleConditionOperation1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("equals"),
-      Schema.Literal("not-equals"),
-      Schema.Literal("subnet-of"),
+    Union([
+      Literal("equals"),
+      Literal("not-equals"),
+      Literal("subnet-of"),
     ]).annotate({ identifier: "IpamPrefixListResolverRuleConditionOperation" }),
   );
 
@@ -5409,8 +5674,8 @@ export type IpamPrefixListResolverRuleConditionOperation1 =
   typeof IpamPrefixListResolverRuleConditionOperation1.Type;
 
 export const InstanceIpv6AddressRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Ipv6Address: Schema.optionalKey(Schema.String),
+  Struct({
+    Ipv6Address: optionalKey(Schema_String),
   }).annotate({ identifier: "InstanceIpv6AddressRequest" }),
 );
 
@@ -5418,10 +5683,9 @@ export type InstanceIpv6AddressRequest = typeof InstanceIpv6AddressRequest.Type;
 
 export const LaunchTemplateHttpTokensState1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Union([
-      Schema.Literal("optional"),
-      Schema.Literal("required"),
-    ]).annotate({ identifier: "LaunchTemplateHttpTokensState" }),
+    Union([Literal("optional"), Literal("required")]).annotate({
+      identifier: "LaunchTemplateHttpTokensState",
+    }),
 );
 
 export type LaunchTemplateHttpTokensState1 =
@@ -5429,10 +5693,9 @@ export type LaunchTemplateHttpTokensState1 =
 
 export const LaunchTemplateInstanceMetadataEndpointState1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("disabled"),
-      Schema.Literal("enabled"),
-    ]).annotate({ identifier: "LaunchTemplateInstanceMetadataEndpointState" }),
+    Union([Literal("disabled"), Literal("enabled")]).annotate({
+      identifier: "LaunchTemplateInstanceMetadataEndpointState",
+    }),
   );
 
 export type LaunchTemplateInstanceMetadataEndpointState1 =
@@ -5440,10 +5703,9 @@ export type LaunchTemplateInstanceMetadataEndpointState1 =
 
 export const LaunchTemplateInstanceMetadataProtocolIpv61 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("disabled"),
-      Schema.Literal("enabled"),
-    ]).annotate({ identifier: "LaunchTemplateInstanceMetadataProtocolIpv6" }),
+    Union([Literal("disabled"), Literal("enabled")]).annotate({
+      identifier: "LaunchTemplateInstanceMetadataProtocolIpv6",
+    }),
   );
 
 export type LaunchTemplateInstanceMetadataProtocolIpv61 =
@@ -5451,10 +5713,9 @@ export type LaunchTemplateInstanceMetadataProtocolIpv61 =
 
 export const LaunchTemplateInstanceMetadataTagsState1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("disabled"),
-      Schema.Literal("enabled"),
-    ]).annotate({ identifier: "LaunchTemplateInstanceMetadataTagsState" }),
+    Union([Literal("disabled"), Literal("enabled")]).annotate({
+      identifier: "LaunchTemplateInstanceMetadataTagsState",
+    }),
   );
 
 export type LaunchTemplateInstanceMetadataTagsState1 =
@@ -5462,10 +5723,9 @@ export type LaunchTemplateInstanceMetadataTagsState1 =
 
 export const LaunchTemplateAutoRecoveryState1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("default"),
-      Schema.Literal("disabled"),
-    ]).annotate({ identifier: "LaunchTemplateAutoRecoveryState" }),
+    Union([Literal("default"), Literal("disabled")]).annotate({
+      identifier: "LaunchTemplateAutoRecoveryState",
+    }),
   );
 
 export type LaunchTemplateAutoRecoveryState1 =
@@ -5473,8 +5733,8 @@ export type LaunchTemplateAutoRecoveryState1 =
 
 export const SecondaryInterfacePrivateIpAddressSpecificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      PrivateIpAddress: Schema.optionalKey(Schema.String),
+    Struct({
+      PrivateIpAddress: optionalKey(Schema_String),
     }).annotate({
       identifier: "SecondaryInterfacePrivateIpAddressSpecificationRequest",
     }),
@@ -5483,10 +5743,22 @@ export const SecondaryInterfacePrivateIpAddressSpecificationRequest =
 export type SecondaryInterfacePrivateIpAddressSpecificationRequest =
   typeof SecondaryInterfacePrivateIpAddressSpecificationRequest.Type;
 
+export const LaunchTemplateSecondaryInterfaceIpv6AddressRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Ipv6Address: optionalKey(Schema_String),
+    }).annotate({
+      identifier: "LaunchTemplateSecondaryInterfaceIpv6AddressRequest",
+    }),
+  );
+
+export type LaunchTemplateSecondaryInterfaceIpv6AddressRequest =
+  typeof LaunchTemplateSecondaryInterfaceIpv6AddressRequest.Type;
+
 export const ResourceStatementRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Resources: Schema.optionalKey(Schema.Array(Schema.String)),
-    ResourceTypes: Schema.optionalKey(Schema.Array(Schema.String)),
+  Struct({
+    Resources: optionalKey(Schema_Array(Schema_String)),
+    ResourceTypes: optionalKey(Schema_Array(Schema_String)),
   })
     .annotate({ identifier: "ResourceStatementRequest" })
     .pipe(
@@ -5499,42 +5771,56 @@ export const ResourceStatementRequest = /* @__PURE__ */ initializeSchema(() =>
 
 export type ResourceStatementRequest = typeof ResourceStatementRequest.Type;
 
+export const FlexCostAllocationCidrMapping1 = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      CidrRange: Schema_String.check(isMinLength(1), isMaxCodePoints(43)),
+      CidrLabel: Schema_String.check(
+        isMinLength(1),
+        isMaxCodePoints(64),
+        schemaPattern_11,
+      ),
+    }).annotate({ identifier: "FlexCostAllocationCidrMapping" }),
+);
+
+export type FlexCostAllocationCidrMapping1 =
+  typeof FlexCostAllocationCidrMapping1.Type;
+
 export const ImageReferenceOptionName = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("state-name"),
-    Schema.Literal("version-depth"),
-  ]).annotate({ identifier: "ImageReferenceOptionName" }),
+  Union([Literal("state-name"), Literal("version-depth")]).annotate({
+    identifier: "ImageReferenceOptionName",
+  }),
 );
 
 export type ImageReferenceOptionName = typeof ImageReferenceOptionName.Type;
 
 export const FilterByDimension = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("resource-region"),
-    Schema.Literal("availability-zone-id"),
-    Schema.Literal("account-id"),
-    Schema.Literal("account-name"),
-    Schema.Literal("instance-family"),
-    Schema.Literal("instance-type"),
-    Schema.Literal("instance-platform"),
-    Schema.Literal("reservation-arn"),
-    Schema.Literal("reservation-id"),
-    Schema.Literal("reservation-type"),
-    Schema.Literal("reservation-create-timestamp"),
-    Schema.Literal("reservation-start-timestamp"),
-    Schema.Literal("reservation-end-timestamp"),
-    Schema.Literal("reservation-end-date-type"),
-    Schema.Literal("tenancy"),
-    Schema.Literal("reservation-state"),
-    Schema.Literal("reservation-instance-match-criteria"),
-    Schema.Literal("reservation-unused-financial-owner"),
+  Union([
+    Literal("resource-region"),
+    Literal("availability-zone-id"),
+    Literal("account-id"),
+    Literal("account-name"),
+    Literal("instance-family"),
+    Literal("instance-type"),
+    Literal("instance-platform"),
+    Literal("reservation-arn"),
+    Literal("reservation-id"),
+    Literal("reservation-type"),
+    Literal("reservation-create-timestamp"),
+    Literal("reservation-start-timestamp"),
+    Literal("reservation-end-timestamp"),
+    Literal("reservation-end-date-type"),
+    Literal("tenancy"),
+    Literal("reservation-state"),
+    Literal("reservation-instance-match-criteria"),
+    Literal("reservation-unused-financial-owner"),
   ]).annotate({ identifier: "FilterByDimension" }),
 );
 
 export type FilterByDimension = typeof FilterByDimension.Type;
 
 export const Comparison = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([Schema.Literal("equals"), Schema.Literal("in")]).annotate({
+  Union([Literal("equals"), Literal("in")]).annotate({
     identifier: "Comparison",
   }),
 );
@@ -5542,61 +5828,81 @@ export const Comparison = /* @__PURE__ */ initializeSchema(() =>
 export type Comparison = typeof Comparison.Type;
 
 export const PartitionLoadFrequency = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("none"),
-    Schema.Literal("daily"),
-    Schema.Literal("weekly"),
-    Schema.Literal("monthly"),
+  Union([
+    Literal("none"),
+    Literal("daily"),
+    Literal("weekly"),
+    Literal("monthly"),
   ]).annotate({ identifier: "PartitionLoadFrequency" }),
 );
 
 export type PartitionLoadFrequency = typeof PartitionLoadFrequency.Type;
 
 export const PermissionGroup1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Literal("all").annotate({ identifier: "PermissionGroup" }),
+  Literal("all").annotate({ identifier: "PermissionGroup" }),
 );
 
 export type PermissionGroup1 = typeof PermissionGroup1.Type;
 
 export const CloudWatchLogOptionsSpecification =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LogEnabled: Schema.optionalKey(Schema.Boolean),
-      LogGroupArn: Schema.optionalKey(Schema.String),
-      LogOutputFormat: Schema.optionalKey(Schema.String),
-      BgpLogEnabled: Schema.optionalKey(Schema.Boolean),
-      BgpLogGroupArn: Schema.optionalKey(Schema.String),
-      BgpLogOutputFormat: Schema.optionalKey(Schema.String),
+    Struct({
+      LogEnabled: optionalKey(Schema_Boolean),
+      LogGroupArn: optionalKey(Schema_String),
+      LogOutputFormat: optionalKey(Schema_String),
+      BgpLogEnabled: optionalKey(Schema_Boolean),
+      BgpLogGroupArn: optionalKey(Schema_String),
+      BgpLogOutputFormat: optionalKey(Schema_String),
     }).annotate({ identifier: "CloudWatchLogOptionsSpecification" }),
   );
 
 export type CloudWatchLogOptionsSpecification =
   typeof CloudWatchLogOptionsSpecification.Type;
 
+export const AdditionalKeyExchangeMethodsRequestListValue =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Value: optionalKey(Schema_Number.check(Schema_isFinite())),
+    }).annotate({ identifier: "AdditionalKeyExchangeMethodsRequestListValue" }),
+  );
+
+export type AdditionalKeyExchangeMethodsRequestListValue =
+  typeof AdditionalKeyExchangeMethodsRequestListValue.Type;
+
+export const AdditionalKeyExchangeRequirement1 =
+  /* @__PURE__ */ initializeSchema(() =>
+    Union([Literal("required"), Literal("optional")]).annotate({
+      identifier: "AdditionalKeyExchangeRequirement",
+    }),
+  );
+
+export type AdditionalKeyExchangeRequirement1 =
+  typeof AdditionalKeyExchangeRequirement1.Type;
+
 export const SeverityLabel1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("informational"),
-    Schema.Literal("low"),
-    Schema.Literal("medium"),
-    Schema.Literal("high"),
-    Schema.Literal("critical"),
+  Union([
+    Literal("informational"),
+    Literal("low"),
+    Literal("medium"),
+    Literal("high"),
+    Literal("critical"),
   ]).annotate({ identifier: "SeverityLabel" }),
 );
 
 export type SeverityLabel1 = typeof SeverityLabel1.Type;
 
 export const SpotFleetMonitoring1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Enabled: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    Enabled: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "SpotFleetMonitoring" }),
 );
 
 export type SpotFleetMonitoring1 = typeof SpotFleetMonitoring1.Type;
 
 export const GroupIdentifier1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    GroupId: Schema.optionalKey(Schema.String),
-    GroupName: Schema.optionalKey(Schema.String),
+  Struct({
+    GroupId: optionalKey(Schema_String),
+    GroupName: optionalKey(Schema_String),
   }).annotate({ identifier: "GroupIdentifier" }),
 );
 
@@ -5604,8 +5910,8 @@ export type GroupIdentifier1 = typeof GroupIdentifier1.Type;
 
 export const EnaSrdUdpSpecificationRequest1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      EnaSrdUdpEnabled: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      EnaSrdUdpEnabled: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "EnaSrdUdpSpecificationRequest" }),
 );
 
@@ -5613,13 +5919,13 @@ export type EnaSrdUdpSpecificationRequest1 =
   typeof EnaSrdUdpSpecificationRequest1.Type;
 
 export const ScheduledInstancesEbs = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DeleteOnTermination: Schema.optionalKey(Schema.Boolean),
-    Encrypted: Schema.optionalKey(Schema.Boolean),
-    Iops: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    SnapshotId: Schema.optionalKey(Schema.String),
-    VolumeSize: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    VolumeType: Schema.optionalKey(Schema.String),
+  Struct({
+    DeleteOnTermination: optionalKey(Schema_Boolean),
+    Encrypted: optionalKey(Schema_Boolean),
+    Iops: optionalKey(Schema_Number.check(Schema_isFinite())),
+    SnapshotId: optionalKey(Schema_String),
+    VolumeSize: optionalKey(Schema_Number.check(Schema_isFinite())),
+    VolumeType: optionalKey(Schema_String),
   }).annotate({ identifier: "ScheduledInstancesEbs" }),
 );
 
@@ -5627,8 +5933,8 @@ export type ScheduledInstancesEbs = typeof ScheduledInstancesEbs.Type;
 
 export const ScheduledInstancesIpv6Address = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Ipv6Address: Schema.optionalKey(Schema.String),
+    Struct({
+      Ipv6Address: optionalKey(Schema_String),
     }).annotate({ identifier: "ScheduledInstancesIpv6Address" }),
 );
 
@@ -5637,9 +5943,9 @@ export type ScheduledInstancesIpv6Address =
 
 export const ScheduledInstancesPrivateIpAddressConfig =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Primary: Schema.optionalKey(Schema.Boolean),
-      PrivateIpAddress: Schema.optionalKey(Schema.String),
+    Struct({
+      Primary: optionalKey(Schema_Boolean),
+      PrivateIpAddress: optionalKey(Schema_String),
     }).annotate({ identifier: "ScheduledInstancesPrivateIpAddressConfig" }),
   );
 
@@ -5648,8 +5954,8 @@ export type ScheduledInstancesPrivateIpAddressConfig =
 
 export const PerformanceFactorReferenceRequest1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      InstanceFamily: Schema.optionalKey(Schema.String),
+    Struct({
+      InstanceFamily: optionalKey(Schema_String),
     }).annotate({ identifier: "PerformanceFactorReferenceRequest" }),
   );
 
@@ -5657,59 +5963,67 @@ export type PerformanceFactorReferenceRequest1 =
   typeof PerformanceFactorReferenceRequest1.Type;
 
 export const FleetReplacementStrategy1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("launch"),
-    Schema.Literal("launch-before-terminate"),
-  ]).annotate({ identifier: "FleetReplacementStrategy" }),
+  Union([Literal("launch"), Literal("launch-before-terminate")]).annotate({
+    identifier: "FleetReplacementStrategy",
+  }),
 );
 
 export type FleetReplacementStrategy1 = typeof FleetReplacementStrategy1.Type;
 
 export const FleetHttpTokensState = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("optional"),
-    Schema.Literal("required"),
-  ]).annotate({ identifier: "FleetHttpTokensState" }),
+  Union([Literal("optional"), Literal("required")]).annotate({
+    identifier: "FleetHttpTokensState",
+  }),
 );
 
 export type FleetHttpTokensState = typeof FleetHttpTokensState.Type;
 
 export const FleetInstanceMetadataEndpointState =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Union([
-      Schema.Literal("disabled"),
-      Schema.Literal("enabled"),
-    ]).annotate({ identifier: "FleetInstanceMetadataEndpointState" }),
+    Union([Literal("disabled"), Literal("enabled")]).annotate({
+      identifier: "FleetInstanceMetadataEndpointState",
+    }),
   );
 
 export type FleetInstanceMetadataEndpointState =
   typeof FleetInstanceMetadataEndpointState.Type;
 
+export const StandbyVolumeAvailabilityZone1 = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      AvailabilityZone: optionalKey(Schema_String),
+      AvailabilityZoneId: optionalKey(Schema_String),
+    }).annotate({ identifier: "StandbyVolumeAvailabilityZone" }),
+);
+
+export type StandbyVolumeAvailabilityZone1 =
+  typeof StandbyVolumeAvailabilityZone1.Type;
+
 export const VCpuCountRange1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Min: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    Max: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+  Struct({
+    Min: optionalKey(Schema_Number.check(Schema_isFinite())),
+    Max: optionalKey(Schema_Number.check(Schema_isFinite())),
   }).annotate({ identifier: "VCpuCountRange" }),
 );
 
 export type VCpuCountRange1 = typeof VCpuCountRange1.Type;
 
 export const MemoryMiB1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Min: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    Max: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+  Struct({
+    Min: optionalKey(Schema_Number.check(Schema_isFinite())),
+    Max: optionalKey(Schema_Number.check(Schema_isFinite())),
   }).annotate({ identifier: "MemoryMiB" }),
 );
 
 export type MemoryMiB1 = typeof MemoryMiB1.Type;
 
 export const MemoryGiBPerVCpu1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Min: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
+  Struct({
+    Min: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Max: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
+    Max: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "MemoryGiBPerVCpu" }),
 );
@@ -5717,21 +6031,21 @@ export const MemoryGiBPerVCpu1 = /* @__PURE__ */ initializeSchema(() =>
 export type MemoryGiBPerVCpu1 = typeof MemoryGiBPerVCpu1.Type;
 
 export const NetworkInterfaceCount1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Min: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    Max: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+  Struct({
+    Min: optionalKey(Schema_Number.check(Schema_isFinite())),
+    Max: optionalKey(Schema_Number.check(Schema_isFinite())),
   }).annotate({ identifier: "NetworkInterfaceCount" }),
 );
 
 export type NetworkInterfaceCount1 = typeof NetworkInterfaceCount1.Type;
 
 export const TotalLocalStorageGB1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Min: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
+  Struct({
+    Min: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Max: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
+    Max: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "TotalLocalStorageGB" }),
 );
@@ -5739,39 +6053,39 @@ export const TotalLocalStorageGB1 = /* @__PURE__ */ initializeSchema(() =>
 export type TotalLocalStorageGB1 = typeof TotalLocalStorageGB1.Type;
 
 export const BaselineEbsBandwidthMbps1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Min: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    Max: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+  Struct({
+    Min: optionalKey(Schema_Number.check(Schema_isFinite())),
+    Max: optionalKey(Schema_Number.check(Schema_isFinite())),
   }).annotate({ identifier: "BaselineEbsBandwidthMbps" }),
 );
 
 export type BaselineEbsBandwidthMbps1 = typeof BaselineEbsBandwidthMbps1.Type;
 
 export const AcceleratorCount1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Min: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    Max: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+  Struct({
+    Min: optionalKey(Schema_Number.check(Schema_isFinite())),
+    Max: optionalKey(Schema_Number.check(Schema_isFinite())),
   }).annotate({ identifier: "AcceleratorCount" }),
 );
 
 export type AcceleratorCount1 = typeof AcceleratorCount1.Type;
 
 export const AcceleratorTotalMemoryMiB1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Min: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    Max: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+  Struct({
+    Min: optionalKey(Schema_Number.check(Schema_isFinite())),
+    Max: optionalKey(Schema_Number.check(Schema_isFinite())),
   }).annotate({ identifier: "AcceleratorTotalMemoryMiB" }),
 );
 
 export type AcceleratorTotalMemoryMiB1 = typeof AcceleratorTotalMemoryMiB1.Type;
 
 export const NetworkBandwidthGbps1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Min: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
+  Struct({
+    Min: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Max: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
+    Max: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
   }).annotate({ identifier: "NetworkBandwidthGbps" }),
 );
@@ -5779,25 +6093,24 @@ export const NetworkBandwidthGbps1 = /* @__PURE__ */ initializeSchema(() =>
 export type NetworkBandwidthGbps1 = typeof NetworkBandwidthGbps1.Type;
 
 export const ReplacementStrategy1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Union([
-    Schema.Literal("launch"),
-    Schema.Literal("launch-before-terminate"),
-  ]).annotate({ identifier: "ReplacementStrategy" }),
+  Union([Literal("launch"), Literal("launch-before-terminate")]).annotate({
+    identifier: "ReplacementStrategy",
+  }),
 );
 
 export type ReplacementStrategy1 = typeof ReplacementStrategy1.Type;
 
 export const ClassicLoadBalancer1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Name: Schema.optionalKey(Schema.String),
+  Struct({
+    Name: optionalKey(Schema_String),
   }).annotate({ identifier: "ClassicLoadBalancer" }),
 );
 
 export type ClassicLoadBalancer1 = typeof ClassicLoadBalancer1.Type;
 
 export const TargetGroup1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Arn: Schema.optionalKey(Schema.String),
+  Struct({
+    Arn: optionalKey(Schema_String),
   }).annotate({ identifier: "TargetGroup" }),
 );
 
@@ -5805,96 +6118,30 @@ export type TargetGroup1 = typeof TargetGroup1.Type;
 
 export const PerformanceFactorReference1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      InstanceFamily: Schema.optionalKey(Schema.String),
+    Struct({
+      InstanceFamily: optionalKey(Schema_String),
     }).annotate({ identifier: "PerformanceFactorReference" }),
 );
 
 export type PerformanceFactorReference1 =
   typeof PerformanceFactorReference1.Type;
 
-export const EbsBlockDevice1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DeleteOnTermination: Schema.optionalKey(Schema.Boolean),
-    Iops: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    SnapshotId: Schema.optionalKey(Schema.String),
-    VolumeSize: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    VolumeType: Schema.optionalKey(VolumeType1),
-    KmsKeyId: Schema.optionalKey(Schema.String),
-    Throughput: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    OutpostArn: Schema.optionalKey(Schema.String),
-    AvailabilityZone: Schema.optionalKey(Schema.String),
-    Encrypted: Schema.optionalKey(Schema.Boolean),
-    VolumeInitializationRate: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
-    ),
-    AvailabilityZoneId: Schema.optionalKey(Schema.String),
-    EbsCardIndex: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-  }).annotate({ identifier: "EbsBlockDevice" }),
-);
-
-export type EbsBlockDevice1 = typeof EbsBlockDevice1.Type;
-
-export const LaunchTemplateEbsBlockDeviceRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Encrypted: Schema.optionalKey(Schema.Boolean),
-      DeleteOnTermination: Schema.optionalKey(Schema.Boolean),
-      Iops: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      KmsKeyId: Schema.optionalKey(Schema.String),
-      SnapshotId: Schema.optionalKey(Schema.String),
-      VolumeSize: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      VolumeType: Schema.optionalKey(VolumeType1),
-      Throughput: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      VolumeInitializationRate: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      EbsCardIndex: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    }).annotate({ identifier: "LaunchTemplateEbsBlockDeviceRequest" }),
-  );
-
-export type LaunchTemplateEbsBlockDeviceRequest =
-  typeof LaunchTemplateEbsBlockDeviceRequest.Type;
-
-export const FleetEbsBlockDeviceRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Encrypted: Schema.optionalKey(Schema.Boolean),
-    DeleteOnTermination: Schema.optionalKey(Schema.Boolean),
-    Iops: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    Throughput: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    KmsKeyId: Schema.optionalKey(Schema.String),
-    SnapshotId: Schema.optionalKey(Schema.String),
-    VolumeSize: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    VolumeType: Schema.optionalKey(VolumeType1),
-  }).annotate({ identifier: "FleetEbsBlockDeviceRequest" }),
-);
-
-export type FleetEbsBlockDeviceRequest = typeof FleetEbsBlockDeviceRequest.Type;
-
 export const MacSystemIntegrityProtectionConfigurationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AppleInternal: Schema.optionalKey(
+    Struct({
+      AppleInternal: optionalKey(MacSystemIntegrityProtectionSettingStatus1),
+      BaseSystem: optionalKey(MacSystemIntegrityProtectionSettingStatus1),
+      DebuggingRestrictions: optionalKey(
         MacSystemIntegrityProtectionSettingStatus1,
       ),
-      BaseSystem: Schema.optionalKey(
+      DTraceRestrictions: optionalKey(
         MacSystemIntegrityProtectionSettingStatus1,
       ),
-      DebuggingRestrictions: Schema.optionalKey(
+      FilesystemProtections: optionalKey(
         MacSystemIntegrityProtectionSettingStatus1,
       ),
-      DTraceRestrictions: Schema.optionalKey(
-        MacSystemIntegrityProtectionSettingStatus1,
-      ),
-      FilesystemProtections: Schema.optionalKey(
-        MacSystemIntegrityProtectionSettingStatus1,
-      ),
-      KextSigning: Schema.optionalKey(
-        MacSystemIntegrityProtectionSettingStatus1,
-      ),
-      NvramProtections: Schema.optionalKey(
-        MacSystemIntegrityProtectionSettingStatus1,
-      ),
+      KextSigning: optionalKey(MacSystemIntegrityProtectionSettingStatus1),
+      NvramProtections: optionalKey(MacSystemIntegrityProtectionSettingStatus1),
     }).annotate({
       identifier: "MacSystemIntegrityProtectionConfigurationRequest",
     }),
@@ -5905,14 +6152,14 @@ export type MacSystemIntegrityProtectionConfigurationRequest =
 
 export const PacketHeaderStatementRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      SourceAddresses: Schema.optionalKey(Schema.Array(Schema.String)),
-      DestinationAddresses: Schema.optionalKey(Schema.Array(Schema.String)),
-      SourcePorts: Schema.optionalKey(Schema.Array(Schema.String)),
-      DestinationPorts: Schema.optionalKey(Schema.Array(Schema.String)),
-      SourcePrefixLists: Schema.optionalKey(Schema.Array(Schema.String)),
-      DestinationPrefixLists: Schema.optionalKey(Schema.Array(Schema.String)),
-      Protocols: Schema.optionalKey(Schema.Array(Protocol1)),
+    Struct({
+      SourceAddresses: optionalKey(Schema_Array(Schema_String)),
+      DestinationAddresses: optionalKey(Schema_Array(Schema_String)),
+      SourcePorts: optionalKey(Schema_Array(Schema_String)),
+      DestinationPorts: optionalKey(Schema_Array(Schema_String)),
+      SourcePrefixLists: optionalKey(Schema_Array(Schema_String)),
+      DestinationPrefixLists: optionalKey(Schema_Array(Schema_String)),
+      Protocols: optionalKey(Schema_Array(Protocol1)),
     })
       .annotate({ identifier: "PacketHeaderStatementRequest" })
       .pipe(
@@ -5933,10 +6180,10 @@ export type PacketHeaderStatementRequest =
 
 export const InstanceEventWindowAssociationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      InstanceIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      InstanceTags: Schema.optionalKey(Schema.Array(Tag1)),
-      DedicatedHostIds: Schema.optionalKey(Schema.Array(Schema.String)),
+    Struct({
+      InstanceIds: optionalKey(Schema_Array(Schema_String)),
+      InstanceTags: optionalKey(Schema_Array(Tag1)),
+      DedicatedHostIds: optionalKey(Schema_Array(Schema_String)),
     })
       .annotate({ identifier: "InstanceEventWindowAssociationRequest" })
       .pipe(
@@ -5953,10 +6200,10 @@ export type InstanceEventWindowAssociationRequest =
 
 export const InstanceEventWindowDisassociationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      InstanceIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      InstanceTags: Schema.optionalKey(Schema.Array(Tag1)),
-      DedicatedHostIds: Schema.optionalKey(Schema.Array(Schema.String)),
+    Struct({
+      InstanceIds: optionalKey(Schema_Array(Schema_String)),
+      InstanceTags: optionalKey(Schema_Array(Tag1)),
+      DedicatedHostIds: optionalKey(Schema_Array(Schema_String)),
     })
       .annotate({ identifier: "InstanceEventWindowDisassociationRequest" })
       .pipe(
@@ -5972,17 +6219,17 @@ export type InstanceEventWindowDisassociationRequest =
   typeof InstanceEventWindowDisassociationRequest.Type;
 
 export const Placement1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AvailabilityZoneId: Schema.optionalKey(Schema.String),
-    Affinity: Schema.optionalKey(Schema.String),
-    GroupName: Schema.optionalKey(Schema.String),
-    PartitionNumber: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    HostId: Schema.optionalKey(Schema.String),
-    Tenancy: Schema.optionalKey(Tenancy1),
-    SpreadDomain: Schema.optionalKey(Schema.String),
-    HostResourceGroupArn: Schema.optionalKey(Schema.String),
-    GroupId: Schema.optionalKey(Schema.String),
-    AvailabilityZone: Schema.optionalKey(Schema.String),
+  Struct({
+    AvailabilityZoneId: optionalKey(Schema_String),
+    Affinity: optionalKey(Schema_String),
+    GroupName: optionalKey(Schema_String),
+    PartitionNumber: optionalKey(Schema_Number.check(Schema_isFinite())),
+    HostId: optionalKey(Schema_String),
+    Tenancy: optionalKey(Tenancy1),
+    SpreadDomain: optionalKey(Schema_String),
+    HostResourceGroupArn: optionalKey(Schema_String),
+    GroupId: optionalKey(Schema_String),
+    AvailabilityZone: optionalKey(Schema_String),
   }).annotate({ identifier: "Placement" }),
 );
 
@@ -5990,19 +6237,17 @@ export type Placement1 = typeof Placement1.Type;
 
 export const LaunchTemplatePlacementRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AvailabilityZone: Schema.optionalKey(Schema.String),
-      AvailabilityZoneId: Schema.optionalKey(Schema.String),
-      Affinity: Schema.optionalKey(Schema.String),
-      GroupName: Schema.optionalKey(Schema.String),
-      HostId: Schema.optionalKey(Schema.String),
-      Tenancy: Schema.optionalKey(Tenancy1),
-      SpreadDomain: Schema.optionalKey(Schema.String),
-      HostResourceGroupArn: Schema.optionalKey(Schema.String),
-      PartitionNumber: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      GroupId: Schema.optionalKey(Schema.String),
+    Struct({
+      AvailabilityZone: optionalKey(Schema_String),
+      AvailabilityZoneId: optionalKey(Schema_String),
+      Affinity: optionalKey(Schema_String),
+      GroupName: optionalKey(Schema_String),
+      HostId: optionalKey(Schema_String),
+      Tenancy: optionalKey(Tenancy1),
+      SpreadDomain: optionalKey(Schema_String),
+      HostResourceGroupArn: optionalKey(Schema_String),
+      PartitionNumber: optionalKey(Schema_Number.check(Schema_isFinite())),
+      GroupId: optionalKey(Schema_String),
     }).annotate({ identifier: "LaunchTemplatePlacementRequest" }),
 );
 
@@ -6010,11 +6255,11 @@ export type LaunchTemplatePlacementRequest =
   typeof LaunchTemplatePlacementRequest.Type;
 
 export const SpotPlacement1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AvailabilityZone: Schema.optionalKey(Schema.String),
-    GroupName: Schema.optionalKey(Schema.String),
-    Tenancy: Schema.optionalKey(Tenancy1),
-    AvailabilityZoneId: Schema.optionalKey(Schema.String),
+  Struct({
+    AvailabilityZone: optionalKey(Schema_String),
+    GroupName: optionalKey(Schema_String),
+    Tenancy: optionalKey(Tenancy1),
+    AvailabilityZoneId: optionalKey(Schema_String),
   }).annotate({ identifier: "SpotPlacement" }),
 );
 
@@ -6022,29 +6267,27 @@ export type SpotPlacement1 = typeof SpotPlacement1.Type;
 
 export const ReservationFleetInstanceSpecification =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      InstanceType: Schema.optionalKey(InstanceType1),
-      InstancePlatform: Schema.optionalKey(
-        CapacityReservationInstancePlatform1,
-      ),
-      Weight: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(0.001).annotate({
+    Struct({
+      InstanceType: optionalKey(InstanceType1),
+      InstancePlatform: optionalKey(CapacityReservationInstancePlatform1),
+      Weight: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0.001).annotate({
             expected: "a value greater than or equal to 0.001",
           }),
-          Schema.isLessThanOrEqualTo(99.999).annotate({
+          isLessThanOrEqualTo(99.999).annotate({
             expected: "a value less than or equal to 99.999",
           }),
         ),
       ),
-      AvailabilityZone: Schema.optionalKey(Schema.String),
-      AvailabilityZoneId: Schema.optionalKey(Schema.String),
-      EbsOptimized: Schema.optionalKey(Schema.Boolean),
-      Priority: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      AvailabilityZone: optionalKey(Schema_String),
+      AvailabilityZoneId: optionalKey(Schema_String),
+      EbsOptimized: optionalKey(Schema_Boolean),
+      Priority: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
         ),
@@ -6056,10 +6299,10 @@ export type ReservationFleetInstanceSpecification =
   typeof ReservationFleetInstanceSpecification.Type;
 
 export const DiskImageDetail = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
+  Struct({
     Format: DiskImageFormat1,
-    Bytes: Schema.Number.check(Schema.isFinite()),
-    ImportManifestUrl: Schema.String.annotate({ format: "password" }),
+    Bytes: Schema_Number.check(Schema_isFinite()),
+    ImportManifestUrl: Schema_String.annotate({ format: "password" }),
   }).annotate({ identifier: "DiskImageDetail" }),
 );
 
@@ -6067,8 +6310,8 @@ export type DiskImageDetail = typeof DiskImageDetail.Type;
 
 export const InstanceMaintenanceOptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AutoRecovery: Schema.optionalKey(InstanceAutoRecoveryState1),
+    Struct({
+      AutoRecovery: optionalKey(InstanceAutoRecoveryState1),
     }).annotate({ identifier: "InstanceMaintenanceOptionsRequest" }),
   );
 
@@ -6077,14 +6320,14 @@ export type InstanceMaintenanceOptionsRequest =
 
 export const InstanceMetadataOptionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      HttpTokens: Schema.optionalKey(HttpTokensState1),
-      HttpPutResponseHopLimit: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+    Struct({
+      HttpTokens: optionalKey(HttpTokensState1),
+      HttpPutResponseHopLimit: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      HttpEndpoint: Schema.optionalKey(InstanceMetadataEndpointState1),
-      HttpProtocolIpv6: Schema.optionalKey(InstanceMetadataProtocolState1),
-      InstanceMetadataTags: Schema.optionalKey(InstanceMetadataTagsState1),
+      HttpEndpoint: optionalKey(InstanceMetadataEndpointState1),
+      HttpProtocolIpv6: optionalKey(InstanceMetadataProtocolState1),
+      InstanceMetadataTags: optionalKey(InstanceMetadataTagsState1),
     }).annotate({ identifier: "InstanceMetadataOptionsRequest" }),
 );
 
@@ -6093,8 +6336,8 @@ export type InstanceMetadataOptionsRequest =
 
 export const InstanceNetworkPerformanceOptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BandwidthWeighting: Schema.optionalKey(InstanceBandwidthWeighting1),
+    Struct({
+      BandwidthWeighting: optionalKey(InstanceBandwidthWeighting1),
     }).annotate({ identifier: "InstanceNetworkPerformanceOptionsRequest" }),
   );
 
@@ -6103,8 +6346,8 @@ export type InstanceNetworkPerformanceOptionsRequest =
 
 export const LaunchTemplateNetworkPerformanceOptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BandwidthWeighting: Schema.optionalKey(InstanceBandwidthWeighting1),
+    Struct({
+      BandwidthWeighting: optionalKey(InstanceBandwidthWeighting1),
     }).annotate({
       identifier: "LaunchTemplateNetworkPerformanceOptionsRequest",
     }),
@@ -6115,10 +6358,10 @@ export type LaunchTemplateNetworkPerformanceOptionsRequest =
 
 export const PrivateDnsNameOptionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      HostnameType: Schema.optionalKey(HostnameType1),
-      EnableResourceNameDnsARecord: Schema.optionalKey(Schema.Boolean),
-      EnableResourceNameDnsAAAARecord: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      HostnameType: optionalKey(HostnameType1),
+      EnableResourceNameDnsARecord: optionalKey(Schema_Boolean),
+      EnableResourceNameDnsAAAARecord: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "PrivateDnsNameOptionsRequest" }),
 );
 
@@ -6127,10 +6370,10 @@ export type PrivateDnsNameOptionsRequest =
 
 export const LaunchTemplatePrivateDnsNameOptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      HostnameType: Schema.optionalKey(HostnameType1),
-      EnableResourceNameDnsARecord: Schema.optionalKey(Schema.Boolean),
-      EnableResourceNameDnsAAAARecord: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      HostnameType: optionalKey(HostnameType1),
+      EnableResourceNameDnsARecord: optionalKey(Schema_Boolean),
+      EnableResourceNameDnsAAAARecord: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "LaunchTemplatePrivateDnsNameOptionsRequest" }),
   );
 
@@ -6139,30 +6382,28 @@ export type LaunchTemplatePrivateDnsNameOptionsRequest =
 
 export const VpcEncryptionControlConfiguration =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       Mode: VpcEncryptionControlMode1,
-      InternetGatewayExclusion: Schema.optionalKey(
+      InternetGatewayExclusion: optionalKey(
         VpcEncryptionControlExclusionStateInput,
       ),
-      EgressOnlyInternetGatewayExclusion: Schema.optionalKey(
+      EgressOnlyInternetGatewayExclusion: optionalKey(
         VpcEncryptionControlExclusionStateInput,
       ),
-      NatGatewayExclusion: Schema.optionalKey(
+      NatGatewayExclusion: optionalKey(VpcEncryptionControlExclusionStateInput),
+      VirtualPrivateGatewayExclusion: optionalKey(
         VpcEncryptionControlExclusionStateInput,
       ),
-      VirtualPrivateGatewayExclusion: Schema.optionalKey(
+      VpcPeeringExclusion: optionalKey(VpcEncryptionControlExclusionStateInput),
+      LambdaExclusion: optionalKey(VpcEncryptionControlExclusionStateInput),
+      VpcLatticeExclusion: optionalKey(VpcEncryptionControlExclusionStateInput),
+      ElasticFileSystemExclusion: optionalKey(
         VpcEncryptionControlExclusionStateInput,
       ),
-      VpcPeeringExclusion: Schema.optionalKey(
+      GlobalAcceleratorExclusion: optionalKey(
         VpcEncryptionControlExclusionStateInput,
       ),
-      LambdaExclusion: Schema.optionalKey(
-        VpcEncryptionControlExclusionStateInput,
-      ),
-      VpcLatticeExclusion: Schema.optionalKey(
-        VpcEncryptionControlExclusionStateInput,
-      ),
-      ElasticFileSystemExclusion: Schema.optionalKey(
+      ApiGatewayV2Exclusion: optionalKey(
         VpcEncryptionControlExclusionStateInput,
       ),
     }).annotate({ identifier: "VpcEncryptionControlConfiguration" }),
@@ -6172,41 +6413,35 @@ export type VpcEncryptionControlConfiguration =
   typeof VpcEncryptionControlConfiguration.Type;
 
 export const PriceScheduleSpecification = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Term: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    Price: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
+  Struct({
+    Term: optionalKey(Schema_Number.check(Schema_isFinite())),
+    Price: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    CurrencyCode: Schema.optionalKey(CurrencyCodeValues1),
+    CurrencyCode: optionalKey(CurrencyCodeValues1),
   }).annotate({ identifier: "PriceScheduleSpecification" }),
 );
 
 export type PriceScheduleSpecification = typeof PriceScheduleSpecification.Type;
 
 export const ReservedInstanceLimitPrice = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Amount: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
+  Struct({
+    Amount: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    CurrencyCode: Schema.optionalKey(CurrencyCodeValues1),
+    CurrencyCode: optionalKey(CurrencyCodeValues1),
   }).annotate({ identifier: "ReservedInstanceLimitPrice" }),
 );
 
 export type ReservedInstanceLimitPrice = typeof ReservedInstanceLimitPrice.Type;
 
 export const SpotMarketOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    MaxPrice: Schema.optionalKey(Schema.String),
-    SpotInstanceType: Schema.optionalKey(SpotInstanceType1),
-    BlockDurationMinutes: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
-    ),
-    ValidUntil: Schema.optionalKey(
-      Schema.String.annotate({ format: "date-time" }),
-    ),
-    InstanceInterruptionBehavior: Schema.optionalKey(
-      InstanceInterruptionBehavior1,
-    ),
+  Struct({
+    MaxPrice: optionalKey(Schema_String),
+    SpotInstanceType: optionalKey(SpotInstanceType1),
+    BlockDurationMinutes: optionalKey(Schema_Number.check(Schema_isFinite())),
+    ValidUntil: optionalKey(Schema_String.annotate({ format: "date-time" })),
+    InstanceInterruptionBehavior: optionalKey(InstanceInterruptionBehavior1),
   }).annotate({ identifier: "SpotMarketOptions" }),
 );
 
@@ -6214,18 +6449,12 @@ export type SpotMarketOptions = typeof SpotMarketOptions.Type;
 
 export const LaunchTemplateSpotMarketOptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      MaxPrice: Schema.optionalKey(Schema.String),
-      SpotInstanceType: Schema.optionalKey(SpotInstanceType1),
-      BlockDurationMinutes: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      ValidUntil: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      InstanceInterruptionBehavior: Schema.optionalKey(
-        InstanceInterruptionBehavior1,
-      ),
+    Struct({
+      MaxPrice: optionalKey(Schema_String),
+      SpotInstanceType: optionalKey(SpotInstanceType1),
+      BlockDurationMinutes: optionalKey(Schema_Number.check(Schema_isFinite())),
+      ValidUntil: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      InstanceInterruptionBehavior: optionalKey(InstanceInterruptionBehavior1),
     }).annotate({ identifier: "LaunchTemplateSpotMarketOptionsRequest" }),
   );
 
@@ -6233,9 +6462,9 @@ export type LaunchTemplateSpotMarketOptionsRequest =
   typeof LaunchTemplateSpotMarketOptionsRequest.Type;
 
 export const TagSpecification1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ResourceType: Schema.optionalKey(ResourceType1),
-    Tags: Schema.optionalKey(Schema.Array(Tag1)),
+  Struct({
+    ResourceType: optionalKey(ResourceType1),
+    Tags: optionalKey(Schema_Array(Tag1)),
   })
     .annotate({ identifier: "TagSpecification" })
     .pipe(
@@ -6249,9 +6478,9 @@ export type TagSpecification1 = typeof TagSpecification1.Type;
 
 export const LaunchTemplateTagSpecificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ResourceType: Schema.optionalKey(ResourceType1),
-      Tags: Schema.optionalKey(Schema.Array(Tag1)),
+    Struct({
+      ResourceType: optionalKey(ResourceType1),
+      Tags: optionalKey(Schema_Array(Tag1)),
     })
       .annotate({ identifier: "LaunchTemplateTagSpecificationRequest" })
       .pipe(
@@ -6265,9 +6494,9 @@ export type LaunchTemplateTagSpecificationRequest =
   typeof LaunchTemplateTagSpecificationRequest.Type;
 
 export const SpotFleetTagSpecification1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ResourceType: Schema.optionalKey(ResourceType1),
-    Tags: Schema.optionalKey(Schema.Array(Tag1)),
+  Struct({
+    ResourceType: optionalKey(ResourceType1),
+    Tags: optionalKey(Schema_Array(Tag1)),
   })
     .annotate({ identifier: "SpotFleetTagSpecification" })
     .pipe(
@@ -6280,31 +6509,45 @@ export const SpotFleetTagSpecification1 = /* @__PURE__ */ initializeSchema(() =>
 export type SpotFleetTagSpecification1 = typeof SpotFleetTagSpecification1.Type;
 
 export const HostCpuOptionsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AmdSevSnp: Schema.optionalKey(AmdSevSnp1),
+  Struct({
+    AmdSevSnp: optionalKey(AmdSevSnp1),
   }).annotate({ identifier: "HostCpuOptionsRequest" }),
 );
 
 export type HostCpuOptionsRequest = typeof HostCpuOptionsRequest.Type;
 
+export const FlexCostAllocationNetworkResourceScope =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ResourceType: FlexCostAllocationNetworkResourceScopeType,
+      ResourceIds: Schema_Array(Schema_String).check(
+        isMinLength(1),
+        isMaxLength(20),
+      ),
+    }).annotate({ identifier: "FlexCostAllocationNetworkResourceScope" }),
+  );
+
+export type FlexCostAllocationNetworkResourceScope =
+  typeof FlexCostAllocationNetworkResourceScope.Type;
+
 export const EnaSrdSpecification = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    EnaSrdEnabled: Schema.optionalKey(Schema.Boolean),
-    EnaSrdUdpSpecification: Schema.optionalKey(EnaSrdUdpSpecification),
+  Struct({
+    EnaSrdEnabled: optionalKey(Schema_Boolean),
+    EnaSrdUdpSpecification: optionalKey(EnaSrdUdpSpecification),
   }).annotate({ identifier: "EnaSrdSpecification" }),
 );
 
 export type EnaSrdSpecification = typeof EnaSrdSpecification.Type;
 
 export const IpPermission1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    IpProtocol: Schema.optionalKey(Schema.String),
-    FromPort: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    ToPort: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    UserIdGroupPairs: Schema.optionalKey(Schema.Array(UserIdGroupPair1)),
-    IpRanges: Schema.optionalKey(Schema.Array(IpRange1)),
-    Ipv6Ranges: Schema.optionalKey(Schema.Array(Ipv6Range1)),
-    PrefixListIds: Schema.optionalKey(Schema.Array(PrefixListId1)),
+  Struct({
+    IpProtocol: optionalKey(Schema_String),
+    FromPort: optionalKey(Schema_Number.check(Schema_isFinite())),
+    ToPort: optionalKey(Schema_Number.check(Schema_isFinite())),
+    UserIdGroupPairs: optionalKey(Schema_Array(UserIdGroupPair1)),
+    IpRanges: optionalKey(Schema_Array(IpRange1)),
+    Ipv6Ranges: optionalKey(Schema_Array(Ipv6Range1)),
+    PrefixListIds: optionalKey(Schema_Array(PrefixListId1)),
   })
     .annotate({ identifier: "IpPermission" })
     .pipe(
@@ -6317,8 +6560,8 @@ export const IpPermission1 = /* @__PURE__ */ initializeSchema(() =>
 export type IpPermission1 = typeof IpPermission1.Type;
 
 export const Storage1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    S3: Schema.optionalKey(S3Storage1),
+  Struct({
+    S3: optionalKey(S3Storage1),
   }).annotate({ identifier: "Storage" }),
 );
 
@@ -6326,10 +6569,10 @@ export type Storage1 = typeof Storage1.Type;
 
 export const HealthCheckPathRequestObject = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Source: Schema.optionalKey(HealthCheckPathSourceRequestObject),
-      Destinations: Schema.optionalKey(
-        Schema.Array(HealthCheckPathDestinationRequestObject),
+    Struct({
+      Source: optionalKey(HealthCheckPathSourceRequestObject),
+      Destinations: optionalKey(
+        Schema_Array(HealthCheckPathDestinationRequestObject),
       ),
     })
       .annotate({ identifier: "HealthCheckPathRequestObject" })
@@ -6345,17 +6588,11 @@ export type HealthCheckPathRequestObject =
 
 export const ClientVpnAuthenticationRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Type: Schema.optionalKey(ClientVpnAuthenticationType1),
-      ActiveDirectory: Schema.optionalKey(
-        DirectoryServiceAuthenticationRequest,
-      ),
-      MutualAuthentication: Schema.optionalKey(
-        CertificateAuthenticationRequest,
-      ),
-      FederatedAuthentication: Schema.optionalKey(
-        FederatedAuthenticationRequest,
-      ),
+    Struct({
+      Type: optionalKey(ClientVpnAuthenticationType1),
+      ActiveDirectory: optionalKey(DirectoryServiceAuthenticationRequest),
+      MutualAuthentication: optionalKey(CertificateAuthenticationRequest),
+      FederatedAuthentication: optionalKey(FederatedAuthenticationRequest),
     }).annotate({ identifier: "ClientVpnAuthenticationRequest" }),
 );
 
@@ -6364,16 +6601,14 @@ export type ClientVpnAuthenticationRequest =
 
 export const TargetCapacitySpecificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TotalTargetCapacity: Schema.Number.check(Schema.isFinite()),
-      OnDemandTargetCapacity: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+    Struct({
+      TotalTargetCapacity: Schema_Number.check(Schema_isFinite()),
+      OnDemandTargetCapacity: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      SpotTargetCapacity: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      DefaultTargetCapacityType: Schema.optionalKey(DefaultTargetCapacityType1),
-      TargetCapacityUnitType: Schema.optionalKey(TargetCapacityUnitType1),
+      SpotTargetCapacity: optionalKey(Schema_Number.check(Schema_isFinite())),
+      DefaultTargetCapacityType: optionalKey(DefaultTargetCapacityType1),
+      TargetCapacityUnitType: optionalKey(TargetCapacityUnitType1),
     }).annotate({ identifier: "TargetCapacitySpecificationRequest" }),
   );
 
@@ -6381,10 +6616,10 @@ export type TargetCapacitySpecificationRequest =
   typeof TargetCapacitySpecificationRequest.Type;
 
 export const DestinationOptionsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    FileFormat: Schema.optionalKey(DestinationFileFormat1),
-    HiveCompatiblePartitions: Schema.optionalKey(Schema.Boolean),
-    PerHourPartition: Schema.optionalKey(Schema.Boolean),
+  Struct({
+    FileFormat: optionalKey(DestinationFileFormat1),
+    HiveCompatiblePartitions: optionalKey(Schema_Boolean),
+    PerHourPartition: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "DestinationOptionsRequest" }),
 );
 
@@ -6392,15 +6627,12 @@ export type DestinationOptionsRequest = typeof DestinationOptionsRequest.Type;
 
 export const TagFieldSpecificationRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ResourceType: Schema.optionalKey(TaggableResourceType1),
-      TagKeys: Schema.optionalKey(
-        Schema.Array(
-          Schema.String.check(
-            Schema.isMinLength(1),
-            Schema.isMaxCodePoints(128),
-          ),
-        ).check(Schema.isMinLength(1), Schema.isMaxLength(2)),
+    Struct({
+      ResourceType: optionalKey(TaggableResourceType1),
+      TagKeys: optionalKey(
+        Schema_Array(
+          Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+        ).check(isMinLength(1), isMaxLength(2)),
       ),
     })
       .annotate({ identifier: "TagFieldSpecificationRequest" })
@@ -6416,10 +6648,10 @@ export type TagFieldSpecificationRequest =
 
 export const ImageUsageResourceTypeRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ResourceType: Schema.optionalKey(Schema.String),
-      ResourceTypeOptions: Schema.optionalKey(
-        Schema.Array(ImageUsageResourceTypeOptionRequest),
+    Struct({
+      ResourceType: optionalKey(Schema_String),
+      ResourceTypeOptions: optionalKey(
+        Schema_Array(ImageUsageResourceTypeOptionRequest),
       ),
     })
       .annotate({ identifier: "ImageUsageResourceTypeRequest" })
@@ -6435,27 +6667,27 @@ export type ImageUsageResourceTypeRequest =
 
 export const InstanceEventWindowTimeRangeRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      StartWeekDay: Schema.optionalKey(WeekDay1),
-      StartHour: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+    Struct({
+      StartWeekDay: optionalKey(WeekDay1),
+      StartHour: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(23).annotate({
+          isLessThanOrEqualTo(23).annotate({
             expected: "a value less than or equal to 23",
           }),
         ),
       ),
-      EndWeekDay: Schema.optionalKey(WeekDay1),
-      EndHour: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(0).annotate({
+      EndWeekDay: optionalKey(WeekDay1),
+      EndHour: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(0).annotate({
             expected: "a value greater than or equal to 0",
           }),
-          Schema.isLessThanOrEqualTo(23).annotate({
+          isLessThanOrEqualTo(23).annotate({
             expected: "a value less than or equal to 23",
           }),
         ),
@@ -6468,11 +6700,11 @@ export type InstanceEventWindowTimeRangeRequest =
 
 export const ExportToS3TaskSpecification = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      DiskImageFormat: Schema.optionalKey(DiskImageFormat1),
-      ContainerFormat: Schema.optionalKey(ContainerFormat1),
-      S3Bucket: Schema.optionalKey(Schema.String),
-      S3Prefix: Schema.optionalKey(Schema.String),
+    Struct({
+      DiskImageFormat: optionalKey(DiskImageFormat1),
+      ContainerFormat: optionalKey(ContainerFormat1),
+      S3Bucket: optionalKey(Schema_String),
+      S3Prefix: optionalKey(Schema_String),
     }).annotate({ identifier: "ExportToS3TaskSpecification" }),
 );
 
@@ -6481,11 +6713,11 @@ export type ExportToS3TaskSpecification =
 
 export const IpamPoolSourceResourceRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ResourceId: Schema.optionalKey(Schema.String),
-      ResourceType: Schema.optionalKey(IpamPoolSourceResourceType1),
-      ResourceRegion: Schema.optionalKey(Schema.String),
-      ResourceOwner: Schema.optionalKey(Schema.String),
+    Struct({
+      ResourceId: optionalKey(Schema_String),
+      ResourceType: optionalKey(IpamPoolSourceResourceType1),
+      ResourceRegion: optionalKey(Schema_String),
+      ResourceOwner: optionalKey(Schema_String),
     }).annotate({ identifier: "IpamPoolSourceResourceRequest" }),
 );
 
@@ -6494,9 +6726,9 @@ export type IpamPoolSourceResourceRequest =
 
 export const ExternalAuthorityConfiguration = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Type: Schema.optionalKey(IpamScopeExternalAuthorityType1),
-      ExternalResourceIdentifier: Schema.optionalKey(Schema.String),
+    Struct({
+      Type: optionalKey(IpamScopeExternalAuthorityType1),
+      ExternalResourceIdentifier: optionalKey(Schema_String),
     }).annotate({ identifier: "ExternalAuthorityConfiguration" }),
 );
 
@@ -6504,23 +6736,23 @@ export type ExternalAuthorityConfiguration =
   typeof ExternalAuthorityConfiguration.Type;
 
 export const PathRequestFilter = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    SourceAddress: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0),
-        Schema.isMaxCodePoints(15),
-        schemaPattern_5,
+  Struct({
+    SourceAddress: optionalKey(
+      Schema_String.check(
+        isMinCodePoints(0),
+        isMaxCodePoints(15),
+        schemaPattern_7,
       ),
     ),
-    SourcePortRange: Schema.optionalKey(RequestFilterPortRange),
-    DestinationAddress: Schema.optionalKey(
-      Schema.String.check(
-        Schema.isMinCodePoints(0),
-        Schema.isMaxCodePoints(15),
-        schemaPattern_5,
+    SourcePortRange: optionalKey(RequestFilterPortRange),
+    DestinationAddress: optionalKey(
+      Schema_String.check(
+        isMinCodePoints(0),
+        isMaxCodePoints(15),
+        schemaPattern_7,
       ),
     ),
-    DestinationPortRange: Schema.optionalKey(RequestFilterPortRange),
+    DestinationPortRange: optionalKey(RequestFilterPortRange),
   }).annotate({ identifier: "PathRequestFilter" }),
 );
 
@@ -6528,35 +6760,63 @@ export type PathRequestFilter = typeof PathRequestFilter.Type;
 
 export const RouteServerBgpOptionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      PeerAsn: Schema.Number.check(Schema.isFinite()),
-      PeerLivenessDetection: Schema.optionalKey(RouteServerPeerLivenessMode1),
+    Struct({
+      PeerAsn: Schema_Number.check(Schema_isFinite()),
+      PeerLivenessDetection: optionalKey(RouteServerPeerLivenessMode1),
     }).annotate({ identifier: "RouteServerBgpOptionsRequest" }),
 );
 
 export type RouteServerBgpOptionsRequest =
   typeof RouteServerBgpOptionsRequest.Type;
 
+export const SecondaryNetworkAclEntryKeyRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Direction: optionalKey(SecondaryNetworkAclEntryDirection1),
+      RuleNumber: optionalKey(Schema_Number.check(Schema_isFinite())),
+    }).annotate({ identifier: "SecondaryNetworkAclEntryKeyRequest" }),
+  );
+
+export type SecondaryNetworkAclEntryKeyRequest =
+  typeof SecondaryNetworkAclEntryKeyRequest.Type;
+
+export const SecondaryNetworkAclEntryRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Action: optionalKey(SecondaryNetworkAclEntryAction1),
+      Direction: optionalKey(SecondaryNetworkAclEntryDirection1),
+      IcmpTypeCode: optionalKey(SecondaryNetworkAclEntryIcmpTypeCodeRequest),
+      Ipv4CidrBlock: optionalKey(Schema_String),
+      Ipv6CidrBlock: optionalKey(Schema_String),
+      PortRange: optionalKey(SecondaryNetworkAclEntryPortRangeRequest),
+      Protocol: optionalKey(Schema_Number.check(Schema_isFinite())),
+      RuleNumber: optionalKey(Schema_Number.check(Schema_isFinite())),
+    }).annotate({ identifier: "SecondaryNetworkAclEntryRequest" }),
+);
+
+export type SecondaryNetworkAclEntryRequest =
+  typeof SecondaryNetworkAclEntryRequest.Type;
+
 export const TransitGatewayRequestOptions = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AmazonSideAsn: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      AutoAcceptSharedAttachments: Schema.optionalKey(
+    Struct({
+      AmazonSideAsn: optionalKey(Schema_Number.check(Schema_isFinite())),
+      AutoAcceptSharedAttachments: optionalKey(
         AutoAcceptSharedAttachmentsValue1,
       ),
-      DefaultRouteTableAssociation: Schema.optionalKey(
+      DefaultRouteTableAssociation: optionalKey(
         DefaultRouteTableAssociationValue1,
       ),
-      DefaultRouteTablePropagation: Schema.optionalKey(
+      DefaultRouteTablePropagation: optionalKey(
         DefaultRouteTablePropagationValue1,
       ),
-      VpnEcmpSupport: Schema.optionalKey(VpnEcmpSupportValue1),
-      DnsSupport: Schema.optionalKey(DnsSupportValue1),
-      SecurityGroupReferencingSupport: Schema.optionalKey(
+      VpnEcmpSupport: optionalKey(VpnEcmpSupportValue1),
+      DnsSupport: optionalKey(DnsSupportValue1),
+      SecurityGroupReferencingSupport: optionalKey(
         SecurityGroupReferencingSupportValue1,
       ),
-      MulticastSupport: Schema.optionalKey(MulticastSupportValue1),
-      TransitGatewayCidrBlocks: Schema.optionalKey(Schema.Array(Schema.String)),
+      MulticastSupport: optionalKey(MulticastSupportValue1),
+      TransitGatewayCidrBlocks: optionalKey(Schema_Array(Schema_String)),
     }).annotate({ identifier: "TransitGatewayRequestOptions" }),
 );
 
@@ -6565,7 +6825,7 @@ export type TransitGatewayRequestOptions =
 
 export const CreateTransitGatewayConnectRequestOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       Protocol: ProtocolValue1,
     }).annotate({ identifier: "CreateTransitGatewayConnectRequestOptions" }),
   );
@@ -6575,10 +6835,10 @@ export type CreateTransitGatewayConnectRequestOptions =
 
 export const CreateTransitGatewayMulticastDomainRequestOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Igmpv2Support: Schema.optionalKey(Igmpv2SupportValue1),
-      StaticSourcesSupport: Schema.optionalKey(StaticSourcesSupportValue1),
-      AutoAcceptSharedAssociations: Schema.optionalKey(
+    Struct({
+      Igmpv2Support: optionalKey(Igmpv2SupportValue1),
+      StaticSourcesSupport: optionalKey(StaticSourcesSupportValue1),
+      AutoAcceptSharedAssociations: optionalKey(
         AutoAcceptSharedAssociationsValue1,
       ),
     }).annotate({
@@ -6591,8 +6851,12 @@ export type CreateTransitGatewayMulticastDomainRequestOptions =
 
 export const CreateTransitGatewayPeeringAttachmentRequestOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DynamicRouting: Schema.optionalKey(DynamicRoutingValue1),
+    Struct({
+      DynamicRouting: optionalKey(DynamicRoutingValue1),
+      AllowMultipathResilience: optionalKey(Schema_Boolean),
+      MultipathResilienceMode: optionalKey(
+        TransitGatewayPeeringAttachmentMultipathResilienceMode1,
+      ),
     }).annotate({
       identifier: "CreateTransitGatewayPeeringAttachmentRequestOptions",
     }),
@@ -6601,15 +6865,30 @@ export const CreateTransitGatewayPeeringAttachmentRequestOptions =
 export type CreateTransitGatewayPeeringAttachmentRequestOptions =
   typeof CreateTransitGatewayPeeringAttachmentRequestOptions.Type;
 
+export const ModifyTransitGatewayPeeringAttachmentRequestOptions =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      AllowMultipathResilience: optionalKey(Schema_Boolean),
+      MultipathResilienceMode: optionalKey(
+        TransitGatewayPeeringAttachmentMultipathResilienceMode1,
+      ),
+    }).annotate({
+      identifier: "ModifyTransitGatewayPeeringAttachmentRequestOptions",
+    }),
+  );
+
+export type ModifyTransitGatewayPeeringAttachmentRequestOptions =
+  typeof ModifyTransitGatewayPeeringAttachmentRequestOptions.Type;
+
 export const TransitGatewayRequestPolicyRule = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      SourceCidrBlock: Schema.optionalKey(Schema.String),
-      SourcePortRange: Schema.optionalKey(Schema.String),
-      DestinationCidrBlock: Schema.optionalKey(Schema.String),
-      DestinationPortRange: Schema.optionalKey(Schema.String),
-      Protocol: Schema.optionalKey(Schema.String),
-      MetaData: Schema.optionalKey(TransitGatewayRequestPolicyRuleMetaData),
+    Struct({
+      SourceCidrBlock: optionalKey(Schema_String),
+      SourcePortRange: optionalKey(Schema_String),
+      DestinationCidrBlock: optionalKey(Schema_String),
+      DestinationPortRange: optionalKey(Schema_String),
+      Protocol: optionalKey(Schema_String),
+      MetaData: optionalKey(TransitGatewayRequestPolicyRuleMetaData),
     }).annotate({ identifier: "TransitGatewayRequestPolicyRule" }),
 );
 
@@ -6618,13 +6897,13 @@ export type TransitGatewayRequestPolicyRule =
 
 export const CreateTransitGatewayVpcAttachmentRequestOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DnsSupport: Schema.optionalKey(DnsSupportValue1),
-      SecurityGroupReferencingSupport: Schema.optionalKey(
+    Struct({
+      DnsSupport: optionalKey(DnsSupportValue1),
+      SecurityGroupReferencingSupport: optionalKey(
         SecurityGroupReferencingSupportValue1,
       ),
-      Ipv6Support: Schema.optionalKey(Ipv6SupportValue1),
-      ApplianceModeSupport: Schema.optionalKey(ApplianceModeSupportValue1),
+      Ipv6Support: optionalKey(Ipv6SupportValue1),
+      ApplianceModeSupport: optionalKey(ApplianceModeSupportValue1),
     }).annotate({
       identifier: "CreateTransitGatewayVpcAttachmentRequestOptions",
     }),
@@ -6635,13 +6914,13 @@ export type CreateTransitGatewayVpcAttachmentRequestOptions =
 
 export const ModifyTransitGatewayVpcAttachmentRequestOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DnsSupport: Schema.optionalKey(DnsSupportValue1),
-      SecurityGroupReferencingSupport: Schema.optionalKey(
+    Struct({
+      DnsSupport: optionalKey(DnsSupportValue1),
+      SecurityGroupReferencingSupport: optionalKey(
         SecurityGroupReferencingSupportValue1,
       ),
-      Ipv6Support: Schema.optionalKey(Ipv6SupportValue1),
-      ApplianceModeSupport: Schema.optionalKey(ApplianceModeSupportValue1),
+      Ipv6Support: optionalKey(Ipv6SupportValue1),
+      ApplianceModeSupport: optionalKey(ApplianceModeSupportValue1),
     }).annotate({
       identifier: "ModifyTransitGatewayVpcAttachmentRequestOptions",
     }),
@@ -6652,24 +6931,24 @@ export type ModifyTransitGatewayVpcAttachmentRequestOptions =
 
 export const CreateVerifiedAccessEndpointRdsOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Protocol: Schema.optionalKey(VerifiedAccessEndpointProtocol1),
-      Port: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      Protocol: optionalKey(VerifiedAccessEndpointProtocol1),
+      Port: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
-      RdsDbInstanceArn: Schema.optionalKey(Schema.String),
-      RdsDbClusterArn: Schema.optionalKey(Schema.String),
-      RdsDbProxyArn: Schema.optionalKey(Schema.String),
-      RdsEndpoint: Schema.optionalKey(Schema.String),
-      SubnetIds: Schema.optionalKey(Schema.Array(Schema.String)),
+      RdsDbInstanceArn: optionalKey(Schema_String),
+      RdsDbClusterArn: optionalKey(Schema_String),
+      RdsDbProxyArn: optionalKey(Schema_String),
+      RdsEndpoint: optionalKey(Schema_String),
+      SubnetIds: optionalKey(Schema_Array(Schema_String)),
     })
       .annotate({ identifier: "CreateVerifiedAccessEndpointRdsOptions" })
       .pipe(
@@ -6684,23 +6963,23 @@ export type CreateVerifiedAccessEndpointRdsOptions =
 
 export const CreateVerifiedAccessEndpointLoadBalancerOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Protocol: Schema.optionalKey(VerifiedAccessEndpointProtocol1),
-      Port: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      Protocol: optionalKey(VerifiedAccessEndpointProtocol1),
+      Port: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
-      LoadBalancerArn: Schema.optionalKey(Schema.String),
-      SubnetIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      PortRanges: Schema.optionalKey(
-        Schema.Array(CreateVerifiedAccessEndpointPortRange),
+      LoadBalancerArn: optionalKey(Schema_String),
+      SubnetIds: optionalKey(Schema_Array(Schema_String)),
+      PortRanges: optionalKey(
+        Schema_Array(CreateVerifiedAccessEndpointPortRange),
       ),
     })
       .annotate({
@@ -6719,22 +6998,22 @@ export type CreateVerifiedAccessEndpointLoadBalancerOptions =
 
 export const CreateVerifiedAccessEndpointEniOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      NetworkInterfaceId: Schema.optionalKey(Schema.String),
-      Protocol: Schema.optionalKey(VerifiedAccessEndpointProtocol1),
-      Port: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      NetworkInterfaceId: optionalKey(Schema_String),
+      Protocol: optionalKey(VerifiedAccessEndpointProtocol1),
+      Port: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
-      PortRanges: Schema.optionalKey(
-        Schema.Array(CreateVerifiedAccessEndpointPortRange),
+      PortRanges: optionalKey(
+        Schema_Array(CreateVerifiedAccessEndpointPortRange),
       ),
     })
       .annotate({ identifier: "CreateVerifiedAccessEndpointEniOptions" })
@@ -6750,12 +7029,12 @@ export type CreateVerifiedAccessEndpointEniOptions =
 
 export const CreateVerifiedAccessEndpointCidrOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Protocol: Schema.optionalKey(VerifiedAccessEndpointProtocol1),
-      SubnetIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Cidr: Schema.optionalKey(Schema.String),
-      PortRanges: Schema.optionalKey(
-        Schema.Array(CreateVerifiedAccessEndpointPortRange),
+    Struct({
+      Protocol: optionalKey(VerifiedAccessEndpointProtocol1),
+      SubnetIds: optionalKey(Schema_Array(Schema_String)),
+      Cidr: optionalKey(Schema_String),
+      PortRanges: optionalKey(
+        Schema_Array(CreateVerifiedAccessEndpointPortRange),
       ),
     })
       .annotate({ identifier: "CreateVerifiedAccessEndpointCidrOptions" })
@@ -6770,18 +7049,116 @@ export const CreateVerifiedAccessEndpointCidrOptions =
 export type CreateVerifiedAccessEndpointCidrOptions =
   typeof CreateVerifiedAccessEndpointCidrOptions.Type;
 
-export const DnsOptionsSpecification = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DnsRecordIpType: Schema.optionalKey(DnsRecordIpType1),
-    PrivateDnsOnlyForInboundResolverEndpoint: Schema.optionalKey(
-      Schema.Boolean,
-    ),
-    PrivateDnsPreference: Schema.optionalKey(Schema.String),
-    PrivateDnsSpecifiedDomains: Schema.optionalKey(
-      Schema.Array(Schema.String).check(
-        Schema.isMinLength(0),
-        Schema.isMaxLength(10),
+export const VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      RoutePropagationEnabled: optionalKey(Schema_Boolean),
+      RouteFilter: optionalKey(
+        VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest,
       ),
+    }).annotate({
+      identifier:
+        "VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest",
+    }),
+  );
+
+export type VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest =
+  typeof VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest.Type;
+
+export const VirtualEdgeNetworkGatewayRouteRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Ipv4DestinationCidrBlock: optionalKey(Schema_String),
+      Ipv6DestinationCidrBlock: optionalKey(Schema_String),
+      TargetType: optionalKey(VirtualEdgeNetworkGatewayRouteTargetType1),
+      Targets: optionalKey(
+        Schema_Array(VirtualEdgeNetworkGatewayRouteTargetRequest),
+      ),
+      ReachabilityScopes: optionalKey(
+        Schema_Array(VirtualEdgeNetworkGatewayRouteReachabilityScope1),
+      ),
+      RoutePreference: optionalKey(Schema_Number.check(Schema_isFinite())),
+    })
+      .annotate({ identifier: "VirtualEdgeNetworkGatewayRouteRequest" })
+      .pipe(
+        encodeKeys({
+          Targets: "Target",
+          ReachabilityScopes: "ReachabilityScope",
+        }),
+      ),
+  );
+
+export type VirtualEdgeNetworkGatewayRouteRequest =
+  typeof VirtualEdgeNetworkGatewayRouteRequest.Type;
+
+export const VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      PeerAsn: Schema_Number.check(Schema_isFinite()),
+      PeerLivenessDetection: optionalKey(
+        VirtualEdgeNetworkRouteServerPeerLivenessDetection1,
+      ),
+      BfdConfiguration: optionalKey(
+        VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest,
+      ),
+    }).annotate({
+      identifier: "VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest",
+    }),
+  );
+
+export type VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest =
+  typeof VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest.Type;
+
+export const MultiAvailabilityZoneVolumeConfigurationRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ConfigurationType: optionalKey(MultiAzConfigurationType1),
+      StandbyAvailabilityZones: optionalKey(
+        Schema_Array(StandbyVolumeAvailabilityZoneRequest),
+      ),
+    })
+      .annotate({
+        identifier: "MultiAvailabilityZoneVolumeConfigurationRequest",
+      })
+      .pipe(
+        encodeKeys({
+          StandbyAvailabilityZones: "StandbyAvailabilityZone",
+        }),
+      ),
+  );
+
+export type MultiAvailabilityZoneVolumeConfigurationRequest =
+  typeof MultiAvailabilityZoneVolumeConfigurationRequest.Type;
+
+export const MultiAvailabilityZoneVolumeConfigurationModifyRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ConfigurationType: optionalKey(MultiAzConfigurationType1),
+      ForceDetachStandby: optionalKey(Schema_Boolean),
+      StandbyAvailabilityZones: optionalKey(
+        Schema_Array(StandbyVolumeAvailabilityZoneRequest),
+      ),
+    })
+      .annotate({
+        identifier: "MultiAvailabilityZoneVolumeConfigurationModifyRequest",
+      })
+      .pipe(
+        encodeKeys({
+          StandbyAvailabilityZones: "StandbyAvailabilityZone",
+        }),
+      ),
+  );
+
+export type MultiAvailabilityZoneVolumeConfigurationModifyRequest =
+  typeof MultiAvailabilityZoneVolumeConfigurationModifyRequest.Type;
+
+export const DnsOptionsSpecification = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    DnsRecordIpType: optionalKey(DnsRecordIpType1),
+    PrivateDnsOnlyForInboundResolverEndpoint: optionalKey(Schema_Boolean),
+    PrivateDnsPreference: optionalKey(Schema_String),
+    PrivateDnsSpecifiedDomains: optionalKey(
+      Schema_Array(Schema_String).check(isMinLength(0), isMaxLength(10)),
     ),
   })
     .annotate({ identifier: "DnsOptionsSpecification" })
@@ -6794,38 +7171,63 @@ export const DnsOptionsSpecification = /* @__PURE__ */ initializeSchema(() =>
 
 export type DnsOptionsSpecification = typeof DnsOptionsSpecification.Type;
 
+export const CreatePeeringConnectionOptionsRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      AllowMultipathResilience: optionalKey(Schema_Boolean),
+      MultipathResilienceMode: optionalKey(MultipathResilienceMode1),
+    }).annotate({ identifier: "CreatePeeringConnectionOptionsRequest" }),
+  );
+
+export type CreatePeeringConnectionOptionsRequest =
+  typeof CreatePeeringConnectionOptionsRequest.Type;
+
+export const PeeringConnectionOptionsRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      AllowDnsResolutionFromRemoteVpc: optionalKey(Schema_Boolean),
+      AllowEgressFromLocalClassicLinkToRemoteVpc: optionalKey(Schema_Boolean),
+      AllowEgressFromLocalVpcToRemoteClassicLink: optionalKey(Schema_Boolean),
+      AllowMultipathResilience: optionalKey(Schema_Boolean),
+      MultipathResilienceMode: optionalKey(MultipathResilienceMode1),
+    }).annotate({ identifier: "PeeringConnectionOptionsRequest" }),
+);
+
+export type PeeringConnectionOptionsRequest =
+  typeof PeeringConnectionOptionsRequest.Type;
+
 export const DataQuery = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Id: Schema.optionalKey(Schema.String),
-    Source: Schema.optionalKey(Schema.String),
-    Destination: Schema.optionalKey(Schema.String),
-    Metric: Schema.optionalKey(MetricType1),
-    Statistic: Schema.optionalKey(StatisticType1),
-    Period: Schema.optionalKey(PeriodType1),
+  Struct({
+    Id: optionalKey(Schema_String),
+    Source: optionalKey(Schema_String),
+    Destination: optionalKey(Schema_String),
+    Metric: optionalKey(MetricType1),
+    Statistic: optionalKey(StatisticType1),
+    Period: optionalKey(PeriodType1),
   }).annotate({ identifier: "DataQuery" }),
 );
 
 export type DataQuery = typeof DataQuery.Type;
 
 export const ImageDiskContainer = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Description: Schema.optionalKey(Schema.String),
-    DeviceName: Schema.optionalKey(Schema.String),
-    Format: Schema.optionalKey(Schema.String),
-    SnapshotId: Schema.optionalKey(Schema.String),
-    Url: Schema.optionalKey(Schema.String.annotate({ format: "password" })),
-    UserBucket: Schema.optionalKey(UserBucket),
+  Struct({
+    Description: optionalKey(Schema_String),
+    DeviceName: optionalKey(Schema_String),
+    Format: optionalKey(Schema_String),
+    SnapshotId: optionalKey(Schema_String),
+    Url: optionalKey(Schema_String.annotate({ format: "password" })),
+    UserBucket: optionalKey(UserBucket),
   }).annotate({ identifier: "ImageDiskContainer" }),
 );
 
 export type ImageDiskContainer = typeof ImageDiskContainer.Type;
 
 export const SnapshotDiskContainer = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Description: Schema.optionalKey(Schema.String),
-    Format: Schema.optionalKey(Schema.String),
-    Url: Schema.optionalKey(Schema.String.annotate({ format: "password" })),
-    UserBucket: Schema.optionalKey(UserBucket),
+  Struct({
+    Description: optionalKey(Schema_String),
+    Format: optionalKey(Schema_String),
+    Url: optionalKey(Schema_String.annotate({ format: "password" })),
+    UserBucket: optionalKey(UserBucket),
   }).annotate({ identifier: "SnapshotDiskContainer" }),
 );
 
@@ -6833,11 +7235,11 @@ export type SnapshotDiskContainer = typeof SnapshotDiskContainer.Type;
 
 export const InstanceBlockDeviceMappingSpecification =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DeviceName: Schema.optionalKey(Schema.String),
-      Ebs: Schema.optionalKey(EbsInstanceBlockDeviceSpecification),
-      VirtualName: Schema.optionalKey(Schema.String),
-      NoDevice: Schema.optionalKey(Schema.String),
+    Struct({
+      DeviceName: optionalKey(Schema_String),
+      Ebs: optionalKey(EbsInstanceBlockDeviceSpecification),
+      VirtualName: optionalKey(Schema_String),
+      NoDevice: optionalKey(Schema_String),
     }).annotate({ identifier: "InstanceBlockDeviceMappingSpecification" }),
   );
 
@@ -6846,11 +7248,11 @@ export type InstanceBlockDeviceMappingSpecification =
 
 export const CapacityReservationSpecification =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CapacityReservationPreference: Schema.optionalKey(
+    Struct({
+      CapacityReservationPreference: optionalKey(
         CapacityReservationPreference1,
       ),
-      CapacityReservationTarget: Schema.optionalKey(CapacityReservationTarget),
+      CapacityReservationTarget: optionalKey(CapacityReservationTarget),
     }).annotate({ identifier: "CapacityReservationSpecification" }),
   );
 
@@ -6859,11 +7261,11 @@ export type CapacityReservationSpecification =
 
 export const LaunchTemplateCapacityReservationSpecificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CapacityReservationPreference: Schema.optionalKey(
+    Struct({
+      CapacityReservationPreference: optionalKey(
         CapacityReservationPreference1,
       ),
-      CapacityReservationTarget: Schema.optionalKey(CapacityReservationTarget),
+      CapacityReservationTarget: optionalKey(CapacityReservationTarget),
     }).annotate({
       identifier: "LaunchTemplateCapacityReservationSpecificationRequest",
     }),
@@ -6874,13 +7276,13 @@ export type LaunchTemplateCapacityReservationSpecificationRequest =
 
 export const ReservedInstancesConfiguration1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AvailabilityZone: Schema.optionalKey(Schema.String),
-      InstanceCount: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      InstanceType: Schema.optionalKey(InstanceType1),
-      Platform: Schema.optionalKey(Schema.String),
-      Scope: Schema.optionalKey(Scope1),
-      AvailabilityZoneId: Schema.optionalKey(Schema.String),
+    Struct({
+      AvailabilityZone: optionalKey(Schema_String),
+      InstanceCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      InstanceType: optionalKey(InstanceType1),
+      Platform: optionalKey(Schema_String),
+      Scope: optionalKey(Scope1),
+      AvailabilityZoneId: optionalKey(Schema_String),
     }).annotate({ identifier: "ReservedInstancesConfiguration" }),
 );
 
@@ -6888,9 +7290,9 @@ export type ReservedInstancesConfiguration1 =
   typeof ReservedInstancesConfiguration1.Type;
 
 export const SecurityGroupRuleUpdate = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    SecurityGroupRuleId: Schema.String,
-    SecurityGroupRule: Schema.optionalKey(SecurityGroupRuleRequest),
+  Struct({
+    SecurityGroupRuleId: Schema_String,
+    SecurityGroupRule: optionalKey(SecurityGroupRuleRequest),
   }).annotate({ identifier: "SecurityGroupRuleUpdate" }),
 );
 
@@ -6898,31 +7300,27 @@ export type SecurityGroupRuleUpdate = typeof SecurityGroupRuleUpdate.Type;
 
 export const ModifyTransitGatewayOptions = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AddTransitGatewayCidrBlocks: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      RemoveTransitGatewayCidrBlocks: Schema.optionalKey(
-        Schema.Array(Schema.String),
-      ),
-      VpnEcmpSupport: Schema.optionalKey(VpnEcmpSupportValue1),
-      DnsSupport: Schema.optionalKey(DnsSupportValue1),
-      SecurityGroupReferencingSupport: Schema.optionalKey(
+    Struct({
+      AddTransitGatewayCidrBlocks: optionalKey(Schema_Array(Schema_String)),
+      RemoveTransitGatewayCidrBlocks: optionalKey(Schema_Array(Schema_String)),
+      VpnEcmpSupport: optionalKey(VpnEcmpSupportValue1),
+      DnsSupport: optionalKey(DnsSupportValue1),
+      SecurityGroupReferencingSupport: optionalKey(
         SecurityGroupReferencingSupportValue1,
       ),
-      AutoAcceptSharedAttachments: Schema.optionalKey(
+      AutoAcceptSharedAttachments: optionalKey(
         AutoAcceptSharedAttachmentsValue1,
       ),
-      DefaultRouteTableAssociation: Schema.optionalKey(
+      DefaultRouteTableAssociation: optionalKey(
         DefaultRouteTableAssociationValue1,
       ),
-      AssociationDefaultRouteTableId: Schema.optionalKey(Schema.String),
-      DefaultRouteTablePropagation: Schema.optionalKey(
+      AssociationDefaultRouteTableId: optionalKey(Schema_String),
+      DefaultRouteTablePropagation: optionalKey(
         DefaultRouteTablePropagationValue1,
       ),
-      PropagationDefaultRouteTableId: Schema.optionalKey(Schema.String),
-      AmazonSideAsn: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      EncryptionSupport: Schema.optionalKey(EncryptionSupportOptionValue),
+      PropagationDefaultRouteTableId: optionalKey(Schema_String),
+      AmazonSideAsn: optionalKey(Schema_Number.check(Schema_isFinite())),
+      EncryptionSupport: optionalKey(EncryptionSupportOptionValue),
     }).annotate({ identifier: "ModifyTransitGatewayOptions" }),
 );
 
@@ -6931,22 +7329,22 @@ export type ModifyTransitGatewayOptions =
 
 export const ModifyVerifiedAccessEndpointLoadBalancerOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      SubnetIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      Protocol: Schema.optionalKey(VerifiedAccessEndpointProtocol1),
-      Port: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      SubnetIds: optionalKey(Schema_Array(Schema_String)),
+      Protocol: optionalKey(VerifiedAccessEndpointProtocol1),
+      Port: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
-      PortRanges: Schema.optionalKey(
-        Schema.Array(ModifyVerifiedAccessEndpointPortRange),
+      PortRanges: optionalKey(
+        Schema_Array(ModifyVerifiedAccessEndpointPortRange),
       ),
     })
       .annotate({
@@ -6965,21 +7363,21 @@ export type ModifyVerifiedAccessEndpointLoadBalancerOptions =
 
 export const ModifyVerifiedAccessEndpointEniOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Protocol: Schema.optionalKey(VerifiedAccessEndpointProtocol1),
-      Port: Schema.optionalKey(
-        Schema.Number.check(
-          Schema.isFinite(),
-          Schema.isGreaterThanOrEqualTo(1).annotate({
+    Struct({
+      Protocol: optionalKey(VerifiedAccessEndpointProtocol1),
+      Port: optionalKey(
+        Schema_Number.check(
+          Schema_isFinite(),
+          isGreaterThanOrEqualTo(1).annotate({
             expected: "a value greater than or equal to 1",
           }),
-          Schema.isLessThanOrEqualTo(65535).annotate({
+          isLessThanOrEqualTo(65535).annotate({
             expected: "a value less than or equal to 65535",
           }),
         ),
       ),
-      PortRanges: Schema.optionalKey(
-        Schema.Array(ModifyVerifiedAccessEndpointPortRange),
+      PortRanges: optionalKey(
+        Schema_Array(ModifyVerifiedAccessEndpointPortRange),
       ),
     })
       .annotate({ identifier: "ModifyVerifiedAccessEndpointEniOptions" })
@@ -6995,9 +7393,9 @@ export type ModifyVerifiedAccessEndpointEniOptions =
 
 export const ModifyVerifiedAccessEndpointCidrOptions =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      PortRanges: Schema.optionalKey(
-        Schema.Array(ModifyVerifiedAccessEndpointPortRange),
+    Struct({
+      PortRanges: optionalKey(
+        Schema_Array(ModifyVerifiedAccessEndpointPortRange),
       ),
     })
       .annotate({ identifier: "ModifyVerifiedAccessEndpointCidrOptions" })
@@ -7012,29 +7410,27 @@ export type ModifyVerifiedAccessEndpointCidrOptions =
   typeof ModifyVerifiedAccessEndpointCidrOptions.Type;
 
 export const VerifiedAccessLogOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    S3: Schema.optionalKey(VerifiedAccessLogS3DestinationOptions),
-    CloudWatchLogs: Schema.optionalKey(
+  Struct({
+    S3: optionalKey(VerifiedAccessLogS3DestinationOptions),
+    CloudWatchLogs: optionalKey(
       VerifiedAccessLogCloudWatchLogsDestinationOptions,
     ),
-    KinesisDataFirehose: Schema.optionalKey(
+    KinesisDataFirehose: optionalKey(
       VerifiedAccessLogKinesisDataFirehoseDestinationOptions,
     ),
-    LogVersion: Schema.optionalKey(Schema.String),
-    IncludeTrustContext: Schema.optionalKey(Schema.Boolean),
+    LogVersion: optionalKey(Schema_String),
+    IncludeTrustContext: optionalKey(Schema_Boolean),
   }).annotate({ identifier: "VerifiedAccessLogOptions" }),
 );
 
 export type VerifiedAccessLogOptions = typeof VerifiedAccessLogOptions.Type;
 
 export const CpuOptionsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CoreCount: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    ThreadsPerCore: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-    AmdSevSnp: Schema.optionalKey(AmdSevSnpSpecification1),
-    NestedVirtualization: Schema.optionalKey(
-      NestedVirtualizationSpecification1,
-    ),
+  Struct({
+    CoreCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+    ThreadsPerCore: optionalKey(Schema_Number.check(Schema_isFinite())),
+    AmdSevSnp: optionalKey(AmdSevSnpSpecification1),
+    NestedVirtualization: optionalKey(NestedVirtualizationSpecification1),
   }).annotate({ identifier: "CpuOptionsRequest" }),
 );
 
@@ -7042,15 +7438,11 @@ export type CpuOptionsRequest = typeof CpuOptionsRequest.Type;
 
 export const LaunchTemplateCpuOptionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      CoreCount: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      ThreadsPerCore: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      AmdSevSnp: Schema.optionalKey(AmdSevSnpSpecification1),
-      NestedVirtualization: Schema.optionalKey(
-        NestedVirtualizationSpecification1,
-      ),
+    Struct({
+      CoreCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      ThreadsPerCore: optionalKey(Schema_Number.check(Schema_isFinite())),
+      AmdSevSnp: optionalKey(AmdSevSnpSpecification1),
+      NestedVirtualization: optionalKey(NestedVirtualizationSpecification1),
     }).annotate({ identifier: "LaunchTemplateCpuOptionsRequest" }),
 );
 
@@ -7059,20 +7451,24 @@ export type LaunchTemplateCpuOptionsRequest =
 
 export const InstanceSecondaryInterfaceSpecificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DeleteOnTermination: Schema.optionalKey(Schema.Boolean),
-      DeviceIndex: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      PrivateIpAddresses: Schema.optionalKey(
-        Schema.Array(InstanceSecondaryInterfacePrivateIpAddressRequest),
+    Struct({
+      DeleteOnTermination: optionalKey(Schema_Boolean),
+      DeviceIndex: optionalKey(Schema_Number.check(Schema_isFinite())),
+      PrivateIpAddresses: optionalKey(
+        Schema_Array(InstanceSecondaryInterfacePrivateIpAddressRequest),
       ),
-      PrivateIpAddressCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      PrivateIpAddressCount: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      SecondarySubnetId: Schema.optionalKey(Schema.String),
-      InterfaceType: Schema.optionalKey(SecondaryInterfaceType1),
-      NetworkCardIndex: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      Ipv6Addresses: optionalKey(
+        Schema_Array(InstanceSecondaryInterfaceIpv6AddressRequest),
       ),
+      Ipv6AddressCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      SecondarySubnetId: optionalKey(Schema_String),
+      InterfaceType: optionalKey(SecondaryInterfaceType1),
+      NetworkCardIndex: optionalKey(Schema_Number.check(Schema_isFinite())),
+      EnaQueueCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      VlanMode: optionalKey(SecondaryInterfaceVlanMode1),
     })
       .annotate({
         identifier: "InstanceSecondaryInterfaceSpecificationRequest",
@@ -7080,6 +7476,7 @@ export const InstanceSecondaryInterfaceSpecificationRequest =
       .pipe(
         encodeKeys({
           PrivateIpAddresses: "PrivateIpAddress",
+          Ipv6Addresses: "Ipv6Address",
         }),
       ),
   );
@@ -7089,10 +7486,10 @@ export type InstanceSecondaryInterfaceSpecificationRequest =
 
 export const ClientVpnTrustProviderRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      TrustProviderType: Schema.optionalKey(ClientVpnDeviceTrustProviderType1),
-      TenantId: Schema.optionalKey(Schema.String),
-      PublicSigningKeyUrl: Schema.optionalKey(Schema.String),
+    Struct({
+      TrustProviderType: optionalKey(ClientVpnDeviceTrustProviderType1),
+      TenantId: optionalKey(Schema_String),
+      PublicSigningKeyUrl: optionalKey(Schema_String),
     }).annotate({ identifier: "ClientVpnTrustProviderRequest" }),
 );
 
@@ -7101,8 +7498,8 @@ export type ClientVpnTrustProviderRequest =
 
 export const CapacityReservationOptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      UsageStrategy: Schema.optionalKey(FleetCapacityReservationUsageStrategy1),
+    Struct({
+      UsageStrategy: optionalKey(FleetCapacityReservationUsageStrategy1),
     }).annotate({ identifier: "CapacityReservationOptionsRequest" }),
   );
 
@@ -7111,9 +7508,9 @@ export type CapacityReservationOptionsRequest =
 
 export const ReservedCapacityFallbackOptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      MarketTypes: Schema.optionalKey(
-        Schema.Array(ReservedCapacityFallbackMarketType1),
+    Struct({
+      MarketTypes: optionalKey(
+        Schema_Array(ReservedCapacityFallbackMarketType1),
       ),
     })
       .annotate({ identifier: "ReservedCapacityFallbackOptionsRequest" })
@@ -7129,14 +7526,14 @@ export type ReservedCapacityFallbackOptionsRequest =
 
 export const IpamPrefixListResolverRuleConditionRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       Operation: IpamPrefixListResolverRuleConditionOperation1,
-      IpamPoolId: Schema.optionalKey(Schema.String),
-      ResourceId: Schema.optionalKey(Schema.String),
-      ResourceOwner: Schema.optionalKey(Schema.String),
-      ResourceRegion: Schema.optionalKey(Schema.String),
-      ResourceTag: Schema.optionalKey(RequestIpamResourceTag),
-      Cidr: Schema.optionalKey(Schema.String),
+      IpamPoolId: optionalKey(Schema_String),
+      ResourceId: optionalKey(Schema_String),
+      ResourceOwner: optionalKey(Schema_String),
+      ResourceRegion: optionalKey(Schema_String),
+      ResourceTag: optionalKey(RequestIpamResourceTag),
+      Cidr: optionalKey(Schema_String),
     }).annotate({ identifier: "IpamPrefixListResolverRuleConditionRequest" }),
   );
 
@@ -7145,18 +7542,16 @@ export type IpamPrefixListResolverRuleConditionRequest =
 
 export const LaunchTemplateInstanceMetadataOptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      HttpTokens: Schema.optionalKey(LaunchTemplateHttpTokensState1),
-      HttpPutResponseHopLimit: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+    Struct({
+      HttpTokens: optionalKey(LaunchTemplateHttpTokensState1),
+      HttpPutResponseHopLimit: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      HttpEndpoint: Schema.optionalKey(
-        LaunchTemplateInstanceMetadataEndpointState1,
-      ),
-      HttpProtocolIpv6: Schema.optionalKey(
+      HttpEndpoint: optionalKey(LaunchTemplateInstanceMetadataEndpointState1),
+      HttpProtocolIpv6: optionalKey(
         LaunchTemplateInstanceMetadataProtocolIpv61,
       ),
-      InstanceMetadataTags: Schema.optionalKey(
+      InstanceMetadataTags: optionalKey(
         LaunchTemplateInstanceMetadataTagsState1,
       ),
     }).annotate({ identifier: "LaunchTemplateInstanceMetadataOptionsRequest" }),
@@ -7167,8 +7562,8 @@ export type LaunchTemplateInstanceMetadataOptionsRequest =
 
 export const LaunchTemplateInstanceMaintenanceOptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AutoRecovery: Schema.optionalKey(LaunchTemplateAutoRecoveryState1),
+    Struct({
+      AutoRecovery: optionalKey(LaunchTemplateAutoRecoveryState1),
     }).annotate({
       identifier: "LaunchTemplateInstanceMaintenanceOptionsRequest",
     }),
@@ -7179,20 +7574,24 @@ export type LaunchTemplateInstanceMaintenanceOptionsRequest =
 
 export const LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DeleteOnTermination: Schema.optionalKey(Schema.Boolean),
-      DeviceIndex: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      PrivateIpAddresses: Schema.optionalKey(
-        Schema.Array(SecondaryInterfacePrivateIpAddressSpecificationRequest),
+    Struct({
+      DeleteOnTermination: optionalKey(Schema_Boolean),
+      DeviceIndex: optionalKey(Schema_Number.check(Schema_isFinite())),
+      PrivateIpAddresses: optionalKey(
+        Schema_Array(SecondaryInterfacePrivateIpAddressSpecificationRequest),
       ),
-      PrivateIpAddressCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      PrivateIpAddressCount: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      SecondarySubnetId: Schema.optionalKey(Schema.String),
-      InterfaceType: Schema.optionalKey(SecondaryInterfaceType1),
-      NetworkCardIndex: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      SecondarySubnetId: optionalKey(Schema_String),
+      InterfaceType: optionalKey(SecondaryInterfaceType1),
+      NetworkCardIndex: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Ipv6Addresses: optionalKey(
+        Schema_Array(LaunchTemplateSecondaryInterfaceIpv6AddressRequest),
       ),
+      Ipv6AddressCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      EnaQueueCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      VlanMode: optionalKey(SecondaryInterfaceVlanMode1),
     })
       .annotate({
         identifier:
@@ -7201,6 +7600,7 @@ export const LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest =
       .pipe(
         encodeKeys({
           PrivateIpAddresses: "PrivateIpAddress",
+          Ipv6Addresses: "Ipv6Address",
         }),
       ),
   );
@@ -7210,18 +7610,32 @@ export type LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest =
 
 export const ThroughResourcesStatementRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ResourceStatement: Schema.optionalKey(ResourceStatementRequest),
+    Struct({
+      ResourceStatement: optionalKey(ResourceStatementRequest),
     }).annotate({ identifier: "ThroughResourcesStatementRequest" }),
   );
 
 export type ThroughResourcesStatementRequest =
   typeof ThroughResourcesStatementRequest.Type;
 
+export const FlexCostAllocationCidrRangeSpecifications1 =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      PrefixesType: Schema_String.check(isMinLength(1), isMaxCodePoints(64)),
+      Prefixes: Schema_Array(FlexCostAllocationCidrMapping1).check(
+        isMinLength(1),
+        isMaxLength(100),
+      ),
+    }).annotate({ identifier: "FlexCostAllocationCidrRangeSpecifications" }),
+  );
+
+export type FlexCostAllocationCidrRangeSpecifications1 =
+  typeof FlexCostAllocationCidrRangeSpecifications1.Type;
+
 export const ResourceTypeOption = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    OptionName: Schema.optionalKey(ImageReferenceOptionName),
-    OptionValues: Schema.optionalKey(Schema.Array(Schema.String)),
+  Struct({
+    OptionName: optionalKey(ImageReferenceOptionName),
+    OptionValues: optionalKey(Schema_Array(Schema_String)),
   })
     .annotate({ identifier: "ResourceTypeOption" })
     .pipe(
@@ -7234,16 +7648,13 @@ export const ResourceTypeOption = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceTypeOption = typeof ResourceTypeOption.Type;
 
 export const DimensionCondition = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Dimension: Schema.optionalKey(FilterByDimension),
-    Comparison: Schema.optionalKey(Comparison),
-    Values: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMinCodePoints(0),
-          Schema.isMaxCodePoints(300),
-        ),
-      ).check(Schema.isMinLength(0), Schema.isMaxLength(10)),
+  Struct({
+    Dimension: optionalKey(FilterByDimension),
+    Comparison: optionalKey(Comparison),
+    Values: optionalKey(
+      Schema_Array(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(300)),
+      ).check(isMinLength(0), isMaxLength(10)),
     ),
   })
     .annotate({ identifier: "DimensionCondition" })
@@ -7257,14 +7668,14 @@ export const DimensionCondition = /* @__PURE__ */ initializeSchema(() =>
 export type DimensionCondition = typeof DimensionCondition.Type;
 
 export const AthenaIntegration = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    IntegrationResultS3DestinationArn: Schema.String,
+  Struct({
+    IntegrationResultS3DestinationArn: Schema_String,
     PartitionLoadFrequency: PartitionLoadFrequency,
-    PartitionStartDate: Schema.optionalKey(
-      Schema.String.annotate({ format: "date-time" }),
+    PartitionStartDate: optionalKey(
+      Schema_String.annotate({ format: "date-time" }),
     ),
-    PartitionEndDate: Schema.optionalKey(
-      Schema.String.annotate({ format: "date-time" }),
+    PartitionEndDate: optionalKey(
+      Schema_String.annotate({ format: "date-time" }),
     ),
   }).annotate({ identifier: "AthenaIntegration" }),
 );
@@ -7272,29 +7683,29 @@ export const AthenaIntegration = /* @__PURE__ */ initializeSchema(() =>
 export type AthenaIntegration = typeof AthenaIntegration.Type;
 
 export const LoadPermissionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Group: Schema.optionalKey(PermissionGroup1),
-    UserId: Schema.optionalKey(Schema.String),
+  Struct({
+    Group: optionalKey(PermissionGroup1),
+    UserId: optionalKey(Schema_String),
   }).annotate({ identifier: "LoadPermissionRequest" }),
 );
 
 export type LoadPermissionRequest = typeof LoadPermissionRequest.Type;
 
 export const LaunchPermission1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    OrganizationArn: Schema.optionalKey(Schema.String),
-    OrganizationalUnitArn: Schema.optionalKey(Schema.String),
-    UserId: Schema.optionalKey(Schema.String),
-    Group: Schema.optionalKey(PermissionGroup1),
+  Struct({
+    OrganizationArn: optionalKey(Schema_String),
+    OrganizationalUnitArn: optionalKey(Schema_String),
+    UserId: optionalKey(Schema_String),
+    Group: optionalKey(PermissionGroup1),
   }).annotate({ identifier: "LaunchPermission" }),
 );
 
 export type LaunchPermission1 = typeof LaunchPermission1.Type;
 
 export const CreateVolumePermission1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    UserId: Schema.optionalKey(Schema.String),
-    Group: Schema.optionalKey(PermissionGroup1),
+  Struct({
+    UserId: optionalKey(Schema_String),
+    Group: optionalKey(PermissionGroup1),
   }).annotate({ identifier: "CreateVolumePermission" }),
 );
 
@@ -7302,81 +7713,107 @@ export type CreateVolumePermission1 = typeof CreateVolumePermission1.Type;
 
 export const VpnTunnelLogOptionsSpecification =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CloudWatchLogOptions: Schema.optionalKey(
-        CloudWatchLogOptionsSpecification,
-      ),
+    Struct({
+      CloudWatchLogOptions: optionalKey(CloudWatchLogOptionsSpecification),
     }).annotate({ identifier: "VpnTunnelLogOptionsSpecification" }),
   );
 
 export type VpnTunnelLogOptionsSpecification =
   typeof VpnTunnelLogOptionsSpecification.Type;
 
+export const VpnAdditionalKeyExchangeRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      AdditionalKeyExchangeRound: Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+        isLessThanOrEqualTo(7).annotate({
+          expected: "a value less than or equal to 7",
+        }),
+      ),
+      KeyExchangeMethods: optionalKey(
+        Schema_Array(AdditionalKeyExchangeMethodsRequestListValue),
+      ),
+      Requirement: optionalKey(AdditionalKeyExchangeRequirement1),
+    })
+      .annotate({ identifier: "VpnAdditionalKeyExchangeRequest" })
+      .pipe(
+        encodeKeys({
+          KeyExchangeMethods: "KeyExchangeMethod",
+        }),
+      ),
+);
+
+export type VpnAdditionalKeyExchangeRequest =
+  typeof VpnAdditionalKeyExchangeRequest.Type;
+
 export const ScanResultConditionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    MaxDaysSinceLastFindingScan: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+  Struct({
+    MaxDaysSinceLastFindingScan: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
     ),
-    MaximumSeverityLabel: Schema.optionalKey(SeverityLabel1),
-    MaxDaysSinceInformationalFixAvailable: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    MaximumSeverityLabel: optionalKey(SeverityLabel1),
+    MaxDaysSinceInformationalFixAvailable: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
     ),
-    MaxDaysSinceLowFixAvailable: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    MaxDaysSinceLowFixAvailable: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
     ),
-    MaxDaysSinceMediumFixAvailable: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    MaxDaysSinceMediumFixAvailable: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
     ),
-    MaxDaysSinceHighFixAvailable: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    MaxDaysSinceHighFixAvailable: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
     ),
-    MaxDaysSinceCriticalFixAvailable: Schema.optionalKey(
-      Schema.Number.check(
-        Schema.isFinite(),
-        Schema.isGreaterThanOrEqualTo(0).annotate({
+    MaxDaysSinceCriticalFixAvailable: optionalKey(
+      Schema_Number.check(
+        Schema_isFinite(),
+        isGreaterThanOrEqualTo(0).annotate({
           expected: "a value greater than or equal to 0",
         }),
-        Schema.isLessThanOrEqualTo(2147483647).annotate({
+        isLessThanOrEqualTo(2147483647).annotate({
           expected: "a value less than or equal to 2147483647",
         }),
       ),
@@ -7388,11 +7825,9 @@ export type ScanResultConditionRequest = typeof ScanResultConditionRequest.Type;
 
 export const EnaSrdSpecificationRequest1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      EnaSrdEnabled: Schema.optionalKey(Schema.Boolean),
-      EnaSrdUdpSpecification: Schema.optionalKey(
-        EnaSrdUdpSpecificationRequest1,
-      ),
+    Struct({
+      EnaSrdEnabled: optionalKey(Schema_Boolean),
+      EnaSrdUdpSpecification: optionalKey(EnaSrdUdpSpecificationRequest1),
     }).annotate({ identifier: "EnaSrdSpecificationRequest" }),
 );
 
@@ -7401,11 +7836,11 @@ export type EnaSrdSpecificationRequest1 =
 
 export const ScheduledInstancesBlockDeviceMapping =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DeviceName: Schema.optionalKey(Schema.String),
-      Ebs: Schema.optionalKey(ScheduledInstancesEbs),
-      NoDevice: Schema.optionalKey(Schema.String),
-      VirtualName: Schema.optionalKey(Schema.String),
+    Struct({
+      DeviceName: optionalKey(Schema_String),
+      Ebs: optionalKey(ScheduledInstancesEbs),
+      NoDevice: optionalKey(Schema_String),
+      VirtualName: optionalKey(Schema_String),
     }).annotate({ identifier: "ScheduledInstancesBlockDeviceMapping" }),
   );
 
@@ -7414,27 +7849,23 @@ export type ScheduledInstancesBlockDeviceMapping =
 
 export const ScheduledInstancesNetworkInterface =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AssociatePublicIpAddress: Schema.optionalKey(Schema.Boolean),
-      DeleteOnTermination: Schema.optionalKey(Schema.Boolean),
-      Description: Schema.optionalKey(Schema.String),
-      DeviceIndex: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      Groups: Schema.optionalKey(Schema.Array(Schema.String)),
-      Ipv6AddressCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+    Struct({
+      AssociatePublicIpAddress: optionalKey(Schema_Boolean),
+      DeleteOnTermination: optionalKey(Schema_Boolean),
+      Description: optionalKey(Schema_String),
+      DeviceIndex: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Groups: optionalKey(Schema_Array(Schema_String)),
+      Ipv6AddressCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Ipv6Addresses: optionalKey(Schema_Array(ScheduledInstancesIpv6Address)),
+      NetworkInterfaceId: optionalKey(Schema_String),
+      PrivateIpAddress: optionalKey(Schema_String),
+      PrivateIpAddressConfigs: optionalKey(
+        Schema_Array(ScheduledInstancesPrivateIpAddressConfig),
       ),
-      Ipv6Addresses: Schema.optionalKey(
-        Schema.Array(ScheduledInstancesIpv6Address),
+      SecondaryPrivateIpAddressCount: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      NetworkInterfaceId: Schema.optionalKey(Schema.String),
-      PrivateIpAddress: Schema.optionalKey(Schema.String),
-      PrivateIpAddressConfigs: Schema.optionalKey(
-        Schema.Array(ScheduledInstancesPrivateIpAddressConfig),
-      ),
-      SecondaryPrivateIpAddressCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      SubnetId: Schema.optionalKey(Schema.String),
+      SubnetId: optionalKey(Schema_String),
     })
       .annotate({ identifier: "ScheduledInstancesNetworkInterface" })
       .pipe(
@@ -7451,10 +7882,8 @@ export type ScheduledInstancesNetworkInterface =
 
 export const CpuPerformanceFactorRequest1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      References: Schema.optionalKey(
-        Schema.Array(PerformanceFactorReferenceRequest1),
-      ),
+    Struct({
+      References: optionalKey(Schema_Array(PerformanceFactorReferenceRequest1)),
     })
       .annotate({ identifier: "CpuPerformanceFactorRequest" })
       .pipe(
@@ -7469,11 +7898,9 @@ export type CpuPerformanceFactorRequest1 =
 
 export const FleetSpotCapacityRebalanceRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ReplacementStrategy: Schema.optionalKey(FleetReplacementStrategy1),
-      TerminationDelay: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
+    Struct({
+      ReplacementStrategy: optionalKey(FleetReplacementStrategy1),
+      TerminationDelay: optionalKey(Schema_Number.check(Schema_isFinite())),
     }).annotate({ identifier: "FleetSpotCapacityRebalanceRequest" }),
   );
 
@@ -7482,24 +7909,41 @@ export type FleetSpotCapacityRebalanceRequest =
 
 export const FleetInstanceMetadataOptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      HttpTokens: Schema.optionalKey(FleetHttpTokensState),
-      HttpPutResponseHopLimit: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+    Struct({
+      HttpTokens: optionalKey(FleetHttpTokensState),
+      HttpPutResponseHopLimit: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      HttpEndpoint: Schema.optionalKey(FleetInstanceMetadataEndpointState),
+      HttpEndpoint: optionalKey(FleetInstanceMetadataEndpointState),
     }).annotate({ identifier: "FleetInstanceMetadataOptionsRequest" }),
   );
 
 export type FleetInstanceMetadataOptionsRequest =
   typeof FleetInstanceMetadataOptionsRequest.Type;
 
+export const MultiAvailabilityZoneVolumeConfiguration1 =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ConfigurationType: optionalKey(MultiAzConfigurationType1),
+      StandbyAvailabilityZones: optionalKey(
+        Schema_Array(StandbyVolumeAvailabilityZone1),
+      ),
+    })
+      .annotate({ identifier: "MultiAvailabilityZoneVolumeConfiguration" })
+      .pipe(
+        encodeKeys({
+          StandbyAvailabilityZones: "StandbyAvailabilityZone",
+        }),
+      ),
+  );
+
+export type MultiAvailabilityZoneVolumeConfiguration1 =
+  typeof MultiAvailabilityZoneVolumeConfiguration1.Type;
+
 export const SpotCapacityRebalance1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ReplacementStrategy: Schema.optionalKey(ReplacementStrategy1),
-    TerminationDelay: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
-    ),
+  Struct({
+    ReplacementStrategy: optionalKey(ReplacementStrategy1),
+    TerminationDelay: optionalKey(Schema_Number.check(Schema_isFinite())),
   }).annotate({ identifier: "SpotCapacityRebalance" }),
 );
 
@@ -7507,11 +7951,11 @@ export type SpotCapacityRebalance1 = typeof SpotCapacityRebalance1.Type;
 
 export const ClassicLoadBalancersConfig1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      ClassicLoadBalancers: Schema.optionalKey(
-        Schema.Array(ClassicLoadBalancer1).check(
-          Schema.isMinLength(1),
-          Schema.isMaxLength(5),
+    Struct({
+      ClassicLoadBalancers: optionalKey(
+        Schema_Array(ClassicLoadBalancer1).check(
+          isMinLength(1),
+          isMaxLength(5),
         ),
       ),
     }).annotate({ identifier: "ClassicLoadBalancersConfig" }),
@@ -7521,12 +7965,9 @@ export type ClassicLoadBalancersConfig1 =
   typeof ClassicLoadBalancersConfig1.Type;
 
 export const TargetGroupsConfig1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TargetGroups: Schema.optionalKey(
-      Schema.Array(TargetGroup1).check(
-        Schema.isMinLength(1),
-        Schema.isMaxLength(5),
-      ),
+  Struct({
+    TargetGroups: optionalKey(
+      Schema_Array(TargetGroup1).check(isMinLength(1), isMaxLength(5)),
     ),
   }).annotate({ identifier: "TargetGroupsConfig" }),
 );
@@ -7534,8 +7975,8 @@ export const TargetGroupsConfig1 = /* @__PURE__ */ initializeSchema(() =>
 export type TargetGroupsConfig1 = typeof TargetGroupsConfig1.Type;
 
 export const CpuPerformanceFactor1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    References: Schema.optionalKey(Schema.Array(PerformanceFactorReference1)),
+  Struct({
+    References: optionalKey(Schema_Array(PerformanceFactorReference1)),
   })
     .annotate({ identifier: "CpuPerformanceFactor" })
     .pipe(
@@ -7547,47 +7988,10 @@ export const CpuPerformanceFactor1 = /* @__PURE__ */ initializeSchema(() =>
 
 export type CpuPerformanceFactor1 = typeof CpuPerformanceFactor1.Type;
 
-export const BlockDeviceMapping1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Ebs: Schema.optionalKey(EbsBlockDevice1),
-    NoDevice: Schema.optionalKey(Schema.String),
-    DeviceName: Schema.optionalKey(Schema.String),
-    VirtualName: Schema.optionalKey(Schema.String),
-  }).annotate({ identifier: "BlockDeviceMapping" }),
-);
-
-export type BlockDeviceMapping1 = typeof BlockDeviceMapping1.Type;
-
-export const LaunchTemplateBlockDeviceMappingRequest =
-  /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      DeviceName: Schema.optionalKey(Schema.String),
-      VirtualName: Schema.optionalKey(Schema.String),
-      Ebs: Schema.optionalKey(LaunchTemplateEbsBlockDeviceRequest),
-      NoDevice: Schema.optionalKey(Schema.String),
-    }).annotate({ identifier: "LaunchTemplateBlockDeviceMappingRequest" }),
-  );
-
-export type LaunchTemplateBlockDeviceMappingRequest =
-  typeof LaunchTemplateBlockDeviceMappingRequest.Type;
-
-export const FleetBlockDeviceMappingRequest = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema.Struct({
-      DeviceName: Schema.optionalKey(Schema.String),
-      VirtualName: Schema.optionalKey(Schema.String),
-      Ebs: Schema.optionalKey(FleetEbsBlockDeviceRequest),
-      NoDevice: Schema.optionalKey(Schema.String),
-    }).annotate({ identifier: "FleetBlockDeviceMappingRequest" }),
-);
-
-export type FleetBlockDeviceMappingRequest =
-  typeof FleetBlockDeviceMappingRequest.Type;
-
 export const PathStatementRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    PacketHeaderStatement: Schema.optionalKey(PacketHeaderStatementRequest),
-    ResourceStatement: Schema.optionalKey(ResourceStatementRequest),
+  Struct({
+    PacketHeaderStatement: optionalKey(PacketHeaderStatementRequest),
+    ResourceStatement: optionalKey(ResourceStatementRequest),
   }).annotate({ identifier: "PathStatementRequest" }),
 );
 
@@ -7595,18 +7999,18 @@ export type PathStatementRequest = typeof PathStatementRequest.Type;
 
 export const ImportInstanceLaunchSpecification =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Architecture: Schema.optionalKey(ArchitectureValues1),
-      GroupNames: Schema.optionalKey(Schema.Array(Schema.String)),
-      GroupIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      AdditionalInfo: Schema.optionalKey(Schema.String),
-      UserData: Schema.optionalKey(UserData),
-      InstanceType: Schema.optionalKey(InstanceType1),
-      Placement: Schema.optionalKey(Placement1),
-      Monitoring: Schema.optionalKey(Schema.Boolean),
-      SubnetId: Schema.optionalKey(Schema.String),
-      InstanceInitiatedShutdownBehavior: Schema.optionalKey(ShutdownBehavior1),
-      PrivateIpAddress: Schema.optionalKey(Schema.String),
+    Struct({
+      Architecture: optionalKey(ArchitectureValues1),
+      GroupNames: optionalKey(Schema_Array(Schema_String)),
+      GroupIds: optionalKey(Schema_Array(Schema_String)),
+      AdditionalInfo: optionalKey(Schema_String),
+      UserData: optionalKey(UserData),
+      InstanceType: optionalKey(InstanceType1),
+      Placement: optionalKey(Placement1),
+      Monitoring: optionalKey(Schema_Boolean),
+      SubnetId: optionalKey(Schema_String),
+      InstanceInitiatedShutdownBehavior: optionalKey(ShutdownBehavior1),
+      PrivateIpAddress: optionalKey(Schema_String),
     })
       .annotate({ identifier: "ImportInstanceLaunchSpecification" })
       .pipe(
@@ -7621,10 +8025,10 @@ export type ImportInstanceLaunchSpecification =
   typeof ImportInstanceLaunchSpecification.Type;
 
 export const DiskImage = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Description: Schema.optionalKey(Schema.String),
-    Image: Schema.optionalKey(DiskImageDetail),
-    Volume: Schema.optionalKey(VolumeDetail),
+  Struct({
+    Description: optionalKey(Schema_String),
+    Image: optionalKey(DiskImageDetail),
+    Volume: optionalKey(VolumeDetail),
   }).annotate({ identifier: "DiskImage" }),
 );
 
@@ -7632,9 +8036,9 @@ export type DiskImage = typeof DiskImage.Type;
 
 export const InstanceMarketOptionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      MarketType: Schema.optionalKey(MarketType1),
-      SpotOptions: Schema.optionalKey(SpotMarketOptions),
+    Struct({
+      MarketType: optionalKey(MarketType1),
+      SpotOptions: optionalKey(SpotMarketOptions),
     }).annotate({ identifier: "InstanceMarketOptionsRequest" }),
 );
 
@@ -7643,21 +8047,61 @@ export type InstanceMarketOptionsRequest =
 
 export const LaunchTemplateInstanceMarketOptionsRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      MarketType: Schema.optionalKey(MarketType1),
-      SpotOptions: Schema.optionalKey(LaunchTemplateSpotMarketOptionsRequest),
+    Struct({
+      MarketType: optionalKey(MarketType1),
+      SpotOptions: optionalKey(LaunchTemplateSpotMarketOptionsRequest),
     }).annotate({ identifier: "LaunchTemplateInstanceMarketOptionsRequest" }),
   );
 
 export type LaunchTemplateInstanceMarketOptionsRequest =
   typeof LaunchTemplateInstanceMarketOptionsRequest.Type;
 
-export const DevicePostureOptions = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    TrustProviders: Schema.optionalKey(
-      Schema.Array(ClientVpnTrustProviderRequest),
+export const LaunchTemplateEbsBlockDeviceRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Encrypted: optionalKey(Schema_Boolean),
+      DeleteOnTermination: optionalKey(Schema_Boolean),
+      Iops: optionalKey(Schema_Number.check(Schema_isFinite())),
+      KmsKeyId: optionalKey(Schema_String),
+      SnapshotId: optionalKey(Schema_String),
+      VolumeSize: optionalKey(Schema_Number.check(Schema_isFinite())),
+      VolumeType: optionalKey(VolumeType1),
+      Throughput: optionalKey(Schema_Number.check(Schema_isFinite())),
+      VolumeInitializationRate: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
+      ),
+      EbsCardIndex: optionalKey(Schema_Number.check(Schema_isFinite())),
+      MultiAvailabilityZoneConfiguration: optionalKey(
+        MultiAvailabilityZoneVolumeConfigurationRequest,
+      ),
+    }).annotate({ identifier: "LaunchTemplateEbsBlockDeviceRequest" }),
+  );
+
+export type LaunchTemplateEbsBlockDeviceRequest =
+  typeof LaunchTemplateEbsBlockDeviceRequest.Type;
+
+export const FleetEbsBlockDeviceRequest = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Encrypted: optionalKey(Schema_Boolean),
+    DeleteOnTermination: optionalKey(Schema_Boolean),
+    Iops: optionalKey(Schema_Number.check(Schema_isFinite())),
+    Throughput: optionalKey(Schema_Number.check(Schema_isFinite())),
+    KmsKeyId: optionalKey(Schema_String),
+    SnapshotId: optionalKey(Schema_String),
+    VolumeSize: optionalKey(Schema_Number.check(Schema_isFinite())),
+    VolumeType: optionalKey(VolumeType1),
+    MultiAvailabilityZoneConfiguration: optionalKey(
+      MultiAvailabilityZoneVolumeConfigurationRequest,
     ),
-    Enabled: Schema.optionalKey(Schema.Boolean),
+  }).annotate({ identifier: "FleetEbsBlockDeviceRequest" }),
+);
+
+export type FleetEbsBlockDeviceRequest = typeof FleetEbsBlockDeviceRequest.Type;
+
+export const DevicePostureOptions = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    TrustProviders: optionalKey(Schema_Array(ClientVpnTrustProviderRequest)),
+    Enabled: optionalKey(Schema_Boolean),
   })
     .annotate({ identifier: "DevicePostureOptions" })
     .pipe(
@@ -7670,17 +8114,13 @@ export const DevicePostureOptions = /* @__PURE__ */ initializeSchema(() =>
 export type DevicePostureOptions = typeof DevicePostureOptions.Type;
 
 export const OnDemandOptionsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AllocationStrategy: Schema.optionalKey(FleetOnDemandAllocationStrategy1),
-    CapacityReservationOptions: Schema.optionalKey(
-      CapacityReservationOptionsRequest,
-    ),
-    SingleInstanceType: Schema.optionalKey(Schema.Boolean),
-    SingleAvailabilityZone: Schema.optionalKey(Schema.Boolean),
-    MinTargetCapacity: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
-    ),
-    MaxTotalPrice: Schema.optionalKey(Schema.String),
+  Struct({
+    AllocationStrategy: optionalKey(FleetOnDemandAllocationStrategy1),
+    CapacityReservationOptions: optionalKey(CapacityReservationOptionsRequest),
+    SingleInstanceType: optionalKey(Schema_Boolean),
+    SingleAvailabilityZone: optionalKey(Schema_Boolean),
+    MinTargetCapacity: optionalKey(Schema_Number.check(Schema_isFinite())),
+    MaxTotalPrice: optionalKey(Schema_String),
   }).annotate({ identifier: "OnDemandOptionsRequest" }),
 );
 
@@ -7688,15 +8128,13 @@ export type OnDemandOptionsRequest = typeof OnDemandOptionsRequest.Type;
 
 export const ReservedCapacityOptionsRequest = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AllocationStrategy: Schema.optionalKey(
-        ReservedCapacityAllocationStrategy1,
-      ),
-      ReservationTypes: Schema.optionalKey(Schema.Array(FleetReservationType1)),
-      CapacityReservationTarget: Schema.optionalKey(
+    Struct({
+      AllocationStrategy: optionalKey(ReservedCapacityAllocationStrategy1),
+      ReservationTypes: optionalKey(Schema_Array(FleetReservationType1)),
+      CapacityReservationTarget: optionalKey(
         FleetCapacityReservationTargetRequest,
       ),
-      ReservedCapacityFallbackOptions: Schema.optionalKey(
+      ReservedCapacityFallbackOptions: optionalKey(
         ReservedCapacityFallbackOptionsRequest,
       ),
     })
@@ -7713,13 +8151,13 @@ export type ReservedCapacityOptionsRequest =
 
 export const IpamPrefixListResolverRuleRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
+    Struct({
       RuleType: IpamPrefixListResolverRuleType1,
-      StaticCidr: Schema.optionalKey(Schema.String),
-      IpamScopeId: Schema.optionalKey(Schema.String),
-      ResourceType: Schema.optionalKey(IpamResourceType1),
-      Conditions: Schema.optionalKey(
-        Schema.Array(IpamPrefixListResolverRuleConditionRequest),
+      StaticCidr: optionalKey(Schema_String),
+      IpamScopeId: optionalKey(Schema_String),
+      ResourceType: optionalKey(IpamResourceType1),
+      Conditions: optionalKey(
+        Schema_Array(IpamPrefixListResolverRuleConditionRequest),
       ),
     })
       .annotate({ identifier: "IpamPrefixListResolverRuleRequest" })
@@ -7733,10 +8171,67 @@ export const IpamPrefixListResolverRuleRequest =
 export type IpamPrefixListResolverRuleRequest =
   typeof IpamPrefixListResolverRuleRequest.Type;
 
+export const NatFlexCostAllocationPolicyDocument1 =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ReportingGranularity: Schema_Array(
+        FlexCostAllocationReportingGranularity1,
+      ).check(isMinLength(1), isMaxLength(1)),
+      Dimensions: Schema_Array(FlexCostAllocationCostDimension1).check(
+        isMinLength(1),
+        isMaxLength(2),
+      ),
+      CidrRangeSpecifications: optionalKey(
+        FlexCostAllocationCidrRangeSpecifications1,
+      ),
+    }).annotate({ identifier: "NatFlexCostAllocationPolicyDocument" }),
+  );
+
+export type NatFlexCostAllocationPolicyDocument1 =
+  typeof NatFlexCostAllocationPolicyDocument1.Type;
+
+export const InstanceFlexCostAllocationPolicyDocument1 =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ReportingGranularity: Schema_Array(
+        FlexCostAllocationReportingGranularity1,
+      ).check(isMinLength(1), isMaxLength(1)),
+      Dimensions: Schema_Array(FlexCostAllocationCostDimension1).check(
+        isMinLength(1),
+        isMaxLength(2),
+      ),
+      CidrRangeSpecifications: optionalKey(
+        FlexCostAllocationCidrRangeSpecifications1,
+      ),
+    }).annotate({ identifier: "InstanceFlexCostAllocationPolicyDocument" }),
+  );
+
+export type InstanceFlexCostAllocationPolicyDocument1 =
+  typeof InstanceFlexCostAllocationPolicyDocument1.Type;
+
+export const PcxFlexCostAllocationPolicyDocument1 =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      ReportingGranularity: Schema_Array(
+        FlexCostAllocationReportingGranularity1,
+      ).check(isMinLength(1), isMaxLength(1)),
+      Dimensions: Schema_Array(FlexCostAllocationCostDimension1).check(
+        isMinLength(1),
+        isMaxLength(2),
+      ),
+      CidrRangeSpecifications: optionalKey(
+        FlexCostAllocationCidrRangeSpecifications1,
+      ),
+    }).annotate({ identifier: "PcxFlexCostAllocationPolicyDocument" }),
+  );
+
+export type PcxFlexCostAllocationPolicyDocument1 =
+  typeof PcxFlexCostAllocationPolicyDocument1.Type;
+
 export const ResourceTypeRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ResourceType: Schema.optionalKey(ImageReferenceResourceType1),
-    ResourceTypeOptions: Schema.optionalKey(Schema.Array(ResourceTypeOption)),
+  Struct({
+    ResourceType: optionalKey(ImageReferenceResourceType1),
+    ResourceTypeOptions: optionalKey(Schema_Array(ResourceTypeOption)),
   })
     .annotate({ identifier: "ResourceTypeRequest" })
     .pipe(
@@ -7749,20 +8244,17 @@ export const ResourceTypeRequest = /* @__PURE__ */ initializeSchema(() =>
 export type ResourceTypeRequest = typeof ResourceTypeRequest.Type;
 
 export const CapacityManagerCondition = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    DimensionCondition: Schema.optionalKey(DimensionCondition),
+  Struct({
+    DimensionCondition: optionalKey(DimensionCondition),
   }).annotate({ identifier: "CapacityManagerCondition" }),
 );
 
 export type CapacityManagerCondition = typeof CapacityManagerCondition.Type;
 
 export const IntegrateServices = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AthenaIntegrations: Schema.optionalKey(
-      Schema.Array(AthenaIntegration).check(
-        Schema.isMinLength(1),
-        Schema.isMaxLength(10),
-      ),
+  Struct({
+    AthenaIntegrations: optionalKey(
+      Schema_Array(AthenaIntegration).check(isMinLength(1), isMaxLength(10)),
     ),
   })
     .annotate({ identifier: "IntegrateServices" })
@@ -7777,9 +8269,9 @@ export type IntegrateServices = typeof IntegrateServices.Type;
 
 export const LoadPermissionModifications = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Add: Schema.optionalKey(Schema.Array(LoadPermissionRequest)),
-      Remove: Schema.optionalKey(Schema.Array(LoadPermissionRequest)),
+    Struct({
+      Add: optionalKey(Schema_Array(LoadPermissionRequest)),
+      Remove: optionalKey(Schema_Array(LoadPermissionRequest)),
     }).annotate({ identifier: "LoadPermissionModifications" }),
 );
 
@@ -7788,9 +8280,9 @@ export type LoadPermissionModifications =
 
 export const LaunchPermissionModifications = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Add: Schema.optionalKey(Schema.Array(LaunchPermission1)),
-      Remove: Schema.optionalKey(Schema.Array(LaunchPermission1)),
+    Struct({
+      Add: optionalKey(Schema_Array(LaunchPermission1)),
+      Remove: optionalKey(Schema_Array(LaunchPermission1)),
     }).annotate({ identifier: "LaunchPermissionModifications" }),
 );
 
@@ -7799,9 +8291,9 @@ export type LaunchPermissionModifications =
 
 export const CreateVolumePermissionModifications =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Add: Schema.optionalKey(Schema.Array(CreateVolumePermission1)),
-      Remove: Schema.optionalKey(Schema.Array(CreateVolumePermission1)),
+    Struct({
+      Add: optionalKey(Schema_Array(CreateVolumePermission1)),
+      Remove: optionalKey(Schema_Array(CreateVolumePermission1)),
     }).annotate({ identifier: "CreateVolumePermissionModifications" }),
   );
 
@@ -7810,55 +8302,51 @@ export type CreateVolumePermissionModifications =
 
 export const ModifyVpnTunnelOptionsSpecification =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      TunnelInsideCidr: Schema.optionalKey(Schema.String),
-      TunnelInsideIpv6Cidr: Schema.optionalKey(Schema.String),
-      PreSharedKey: Schema.optionalKey(
-        Schema.String.annotate({ format: "password" }),
+    Struct({
+      TunnelInsideCidr: optionalKey(Schema_String),
+      TunnelInsideIpv6Cidr: optionalKey(Schema_String),
+      PreSharedKey: optionalKey(Schema_String.annotate({ format: "password" })),
+      Phase1LifetimeSeconds: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      Phase1LifetimeSeconds: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      Phase2LifetimeSeconds: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      Phase2LifetimeSeconds: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      RekeyMarginTimeSeconds: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      RekeyMarginTimeSeconds: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      RekeyFuzzPercentage: optionalKey(Schema_Number.check(Schema_isFinite())),
+      ReplayWindowSize: optionalKey(Schema_Number.check(Schema_isFinite())),
+      DPDTimeoutSeconds: optionalKey(Schema_Number.check(Schema_isFinite())),
+      DPDTimeoutAction: optionalKey(Schema_String),
+      Phase1EncryptionAlgorithms: optionalKey(
+        Schema_Array(Phase1EncryptionAlgorithmsRequestListValue),
       ),
-      RekeyFuzzPercentage: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      Phase2EncryptionAlgorithms: optionalKey(
+        Schema_Array(Phase2EncryptionAlgorithmsRequestListValue),
       ),
-      ReplayWindowSize: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      Phase1IntegrityAlgorithms: optionalKey(
+        Schema_Array(Phase1IntegrityAlgorithmsRequestListValue),
       ),
-      DPDTimeoutSeconds: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      Phase2IntegrityAlgorithms: optionalKey(
+        Schema_Array(Phase2IntegrityAlgorithmsRequestListValue),
       ),
-      DPDTimeoutAction: Schema.optionalKey(Schema.String),
-      Phase1EncryptionAlgorithms: Schema.optionalKey(
-        Schema.Array(Phase1EncryptionAlgorithmsRequestListValue),
+      Phase1DHGroupNumbers: optionalKey(
+        Schema_Array(Phase1DHGroupNumbersRequestListValue),
       ),
-      Phase2EncryptionAlgorithms: Schema.optionalKey(
-        Schema.Array(Phase2EncryptionAlgorithmsRequestListValue),
+      Phase2DHGroupNumbers: optionalKey(
+        Schema_Array(Phase2DHGroupNumbersRequestListValue),
       ),
-      Phase1IntegrityAlgorithms: Schema.optionalKey(
-        Schema.Array(Phase1IntegrityAlgorithmsRequestListValue),
+      IKEVersions: optionalKey(Schema_Array(IKEVersionsRequestListValue)),
+      StartupAction: optionalKey(Schema_String),
+      LogOptions: optionalKey(VpnTunnelLogOptionsSpecification),
+      EnableTunnelLifecycleControl: optionalKey(Schema_Boolean),
+      Phase1AdditionalKeyExchanges: optionalKey(
+        Schema_Array(VpnAdditionalKeyExchangeRequest),
       ),
-      Phase2IntegrityAlgorithms: Schema.optionalKey(
-        Schema.Array(Phase2IntegrityAlgorithmsRequestListValue),
+      Phase2AdditionalKeyExchanges: optionalKey(
+        Schema_Array(VpnAdditionalKeyExchangeRequest),
       ),
-      Phase1DHGroupNumbers: Schema.optionalKey(
-        Schema.Array(Phase1DHGroupNumbersRequestListValue),
-      ),
-      Phase2DHGroupNumbers: Schema.optionalKey(
-        Schema.Array(Phase2DHGroupNumbersRequestListValue),
-      ),
-      IKEVersions: Schema.optionalKey(
-        Schema.Array(IKEVersionsRequestListValue),
-      ),
-      StartupAction: Schema.optionalKey(Schema.String),
-      LogOptions: Schema.optionalKey(VpnTunnelLogOptionsSpecification),
-      EnableTunnelLifecycleControl: Schema.optionalKey(Schema.Boolean),
     })
       .annotate({
         identifier: "ModifyVpnTunnelOptionsSpecification",
@@ -7873,6 +8361,8 @@ export const ModifyVpnTunnelOptionsSpecification =
           Phase1DHGroupNumbers: "Phase1DHGroupNumber",
           Phase2DHGroupNumbers: "Phase2DHGroupNumber",
           IKEVersions: "IKEVersion",
+          Phase1AdditionalKeyExchanges: "Phase1AdditionalKeyExchange",
+          Phase2AdditionalKeyExchanges: "Phase2AdditionalKeyExchange",
         }),
       ),
   );
@@ -7882,55 +8372,51 @@ export type ModifyVpnTunnelOptionsSpecification =
 
 export const VpnTunnelOptionsSpecification = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      TunnelInsideCidr: Schema.optionalKey(Schema.String),
-      TunnelInsideIpv6Cidr: Schema.optionalKey(Schema.String),
-      PreSharedKey: Schema.optionalKey(
-        Schema.String.annotate({ format: "password" }),
+    Struct({
+      TunnelInsideCidr: optionalKey(Schema_String),
+      TunnelInsideIpv6Cidr: optionalKey(Schema_String),
+      PreSharedKey: optionalKey(Schema_String.annotate({ format: "password" })),
+      Phase1LifetimeSeconds: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      Phase1LifetimeSeconds: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      Phase2LifetimeSeconds: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      Phase2LifetimeSeconds: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      RekeyMarginTimeSeconds: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      RekeyMarginTimeSeconds: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      RekeyFuzzPercentage: optionalKey(Schema_Number.check(Schema_isFinite())),
+      ReplayWindowSize: optionalKey(Schema_Number.check(Schema_isFinite())),
+      DPDTimeoutSeconds: optionalKey(Schema_Number.check(Schema_isFinite())),
+      DPDTimeoutAction: optionalKey(Schema_String),
+      Phase1EncryptionAlgorithms: optionalKey(
+        Schema_Array(Phase1EncryptionAlgorithmsRequestListValue),
       ),
-      RekeyFuzzPercentage: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      Phase2EncryptionAlgorithms: optionalKey(
+        Schema_Array(Phase2EncryptionAlgorithmsRequestListValue),
       ),
-      ReplayWindowSize: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      Phase1IntegrityAlgorithms: optionalKey(
+        Schema_Array(Phase1IntegrityAlgorithmsRequestListValue),
       ),
-      DPDTimeoutSeconds: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      Phase2IntegrityAlgorithms: optionalKey(
+        Schema_Array(Phase2IntegrityAlgorithmsRequestListValue),
       ),
-      DPDTimeoutAction: Schema.optionalKey(Schema.String),
-      Phase1EncryptionAlgorithms: Schema.optionalKey(
-        Schema.Array(Phase1EncryptionAlgorithmsRequestListValue),
+      Phase1DHGroupNumbers: optionalKey(
+        Schema_Array(Phase1DHGroupNumbersRequestListValue),
       ),
-      Phase2EncryptionAlgorithms: Schema.optionalKey(
-        Schema.Array(Phase2EncryptionAlgorithmsRequestListValue),
+      Phase2DHGroupNumbers: optionalKey(
+        Schema_Array(Phase2DHGroupNumbersRequestListValue),
       ),
-      Phase1IntegrityAlgorithms: Schema.optionalKey(
-        Schema.Array(Phase1IntegrityAlgorithmsRequestListValue),
+      IKEVersions: optionalKey(Schema_Array(IKEVersionsRequestListValue)),
+      StartupAction: optionalKey(Schema_String),
+      LogOptions: optionalKey(VpnTunnelLogOptionsSpecification),
+      EnableTunnelLifecycleControl: optionalKey(Schema_Boolean),
+      Phase1AdditionalKeyExchanges: optionalKey(
+        Schema_Array(VpnAdditionalKeyExchangeRequest),
       ),
-      Phase2IntegrityAlgorithms: Schema.optionalKey(
-        Schema.Array(Phase2IntegrityAlgorithmsRequestListValue),
+      Phase2AdditionalKeyExchanges: optionalKey(
+        Schema_Array(VpnAdditionalKeyExchangeRequest),
       ),
-      Phase1DHGroupNumbers: Schema.optionalKey(
-        Schema.Array(Phase1DHGroupNumbersRequestListValue),
-      ),
-      Phase2DHGroupNumbers: Schema.optionalKey(
-        Schema.Array(Phase2DHGroupNumbersRequestListValue),
-      ),
-      IKEVersions: Schema.optionalKey(
-        Schema.Array(IKEVersionsRequestListValue),
-      ),
-      StartupAction: Schema.optionalKey(Schema.String),
-      LogOptions: Schema.optionalKey(VpnTunnelLogOptionsSpecification),
-      EnableTunnelLifecycleControl: Schema.optionalKey(Schema.Boolean),
     })
       .annotate({ identifier: "VpnTunnelOptionsSpecification" })
       .pipe(
@@ -7942,6 +8428,8 @@ export const VpnTunnelOptionsSpecification = /* @__PURE__ */ initializeSchema(
           Phase1DHGroupNumbers: "Phase1DHGroupNumber",
           Phase2DHGroupNumbers: "Phase2DHGroupNumber",
           IKEVersions: "IKEVersion",
+          Phase1AdditionalKeyExchanges: "Phase1AdditionalKeyExchange",
+          Phase2AdditionalKeyExchanges: "Phase2AdditionalKeyExchange",
         }),
       ),
 );
@@ -7950,25 +8438,18 @@ export type VpnTunnelOptionsSpecification =
   typeof VpnTunnelOptionsSpecification.Type;
 
 export const ImageCriterionRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ImageProviders: Schema.optionalKey(Schema.Array(Schema.String)),
-    MarketplaceProductCodes: Schema.optionalKey(Schema.Array(Schema.String)),
-    ImageNames: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMinCodePoints(0),
-          Schema.isMaxCodePoints(128),
-        ),
+  Struct({
+    ImageProviders: optionalKey(Schema_Array(Schema_String)),
+    MarketplaceProductCodes: optionalKey(Schema_Array(Schema_String)),
+    ImageNames: optionalKey(
+      Schema_Array(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(128)),
       ),
     ),
-    DeprecationTimeCondition: Schema.optionalKey(
-      DeprecationTimeConditionRequest,
-    ),
-    CreationDateCondition: Schema.optionalKey(CreationDateConditionRequest),
-    ImageWatermarks: Schema.optionalKey(
-      Schema.Array(ImageWatermarkFilterRequest),
-    ),
-    ScanResultCondition: Schema.optionalKey(ScanResultConditionRequest),
+    DeprecationTimeCondition: optionalKey(DeprecationTimeConditionRequest),
+    CreationDateCondition: optionalKey(CreationDateConditionRequest),
+    ImageWatermarks: optionalKey(Schema_Array(ImageWatermarkFilterRequest)),
+    ScanResultCondition: optionalKey(ScanResultConditionRequest),
   })
     .annotate({ identifier: "ImageCriterionRequest" })
     .pipe(
@@ -7985,48 +8466,36 @@ export type ImageCriterionRequest = typeof ImageCriterionRequest.Type;
 
 export const InstanceNetworkInterfaceSpecification1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AssociatePublicIpAddress: Schema.optionalKey(Schema.Boolean),
-      DeleteOnTermination: Schema.optionalKey(Schema.Boolean),
-      Description: Schema.optionalKey(Schema.String),
-      DeviceIndex: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      Groups: Schema.optionalKey(Schema.Array(Schema.String)),
-      Ipv6AddressCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+    Struct({
+      AssociatePublicIpAddress: optionalKey(Schema_Boolean),
+      DeleteOnTermination: optionalKey(Schema_Boolean),
+      Description: optionalKey(Schema_String),
+      DeviceIndex: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Groups: optionalKey(Schema_Array(Schema_String)),
+      Ipv6AddressCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Ipv6Addresses: optionalKey(Schema_Array(InstanceIpv6Address1)),
+      NetworkInterfaceId: optionalKey(Schema_String),
+      PrivateIpAddress: optionalKey(Schema_String),
+      PrivateIpAddresses: optionalKey(
+        Schema_Array(PrivateIpAddressSpecification1),
       ),
-      Ipv6Addresses: Schema.optionalKey(Schema.Array(InstanceIpv6Address1)),
-      NetworkInterfaceId: Schema.optionalKey(Schema.String),
-      PrivateIpAddress: Schema.optionalKey(Schema.String),
-      PrivateIpAddresses: Schema.optionalKey(
-        Schema.Array(PrivateIpAddressSpecification1),
+      SecondaryPrivateIpAddressCount: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      SecondaryPrivateIpAddressCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      SubnetId: Schema.optionalKey(Schema.String),
-      AssociateCarrierIpAddress: Schema.optionalKey(Schema.Boolean),
-      InterfaceType: Schema.optionalKey(Schema.String),
-      NetworkCardIndex: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      Ipv4Prefixes: Schema.optionalKey(
-        Schema.Array(Ipv4PrefixSpecificationRequest1),
-      ),
-      Ipv4PrefixCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      Ipv6Prefixes: Schema.optionalKey(
-        Schema.Array(Ipv6PrefixSpecificationRequest1),
-      ),
-      Ipv6PrefixCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      PrimaryIpv6: Schema.optionalKey(Schema.Boolean),
-      EnaSrdSpecification: Schema.optionalKey(EnaSrdSpecificationRequest1),
-      ConnectionTrackingSpecification: Schema.optionalKey(
+      SubnetId: optionalKey(Schema_String),
+      AssociateCarrierIpAddress: optionalKey(Schema_Boolean),
+      InterfaceType: optionalKey(Schema_String),
+      NetworkCardIndex: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Ipv4Prefixes: optionalKey(Schema_Array(Ipv4PrefixSpecificationRequest1)),
+      Ipv4PrefixCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Ipv6Prefixes: optionalKey(Schema_Array(Ipv6PrefixSpecificationRequest1)),
+      Ipv6PrefixCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      PrimaryIpv6: optionalKey(Schema_Boolean),
+      EnaSrdSpecification: optionalKey(EnaSrdSpecificationRequest1),
+      ConnectionTrackingSpecification: optionalKey(
         ConnectionTrackingSpecificationRequest1,
       ),
-      EnaQueueCount: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+      EnaQueueCount: optionalKey(Schema_Number.check(Schema_isFinite())),
     })
       .annotate({ identifier: "InstanceNetworkInterfaceSpecification" })
       .pipe(
@@ -8043,50 +8512,36 @@ export type InstanceNetworkInterfaceSpecification1 =
 
 export const LaunchTemplateInstanceNetworkInterfaceSpecificationRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      AssociateCarrierIpAddress: Schema.optionalKey(Schema.Boolean),
-      AssociatePublicIpAddress: Schema.optionalKey(Schema.Boolean),
-      DeleteOnTermination: Schema.optionalKey(Schema.Boolean),
-      Description: Schema.optionalKey(Schema.String),
-      DeviceIndex: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
-      Groups: Schema.optionalKey(Schema.Array(Schema.String)),
-      InterfaceType: Schema.optionalKey(Schema.String),
-      Ipv6AddressCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+    Struct({
+      AssociateCarrierIpAddress: optionalKey(Schema_Boolean),
+      AssociatePublicIpAddress: optionalKey(Schema_Boolean),
+      DeleteOnTermination: optionalKey(Schema_Boolean),
+      Description: optionalKey(Schema_String),
+      DeviceIndex: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Groups: optionalKey(Schema_Array(Schema_String)),
+      InterfaceType: optionalKey(Schema_String),
+      Ipv6AddressCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Ipv6Addresses: optionalKey(Schema_Array(InstanceIpv6AddressRequest)),
+      NetworkInterfaceId: optionalKey(Schema_String),
+      PrivateIpAddress: optionalKey(Schema_String),
+      PrivateIpAddresses: optionalKey(
+        Schema_Array(PrivateIpAddressSpecification1),
       ),
-      Ipv6Addresses: Schema.optionalKey(
-        Schema.Array(InstanceIpv6AddressRequest),
+      SecondaryPrivateIpAddressCount: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      NetworkInterfaceId: Schema.optionalKey(Schema.String),
-      PrivateIpAddress: Schema.optionalKey(Schema.String),
-      PrivateIpAddresses: Schema.optionalKey(
-        Schema.Array(PrivateIpAddressSpecification1),
-      ),
-      SecondaryPrivateIpAddressCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      SubnetId: Schema.optionalKey(Schema.String),
-      NetworkCardIndex: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      Ipv4Prefixes: Schema.optionalKey(
-        Schema.Array(Ipv4PrefixSpecificationRequest1),
-      ),
-      Ipv4PrefixCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      Ipv6Prefixes: Schema.optionalKey(
-        Schema.Array(Ipv6PrefixSpecificationRequest1),
-      ),
-      Ipv6PrefixCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      PrimaryIpv6: Schema.optionalKey(Schema.Boolean),
-      EnaSrdSpecification: Schema.optionalKey(EnaSrdSpecificationRequest1),
-      ConnectionTrackingSpecification: Schema.optionalKey(
+      SubnetId: optionalKey(Schema_String),
+      NetworkCardIndex: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Ipv4Prefixes: optionalKey(Schema_Array(Ipv4PrefixSpecificationRequest1)),
+      Ipv4PrefixCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      Ipv6Prefixes: optionalKey(Schema_Array(Ipv6PrefixSpecificationRequest1)),
+      Ipv6PrefixCount: optionalKey(Schema_Number.check(Schema_isFinite())),
+      PrimaryIpv6: optionalKey(Schema_Boolean),
+      EnaSrdSpecification: optionalKey(EnaSrdSpecificationRequest1),
+      ConnectionTrackingSpecification: optionalKey(
         ConnectionTrackingSpecificationRequest1,
       ),
-      EnaQueueCount: Schema.optionalKey(Schema.Number.check(Schema.isFinite())),
+      EnaQueueCount: optionalKey(Schema_Number.check(Schema_isFinite())),
     })
       .annotate({
         identifier:
@@ -8106,27 +8561,25 @@ export type LaunchTemplateInstanceNetworkInterfaceSpecificationRequest =
 
 export const ScheduledInstancesLaunchSpecification =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      BlockDeviceMappings: Schema.optionalKey(
-        Schema.Array(ScheduledInstancesBlockDeviceMapping),
+    Struct({
+      BlockDeviceMappings: optionalKey(
+        Schema_Array(ScheduledInstancesBlockDeviceMapping),
       ),
-      EbsOptimized: Schema.optionalKey(Schema.Boolean),
-      IamInstanceProfile: Schema.optionalKey(
-        ScheduledInstancesIamInstanceProfile,
+      EbsOptimized: optionalKey(Schema_Boolean),
+      IamInstanceProfile: optionalKey(ScheduledInstancesIamInstanceProfile),
+      ImageId: Schema_String,
+      InstanceType: optionalKey(Schema_String),
+      KernelId: optionalKey(Schema_String),
+      KeyName: optionalKey(Schema_String),
+      Monitoring: optionalKey(ScheduledInstancesMonitoring),
+      NetworkInterfaces: optionalKey(
+        Schema_Array(ScheduledInstancesNetworkInterface),
       ),
-      ImageId: Schema.String,
-      InstanceType: Schema.optionalKey(Schema.String),
-      KernelId: Schema.optionalKey(Schema.String),
-      KeyName: Schema.optionalKey(Schema.String),
-      Monitoring: Schema.optionalKey(ScheduledInstancesMonitoring),
-      NetworkInterfaces: Schema.optionalKey(
-        Schema.Array(ScheduledInstancesNetworkInterface),
-      ),
-      Placement: Schema.optionalKey(ScheduledInstancesPlacement),
-      RamdiskId: Schema.optionalKey(Schema.String),
-      SecurityGroupIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      SubnetId: Schema.optionalKey(Schema.String),
-      UserData: Schema.optionalKey(Schema.String),
+      Placement: optionalKey(ScheduledInstancesPlacement),
+      RamdiskId: optionalKey(Schema_String),
+      SecurityGroupIds: optionalKey(Schema_Array(Schema_String)),
+      SubnetId: optionalKey(Schema_String),
+      UserData: optionalKey(Schema_String),
     })
       .annotate({
         identifier: "ScheduledInstancesLaunchSpecification",
@@ -8146,8 +8599,8 @@ export type ScheduledInstancesLaunchSpecification =
 
 export const BaselinePerformanceFactorsRequest1 =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      Cpu: Schema.optionalKey(CpuPerformanceFactorRequest1),
+    Struct({
+      Cpu: optionalKey(CpuPerformanceFactorRequest1),
     }).annotate({ identifier: "BaselinePerformanceFactorsRequest" }),
   );
 
@@ -8156,26 +8609,52 @@ export type BaselinePerformanceFactorsRequest1 =
 
 export const FleetSpotMaintenanceStrategiesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      CapacityRebalance: Schema.optionalKey(FleetSpotCapacityRebalanceRequest),
+    Struct({
+      CapacityRebalance: optionalKey(FleetSpotCapacityRebalanceRequest),
     }).annotate({ identifier: "FleetSpotMaintenanceStrategiesRequest" }),
   );
 
 export type FleetSpotMaintenanceStrategiesRequest =
   typeof FleetSpotMaintenanceStrategiesRequest.Type;
 
+export const EbsBlockDevice1 = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    DeleteOnTermination: optionalKey(Schema_Boolean),
+    Iops: optionalKey(Schema_Number.check(Schema_isFinite())),
+    SnapshotId: optionalKey(Schema_String),
+    VolumeSize: optionalKey(Schema_Number.check(Schema_isFinite())),
+    VolumeType: optionalKey(VolumeType1),
+    KmsKeyId: optionalKey(Schema_String),
+    Throughput: optionalKey(Schema_Number.check(Schema_isFinite())),
+    OutpostArn: optionalKey(Schema_String),
+    AvailabilityZone: optionalKey(Schema_String),
+    MultiAvailabilityZoneConfiguration: optionalKey(
+      MultiAvailabilityZoneVolumeConfiguration1,
+    ),
+    Encrypted: optionalKey(Schema_Boolean),
+    VolumeInitializationRate: optionalKey(
+      Schema_Number.check(Schema_isFinite()),
+    ),
+    AvailabilityZoneId: optionalKey(Schema_String),
+    EbsCardIndex: optionalKey(Schema_Number.check(Schema_isFinite())),
+    VolumePlacement: optionalKey(VolumePlacement1),
+  }).annotate({ identifier: "EbsBlockDevice" }),
+);
+
+export type EbsBlockDevice1 = typeof EbsBlockDevice1.Type;
+
 export const SpotMaintenanceStrategies1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    CapacityRebalance: Schema.optionalKey(SpotCapacityRebalance1),
+  Struct({
+    CapacityRebalance: optionalKey(SpotCapacityRebalance1),
   }).annotate({ identifier: "SpotMaintenanceStrategies" }),
 );
 
 export type SpotMaintenanceStrategies1 = typeof SpotMaintenanceStrategies1.Type;
 
 export const LoadBalancersConfig1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    ClassicLoadBalancersConfig: Schema.optionalKey(ClassicLoadBalancersConfig1),
-    TargetGroupsConfig: Schema.optionalKey(TargetGroupsConfig1),
+  Struct({
+    ClassicLoadBalancersConfig: optionalKey(ClassicLoadBalancersConfig1),
+    TargetGroupsConfig: optionalKey(TargetGroupsConfig1),
   }).annotate({ identifier: "LoadBalancersConfig" }),
 );
 
@@ -8183,8 +8662,8 @@ export type LoadBalancersConfig1 = typeof LoadBalancersConfig1.Type;
 
 export const BaselinePerformanceFactors1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      Cpu: Schema.optionalKey(CpuPerformanceFactor1),
+    Struct({
+      Cpu: optionalKey(CpuPerformanceFactor1),
     }).annotate({ identifier: "BaselinePerformanceFactors" }),
 );
 
@@ -8192,11 +8671,11 @@ export type BaselinePerformanceFactors1 =
   typeof BaselinePerformanceFactors1.Type;
 
 export const AccessScopePathRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    Source: Schema.optionalKey(PathStatementRequest),
-    Destination: Schema.optionalKey(PathStatementRequest),
-    ThroughResources: Schema.optionalKey(
-      Schema.Array(ThroughResourcesStatementRequest),
+  Struct({
+    Source: optionalKey(PathStatementRequest),
+    Destination: optionalKey(PathStatementRequest),
+    ThroughResources: optionalKey(
+      Schema_Array(ThroughResourcesStatementRequest),
     ),
   })
     .annotate({ identifier: "AccessScopePathRequest" })
@@ -8209,129 +8688,107 @@ export const AccessScopePathRequest = /* @__PURE__ */ initializeSchema(() =>
 
 export type AccessScopePathRequest = typeof AccessScopePathRequest.Type;
 
+export const LaunchTemplateBlockDeviceMappingRequest =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      DeviceName: optionalKey(Schema_String),
+      VirtualName: optionalKey(Schema_String),
+      Ebs: optionalKey(LaunchTemplateEbsBlockDeviceRequest),
+      NoDevice: optionalKey(Schema_String),
+    }).annotate({ identifier: "LaunchTemplateBlockDeviceMappingRequest" }),
+  );
+
+export type LaunchTemplateBlockDeviceMappingRequest =
+  typeof LaunchTemplateBlockDeviceMappingRequest.Type;
+
+export const FleetBlockDeviceMappingRequest = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      DeviceName: optionalKey(Schema_String),
+      VirtualName: optionalKey(Schema_String),
+      Ebs: optionalKey(FleetEbsBlockDeviceRequest),
+      NoDevice: optionalKey(Schema_String),
+    }).annotate({ identifier: "FleetBlockDeviceMappingRequest" }),
+);
+
+export type FleetBlockDeviceMappingRequest =
+  typeof FleetBlockDeviceMappingRequest.Type;
+
 export const VpnConnectionOptionsSpecification =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      EnableAcceleration: Schema.optionalKey(Schema.Boolean),
-      TunnelInsideIpVersion: Schema.optionalKey(TunnelInsideIpVersion1),
-      TunnelOptions: Schema.optionalKey(
-        Schema.Array(VpnTunnelOptionsSpecification),
-      ),
-      LocalIpv4NetworkCidr: Schema.optionalKey(Schema.String),
-      RemoteIpv4NetworkCidr: Schema.optionalKey(Schema.String),
-      LocalIpv6NetworkCidr: Schema.optionalKey(Schema.String),
-      RemoteIpv6NetworkCidr: Schema.optionalKey(Schema.String),
-      OutsideIpAddressType: Schema.optionalKey(Schema.String),
-      TransportTransitGatewayAttachmentId: Schema.optionalKey(Schema.String),
-      TunnelBandwidth: Schema.optionalKey(VpnTunnelBandwidth1),
-      StaticRoutesOnly: Schema.optionalKey(Schema.Boolean),
+    Struct({
+      EnableAcceleration: optionalKey(Schema_Boolean),
+      TunnelInsideIpVersion: optionalKey(TunnelInsideIpVersion1),
+      TunnelOptions: optionalKey(Schema_Array(VpnTunnelOptionsSpecification)),
+      LocalIpv4NetworkCidr: optionalKey(Schema_String),
+      RemoteIpv4NetworkCidr: optionalKey(Schema_String),
+      LocalIpv6NetworkCidr: optionalKey(Schema_String),
+      RemoteIpv6NetworkCidr: optionalKey(Schema_String),
+      OutsideIpAddressType: optionalKey(Schema_String),
+      TransportTransitGatewayAttachmentId: optionalKey(Schema_String),
+      TunnelBandwidth: optionalKey(VpnTunnelBandwidth1),
+      StaticRoutesOnly: optionalKey(Schema_Boolean),
     }).annotate({ identifier: "VpnConnectionOptionsSpecification" }),
   );
 
 export type VpnConnectionOptionsSpecification =
   typeof VpnConnectionOptionsSpecification.Type;
 
-export const RequestSpotLaunchSpecification = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema.Struct({
-      SecurityGroupIds: Schema.optionalKey(Schema.Array(Schema.String)),
-      SecurityGroups: Schema.optionalKey(Schema.Array(Schema.String)),
-      AddressingType: Schema.optionalKey(Schema.String),
-      BlockDeviceMappings: Schema.optionalKey(
-        Schema.Array(BlockDeviceMapping1),
-      ),
-      EbsOptimized: Schema.optionalKey(Schema.Boolean),
-      IamInstanceProfile: Schema.optionalKey(IamInstanceProfileSpecification1),
-      ImageId: Schema.optionalKey(Schema.String),
-      InstanceType: Schema.optionalKey(InstanceType1),
-      KernelId: Schema.optionalKey(Schema.String),
-      KeyName: Schema.optionalKey(Schema.String),
-      Monitoring: Schema.optionalKey(RunInstancesMonitoringEnabled1),
-      NetworkInterfaces: Schema.optionalKey(
-        Schema.Array(InstanceNetworkInterfaceSpecification1),
-      ),
-      Placement: Schema.optionalKey(SpotPlacement1),
-      RamdiskId: Schema.optionalKey(Schema.String),
-      SubnetId: Schema.optionalKey(Schema.String),
-      UserData: Schema.optionalKey(
-        Schema.String.annotate({ format: "password" }),
-      ),
-    })
-      .annotate({ identifier: "RequestSpotLaunchSpecification" })
-      .pipe(
-        encodeKeys({
-          SecurityGroupIds: "SecurityGroupId",
-          SecurityGroups: "SecurityGroup",
-          BlockDeviceMappings: "BlockDeviceMapping",
-          NetworkInterfaces: "NetworkInterface",
-        }),
-      ),
-);
-
-export type RequestSpotLaunchSpecification =
-  typeof RequestSpotLaunchSpecification.Type;
-
 export const InstanceRequirementsRequest1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
+    Struct({
       VCpuCount: VCpuCountRangeRequest1,
       MemoryMiB: MemoryMiBRequest1,
-      CpuManufacturers: Schema.optionalKey(Schema.Array(CpuManufacturer1)),
-      MemoryGiBPerVCpu: Schema.optionalKey(MemoryGiBPerVCpuRequest1),
-      ExcludedInstanceTypes: Schema.optionalKey(
-        Schema.Array(
-          Schema.String.check(
-            Schema.isMinLength(1),
-            Schema.isMaxCodePoints(30),
-            schemaPattern_6,
+      CpuManufacturers: optionalKey(Schema_Array(CpuManufacturer1)),
+      MemoryGiBPerVCpu: optionalKey(MemoryGiBPerVCpuRequest1),
+      ExcludedInstanceTypes: optionalKey(
+        Schema_Array(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(30),
+            schemaPattern_8,
           ),
-        ).check(Schema.isMinLength(0), Schema.isMaxLength(400)),
+        ).check(isMinLength(0), isMaxLength(400)),
       ),
-      InstanceGenerations: Schema.optionalKey(
-        Schema.Array(InstanceGeneration1),
+      InstanceGenerations: optionalKey(Schema_Array(InstanceGeneration1)),
+      SpotMaxPricePercentageOverLowestPrice: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      SpotMaxPricePercentageOverLowestPrice: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      OnDemandMaxPricePercentageOverLowestPrice: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      OnDemandMaxPricePercentageOverLowestPrice: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      BareMetal: optionalKey(BareMetal1),
+      BurstablePerformance: optionalKey(BurstablePerformance1),
+      RequireHibernateSupport: optionalKey(Schema_Boolean),
+      NetworkInterfaceCount: optionalKey(NetworkInterfaceCountRequest1),
+      LocalStorage: optionalKey(LocalStorage1),
+      LocalStorageTypes: optionalKey(Schema_Array(LocalStorageType1)),
+      TotalLocalStorageGB: optionalKey(TotalLocalStorageGBRequest1),
+      BaselineEbsBandwidthMbps: optionalKey(BaselineEbsBandwidthMbpsRequest1),
+      AcceleratorTypes: optionalKey(Schema_Array(AcceleratorType1)),
+      AcceleratorCount: optionalKey(AcceleratorCountRequest1),
+      AcceleratorManufacturers: optionalKey(
+        Schema_Array(AcceleratorManufacturer1),
       ),
-      BareMetal: Schema.optionalKey(BareMetal1),
-      BurstablePerformance: Schema.optionalKey(BurstablePerformance1),
-      RequireHibernateSupport: Schema.optionalKey(Schema.Boolean),
-      NetworkInterfaceCount: Schema.optionalKey(NetworkInterfaceCountRequest1),
-      LocalStorage: Schema.optionalKey(LocalStorage1),
-      LocalStorageTypes: Schema.optionalKey(Schema.Array(LocalStorageType1)),
-      TotalLocalStorageGB: Schema.optionalKey(TotalLocalStorageGBRequest1),
-      BaselineEbsBandwidthMbps: Schema.optionalKey(
-        BaselineEbsBandwidthMbpsRequest1,
-      ),
-      AcceleratorTypes: Schema.optionalKey(Schema.Array(AcceleratorType1)),
-      AcceleratorCount: Schema.optionalKey(AcceleratorCountRequest1),
-      AcceleratorManufacturers: Schema.optionalKey(
-        Schema.Array(AcceleratorManufacturer1),
-      ),
-      AcceleratorNames: Schema.optionalKey(Schema.Array(AcceleratorName1)),
-      AcceleratorTotalMemoryMiB: Schema.optionalKey(
-        AcceleratorTotalMemoryMiBRequest1,
-      ),
-      NetworkBandwidthGbps: Schema.optionalKey(NetworkBandwidthGbpsRequest1),
-      AllowedInstanceTypes: Schema.optionalKey(
-        Schema.Array(
-          Schema.String.check(
-            Schema.isMinLength(1),
-            Schema.isMaxCodePoints(30),
-            schemaPattern_6,
+      AcceleratorNames: optionalKey(Schema_Array(AcceleratorName1)),
+      AcceleratorTotalMemoryMiB: optionalKey(AcceleratorTotalMemoryMiBRequest1),
+      NetworkBandwidthGbps: optionalKey(NetworkBandwidthGbpsRequest1),
+      AllowedInstanceTypes: optionalKey(
+        Schema_Array(
+          Schema_String.check(
+            isMinLength(1),
+            isMaxCodePoints(30),
+            schemaPattern_8,
           ),
-        ).check(Schema.isMinLength(0), Schema.isMaxLength(400)),
+        ).check(isMinLength(0), isMaxLength(400)),
       ),
-      MaxSpotPriceAsPercentageOfOptimalOnDemandPrice: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      MaxSpotPriceAsPercentageOfOptimalOnDemandPrice: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      BaselinePerformanceFactors: Schema.optionalKey(
+      BaselinePerformanceFactors: optionalKey(
         BaselinePerformanceFactorsRequest1,
       ),
-      RequireEncryptionInTransit: Schema.optionalKey(Schema.Boolean),
+      RequireEncryptionInTransit: optionalKey(Schema_Boolean),
     })
       .annotate({ identifier: "InstanceRequirementsRequest" })
       .pipe(
@@ -8352,80 +8809,87 @@ export type InstanceRequirementsRequest1 =
   typeof InstanceRequirementsRequest1.Type;
 
 export const SpotOptionsRequest = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    AllocationStrategy: Schema.optionalKey(SpotAllocationStrategy1),
-    MaintenanceStrategies: Schema.optionalKey(
-      FleetSpotMaintenanceStrategiesRequest,
-    ),
-    InstanceInterruptionBehavior: Schema.optionalKey(
+  Struct({
+    AllocationStrategy: optionalKey(SpotAllocationStrategy1),
+    MaintenanceStrategies: optionalKey(FleetSpotMaintenanceStrategiesRequest),
+    InstanceInterruptionBehavior: optionalKey(
       SpotInstanceInterruptionBehavior1,
     ),
-    InstancePoolsToUseCount: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
+    InstancePoolsToUseCount: optionalKey(
+      Schema_Number.check(Schema_isFinite()),
     ),
-    SingleInstanceType: Schema.optionalKey(Schema.Boolean),
-    SingleAvailabilityZone: Schema.optionalKey(Schema.Boolean),
-    MinTargetCapacity: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
-    ),
-    MaxTotalPrice: Schema.optionalKey(Schema.String),
+    SingleInstanceType: optionalKey(Schema_Boolean),
+    SingleAvailabilityZone: optionalKey(Schema_Boolean),
+    MinTargetCapacity: optionalKey(Schema_Number.check(Schema_isFinite())),
+    MaxTotalPrice: optionalKey(Schema_String),
   }).annotate({ identifier: "SpotOptionsRequest" }),
 );
 
 export type SpotOptionsRequest = typeof SpotOptionsRequest.Type;
 
+export const BlockDeviceMapping1 = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Ebs: optionalKey(EbsBlockDevice1),
+    NoDevice: optionalKey(Schema_String),
+    DeviceName: optionalKey(Schema_String),
+    VirtualName: optionalKey(Schema_String),
+  }).annotate({ identifier: "BlockDeviceMapping" }),
+);
+
+export type BlockDeviceMapping1 = typeof BlockDeviceMapping1.Type;
+
 export const InstanceRequirements1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    VCpuCount: Schema.optionalKey(VCpuCountRange1),
-    MemoryMiB: Schema.optionalKey(MemoryMiB1),
-    CpuManufacturers: Schema.optionalKey(Schema.Array(CpuManufacturer1)),
-    MemoryGiBPerVCpu: Schema.optionalKey(MemoryGiBPerVCpu1),
-    ExcludedInstanceTypes: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMinLength(1),
-          Schema.isMaxCodePoints(30),
-          schemaPattern_6,
+  Struct({
+    VCpuCount: optionalKey(VCpuCountRange1),
+    MemoryMiB: optionalKey(MemoryMiB1),
+    CpuManufacturers: optionalKey(Schema_Array(CpuManufacturer1)),
+    MemoryGiBPerVCpu: optionalKey(MemoryGiBPerVCpu1),
+    ExcludedInstanceTypes: optionalKey(
+      Schema_Array(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(30),
+          schemaPattern_8,
         ),
-      ).check(Schema.isMinLength(0), Schema.isMaxLength(400)),
+      ).check(isMinLength(0), isMaxLength(400)),
     ),
-    InstanceGenerations: Schema.optionalKey(Schema.Array(InstanceGeneration1)),
-    SpotMaxPricePercentageOverLowestPrice: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
+    InstanceGenerations: optionalKey(Schema_Array(InstanceGeneration1)),
+    SpotMaxPricePercentageOverLowestPrice: optionalKey(
+      Schema_Number.check(Schema_isFinite()),
     ),
-    OnDemandMaxPricePercentageOverLowestPrice: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
+    OnDemandMaxPricePercentageOverLowestPrice: optionalKey(
+      Schema_Number.check(Schema_isFinite()),
     ),
-    BareMetal: Schema.optionalKey(BareMetal1),
-    BurstablePerformance: Schema.optionalKey(BurstablePerformance1),
-    RequireHibernateSupport: Schema.optionalKey(Schema.Boolean),
-    NetworkInterfaceCount: Schema.optionalKey(NetworkInterfaceCount1),
-    LocalStorage: Schema.optionalKey(LocalStorage1),
-    LocalStorageTypes: Schema.optionalKey(Schema.Array(LocalStorageType1)),
-    TotalLocalStorageGB: Schema.optionalKey(TotalLocalStorageGB1),
-    BaselineEbsBandwidthMbps: Schema.optionalKey(BaselineEbsBandwidthMbps1),
-    AcceleratorTypes: Schema.optionalKey(Schema.Array(AcceleratorType1)),
-    AcceleratorCount: Schema.optionalKey(AcceleratorCount1),
-    AcceleratorManufacturers: Schema.optionalKey(
-      Schema.Array(AcceleratorManufacturer1),
+    BareMetal: optionalKey(BareMetal1),
+    BurstablePerformance: optionalKey(BurstablePerformance1),
+    RequireHibernateSupport: optionalKey(Schema_Boolean),
+    NetworkInterfaceCount: optionalKey(NetworkInterfaceCount1),
+    LocalStorage: optionalKey(LocalStorage1),
+    LocalStorageTypes: optionalKey(Schema_Array(LocalStorageType1)),
+    TotalLocalStorageGB: optionalKey(TotalLocalStorageGB1),
+    BaselineEbsBandwidthMbps: optionalKey(BaselineEbsBandwidthMbps1),
+    AcceleratorTypes: optionalKey(Schema_Array(AcceleratorType1)),
+    AcceleratorCount: optionalKey(AcceleratorCount1),
+    AcceleratorManufacturers: optionalKey(
+      Schema_Array(AcceleratorManufacturer1),
     ),
-    AcceleratorNames: Schema.optionalKey(Schema.Array(AcceleratorName1)),
-    AcceleratorTotalMemoryMiB: Schema.optionalKey(AcceleratorTotalMemoryMiB1),
-    NetworkBandwidthGbps: Schema.optionalKey(NetworkBandwidthGbps1),
-    AllowedInstanceTypes: Schema.optionalKey(
-      Schema.Array(
-        Schema.String.check(
-          Schema.isMinLength(1),
-          Schema.isMaxCodePoints(30),
-          schemaPattern_6,
+    AcceleratorNames: optionalKey(Schema_Array(AcceleratorName1)),
+    AcceleratorTotalMemoryMiB: optionalKey(AcceleratorTotalMemoryMiB1),
+    NetworkBandwidthGbps: optionalKey(NetworkBandwidthGbps1),
+    AllowedInstanceTypes: optionalKey(
+      Schema_Array(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(30),
+          schemaPattern_8,
         ),
-      ).check(Schema.isMinLength(0), Schema.isMaxLength(400)),
+      ).check(isMinLength(0), isMaxLength(400)),
     ),
-    MaxSpotPriceAsPercentageOfOptimalOnDemandPrice: Schema.optionalKey(
-      Schema.Number.check(Schema.isFinite()),
+    MaxSpotPriceAsPercentageOfOptimalOnDemandPrice: optionalKey(
+      Schema_Number.check(Schema_isFinite()),
     ),
-    BaselinePerformanceFactors: Schema.optionalKey(BaselinePerformanceFactors1),
-    RequireEncryptionInTransit: Schema.optionalKey(Schema.Boolean),
+    BaselinePerformanceFactors: optionalKey(BaselinePerformanceFactors1),
+    RequireEncryptionInTransit: optionalKey(Schema_Boolean),
   })
     .annotate({ identifier: "InstanceRequirements" })
     .pipe(
@@ -8445,72 +8909,66 @@ export const InstanceRequirements1 = /* @__PURE__ */ initializeSchema(() =>
 export type InstanceRequirements1 = typeof InstanceRequirements1.Type;
 
 export const RequestLaunchTemplateData = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    KernelId: Schema.optionalKey(Schema.String),
-    EbsOptimized: Schema.optionalKey(Schema.Boolean),
-    IamInstanceProfile: Schema.optionalKey(
+  Struct({
+    KernelId: optionalKey(Schema_String),
+    EbsOptimized: optionalKey(Schema_Boolean),
+    IamInstanceProfile: optionalKey(
       LaunchTemplateIamInstanceProfileSpecificationRequest,
     ),
-    BlockDeviceMappings: Schema.optionalKey(
-      Schema.Array(LaunchTemplateBlockDeviceMappingRequest),
+    BlockDeviceMappings: optionalKey(
+      Schema_Array(LaunchTemplateBlockDeviceMappingRequest),
     ),
-    NetworkInterfaces: Schema.optionalKey(
-      Schema.Array(LaunchTemplateInstanceNetworkInterfaceSpecificationRequest),
+    NetworkInterfaces: optionalKey(
+      Schema_Array(LaunchTemplateInstanceNetworkInterfaceSpecificationRequest),
     ),
-    ImageId: Schema.optionalKey(Schema.String),
-    InstanceType: Schema.optionalKey(InstanceType1),
-    KeyName: Schema.optionalKey(Schema.String),
-    Monitoring: Schema.optionalKey(LaunchTemplatesMonitoringRequest),
-    Placement: Schema.optionalKey(LaunchTemplatePlacementRequest),
-    RamDiskId: Schema.optionalKey(Schema.String),
-    DisableApiTermination: Schema.optionalKey(Schema.Boolean),
-    InstanceInitiatedShutdownBehavior: Schema.optionalKey(ShutdownBehavior1),
-    UserData: Schema.optionalKey(
-      Schema.String.annotate({ format: "password" }),
+    ImageId: optionalKey(Schema_String),
+    InstanceType: optionalKey(InstanceType1),
+    KeyName: optionalKey(Schema_String),
+    Monitoring: optionalKey(LaunchTemplatesMonitoringRequest),
+    Placement: optionalKey(LaunchTemplatePlacementRequest),
+    RamDiskId: optionalKey(Schema_String),
+    DisableApiTermination: optionalKey(Schema_Boolean),
+    InstanceInitiatedShutdownBehavior: optionalKey(ShutdownBehavior1),
+    UserData: optionalKey(Schema_String.annotate({ format: "password" })),
+    TagSpecifications: optionalKey(
+      Schema_Array(LaunchTemplateTagSpecificationRequest),
     ),
-    TagSpecifications: Schema.optionalKey(
-      Schema.Array(LaunchTemplateTagSpecificationRequest),
+    ElasticGpuSpecifications: optionalKey(
+      Schema_Array(ElasticGpuSpecification),
     ),
-    ElasticGpuSpecifications: Schema.optionalKey(
-      Schema.Array(ElasticGpuSpecification),
+    ElasticInferenceAccelerators: optionalKey(
+      Schema_Array(LaunchTemplateElasticInferenceAccelerator),
     ),
-    ElasticInferenceAccelerators: Schema.optionalKey(
-      Schema.Array(LaunchTemplateElasticInferenceAccelerator),
-    ),
-    SecurityGroupIds: Schema.optionalKey(Schema.Array(Schema.String)),
-    SecurityGroups: Schema.optionalKey(Schema.Array(Schema.String)),
-    InstanceMarketOptions: Schema.optionalKey(
+    SecurityGroupIds: optionalKey(Schema_Array(Schema_String)),
+    SecurityGroups: optionalKey(Schema_Array(Schema_String)),
+    InstanceMarketOptions: optionalKey(
       LaunchTemplateInstanceMarketOptionsRequest,
     ),
-    CreditSpecification: Schema.optionalKey(CreditSpecificationRequest),
-    CpuOptions: Schema.optionalKey(LaunchTemplateCpuOptionsRequest),
-    CapacityReservationSpecification: Schema.optionalKey(
+    CreditSpecification: optionalKey(CreditSpecificationRequest),
+    CpuOptions: optionalKey(LaunchTemplateCpuOptionsRequest),
+    CapacityReservationSpecification: optionalKey(
       LaunchTemplateCapacityReservationSpecificationRequest,
     ),
-    LicenseSpecifications: Schema.optionalKey(
-      Schema.Array(LaunchTemplateLicenseConfigurationRequest),
+    LicenseSpecifications: optionalKey(
+      Schema_Array(LaunchTemplateLicenseConfigurationRequest),
     ),
-    HibernationOptions: Schema.optionalKey(
-      LaunchTemplateHibernationOptionsRequest,
-    ),
-    MetadataOptions: Schema.optionalKey(
-      LaunchTemplateInstanceMetadataOptionsRequest,
-    ),
-    EnclaveOptions: Schema.optionalKey(LaunchTemplateEnclaveOptionsRequest),
-    InstanceRequirements: Schema.optionalKey(InstanceRequirementsRequest1),
-    PrivateDnsNameOptions: Schema.optionalKey(
+    HibernationOptions: optionalKey(LaunchTemplateHibernationOptionsRequest),
+    MetadataOptions: optionalKey(LaunchTemplateInstanceMetadataOptionsRequest),
+    EnclaveOptions: optionalKey(LaunchTemplateEnclaveOptionsRequest),
+    InstanceRequirements: optionalKey(InstanceRequirementsRequest1),
+    PrivateDnsNameOptions: optionalKey(
       LaunchTemplatePrivateDnsNameOptionsRequest,
     ),
-    MaintenanceOptions: Schema.optionalKey(
+    MaintenanceOptions: optionalKey(
       LaunchTemplateInstanceMaintenanceOptionsRequest,
     ),
-    DisableApiStop: Schema.optionalKey(Schema.Boolean),
-    Operator: Schema.optionalKey(OperatorRequest),
-    NetworkPerformanceOptions: Schema.optionalKey(
+    DisableApiStop: optionalKey(Schema_Boolean),
+    Operator: optionalKey(OperatorRequest),
+    NetworkPerformanceOptions: optionalKey(
       LaunchTemplateNetworkPerformanceOptionsRequest,
     ),
-    SecondaryInterfaces: Schema.optionalKey(
-      Schema.Array(
+    SecondaryInterfaces: optionalKey(
+      Schema_Array(
         LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest,
       ),
     ),
@@ -8535,20 +8993,14 @@ export type RequestLaunchTemplateData = typeof RequestLaunchTemplateData.Type;
 
 export const InstanceRequirementsWithMetadataRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      ArchitectureTypes: Schema.optionalKey(
-        Schema.Array(ArchitectureType1).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(3),
-        ),
+    Struct({
+      ArchitectureTypes: optionalKey(
+        Schema_Array(ArchitectureType1).check(isMinLength(0), isMaxLength(3)),
       ),
-      VirtualizationTypes: Schema.optionalKey(
-        Schema.Array(VirtualizationType1).check(
-          Schema.isMinLength(0),
-          Schema.isMaxLength(2),
-        ),
+      VirtualizationTypes: optionalKey(
+        Schema_Array(VirtualizationType1).check(isMinLength(0), isMaxLength(2)),
       ),
-      InstanceRequirements: Schema.optionalKey(InstanceRequirementsRequest1),
+      InstanceRequirements: optionalKey(InstanceRequirementsRequest1),
     })
       .annotate({ identifier: "InstanceRequirementsWithMetadataRequest" })
       .pipe(
@@ -8564,29 +9016,29 @@ export type InstanceRequirementsWithMetadataRequest =
 
 export const FleetLaunchTemplateOverridesRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      InstanceType: Schema.optionalKey(InstanceType1),
-      MaxPrice: Schema.optionalKey(Schema.String),
-      SubnetId: Schema.optionalKey(Schema.String),
-      AvailabilityZone: Schema.optionalKey(Schema.String),
-      WeightedCapacity: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
+    Struct({
+      InstanceType: optionalKey(InstanceType1),
+      MaxPrice: optionalKey(Schema_String),
+      SubnetId: optionalKey(Schema_String),
+      AvailabilityZone: optionalKey(Schema_String),
+      WeightedCapacity: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      Priority: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
+      Priority: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      Placement: Schema.optionalKey(Placement1),
-      KeyName: Schema.optionalKey(Schema.String),
-      BlockDeviceMappings: Schema.optionalKey(
-        Schema.Array(FleetBlockDeviceMappingRequest),
+      Placement: optionalKey(Placement1),
+      KeyName: optionalKey(Schema_String),
+      BlockDeviceMappings: optionalKey(
+        Schema_Array(FleetBlockDeviceMappingRequest),
       ),
-      IamInstanceProfile: Schema.optionalKey(
+      IamInstanceProfile: optionalKey(
         FleetIamInstanceProfileSpecificationRequest,
       ),
-      MetadataOptions: Schema.optionalKey(FleetInstanceMetadataOptionsRequest),
-      InstanceRequirements: Schema.optionalKey(InstanceRequirementsRequest1),
-      ImageId: Schema.optionalKey(Schema.String),
-      AvailabilityZoneId: Schema.optionalKey(Schema.String),
+      MetadataOptions: optionalKey(FleetInstanceMetadataOptionsRequest),
+      InstanceRequirements: optionalKey(InstanceRequirementsRequest1),
+      ImageId: optionalKey(Schema_String),
+      AvailabilityZoneId: optionalKey(Schema_String),
     })
       .annotate({ identifier: "FleetLaunchTemplateOverridesRequest" })
       .pipe(
@@ -8599,20 +9051,56 @@ export const FleetLaunchTemplateOverridesRequest =
 export type FleetLaunchTemplateOverridesRequest =
   typeof FleetLaunchTemplateOverridesRequest.Type;
 
+export const RequestSpotLaunchSpecification = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      SecurityGroupIds: optionalKey(Schema_Array(Schema_String)),
+      SecurityGroups: optionalKey(Schema_Array(Schema_String)),
+      AddressingType: optionalKey(Schema_String),
+      BlockDeviceMappings: optionalKey(Schema_Array(BlockDeviceMapping1)),
+      EbsOptimized: optionalKey(Schema_Boolean),
+      IamInstanceProfile: optionalKey(IamInstanceProfileSpecification1),
+      ImageId: optionalKey(Schema_String),
+      InstanceType: optionalKey(InstanceType1),
+      KernelId: optionalKey(Schema_String),
+      KeyName: optionalKey(Schema_String),
+      Monitoring: optionalKey(RunInstancesMonitoringEnabled1),
+      NetworkInterfaces: optionalKey(
+        Schema_Array(InstanceNetworkInterfaceSpecification1),
+      ),
+      Placement: optionalKey(SpotPlacement1),
+      RamdiskId: optionalKey(Schema_String),
+      SubnetId: optionalKey(Schema_String),
+      UserData: optionalKey(Schema_String.annotate({ format: "password" })),
+    })
+      .annotate({ identifier: "RequestSpotLaunchSpecification" })
+      .pipe(
+        encodeKeys({
+          SecurityGroupIds: "SecurityGroupId",
+          SecurityGroups: "SecurityGroup",
+          BlockDeviceMappings: "BlockDeviceMapping",
+          NetworkInterfaces: "NetworkInterface",
+        }),
+      ),
+);
+
+export type RequestSpotLaunchSpecification =
+  typeof RequestSpotLaunchSpecification.Type;
+
 export const LaunchTemplateOverrides1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    InstanceType: Schema.optionalKey(InstanceType1),
-    SpotPrice: Schema.optionalKey(Schema.String),
-    SubnetId: Schema.optionalKey(Schema.String),
-    AvailabilityZone: Schema.optionalKey(Schema.String),
-    WeightedCapacity: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
+  Struct({
+    InstanceType: optionalKey(InstanceType1),
+    SpotPrice: optionalKey(Schema_String),
+    SubnetId: optionalKey(Schema_String),
+    AvailabilityZone: optionalKey(Schema_String),
+    WeightedCapacity: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    Priority: Schema.optionalKey(
-      Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
+    Priority: optionalKey(
+      Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
     ),
-    InstanceRequirements: Schema.optionalKey(InstanceRequirements1),
-    AvailabilityZoneId: Schema.optionalKey(Schema.String),
+    InstanceRequirements: optionalKey(InstanceRequirements1),
+    AvailabilityZoneId: optionalKey(Schema_String),
   }).annotate({ identifier: "LaunchTemplateOverrides" }),
 );
 
@@ -8620,36 +9108,30 @@ export type LaunchTemplateOverrides1 = typeof LaunchTemplateOverrides1.Type;
 
 export const SpotFleetLaunchSpecification1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AddressingType: Schema.optionalKey(Schema.String),
-      BlockDeviceMappings: Schema.optionalKey(
-        Schema.Array(BlockDeviceMapping1),
+    Struct({
+      AddressingType: optionalKey(Schema_String),
+      BlockDeviceMappings: optionalKey(Schema_Array(BlockDeviceMapping1)),
+      EbsOptimized: optionalKey(Schema_Boolean),
+      IamInstanceProfile: optionalKey(IamInstanceProfileSpecification1),
+      ImageId: optionalKey(Schema_String),
+      InstanceType: optionalKey(InstanceType1),
+      KernelId: optionalKey(Schema_String),
+      KeyName: optionalKey(Schema_String),
+      Monitoring: optionalKey(SpotFleetMonitoring1),
+      NetworkInterfaces: optionalKey(
+        Schema_Array(InstanceNetworkInterfaceSpecification1),
       ),
-      EbsOptimized: Schema.optionalKey(Schema.Boolean),
-      IamInstanceProfile: Schema.optionalKey(IamInstanceProfileSpecification1),
-      ImageId: Schema.optionalKey(Schema.String),
-      InstanceType: Schema.optionalKey(InstanceType1),
-      KernelId: Schema.optionalKey(Schema.String),
-      KeyName: Schema.optionalKey(Schema.String),
-      Monitoring: Schema.optionalKey(SpotFleetMonitoring1),
-      NetworkInterfaces: Schema.optionalKey(
-        Schema.Array(InstanceNetworkInterfaceSpecification1),
+      Placement: optionalKey(SpotPlacement1),
+      RamdiskId: optionalKey(Schema_String),
+      SpotPrice: optionalKey(Schema_String),
+      SubnetId: optionalKey(Schema_String),
+      UserData: optionalKey(Schema_String.annotate({ format: "password" })),
+      WeightedCapacity: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      Placement: Schema.optionalKey(SpotPlacement1),
-      RamdiskId: Schema.optionalKey(Schema.String),
-      SpotPrice: Schema.optionalKey(Schema.String),
-      SubnetId: Schema.optionalKey(Schema.String),
-      UserData: Schema.optionalKey(
-        Schema.String.annotate({ format: "password" }),
-      ),
-      WeightedCapacity: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
-      ),
-      TagSpecifications: Schema.optionalKey(
-        Schema.Array(SpotFleetTagSpecification1),
-      ),
-      InstanceRequirements: Schema.optionalKey(InstanceRequirements1),
-      SecurityGroups: Schema.optionalKey(Schema.Array(GroupIdentifier1)),
+      TagSpecifications: optionalKey(Schema_Array(SpotFleetTagSpecification1)),
+      InstanceRequirements: optionalKey(InstanceRequirements1),
+      SecurityGroups: optionalKey(Schema_Array(GroupIdentifier1)),
     })
       .annotate({ identifier: "SpotFleetLaunchSpecification" })
       .pipe(
@@ -8667,13 +9149,11 @@ export type SpotFleetLaunchSpecification1 =
 
 export const FleetLaunchTemplateConfigRequest =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema.Struct({
-      LaunchTemplateSpecification: Schema.optionalKey(
+    Struct({
+      LaunchTemplateSpecification: optionalKey(
         FleetLaunchTemplateSpecificationRequest,
       ),
-      Overrides: Schema.optionalKey(
-        Schema.Array(FleetLaunchTemplateOverridesRequest),
-      ),
+      Overrides: optionalKey(Schema_Array(FleetLaunchTemplateOverridesRequest)),
     }).annotate({ identifier: "FleetLaunchTemplateConfigRequest" }),
   );
 
@@ -8681,11 +9161,9 @@ export type FleetLaunchTemplateConfigRequest =
   typeof FleetLaunchTemplateConfigRequest.Type;
 
 export const LaunchTemplateConfig1 = /* @__PURE__ */ initializeSchema(() =>
-  Schema.Struct({
-    LaunchTemplateSpecification: Schema.optionalKey(
-      FleetLaunchTemplateSpecification1,
-    ),
-    Overrides: Schema.optionalKey(Schema.Array(LaunchTemplateOverrides1)),
+  Struct({
+    LaunchTemplateSpecification: optionalKey(FleetLaunchTemplateSpecification1),
+    Overrides: optionalKey(Schema_Array(LaunchTemplateOverrides1)),
   }).annotate({ identifier: "LaunchTemplateConfig" }),
 );
 
@@ -8693,55 +9171,45 @@ export type LaunchTemplateConfig1 = typeof LaunchTemplateConfig1.Type;
 
 export const SpotFleetRequestConfigData1 = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema.Struct({
-      AllocationStrategy: Schema.optionalKey(AllocationStrategy1),
-      OnDemandAllocationStrategy: Schema.optionalKey(
-        OnDemandAllocationStrategy1,
-      ),
-      SpotMaintenanceStrategies: Schema.optionalKey(SpotMaintenanceStrategies1),
-      ClientToken: Schema.optionalKey(Schema.String),
-      ExcessCapacityTerminationPolicy: Schema.optionalKey(
+    Struct({
+      AllocationStrategy: optionalKey(AllocationStrategy1),
+      OnDemandAllocationStrategy: optionalKey(OnDemandAllocationStrategy1),
+      SpotMaintenanceStrategies: optionalKey(SpotMaintenanceStrategies1),
+      ClientToken: optionalKey(Schema_String),
+      ExcessCapacityTerminationPolicy: optionalKey(
         ExcessCapacityTerminationPolicy1,
       ),
-      FulfilledCapacity: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
+      FulfilledCapacity: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      OnDemandFulfilledCapacity: Schema.optionalKey(
-        Schema.Number.annotate({ format: "double" }).check(Schema.isFinite()),
+      OnDemandFulfilledCapacity: optionalKey(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
-      IamFleetRole: Schema.String,
-      LaunchSpecifications: Schema.optionalKey(
-        Schema.Array(SpotFleetLaunchSpecification1),
+      IamFleetRole: Schema_String,
+      LaunchSpecifications: optionalKey(
+        Schema_Array(SpotFleetLaunchSpecification1),
       ),
-      LaunchTemplateConfigs: Schema.optionalKey(
-        Schema.Array(LaunchTemplateConfig1),
+      LaunchTemplateConfigs: optionalKey(Schema_Array(LaunchTemplateConfig1)),
+      SpotPrice: optionalKey(Schema_String),
+      TargetCapacity: Schema_Number.check(Schema_isFinite()),
+      OnDemandTargetCapacity: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      SpotPrice: Schema.optionalKey(Schema.String),
-      TargetCapacity: Schema.Number.check(Schema.isFinite()),
-      OnDemandTargetCapacity: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
+      OnDemandMaxTotalPrice: optionalKey(Schema_String),
+      SpotMaxTotalPrice: optionalKey(Schema_String),
+      TerminateInstancesWithExpiration: optionalKey(Schema_Boolean),
+      Type: optionalKey(FleetType1),
+      ValidFrom: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      ValidUntil: optionalKey(Schema_String.annotate({ format: "date-time" })),
+      ReplaceUnhealthyInstances: optionalKey(Schema_Boolean),
+      InstanceInterruptionBehavior: optionalKey(InstanceInterruptionBehavior1),
+      LoadBalancersConfig: optionalKey(LoadBalancersConfig1),
+      InstancePoolsToUseCount: optionalKey(
+        Schema_Number.check(Schema_isFinite()),
       ),
-      OnDemandMaxTotalPrice: Schema.optionalKey(Schema.String),
-      SpotMaxTotalPrice: Schema.optionalKey(Schema.String),
-      TerminateInstancesWithExpiration: Schema.optionalKey(Schema.Boolean),
-      Type: Schema.optionalKey(FleetType1),
-      ValidFrom: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      ValidUntil: Schema.optionalKey(
-        Schema.String.annotate({ format: "date-time" }),
-      ),
-      ReplaceUnhealthyInstances: Schema.optionalKey(Schema.Boolean),
-      InstanceInterruptionBehavior: Schema.optionalKey(
-        InstanceInterruptionBehavior1,
-      ),
-      LoadBalancersConfig: Schema.optionalKey(LoadBalancersConfig1),
-      InstancePoolsToUseCount: Schema.optionalKey(
-        Schema.Number.check(Schema.isFinite()),
-      ),
-      Context: Schema.optionalKey(Schema.String),
-      TargetCapacityUnitType: Schema.optionalKey(TargetCapacityUnitType1),
-      TagSpecifications: Schema.optionalKey(Schema.Array(TagSpecification1)),
+      Context: optionalKey(Schema_String),
+      TargetCapacityUnitType: optionalKey(TargetCapacityUnitType1),
+      TagSpecifications: optionalKey(Schema_Array(TagSpecification1)),
     })
       .annotate({ identifier: "SpotFleetRequestConfigData" })
       .pipe(

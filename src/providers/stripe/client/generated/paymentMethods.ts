@@ -91,6 +91,7 @@ export const GetPaymentMethodsInput = /* @__PURE__ */ initializeSchema(() =>
         Schema.Literal("upi"),
         Schema.Literal("us_bank_account"),
         Schema.Literal("wechat_pay"),
+        Schema.Literal("wero"),
         Schema.Literal("zip"),
       ]),
     ),
@@ -276,7 +277,10 @@ export const PostPaymentMethodsInput = /* @__PURE__ */ initializeSchema(() =>
           ),
           email: Schema.optionalKey(
             Schema.Union([
-              Schema.String.check(Schema.isMaxCodePoints(800)),
+              Schema.String.check(
+                Schema.isMinLength(1),
+                Schema.isMaxCodePoints(800),
+              ),
               Schema.Literal(""),
             ]),
           ),
@@ -634,9 +638,30 @@ export const PostPaymentMethodsInput = /* @__PURE__ */ initializeSchema(() =>
           dob: Schema.optionalKey(
             Schema.StructWithRest(
               Schema.Struct({
-                day: Schema.Number.check(Schema.isInt()),
-                month: Schema.Number.check(Schema.isInt()),
-                year: Schema.Number.check(Schema.isInt()),
+                day: Schema.Number.check(
+                  Schema.isInt(),
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                  Schema.isLessThanOrEqualTo(31).annotate({
+                    expected: "a value less than or equal to 31",
+                  }),
+                ),
+                month: Schema.Number.check(
+                  Schema.isInt(),
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                  Schema.isLessThanOrEqualTo(12).annotate({
+                    expected: "a value less than or equal to 12",
+                  }),
+                ),
+                year: Schema.Number.check(
+                  Schema.isInt(),
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ),
               }),
               [
                 Schema.Record(
@@ -700,7 +725,10 @@ export const PostPaymentMethodsInput = /* @__PURE__ */ initializeSchema(() =>
       }),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(Schema.isMaxCodePoints(500)),
+      ).annotate({
         description:
           "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
       }),
@@ -1124,6 +1152,7 @@ export const PostPaymentMethodsInput = /* @__PURE__ */ initializeSchema(() =>
         Schema.Literal("upi"),
         Schema.Literal("us_bank_account"),
         Schema.Literal("wechat_pay"),
+        Schema.Literal("wero"),
         Schema.Literal("zip"),
       ]).annotate({
         description:
@@ -1136,7 +1165,14 @@ export const PostPaymentMethodsInput = /* @__PURE__ */ initializeSchema(() =>
           mandate_options: Schema.optionalKey(
             Schema.StructWithRest(
               Schema.Struct({
-                amount: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+                amount: Schema.optionalKey(
+                  Schema.Number.check(
+                    Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
+                  ),
+                ),
                 amount_type: Schema.optionalKey(
                   Schema.Union([
                     Schema.Literal("fixed"),
@@ -1149,6 +1185,9 @@ export const PostPaymentMethodsInput = /* @__PURE__ */ initializeSchema(() =>
                 end_date: Schema.optionalKey(
                   Schema.Number.annotate({ format: "unix-time" }).check(
                     Schema.isInt(),
+                    Schema.isGreaterThanOrEqualTo(1).annotate({
+                      expected: "a value greater than or equal to 1",
+                    }),
                   ),
                 ),
               }),
@@ -1197,6 +1236,9 @@ export const PostPaymentMethodsInput = /* @__PURE__ */ initializeSchema(() =>
           routing_number: Schema.optionalKey(
             Schema.String.check(Schema.isMaxCodePoints(5000)),
           ),
+          token: Schema.optionalKey(
+            Schema.String.check(Schema.isMaxCodePoints(5000)),
+          ),
         }),
         [
           Schema.Record(
@@ -1218,6 +1260,16 @@ export const PostPaymentMethodsInput = /* @__PURE__ */ initializeSchema(() =>
         title: "param",
         description:
           "If this is an `wechat_pay` PaymentMethod, this hash contains details about the wechat_pay payment method.",
+      }),
+    ),
+    wero: Schema.optionalKey(
+      Schema.Record(
+        Schema.String,
+        Schema.Json.annotate({ expected: "JSON value" }),
+      ).annotate({
+        title: "param",
+        description:
+          "If this is a Wero PaymentMethod, this hash contains details about the Wero payment method.",
       }),
     ),
     zip: Schema.optionalKey(
@@ -1295,7 +1347,10 @@ export const PostPaymentMethodsPaymentMethodInput =
             ),
             email: Schema.optionalKey(
               Schema.Union([
-                Schema.String.check(Schema.isMaxCodePoints(800)),
+                Schema.String.check(
+                  Schema.isMinLength(1),
+                  Schema.isMaxCodePoints(800),
+                ),
                 Schema.Literal(""),
               ]),
             ),
@@ -1375,7 +1430,10 @@ export const PostPaymentMethodsPaymentMethodInput =
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:

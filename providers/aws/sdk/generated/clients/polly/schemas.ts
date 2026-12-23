@@ -6,44 +6,59 @@ import { awsEventStreamInput } from "@nomoss/aws-sdk-core/event-stream";
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  isGreaterThanOrEqualTo,
+  isLessThanOrEqualTo,
+  isMaxCodePoints,
+  isMaxLength,
+  isMaxProperties,
+  isMinCodePoints,
+  isMinLength,
+  isMinProperties,
+  isPattern,
+  isPropertyNames,
+  Json,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
   isFinite as Schema_isFinite,
-  isGreaterThanOrEqualTo as Schema_isGreaterThanOrEqualTo,
-  isLessThanOrEqualTo as Schema_isLessThanOrEqualTo,
-  isMaxCodePoints as Schema_isMaxCodePoints,
-  isMaxLength as Schema_isMaxLength,
-  isMinCodePoints as Schema_isMinCodePoints,
-  isMinLength as Schema_isMinLength,
-  isPattern as Schema_isPattern,
-  Json as Schema_Json,
   Number as Schema_Number,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
   Uint8Array as Schema_Uint8Array,
-  Union as Schema_Union,
+  Struct,
+  Union,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[0-9A-Za-z]{1,20}$", "u")),
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_-]+$", "u")),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(new globalThis.RegExp("^[a-zA-Z0-9_-]{1,100}$", "u")),
+  isPattern(new globalThis.RegExp("^[!-~]+$", "u")),
 );
 
 const schemaPattern_3 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(new globalThis.RegExp("^[0-9A-Za-z]{1,20}$", "u")),
+);
+
+const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^vc-[0-9a-f]+$", "u")),
+);
+
+const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(new globalThis.RegExp("^[a-zA-Z0-9_-]{1,100}$", "u")),
+);
+
+const schemaPattern_6 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp("^[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]$", "u"),
   ),
 );
 
-const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_7 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^[0-9a-zA-Z\\/!\\-_\\.\\*'\\(\\):;\\$@=+,\\?&]{0,800}$",
       "u",
@@ -51,8 +66,8 @@ const schemaPattern_4 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
-const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+const schemaPattern_8 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
     new globalThis.RegExp(
       "^arn:aws(-(cn|iso(-b)?|us-gov|eusc))?:sns:[a-z0-9_-]{1,50}:\\d{12}:[a-zA-Z0-9_-]{1,251}([a-zA-Z0-9_-]{0,5}|\\.fifo)$",
       "u",
@@ -60,23 +75,80 @@ const schemaPattern_5 = /* @__PURE__ */ initializeSchema(() =>
   ),
 );
 
+const schemaPattern_9 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^arn:aws(-(cn|iso(-b)?|us-gov|eusc))?:kms:[a-z0-9_-]{1,50}:\\d{12}:key\\/[a-zA-Z0-9-]+$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_10 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^arn:aws(-(cn|iso(-b)?|us-gov|eusc))?:polly:[a-z0-9_-]{1,50}:\\d{12}:voice\\/[a-zA-Z0-9_-]+$",
+      "u",
+    ),
+  ),
+);
+
+const schemaPattern_11 = /* @__PURE__ */ initializeSchema(() =>
+  isPattern(
+    new globalThis.RegExp(
+      "^s3:\\/\\/[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9]\\/.+$",
+      "u",
+    ),
+  ),
+);
+
+export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Message: optionalKey(optionalRestJsonMember(Schema_String)),
+  }),
+);
+
+export type AccessDeniedException = typeof AccessDeniedException.Type;
+
+export const InvalidTagParameterException = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      message: optionalKey(optionalRestJsonMember(Schema_String)),
+    }),
+);
+
+export type InvalidTagParameterException =
+  typeof InvalidTagParameterException.Type;
+
+export const TooManyTagsException = InvalidTagParameterException;
+
+export type TooManyTagsException = typeof TooManyTagsException.Type;
+
 export const DeleteLexiconInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_String.check(schemaPattern),
+  Struct({
+    Name: Schema_String.check(schemaPattern_3),
   }),
 );
 
 export type DeleteLexiconInput = typeof DeleteLexiconInput.Type;
 
-export const LexiconNotFoundException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-  }),
-);
+export const LexiconNotFoundException = InvalidTagParameterException;
 
 export type LexiconNotFoundException = typeof LexiconNotFoundException.Type;
 
-export const InvalidNextTokenException = LexiconNotFoundException;
+export const DeleteVoiceInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    VoiceId: Schema_String.check(
+      isMinCodePoints(0),
+      isMaxCodePoints(32),
+      schemaPattern_4,
+    ),
+  }),
+);
+
+export type DeleteVoiceInput = typeof DeleteVoiceInput.Type;
+
+export const InvalidNextTokenException = InvalidTagParameterException;
 
 export type InvalidNextTokenException = typeof InvalidNextTokenException.Type;
 
@@ -86,31 +158,32 @@ export type GetLexiconInput = typeof GetLexiconInput.Type;
 
 export const GetSpeechSynthesisTaskInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      TaskId: Schema_String.check(schemaPattern_2),
+    Struct({
+      TaskId: Schema_String.check(schemaPattern_5),
     }),
 );
 
 export type GetSpeechSynthesisTaskInput =
   typeof GetSpeechSynthesisTaskInput.Type;
 
-export const InvalidTaskIdException = LexiconNotFoundException;
+export const InvalidTaskIdException = InvalidTagParameterException;
 
 export type InvalidTaskIdException = typeof InvalidTaskIdException.Type;
 
-export const SynthesisTaskNotFoundException = LexiconNotFoundException;
+export const SynthesisTaskNotFoundException = InvalidTagParameterException;
 
 export type SynthesisTaskNotFoundException =
   typeof SynthesisTaskNotFoundException.Type;
 
+export const GetVoiceInput = DeleteVoiceInput;
+
+export type GetVoiceInput = typeof GetVoiceInput.Type;
+
 export const ListLexiconsInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    NextToken: Schema_optionalKey(
+  Struct({
+    NextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(4096),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
       ),
     ),
   }),
@@ -118,98 +191,97 @@ export const ListLexiconsInput = /* @__PURE__ */ initializeSchema(() =>
 
 export type ListLexiconsInput = typeof ListLexiconsInput.Type;
 
-export const PutLexiconInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_String.check(schemaPattern),
-    Content: Schema_String.annotate({ format: "password" }),
+export const ListTagsForResourceInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ResourceArn: Schema_String.check(isMinLength(1), isMaxCodePoints(1011)),
   }),
 );
 
-export type PutLexiconInput = typeof PutLexiconInput.Type;
+export type ListTagsForResourceInput = typeof ListTagsForResourceInput.Type;
 
-export const InvalidLexiconException = LexiconNotFoundException;
+export const InvalidLexiconException = InvalidTagParameterException;
 
 export type InvalidLexiconException = typeof InvalidLexiconException.Type;
 
-export const LexiconSizeExceededException = LexiconNotFoundException;
+export const LexiconSizeExceededException = InvalidTagParameterException;
 
 export type LexiconSizeExceededException =
   typeof LexiconSizeExceededException.Type;
 
-export const MaxLexemeLengthExceededException = LexiconNotFoundException;
+export const MaxLexemeLengthExceededException = InvalidTagParameterException;
 
 export type MaxLexemeLengthExceededException =
   typeof MaxLexemeLengthExceededException.Type;
 
-export const MaxLexiconsNumberExceededException = LexiconNotFoundException;
+export const MaxLexiconsNumberExceededException = InvalidTagParameterException;
 
 export type MaxLexiconsNumberExceededException =
   typeof MaxLexiconsNumberExceededException.Type;
 
-export const UnsupportedPlsAlphabetException = LexiconNotFoundException;
+export const UnsupportedPlsAlphabetException = InvalidTagParameterException;
 
 export type UnsupportedPlsAlphabetException =
   typeof UnsupportedPlsAlphabetException.Type;
 
-export const UnsupportedPlsLanguageException = LexiconNotFoundException;
+export const UnsupportedPlsLanguageException = InvalidTagParameterException;
 
 export type UnsupportedPlsLanguageException =
   typeof UnsupportedPlsLanguageException.Type;
 
-export const EngineNotSupportedException = LexiconNotFoundException;
+export const EngineNotSupportedException = InvalidTagParameterException;
 
 export type EngineNotSupportedException =
   typeof EngineNotSupportedException.Type;
 
-export const InvalidS3BucketException = LexiconNotFoundException;
+export const InvalidS3BucketException = InvalidTagParameterException;
 
 export type InvalidS3BucketException = typeof InvalidS3BucketException.Type;
 
-export const InvalidS3KeyException = LexiconNotFoundException;
+export const InvalidS3KeyException = InvalidTagParameterException;
 
 export type InvalidS3KeyException = typeof InvalidS3KeyException.Type;
 
-export const InvalidSampleRateException = LexiconNotFoundException;
+export const InvalidSampleRateException = InvalidTagParameterException;
 
 export type InvalidSampleRateException = typeof InvalidSampleRateException.Type;
 
-export const InvalidSnsTopicArnException = LexiconNotFoundException;
+export const InvalidSnsTopicArnException = InvalidTagParameterException;
 
 export type InvalidSnsTopicArnException =
   typeof InvalidSnsTopicArnException.Type;
 
-export const InvalidSsmlException = LexiconNotFoundException;
+export const InvalidSsmlException = InvalidTagParameterException;
 
 export type InvalidSsmlException = typeof InvalidSsmlException.Type;
 
-export const LanguageNotSupportedException = LexiconNotFoundException;
+export const LanguageNotSupportedException = InvalidTagParameterException;
 
 export type LanguageNotSupportedException =
   typeof LanguageNotSupportedException.Type;
 
-export const MarksNotSupportedForFormatException = LexiconNotFoundException;
+export const MarksNotSupportedForFormatException = InvalidTagParameterException;
 
 export type MarksNotSupportedForFormatException =
   typeof MarksNotSupportedForFormatException.Type;
 
 export const SsmlMarksNotSupportedForTextTypeException =
-  LexiconNotFoundException;
+  InvalidTagParameterException;
 
 export type SsmlMarksNotSupportedForTextTypeException =
   typeof SsmlMarksNotSupportedForTextTypeException.Type;
 
-export const TextLengthExceededException = LexiconNotFoundException;
+export const TextLengthExceededException = InvalidTagParameterException;
 
 export type TextLengthExceededException =
   typeof TextLengthExceededException.Type;
 
 export const SynthesizeSpeechOutput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AudioStream: Schema_optionalKey(
+  Struct({
+    AudioStream: optionalKey(
       Schema_Uint8Array.annotate({ expected: "Uint8Array" }),
     ),
-    ContentType: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    RequestCharacters: Schema_optionalKey(
+    ContentType: optionalKey(optionalRestJsonMember(Schema_String)),
+    RequestCharacters: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
@@ -219,13 +291,56 @@ export const SynthesizeSpeechOutput = /* @__PURE__ */ initializeSchema(() =>
 
 export type SynthesizeSpeechOutput = typeof SynthesizeSpeechOutput.Type;
 
+export const UntagResourceInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ResourceArn: Schema_String.check(isMinLength(1), isMaxCodePoints(1011)),
+    TagKeys: Schema_Array(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    ).check(isMinLength(1), isMaxLength(200)),
+  }),
+);
+
+export type UntagResourceInput = typeof UntagResourceInput.Type;
+
+export const CustomVoiceLanguageCode = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "CustomVoiceLanguageCode" }),
+);
+
+export type CustomVoiceLanguageCode = typeof CustomVoiceLanguageCode.Type;
+
+export const TagMap = /* @__PURE__ */ initializeSchema(() =>
+  Schema_Record(
+    Schema_String,
+    Schema_String.check(isMinCodePoints(0), isMaxCodePoints(256)),
+  ).check(
+    isMinProperties(1).annotate({ expected: "a value with at least 1 entry" }),
+    isMaxProperties(200).annotate({
+      expected: "a value with at most 200 entries",
+    }),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    ).annotate({
+      identifier: "TagMap",
+      expected: "an object with property names matching the schema",
+    }),
+  ),
+);
+
+export type TagMap = typeof TagMap.Type;
+
 export const ServiceFailureException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ServiceFailureException" }),
 );
 
 export type ServiceFailureException = typeof ServiceFailureException.Type;
+
+export const ResourceType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "ResourceType" }),
+);
+
+export type ResourceType = typeof ResourceType.Type;
 
 export const Engine = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "Engine" }),
@@ -240,12 +355,12 @@ export const LanguageCode = /* @__PURE__ */ initializeSchema(() =>
 export type LanguageCode = typeof LanguageCode.Type;
 
 export const Lexicon = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Content: Schema_optionalKey(
+  Struct({
+    Content: optionalKey(
       optionalRestJsonMember(Schema_String.annotate({ format: "password" })),
     ),
-    Name: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern)),
+    Name: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
   }).annotate({ identifier: "Lexicon" }),
 );
@@ -283,16 +398,16 @@ export const TextType = /* @__PURE__ */ initializeSchema(() =>
 export type TextType = typeof TextType.Type;
 
 export const AudioEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    AudioChunk: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    AudioChunk: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "AudioEvent" }),
 );
 
 export type AudioEvent = typeof AudioEvent.Type;
 
 export const StreamClosedEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    RequestCharacters: Schema_optionalKey(
+  Struct({
+    RequestCharacters: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
@@ -302,20 +417,45 @@ export const StreamClosedEvent = /* @__PURE__ */ initializeSchema(() =>
 
 export type StreamClosedEvent = typeof StreamClosedEvent.Type;
 
+export const EncryptionContext = /* @__PURE__ */ initializeSchema(() =>
+  Schema_Record(
+    Schema_String,
+    Schema_String.check(isMinLength(1), isMaxCodePoints(256)),
+  ).check(
+    isMinProperties(0).annotate({
+      expected: "a value with at least 0 entries",
+    }),
+    isMaxProperties(10).annotate({
+      expected: "a value with at most 10 entries",
+    }),
+    isPropertyNames(
+      Schema_String.check(isMinLength(1), isMaxCodePoints(128)),
+    ).annotate({
+      identifier: "EncryptionContext",
+      expected: "an object with property names matching the schema",
+    }),
+  ),
+);
+
+export type EncryptionContext = typeof EncryptionContext.Type;
+
 export const Gender = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "Gender" }),
 );
 
 export type Gender = typeof Gender.Type;
 
-export const CloseStreamEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Record(
-    Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
-  ).annotate({ identifier: "CloseStreamEvent" }),
+export const VoiceOrigin = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "VoiceOrigin" }),
 );
 
-export type CloseStreamEvent = typeof CloseStreamEvent.Type;
+export type VoiceOrigin = typeof VoiceOrigin.Type;
+
+export const VoiceStatus = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "VoiceStatus" }),
+);
+
+export type VoiceStatus = typeof VoiceStatus.Type;
 
 export const QuotaCode = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "QuotaCode" }),
@@ -330,9 +470,9 @@ export const ServiceCode = /* @__PURE__ */ initializeSchema(() =>
 export type ServiceCode = typeof ServiceCode.Type;
 
 export const ThrottlingReason = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    reason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    resource: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+  Struct({
+    reason: optionalKey(optionalRestJsonMember(Schema_String)),
+    resource: optionalKey(optionalRestJsonMember(Schema_String)),
   }).annotate({ identifier: "ThrottlingReason" }),
 );
 
@@ -345,7 +485,7 @@ export const ValidationExceptionReason = /* @__PURE__ */ initializeSchema(() =>
 export type ValidationExceptionReason = typeof ValidationExceptionReason.Type;
 
 export const ValidationExceptionField = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     name: Schema_String,
     message: Schema_String,
   }).annotate({ identifier: "ValidationExceptionField" }),
@@ -353,9 +493,45 @@ export const ValidationExceptionField = /* @__PURE__ */ initializeSchema(() =>
 
 export type ValidationExceptionField = typeof ValidationExceptionField.Type;
 
+export const CloseStreamEvent = /* @__PURE__ */ initializeSchema(() =>
+  Schema_Record(
+    Schema_String,
+    Json.annotate({ expected: "JSON value" }),
+  ).annotate({ identifier: "CloseStreamEvent" }),
+);
+
+export type CloseStreamEvent = typeof CloseStreamEvent.Type;
+
+export const AudioFormat = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "AudioFormat" }),
+);
+
+export type AudioFormat = typeof AudioFormat.Type;
+
+export const RecordingData = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    S3Url: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinCodePoints(0),
+          isMaxCodePoints(1024),
+          schemaPattern_11,
+        ),
+      ),
+    ),
+    Bytes: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(5242880)),
+      ),
+    ),
+  }).annotate({ identifier: "RecordingData" }),
+);
+
+export type RecordingData = typeof RecordingData.Type;
+
 export const FlushStreamConfiguration = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Force: Schema_optionalKey(
+  Struct({
+    Force: optionalKey(
       optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
   }).annotate({ identifier: "FlushStreamConfiguration" }),
@@ -363,19 +539,59 @@ export const FlushStreamConfiguration = /* @__PURE__ */ initializeSchema(() =>
 
 export type FlushStreamConfiguration = typeof FlushStreamConfiguration.Type;
 
+export const ListTagsForResourceResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      Tags: optionalKey(optionalRestJsonMember(TagMap)),
+    }),
+  );
+
+export type ListTagsForResourceResponseContent =
+  typeof ListTagsForResourceResponseContent.Type;
+
+export const PutLexiconInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: Schema_String.check(schemaPattern_3),
+    Content: Schema_String.annotate({ format: "password" }),
+    Tags: optionalKey(optionalRestJsonMember(TagMap)),
+  }),
+);
+
+export type PutLexiconInput = typeof PutLexiconInput.Type;
+
+export const TagResourceInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    ResourceArn: Schema_String.check(isMinLength(1), isMaxCodePoints(1011)),
+    Tags: TagMap,
+  }),
+);
+
+export type TagResourceInput = typeof TagResourceInput.Type;
+
+export const ConflictException = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    message: Schema_String,
+    resourceId: Schema_String,
+    resourceType: ResourceType,
+  }),
+);
+
+export type ConflictException = typeof ConflictException.Type;
+
+export const ResourceNotFoundException = ConflictException;
+
+export type ResourceNotFoundException = typeof ResourceNotFoundException.Type;
+
 export const DescribeVoicesInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Engine: Schema_optionalKey(optionalRestJsonMember(Engine)),
-    LanguageCode: Schema_optionalKey(optionalRestJsonMember(LanguageCode)),
-    IncludeAdditionalLanguageCodes: Schema_optionalKey(
+  Struct({
+    Engine: optionalKey(optionalRestJsonMember(Engine)),
+    LanguageCode: optionalKey(optionalRestJsonMember(LanguageCode)),
+    IncludeAdditionalLanguageCodes: optionalKey(
       optionalRestJsonMember(Schema_Boolean.annotate({ default: false })),
     ),
-    NextToken: Schema_optionalKey(
+    NextToken: optionalKey(
       optionalRestJsonMember(
-        Schema_String.check(
-          Schema_isMinCodePoints(0),
-          Schema_isMaxCodePoints(4096),
-        ),
+        Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
       ),
     ),
   }),
@@ -384,21 +600,21 @@ export const DescribeVoicesInput = /* @__PURE__ */ initializeSchema(() =>
 export type DescribeVoicesInput = typeof DescribeVoicesInput.Type;
 
 export const LexiconAttributes = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Alphabet: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    LanguageCode: Schema_optionalKey(optionalRestJsonMember(LanguageCode)),
-    LastModified: Schema_optionalKey(
+  Struct({
+    Alphabet: optionalKey(optionalRestJsonMember(Schema_String)),
+    LanguageCode: optionalKey(optionalRestJsonMember(LanguageCode)),
+    LastModified: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    LexiconArn: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    LexemesCount: Schema_optionalKey(
+    LexiconArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    LexemesCount: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
     ),
-    Size: Schema_optionalKey(
+    Size: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
@@ -410,29 +626,26 @@ export type LexiconAttributes = typeof LexiconAttributes.Type;
 
 export const ListSpeechSynthesisTasksInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      MaxResults: Schema_optionalKey(
+    Struct({
+      MaxResults: optionalKey(
         optionalRestJsonMember(
           Schema_Number.check(
             Schema_isFinite(),
-            Schema_isGreaterThanOrEqualTo(1).annotate({
+            isGreaterThanOrEqualTo(1).annotate({
               expected: "a value greater than or equal to 1",
             }),
-            Schema_isLessThanOrEqualTo(100).annotate({
+            isLessThanOrEqualTo(100).annotate({
               expected: "a value less than or equal to 100",
             }),
           ),
         ),
       ),
-      NextToken: Schema_optionalKey(
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
-      Status: Schema_optionalKey(optionalRestJsonMember(TaskStatus)),
+      Status: optionalKey(optionalRestJsonMember(TaskStatus)),
     }),
 );
 
@@ -441,36 +654,33 @@ export type ListSpeechSynthesisTasksInput =
 
 export const StartSpeechSynthesisTaskInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Engine: Schema_optionalKey(optionalRestJsonMember(Engine)),
-      LanguageCode: Schema_optionalKey(optionalRestJsonMember(LanguageCode)),
-      LexiconNames: Schema_optionalKey(
+    Struct({
+      Engine: optionalKey(optionalRestJsonMember(Engine)),
+      LanguageCode: optionalKey(optionalRestJsonMember(LanguageCode)),
+      LexiconNames: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Schema_String.check(schemaPattern)).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(5),
+          Schema_Array(Schema_String.check(schemaPattern_3)).check(
+            isMinLength(0),
+            isMaxLength(5),
           ),
         ),
       ),
       OutputFormat: OutputFormat,
-      OutputS3BucketName: Schema_String.check(schemaPattern_3),
-      OutputS3KeyPrefix: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String.check(schemaPattern_4)),
+      OutputS3BucketName: Schema_String.check(schemaPattern_6),
+      OutputS3KeyPrefix: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_7)),
       ),
-      SampleRate: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-      SnsTopicArn: Schema_optionalKey(
-        optionalRestJsonMember(Schema_String.check(schemaPattern_5)),
+      SampleRate: optionalKey(optionalRestJsonMember(Schema_String)),
+      SnsTopicArn: optionalKey(
+        optionalRestJsonMember(Schema_String.check(schemaPattern_8)),
       ),
-      SpeechMarkTypes: Schema_optionalKey(
+      SpeechMarkTypes: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(SpeechMarkType).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(4),
-          ),
+          Schema_Array(SpeechMarkType).check(isMinLength(0), isMaxLength(4)),
         ),
       ),
       Text: Schema_String,
-      TextType: Schema_optionalKey(optionalRestJsonMember(TextType)),
+      TextType: optionalKey(optionalRestJsonMember(TextType)),
       VoiceId: VoiceId,
     }),
 );
@@ -479,29 +689,26 @@ export type StartSpeechSynthesisTaskInput =
   typeof StartSpeechSynthesisTaskInput.Type;
 
 export const SynthesizeSpeechInput = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Engine: Schema_optionalKey(optionalRestJsonMember(Engine)),
-    LanguageCode: Schema_optionalKey(optionalRestJsonMember(LanguageCode)),
-    LexiconNames: Schema_optionalKey(
+  Struct({
+    Engine: optionalKey(optionalRestJsonMember(Engine)),
+    LanguageCode: optionalKey(optionalRestJsonMember(LanguageCode)),
+    LexiconNames: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(Schema_String.check(schemaPattern)).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(5),
+        Schema_Array(Schema_String.check(schemaPattern_3)).check(
+          isMinLength(0),
+          isMaxLength(5),
         ),
       ),
     ),
     OutputFormat: OutputFormat,
-    SampleRate: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    SpeechMarkTypes: Schema_optionalKey(
+    SampleRate: optionalKey(optionalRestJsonMember(Schema_String)),
+    SpeechMarkTypes: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(SpeechMarkType).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(4),
-        ),
+        Schema_Array(SpeechMarkType).check(isMinLength(0), isMaxLength(4)),
       ),
     ),
     Text: Schema_String,
-    TextType: Schema_optionalKey(optionalRestJsonMember(TextType)),
+    TextType: optionalKey(optionalRestJsonMember(TextType)),
     VoiceId: VoiceId,
   }),
 );
@@ -509,74 +716,66 @@ export const SynthesizeSpeechInput = /* @__PURE__ */ initializeSchema(() =>
 export type SynthesizeSpeechInput = typeof SynthesizeSpeechInput.Type;
 
 export const SynthesisTask = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Engine: Schema_optionalKey(optionalRestJsonMember(Engine)),
-    TaskId: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_2)),
+  Struct({
+    Engine: optionalKey(optionalRestJsonMember(Engine)),
+    TaskId: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_5)),
     ),
-    TaskStatus: Schema_optionalKey(optionalRestJsonMember(TaskStatus)),
-    TaskStatusReason: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    OutputUri: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    CreationTime: Schema_optionalKey(
+    TaskStatus: optionalKey(optionalRestJsonMember(TaskStatus)),
+    TaskStatusReason: optionalKey(optionalRestJsonMember(Schema_String)),
+    OutputUri: optionalKey(optionalRestJsonMember(Schema_String)),
+    CreationTime: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
       ),
     ),
-    RequestCharacters: Schema_optionalKey(
+    RequestCharacters: optionalKey(
       optionalRestJsonMember(
         Schema_Number.annotate({ default: 0 }).check(Schema_isFinite()),
       ),
     ),
-    SnsTopicArn: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern_5)),
+    SnsTopicArn: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_8)),
     ),
-    LexiconNames: Schema_optionalKey(
+    LexiconNames: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(Schema_String.check(schemaPattern)).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(5),
+        Schema_Array(Schema_String.check(schemaPattern_3)).check(
+          isMinLength(0),
+          isMaxLength(5),
         ),
       ),
     ),
-    OutputFormat: Schema_optionalKey(optionalRestJsonMember(OutputFormat)),
-    SampleRate: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    SpeechMarkTypes: Schema_optionalKey(
+    OutputFormat: optionalKey(optionalRestJsonMember(OutputFormat)),
+    SampleRate: optionalKey(optionalRestJsonMember(Schema_String)),
+    SpeechMarkTypes: optionalKey(
       optionalRestJsonMember(
-        Schema_Array(SpeechMarkType).check(
-          Schema_isMinLength(0),
-          Schema_isMaxLength(4),
-        ),
+        Schema_Array(SpeechMarkType).check(isMinLength(0), isMaxLength(4)),
       ),
     ),
-    TextType: Schema_optionalKey(optionalRestJsonMember(TextType)),
-    VoiceId: Schema_optionalKey(optionalRestJsonMember(VoiceId)),
-    LanguageCode: Schema_optionalKey(optionalRestJsonMember(LanguageCode)),
+    TextType: optionalKey(optionalRestJsonMember(TextType)),
+    VoiceId: optionalKey(optionalRestJsonMember(VoiceId)),
+    LanguageCode: optionalKey(optionalRestJsonMember(LanguageCode)),
   }).annotate({ identifier: "SynthesisTask" }),
 );
 
 export type SynthesisTask = typeof SynthesisTask.Type;
 
-export const Voice = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Gender: Schema_optionalKey(optionalRestJsonMember(Gender)),
-    Id: Schema_optionalKey(optionalRestJsonMember(VoiceId)),
-    LanguageCode: Schema_optionalKey(optionalRestJsonMember(LanguageCode)),
-    LanguageName: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    Name: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    AdditionalLanguageCodes: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(LanguageCode)),
+export const CustomerManagedEncryption = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    KmsKeyArn: Schema_String.check(
+      isMinCodePoints(20),
+      isMaxCodePoints(2048),
+      schemaPattern_9,
     ),
-    SupportedEngines: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(Engine)),
-    ),
-  }).annotate({ identifier: "Voice" }),
+    EncryptionContext: optionalKey(optionalRestJsonMember(EncryptionContext)),
+  }).annotate({ identifier: "CustomerManagedEncryption" }),
 );
 
-export type Voice = typeof Voice.Type;
+export type CustomerManagedEncryption = typeof CustomerManagedEncryption.Type;
 
 export const ServiceQuotaExceededException = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       message: Schema_String,
       quotaCode: QuotaCode,
       serviceCode: ServiceCode,
@@ -587,9 +786,9 @@ export type ServiceQuotaExceededException =
   typeof ServiceQuotaExceededException.Type;
 
 export const ThrottlingException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    message: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    throttlingReasons: Schema_optionalKey(
+  Struct({
+    message: optionalKey(optionalRestJsonMember(Schema_String)),
+    throttlingReasons: optionalKey(
       optionalRestJsonMember(Schema_Array(ThrottlingReason)),
     ),
   }).annotate({ identifier: "ThrottlingException" }),
@@ -598,10 +797,10 @@ export const ThrottlingException = /* @__PURE__ */ initializeSchema(() =>
 export type ThrottlingException = typeof ThrottlingException.Type;
 
 export const ValidationException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
     reason: ValidationExceptionReason,
-    fields: Schema_optionalKey(
+    fields: optionalKey(
       optionalRestJsonMember(Schema_Array(ValidationExceptionField)),
     ),
   }).annotate({ identifier: "ValidationException" }),
@@ -609,11 +808,20 @@ export const ValidationException = /* @__PURE__ */ initializeSchema(() =>
 
 export type ValidationException = typeof ValidationException.Type;
 
+export const Recording = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Format: AudioFormat,
+    Data: RecordingData,
+  }).annotate({ identifier: "Recording" }),
+);
+
+export type Recording = typeof Recording.Type;
+
 export const TextEvent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     Text: Schema_String,
-    TextType: Schema_optionalKey(optionalRestJsonMember(TextType)),
-    FlushStreamConfiguration: Schema_optionalKey(
+    TextType: optionalKey(optionalRestJsonMember(TextType)),
+    FlushStreamConfiguration: optionalKey(
       optionalRestJsonMember(FlushStreamConfiguration),
     ),
   }).annotate({ identifier: "TextEvent" }),
@@ -622,22 +830,20 @@ export const TextEvent = /* @__PURE__ */ initializeSchema(() =>
 export type TextEvent = typeof TextEvent.Type;
 
 export const GetLexiconResponseContent = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Lexicon: Schema_optionalKey(optionalRestJsonMember(Lexicon)),
-    LexiconAttributes: Schema_optionalKey(
-      optionalRestJsonMember(LexiconAttributes),
-    ),
+  Struct({
+    Lexicon: optionalKey(optionalRestJsonMember(Lexicon)),
+    LexiconAttributes: optionalKey(optionalRestJsonMember(LexiconAttributes)),
   }),
 );
 
 export type GetLexiconResponseContent = typeof GetLexiconResponseContent.Type;
 
 export const LexiconDescription = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    Name: Schema_optionalKey(
-      optionalRestJsonMember(Schema_String.check(schemaPattern)),
+  Struct({
+    Name: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_3)),
     ),
-    Attributes: Schema_optionalKey(optionalRestJsonMember(LexiconAttributes)),
+    Attributes: optionalKey(optionalRestJsonMember(LexiconAttributes)),
   }).annotate({ identifier: "LexiconDescription" }),
 );
 
@@ -645,8 +851,8 @@ export type LexiconDescription = typeof LexiconDescription.Type;
 
 export const GetSpeechSynthesisTaskResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      SynthesisTask: Schema_optionalKey(optionalRestJsonMember(SynthesisTask)),
+    Struct({
+      SynthesisTask: optionalKey(optionalRestJsonMember(SynthesisTask)),
     }),
   );
 
@@ -655,16 +861,13 @@ export type GetSpeechSynthesisTaskResponseContent =
 
 export const ListSpeechSynthesisTasksResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      NextToken: Schema_optionalKey(
+    Struct({
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
-      SynthesisTasks: Schema_optionalKey(
+      SynthesisTasks: optionalKey(
         optionalRestJsonMember(Schema_Array(SynthesisTask)),
       ),
     }),
@@ -679,44 +882,26 @@ export const StartSpeechSynthesisTaskResponseContent =
 export type StartSpeechSynthesisTaskResponseContent =
   typeof StartSpeechSynthesisTaskResponseContent.Type;
 
-export const DescribeVoicesResponseContent = /* @__PURE__ */ initializeSchema(
-  () =>
-    Schema_Struct({
-      Voices: Schema_optionalKey(optionalRestJsonMember(Schema_Array(Voice))),
-      NextToken: Schema_optionalKey(
-        optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
-        ),
-      ),
-    }),
-);
-
-export type DescribeVoicesResponseContent =
-  typeof DescribeVoicesResponseContent.Type;
-
 export const StartSpeechSynthesisStreamEventStream =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           AudioEvent: AudioEvent,
         }).annotate({ title: "AudioEvent" }),
-        Schema_Struct({
+        Struct({
           StreamClosedEvent: StreamClosedEvent,
         }).annotate({ title: "StreamClosedEvent" }),
-        Schema_Struct({
+        Struct({
           ValidationException: ValidationException,
         }).annotate({ title: "ValidationException" }),
-        Schema_Struct({
+        Struct({
           ServiceQuotaExceededException: ServiceQuotaExceededException,
         }).annotate({ title: "ServiceQuotaExceededException" }),
-        Schema_Struct({
+        Struct({
           ServiceFailureException: ServiceFailureException,
         }).annotate({ title: "ServiceFailureException" }),
-        Schema_Struct({
+        Struct({
           ThrottlingException: ThrottlingException,
         }).annotate({ title: "ThrottlingException" }),
       ],
@@ -729,14 +914,22 @@ export const StartSpeechSynthesisStreamEventStream =
 export type StartSpeechSynthesisStreamEventStream =
   typeof StartSpeechSynthesisStreamEventStream.Type;
 
+export const VoiceCreationData = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Recordings: Schema_Array(Recording).check(isMinLength(1), isMaxLength(10)),
+  }).annotate({ identifier: "VoiceCreationData" }),
+);
+
+export type VoiceCreationData = typeof VoiceCreationData.Type;
+
 export const StartSpeechSynthesisStreamActionStream =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Union(
+    Union(
       [
-        Schema_Struct({
+        Struct({
           TextEvent: TextEvent,
         }).annotate({ title: "TextEvent" }),
-        Schema_Struct({
+        Struct({
           CloseStreamEvent: CloseStreamEvent,
         }).annotate({ title: "CloseStreamEvent" }),
       ],
@@ -751,16 +944,13 @@ export type StartSpeechSynthesisStreamActionStream =
 
 export const ListLexiconsResponseContent = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
-      Lexicons: Schema_optionalKey(
+    Struct({
+      Lexicons: optionalKey(
         optionalRestJsonMember(Schema_Array(LexiconDescription)),
       ),
-      NextToken: Schema_optionalKey(
+      NextToken: optionalKey(
         optionalRestJsonMember(
-          Schema_String.check(
-            Schema_isMinCodePoints(0),
-            Schema_isMaxCodePoints(4096),
-          ),
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
         ),
       ),
     }),
@@ -771,8 +961,8 @@ export type ListLexiconsResponseContent =
 
 export const StartSpeechSynthesisStreamOutput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      EventStream: Schema_optionalKey(
+    Struct({
+      EventStream: optionalKey(
         optionalRestJsonMember(StartSpeechSynthesisStreamEventStream),
       ),
     }),
@@ -781,23 +971,82 @@ export const StartSpeechSynthesisStreamOutput =
 export type StartSpeechSynthesisStreamOutput =
   typeof StartSpeechSynthesisStreamOutput.Type;
 
+export const CreateVoiceInput = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Name: Schema_String.check(
+      isMinLength(1),
+      isMaxCodePoints(64),
+      schemaPattern,
+    ),
+    LanguageCode: CustomVoiceLanguageCode,
+    TermsAccepted: Schema_Boolean.annotate({ default: false }),
+    VoiceCreationData: VoiceCreationData,
+    CustomerManagedEncryption: optionalKey(
+      optionalRestJsonMember(CustomerManagedEncryption),
+    ),
+    Tags: optionalKey(optionalRestJsonMember(TagMap)),
+    ClientToken: optionalKey(
+      optionalRestJsonMember(
+        Schema_String.check(
+          isMinLength(1),
+          isMaxCodePoints(64),
+          schemaPattern_2,
+        ),
+      ),
+    ),
+  }),
+);
+
+export type CreateVoiceInput = typeof CreateVoiceInput.Type;
+
+export const Voice = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Arn: optionalKey(
+      optionalRestJsonMember(Schema_String.check(schemaPattern_10)),
+    ),
+    Gender: optionalKey(optionalRestJsonMember(Gender)),
+    Id: optionalKey(optionalRestJsonMember(VoiceId)),
+    LanguageCode: optionalKey(optionalRestJsonMember(LanguageCode)),
+    LanguageName: optionalKey(optionalRestJsonMember(Schema_String)),
+    Name: optionalKey(optionalRestJsonMember(Schema_String)),
+    Origin: optionalKey(optionalRestJsonMember(VoiceOrigin)),
+    Status: optionalKey(optionalRestJsonMember(VoiceStatus)),
+    StatusReason: optionalKey(optionalRestJsonMember(Schema_String)),
+    AdditionalLanguageCodes: optionalKey(
+      optionalRestJsonMember(Schema_Array(LanguageCode)),
+    ),
+    SupportedEngines: optionalKey(optionalRestJsonMember(Schema_Array(Engine))),
+    VoiceCreationData: optionalKey(optionalRestJsonMember(VoiceCreationData)),
+    CustomerManagedEncryption: optionalKey(
+      optionalRestJsonMember(CustomerManagedEncryption),
+    ),
+    CreationTime: optionalKey(
+      optionalRestJsonMember(
+        Schema_Number.annotate({ format: "double" }).check(Schema_isFinite()),
+      ),
+    ),
+  }).annotate({ identifier: "Voice" }),
+);
+
+export type Voice = typeof Voice.Type;
+
 export const StartSpeechSynthesisStreamInput = /* @__PURE__ */ initializeSchema(
   () =>
-    Schema_Struct({
+    Struct({
       Engine: Engine,
-      LanguageCode: Schema_optionalKey(optionalRestJsonMember(LanguageCode)),
-      LexiconNames: Schema_optionalKey(
+      LanguageCode: optionalKey(optionalRestJsonMember(LanguageCode)),
+      LexiconNames: optionalKey(
         optionalRestJsonMember(
-          Schema_Array(Schema_String.check(schemaPattern)).check(
-            Schema_isMinLength(0),
-            Schema_isMaxLength(5),
+          Schema_Array(Schema_String.check(schemaPattern_3)).check(
+            isMinLength(0),
+            isMaxLength(5),
           ),
         ),
       ),
       OutputFormat: OutputFormat,
-      SampleRate: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      SampleRate: optionalKey(optionalRestJsonMember(Schema_String)),
       VoiceId: VoiceId,
-      ActionStream: Schema_optionalKey(
+      ActionStream: optionalKey(
         awsEventStreamInput(StartSpeechSynthesisStreamActionStream),
       ),
     }),
@@ -805,3 +1054,30 @@ export const StartSpeechSynthesisStreamInput = /* @__PURE__ */ initializeSchema(
 
 export type StartSpeechSynthesisStreamInput =
   typeof StartSpeechSynthesisStreamInput.Type;
+
+export const CreateVoiceResponseContent = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    Voice: optionalKey(optionalRestJsonMember(Voice)),
+  }),
+);
+
+export type CreateVoiceResponseContent = typeof CreateVoiceResponseContent.Type;
+
+export const DescribeVoicesResponseContent = /* @__PURE__ */ initializeSchema(
+  () =>
+    Struct({
+      Voices: optionalKey(optionalRestJsonMember(Schema_Array(Voice))),
+      NextToken: optionalKey(
+        optionalRestJsonMember(
+          Schema_String.check(isMinCodePoints(0), isMaxCodePoints(4096)),
+        ),
+      ),
+    }),
+);
+
+export type DescribeVoicesResponseContent =
+  typeof DescribeVoicesResponseContent.Type;
+
+export const GetVoiceResponseContent = CreateVoiceResponseContent;
+
+export type GetVoiceResponseContent = typeof GetVoiceResponseContent.Type;

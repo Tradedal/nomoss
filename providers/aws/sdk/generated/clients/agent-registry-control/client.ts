@@ -3,44 +3,64 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  ConflictException as Schemas_ConflictException,
-  CreateRegistryRecordRequest as Schemas_CreateRegistryRecordRequest,
-  CreateRegistryRecordResponseContent as Schemas_CreateRegistryRecordResponseContent,
-  CreateRegistryRequest as Schemas_CreateRegistryRequest,
-  CreateRegistryResponseContent as Schemas_CreateRegistryResponseContent,
-  DeleteRegistryRecordRequest as Schemas_DeleteRegistryRecordRequest,
-  DeleteRegistryRequest as Schemas_DeleteRegistryRequest,
-  DeleteRegistryResponseContent as Schemas_DeleteRegistryResponseContent,
-  GetRegistryRecordRequest as Schemas_GetRegistryRecordRequest,
-  GetRegistryRecordResponseContent as Schemas_GetRegistryRecordResponseContent,
-  GetRegistryRequest as Schemas_GetRegistryRequest,
-  GetRegistryResponseContent as Schemas_GetRegistryResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListRegistriesRequest as Schemas_ListRegistriesRequest,
-  ListRegistriesResponseContent as Schemas_ListRegistriesResponseContent,
-  ListRegistryRecordsRequest as Schemas_ListRegistryRecordsRequest,
-  ListRegistryRecordsResponseContent as Schemas_ListRegistryRecordsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  SubmitRegistryRecordForApprovalRequest as Schemas_SubmitRegistryRecordForApprovalRequest,
-  SubmitRegistryRecordForApprovalResponseContent as Schemas_SubmitRegistryRecordForApprovalResponseContent,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateRegistryRecordRequest as Schemas_UpdateRegistryRecordRequest,
-  UpdateRegistryRecordResponseContent as Schemas_UpdateRegistryRecordResponseContent,
-  UpdateRegistryRecordStatusRequest as Schemas_UpdateRegistryRecordStatusRequest,
-  UpdateRegistryRecordStatusResponseContent as Schemas_UpdateRegistryRecordStatusResponseContent,
-  UpdateRegistryRequest as Schemas_UpdateRegistryRequest,
-  UpdateRegistryResponseContent as Schemas_UpdateRegistryResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  AssociatePublisherRequest,
+  AssociatePublisherResponseContent,
+  ConflictException,
+  CreatePublisherRequest,
+  CreatePublisherResponseContent,
+  CreateRegistryRecordRequest,
+  CreateRegistryRecordResponseContent,
+  CreateRegistryRequest,
+  CreateRegistryResponseContent,
+  DeletePublisherRequest,
+  DeleteRegistryRecordRequest,
+  DeleteRegistryRequest,
+  DeleteRegistryResponseContent,
+  DependencyException,
+  DisassociatePublisherRequest,
+  GetPublisherRequest,
+  GetPublisherResponseContent,
+  GetRegistryRecordRequest,
+  GetRegistryRecordResponseContent,
+  GetRegistryRequest,
+  GetRegistryResponseContent,
+  InternalServerException,
+  ListPublisherAssociationsRequest,
+  ListPublisherAssociationsResponseContent,
+  ListPublishersRequest,
+  ListPublishersResponseContent,
+  ListRegistriesRequest,
+  ListRegistriesResponseContent,
+  ListRegistryRecordsRequest,
+  ListRegistryRecordsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  QuarantineRegisteredWorkloadRequest,
+  QuarantineRegisteredWorkloadResponseContent,
+  ResourceNotFoundException,
+  ServiceQuotaExceededException,
+  SubmitRegistryRecordForApprovalRequest,
+  SubmitRegistryRecordForApprovalResponseContent,
+  TagResourceRequest,
+  ThrottlingException,
+  UnquarantineRegisteredWorkloadRequest,
+  UnquarantineRegisteredWorkloadResponseContent,
+  UntagResourceRequest,
+  UpdatePublisherAssociationApprovalStatusRequest,
+  UpdateRegistryRecordRequest,
+  UpdateRegistryRecordResponseContent,
+  UpdateRegistryRecordStatusRequest,
+  UpdateRegistryRecordStatusResponseContent,
+  UpdateRegistryRequest,
+  UpdateRegistryResponseContent,
+  ValidatePublisherRequest,
+  ValidatePublisherResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const agentRegistryControlService: AwsServiceDefinition = {
@@ -86,44 +106,109 @@ export const agentRegistryControlService: AwsServiceDefinition = {
 const agentRegistryControlErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const agentRegistryControlErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
+};
+
+const agentRegistryControlErrorDependencyException = {
+  name: "DependencyException",
+  retryable: {},
+  schema: DependencyException,
 };
 
 const agentRegistryControlErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const agentRegistryControlErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const agentRegistryControlErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const agentRegistryControlErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const agentRegistryControlErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
+
+const associatePublisherOperation = () =>
+  ({
+    name: "AssociatePublisher",
+    method: "POST",
+    path: "/associations",
+    idempotencyTokens: ["clientToken"],
+    rest: {
+      status: 201,
+    },
+    requestFields: {
+      payload: AssociatePublisherRequest.mapFields(
+        pick([
+          "clientToken",
+          "subdomain",
+          "recordArn",
+          "categories",
+          "publisherArn",
+        ]),
+      ),
+    },
+    input: AssociatePublisherRequest,
+    output: AssociatePublisherResponseContent,
+    errors: [
+      agentRegistryControlErrorAccessDeniedException,
+      agentRegistryControlErrorConflictException,
+      agentRegistryControlErrorDependencyException,
+      agentRegistryControlErrorInternalServerException,
+      agentRegistryControlErrorServiceQuotaExceededException,
+      agentRegistryControlErrorThrottlingException,
+      agentRegistryControlErrorValidationException,
+    ],
+  }) as const;
+
+const createPublisherOperation = () =>
+  ({
+    name: "CreatePublisher",
+    method: "POST",
+    path: "/publishers",
+    idempotencyTokens: ["clientToken"],
+    rest: {
+      status: 201,
+    },
+    requestFields: {
+      payload: CreatePublisherRequest.mapFields(
+        pick(["clientToken", "value", "tags"]),
+      ),
+    },
+    input: CreatePublisherRequest,
+    output: CreatePublisherResponseContent,
+    errors: [
+      agentRegistryControlErrorAccessDeniedException,
+      agentRegistryControlErrorConflictException,
+      agentRegistryControlErrorInternalServerException,
+      agentRegistryControlErrorServiceQuotaExceededException,
+      agentRegistryControlErrorThrottlingException,
+      agentRegistryControlErrorValidationException,
+    ],
+  }) as const;
 
 const createRegistryOperation = () =>
   ({
@@ -135,8 +220,8 @@ const createRegistryOperation = () =>
       status: 202,
     },
     requestFields: {
-      payload: Schemas_CreateRegistryRequest.mapFields(
-        FxStruct_pick([
+      payload: CreateRegistryRequest.mapFields(
+        pick([
           "discoveryConfiguration",
           "customMetadataSchemaConfiguration",
           "clientToken",
@@ -144,13 +229,14 @@ const createRegistryOperation = () =>
           "name",
           "description",
           "encryptionConfiguration",
+          "recordVisibilityConfiguration",
           "approvalConfiguration",
           "tags",
         ]),
       ),
     },
-    input: Schemas_CreateRegistryRequest,
-    output: Schemas_CreateRegistryResponseContent,
+    input: CreateRegistryRequest,
+    output: CreateRegistryResponseContent,
     errors: [
       agentRegistryControlErrorAccessDeniedException,
       agentRegistryControlErrorConflictException,
@@ -171,11 +257,10 @@ const createRegistryRecordOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_CreateRegistryRecordRequest.mapFields(
-        FxStruct_pick(["registryId"]),
-      ),
-      payload: Schemas_CreateRegistryRecordRequest.mapFields(
-        FxStruct_pick([
+      params: CreateRegistryRecordRequest.mapFields(pick(["registryId"])),
+      payload: CreateRegistryRecordRequest.mapFields(
+        pick([
+          "artifact",
           "descriptors",
           "recordVersion",
           "provenance",
@@ -189,14 +274,37 @@ const createRegistryRecordOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateRegistryRecordRequest,
-    output: Schemas_CreateRegistryRecordResponseContent,
+    input: CreateRegistryRecordRequest,
+    output: CreateRegistryRecordResponseContent,
     errors: [
       agentRegistryControlErrorAccessDeniedException,
       agentRegistryControlErrorConflictException,
       agentRegistryControlErrorInternalServerException,
       agentRegistryControlErrorResourceNotFoundException,
       agentRegistryControlErrorServiceQuotaExceededException,
+      agentRegistryControlErrorThrottlingException,
+      agentRegistryControlErrorValidationException,
+    ],
+  }) as const;
+
+const deletePublisherOperation = () =>
+  ({
+    name: "DeletePublisher",
+    method: "DELETE",
+    path: "/publishers/:publisherArn",
+    rest: {
+      status: 204,
+    },
+    requestFields: {
+      params: DeletePublisherRequest.mapFields(pick(["publisherArn"])),
+    },
+    input: DeletePublisherRequest,
+    output: Empty(204),
+    errors: [
+      agentRegistryControlErrorAccessDeniedException,
+      agentRegistryControlErrorConflictException,
+      agentRegistryControlErrorInternalServerException,
+      agentRegistryControlErrorResourceNotFoundException,
       agentRegistryControlErrorThrottlingException,
       agentRegistryControlErrorValidationException,
     ],
@@ -211,12 +319,10 @@ const deleteRegistryOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_DeleteRegistryRequest.mapFields(
-        FxStruct_pick(["registryId"]),
-      ),
+      params: DeleteRegistryRequest.mapFields(pick(["registryId"])),
     },
-    input: Schemas_DeleteRegistryRequest,
-    output: Schemas_DeleteRegistryResponseContent,
+    input: DeleteRegistryRequest,
+    output: DeleteRegistryResponseContent,
     errors: [
       agentRegistryControlErrorAccessDeniedException,
       agentRegistryControlErrorConflictException,
@@ -236,15 +342,58 @@ const deleteRegistryRecordOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DeleteRegistryRecordRequest.mapFields(
-        FxStruct_pick(["recordId", "registryId"]),
+      params: DeleteRegistryRecordRequest.mapFields(
+        pick(["recordId", "registryId"]),
       ),
     },
-    input: Schemas_DeleteRegistryRecordRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteRegistryRecordRequest,
+    output: Empty(200),
     errors: [
       agentRegistryControlErrorAccessDeniedException,
       agentRegistryControlErrorConflictException,
+      agentRegistryControlErrorInternalServerException,
+      agentRegistryControlErrorResourceNotFoundException,
+      agentRegistryControlErrorThrottlingException,
+      agentRegistryControlErrorValidationException,
+    ],
+  }) as const;
+
+const disassociatePublisherOperation = () =>
+  ({
+    name: "DisassociatePublisher",
+    method: "DELETE",
+    path: "/associations/{recordArn+}",
+    rest: {
+      status: 204,
+    },
+    requestFields: {
+      params: DisassociatePublisherRequest.mapFields(pick(["recordArn"])),
+    },
+    input: DisassociatePublisherRequest,
+    output: Empty(204),
+    errors: [
+      agentRegistryControlErrorAccessDeniedException,
+      agentRegistryControlErrorInternalServerException,
+      agentRegistryControlErrorThrottlingException,
+      agentRegistryControlErrorValidationException,
+    ],
+  }) as const;
+
+const getPublisherOperation = () =>
+  ({
+    name: "GetPublisher",
+    method: "GET",
+    path: "/publishers/:publisherArn",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: GetPublisherRequest.mapFields(pick(["publisherArn"])),
+    },
+    input: GetPublisherRequest,
+    output: GetPublisherResponseContent,
+    errors: [
+      agentRegistryControlErrorAccessDeniedException,
       agentRegistryControlErrorInternalServerException,
       agentRegistryControlErrorResourceNotFoundException,
       agentRegistryControlErrorThrottlingException,
@@ -261,12 +410,10 @@ const getRegistryOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetRegistryRequest.mapFields(
-        FxStruct_pick(["registryId"]),
-      ),
+      params: GetRegistryRequest.mapFields(pick(["registryId"])),
     },
-    input: Schemas_GetRegistryRequest,
-    output: Schemas_GetRegistryResponseContent,
+    input: GetRegistryRequest,
+    output: GetRegistryResponseContent,
     errors: [
       agentRegistryControlErrorAccessDeniedException,
       agentRegistryControlErrorInternalServerException,
@@ -285,17 +432,69 @@ const getRegistryRecordOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetRegistryRecordRequest.mapFields(
-        FxStruct_pick(["recordId", "registryId"]),
+      params: GetRegistryRecordRequest.mapFields(
+        pick(["recordId", "registryId"]),
       ),
     },
-    input: Schemas_GetRegistryRecordRequest,
-    output: Schemas_GetRegistryRecordResponseContent,
+    input: GetRegistryRecordRequest,
+    output: GetRegistryRecordResponseContent,
     errors: [
       agentRegistryControlErrorAccessDeniedException,
       agentRegistryControlErrorConflictException,
       agentRegistryControlErrorInternalServerException,
       agentRegistryControlErrorResourceNotFoundException,
+      agentRegistryControlErrorThrottlingException,
+      agentRegistryControlErrorValidationException,
+    ],
+  }) as const;
+
+const listPublisherAssociationsOperation = () =>
+  ({
+    name: "ListPublisherAssociations",
+    method: "GET",
+    path: "/associations",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      query: ListPublisherAssociationsRequest.mapFields(
+        pick(["maxResults", "nextToken", "publisherArn"]),
+      ),
+    },
+    input: ListPublisherAssociationsRequest,
+    output: ListPublisherAssociationsResponseContent,
+    errors: [
+      agentRegistryControlErrorAccessDeniedException,
+      agentRegistryControlErrorInternalServerException,
+      agentRegistryControlErrorThrottlingException,
+      agentRegistryControlErrorValidationException,
+    ],
+  }) as const;
+
+const listPublishersOperation = () =>
+  ({
+    name: "ListPublishers",
+    method: "GET",
+    path: "/publishers",
+    pagination: {
+      inputToken: "nextToken",
+      outputToken: "nextToken",
+    },
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      query: ListPublishersRequest.mapFields(pick(["maxResults", "nextToken"])),
+    },
+    input: ListPublishersRequest,
+    output: ListPublishersResponseContent,
+    errors: [
+      agentRegistryControlErrorAccessDeniedException,
+      agentRegistryControlErrorInternalServerException,
       agentRegistryControlErrorThrottlingException,
       agentRegistryControlErrorValidationException,
     ],
@@ -314,12 +513,12 @@ const listRegistriesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListRegistriesRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "filters"]),
+      payload: ListRegistriesRequest.mapFields(
+        pick(["maxResults", "nextToken", "filters"]),
       ),
     },
-    input: Schemas_ListRegistriesRequest,
-    output: Schemas_ListRegistriesResponseContent,
+    input: ListRegistriesRequest,
+    output: ListRegistriesResponseContent,
     errors: [
       agentRegistryControlErrorAccessDeniedException,
       agentRegistryControlErrorInternalServerException,
@@ -341,15 +540,13 @@ const listRegistryRecordsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListRegistryRecordsRequest.mapFields(
-        FxStruct_pick(["registryId"]),
-      ),
-      payload: Schemas_ListRegistryRecordsRequest.mapFields(
-        FxStruct_pick(["maxResults", "nextToken", "filters"]),
+      params: ListRegistryRecordsRequest.mapFields(pick(["registryId"])),
+      payload: ListRegistryRecordsRequest.mapFields(
+        pick(["maxResults", "nextToken", "filters"]),
       ),
     },
-    input: Schemas_ListRegistryRecordsRequest,
-    output: Schemas_ListRegistryRecordsResponseContent,
+    input: ListRegistryRecordsRequest,
+    output: ListRegistryRecordsResponseContent,
     errors: [
       agentRegistryControlErrorAccessDeniedException,
       agentRegistryControlErrorConflictException,
@@ -369,14 +566,38 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       agentRegistryControlErrorAccessDeniedException,
+      agentRegistryControlErrorInternalServerException,
+      agentRegistryControlErrorResourceNotFoundException,
+      agentRegistryControlErrorThrottlingException,
+      agentRegistryControlErrorValidationException,
+    ],
+  }) as const;
+
+const quarantineRegisteredWorkloadOperation = () =>
+  ({
+    name: "QuarantineRegisteredWorkload",
+    method: "POST",
+    path: "/registries/:registryId/records/:recordId/quarantine",
+    rest: {
+      status: 202,
+    },
+    requestFields: {
+      params: QuarantineRegisteredWorkloadRequest.mapFields(
+        pick(["recordId", "registryId"]),
+      ),
+      payload: QuarantineRegisteredWorkloadRequest.mapFields(pick(["reason"])),
+    },
+    input: QuarantineRegisteredWorkloadRequest,
+    output: QuarantineRegisteredWorkloadResponseContent,
+    errors: [
+      agentRegistryControlErrorAccessDeniedException,
+      agentRegistryControlErrorConflictException,
       agentRegistryControlErrorInternalServerException,
       agentRegistryControlErrorResourceNotFoundException,
       agentRegistryControlErrorThrottlingException,
@@ -393,12 +614,12 @@ const submitRegistryRecordForApprovalOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_SubmitRegistryRecordForApprovalRequest.mapFields(
-        FxStruct_pick(["recordId", "registryId"]),
+      params: SubmitRegistryRecordForApprovalRequest.mapFields(
+        pick(["recordId", "registryId"]),
       ),
     },
-    input: Schemas_SubmitRegistryRecordForApprovalRequest,
-    output: Schemas_SubmitRegistryRecordForApprovalResponseContent,
+    input: SubmitRegistryRecordForApprovalRequest,
+    output: SubmitRegistryRecordForApprovalResponseContent,
     errors: [
       agentRegistryControlErrorAccessDeniedException,
       agentRegistryControlErrorConflictException,
@@ -418,18 +639,41 @@ const tagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: TagResourceRequest,
+    output: Empty(204),
     errors: [
       agentRegistryControlErrorAccessDeniedException,
       agentRegistryControlErrorInternalServerException,
       agentRegistryControlErrorResourceNotFoundException,
       agentRegistryControlErrorServiceQuotaExceededException,
+      agentRegistryControlErrorThrottlingException,
+      agentRegistryControlErrorValidationException,
+    ],
+  }) as const;
+
+const unquarantineRegisteredWorkloadOperation = () =>
+  ({
+    name: "UnquarantineRegisteredWorkload",
+    method: "POST",
+    path: "/registries/:registryId/records/:recordId/unquarantine",
+    rest: {
+      status: 202,
+    },
+    requestFields: {
+      params: UnquarantineRegisteredWorkloadRequest.mapFields(
+        pick(["recordId", "registryId"]),
+      ),
+    },
+    input: UnquarantineRegisteredWorkloadRequest,
+    output: UnquarantineRegisteredWorkloadResponseContent,
+    errors: [
+      agentRegistryControlErrorAccessDeniedException,
+      agentRegistryControlErrorConflictException,
+      agentRegistryControlErrorInternalServerException,
+      agentRegistryControlErrorResourceNotFoundException,
       agentRegistryControlErrorThrottlingException,
       agentRegistryControlErrorValidationException,
     ],
@@ -444,17 +688,42 @@ const untagResourceOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(204),
+    input: UntagResourceRequest,
+    output: Empty(204),
     errors: [
       agentRegistryControlErrorAccessDeniedException,
       agentRegistryControlErrorInternalServerException,
       agentRegistryControlErrorResourceNotFoundException,
+      agentRegistryControlErrorThrottlingException,
+      agentRegistryControlErrorValidationException,
+    ],
+  }) as const;
+
+const updatePublisherAssociationApprovalStatusOperation = () =>
+  ({
+    name: "UpdatePublisherAssociationApprovalStatus",
+    method: "PATCH",
+    path: "/associations/{recordArn+}",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: UpdatePublisherAssociationApprovalStatusRequest.mapFields(
+        pick(["recordArn"]),
+      ),
+      payload: UpdatePublisherAssociationApprovalStatusRequest.mapFields(
+        pick(["approvalStatus", "approvalStatusReason"]),
+      ),
+    },
+    input: UpdatePublisherAssociationApprovalStatusRequest,
+    output: Empty(200),
+    errors: [
+      agentRegistryControlErrorAccessDeniedException,
+      agentRegistryControlErrorConflictException,
+      agentRegistryControlErrorInternalServerException,
       agentRegistryControlErrorThrottlingException,
       agentRegistryControlErrorValidationException,
     ],
@@ -469,22 +738,21 @@ const updateRegistryOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateRegistryRequest.mapFields(
-        FxStruct_pick(["registryId"]),
-      ),
-      payload: Schemas_UpdateRegistryRequest.mapFields(
-        FxStruct_pick([
+      params: UpdateRegistryRequest.mapFields(pick(["registryId"])),
+      payload: UpdateRegistryRequest.mapFields(
+        pick([
           "discoveryConfiguration",
           "customMetadataSchemaConfiguration",
           "autoDetectionConfiguration",
           "name",
           "description",
+          "recordVisibilityConfiguration",
           "approvalConfiguration",
         ]),
       ),
     },
-    input: Schemas_UpdateRegistryRequest,
-    output: Schemas_UpdateRegistryResponseContent,
+    input: UpdateRegistryRequest,
+    output: UpdateRegistryResponseContent,
     errors: [
       agentRegistryControlErrorAccessDeniedException,
       agentRegistryControlErrorConflictException,
@@ -505,25 +773,27 @@ const updateRegistryRecordOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateRegistryRecordRequest.mapFields(
-        FxStruct_pick(["recordId", "registryId"]),
+      params: UpdateRegistryRecordRequest.mapFields(
+        pick(["registryId", "recordId"]),
       ),
-      payload: Schemas_UpdateRegistryRecordRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateRegistryRecordRequest.mapFields(
+        pick([
+          "displayName",
+          "recordType",
+          "description",
+          "artifact",
           "descriptors",
+          "forceAuthentication",
           "recordVersion",
           "provenance",
           "triggerSynchronization",
-          "displayName",
-          "recordType",
           "name",
           "customMetadata",
-          "description",
         ]),
       ),
     },
-    input: Schemas_UpdateRegistryRecordRequest,
-    output: Schemas_UpdateRegistryRecordResponseContent,
+    input: UpdateRegistryRecordRequest,
+    output: UpdateRegistryRecordResponseContent,
     errors: [
       agentRegistryControlErrorAccessDeniedException,
       agentRegistryControlErrorConflictException,
@@ -543,15 +813,15 @@ const updateRegistryRecordStatusOperation = () =>
       status: 202,
     },
     requestFields: {
-      params: Schemas_UpdateRegistryRecordStatusRequest.mapFields(
-        FxStruct_pick(["recordId", "registryId"]),
+      params: UpdateRegistryRecordStatusRequest.mapFields(
+        pick(["recordId", "registryId"]),
       ),
-      payload: Schemas_UpdateRegistryRecordStatusRequest.mapFields(
-        FxStruct_pick(["statusReason", "status"]),
+      payload: UpdateRegistryRecordStatusRequest.mapFields(
+        pick(["statusReason", "status"]),
       ),
     },
-    input: Schemas_UpdateRegistryRecordStatusRequest,
-    output: Schemas_UpdateRegistryRecordStatusResponseContent,
+    input: UpdateRegistryRecordStatusRequest,
+    output: UpdateRegistryRecordStatusResponseContent,
     errors: [
       agentRegistryControlErrorAccessDeniedException,
       agentRegistryControlErrorConflictException,
@@ -562,57 +832,127 @@ const updateRegistryRecordStatusOperation = () =>
     ],
   }) as const;
 
+const validatePublisherOperation = () =>
+  ({
+    name: "ValidatePublisher",
+    method: "POST",
+    path: "/publishers/:publisherArn/verification",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      params: ValidatePublisherRequest.mapFields(pick(["publisherArn"])),
+    },
+    input: ValidatePublisherRequest,
+    output: ValidatePublisherResponseContent,
+    errors: [
+      agentRegistryControlErrorAccessDeniedException,
+      agentRegistryControlErrorConflictException,
+      agentRegistryControlErrorInternalServerException,
+      agentRegistryControlErrorThrottlingException,
+      agentRegistryControlErrorValidationException,
+    ],
+  }) as const;
+
+/** Associates a registry record in Amazon Web Services Agent Registry with a publisher and assigns the record a public identifier under the publisher's verified domain. The registry record must be APPROVED, and the publisher must be ACTIVE. A registry record supports only one publisher association. The new association starts in PENDING_APPROVAL. A curator approves or rejects it by calling UpdatePublisherAssociationApprovalStatus. */
+export const makeAssociatePublisher = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(agentRegistryControlService)(
+      associatePublisherOperation(),
+    ),
+  );
+
+/** Creates a publisher for a domain that you control. With a publisher, you can assign public identifiers under your domain to registry records. The publisher starts in ACTION_REQUIRED and becomes ACTIVE after you complete the domainChallenge in the response. */
+export const makeCreatePublisher = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(agentRegistryControlService)(createPublisherOperation()),
+  );
+
 /** Creates a new registry, a catalog that organizes registry records and defines their discovery authorization and record approval behavior. Creation is asynchronous: the registry begins in the CREATING status and becomes usable once it reaches READY. */
 export const makeCreateRegistry = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(agentRegistryControlService)(createRegistryOperation()),
   );
 
-/** Creates a registry record within a registry. A registry record describes a discoverable resource, such as an MCP server, an agent, an agent skill, or a custom resource. Creation is asynchronous: the record is returned with the CREATING status while it is processed. */
+/** Creates a registry record within a registry. A registry record describes a discoverable resource, such as an MCP server, an agent, an agent skill, or a custom resource. For an agent skill, you can upload a skill package in artifact, or synchronize the skill from an Amazon S3 or GitHub source. Creation is asynchronous: the operation returns the record with the CREATING status while the registry processes it. If a GitHub user must first authorize access to the source, the operation returns the record with the CREATE_PENDING_AUTH status instead. */
 export const makeCreateRegistryRecord = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(agentRegistryControlService)(
       createRegistryRecordOperation(),
     ),
   );
 
+/** Deletes a publisher. You can't delete a publisher that has registry record associations. Call DisassociatePublisher for each associated registry record first. The request fails with ConflictException while the publisher has associations or while another delete of the publisher is in progress. Association removals can take a few seconds to take effect, so a delete that follows a disassociation can briefly fail with ConflictException. Retry after a short wait. If the publisher ARN is in your account and the publisher doesn't exist, the request fails with ResourceNotFoundException. Success means AWS accepted the request. */
+export const makeDeletePublisher = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(agentRegistryControlService)(deletePublisherOperation()),
+  );
+
 /** Deletes a registry. Deletion is asynchronous: the registry transitions to the DELETING status and is removed along with its registry records. */
 export const makeDeleteRegistry = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(agentRegistryControlService)(deleteRegistryOperation()),
   );
 
 /** Deletes a registry record Success means AWS accepted the request. */
 export const makeDeleteRegistryRecord = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(agentRegistryControlService)(
       deleteRegistryRecordOperation(),
     ),
   );
 
+/** Removes the publisher association from a registry record and releases the record's public identifier. Disassociating a registry record that has no association succeeds. If another account created the association, the request fails with AccessDeniedException. Success means AWS accepted the request. */
+export const makeDisassociatePublisher = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(agentRegistryControlService)(
+      disassociatePublisherOperation(),
+    ),
+  );
+
+/** Gets a publisher, including its domain verification status and the Domain Name System (DNS) challenge for its domain. If the publisher ARN is in your account and the publisher doesn't exist, the request fails with ResourceNotFoundException. */
+export const makeGetPublisher = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(agentRegistryControlService)(getPublisherOperation()),
+  );
+
 /** Gets a registry by identifier (ARN or ID) */
 export const makeGetRegistry = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(agentRegistryControlService)(getRegistryOperation()),
   );
 
-/** Retrieves the details of a registry record */
+/** Retrieves the details of a registry record. The response describes the record's latest revision, including a revision that isn't approved yet. For a skill record, the operation also returns the skill package in artifact and the source that the registry last synchronized the skill from in synchronizedSource. */
 export const makeGetRegistryRecord = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(agentRegistryControlService)(
       getRegistryRecordOperation(),
     ),
   );
 
+/** Lists the registry record associations that your account created. Specify publisherArn to list only the associations for that publisher, or omit it to list associations across all of your publishers. Results are eventually consistent, so an association that you just created or removed can take a few seconds to appear in or disappear from the list. This call returns one page. Use listPublisherAssociationsPages to read subsequent pages. */
+export const makeListPublisherAssociations = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(agentRegistryControlService)(
+      listPublisherAssociationsOperation(),
+    ),
+  );
+
+/** Lists the publishers that your account owns, followed by the ACTIVE publishers that are shared with your account. This call returns one page. Use listPublishersPages to read subsequent pages. */
+export const makeListPublishers = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(agentRegistryControlService)(listPublishersOperation()),
+  );
+
 /** Lists the registries in the caller's account and Region, with optional filtering by status and discovery authorizer type This call returns one page. Use listRegistriesPages to read subsequent pages. */
 export const makeListRegistries = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(agentRegistryControlService)(listRegistriesOperation()),
   );
 
 /** Lists the registry records within a registry, with optional filtering by name, status, and record type This call returns one page. Use listRegistryRecordsPages to read subsequent pages. */
 export const makeListRegistryRecords = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(agentRegistryControlService)(
       listRegistryRecordsOperation(),
     ),
@@ -620,15 +960,23 @@ export const makeListRegistryRecords = () =>
 
 /** Lists the tags associated with the specified Amazon Web Services Agent Registry resource. Returns the current tag key-value pairs on the resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(agentRegistryControlService)(
       listTagsForResourceOperation(),
     ),
   );
 
+/** Quarantines the workload that a registry record describes. The service denies invocations of the workload and stops its active sessions. The operation is asynchronous, so call GetRegistryRecord to check the quarantine status. */
+export const makeQuarantineRegisteredWorkload = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(agentRegistryControlService)(
+      quarantineRegisteredWorkloadOperation(),
+    ),
+  );
+
 /** Submits a DRAFT registry record for approval, moving it into the registry's approval workflow. Depending on the registry's approval configuration, the record is either auto-approved or set to PENDING_APPROVAL for a curator to approve or reject. */
 export const makeSubmitRegistryRecordForApproval = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(agentRegistryControlService)(
       submitRegistryRecordForApprovalOperation(),
     ),
@@ -636,25 +984,41 @@ export const makeSubmitRegistryRecordForApproval = () =>
 
 /** Adds or overwrites one or more tags for the specified Amazon Web Services Agent Registry resource. Tags are key-value pairs that you can use to categorize and manage Amazon Web Services resources. If a tag with the same key already exists on the resource, the service replaces its value with the value you specify. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(agentRegistryControlService)(tagResourceOperation()),
+  );
+
+/** Lifts the quarantine on the workload that a registry record describes. You can call this operation from any registry that has auto-detection enabled and whose auto-detected record comes from the quarantined workload. This operation is asynchronous. Call GetRegistryRecord to confirm that the record no longer has a quarantine status. */
+export const makeUnquarantineRegisteredWorkload = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(agentRegistryControlService)(
+      unquarantineRegisteredWorkloadOperation(),
+    ),
   );
 
 /** Removes one or more tags from the specified Amazon Web Services Agent Registry resource. The operation removes only the tags whose keys you supply; other tags on the resource remain unchanged. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(agentRegistryControlService)(untagResourceOperation()),
+  );
+
+/** Records a curator's decision, APPROVED or REJECTED, on the publisher association of a registry record. Repeating the decision that the association already has changes nothing. The same approvalStatus with a different approvalStatusReason updates the reason. If you have no access to a publisher association for the registry record, the request fails with AccessDeniedException. The request fails with ConflictException if the association isn't in a status that accepts the decision, such as SUSPENDED, or if it changed while the request was being applied. Get the association again before you decide whether to resubmit. Success means AWS accepted the request. */
+export const makeUpdatePublisherAssociationApprovalStatus = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(agentRegistryControlService)(
+      updatePublisherAssociationApprovalStatusOperation(),
+    ),
   );
 
 /** Updates an existing registry. This operation uses PATCH semantics: specify only the fields you want to change, and omit the rest to leave them unchanged. Updates are applied asynchronously and the registry transitions to the UPDATING status while they are processed. */
 export const makeUpdateRegistry = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(agentRegistryControlService)(updateRegistryOperation()),
   );
 
-/** Updates a registry record. The update is asynchronous: the record is returned with the UPDATING status while it is processed. Fields that use update wrappers follow PATCH semantics: omit the field to leave it unchanged. */
+/** Updates a registry record. The update is asynchronous: the operation returns the record with the UPDATING status while the registry processes it. If a GitHub user must first authorize access to the record's skill source, the operation returns the record with the UPDATE_PENDING_AUTH status instead. Fields that use update wrappers follow PATCH semantics: omit the field to leave it unchanged. */
 export const makeUpdateRegistryRecord = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(agentRegistryControlService)(
       updateRegistryRecordOperation(),
     ),
@@ -662,36 +1026,63 @@ export const makeUpdateRegistryRecord = () =>
 
 /** Updates the status of a registry record as part of the registry's curation workflow, for example to approve or reject a record that is pending approval, or to deprecate an approved record so that it is no longer discoverable */
 export const makeUpdateRegistryRecordStatus = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(agentRegistryControlService)(
       updateRegistryRecordStatusOperation(),
     ),
   );
 
+/** Restarts domain verification for a publisher that is FAILED or SUSPENDED. The publisher returns to ACTION_REQUIRED with a new domainChallenge, which the response includes. Update the Domain Name System (DNS) TXT record with the new recordValue. The previous value no longer verifies the domain. The request fails with ConflictException if the publisher is ACTIVE, verification is already in progress (ACTION_REQUIRED), or the publisher is being deleted. */
+export const makeValidatePublisher = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(agentRegistryControlService)(
+      validatePublisherOperation(),
+    ),
+  );
+
 /** The makeAgentRegistryControlClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeAgentRegistryControlClient = /* @__PURE__ */ FxEffect_map(
+export const makeAgentRegistryControlClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(agentRegistryControlService);
     const bindOperationPages = aws.bindOperationPages(
       agentRegistryControlService,
     );
+    const listPublisherAssociationsOperationDefinition =
+      listPublisherAssociationsOperation();
+    const listPublishersOperationDefinition = listPublishersOperation();
     const listRegistriesOperationDefinition = listRegistriesOperation();
     const listRegistryRecordsOperationDefinition =
       listRegistryRecordsOperation();
     return {
+      /** Associates a registry record in Amazon Web Services Agent Registry with a publisher and assigns the record a public identifier under the publisher's verified domain. The registry record must be APPROVED, and the publisher must be ACTIVE. A registry record supports only one publisher association. The new association starts in PENDING_APPROVAL. A curator approves or rejects it by calling UpdatePublisherAssociationApprovalStatus. */
+      associatePublisher: bindOperation(associatePublisherOperation()),
+      /** Creates a publisher for a domain that you control. With a publisher, you can assign public identifiers under your domain to registry records. The publisher starts in ACTION_REQUIRED and becomes ACTIVE after you complete the domainChallenge in the response. */
+      createPublisher: bindOperation(createPublisherOperation()),
       /** Creates a new registry, a catalog that organizes registry records and defines their discovery authorization and record approval behavior. Creation is asynchronous: the registry begins in the CREATING status and becomes usable once it reaches READY. */
       createRegistry: bindOperation(createRegistryOperation()),
-      /** Creates a registry record within a registry. A registry record describes a discoverable resource, such as an MCP server, an agent, an agent skill, or a custom resource. Creation is asynchronous: the record is returned with the CREATING status while it is processed. */
+      /** Creates a registry record within a registry. A registry record describes a discoverable resource, such as an MCP server, an agent, an agent skill, or a custom resource. For an agent skill, you can upload a skill package in artifact, or synchronize the skill from an Amazon S3 or GitHub source. Creation is asynchronous: the operation returns the record with the CREATING status while the registry processes it. If a GitHub user must first authorize access to the source, the operation returns the record with the CREATE_PENDING_AUTH status instead. */
       createRegistryRecord: bindOperation(createRegistryRecordOperation()),
+      /** Deletes a publisher. You can't delete a publisher that has registry record associations. Call DisassociatePublisher for each associated registry record first. The request fails with ConflictException while the publisher has associations or while another delete of the publisher is in progress. Association removals can take a few seconds to take effect, so a delete that follows a disassociation can briefly fail with ConflictException. Retry after a short wait. If the publisher ARN is in your account and the publisher doesn't exist, the request fails with ResourceNotFoundException. Success means AWS accepted the request. */
+      deletePublisher: bindOperation(deletePublisherOperation()),
       /** Deletes a registry. Deletion is asynchronous: the registry transitions to the DELETING status and is removed along with its registry records. */
       deleteRegistry: bindOperation(deleteRegistryOperation()),
       /** Deletes a registry record Success means AWS accepted the request. */
       deleteRegistryRecord: bindOperation(deleteRegistryRecordOperation()),
+      /** Removes the publisher association from a registry record and releases the record's public identifier. Disassociating a registry record that has no association succeeds. If another account created the association, the request fails with AccessDeniedException. Success means AWS accepted the request. */
+      disassociatePublisher: bindOperation(disassociatePublisherOperation()),
+      /** Gets a publisher, including its domain verification status and the Domain Name System (DNS) challenge for its domain. If the publisher ARN is in your account and the publisher doesn't exist, the request fails with ResourceNotFoundException. */
+      getPublisher: bindOperation(getPublisherOperation()),
       /** Gets a registry by identifier (ARN or ID) */
       getRegistry: bindOperation(getRegistryOperation()),
-      /** Retrieves the details of a registry record */
+      /** Retrieves the details of a registry record. The response describes the record's latest revision, including a revision that isn't approved yet. For a skill record, the operation also returns the skill package in artifact and the source that the registry last synchronized the skill from in synchronizedSource. */
       getRegistryRecord: bindOperation(getRegistryRecordOperation()),
+      /** Lists the registry record associations that your account created. Specify publisherArn to list only the associations for that publisher, or omit it to list associations across all of your publishers. Results are eventually consistent, so an association that you just created or removed can take a few seconds to appear in or disappear from the list. This call returns one page. Use listPublisherAssociationsPages to read subsequent pages. */
+      listPublisherAssociations: bindOperation(
+        listPublisherAssociationsOperationDefinition,
+      ),
+      /** Lists the publishers that your account owns, followed by the ACTIVE publishers that are shared with your account. This call returns one page. Use listPublishersPages to read subsequent pages. */
+      listPublishers: bindOperation(listPublishersOperationDefinition),
       /** Lists the registries in the caller's account and Region, with optional filtering by status and discovery authorizer type This call returns one page. Use listRegistriesPages to read subsequent pages. */
       listRegistries: bindOperation(listRegistriesOperationDefinition),
       /** Lists the registry records within a registry, with optional filtering by name, status, and record type This call returns one page. Use listRegistryRecordsPages to read subsequent pages. */
@@ -700,21 +1091,43 @@ export const makeAgentRegistryControlClient = /* @__PURE__ */ FxEffect_map(
       ),
       /** Lists the tags associated with the specified Amazon Web Services Agent Registry resource. Returns the current tag key-value pairs on the resource. */
       listTagsForResource: bindOperation(listTagsForResourceOperation()),
+      /** Quarantines the workload that a registry record describes. The service denies invocations of the workload and stops its active sessions. The operation is asynchronous, so call GetRegistryRecord to check the quarantine status. */
+      quarantineRegisteredWorkload: bindOperation(
+        quarantineRegisteredWorkloadOperation(),
+      ),
       /** Submits a DRAFT registry record for approval, moving it into the registry's approval workflow. Depending on the registry's approval configuration, the record is either auto-approved or set to PENDING_APPROVAL for a curator to approve or reject. */
       submitRegistryRecordForApproval: bindOperation(
         submitRegistryRecordForApprovalOperation(),
       ),
       /** Adds or overwrites one or more tags for the specified Amazon Web Services Agent Registry resource. Tags are key-value pairs that you can use to categorize and manage Amazon Web Services resources. If a tag with the same key already exists on the resource, the service replaces its value with the value you specify. Success means AWS accepted the request. */
       tagResource: bindOperation(tagResourceOperation()),
+      /** Lifts the quarantine on the workload that a registry record describes. You can call this operation from any registry that has auto-detection enabled and whose auto-detected record comes from the quarantined workload. This operation is asynchronous. Call GetRegistryRecord to confirm that the record no longer has a quarantine status. */
+      unquarantineRegisteredWorkload: bindOperation(
+        unquarantineRegisteredWorkloadOperation(),
+      ),
       /** Removes one or more tags from the specified Amazon Web Services Agent Registry resource. The operation removes only the tags whose keys you supply; other tags on the resource remain unchanged. Success means AWS accepted the request. */
       untagResource: bindOperation(untagResourceOperation()),
+      /** Records a curator's decision, APPROVED or REJECTED, on the publisher association of a registry record. Repeating the decision that the association already has changes nothing. The same approvalStatus with a different approvalStatusReason updates the reason. If you have no access to a publisher association for the registry record, the request fails with AccessDeniedException. The request fails with ConflictException if the association isn't in a status that accepts the decision, such as SUSPENDED, or if it changed while the request was being applied. Get the association again before you decide whether to resubmit. Success means AWS accepted the request. */
+      updatePublisherAssociationApprovalStatus: bindOperation(
+        updatePublisherAssociationApprovalStatusOperation(),
+      ),
       /** Updates an existing registry. This operation uses PATCH semantics: specify only the fields you want to change, and omit the rest to leave them unchanged. Updates are applied asynchronously and the registry transitions to the UPDATING status while they are processed. */
       updateRegistry: bindOperation(updateRegistryOperation()),
-      /** Updates a registry record. The update is asynchronous: the record is returned with the UPDATING status while it is processed. Fields that use update wrappers follow PATCH semantics: omit the field to leave it unchanged. */
+      /** Updates a registry record. The update is asynchronous: the operation returns the record with the UPDATING status while the registry processes it. If a GitHub user must first authorize access to the record's skill source, the operation returns the record with the UPDATE_PENDING_AUTH status instead. Fields that use update wrappers follow PATCH semantics: omit the field to leave it unchanged. */
       updateRegistryRecord: bindOperation(updateRegistryRecordOperation()),
       /** Updates the status of a registry record as part of the registry's curation workflow, for example to approve or reject a record that is pending approval, or to deprecate an approved record so that it is no longer discoverable */
       updateRegistryRecordStatus: bindOperation(
         updateRegistryRecordStatusOperation(),
+      ),
+      /** Restarts domain verification for a publisher that is FAILED or SUSPENDED. The publisher returns to ACTION_REQUIRED with a new domainChallenge, which the response includes. Update the Domain Name System (DNS) TXT record with the new recordValue. The previous value no longer verifies the domain. The request fails with ConflictException if the publisher is ACTIVE, verification is already in progress (ACTION_REQUIRED), or the publisher is being deleted. */
+      validatePublisher: bindOperation(validatePublisherOperation()),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listPublisherAssociationsPages: bindOperationPages(
+        listPublisherAssociationsOperationDefinition,
+      ),
+      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+      listPublishersPages: bindOperationPages(
+        listPublishersOperationDefinition,
       ),
       /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
       listRegistriesPages: bindOperationPages(

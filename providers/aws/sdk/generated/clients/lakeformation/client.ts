@@ -3,142 +3,147 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { flow as FxFunction_flow } from "effect/Function";
+import { map } from "effect/Effect";
+import { flow } from "effect/Function";
+import { Empty, StreamUint8Array } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  Empty as HttpApiSchema_Empty,
-  StreamUint8Array as HttpApiSchema_StreamUint8Array,
-} from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
-import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  AddLFTagsToResourceRequest as Schemas_AddLFTagsToResourceRequest,
-  AddLFTagsToResourceResponseContent as Schemas_AddLFTagsToResourceResponseContent,
-  AlreadyExistsException as Schemas_AlreadyExistsException,
-  AssumeDecoratedRoleWithSAMLRequest as Schemas_AssumeDecoratedRoleWithSAMLRequest,
-  AssumeDecoratedRoleWithSAMLResponseContent as Schemas_AssumeDecoratedRoleWithSAMLResponseContent,
-  AttachRLSPolicyRequest as Schemas_AttachRLSPolicyRequest,
-  BatchGrantPermissionsRequest as Schemas_BatchGrantPermissionsRequest,
-  BatchGrantPermissionsResponseContent as Schemas_BatchGrantPermissionsResponseContent,
-  BatchRevokePermissionsRequest as Schemas_BatchRevokePermissionsRequest,
-  BatchRevokePermissionsResponseContent as Schemas_BatchRevokePermissionsResponseContent,
-  CancelTransactionRequest as Schemas_CancelTransactionRequest,
-  CommitTransactionRequest as Schemas_CommitTransactionRequest,
-  CommitTransactionResponseContent as Schemas_CommitTransactionResponseContent,
-  ConcurrentModificationException as Schemas_ConcurrentModificationException,
-  ConflictException as Schemas_ConflictException,
-  CreateDataCellsFilterRequest as Schemas_CreateDataCellsFilterRequest,
-  CreateLakeFormationIdentityCenterConfigurationRequest as Schemas_CreateLakeFormationIdentityCenterConfigurationRequest,
-  CreateLakeFormationIdentityCenterConfigurationResponseContent as Schemas_CreateLakeFormationIdentityCenterConfigurationResponseContent,
-  CreateLakeFormationOptInRequest as Schemas_CreateLakeFormationOptInRequest,
-  CreateLFTagExpressionRequest as Schemas_CreateLFTagExpressionRequest,
-  CreateLFTagRequest as Schemas_CreateLFTagRequest,
-  CreateRLSPolicyRequest as Schemas_CreateRLSPolicyRequest,
-  DeleteDataCellsFilterRequest as Schemas_DeleteDataCellsFilterRequest,
-  DeleteLakeFormationIdentityCenterConfigurationRequest as Schemas_DeleteLakeFormationIdentityCenterConfigurationRequest,
-  DeleteLakeFormationOptInRequest as Schemas_DeleteLakeFormationOptInRequest,
-  DeleteLFTagExpressionRequest as Schemas_DeleteLFTagExpressionRequest,
-  DeleteLFTagRequest as Schemas_DeleteLFTagRequest,
-  DeleteObjectsOnCancelRequest as Schemas_DeleteObjectsOnCancelRequest,
-  DeleteRLSPolicyRequest as Schemas_DeleteRLSPolicyRequest,
-  DeregisterResourceRequest as Schemas_DeregisterResourceRequest,
-  DescribeLakeFormationIdentityCenterConfigurationRequest as Schemas_DescribeLakeFormationIdentityCenterConfigurationRequest,
-  DescribeLakeFormationIdentityCenterConfigurationResponseContent as Schemas_DescribeLakeFormationIdentityCenterConfigurationResponseContent,
-  DescribeResourceRequest as Schemas_DescribeResourceRequest,
-  DescribeResourceResponseContent as Schemas_DescribeResourceResponseContent,
-  DescribeTransactionRequest as Schemas_DescribeTransactionRequest,
-  DescribeTransactionResponseContent as Schemas_DescribeTransactionResponseContent,
-  DetachRLSPolicyRequest as Schemas_DetachRLSPolicyRequest,
-  EntityNotFoundException as Schemas_EntityNotFoundException,
-  ExpiredException as Schemas_ExpiredException,
-  ExtendTransactionRequest as Schemas_ExtendTransactionRequest,
-  GetDataCellsFilterRequest as Schemas_GetDataCellsFilterRequest,
-  GetDataCellsFilterResponseContent as Schemas_GetDataCellsFilterResponseContent,
-  GetDataLakePrincipalRequest as Schemas_GetDataLakePrincipalRequest,
-  GetDataLakePrincipalResponseContent as Schemas_GetDataLakePrincipalResponseContent,
-  GetDataLakeSettingsRequest as Schemas_GetDataLakeSettingsRequest,
-  GetDataLakeSettingsResponseContent as Schemas_GetDataLakeSettingsResponseContent,
-  GetEffectivePermissionsForPathRequest as Schemas_GetEffectivePermissionsForPathRequest,
-  GetEffectivePermissionsForPathResponseContent as Schemas_GetEffectivePermissionsForPathResponseContent,
-  GetLFTagExpressionRequest as Schemas_GetLFTagExpressionRequest,
-  GetLFTagExpressionResponseContent as Schemas_GetLFTagExpressionResponseContent,
-  GetLFTagRequest as Schemas_GetLFTagRequest,
-  GetLFTagResponseContent as Schemas_GetLFTagResponseContent,
-  GetQueryStateRequest as Schemas_GetQueryStateRequest,
-  GetQueryStateResponseContent as Schemas_GetQueryStateResponseContent,
-  GetQueryStatisticsRequest as Schemas_GetQueryStatisticsRequest,
-  GetQueryStatisticsResponseContent as Schemas_GetQueryStatisticsResponseContent,
-  GetResourceLFTagsRequest as Schemas_GetResourceLFTagsRequest,
-  GetResourceLFTagsResponseContent as Schemas_GetResourceLFTagsResponseContent,
-  GetRLSPolicyRequest as Schemas_GetRLSPolicyRequest,
-  GetRLSPolicyResponseContent as Schemas_GetRLSPolicyResponseContent,
-  GetTableObjectsRequest as Schemas_GetTableObjectsRequest,
-  GetTableObjectsResponseContent as Schemas_GetTableObjectsResponseContent,
-  GetTemporaryDataLocationCredentialsRequest as Schemas_GetTemporaryDataLocationCredentialsRequest,
-  GetTemporaryDataLocationCredentialsResponseContent as Schemas_GetTemporaryDataLocationCredentialsResponseContent,
-  GetTemporaryGluePartitionCredentialsRequest as Schemas_GetTemporaryGluePartitionCredentialsRequest,
-  GetTemporaryGluePartitionCredentialsResponseContent as Schemas_GetTemporaryGluePartitionCredentialsResponseContent,
-  GetTemporaryGlueTableCredentialsRequest as Schemas_GetTemporaryGlueTableCredentialsRequest,
-  GetTemporaryGlueTableCredentialsResponseContent as Schemas_GetTemporaryGlueTableCredentialsResponseContent,
-  GetWorkUnitResultsRequest as Schemas_GetWorkUnitResultsRequest,
-  GetWorkUnitsRequest as Schemas_GetWorkUnitsRequest,
-  GetWorkUnitsResponseContent as Schemas_GetWorkUnitsResponseContent,
-  GlueEncryptionException as Schemas_GlueEncryptionException,
-  GrantPermissionsRequest as Schemas_GrantPermissionsRequest,
-  InternalServiceException as Schemas_InternalServiceException,
-  InvalidInputException as Schemas_InvalidInputException,
-  ListDataCellsFilterRequest as Schemas_ListDataCellsFilterRequest,
-  ListDataCellsFilterResponseContent as Schemas_ListDataCellsFilterResponseContent,
-  ListLakeFormationOptInsRequest as Schemas_ListLakeFormationOptInsRequest,
-  ListLakeFormationOptInsResponseContent as Schemas_ListLakeFormationOptInsResponseContent,
-  ListLFTagExpressionsRequest as Schemas_ListLFTagExpressionsRequest,
-  ListLFTagExpressionsResponseContent as Schemas_ListLFTagExpressionsResponseContent,
-  ListLFTagsRequest as Schemas_ListLFTagsRequest,
-  ListLFTagsResponseContent as Schemas_ListLFTagsResponseContent,
-  ListPermissionsRequest as Schemas_ListPermissionsRequest,
-  ListPermissionsResponseContent as Schemas_ListPermissionsResponseContent,
-  ListResourcesRequest as Schemas_ListResourcesRequest,
-  ListResourcesResponseContent as Schemas_ListResourcesResponseContent,
-  ListRLSPoliciesRequest as Schemas_ListRLSPoliciesRequest,
-  ListRLSPoliciesResponseContent as Schemas_ListRLSPoliciesResponseContent,
-  ListRLSPolicyAttachmentsRequest as Schemas_ListRLSPolicyAttachmentsRequest,
-  ListRLSPolicyAttachmentsResponseContent as Schemas_ListRLSPolicyAttachmentsResponseContent,
-  ListTableStorageOptimizersRequest as Schemas_ListTableStorageOptimizersRequest,
-  ListTableStorageOptimizersResponseContent as Schemas_ListTableStorageOptimizersResponseContent,
-  ListTransactionsRequest as Schemas_ListTransactionsRequest,
-  ListTransactionsResponseContent as Schemas_ListTransactionsResponseContent,
-  OperationTimeoutException as Schemas_OperationTimeoutException,
-  PermissionTypeMismatchException as Schemas_PermissionTypeMismatchException,
-  PutDataLakeSettingsRequest as Schemas_PutDataLakeSettingsRequest,
-  RegisterResourceRequest as Schemas_RegisterResourceRequest,
-  RemoveLFTagsFromResourceRequest as Schemas_RemoveLFTagsFromResourceRequest,
-  RemoveLFTagsFromResourceResponseContent as Schemas_RemoveLFTagsFromResourceResponseContent,
-  ResourceNotReadyException as Schemas_ResourceNotReadyException,
-  ResourceNumberLimitExceededException as Schemas_ResourceNumberLimitExceededException,
-  RevokePermissionsRequest as Schemas_RevokePermissionsRequest,
-  SearchDatabasesByLFTagsRequest as Schemas_SearchDatabasesByLFTagsRequest,
-  SearchDatabasesByLFTagsResponseContent as Schemas_SearchDatabasesByLFTagsResponseContent,
-  SearchTablesByLFTagsRequest as Schemas_SearchTablesByLFTagsRequest,
-  SearchTablesByLFTagsResponseContent as Schemas_SearchTablesByLFTagsResponseContent,
-  StartQueryPlanningRequest as Schemas_StartQueryPlanningRequest,
-  StartQueryPlanningResponseContent as Schemas_StartQueryPlanningResponseContent,
-  StartTransactionRequest as Schemas_StartTransactionRequest,
-  StartTransactionResponseContent as Schemas_StartTransactionResponseContent,
-  StatisticsNotReadyYetException as Schemas_StatisticsNotReadyYetException,
-  ThrottledException as Schemas_ThrottledException,
-  TransactionCanceledException as Schemas_TransactionCanceledException,
-  TransactionCommitInProgressException as Schemas_TransactionCommitInProgressException,
-  TransactionCommittedException as Schemas_TransactionCommittedException,
-  UpdateDataCellsFilterRequest as Schemas_UpdateDataCellsFilterRequest,
-  UpdateLakeFormationIdentityCenterConfigurationRequest as Schemas_UpdateLakeFormationIdentityCenterConfigurationRequest,
-  UpdateLFTagExpressionRequest as Schemas_UpdateLFTagExpressionRequest,
-  UpdateLFTagRequest as Schemas_UpdateLFTagRequest,
-  UpdateResourceRequest as Schemas_UpdateResourceRequest,
-  UpdateRLSPolicyRequest as Schemas_UpdateRLSPolicyRequest,
-  UpdateTableObjectsRequest as Schemas_UpdateTableObjectsRequest,
-  UpdateTableStorageOptimizerRequest as Schemas_UpdateTableStorageOptimizerRequest,
-  UpdateTableStorageOptimizerResponseContent as Schemas_UpdateTableStorageOptimizerResponseContent,
-  WorkUnitsNotReadyYetException as Schemas_WorkUnitsNotReadyYetException,
+  AccessDeniedException,
+  AddLFTagsToResourceRequest,
+  AddLFTagsToResourceResponseContent,
+  AlreadyExistsException,
+  AnalyzeAccessRequest,
+  AnalyzeAccessResponseContent,
+  AssumeDecoratedRoleWithSAMLRequest,
+  AssumeDecoratedRoleWithSAMLResponseContent,
+  AttachRLSPolicyRequest,
+  BatchGrantPermissionsRequest,
+  BatchGrantPermissionsResponseContent,
+  BatchRevokePermissionsRequest,
+  BatchRevokePermissionsResponseContent,
+  CancelTransactionRequest,
+  CommitTransactionRequest,
+  CommitTransactionResponseContent,
+  ConcurrentModificationException,
+  ConflictException,
+  CreateDataCellsFilterRequest,
+  CreateLakeFormationIdentityCenterConfigurationRequest,
+  CreateLakeFormationIdentityCenterConfigurationResponseContent,
+  CreateLakeFormationOptInRequest,
+  CreateLFTagExpressionRequest,
+  CreateLFTagRequest,
+  CreateRLSPolicyRequest,
+  DeleteDataCellsFilterRequest,
+  DeleteLakeFormationIdentityCenterConfigurationRequest,
+  DeleteLakeFormationOptInRequest,
+  DeleteLFTagExpressionRequest,
+  DeleteLFTagRequest,
+  DeleteObjectsOnCancelRequest,
+  DeleteRLSPolicyRequest,
+  DeregisterResourceRequest,
+  DescribeLakeFormationIdentityCenterConfigurationRequest,
+  DescribeLakeFormationIdentityCenterConfigurationResponseContent,
+  DescribeResourceRequest,
+  DescribeResourceResponseContent,
+  DescribeTransactionRequest,
+  DescribeTransactionResponseContent,
+  DetachRLSPolicyRequest,
+  EntityNotFoundException,
+  ExpiredException,
+  ExtendTransactionRequest,
+  FederationSourceException,
+  FederationSourceRetryableException,
+  GetDataCellsFilterRequest,
+  GetDataCellsFilterResponseContent,
+  GetDataLakePrincipalRequest,
+  GetDataLakePrincipalResponseContent,
+  GetDataLakeSettingsRequest,
+  GetDataLakeSettingsResponseContent,
+  GetEffectivePermissionsForPathRequest,
+  GetEffectivePermissionsForPathResponseContent,
+  GetGlueFunctionSessionContextRequest,
+  GetGlueFunctionSessionContextResponseContent,
+  GetLFTagExpressionRequest,
+  GetLFTagExpressionResponseContent,
+  GetLFTagRequest,
+  GetLFTagResponseContent,
+  GetQueryStateRequest,
+  GetQueryStateResponseContent,
+  GetQueryStatisticsRequest,
+  GetQueryStatisticsResponseContent,
+  GetResourceLFTagsRequest,
+  GetResourceLFTagsResponseContent,
+  GetRLSPolicyRequest,
+  GetRLSPolicyResponseContent,
+  GetTableObjectsRequest,
+  GetTableObjectsResponseContent,
+  GetTemporaryDataLocationCredentialsRequest,
+  GetTemporaryDataLocationCredentialsResponseContent,
+  GetTemporaryGlueFunctionCredentialsRequest,
+  GetTemporaryGlueFunctionCredentialsResponseContent,
+  GetTemporaryGluePartitionCredentialsRequest,
+  GetTemporaryGluePartitionCredentialsResponseContent,
+  GetTemporaryGlueTableCredentialsRequest,
+  GetTemporaryGlueTableCredentialsResponseContent,
+  GetWorkUnitResultsRequest,
+  GetWorkUnitsRequest,
+  GetWorkUnitsResponseContent,
+  GlueEncryptionException,
+  GrantPermissionsRequest,
+  InternalServiceException,
+  InvalidInputException,
+  ListDataCellsFilterRequest,
+  ListDataCellsFilterResponseContent,
+  ListLakeFormationOptInsRequest,
+  ListLakeFormationOptInsResponseContent,
+  ListLFTagExpressionsRequest,
+  ListLFTagExpressionsResponseContent,
+  ListLFTagsRequest,
+  ListLFTagsResponseContent,
+  ListPermissionsRequest,
+  ListPermissionsResponseContent,
+  ListResourcesRequest,
+  ListResourcesResponseContent,
+  ListRLSPoliciesRequest,
+  ListRLSPoliciesResponseContent,
+  ListRLSPolicyAttachmentsRequest,
+  ListRLSPolicyAttachmentsResponseContent,
+  ListTableStorageOptimizersRequest,
+  ListTableStorageOptimizersResponseContent,
+  ListTransactionsRequest,
+  ListTransactionsResponseContent,
+  OperationTimeoutException,
+  PermissionTypeMismatchException,
+  PutDataLakeSettingsRequest,
+  RegisterResourceRequest,
+  RemoveLFTagsFromResourceRequest,
+  RemoveLFTagsFromResourceResponseContent,
+  ResourceNotReadyException,
+  ResourceNumberLimitExceededException,
+  RevokePermissionsRequest,
+  SearchDatabasesByLFTagsRequest,
+  SearchDatabasesByLFTagsResponseContent,
+  SearchTablesByLFTagsRequest,
+  SearchTablesByLFTagsResponseContent,
+  StartQueryPlanningRequest,
+  StartQueryPlanningResponseContent,
+  StartTransactionRequest,
+  StartTransactionResponseContent,
+  StatisticsNotReadyYetException,
+  ThrottledException,
+  TransactionCanceledException,
+  TransactionCommitInProgressException,
+  TransactionCommittedException,
+  UpdateDataCellsFilterRequest,
+  UpdateLakeFormationIdentityCenterConfigurationRequest,
+  UpdateLFTagExpressionRequest,
+  UpdateLFTagRequest,
+  UpdateResourceRequest,
+  UpdateRLSPolicyRequest,
+  UpdateTableObjectsRequest,
+  UpdateTableStorageOptimizerRequest,
+  UpdateTableStorageOptimizerResponseContent,
+  WorkUnitsNotReadyYetException,
 } from "./schemas.js";
 
 export const lakeFormationService: AwsServiceDefinition = {
@@ -271,85 +276,103 @@ export const lakeFormationService: AwsServiceDefinition = {
 const lakeFormationErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const lakeFormationErrorConcurrentModificationException = {
   name: "ConcurrentModificationException",
   retryable: null,
-  schema: Schemas_ConcurrentModificationException,
+  schema: ConcurrentModificationException,
 };
 
 const lakeFormationErrorEntityNotFoundException = {
   name: "EntityNotFoundException",
   retryable: null,
-  schema: Schemas_EntityNotFoundException,
+  schema: EntityNotFoundException,
 };
 
 const lakeFormationErrorInternalServiceException = {
   name: "InternalServiceException",
   retryable: null,
-  schema: Schemas_InternalServiceException,
+  schema: InternalServiceException,
 };
 
 const lakeFormationErrorInvalidInputException = {
   name: "InvalidInputException",
   retryable: null,
-  schema: Schemas_InvalidInputException,
+  schema: InvalidInputException,
 };
 
 const lakeFormationErrorOperationTimeoutException = {
   name: "OperationTimeoutException",
   retryable: null,
-  schema: Schemas_OperationTimeoutException,
+  schema: OperationTimeoutException,
+};
+
+const lakeFormationErrorFederationSourceException = {
+  name: "FederationSourceException",
+  retryable: null,
+  schema: FederationSourceException,
+};
+
+const lakeFormationErrorFederationSourceRetryableException = {
+  name: "FederationSourceRetryableException",
+  retryable: null,
+  schema: FederationSourceRetryableException,
+};
+
+const lakeFormationErrorGlueEncryptionException = {
+  name: "GlueEncryptionException",
+  retryable: null,
+  schema: GlueEncryptionException,
 };
 
 const lakeFormationErrorAlreadyExistsException = {
   name: "AlreadyExistsException",
   retryable: null,
-  schema: Schemas_AlreadyExistsException,
+  schema: AlreadyExistsException,
 };
 
 const lakeFormationErrorResourceNumberLimitExceededException = {
   name: "ResourceNumberLimitExceededException",
   retryable: null,
-  schema: Schemas_ResourceNumberLimitExceededException,
+  schema: ResourceNumberLimitExceededException,
 };
 
 const lakeFormationErrorTransactionCommitInProgressException = {
   name: "TransactionCommitInProgressException",
   retryable: null,
-  schema: Schemas_TransactionCommitInProgressException,
+  schema: TransactionCommitInProgressException,
 };
 
 const lakeFormationErrorTransactionCommittedException = {
   name: "TransactionCommittedException",
   retryable: null,
-  schema: Schemas_TransactionCommittedException,
+  schema: TransactionCommittedException,
 };
 
 const lakeFormationErrorTransactionCanceledException = {
   name: "TransactionCanceledException",
   retryable: null,
-  schema: Schemas_TransactionCanceledException,
+  schema: TransactionCanceledException,
 };
 
 const lakeFormationErrorResourceNotReadyException = {
   name: "ResourceNotReadyException",
   retryable: null,
-  schema: Schemas_ResourceNotReadyException,
+  schema: ResourceNotReadyException,
 };
 
 const lakeFormationErrorExpiredException = {
   name: "ExpiredException",
   retryable: null,
-  schema: Schemas_ExpiredException,
+  schema: ExpiredException,
 };
 
 const lakeFormationErrorStatisticsNotReadyYetException = {
   name: "StatisticsNotReadyYetException",
   retryable: null,
-  schema: Schemas_StatisticsNotReadyYetException,
+  schema: StatisticsNotReadyYetException,
 };
 
 const lakeFormationErrorThrottledException = {
@@ -357,31 +380,25 @@ const lakeFormationErrorThrottledException = {
   retryable: {
     throttling: true,
   },
-  schema: Schemas_ThrottledException,
-};
-
-const lakeFormationErrorGlueEncryptionException = {
-  name: "GlueEncryptionException",
-  retryable: null,
-  schema: Schemas_GlueEncryptionException,
+  schema: ThrottledException,
 };
 
 const lakeFormationErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const lakeFormationErrorPermissionTypeMismatchException = {
   name: "PermissionTypeMismatchException",
   retryable: null,
-  schema: Schemas_PermissionTypeMismatchException,
+  schema: PermissionTypeMismatchException,
 };
 
 const lakeFormationErrorWorkUnitsNotReadyYetException = {
   name: "WorkUnitsNotReadyYetException",
   retryable: null,
-  schema: Schemas_WorkUnitsNotReadyYetException,
+  schema: WorkUnitsNotReadyYetException,
 };
 
 const addLFTagsToResourceOperation = () =>
@@ -393,16 +410,43 @@ const addLFTagsToResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_AddLFTagsToResourceRequest.mapFields(
-        FxStruct_pick(["LFTags", "Resource", "CatalogId"]),
+      payload: AddLFTagsToResourceRequest.mapFields(
+        pick(["LFTags", "Resource", "CatalogId"]),
       ),
     },
-    input: Schemas_AddLFTagsToResourceRequest,
-    output: Schemas_AddLFTagsToResourceResponseContent,
+    input: AddLFTagsToResourceRequest,
+    output: AddLFTagsToResourceResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorConcurrentModificationException,
       lakeFormationErrorEntityNotFoundException,
+      lakeFormationErrorInternalServiceException,
+      lakeFormationErrorInvalidInputException,
+      lakeFormationErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const analyzeAccessOperation = () =>
+  ({
+    name: "AnalyzeAccess",
+    method: "POST",
+    path: "/AnalyzeAccess",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: AnalyzeAccessRequest.mapFields(
+        pick(["ContextAttributes", "Groups", "Resource", "Principal"]),
+      ),
+    },
+    input: AnalyzeAccessRequest,
+    output: AnalyzeAccessResponseContent,
+    errors: [
+      lakeFormationErrorAccessDeniedException,
+      lakeFormationErrorEntityNotFoundException,
+      lakeFormationErrorFederationSourceException,
+      lakeFormationErrorFederationSourceRetryableException,
+      lakeFormationErrorGlueEncryptionException,
       lakeFormationErrorInternalServiceException,
       lakeFormationErrorInvalidInputException,
       lakeFormationErrorOperationTimeoutException,
@@ -418,17 +462,12 @@ const assumeDecoratedRoleWithSAMLOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_AssumeDecoratedRoleWithSAMLRequest.mapFields(
-        FxStruct_pick([
-          "SAMLAssertion",
-          "PrincipalArn",
-          "DurationSeconds",
-          "RoleArn",
-        ]),
+      payload: AssumeDecoratedRoleWithSAMLRequest.mapFields(
+        pick(["SAMLAssertion", "PrincipalArn", "DurationSeconds", "RoleArn"]),
       ),
     },
-    input: Schemas_AssumeDecoratedRoleWithSAMLRequest,
-    output: Schemas_AssumeDecoratedRoleWithSAMLResponseContent,
+    input: AssumeDecoratedRoleWithSAMLRequest,
+    output: AssumeDecoratedRoleWithSAMLResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -447,18 +486,12 @@ const attachRLSPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_AttachRLSPolicyRequest.mapFields(
-        FxStruct_pick([
-          "Condition",
-          "Resource",
-          "SetDefault",
-          "Principal",
-          "Name",
-        ]),
+      payload: AttachRLSPolicyRequest.mapFields(
+        pick(["Condition", "Resource", "SetDefault", "Principal", "Name"]),
       ),
     },
-    input: Schemas_AttachRLSPolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: AttachRLSPolicyRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorAlreadyExistsException,
@@ -480,12 +513,12 @@ const batchGrantPermissionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_BatchGrantPermissionsRequest.mapFields(
-        FxStruct_pick(["Entries", "CatalogId"]),
+      payload: BatchGrantPermissionsRequest.mapFields(
+        pick(["Entries", "CatalogId"]),
       ),
     },
-    input: Schemas_BatchGrantPermissionsRequest,
-    output: Schemas_BatchGrantPermissionsResponseContent,
+    input: BatchGrantPermissionsRequest,
+    output: BatchGrantPermissionsResponseContent,
     errors: [
       lakeFormationErrorInvalidInputException,
       lakeFormationErrorOperationTimeoutException,
@@ -501,12 +534,12 @@ const batchRevokePermissionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_BatchRevokePermissionsRequest.mapFields(
-        FxStruct_pick(["Entries", "CatalogId"]),
+      payload: BatchRevokePermissionsRequest.mapFields(
+        pick(["Entries", "CatalogId"]),
       ),
     },
-    input: Schemas_BatchRevokePermissionsRequest,
-    output: Schemas_BatchRevokePermissionsResponseContent,
+    input: BatchRevokePermissionsRequest,
+    output: BatchRevokePermissionsResponseContent,
     errors: [
       lakeFormationErrorInvalidInputException,
       lakeFormationErrorOperationTimeoutException,
@@ -522,12 +555,10 @@ const cancelTransactionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CancelTransactionRequest.mapFields(
-        FxStruct_pick(["TransactionId"]),
-      ),
+      payload: CancelTransactionRequest.mapFields(pick(["TransactionId"])),
     },
-    input: Schemas_CancelTransactionRequest,
-    output: HttpApiSchema_Empty(200),
+    input: CancelTransactionRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorConcurrentModificationException,
       lakeFormationErrorEntityNotFoundException,
@@ -548,12 +579,10 @@ const commitTransactionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CommitTransactionRequest.mapFields(
-        FxStruct_pick(["TransactionId"]),
-      ),
+      payload: CommitTransactionRequest.mapFields(pick(["TransactionId"])),
     },
-    input: Schemas_CommitTransactionRequest,
-    output: Schemas_CommitTransactionResponseContent,
+    input: CommitTransactionRequest,
+    output: CommitTransactionResponseContent,
     errors: [
       lakeFormationErrorConcurrentModificationException,
       lakeFormationErrorEntityNotFoundException,
@@ -573,12 +602,10 @@ const createDataCellsFilterOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateDataCellsFilterRequest.mapFields(
-        FxStruct_pick(["TableData"]),
-      ),
+      payload: CreateDataCellsFilterRequest.mapFields(pick(["TableData"])),
     },
-    input: Schemas_CreateDataCellsFilterRequest,
-    output: HttpApiSchema_Empty(200),
+    input: CreateDataCellsFilterRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorAlreadyExistsException,
@@ -599,12 +626,12 @@ const createLFTagOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateLFTagRequest.mapFields(
-        FxStruct_pick(["TagKey", "CatalogId", "TagValues"]),
+      payload: CreateLFTagRequest.mapFields(
+        pick(["TagKey", "CatalogId", "TagValues"]),
       ),
     },
-    input: Schemas_CreateLFTagRequest,
-    output: HttpApiSchema_Empty(200),
+    input: CreateLFTagRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -624,12 +651,12 @@ const createLFTagExpressionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateLFTagExpressionRequest.mapFields(
-        FxStruct_pick(["Description", "Expression", "CatalogId", "Name"]),
+      payload: CreateLFTagExpressionRequest.mapFields(
+        pick(["Description", "Expression", "CatalogId", "Name"]),
       ),
     },
-    input: Schemas_CreateLFTagExpressionRequest,
-    output: HttpApiSchema_Empty(200),
+    input: CreateLFTagExpressionRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -649,20 +676,18 @@ const createLakeFormationIdentityCenterConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload:
-        Schemas_CreateLakeFormationIdentityCenterConfigurationRequest.mapFields(
-          FxStruct_pick([
-            "InstanceArn",
-            "ServiceIntegrations",
-            "CatalogId",
-            "ShareRecipients",
-            "ExternalFiltering",
-          ]),
-        ),
+      payload: CreateLakeFormationIdentityCenterConfigurationRequest.mapFields(
+        pick([
+          "InstanceArn",
+          "ServiceIntegrations",
+          "CatalogId",
+          "ShareRecipients",
+          "ExternalFiltering",
+        ]),
+      ),
     },
-    input: Schemas_CreateLakeFormationIdentityCenterConfigurationRequest,
-    output:
-      Schemas_CreateLakeFormationIdentityCenterConfigurationResponseContent,
+    input: CreateLakeFormationIdentityCenterConfigurationRequest,
+    output: CreateLakeFormationIdentityCenterConfigurationResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorAlreadyExistsException,
@@ -682,12 +707,12 @@ const createLakeFormationOptInOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateLakeFormationOptInRequest.mapFields(
-        FxStruct_pick(["Condition", "Resource", "Principal"]),
+      payload: CreateLakeFormationOptInRequest.mapFields(
+        pick(["Condition", "Resource", "Principal"]),
       ),
     },
-    input: Schemas_CreateLakeFormationOptInRequest,
-    output: HttpApiSchema_Empty(200),
+    input: CreateLakeFormationOptInRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorConcurrentModificationException,
@@ -708,12 +733,12 @@ const createRLSPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_CreateRLSPolicyRequest.mapFields(
-        FxStruct_pick(["FilterExpression", "AttachmentColumns", "Name"]),
+      payload: CreateRLSPolicyRequest.mapFields(
+        pick(["FilterExpression", "AttachmentColumns", "Name"]),
       ),
     },
-    input: Schemas_CreateRLSPolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: CreateRLSPolicyRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorAlreadyExistsException,
@@ -734,12 +759,12 @@ const deleteDataCellsFilterOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteDataCellsFilterRequest.mapFields(
-        FxStruct_pick(["TableName", "DatabaseName", "TableCatalogId", "Name"]),
+      payload: DeleteDataCellsFilterRequest.mapFields(
+        pick(["TableName", "DatabaseName", "TableCatalogId", "Name"]),
       ),
     },
-    input: Schemas_DeleteDataCellsFilterRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteDataCellsFilterRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -758,12 +783,10 @@ const deleteLFTagOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteLFTagRequest.mapFields(
-        FxStruct_pick(["TagKey", "CatalogId"]),
-      ),
+      payload: DeleteLFTagRequest.mapFields(pick(["TagKey", "CatalogId"])),
     },
-    input: Schemas_DeleteLFTagRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteLFTagRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -782,12 +805,12 @@ const deleteLFTagExpressionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteLFTagExpressionRequest.mapFields(
-        FxStruct_pick(["CatalogId", "Name"]),
+      payload: DeleteLFTagExpressionRequest.mapFields(
+        pick(["CatalogId", "Name"]),
       ),
     },
-    input: Schemas_DeleteLFTagExpressionRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteLFTagExpressionRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -806,13 +829,12 @@ const deleteLakeFormationIdentityCenterConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload:
-        Schemas_DeleteLakeFormationIdentityCenterConfigurationRequest.mapFields(
-          FxStruct_pick(["CatalogId"]),
-        ),
+      payload: DeleteLakeFormationIdentityCenterConfigurationRequest.mapFields(
+        pick(["CatalogId"]),
+      ),
     },
-    input: Schemas_DeleteLakeFormationIdentityCenterConfigurationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteLakeFormationIdentityCenterConfigurationRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorConcurrentModificationException,
@@ -832,12 +854,12 @@ const deleteLakeFormationOptInOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteLakeFormationOptInRequest.mapFields(
-        FxStruct_pick(["Condition", "Resource", "Principal"]),
+      payload: DeleteLakeFormationOptInRequest.mapFields(
+        pick(["Condition", "Resource", "Principal"]),
       ),
     },
-    input: Schemas_DeleteLakeFormationOptInRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteLakeFormationOptInRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorConcurrentModificationException,
@@ -857,8 +879,8 @@ const deleteObjectsOnCancelOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteObjectsOnCancelRequest.mapFields(
-        FxStruct_pick([
+      payload: DeleteObjectsOnCancelRequest.mapFields(
+        pick([
           "TableName",
           "DatabaseName",
           "Objects",
@@ -867,8 +889,8 @@ const deleteObjectsOnCancelOperation = () =>
         ]),
       ),
     },
-    input: Schemas_DeleteObjectsOnCancelRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteObjectsOnCancelRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorConcurrentModificationException,
       lakeFormationErrorEntityNotFoundException,
@@ -890,12 +912,10 @@ const deleteRLSPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeleteRLSPolicyRequest.mapFields(
-        FxStruct_pick(["Name"]),
-      ),
+      payload: DeleteRLSPolicyRequest.mapFields(pick(["Name"])),
     },
-    input: Schemas_DeleteRLSPolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeleteRLSPolicyRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorConcurrentModificationException,
@@ -915,12 +935,10 @@ const deregisterResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeregisterResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
+      payload: DeregisterResourceRequest.mapFields(pick(["ResourceArn"])),
     },
-    input: Schemas_DeregisterResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeregisterResourceRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorEntityNotFoundException,
       lakeFormationErrorInternalServiceException,
@@ -939,13 +957,12 @@ const describeLakeFormationIdentityCenterConfigurationOperation = () =>
     },
     requestFields: {
       payload:
-        Schemas_DescribeLakeFormationIdentityCenterConfigurationRequest.mapFields(
-          FxStruct_pick(["CatalogId"]),
+        DescribeLakeFormationIdentityCenterConfigurationRequest.mapFields(
+          pick(["CatalogId"]),
         ),
     },
-    input: Schemas_DescribeLakeFormationIdentityCenterConfigurationRequest,
-    output:
-      Schemas_DescribeLakeFormationIdentityCenterConfigurationResponseContent,
+    input: DescribeLakeFormationIdentityCenterConfigurationRequest,
+    output: DescribeLakeFormationIdentityCenterConfigurationResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -964,12 +981,10 @@ const describeResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DescribeResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
+      payload: DescribeResourceRequest.mapFields(pick(["ResourceArn"])),
     },
-    input: Schemas_DescribeResourceRequest,
-    output: Schemas_DescribeResourceResponseContent,
+    input: DescribeResourceRequest,
+    output: DescribeResourceResponseContent,
     errors: [
       lakeFormationErrorEntityNotFoundException,
       lakeFormationErrorInternalServiceException,
@@ -987,12 +1002,10 @@ const describeTransactionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DescribeTransactionRequest.mapFields(
-        FxStruct_pick(["TransactionId"]),
-      ),
+      payload: DescribeTransactionRequest.mapFields(pick(["TransactionId"])),
     },
-    input: Schemas_DescribeTransactionRequest,
-    output: Schemas_DescribeTransactionResponseContent,
+    input: DescribeTransactionRequest,
+    output: DescribeTransactionResponseContent,
     errors: [
       lakeFormationErrorEntityNotFoundException,
       lakeFormationErrorInternalServiceException,
@@ -1010,18 +1023,12 @@ const detachRLSPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DetachRLSPolicyRequest.mapFields(
-        FxStruct_pick([
-          "Condition",
-          "Resource",
-          "RemoveDefault",
-          "Principal",
-          "Name",
-        ]),
+      payload: DetachRLSPolicyRequest.mapFields(
+        pick(["Condition", "Resource", "RemoveDefault", "Principal", "Name"]),
       ),
     },
-    input: Schemas_DetachRLSPolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DetachRLSPolicyRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorConcurrentModificationException,
@@ -1041,12 +1048,10 @@ const extendTransactionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ExtendTransactionRequest.mapFields(
-        FxStruct_pick(["TransactionId"]),
-      ),
+      payload: ExtendTransactionRequest.mapFields(pick(["TransactionId"])),
     },
-    input: Schemas_ExtendTransactionRequest,
-    output: HttpApiSchema_Empty(200),
+    input: ExtendTransactionRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorEntityNotFoundException,
       lakeFormationErrorInternalServiceException,
@@ -1067,12 +1072,12 @@ const getDataCellsFilterOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetDataCellsFilterRequest.mapFields(
-        FxStruct_pick(["TableName", "DatabaseName", "TableCatalogId", "Name"]),
+      payload: GetDataCellsFilterRequest.mapFields(
+        pick(["TableName", "DatabaseName", "TableCatalogId", "Name"]),
       ),
     },
-    input: Schemas_GetDataCellsFilterRequest,
-    output: Schemas_GetDataCellsFilterResponseContent,
+    input: GetDataCellsFilterRequest,
+    output: GetDataCellsFilterResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -1091,8 +1096,8 @@ const getDataLakePrincipalOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas_GetDataLakePrincipalRequest,
-    output: Schemas_GetDataLakePrincipalResponseContent,
+    input: GetDataLakePrincipalRequest,
+    output: GetDataLakePrincipalResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorInternalServiceException,
@@ -1109,12 +1114,10 @@ const getDataLakeSettingsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetDataLakeSettingsRequest.mapFields(
-        FxStruct_pick(["CatalogId"]),
-      ),
+      payload: GetDataLakeSettingsRequest.mapFields(pick(["CatalogId"])),
     },
-    input: Schemas_GetDataLakeSettingsRequest,
-    output: Schemas_GetDataLakeSettingsResponseContent,
+    input: GetDataLakeSettingsRequest,
+    output: GetDataLakeSettingsResponseContent,
     errors: [
       lakeFormationErrorEntityNotFoundException,
       lakeFormationErrorInternalServiceException,
@@ -1135,13 +1138,37 @@ const getEffectivePermissionsForPathOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetEffectivePermissionsForPathRequest.mapFields(
-        FxStruct_pick(["ResourceArn", "NextToken", "MaxResults", "CatalogId"]),
+      payload: GetEffectivePermissionsForPathRequest.mapFields(
+        pick(["ResourceArn", "NextToken", "MaxResults", "CatalogId"]),
       ),
     },
-    input: Schemas_GetEffectivePermissionsForPathRequest,
-    output: Schemas_GetEffectivePermissionsForPathResponseContent,
+    input: GetEffectivePermissionsForPathRequest,
+    output: GetEffectivePermissionsForPathResponseContent,
     errors: [
+      lakeFormationErrorEntityNotFoundException,
+      lakeFormationErrorInternalServiceException,
+      lakeFormationErrorInvalidInputException,
+      lakeFormationErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const getGlueFunctionSessionContextOperation = () =>
+  ({
+    name: "GetGlueFunctionSessionContext",
+    method: "POST",
+    path: "/GetGlueFunctionSessionContext",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: GetGlueFunctionSessionContextRequest.mapFields(
+        pick(["UserDefinedFunctionArns", "DurationSeconds"]),
+      ),
+    },
+    input: GetGlueFunctionSessionContextRequest,
+    output: GetGlueFunctionSessionContextResponseContent,
+    errors: [
+      lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
       lakeFormationErrorInternalServiceException,
       lakeFormationErrorInvalidInputException,
@@ -1158,12 +1185,10 @@ const getLFTagOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetLFTagRequest.mapFields(
-        FxStruct_pick(["TagKey", "CatalogId"]),
-      ),
+      payload: GetLFTagRequest.mapFields(pick(["TagKey", "CatalogId"])),
     },
-    input: Schemas_GetLFTagRequest,
-    output: Schemas_GetLFTagResponseContent,
+    input: GetLFTagRequest,
+    output: GetLFTagResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -1182,12 +1207,10 @@ const getLFTagExpressionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetLFTagExpressionRequest.mapFields(
-        FxStruct_pick(["CatalogId", "Name"]),
-      ),
+      payload: GetLFTagExpressionRequest.mapFields(pick(["CatalogId", "Name"])),
     },
-    input: Schemas_GetLFTagExpressionRequest,
-    output: Schemas_GetLFTagExpressionResponseContent,
+    input: GetLFTagExpressionRequest,
+    output: GetLFTagExpressionResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -1207,12 +1230,10 @@ const getQueryStateOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetQueryStateRequest.mapFields(
-        FxStruct_pick(["QueryId"]),
-      ),
+      payload: GetQueryStateRequest.mapFields(pick(["QueryId"])),
     },
-    input: Schemas_GetQueryStateRequest,
-    output: Schemas_GetQueryStateResponseContent,
+    input: GetQueryStateRequest,
+    output: GetQueryStateResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorInternalServiceException,
@@ -1230,12 +1251,10 @@ const getQueryStatisticsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetQueryStatisticsRequest.mapFields(
-        FxStruct_pick(["QueryId"]),
-      ),
+      payload: GetQueryStatisticsRequest.mapFields(pick(["QueryId"])),
     },
-    input: Schemas_GetQueryStatisticsRequest,
-    output: Schemas_GetQueryStatisticsResponseContent,
+    input: GetQueryStatisticsRequest,
+    output: GetQueryStatisticsResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorExpiredException,
@@ -1255,10 +1274,10 @@ const getRLSPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetRLSPolicyRequest.mapFields(FxStruct_pick(["Name"])),
+      payload: GetRLSPolicyRequest.mapFields(pick(["Name"])),
     },
-    input: Schemas_GetRLSPolicyRequest,
-    output: Schemas_GetRLSPolicyResponseContent,
+    input: GetRLSPolicyRequest,
+    output: GetRLSPolicyResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -1277,12 +1296,12 @@ const getResourceLFTagsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetResourceLFTagsRequest.mapFields(
-        FxStruct_pick(["ShowAssignedLFTags", "Resource", "CatalogId"]),
+      payload: GetResourceLFTagsRequest.mapFields(
+        pick(["ShowAssignedLFTags", "Resource", "CatalogId"]),
       ),
     },
-    input: Schemas_GetResourceLFTagsRequest,
-    output: Schemas_GetResourceLFTagsResponseContent,
+    input: GetResourceLFTagsRequest,
+    output: GetResourceLFTagsResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -1306,8 +1325,8 @@ const getTableObjectsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetTableObjectsRequest.mapFields(
-        FxStruct_pick([
+      payload: GetTableObjectsRequest.mapFields(
+        pick([
           "TableName",
           "QueryAsOfTime",
           "PartitionPredicate",
@@ -1319,8 +1338,8 @@ const getTableObjectsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_GetTableObjectsRequest,
-    output: Schemas_GetTableObjectsResponseContent,
+    input: GetTableObjectsRequest,
+    output: GetTableObjectsResponseContent,
     errors: [
       lakeFormationErrorEntityNotFoundException,
       lakeFormationErrorInternalServiceException,
@@ -1341,8 +1360,8 @@ const getTemporaryDataLocationCredentialsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetTemporaryDataLocationCredentialsRequest.mapFields(
-        FxStruct_pick([
+      payload: GetTemporaryDataLocationCredentialsRequest.mapFields(
+        pick([
           "DurationSeconds",
           "DataLocations",
           "CredentialsScope",
@@ -1350,11 +1369,36 @@ const getTemporaryDataLocationCredentialsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_GetTemporaryDataLocationCredentialsRequest,
-    output: Schemas_GetTemporaryDataLocationCredentialsResponseContent,
+    input: GetTemporaryDataLocationCredentialsRequest,
+    output: GetTemporaryDataLocationCredentialsResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorConflictException,
+      lakeFormationErrorEntityNotFoundException,
+      lakeFormationErrorGlueEncryptionException,
+      lakeFormationErrorInternalServiceException,
+      lakeFormationErrorInvalidInputException,
+      lakeFormationErrorOperationTimeoutException,
+    ],
+  }) as const;
+
+const getTemporaryGlueFunctionCredentialsOperation = () =>
+  ({
+    name: "GetTemporaryGlueFunctionCredentials",
+    method: "POST",
+    path: "/GetTemporaryGlueFunctionCredentials",
+    rest: {
+      status: 200,
+    },
+    requestFields: {
+      payload: GetTemporaryGlueFunctionCredentialsRequest.mapFields(
+        pick(["UserDefinedFunctionArn", "AuditContext"]),
+      ),
+    },
+    input: GetTemporaryGlueFunctionCredentialsRequest,
+    output: GetTemporaryGlueFunctionCredentialsResponseContent,
+    errors: [
+      lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
       lakeFormationErrorGlueEncryptionException,
       lakeFormationErrorInternalServiceException,
@@ -1372,8 +1416,8 @@ const getTemporaryGluePartitionCredentialsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetTemporaryGluePartitionCredentialsRequest.mapFields(
-        FxStruct_pick([
+      payload: GetTemporaryGluePartitionCredentialsRequest.mapFields(
+        pick([
           "Partition",
           "TableArn",
           "Permissions",
@@ -1383,8 +1427,8 @@ const getTemporaryGluePartitionCredentialsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_GetTemporaryGluePartitionCredentialsRequest,
-    output: Schemas_GetTemporaryGluePartitionCredentialsResponseContent,
+    input: GetTemporaryGluePartitionCredentialsRequest,
+    output: GetTemporaryGluePartitionCredentialsResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -1404,8 +1448,8 @@ const getTemporaryGlueTableCredentialsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetTemporaryGlueTableCredentialsRequest.mapFields(
-        FxStruct_pick([
+      payload: GetTemporaryGlueTableCredentialsRequest.mapFields(
+        pick([
           "S3Path",
           "TableArn",
           "QuerySessionContext",
@@ -1416,8 +1460,8 @@ const getTemporaryGlueTableCredentialsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_GetTemporaryGlueTableCredentialsRequest,
-    output: Schemas_GetTemporaryGlueTableCredentialsResponseContent,
+    input: GetTemporaryGlueTableCredentialsRequest,
+    output: GetTemporaryGlueTableCredentialsResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -1438,12 +1482,12 @@ const getWorkUnitResultsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetWorkUnitResultsRequest.mapFields(
-        FxStruct_pick(["WorkUnitToken", "QueryId", "WorkUnitId"]),
+      payload: GetWorkUnitResultsRequest.mapFields(
+        pick(["WorkUnitToken", "QueryId", "WorkUnitId"]),
       ),
     },
-    input: Schemas_GetWorkUnitResultsRequest,
-    output: HttpApiSchema_StreamUint8Array({
+    input: GetWorkUnitResultsRequest,
+    output: StreamUint8Array({
       contentType: "application/octet-stream",
     }),
     errors: [
@@ -1469,12 +1513,12 @@ const getWorkUnitsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetWorkUnitsRequest.mapFields(
-        FxStruct_pick(["NextToken", "PageSize", "QueryId"]),
+      payload: GetWorkUnitsRequest.mapFields(
+        pick(["NextToken", "PageSize", "QueryId"]),
       ),
     },
-    input: Schemas_GetWorkUnitsRequest,
-    output: Schemas_GetWorkUnitsResponseContent,
+    input: GetWorkUnitsRequest,
+    output: GetWorkUnitsResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorExpiredException,
@@ -1493,8 +1537,8 @@ const grantPermissionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GrantPermissionsRequest.mapFields(
-        FxStruct_pick([
+      payload: GrantPermissionsRequest.mapFields(
+        pick([
           "Condition",
           "Resource",
           "Permissions",
@@ -1504,8 +1548,8 @@ const grantPermissionsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_GrantPermissionsRequest,
-    output: HttpApiSchema_Empty(200),
+    input: GrantPermissionsRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorConcurrentModificationException,
       lakeFormationErrorEntityNotFoundException,
@@ -1526,12 +1570,12 @@ const listDataCellsFilterOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListDataCellsFilterRequest.mapFields(
-        FxStruct_pick(["Table", "NextToken", "MaxResults"]),
+      payload: ListDataCellsFilterRequest.mapFields(
+        pick(["Table", "NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListDataCellsFilterRequest,
-    output: Schemas_ListDataCellsFilterResponseContent,
+    input: ListDataCellsFilterRequest,
+    output: ListDataCellsFilterResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorInternalServiceException,
@@ -1553,12 +1597,12 @@ const listLFTagExpressionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListLFTagExpressionsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults", "CatalogId"]),
+      payload: ListLFTagExpressionsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "CatalogId"]),
       ),
     },
-    input: Schemas_ListLFTagExpressionsRequest,
-    output: Schemas_ListLFTagExpressionsResponseContent,
+    input: ListLFTagExpressionsRequest,
+    output: ListLFTagExpressionsResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -1581,17 +1625,12 @@ const listLFTagsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListLFTagsRequest.mapFields(
-        FxStruct_pick([
-          "ResourceShareType",
-          "NextToken",
-          "MaxResults",
-          "CatalogId",
-        ]),
+      payload: ListLFTagsRequest.mapFields(
+        pick(["ResourceShareType", "NextToken", "MaxResults", "CatalogId"]),
       ),
     },
-    input: Schemas_ListLFTagsRequest,
-    output: Schemas_ListLFTagsResponseContent,
+    input: ListLFTagsRequest,
+    output: ListLFTagsResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -1614,12 +1653,12 @@ const listLakeFormationOptInsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListLakeFormationOptInsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults", "Resource", "Principal"]),
+      payload: ListLakeFormationOptInsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "Resource", "Principal"]),
       ),
     },
-    input: Schemas_ListLakeFormationOptInsRequest,
-    output: Schemas_ListLakeFormationOptInsResponseContent,
+    input: ListLakeFormationOptInsRequest,
+    output: ListLakeFormationOptInsResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorInternalServiceException,
@@ -1641,8 +1680,8 @@ const listPermissionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListPermissionsRequest.mapFields(
-        FxStruct_pick([
+      payload: ListPermissionsRequest.mapFields(
+        pick([
           "NextToken",
           "MaxResults",
           "IncludeRelated",
@@ -1653,8 +1692,8 @@ const listPermissionsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListPermissionsRequest,
-    output: Schemas_ListPermissionsResponseContent,
+    input: ListPermissionsRequest,
+    output: ListPermissionsResponseContent,
     errors: [
       lakeFormationErrorInternalServiceException,
       lakeFormationErrorInvalidInputException,
@@ -1675,12 +1714,12 @@ const listRLSPoliciesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListRLSPoliciesRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
+      payload: ListRLSPoliciesRequest.mapFields(
+        pick(["NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListRLSPoliciesRequest,
-    output: Schemas_ListRLSPoliciesResponseContent,
+    input: ListRLSPoliciesRequest,
+    output: ListRLSPoliciesResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -1703,8 +1742,8 @@ const listRLSPolicyAttachmentsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListRLSPolicyAttachmentsRequest.mapFields(
-        FxStruct_pick([
+      payload: ListRLSPolicyAttachmentsRequest.mapFields(
+        pick([
           "NextToken",
           "PolicyName",
           "MaxResults",
@@ -1713,8 +1752,8 @@ const listRLSPolicyAttachmentsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListRLSPolicyAttachmentsRequest,
-    output: Schemas_ListRLSPolicyAttachmentsResponseContent,
+    input: ListRLSPolicyAttachmentsRequest,
+    output: ListRLSPolicyAttachmentsResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -1737,12 +1776,12 @@ const listResourcesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListResourcesRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults", "FilterConditionList"]),
+      payload: ListResourcesRequest.mapFields(
+        pick(["NextToken", "MaxResults", "FilterConditionList"]),
       ),
     },
-    input: Schemas_ListResourcesRequest,
-    output: Schemas_ListResourcesResponseContent,
+    input: ListResourcesRequest,
+    output: ListResourcesResponseContent,
     errors: [
       lakeFormationErrorInternalServiceException,
       lakeFormationErrorInvalidInputException,
@@ -1763,8 +1802,8 @@ const listTableStorageOptimizersOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListTableStorageOptimizersRequest.mapFields(
-        FxStruct_pick([
+      payload: ListTableStorageOptimizersRequest.mapFields(
+        pick([
           "TableName",
           "StorageOptimizerType",
           "NextToken",
@@ -1774,8 +1813,8 @@ const listTableStorageOptimizersOperation = () =>
         ]),
       ),
     },
-    input: Schemas_ListTableStorageOptimizersRequest,
-    output: Schemas_ListTableStorageOptimizersResponseContent,
+    input: ListTableStorageOptimizersRequest,
+    output: ListTableStorageOptimizersResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -1797,12 +1836,12 @@ const listTransactionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListTransactionsRequest.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults", "StatusFilter", "CatalogId"]),
+      payload: ListTransactionsRequest.mapFields(
+        pick(["NextToken", "MaxResults", "StatusFilter", "CatalogId"]),
       ),
     },
-    input: Schemas_ListTransactionsRequest,
-    output: Schemas_ListTransactionsResponseContent,
+    input: ListTransactionsRequest,
+    output: ListTransactionsResponseContent,
     errors: [
       lakeFormationErrorInternalServiceException,
       lakeFormationErrorInvalidInputException,
@@ -1819,12 +1858,12 @@ const putDataLakeSettingsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_PutDataLakeSettingsRequest.mapFields(
-        FxStruct_pick(["DataLakeSettings", "CatalogId"]),
+      payload: PutDataLakeSettingsRequest.mapFields(
+        pick(["DataLakeSettings", "CatalogId"]),
       ),
     },
-    input: Schemas_PutDataLakeSettingsRequest,
-    output: HttpApiSchema_Empty(200),
+    input: PutDataLakeSettingsRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorInternalServiceException,
       lakeFormationErrorInvalidInputException,
@@ -1840,8 +1879,8 @@ const registerResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_RegisterResourceRequest.mapFields(
-        FxStruct_pick([
+      payload: RegisterResourceRequest.mapFields(
+        pick([
           "ResourceArn",
           "WithFederation",
           "UseServiceLinkedRole",
@@ -1852,8 +1891,8 @@ const registerResourceOperation = () =>
         ]),
       ),
     },
-    input: Schemas_RegisterResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: RegisterResourceRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorAlreadyExistsException,
@@ -1874,12 +1913,12 @@ const removeLFTagsFromResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_RemoveLFTagsFromResourceRequest.mapFields(
-        FxStruct_pick(["LFTags", "Resource", "CatalogId"]),
+      payload: RemoveLFTagsFromResourceRequest.mapFields(
+        pick(["LFTags", "Resource", "CatalogId"]),
       ),
     },
-    input: Schemas_RemoveLFTagsFromResourceRequest,
-    output: Schemas_RemoveLFTagsFromResourceResponseContent,
+    input: RemoveLFTagsFromResourceRequest,
+    output: RemoveLFTagsFromResourceResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorConcurrentModificationException,
@@ -1900,8 +1939,8 @@ const revokePermissionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_RevokePermissionsRequest.mapFields(
-        FxStruct_pick([
+      payload: RevokePermissionsRequest.mapFields(
+        pick([
           "Condition",
           "Resource",
           "Permissions",
@@ -1911,8 +1950,8 @@ const revokePermissionsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_RevokePermissionsRequest,
-    output: HttpApiSchema_Empty(200),
+    input: RevokePermissionsRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorConcurrentModificationException,
       lakeFormationErrorEntityNotFoundException,
@@ -1933,12 +1972,12 @@ const searchDatabasesByLFTagsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SearchDatabasesByLFTagsRequest.mapFields(
-        FxStruct_pick(["NextToken", "Expression", "MaxResults", "CatalogId"]),
+      payload: SearchDatabasesByLFTagsRequest.mapFields(
+        pick(["NextToken", "Expression", "MaxResults", "CatalogId"]),
       ),
     },
-    input: Schemas_SearchDatabasesByLFTagsRequest,
-    output: Schemas_SearchDatabasesByLFTagsResponseContent,
+    input: SearchDatabasesByLFTagsRequest,
+    output: SearchDatabasesByLFTagsResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -1962,12 +2001,12 @@ const searchTablesByLFTagsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_SearchTablesByLFTagsRequest.mapFields(
-        FxStruct_pick(["NextToken", "Expression", "MaxResults", "CatalogId"]),
+      payload: SearchTablesByLFTagsRequest.mapFields(
+        pick(["NextToken", "Expression", "MaxResults", "CatalogId"]),
       ),
     },
-    input: Schemas_SearchTablesByLFTagsRequest,
-    output: Schemas_SearchTablesByLFTagsResponseContent,
+    input: SearchTablesByLFTagsRequest,
+    output: SearchTablesByLFTagsResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -1988,12 +2027,12 @@ const startQueryPlanningOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_StartQueryPlanningRequest.mapFields(
-        FxStruct_pick(["QueryPlanningContext", "QueryString"]),
+      payload: StartQueryPlanningRequest.mapFields(
+        pick(["QueryPlanningContext", "QueryString"]),
       ),
     },
-    input: Schemas_StartQueryPlanningRequest,
-    output: Schemas_StartQueryPlanningResponseContent,
+    input: StartQueryPlanningRequest,
+    output: StartQueryPlanningResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorInternalServiceException,
@@ -2011,12 +2050,10 @@ const startTransactionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_StartTransactionRequest.mapFields(
-        FxStruct_pick(["TransactionType"]),
-      ),
+      payload: StartTransactionRequest.mapFields(pick(["TransactionType"])),
     },
-    input: Schemas_StartTransactionRequest,
-    output: Schemas_StartTransactionResponseContent,
+    input: StartTransactionRequest,
+    output: StartTransactionResponseContent,
     errors: [
       lakeFormationErrorInternalServiceException,
       lakeFormationErrorOperationTimeoutException,
@@ -2032,12 +2069,10 @@ const updateDataCellsFilterOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateDataCellsFilterRequest.mapFields(
-        FxStruct_pick(["TableData"]),
-      ),
+      payload: UpdateDataCellsFilterRequest.mapFields(pick(["TableData"])),
     },
-    input: Schemas_UpdateDataCellsFilterRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateDataCellsFilterRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorConcurrentModificationException,
@@ -2057,17 +2092,12 @@ const updateLFTagOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateLFTagRequest.mapFields(
-        FxStruct_pick([
-          "TagValuesToAdd",
-          "TagValuesToDelete",
-          "TagKey",
-          "CatalogId",
-        ]),
+      payload: UpdateLFTagRequest.mapFields(
+        pick(["TagValuesToAdd", "TagValuesToDelete", "TagKey", "CatalogId"]),
       ),
     },
-    input: Schemas_UpdateLFTagRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateLFTagRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorConcurrentModificationException,
@@ -2087,12 +2117,12 @@ const updateLFTagExpressionOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateLFTagExpressionRequest.mapFields(
-        FxStruct_pick(["Description", "Expression", "CatalogId", "Name"]),
+      payload: UpdateLFTagExpressionRequest.mapFields(
+        pick(["Description", "Expression", "CatalogId", "Name"]),
       ),
     },
-    input: Schemas_UpdateLFTagExpressionRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateLFTagExpressionRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -2112,19 +2142,18 @@ const updateLakeFormationIdentityCenterConfigurationOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload:
-        Schemas_UpdateLakeFormationIdentityCenterConfigurationRequest.mapFields(
-          FxStruct_pick([
-            "ApplicationStatus",
-            "ServiceIntegrations",
-            "CatalogId",
-            "ShareRecipients",
-            "ExternalFiltering",
-          ]),
-        ),
+      payload: UpdateLakeFormationIdentityCenterConfigurationRequest.mapFields(
+        pick([
+          "ApplicationStatus",
+          "ServiceIntegrations",
+          "CatalogId",
+          "ShareRecipients",
+          "ExternalFiltering",
+        ]),
+      ),
     },
-    input: Schemas_UpdateLakeFormationIdentityCenterConfigurationRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateLakeFormationIdentityCenterConfigurationRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorConcurrentModificationException,
@@ -2144,12 +2173,12 @@ const updateRLSPolicyOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateRLSPolicyRequest.mapFields(
-        FxStruct_pick(["FilterExpression", "Name"]),
+      payload: UpdateRLSPolicyRequest.mapFields(
+        pick(["FilterExpression", "Name"]),
       ),
     },
-    input: Schemas_UpdateRLSPolicyRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateRLSPolicyRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorConcurrentModificationException,
@@ -2170,8 +2199,8 @@ const updateResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateResourceRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateResourceRequest.mapFields(
+        pick([
           "ResourceArn",
           "WithFederation",
           "ExpectedResourceOwnerAccount",
@@ -2180,8 +2209,8 @@ const updateResourceOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateResourceRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorEntityNotFoundException,
       lakeFormationErrorInternalServiceException,
@@ -2199,8 +2228,8 @@ const updateTableObjectsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateTableObjectsRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateTableObjectsRequest.mapFields(
+        pick([
           "TableName",
           "WriteOperations",
           "DatabaseName",
@@ -2209,8 +2238,8 @@ const updateTableObjectsOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateTableObjectsRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UpdateTableObjectsRequest,
+    output: Empty(200),
     errors: [
       lakeFormationErrorConcurrentModificationException,
       lakeFormationErrorEntityNotFoundException,
@@ -2233,8 +2262,8 @@ const updateTableStorageOptimizerOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateTableStorageOptimizerRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateTableStorageOptimizerRequest.mapFields(
+        pick([
           "TableName",
           "StorageOptimizerConfig",
           "DatabaseName",
@@ -2242,8 +2271,8 @@ const updateTableStorageOptimizerOperation = () =>
         ]),
       ),
     },
-    input: Schemas_UpdateTableStorageOptimizerRequest,
-    output: Schemas_UpdateTableStorageOptimizerResponseContent,
+    input: UpdateTableStorageOptimizerRequest,
+    output: UpdateTableStorageOptimizerResponseContent,
     errors: [
       lakeFormationErrorAccessDeniedException,
       lakeFormationErrorEntityNotFoundException,
@@ -2254,13 +2283,19 @@ const updateTableStorageOptimizerOperation = () =>
 
 /** Attaches one or more LF-tags to an existing resource. */
 export const makeAddLFTagsToResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(addLFTagsToResourceOperation()),
+  );
+
+/** Returns the effective access of a principal on a resource, and the Lake Formation permissions and row-level security policies that contributed to it. */
+export const makeAnalyzeAccess = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(lakeFormationService)(analyzeAccessOperation()),
   );
 
 /** Allows a caller to assume an IAM role decorated as the SAML user specified in the SAML assertion included in the request. This decoration allows Lake Formation to enforce access policies against the SAML users and groups. This API operation requires SAML federation setup in the caller’s account as it can only be called with valid SAML assertions. Lake Formation does not scope down the permission of the assumed role. All permissions attached to the role via the SAML federation setup will be included in the role session. */
 export const makeAssumeDecoratedRoleWithSAML = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(
       assumeDecoratedRoleWithSAMLOperation(),
     ),
@@ -2268,55 +2303,55 @@ export const makeAssumeDecoratedRoleWithSAML = () =>
 
 /** Attaches a row-level security policy to a resource for a principal. When the principal queries the resource, Lake Formation applies the policy's filter expression so that only the permitted rows are returned. Success means AWS accepted the request. */
 export const makeAttachRLSPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(attachRLSPolicyOperation()),
   );
 
 /** Batch operation to grant permissions to the principal. */
 export const makeBatchGrantPermissions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(batchGrantPermissionsOperation()),
   );
 
 /** Batch operation to revoke permissions from the principal. */
 export const makeBatchRevokePermissions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(batchRevokePermissionsOperation()),
   );
 
 /** Attempts to cancel the specified transaction. Returns an exception if the transaction was previously committed. Success means AWS accepted the request. */
 export const makeCancelTransaction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(cancelTransactionOperation()),
   );
 
 /** Attempts to commit the specified transaction. Returns an exception if the transaction was previously aborted. This API action is idempotent if called multiple times for the same transaction. */
 export const makeCommitTransaction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(commitTransactionOperation()),
   );
 
 /** Creates a data cell filter to allow one to grant access to certain columns on certain rows. Success means AWS accepted the request. */
 export const makeCreateDataCellsFilter = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(createDataCellsFilterOperation()),
   );
 
 /** Creates an LF-tag with the specified name and values. Success means AWS accepted the request. */
 export const makeCreateLFTag = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(createLFTagOperation()),
   );
 
 /** Creates a new LF-Tag expression with the provided name, description, catalog ID, and expression body. This call fails if a LF-Tag expression with the same name already exists in the caller’s account or if the underlying LF-Tags don't exist. To call this API operation, caller needs the following Lake Formation permissions: Success means AWS accepted the request. */
 export const makeCreateLFTagExpression = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(createLFTagExpressionOperation()),
   );
 
 /** Creates an IAM Identity Center connection with Lake Formation to allow IAM Identity Center users and groups to access Data Catalog resources. */
 export const makeCreateLakeFormationIdentityCenterConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(
       createLakeFormationIdentityCenterConfigurationOperation(),
     ),
@@ -2324,7 +2359,7 @@ export const makeCreateLakeFormationIdentityCenterConfiguration = () =>
 
 /** Enforce Lake Formation permissions for the given databases, tables, and principals. Success means AWS accepted the request. */
 export const makeCreateLakeFormationOptIn = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(
       createLakeFormationOptInOperation(),
     ),
@@ -2332,31 +2367,31 @@ export const makeCreateLakeFormationOptIn = () =>
 
 /** Creates a row-level security (RLS) policy. A row-level security policy defines a filter expression that Lake Formation evaluates to determine which rows of a table a principal is allowed to see. The policy is created independently of any resource, and is later associated with a resource and principal using AttachRLSPolicy. Success means AWS accepted the request. */
 export const makeCreateRLSPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(createRLSPolicyOperation()),
   );
 
 /** Deletes a data cell filter. Success means AWS accepted the request. */
 export const makeDeleteDataCellsFilter = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(deleteDataCellsFilterOperation()),
   );
 
 /** Deletes an LF-tag by its key name. The operation fails if the specified tag key doesn't exist. When you delete an LF-Tag: Success means AWS accepted the request. */
 export const makeDeleteLFTag = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(deleteLFTagOperation()),
   );
 
 /** Deletes the LF-Tag expression. The caller must be a data lake admin or have DROP permissions on the LF-Tag expression. Deleting a LF-Tag expression will also delete all LFTagPolicy permissions referencing the LF-Tag expression. Success means AWS accepted the request. */
 export const makeDeleteLFTagExpression = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(deleteLFTagExpressionOperation()),
   );
 
 /** Deletes an IAM Identity Center connection with Lake Formation. Success means AWS accepted the request. */
 export const makeDeleteLakeFormationIdentityCenterConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(
       deleteLakeFormationIdentityCenterConfigurationOperation(),
     ),
@@ -2364,7 +2399,7 @@ export const makeDeleteLakeFormationIdentityCenterConfiguration = () =>
 
 /** Remove the Lake Formation permissions enforcement of the given databases, tables, and principals. Success means AWS accepted the request. */
 export const makeDeleteLakeFormationOptIn = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(
       deleteLakeFormationOptInOperation(),
     ),
@@ -2372,25 +2407,25 @@ export const makeDeleteLakeFormationOptIn = () =>
 
 /** For a specific governed table, provides a list of Amazon S3 objects that will be written during the current transaction and that can be automatically deleted if the transaction is canceled. Without this call, no Amazon S3 objects are automatically deleted when a transaction cancels. Success means AWS accepted the request. */
 export const makeDeleteObjectsOnCancel = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(deleteObjectsOnCancelOperation()),
   );
 
 /** Deletes a row-level security policy. Any active attachments of the policy are automatically removed as part of the deletion, so you do not need to detach the policy first. Success means AWS accepted the request. */
 export const makeDeleteRLSPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(deleteRLSPolicyOperation()),
   );
 
 /** Deregisters the resource as managed by the Data Catalog. Success means AWS accepted the request. */
 export const makeDeregisterResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(deregisterResourceOperation()),
   );
 
 /** Retrieves the instance ARN and application ARN for the connection. */
 export const makeDescribeLakeFormationIdentityCenterConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(
       describeLakeFormationIdentityCenterConfigurationOperation(),
     ),
@@ -2398,107 +2433,123 @@ export const makeDescribeLakeFormationIdentityCenterConfiguration = () =>
 
 /** Retrieves the current data access role for the given resource registered in Lake Formation. */
 export const makeDescribeResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(describeResourceOperation()),
   );
 
 /** Returns the details of a single transaction. */
 export const makeDescribeTransaction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(describeTransactionOperation()),
   );
 
 /** Detaches a row-level security policy from a resource for a principal. After the policy is detached, its filter expression is no longer applied to the principal's queries on that resource. Success means AWS accepted the request. */
 export const makeDetachRLSPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(detachRLSPolicyOperation()),
   );
 
 /** Indicates to the service that the specified transaction is still active and should not be treated as idle and aborted. Success means AWS accepted the request. */
 export const makeExtendTransaction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(extendTransactionOperation()),
   );
 
 /** Returns a data cells filter. */
 export const makeGetDataCellsFilter = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(getDataCellsFilterOperation()),
   );
 
 /** Returns the identity of the invoking principal. */
 export const makeGetDataLakePrincipal = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(getDataLakePrincipalOperation()),
   );
 
 /** Retrieves the list of the data lake administrators of a Lake Formation-managed data lake. */
 export const makeGetDataLakeSettings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(getDataLakeSettingsOperation()),
   );
 
 /** Returns the Lake Formation permissions for a specified table or database resource located at a path in Amazon S3. GetEffectivePermissionsForPath will not return databases and tables if the catalog is encrypted. This call returns one page. Use getEffectivePermissionsForPathPages to read subsequent pages. */
 export const makeGetEffectivePermissionsForPath = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(
       getEffectivePermissionsForPathOperation(),
     ),
   );
 
+/** Returns a session context for one or more user-defined functions that an integrated analytics engine runs together in a job. You must have the EXECUTE permission on every function in the list. */
+export const makeGetGlueFunctionSessionContext = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(lakeFormationService)(
+      getGlueFunctionSessionContextOperation(),
+    ),
+  );
+
 /** Returns an LF-tag definition. */
 export const makeGetLFTag = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(getLFTagOperation()),
   );
 
 /** Returns the details about the LF-Tag expression. The caller must be a data lake admin or must have DESCRIBE permission on the LF-Tag expression resource. */
 export const makeGetLFTagExpression = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(getLFTagExpressionOperation()),
   );
 
 /** Returns the state of a query previously submitted. Clients are expected to poll GetQueryState to monitor the current state of the planning before retrieving the work units. A query state is only visible to the principal that made the initial call to StartQueryPlanning. */
 export const makeGetQueryState = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(getQueryStateOperation()),
   );
 
 /** Retrieves statistics on the planning and execution of a query. */
 export const makeGetQueryStatistics = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(getQueryStatisticsOperation()),
   );
 
 /** Returns the definition of a row-level security policy, including its attachment columns and filter expression. */
 export const makeGetRLSPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(getRLSPolicyOperation()),
   );
 
 /** Returns the LF-tags applied to a resource. */
 export const makeGetResourceLFTags = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(getResourceLFTagsOperation()),
   );
 
 /** Returns the set of Amazon S3 objects that make up the specified governed table. A transaction ID or timestamp can be specified for time-travel queries. This call returns one page. Use getTableObjectsPages to read subsequent pages. */
 export const makeGetTableObjects = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(getTableObjectsOperation()),
   );
 
 /** Allows a user or application in a secure environment to access data in a specific Amazon S3 location registered with Lake Formation by providing temporary scoped credentials that are limited to the requested data location and the caller's authorized access level. */
 export const makeGetTemporaryDataLocationCredentials = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(
       getTemporaryDataLocationCredentialsOperation(),
     ),
   );
 
+/** Returns temporary credentials that you can use to download the artifacts of a user-defined function whose GovernanceMode is LAKE_FORMATION. Lake Formation assumes the role that you registered for the function's ArtifactLocation. The credentials have read-only access to that location in Amazon S3. */
+export const makeGetTemporaryGlueFunctionCredentials = () =>
+  map(AwsOperationClient, (aws) =>
+    aws.bindOperation(lakeFormationService)(
+      getTemporaryGlueFunctionCredentialsOperation(),
+    ),
+  );
+
 /** This API is identical to GetTemporaryTableCredentials except that this is used when the target Data Catalog resource is of type Partition. Lake Formation restricts the permission of the vended credentials with the same scope down policy which restricts access to a single Amazon S3 prefix. */
 export const makeGetTemporaryGluePartitionCredentials = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(
       getTemporaryGluePartitionCredentialsOperation(),
     ),
@@ -2506,7 +2557,7 @@ export const makeGetTemporaryGluePartitionCredentials = () =>
 
 /** Allows a caller in a secure environment to assume a role with permission to access Amazon S3. In order to vend such credentials, Lake Formation assumes the role associated with a registered location, for example an Amazon S3 bucket, with a scope down policy which restricts the access to a single prefix. */
 export const makeGetTemporaryGlueTableCredentials = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(
       getTemporaryGlueTableCredentialsOperation(),
     ),
@@ -2514,66 +2565,66 @@ export const makeGetTemporaryGlueTableCredentials = () =>
 
 /** Returns the work units resulting from the query. Work units can be executed in any order and in parallel. Keep the Effect scope open while you read the body. You can inspect the headers first. Closing the scope releases the response even if you leave the body unread. */
 export const makeGetWorkUnitResults = () =>
-  FxEffect_map(AwsClient, (aws) =>
-    FxFunction_flow(
+  map(AwsClient, (aws) =>
+    flow(
       aws.bindStreamingOperation(lakeFormationService)(
         getWorkUnitResultsOperation(),
       ),
-      FxEffect_map((response) => ({ ResultStream: response })),
+      map((response) => ({ ResultStream: response })),
     ),
   );
 
 /** Retrieves the work units generated by the StartQueryPlanning operation. This call returns one page. Use getWorkUnitsPages to read subsequent pages. */
 export const makeGetWorkUnits = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(getWorkUnitsOperation()),
   );
 
 /** Grants permissions to the principal to access metadata in the Data Catalog and data organized in underlying data storage such as Amazon S3. Success means AWS accepted the request. */
 export const makeGrantPermissions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(grantPermissionsOperation()),
   );
 
 /** Lists all the data cell filters on a table. This call returns one page. Use listDataCellsFilterPages to read subsequent pages. */
 export const makeListDataCellsFilter = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(listDataCellsFilterOperation()),
   );
 
 /** Returns the LF-Tag expressions in caller’s account filtered based on caller's permissions. Data Lake and read only admins implicitly can see all tag expressions in their account, else caller needs DESCRIBE permissions on tag expression. This call returns one page. Use listLFTagExpressionsPages to read subsequent pages. */
 export const makeListLFTagExpressions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(listLFTagExpressionsOperation()),
   );
 
 /** Lists LF-tags that the requester has permission to view. This call returns one page. Use listLFTagsPages to read subsequent pages. */
 export const makeListLFTags = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(listLFTagsOperation()),
   );
 
 /** Retrieve the current list of resources and principals that are opt in to enforce Lake Formation permissions. This call returns one page. Use listLakeFormationOptInsPages to read subsequent pages. */
 export const makeListLakeFormationOptIns = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(listLakeFormationOptInsOperation()),
   );
 
 /** Returns a list of the principal permissions on the resource, filtered by the permissions of the caller. For example, if you are granted an ALTER permission, you are able to see only the principal permissions for ALTER. This call returns one page. Use listPermissionsPages to read subsequent pages. */
 export const makeListPermissions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(listPermissionsOperation()),
   );
 
 /** Lists the row-level security policies in the Data Catalog. This call returns one page. Use listRLSPoliciesPages to read subsequent pages. */
 export const makeListRLSPolicies = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(listRLSPoliciesOperation()),
   );
 
 /** Lists the row-level security policy attachments in the Data Catalog. You can filter the results by resource, principal, or policy name. This call returns one page. Use listRLSPolicyAttachmentsPages to read subsequent pages. */
 export const makeListRLSPolicyAttachments = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(
       listRLSPolicyAttachmentsOperation(),
     ),
@@ -2581,13 +2632,13 @@ export const makeListRLSPolicyAttachments = () =>
 
 /** Lists the resources registered to be managed by the Data Catalog. This call returns one page. Use listResourcesPages to read subsequent pages. */
 export const makeListResources = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(listResourcesOperation()),
   );
 
 /** Returns the configuration of all storage optimizers associated with a specified table. This call returns one page. Use listTableStorageOptimizersPages to read subsequent pages. */
 export const makeListTableStorageOptimizers = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(
       listTableStorageOptimizersOperation(),
     ),
@@ -2595,25 +2646,25 @@ export const makeListTableStorageOptimizers = () =>
 
 /** Returns metadata about transactions and their status. To prevent the response from growing indefinitely, only uncommitted transactions and those available for time-travel queries are returned. This call returns one page. Use listTransactionsPages to read subsequent pages. */
 export const makeListTransactions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(listTransactionsOperation()),
   );
 
 /** Sets the list of data lake administrators who have admin privileges on all resources managed by Lake Formation. For more information on admin privileges, see Granting Lake Formation Permissions. Success means AWS accepted the request. */
 export const makePutDataLakeSettings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(putDataLakeSettingsOperation()),
   );
 
 /** Registers the resource as managed by the Data Catalog. Success means AWS accepted the request. */
 export const makeRegisterResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(registerResourceOperation()),
   );
 
 /** Removes an LF-tag from the resource. Only database, table, or tableWithColumns resource are allowed. To tag columns, use the column inclusion list in tableWithColumns to specify column input. */
 export const makeRemoveLFTagsFromResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(
       removeLFTagsFromResourceOperation(),
     ),
@@ -2621,55 +2672,55 @@ export const makeRemoveLFTagsFromResource = () =>
 
 /** Revokes permissions to the principal to access metadata in the Data Catalog and data organized in underlying data storage such as Amazon S3. Success means AWS accepted the request. */
 export const makeRevokePermissions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(revokePermissionsOperation()),
   );
 
 /** This operation allows a search on DATABASE resources by TagCondition. This operation is used by admins who want to grant user permissions on certain TagConditions. Before making a grant, the admin can use SearchDatabasesByTags to find all resources where the given TagConditions are valid to verify whether the returned resources can be shared. This call returns one page. Use searchDatabasesByLFTagsPages to read subsequent pages. */
 export const makeSearchDatabasesByLFTags = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(searchDatabasesByLFTagsOperation()),
   );
 
 /** This operation allows a search on TABLE resources by LFTags. This will be used by admins who want to grant user permissions on certain LF-tags. Before making a grant, the admin can use SearchTablesByLFTags to find all resources where the given LFTags are valid to verify whether the returned resources can be shared. This call returns one page. Use searchTablesByLFTagsPages to read subsequent pages. */
 export const makeSearchTablesByLFTags = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(searchTablesByLFTagsOperation()),
   );
 
 /** Submits a request to process a query statement. */
 export const makeStartQueryPlanning = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(startQueryPlanningOperation()),
   );
 
 /** Starts a new transaction and returns its transaction ID. Transaction IDs are opaque objects that you can use to identify a transaction. */
 export const makeStartTransaction = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(startTransactionOperation()),
   );
 
 /** Updates a data cell filter. Success means AWS accepted the request. */
 export const makeUpdateDataCellsFilter = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(updateDataCellsFilterOperation()),
   );
 
 /** Updates the list of possible values for the specified LF-tag key. If the LF-tag does not exist, the operation throws an EntityNotFoundException. The values in the delete key values will be deleted from list of possible values. If any value in the delete key values is attached to a resource, then API errors out with a 400 Exception - "Update not allowed". Untag the attribute before deleting the LF-tag key's value. Success means AWS accepted the request. */
 export const makeUpdateLFTag = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(updateLFTagOperation()),
   );
 
 /** Updates the name of the LF-Tag expression to the new description and expression body provided. Updating a LF-Tag expression immediately changes the permission boundaries of all existing LFTagPolicy permission grants that reference the given LF-Tag expression. Success means AWS accepted the request. */
 export const makeUpdateLFTagExpression = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(updateLFTagExpressionOperation()),
   );
 
 /** Updates the IAM Identity Center connection parameters. Success means AWS accepted the request. */
 export const makeUpdateLakeFormationIdentityCenterConfiguration = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(
       updateLakeFormationIdentityCenterConfigurationOperation(),
     ),
@@ -2677,297 +2728,301 @@ export const makeUpdateLakeFormationIdentityCenterConfiguration = () =>
 
 /** Updates the filter expression of an existing row-level security policy. The change applies to all attachments of the policy. Success means AWS accepted the request. */
 export const makeUpdateRLSPolicy = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(updateRLSPolicyOperation()),
   );
 
 /** Updates the data access role used for vending access to the given (registered) resource in Lake Formation. Success means AWS accepted the request. */
 export const makeUpdateResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(updateResourceOperation()),
   );
 
 /** Updates the manifest of Amazon S3 objects that make up the specified governed table. Success means AWS accepted the request. */
 export const makeUpdateTableObjects = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(updateTableObjectsOperation()),
   );
 
 /** Updates the configuration of the storage optimizers for a table. */
 export const makeUpdateTableStorageOptimizer = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(lakeFormationService)(
       updateTableStorageOptimizerOperation(),
     ),
   );
 
 /** The makeLakeFormationClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeLakeFormationClient = /* @__PURE__ */ FxEffect_map(
-  AwsClient,
-  (aws) => {
-    const bindOperation = aws.bindOperation(lakeFormationService);
-    const bindStreamingOperation =
-      aws.bindStreamingOperation(lakeFormationService);
-    const bindOperationPages = aws.bindOperationPages(lakeFormationService);
-    const getEffectivePermissionsForPathOperationDefinition =
-      getEffectivePermissionsForPathOperation();
-    const getTableObjectsOperationDefinition = getTableObjectsOperation();
-    const getWorkUnitsOperationDefinition = getWorkUnitsOperation();
-    const listDataCellsFilterOperationDefinition =
-      listDataCellsFilterOperation();
-    const listLFTagExpressionsOperationDefinition =
-      listLFTagExpressionsOperation();
-    const listLFTagsOperationDefinition = listLFTagsOperation();
-    const listLakeFormationOptInsOperationDefinition =
-      listLakeFormationOptInsOperation();
-    const listPermissionsOperationDefinition = listPermissionsOperation();
-    const listRLSPoliciesOperationDefinition = listRLSPoliciesOperation();
-    const listRLSPolicyAttachmentsOperationDefinition =
-      listRLSPolicyAttachmentsOperation();
-    const listResourcesOperationDefinition = listResourcesOperation();
-    const listTableStorageOptimizersOperationDefinition =
-      listTableStorageOptimizersOperation();
-    const listTransactionsOperationDefinition = listTransactionsOperation();
-    const searchDatabasesByLFTagsOperationDefinition =
-      searchDatabasesByLFTagsOperation();
-    const searchTablesByLFTagsOperationDefinition =
-      searchTablesByLFTagsOperation();
-    return {
-      /** Attaches one or more LF-tags to an existing resource. */
-      addLFTagsToResource: bindOperation(addLFTagsToResourceOperation()),
-      /** Allows a caller to assume an IAM role decorated as the SAML user specified in the SAML assertion included in the request. This decoration allows Lake Formation to enforce access policies against the SAML users and groups. This API operation requires SAML federation setup in the caller’s account as it can only be called with valid SAML assertions. Lake Formation does not scope down the permission of the assumed role. All permissions attached to the role via the SAML federation setup will be included in the role session. */
-      assumeDecoratedRoleWithSAML: bindOperation(
-        assumeDecoratedRoleWithSAMLOperation(),
-      ),
-      /** Attaches a row-level security policy to a resource for a principal. When the principal queries the resource, Lake Formation applies the policy's filter expression so that only the permitted rows are returned. Success means AWS accepted the request. */
-      attachRLSPolicy: bindOperation(attachRLSPolicyOperation()),
-      /** Batch operation to grant permissions to the principal. */
-      batchGrantPermissions: bindOperation(batchGrantPermissionsOperation()),
-      /** Batch operation to revoke permissions from the principal. */
-      batchRevokePermissions: bindOperation(batchRevokePermissionsOperation()),
-      /** Attempts to cancel the specified transaction. Returns an exception if the transaction was previously committed. Success means AWS accepted the request. */
-      cancelTransaction: bindOperation(cancelTransactionOperation()),
-      /** Attempts to commit the specified transaction. Returns an exception if the transaction was previously aborted. This API action is idempotent if called multiple times for the same transaction. */
-      commitTransaction: bindOperation(commitTransactionOperation()),
-      /** Creates a data cell filter to allow one to grant access to certain columns on certain rows. Success means AWS accepted the request. */
-      createDataCellsFilter: bindOperation(createDataCellsFilterOperation()),
-      /** Creates an LF-tag with the specified name and values. Success means AWS accepted the request. */
-      createLFTag: bindOperation(createLFTagOperation()),
-      /** Creates a new LF-Tag expression with the provided name, description, catalog ID, and expression body. This call fails if a LF-Tag expression with the same name already exists in the caller’s account or if the underlying LF-Tags don't exist. To call this API operation, caller needs the following Lake Formation permissions: Success means AWS accepted the request. */
-      createLFTagExpression: bindOperation(createLFTagExpressionOperation()),
-      /** Creates an IAM Identity Center connection with Lake Formation to allow IAM Identity Center users and groups to access Data Catalog resources. */
-      createLakeFormationIdentityCenterConfiguration: bindOperation(
-        createLakeFormationIdentityCenterConfigurationOperation(),
-      ),
-      /** Enforce Lake Formation permissions for the given databases, tables, and principals. Success means AWS accepted the request. */
-      createLakeFormationOptIn: bindOperation(
-        createLakeFormationOptInOperation(),
-      ),
-      /** Creates a row-level security (RLS) policy. A row-level security policy defines a filter expression that Lake Formation evaluates to determine which rows of a table a principal is allowed to see. The policy is created independently of any resource, and is later associated with a resource and principal using AttachRLSPolicy. Success means AWS accepted the request. */
-      createRLSPolicy: bindOperation(createRLSPolicyOperation()),
-      /** Deletes a data cell filter. Success means AWS accepted the request. */
-      deleteDataCellsFilter: bindOperation(deleteDataCellsFilterOperation()),
-      /** Deletes an LF-tag by its key name. The operation fails if the specified tag key doesn't exist. When you delete an LF-Tag: Success means AWS accepted the request. */
-      deleteLFTag: bindOperation(deleteLFTagOperation()),
-      /** Deletes the LF-Tag expression. The caller must be a data lake admin or have DROP permissions on the LF-Tag expression. Deleting a LF-Tag expression will also delete all LFTagPolicy permissions referencing the LF-Tag expression. Success means AWS accepted the request. */
-      deleteLFTagExpression: bindOperation(deleteLFTagExpressionOperation()),
-      /** Deletes an IAM Identity Center connection with Lake Formation. Success means AWS accepted the request. */
-      deleteLakeFormationIdentityCenterConfiguration: bindOperation(
-        deleteLakeFormationIdentityCenterConfigurationOperation(),
-      ),
-      /** Remove the Lake Formation permissions enforcement of the given databases, tables, and principals. Success means AWS accepted the request. */
-      deleteLakeFormationOptIn: bindOperation(
-        deleteLakeFormationOptInOperation(),
-      ),
-      /** For a specific governed table, provides a list of Amazon S3 objects that will be written during the current transaction and that can be automatically deleted if the transaction is canceled. Without this call, no Amazon S3 objects are automatically deleted when a transaction cancels. Success means AWS accepted the request. */
-      deleteObjectsOnCancel: bindOperation(deleteObjectsOnCancelOperation()),
-      /** Deletes a row-level security policy. Any active attachments of the policy are automatically removed as part of the deletion, so you do not need to detach the policy first. Success means AWS accepted the request. */
-      deleteRLSPolicy: bindOperation(deleteRLSPolicyOperation()),
-      /** Deregisters the resource as managed by the Data Catalog. Success means AWS accepted the request. */
-      deregisterResource: bindOperation(deregisterResourceOperation()),
-      /** Retrieves the instance ARN and application ARN for the connection. */
-      describeLakeFormationIdentityCenterConfiguration: bindOperation(
-        describeLakeFormationIdentityCenterConfigurationOperation(),
-      ),
-      /** Retrieves the current data access role for the given resource registered in Lake Formation. */
-      describeResource: bindOperation(describeResourceOperation()),
-      /** Returns the details of a single transaction. */
-      describeTransaction: bindOperation(describeTransactionOperation()),
-      /** Detaches a row-level security policy from a resource for a principal. After the policy is detached, its filter expression is no longer applied to the principal's queries on that resource. Success means AWS accepted the request. */
-      detachRLSPolicy: bindOperation(detachRLSPolicyOperation()),
-      /** Indicates to the service that the specified transaction is still active and should not be treated as idle and aborted. Success means AWS accepted the request. */
-      extendTransaction: bindOperation(extendTransactionOperation()),
-      /** Returns a data cells filter. */
-      getDataCellsFilter: bindOperation(getDataCellsFilterOperation()),
-      /** Returns the identity of the invoking principal. */
-      getDataLakePrincipal: bindOperation(getDataLakePrincipalOperation()),
-      /** Retrieves the list of the data lake administrators of a Lake Formation-managed data lake. */
-      getDataLakeSettings: bindOperation(getDataLakeSettingsOperation()),
-      /** Returns the Lake Formation permissions for a specified table or database resource located at a path in Amazon S3. GetEffectivePermissionsForPath will not return databases and tables if the catalog is encrypted. This call returns one page. Use getEffectivePermissionsForPathPages to read subsequent pages. */
-      getEffectivePermissionsForPath: bindOperation(
-        getEffectivePermissionsForPathOperationDefinition,
-      ),
-      /** Returns an LF-tag definition. */
-      getLFTag: bindOperation(getLFTagOperation()),
-      /** Returns the details about the LF-Tag expression. The caller must be a data lake admin or must have DESCRIBE permission on the LF-Tag expression resource. */
-      getLFTagExpression: bindOperation(getLFTagExpressionOperation()),
-      /** Returns the state of a query previously submitted. Clients are expected to poll GetQueryState to monitor the current state of the planning before retrieving the work units. A query state is only visible to the principal that made the initial call to StartQueryPlanning. */
-      getQueryState: bindOperation(getQueryStateOperation()),
-      /** Retrieves statistics on the planning and execution of a query. */
-      getQueryStatistics: bindOperation(getQueryStatisticsOperation()),
-      /** Returns the definition of a row-level security policy, including its attachment columns and filter expression. */
-      getRLSPolicy: bindOperation(getRLSPolicyOperation()),
-      /** Returns the LF-tags applied to a resource. */
-      getResourceLFTags: bindOperation(getResourceLFTagsOperation()),
-      /** Returns the set of Amazon S3 objects that make up the specified governed table. A transaction ID or timestamp can be specified for time-travel queries. This call returns one page. Use getTableObjectsPages to read subsequent pages. */
-      getTableObjects: bindOperation(getTableObjectsOperationDefinition),
-      /** Allows a user or application in a secure environment to access data in a specific Amazon S3 location registered with Lake Formation by providing temporary scoped credentials that are limited to the requested data location and the caller's authorized access level. */
-      getTemporaryDataLocationCredentials: bindOperation(
-        getTemporaryDataLocationCredentialsOperation(),
-      ),
-      /** This API is identical to GetTemporaryTableCredentials except that this is used when the target Data Catalog resource is of type Partition. Lake Formation restricts the permission of the vended credentials with the same scope down policy which restricts access to a single Amazon S3 prefix. */
-      getTemporaryGluePartitionCredentials: bindOperation(
-        getTemporaryGluePartitionCredentialsOperation(),
-      ),
-      /** Allows a caller in a secure environment to assume a role with permission to access Amazon S3. In order to vend such credentials, Lake Formation assumes the role associated with a registered location, for example an Amazon S3 bucket, with a scope down policy which restricts the access to a single prefix. */
-      getTemporaryGlueTableCredentials: bindOperation(
-        getTemporaryGlueTableCredentialsOperation(),
-      ),
-      /** Returns the work units resulting from the query. Work units can be executed in any order and in parallel. Keep the Effect scope open while you read the body. You can inspect the headers first. Closing the scope releases the response even if you leave the body unread. */
-      getWorkUnitResults: FxFunction_flow(
-        bindStreamingOperation(getWorkUnitResultsOperation()),
-        FxEffect_map((response) => ({ ResultStream: response })),
-      ),
-      /** Retrieves the work units generated by the StartQueryPlanning operation. This call returns one page. Use getWorkUnitsPages to read subsequent pages. */
-      getWorkUnits: bindOperation(getWorkUnitsOperationDefinition),
-      /** Grants permissions to the principal to access metadata in the Data Catalog and data organized in underlying data storage such as Amazon S3. Success means AWS accepted the request. */
-      grantPermissions: bindOperation(grantPermissionsOperation()),
-      /** Lists all the data cell filters on a table. This call returns one page. Use listDataCellsFilterPages to read subsequent pages. */
-      listDataCellsFilter: bindOperation(
-        listDataCellsFilterOperationDefinition,
-      ),
-      /** Returns the LF-Tag expressions in caller’s account filtered based on caller's permissions. Data Lake and read only admins implicitly can see all tag expressions in their account, else caller needs DESCRIBE permissions on tag expression. This call returns one page. Use listLFTagExpressionsPages to read subsequent pages. */
-      listLFTagExpressions: bindOperation(
-        listLFTagExpressionsOperationDefinition,
-      ),
-      /** Lists LF-tags that the requester has permission to view. This call returns one page. Use listLFTagsPages to read subsequent pages. */
-      listLFTags: bindOperation(listLFTagsOperationDefinition),
-      /** Retrieve the current list of resources and principals that are opt in to enforce Lake Formation permissions. This call returns one page. Use listLakeFormationOptInsPages to read subsequent pages. */
-      listLakeFormationOptIns: bindOperation(
-        listLakeFormationOptInsOperationDefinition,
-      ),
-      /** Returns a list of the principal permissions on the resource, filtered by the permissions of the caller. For example, if you are granted an ALTER permission, you are able to see only the principal permissions for ALTER. This call returns one page. Use listPermissionsPages to read subsequent pages. */
-      listPermissions: bindOperation(listPermissionsOperationDefinition),
-      /** Lists the row-level security policies in the Data Catalog. This call returns one page. Use listRLSPoliciesPages to read subsequent pages. */
-      listRLSPolicies: bindOperation(listRLSPoliciesOperationDefinition),
-      /** Lists the row-level security policy attachments in the Data Catalog. You can filter the results by resource, principal, or policy name. This call returns one page. Use listRLSPolicyAttachmentsPages to read subsequent pages. */
-      listRLSPolicyAttachments: bindOperation(
-        listRLSPolicyAttachmentsOperationDefinition,
-      ),
-      /** Lists the resources registered to be managed by the Data Catalog. This call returns one page. Use listResourcesPages to read subsequent pages. */
-      listResources: bindOperation(listResourcesOperationDefinition),
-      /** Returns the configuration of all storage optimizers associated with a specified table. This call returns one page. Use listTableStorageOptimizersPages to read subsequent pages. */
-      listTableStorageOptimizers: bindOperation(
-        listTableStorageOptimizersOperationDefinition,
-      ),
-      /** Returns metadata about transactions and their status. To prevent the response from growing indefinitely, only uncommitted transactions and those available for time-travel queries are returned. This call returns one page. Use listTransactionsPages to read subsequent pages. */
-      listTransactions: bindOperation(listTransactionsOperationDefinition),
-      /** Sets the list of data lake administrators who have admin privileges on all resources managed by Lake Formation. For more information on admin privileges, see Granting Lake Formation Permissions. Success means AWS accepted the request. */
-      putDataLakeSettings: bindOperation(putDataLakeSettingsOperation()),
-      /** Registers the resource as managed by the Data Catalog. Success means AWS accepted the request. */
-      registerResource: bindOperation(registerResourceOperation()),
-      /** Removes an LF-tag from the resource. Only database, table, or tableWithColumns resource are allowed. To tag columns, use the column inclusion list in tableWithColumns to specify column input. */
-      removeLFTagsFromResource: bindOperation(
-        removeLFTagsFromResourceOperation(),
-      ),
-      /** Revokes permissions to the principal to access metadata in the Data Catalog and data organized in underlying data storage such as Amazon S3. Success means AWS accepted the request. */
-      revokePermissions: bindOperation(revokePermissionsOperation()),
-      /** This operation allows a search on DATABASE resources by TagCondition. This operation is used by admins who want to grant user permissions on certain TagConditions. Before making a grant, the admin can use SearchDatabasesByTags to find all resources where the given TagConditions are valid to verify whether the returned resources can be shared. This call returns one page. Use searchDatabasesByLFTagsPages to read subsequent pages. */
-      searchDatabasesByLFTags: bindOperation(
-        searchDatabasesByLFTagsOperationDefinition,
-      ),
-      /** This operation allows a search on TABLE resources by LFTags. This will be used by admins who want to grant user permissions on certain LF-tags. Before making a grant, the admin can use SearchTablesByLFTags to find all resources where the given LFTags are valid to verify whether the returned resources can be shared. This call returns one page. Use searchTablesByLFTagsPages to read subsequent pages. */
-      searchTablesByLFTags: bindOperation(
-        searchTablesByLFTagsOperationDefinition,
-      ),
-      /** Submits a request to process a query statement. */
-      startQueryPlanning: bindOperation(startQueryPlanningOperation()),
-      /** Starts a new transaction and returns its transaction ID. Transaction IDs are opaque objects that you can use to identify a transaction. */
-      startTransaction: bindOperation(startTransactionOperation()),
-      /** Updates a data cell filter. Success means AWS accepted the request. */
-      updateDataCellsFilter: bindOperation(updateDataCellsFilterOperation()),
-      /** Updates the list of possible values for the specified LF-tag key. If the LF-tag does not exist, the operation throws an EntityNotFoundException. The values in the delete key values will be deleted from list of possible values. If any value in the delete key values is attached to a resource, then API errors out with a 400 Exception - "Update not allowed". Untag the attribute before deleting the LF-tag key's value. Success means AWS accepted the request. */
-      updateLFTag: bindOperation(updateLFTagOperation()),
-      /** Updates the name of the LF-Tag expression to the new description and expression body provided. Updating a LF-Tag expression immediately changes the permission boundaries of all existing LFTagPolicy permission grants that reference the given LF-Tag expression. Success means AWS accepted the request. */
-      updateLFTagExpression: bindOperation(updateLFTagExpressionOperation()),
-      /** Updates the IAM Identity Center connection parameters. Success means AWS accepted the request. */
-      updateLakeFormationIdentityCenterConfiguration: bindOperation(
-        updateLakeFormationIdentityCenterConfigurationOperation(),
-      ),
-      /** Updates the filter expression of an existing row-level security policy. The change applies to all attachments of the policy. Success means AWS accepted the request. */
-      updateRLSPolicy: bindOperation(updateRLSPolicyOperation()),
-      /** Updates the data access role used for vending access to the given (registered) resource in Lake Formation. Success means AWS accepted the request. */
-      updateResource: bindOperation(updateResourceOperation()),
-      /** Updates the manifest of Amazon S3 objects that make up the specified governed table. Success means AWS accepted the request. */
-      updateTableObjects: bindOperation(updateTableObjectsOperation()),
-      /** Updates the configuration of the storage optimizers for a table. */
-      updateTableStorageOptimizer: bindOperation(
-        updateTableStorageOptimizerOperation(),
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getEffectivePermissionsForPathPages: bindOperationPages(
-        getEffectivePermissionsForPathOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getTableObjectsPages: bindOperationPages(
-        getTableObjectsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      getWorkUnitsPages: bindOperationPages(getWorkUnitsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listDataCellsFilterPages: bindOperationPages(
-        listDataCellsFilterOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listLFTagExpressionsPages: bindOperationPages(
-        listLFTagExpressionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listLFTagsPages: bindOperationPages(listLFTagsOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listLakeFormationOptInsPages: bindOperationPages(
-        listLakeFormationOptInsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listPermissionsPages: bindOperationPages(
-        listPermissionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRLSPoliciesPages: bindOperationPages(
-        listRLSPoliciesOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listRLSPolicyAttachmentsPages: bindOperationPages(
-        listRLSPolicyAttachmentsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listResourcesPages: bindOperationPages(listResourcesOperationDefinition),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTableStorageOptimizersPages: bindOperationPages(
-        listTableStorageOptimizersOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      listTransactionsPages: bindOperationPages(
-        listTransactionsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      searchDatabasesByLFTagsPages: bindOperationPages(
-        searchDatabasesByLFTagsOperationDefinition,
-      ),
-      /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
-      searchTablesByLFTagsPages: bindOperationPages(
-        searchTablesByLFTagsOperationDefinition,
-      ),
-    };
-  },
-);
+export const makeLakeFormationClient = /* @__PURE__ */ map(AwsClient, (aws) => {
+  const bindOperation = aws.bindOperation(lakeFormationService);
+  const bindStreamingOperation =
+    aws.bindStreamingOperation(lakeFormationService);
+  const bindOperationPages = aws.bindOperationPages(lakeFormationService);
+  const getEffectivePermissionsForPathOperationDefinition =
+    getEffectivePermissionsForPathOperation();
+  const getTableObjectsOperationDefinition = getTableObjectsOperation();
+  const getWorkUnitsOperationDefinition = getWorkUnitsOperation();
+  const listDataCellsFilterOperationDefinition = listDataCellsFilterOperation();
+  const listLFTagExpressionsOperationDefinition =
+    listLFTagExpressionsOperation();
+  const listLFTagsOperationDefinition = listLFTagsOperation();
+  const listLakeFormationOptInsOperationDefinition =
+    listLakeFormationOptInsOperation();
+  const listPermissionsOperationDefinition = listPermissionsOperation();
+  const listRLSPoliciesOperationDefinition = listRLSPoliciesOperation();
+  const listRLSPolicyAttachmentsOperationDefinition =
+    listRLSPolicyAttachmentsOperation();
+  const listResourcesOperationDefinition = listResourcesOperation();
+  const listTableStorageOptimizersOperationDefinition =
+    listTableStorageOptimizersOperation();
+  const listTransactionsOperationDefinition = listTransactionsOperation();
+  const searchDatabasesByLFTagsOperationDefinition =
+    searchDatabasesByLFTagsOperation();
+  const searchTablesByLFTagsOperationDefinition =
+    searchTablesByLFTagsOperation();
+  return {
+    /** Attaches one or more LF-tags to an existing resource. */
+    addLFTagsToResource: bindOperation(addLFTagsToResourceOperation()),
+    /** Returns the effective access of a principal on a resource, and the Lake Formation permissions and row-level security policies that contributed to it. */
+    analyzeAccess: bindOperation(analyzeAccessOperation()),
+    /** Allows a caller to assume an IAM role decorated as the SAML user specified in the SAML assertion included in the request. This decoration allows Lake Formation to enforce access policies against the SAML users and groups. This API operation requires SAML federation setup in the caller’s account as it can only be called with valid SAML assertions. Lake Formation does not scope down the permission of the assumed role. All permissions attached to the role via the SAML federation setup will be included in the role session. */
+    assumeDecoratedRoleWithSAML: bindOperation(
+      assumeDecoratedRoleWithSAMLOperation(),
+    ),
+    /** Attaches a row-level security policy to a resource for a principal. When the principal queries the resource, Lake Formation applies the policy's filter expression so that only the permitted rows are returned. Success means AWS accepted the request. */
+    attachRLSPolicy: bindOperation(attachRLSPolicyOperation()),
+    /** Batch operation to grant permissions to the principal. */
+    batchGrantPermissions: bindOperation(batchGrantPermissionsOperation()),
+    /** Batch operation to revoke permissions from the principal. */
+    batchRevokePermissions: bindOperation(batchRevokePermissionsOperation()),
+    /** Attempts to cancel the specified transaction. Returns an exception if the transaction was previously committed. Success means AWS accepted the request. */
+    cancelTransaction: bindOperation(cancelTransactionOperation()),
+    /** Attempts to commit the specified transaction. Returns an exception if the transaction was previously aborted. This API action is idempotent if called multiple times for the same transaction. */
+    commitTransaction: bindOperation(commitTransactionOperation()),
+    /** Creates a data cell filter to allow one to grant access to certain columns on certain rows. Success means AWS accepted the request. */
+    createDataCellsFilter: bindOperation(createDataCellsFilterOperation()),
+    /** Creates an LF-tag with the specified name and values. Success means AWS accepted the request. */
+    createLFTag: bindOperation(createLFTagOperation()),
+    /** Creates a new LF-Tag expression with the provided name, description, catalog ID, and expression body. This call fails if a LF-Tag expression with the same name already exists in the caller’s account or if the underlying LF-Tags don't exist. To call this API operation, caller needs the following Lake Formation permissions: Success means AWS accepted the request. */
+    createLFTagExpression: bindOperation(createLFTagExpressionOperation()),
+    /** Creates an IAM Identity Center connection with Lake Formation to allow IAM Identity Center users and groups to access Data Catalog resources. */
+    createLakeFormationIdentityCenterConfiguration: bindOperation(
+      createLakeFormationIdentityCenterConfigurationOperation(),
+    ),
+    /** Enforce Lake Formation permissions for the given databases, tables, and principals. Success means AWS accepted the request. */
+    createLakeFormationOptIn: bindOperation(
+      createLakeFormationOptInOperation(),
+    ),
+    /** Creates a row-level security (RLS) policy. A row-level security policy defines a filter expression that Lake Formation evaluates to determine which rows of a table a principal is allowed to see. The policy is created independently of any resource, and is later associated with a resource and principal using AttachRLSPolicy. Success means AWS accepted the request. */
+    createRLSPolicy: bindOperation(createRLSPolicyOperation()),
+    /** Deletes a data cell filter. Success means AWS accepted the request. */
+    deleteDataCellsFilter: bindOperation(deleteDataCellsFilterOperation()),
+    /** Deletes an LF-tag by its key name. The operation fails if the specified tag key doesn't exist. When you delete an LF-Tag: Success means AWS accepted the request. */
+    deleteLFTag: bindOperation(deleteLFTagOperation()),
+    /** Deletes the LF-Tag expression. The caller must be a data lake admin or have DROP permissions on the LF-Tag expression. Deleting a LF-Tag expression will also delete all LFTagPolicy permissions referencing the LF-Tag expression. Success means AWS accepted the request. */
+    deleteLFTagExpression: bindOperation(deleteLFTagExpressionOperation()),
+    /** Deletes an IAM Identity Center connection with Lake Formation. Success means AWS accepted the request. */
+    deleteLakeFormationIdentityCenterConfiguration: bindOperation(
+      deleteLakeFormationIdentityCenterConfigurationOperation(),
+    ),
+    /** Remove the Lake Formation permissions enforcement of the given databases, tables, and principals. Success means AWS accepted the request. */
+    deleteLakeFormationOptIn: bindOperation(
+      deleteLakeFormationOptInOperation(),
+    ),
+    /** For a specific governed table, provides a list of Amazon S3 objects that will be written during the current transaction and that can be automatically deleted if the transaction is canceled. Without this call, no Amazon S3 objects are automatically deleted when a transaction cancels. Success means AWS accepted the request. */
+    deleteObjectsOnCancel: bindOperation(deleteObjectsOnCancelOperation()),
+    /** Deletes a row-level security policy. Any active attachments of the policy are automatically removed as part of the deletion, so you do not need to detach the policy first. Success means AWS accepted the request. */
+    deleteRLSPolicy: bindOperation(deleteRLSPolicyOperation()),
+    /** Deregisters the resource as managed by the Data Catalog. Success means AWS accepted the request. */
+    deregisterResource: bindOperation(deregisterResourceOperation()),
+    /** Retrieves the instance ARN and application ARN for the connection. */
+    describeLakeFormationIdentityCenterConfiguration: bindOperation(
+      describeLakeFormationIdentityCenterConfigurationOperation(),
+    ),
+    /** Retrieves the current data access role for the given resource registered in Lake Formation. */
+    describeResource: bindOperation(describeResourceOperation()),
+    /** Returns the details of a single transaction. */
+    describeTransaction: bindOperation(describeTransactionOperation()),
+    /** Detaches a row-level security policy from a resource for a principal. After the policy is detached, its filter expression is no longer applied to the principal's queries on that resource. Success means AWS accepted the request. */
+    detachRLSPolicy: bindOperation(detachRLSPolicyOperation()),
+    /** Indicates to the service that the specified transaction is still active and should not be treated as idle and aborted. Success means AWS accepted the request. */
+    extendTransaction: bindOperation(extendTransactionOperation()),
+    /** Returns a data cells filter. */
+    getDataCellsFilter: bindOperation(getDataCellsFilterOperation()),
+    /** Returns the identity of the invoking principal. */
+    getDataLakePrincipal: bindOperation(getDataLakePrincipalOperation()),
+    /** Retrieves the list of the data lake administrators of a Lake Formation-managed data lake. */
+    getDataLakeSettings: bindOperation(getDataLakeSettingsOperation()),
+    /** Returns the Lake Formation permissions for a specified table or database resource located at a path in Amazon S3. GetEffectivePermissionsForPath will not return databases and tables if the catalog is encrypted. This call returns one page. Use getEffectivePermissionsForPathPages to read subsequent pages. */
+    getEffectivePermissionsForPath: bindOperation(
+      getEffectivePermissionsForPathOperationDefinition,
+    ),
+    /** Returns a session context for one or more user-defined functions that an integrated analytics engine runs together in a job. You must have the EXECUTE permission on every function in the list. */
+    getGlueFunctionSessionContext: bindOperation(
+      getGlueFunctionSessionContextOperation(),
+    ),
+    /** Returns an LF-tag definition. */
+    getLFTag: bindOperation(getLFTagOperation()),
+    /** Returns the details about the LF-Tag expression. The caller must be a data lake admin or must have DESCRIBE permission on the LF-Tag expression resource. */
+    getLFTagExpression: bindOperation(getLFTagExpressionOperation()),
+    /** Returns the state of a query previously submitted. Clients are expected to poll GetQueryState to monitor the current state of the planning before retrieving the work units. A query state is only visible to the principal that made the initial call to StartQueryPlanning. */
+    getQueryState: bindOperation(getQueryStateOperation()),
+    /** Retrieves statistics on the planning and execution of a query. */
+    getQueryStatistics: bindOperation(getQueryStatisticsOperation()),
+    /** Returns the definition of a row-level security policy, including its attachment columns and filter expression. */
+    getRLSPolicy: bindOperation(getRLSPolicyOperation()),
+    /** Returns the LF-tags applied to a resource. */
+    getResourceLFTags: bindOperation(getResourceLFTagsOperation()),
+    /** Returns the set of Amazon S3 objects that make up the specified governed table. A transaction ID or timestamp can be specified for time-travel queries. This call returns one page. Use getTableObjectsPages to read subsequent pages. */
+    getTableObjects: bindOperation(getTableObjectsOperationDefinition),
+    /** Allows a user or application in a secure environment to access data in a specific Amazon S3 location registered with Lake Formation by providing temporary scoped credentials that are limited to the requested data location and the caller's authorized access level. */
+    getTemporaryDataLocationCredentials: bindOperation(
+      getTemporaryDataLocationCredentialsOperation(),
+    ),
+    /** Returns temporary credentials that you can use to download the artifacts of a user-defined function whose GovernanceMode is LAKE_FORMATION. Lake Formation assumes the role that you registered for the function's ArtifactLocation. The credentials have read-only access to that location in Amazon S3. */
+    getTemporaryGlueFunctionCredentials: bindOperation(
+      getTemporaryGlueFunctionCredentialsOperation(),
+    ),
+    /** This API is identical to GetTemporaryTableCredentials except that this is used when the target Data Catalog resource is of type Partition. Lake Formation restricts the permission of the vended credentials with the same scope down policy which restricts access to a single Amazon S3 prefix. */
+    getTemporaryGluePartitionCredentials: bindOperation(
+      getTemporaryGluePartitionCredentialsOperation(),
+    ),
+    /** Allows a caller in a secure environment to assume a role with permission to access Amazon S3. In order to vend such credentials, Lake Formation assumes the role associated with a registered location, for example an Amazon S3 bucket, with a scope down policy which restricts the access to a single prefix. */
+    getTemporaryGlueTableCredentials: bindOperation(
+      getTemporaryGlueTableCredentialsOperation(),
+    ),
+    /** Returns the work units resulting from the query. Work units can be executed in any order and in parallel. Keep the Effect scope open while you read the body. You can inspect the headers first. Closing the scope releases the response even if you leave the body unread. */
+    getWorkUnitResults: flow(
+      bindStreamingOperation(getWorkUnitResultsOperation()),
+      map((response) => ({ ResultStream: response })),
+    ),
+    /** Retrieves the work units generated by the StartQueryPlanning operation. This call returns one page. Use getWorkUnitsPages to read subsequent pages. */
+    getWorkUnits: bindOperation(getWorkUnitsOperationDefinition),
+    /** Grants permissions to the principal to access metadata in the Data Catalog and data organized in underlying data storage such as Amazon S3. Success means AWS accepted the request. */
+    grantPermissions: bindOperation(grantPermissionsOperation()),
+    /** Lists all the data cell filters on a table. This call returns one page. Use listDataCellsFilterPages to read subsequent pages. */
+    listDataCellsFilter: bindOperation(listDataCellsFilterOperationDefinition),
+    /** Returns the LF-Tag expressions in caller’s account filtered based on caller's permissions. Data Lake and read only admins implicitly can see all tag expressions in their account, else caller needs DESCRIBE permissions on tag expression. This call returns one page. Use listLFTagExpressionsPages to read subsequent pages. */
+    listLFTagExpressions: bindOperation(
+      listLFTagExpressionsOperationDefinition,
+    ),
+    /** Lists LF-tags that the requester has permission to view. This call returns one page. Use listLFTagsPages to read subsequent pages. */
+    listLFTags: bindOperation(listLFTagsOperationDefinition),
+    /** Retrieve the current list of resources and principals that are opt in to enforce Lake Formation permissions. This call returns one page. Use listLakeFormationOptInsPages to read subsequent pages. */
+    listLakeFormationOptIns: bindOperation(
+      listLakeFormationOptInsOperationDefinition,
+    ),
+    /** Returns a list of the principal permissions on the resource, filtered by the permissions of the caller. For example, if you are granted an ALTER permission, you are able to see only the principal permissions for ALTER. This call returns one page. Use listPermissionsPages to read subsequent pages. */
+    listPermissions: bindOperation(listPermissionsOperationDefinition),
+    /** Lists the row-level security policies in the Data Catalog. This call returns one page. Use listRLSPoliciesPages to read subsequent pages. */
+    listRLSPolicies: bindOperation(listRLSPoliciesOperationDefinition),
+    /** Lists the row-level security policy attachments in the Data Catalog. You can filter the results by resource, principal, or policy name. This call returns one page. Use listRLSPolicyAttachmentsPages to read subsequent pages. */
+    listRLSPolicyAttachments: bindOperation(
+      listRLSPolicyAttachmentsOperationDefinition,
+    ),
+    /** Lists the resources registered to be managed by the Data Catalog. This call returns one page. Use listResourcesPages to read subsequent pages. */
+    listResources: bindOperation(listResourcesOperationDefinition),
+    /** Returns the configuration of all storage optimizers associated with a specified table. This call returns one page. Use listTableStorageOptimizersPages to read subsequent pages. */
+    listTableStorageOptimizers: bindOperation(
+      listTableStorageOptimizersOperationDefinition,
+    ),
+    /** Returns metadata about transactions and their status. To prevent the response from growing indefinitely, only uncommitted transactions and those available for time-travel queries are returned. This call returns one page. Use listTransactionsPages to read subsequent pages. */
+    listTransactions: bindOperation(listTransactionsOperationDefinition),
+    /** Sets the list of data lake administrators who have admin privileges on all resources managed by Lake Formation. For more information on admin privileges, see Granting Lake Formation Permissions. Success means AWS accepted the request. */
+    putDataLakeSettings: bindOperation(putDataLakeSettingsOperation()),
+    /** Registers the resource as managed by the Data Catalog. Success means AWS accepted the request. */
+    registerResource: bindOperation(registerResourceOperation()),
+    /** Removes an LF-tag from the resource. Only database, table, or tableWithColumns resource are allowed. To tag columns, use the column inclusion list in tableWithColumns to specify column input. */
+    removeLFTagsFromResource: bindOperation(
+      removeLFTagsFromResourceOperation(),
+    ),
+    /** Revokes permissions to the principal to access metadata in the Data Catalog and data organized in underlying data storage such as Amazon S3. Success means AWS accepted the request. */
+    revokePermissions: bindOperation(revokePermissionsOperation()),
+    /** This operation allows a search on DATABASE resources by TagCondition. This operation is used by admins who want to grant user permissions on certain TagConditions. Before making a grant, the admin can use SearchDatabasesByTags to find all resources where the given TagConditions are valid to verify whether the returned resources can be shared. This call returns one page. Use searchDatabasesByLFTagsPages to read subsequent pages. */
+    searchDatabasesByLFTags: bindOperation(
+      searchDatabasesByLFTagsOperationDefinition,
+    ),
+    /** This operation allows a search on TABLE resources by LFTags. This will be used by admins who want to grant user permissions on certain LF-tags. Before making a grant, the admin can use SearchTablesByLFTags to find all resources where the given LFTags are valid to verify whether the returned resources can be shared. This call returns one page. Use searchTablesByLFTagsPages to read subsequent pages. */
+    searchTablesByLFTags: bindOperation(
+      searchTablesByLFTagsOperationDefinition,
+    ),
+    /** Submits a request to process a query statement. */
+    startQueryPlanning: bindOperation(startQueryPlanningOperation()),
+    /** Starts a new transaction and returns its transaction ID. Transaction IDs are opaque objects that you can use to identify a transaction. */
+    startTransaction: bindOperation(startTransactionOperation()),
+    /** Updates a data cell filter. Success means AWS accepted the request. */
+    updateDataCellsFilter: bindOperation(updateDataCellsFilterOperation()),
+    /** Updates the list of possible values for the specified LF-tag key. If the LF-tag does not exist, the operation throws an EntityNotFoundException. The values in the delete key values will be deleted from list of possible values. If any value in the delete key values is attached to a resource, then API errors out with a 400 Exception - "Update not allowed". Untag the attribute before deleting the LF-tag key's value. Success means AWS accepted the request. */
+    updateLFTag: bindOperation(updateLFTagOperation()),
+    /** Updates the name of the LF-Tag expression to the new description and expression body provided. Updating a LF-Tag expression immediately changes the permission boundaries of all existing LFTagPolicy permission grants that reference the given LF-Tag expression. Success means AWS accepted the request. */
+    updateLFTagExpression: bindOperation(updateLFTagExpressionOperation()),
+    /** Updates the IAM Identity Center connection parameters. Success means AWS accepted the request. */
+    updateLakeFormationIdentityCenterConfiguration: bindOperation(
+      updateLakeFormationIdentityCenterConfigurationOperation(),
+    ),
+    /** Updates the filter expression of an existing row-level security policy. The change applies to all attachments of the policy. Success means AWS accepted the request. */
+    updateRLSPolicy: bindOperation(updateRLSPolicyOperation()),
+    /** Updates the data access role used for vending access to the given (registered) resource in Lake Formation. Success means AWS accepted the request. */
+    updateResource: bindOperation(updateResourceOperation()),
+    /** Updates the manifest of Amazon S3 objects that make up the specified governed table. Success means AWS accepted the request. */
+    updateTableObjects: bindOperation(updateTableObjectsOperation()),
+    /** Updates the configuration of the storage optimizers for a table. */
+    updateTableStorageOptimizer: bindOperation(
+      updateTableStorageOptimizerOperation(),
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getEffectivePermissionsForPathPages: bindOperationPages(
+      getEffectivePermissionsForPathOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getTableObjectsPages: bindOperationPages(
+      getTableObjectsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    getWorkUnitsPages: bindOperationPages(getWorkUnitsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listDataCellsFilterPages: bindOperationPages(
+      listDataCellsFilterOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listLFTagExpressionsPages: bindOperationPages(
+      listLFTagExpressionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listLFTagsPages: bindOperationPages(listLFTagsOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listLakeFormationOptInsPages: bindOperationPages(
+      listLakeFormationOptInsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listPermissionsPages: bindOperationPages(
+      listPermissionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRLSPoliciesPages: bindOperationPages(
+      listRLSPoliciesOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listRLSPolicyAttachmentsPages: bindOperationPages(
+      listRLSPolicyAttachmentsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listResourcesPages: bindOperationPages(listResourcesOperationDefinition),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTableStorageOptimizersPages: bindOperationPages(
+      listTableStorageOptimizersOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    listTransactionsPages: bindOperationPages(
+      listTransactionsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchDatabasesByLFTagsPages: bindOperationPages(
+      searchDatabasesByLFTagsOperationDefinition,
+    ),
+    /** Each stream item contains one page. Stop consuming the stream to skip the remaining requests. */
+    searchTablesByLFTagsPages: bindOperationPages(
+      searchTablesByLFTagsOperationDefinition,
+    ),
+  };
+});

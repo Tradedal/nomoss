@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/stripe/openapi.git",
-  "revision": "51610f5f061c9723730582a7638b8cc0e646640d",
-  "sha256": "27e7f9681bfe4423708023338fd14096600581718fc2e15efd0d946d6a522c25",
+  "revision": "0cb23994ec6ceaa168df39e38d4662153f34c63c",
+  "sha256": "7f66515eac9a601c2f225668e855618191ee680aee6a711c33dfeed5e5b62777",
   "specification": "latest/openapi.spec3.json",
   "resourceNamespace": "Billing",
   "resourceHints": {

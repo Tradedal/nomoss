@@ -2,8 +2,8 @@
   "serviceName": "MarketplaceCatalog",
   "smithy": {
     "specification": "refs/aws-api-models/models/marketplace-catalog/service/2018-09-17/marketplace-catalog-2018-09-17.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
-    "sha256": "6f1f3ab9bec52c87a83a254c2095845d631e61f80210a832a28bb7ed835f6c8b",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "62619bcf63a899a01d7cf41e2ddfdc9f00ab3d0428c707ec78a6fa4fcedaf5e6",
     "serviceId": "com.amazonaws.marketplacecatalog#AWSMPSeymour",
     "corrections": [
       {

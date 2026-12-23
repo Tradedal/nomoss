@@ -1,0 +1,9 @@
+{
+  "serviceName": "AmplifyGen3",
+  "smithy": {
+    "specification": "refs/aws-api-models/models/amplifygen3/service/2025-09-18/amplifygen3-2025-09-18.json",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
+    "sha256": "3357ac376f7c4cb8fdbffb4014209ea1b12012d92e134f1c29dd23302423c0e4",
+    "serviceId": "com.amazonaws.amplifygen3#Omega"
+  }
+}

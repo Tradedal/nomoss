@@ -62,7 +62,7 @@ export const PostPromotionCodesInput = /* @__PURE__ */ initializeSchema(() =>
     code: Schema.optionalKey(
       Schema.String.annotate({
         description:
-          "The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for a specific customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), and dashes (-).\n\nIf left blank, we will generate one automatically.",
+          "The customer-facing code. Regardless of case, this code must be unique across all active promotion codes for a specific customer. Valid characters are lower case letters (a-z), upper case letters (A-Z), digits (0-9), dashes (-), and underscores (_).\n\nIf left blank, we will generate one automatically.",
       }).check(Schema.isMaxCodePoints(500)),
     ),
     customer: Schema.optionalKey(
@@ -86,18 +86,31 @@ export const PostPromotionCodesInput = /* @__PURE__ */ initializeSchema(() =>
     expires_at: Schema.optionalKey(
       Schema.Number.annotate({
         description:
-          "The timestamp at which this promotion code will expire. If the coupon has specified a `redeems_by`, then this value cannot be after the coupon's `redeems_by`.",
+          "The timestamp at which this promotion code will expire. If the coupon has specified a `redeem_by`, then this value cannot be after the coupon's `redeem_by`.",
         format: "unix-time",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     ),
     max_redemptions: Schema.optionalKey(
       Schema.Number.annotate({
         description:
           "A positive integer specifying the number of times the promotion code can be redeemed. If the coupon has specified a `max_redemptions`, then this value cannot be greater than the coupon's `max_redemptions`.",
-      }).check(Schema.isInt()),
+      }).check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1).annotate({
+          expected: "a value greater than or equal to 1",
+        }),
+      ),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(Schema.String, Schema.String).annotate({
+      Schema.Record(
+        Schema.String,
+        Schema.String.check(Schema.isMaxCodePoints(500)),
+      ).annotate({
         description:
           "Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format. Individual keys can be unset by posting an empty value to them. All keys can be unset by posting an empty value to `metadata`.",
       }),
@@ -128,7 +141,15 @@ export const PostPromotionCodesInput = /* @__PURE__ */ initializeSchema(() =>
               Schema.StructWithRest(
                 Schema.Struct({
                   minimum_amount: Schema.optionalKey(
-                    Schema.Number.check(Schema.isInt()),
+                    Schema.Number.check(
+                      Schema.isInt(),
+                      Schema.isGreaterThanOrEqualTo(1).annotate({
+                        expected: "a value greater than or equal to 1",
+                      }),
+                      Schema.isLessThanOrEqualTo(999999999999).annotate({
+                        expected: "a value less than or equal to 999999999999",
+                      }),
+                    ),
                   ),
                 }),
                 [
@@ -138,11 +159,23 @@ export const PostPromotionCodesInput = /* @__PURE__ */ initializeSchema(() =>
                   ),
                 ],
               ).annotate({ title: "currency_option" }),
+            ).check(
+              Schema.isMinProperties(1).annotate({
+                expected: "a value with at least 1 entry",
+              }),
             ),
           ),
           first_time_transaction: Schema.optionalKey(Schema.Boolean),
           minimum_amount: Schema.optionalKey(
-            Schema.Number.check(Schema.isInt()),
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1).annotate({
+                expected: "a value greater than or equal to 1",
+              }),
+              Schema.isLessThanOrEqualTo(999999999999).annotate({
+                expected: "a value less than or equal to 999999999999",
+              }),
+            ),
           ),
           minimum_amount_currency: Schema.optionalKey(
             Schema.String.annotate({ format: "currency" }),
@@ -193,7 +226,10 @@ export const PostPromotionCodesPromotionCodeInput =
       ),
       metadata: Schema.optionalKey(
         Schema.Union([
-          Schema.Record(Schema.String, Schema.String),
+          Schema.Record(
+            Schema.String,
+            Schema.String.check(Schema.isMaxCodePoints(500)),
+          ),
           Schema.Literal(""),
         ]).annotate({
           description:
@@ -209,7 +245,16 @@ export const PostPromotionCodesPromotionCodeInput =
                 Schema.StructWithRest(
                   Schema.Struct({
                     minimum_amount: Schema.optionalKey(
-                      Schema.Number.check(Schema.isInt()),
+                      Schema.Number.check(
+                        Schema.isInt(),
+                        Schema.isGreaterThanOrEqualTo(1).annotate({
+                          expected: "a value greater than or equal to 1",
+                        }),
+                        Schema.isLessThanOrEqualTo(999999999999).annotate({
+                          expected:
+                            "a value less than or equal to 999999999999",
+                        }),
+                      ),
                     ),
                   }),
                   [
@@ -219,6 +264,10 @@ export const PostPromotionCodesPromotionCodeInput =
                     ),
                   ],
                 ).annotate({ title: "currency_option" }),
+              ).check(
+                Schema.isMinProperties(1).annotate({
+                  expected: "a value with at least 1 entry",
+                }),
               ),
             ),
           }),

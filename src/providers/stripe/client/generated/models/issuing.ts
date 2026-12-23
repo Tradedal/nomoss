@@ -3496,7 +3496,7 @@ export const Stripeissuing_physical_bundle: Schema.Codec<Stripeissuing_physical_
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           name: Schema.String.annotate({
             description: "Friendly display name.",
@@ -3570,7 +3570,7 @@ export const Stripeissuing_authorization_pending_request: Schema.Codec<Stripeiss
           }),
           is_amount_controllable: Schema.Boolean.annotate({
             description:
-              "If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to control how much to hold for the authorization.",
+              "If set `true`, you may provide [amount](https://docs.stripe.com/api/issuing/authorizations/approve#approve_issuing_authorization-amount) to approve a lower amount than requested. You can't approve more than the requested amount, except for [fuel dispenser status checks](https://docs.stripe.com/issuing/purchases/authorizations#fuel-dispenser-authorizations).",
           }),
           merchant_amount: Schema.Number.annotate({
             description:
@@ -4885,6 +4885,7 @@ export const Stripeissuing_card_shipping: Schema.Codec<Stripeissuing_card_shippi
           carrier: Schema.optionalKey(
             Schema.Union([
               Schema.Union([
+                Schema.Literal("australia_post"),
                 Schema.Literal("correos"),
                 Schema.Literal("dhl"),
                 Schema.Literal("fedex"),
@@ -4941,7 +4942,7 @@ export const Stripeissuing_card_shipping: Schema.Codec<Stripeissuing_card_shippi
             Schema.Union([
               Schema.Boolean.annotate({
                 description:
-                  "Whether a signature is required for card delivery. This feature is only supported for US users. Standard shipping service does not support signature on delivery. The default value for standard shipping service is false and for express and priority services is true.",
+                  "Whether a signature is required for card delivery. This feature is only supported for US users. Standard shipping service does not support signature on delivery. Defaults to `false` for `standard`, `express`, and `priority` shipping; set it to `true` to require a signature for `express` or `priority` shipments.",
               }),
               Schema.Null,
             ]),
@@ -5018,7 +5019,7 @@ export type Stripeissuing_card_shipping = {
     | typeof Schema.Null.Type;
   readonly business_name?: typeof Schema.String.Type | typeof Schema.Null.Type;
   readonly carrier?:
-    | ("correos" | "dhl" | "fedex" | "royal_mail" | "usps")
+    | ("australia_post" | "correos" | "dhl" | "fedex" | "royal_mail" | "usps")
     | typeof Schema.Null.Type;
   readonly customs?:
     | Stripeissuing_card_shipping_customs
@@ -5087,7 +5088,7 @@ export const Stripeissuing_personalization_design: Schema.Codec<Stripeissuing_pe
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           lookup_key: Schema.optionalKey(
             Schema.Union([
@@ -5549,7 +5550,7 @@ export const Stripeissuing_dispute: Schema.Codec<Stripeissuing_dispute> =
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           loss_reason: Schema.optionalKey(
             Schema.Union([
@@ -5731,7 +5732,7 @@ export const Stripeissuing_card: Schema.Codec<Stripeissuing_card> =
             Schema.Union([
               Schema.Union([Stripeissuing_card_fraud_warning]).annotate({
                 description:
-                  "Stripe\u2019s assessment of whether this card\u2019s details have been compromised. If this property isn't null, cancel and reissue the card to prevent fraudulent activity risk.",
+                  "Stripe\u2019s assessment of whether this card\u2019s details have been compromised. If this property isn\u2019t null, cancel and reissue the card to reduce the risk of fraudulent activity. Stripe may remove a fraud warning if the cardholder confirms that the activity on the card is legitimate.",
               }),
               Schema.Null,
             ]),
@@ -5747,7 +5748,7 @@ export const Stripeissuing_card: Schema.Codec<Stripeissuing_card> =
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           metadata: Schema.Record(
             Schema.String,
@@ -5952,7 +5953,7 @@ export const Stripeissuing_token: Schema.Codec<Stripeissuing_token> =
           ),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           network: Schema.Union([
             Schema.Literal("mastercard"),
@@ -6113,7 +6114,7 @@ export const Stripeissuing_transaction: Schema.Codec<Stripeissuing_transaction> 
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           merchant_amount: Schema.Number.annotate({
             description:
@@ -6362,7 +6363,7 @@ export const Stripeissuing_authorization: Schema.Codec<Stripeissuing_authorizati
           }).check(Schema.isMaxCodePoints(5000)),
           livemode: Schema.Boolean.annotate({
             description:
-              "If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.",
+              "If the object exists in live mode, the value is `true`. Otherwise, the value is `false`, including for objects in a sandbox.",
           }),
           merchant_amount: Schema.Number.annotate({
             description:

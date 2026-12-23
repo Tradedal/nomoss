@@ -4,36 +4,37 @@
 import { optionalRestJsonMember } from "@nomoss/aws-sdk-core/json-codecs";
 import { apply } from "effect/Function";
 import {
+  isMaxCodePoints,
+  isMaxLength,
+  isMinLength,
+  isPattern,
+  isPropertyNames,
+  Json,
+  optionalKey,
   Array as Schema_Array,
   Boolean as Schema_Boolean,
-  isPattern as Schema_isPattern,
-  isPropertyNames as Schema_isPropertyNames,
-  Json as Schema_Json,
-  optionalKey as Schema_optionalKey,
   Record as Schema_Record,
   String as Schema_String,
-  Struct as Schema_Struct,
+  Struct,
 } from "effect/Schema";
 
 const initializeSchema = /* @__PURE__ */ apply(undefined);
 
 const schemaPattern = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
+  isPattern(
     new globalThis.RegExp("^[0123456789abcdefghijklmnopqrstuvwxyz]+$", "u"),
   ),
 );
 
 const schemaPattern_2 = /* @__PURE__ */ initializeSchema(() =>
-  Schema_isPattern(
-    new globalThis.RegExp("^arn:[^:]*:[^:]*:[^:]*:[^:]*:.*$", "u"),
-  ),
+  isPattern(new globalThis.RegExp("^arn:[^:]*:[^:]*:[^:]*:[^:]*:.*$", "u")),
 );
 
 export const GetRequestAuthorizationDetailsInput =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
-      authorizationId: Schema_String.check(schemaPattern),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+    Struct({
+      authorizationId: Schema_String.check(isMaxCodePoints(256), schemaPattern),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
@@ -41,7 +42,7 @@ export type GetRequestAuthorizationDetailsInput =
   typeof GetRequestAuthorizationDetailsInput.Type;
 
 export const AccessDeniedException = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     message: Schema_String,
   }),
 );
@@ -60,12 +61,30 @@ export const ValidationException = AccessDeniedException;
 
 export type ValidationException = typeof ValidationException.Type;
 
+export const GetRequestAuthorizationPolicyInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      authorizationId: Schema_String.check(isMaxCodePoints(256), schemaPattern),
+      policyUri: Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+    }),
+  );
+
+export type GetRequestAuthorizationPolicyInput =
+  typeof GetRequestAuthorizationPolicyInput.Type;
+
+export const GetRequestAuthorizationPolicyResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      policyDocument: Json.annotate({ expected: "JSON value" }),
+    }),
+  );
+
+export type GetRequestAuthorizationPolicyResponseContent =
+  typeof GetRequestAuthorizationPolicyResponseContent.Type;
+
 export const AuthorizationContext = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Record(
-    Schema_String,
-    Schema_Json.annotate({ expected: "JSON value" }),
-  ).check(
-    Schema_isPropertyNames(Schema_String).annotate({
+  Schema_Record(Schema_String, Json.annotate({ expected: "JSON value" })).check(
+    isPropertyNames(Schema_String).annotate({
       identifier: "AuthorizationContext",
       expected: "an object with property names matching the schema",
     }),
@@ -73,6 +92,15 @@ export const AuthorizationContext = /* @__PURE__ */ initializeSchema(() =>
 );
 
 export type AuthorizationContext = typeof AuthorizationContext.Type;
+
+export const PolicyOverride = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    policyUri: Schema_String.check(isMinLength(1), isMaxCodePoints(2048)),
+    policyDocument: Json.annotate({ expected: "JSON value" }),
+  }).annotate({ identifier: "PolicyOverride" }),
+);
+
+export type PolicyOverride = typeof PolicyOverride.Type;
 
 export const EvaluatedEffect = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "EvaluatedEffect" }),
@@ -87,8 +115,8 @@ export const PolicyType = /* @__PURE__ */ initializeSchema(() =>
 export type PolicyType = typeof PolicyType.Type;
 
 export const AttachedTo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    arn: Schema_optionalKey(
+  Struct({
+    arn: optionalKey(
       optionalRestJsonMember(Schema_String.check(schemaPattern_2)),
     ),
   }).annotate({ identifier: "AttachedTo" }),
@@ -96,40 +124,74 @@ export const AttachedTo = /* @__PURE__ */ initializeSchema(() =>
 
 export type AttachedTo = typeof AttachedTo.Type;
 
+export const PolicySource = /* @__PURE__ */ initializeSchema(() =>
+  Schema_Record(Schema_String, Schema_String).check(
+    isPropertyNames(Schema_String).annotate({
+      identifier: "PolicySource",
+      expected: "an object with property names matching the schema",
+    }),
+  ),
+);
+
+export type PolicySource = typeof PolicySource.Type;
+
+export const CheckType = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "CheckType" }),
+);
+
+export type CheckType = typeof CheckType.Type;
+
+export const CheckEffect = /* @__PURE__ */ initializeSchema(() =>
+  Schema_String.annotate({ identifier: "CheckEffect" }),
+);
+
+export type CheckEffect = typeof CheckEffect.Type;
+
 export const StatementEffect = /* @__PURE__ */ initializeSchema(() =>
   Schema_String.annotate({ identifier: "StatementEffect" }),
 );
 
 export type StatementEffect = typeof StatementEffect.Type;
 
+export const TestRequestAuthorizationPoliciesInput =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      authorizationId: Schema_String.check(isMaxCodePoints(256), schemaPattern),
+      policyOverrides: Schema_Array(PolicyOverride).check(
+        isMinLength(1),
+        isMaxLength(10),
+      ),
+    }),
+  );
+
+export type TestRequestAuthorizationPoliciesInput =
+  typeof TestRequestAuthorizationPoliciesInput.Type;
+
 export const PolicyInfo = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    type: Schema_optionalKey(optionalRestJsonMember(PolicyType)),
-    inline: Schema_optionalKey(optionalRestJsonMember(Schema_Boolean)),
-    uri: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    attachedTo: Schema_optionalKey(
-      optionalRestJsonMember(Schema_Array(AttachedTo)),
-    ),
+  Struct({
+    type: optionalKey(optionalRestJsonMember(PolicyType)),
+    inline: optionalKey(optionalRestJsonMember(Schema_Boolean)),
+    uri: optionalKey(optionalRestJsonMember(Schema_String)),
+    attachedTo: optionalKey(optionalRestJsonMember(Schema_Array(AttachedTo))),
+    policySource: optionalKey(optionalRestJsonMember(PolicySource)),
   }).annotate({ identifier: "PolicyInfo" }),
 );
 
 export type PolicyInfo = typeof PolicyInfo.Type;
 
 export const MatchedStatement = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    sid: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
-    evaluatedEffect: Schema_optionalKey(
-      optionalRestJsonMember(StatementEffect),
-    ),
+  Struct({
+    sid: optionalKey(optionalRestJsonMember(Schema_String)),
+    evaluatedEffect: optionalKey(optionalRestJsonMember(StatementEffect)),
   }).annotate({ identifier: "MatchedStatement" }),
 );
 
 export type MatchedStatement = typeof MatchedStatement.Type;
 
 export const MatchedPolicy = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
+  Struct({
     uri: Schema_String,
-    matchedStatements: Schema_optionalKey(
+    matchedStatements: optionalKey(
       optionalRestJsonMember(Schema_Array(MatchedStatement)),
     ),
   }).annotate({ identifier: "MatchedPolicy" }),
@@ -137,17 +199,32 @@ export const MatchedPolicy = /* @__PURE__ */ initializeSchema(() =>
 
 export type MatchedPolicy = typeof MatchedPolicy.Type;
 
-export const Evaluation = /* @__PURE__ */ initializeSchema(() =>
-  Schema_Struct({
-    action: Schema_String,
-    resource: Schema_String,
-    context: Schema_optionalKey(optionalRestJsonMember(AuthorizationContext)),
-    evaluatedEffect: Schema_optionalKey(
-      optionalRestJsonMember(EvaluatedEffect),
+export const Check = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    checkType: CheckType,
+    evaluatedEffect: CheckEffect,
+    targetArn: optionalKey(optionalRestJsonMember(Schema_String)),
+    relevantPolicyTypes: optionalKey(
+      optionalRestJsonMember(Schema_Array(PolicyType)),
     ),
-    matchedPolicies: Schema_optionalKey(
+    matchedPolicies: optionalKey(
       optionalRestJsonMember(Schema_Array(MatchedPolicy)),
     ),
+  }).annotate({ identifier: "Check" }),
+);
+
+export type Check = typeof Check.Type;
+
+export const Evaluation = /* @__PURE__ */ initializeSchema(() =>
+  Struct({
+    action: Schema_String,
+    resource: Schema_String,
+    context: optionalKey(optionalRestJsonMember(AuthorizationContext)),
+    evaluatedEffect: optionalKey(optionalRestJsonMember(EvaluatedEffect)),
+    matchedPolicies: optionalKey(
+      optionalRestJsonMember(Schema_Array(MatchedPolicy)),
+    ),
+    checks: optionalKey(optionalRestJsonMember(Schema_Array(Check))),
   }).annotate({ identifier: "Evaluation" }),
 );
 
@@ -155,13 +232,24 @@ export type Evaluation = typeof Evaluation.Type;
 
 export const GetRequestAuthorizationDetailsResponseContent =
   /* @__PURE__ */ initializeSchema(() =>
-    Schema_Struct({
+    Struct({
       requestContext: AuthorizationContext,
       evaluations: Schema_Array(Evaluation),
       policies: Schema_Array(PolicyInfo),
-      nextToken: Schema_optionalKey(optionalRestJsonMember(Schema_String)),
+      nextToken: optionalKey(optionalRestJsonMember(Schema_String)),
     }),
   );
 
 export type GetRequestAuthorizationDetailsResponseContent =
   typeof GetRequestAuthorizationDetailsResponseContent.Type;
+
+export const TestRequestAuthorizationPoliciesResponseContent =
+  /* @__PURE__ */ initializeSchema(() =>
+    Struct({
+      requestContext: AuthorizationContext,
+      evaluations: Schema_Array(Evaluation),
+    }),
+  );
+
+export type TestRequestAuthorizationPoliciesResponseContent =
+  typeof TestRequestAuthorizationPoliciesResponseContent.Type;

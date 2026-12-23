@@ -1,17 +1,4 @@
-import { Context, Effect, Layer, Schema } from "effect";
-import {
-  ResourceDeclaration,
-  type ResourceEntity,
-  type ResourceKey,
-} from "nomoss/core/resource/model";
-import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
 import { StripeClient } from "@nomoss/stripe-sdk";
-import type { StripeBankAccountPropsEntity } from "../resourceInputs/StripeBankAccountPropsEntitySchema.js";
-import type { StripeBankAccountProps } from "../resourceInputs/StripeBankAccountPropsSchema.js";
-import {
-  type StripeBankAccountOutputs,
-  StripeBankAccountOutputsSchema,
-} from "../resourceOutputs.js";
 import type {
   GetAccountsAccountExternalAccountsIdInput,
   GetAccountsAccountExternalAccountsIdOutput,
@@ -25,6 +12,19 @@ import {
   PostAccountsAccountExternalAccountsOperation,
   type PostAccountsAccountExternalAccountsOutput,
 } from "@nomoss/stripe-sdk/v1Accounts";
+import { Context, Effect, Layer, Schema } from "effect";
+import {
+  ResourceDeclaration,
+  type ResourceEntity,
+  type ResourceKey,
+} from "nomoss/core/resource/model";
+import type { ResourceOutputBinding } from "nomoss/core/resource/resourceOutputBinding";
+import type { StripeBankAccountPropsEntity } from "../resourceInputs/StripeBankAccountPropsEntitySchema.js";
+import type { StripeBankAccountProps } from "../resourceInputs/StripeBankAccountPropsSchema.js";
+import {
+  type StripeBankAccountOutputs,
+  StripeBankAccountOutputsSchema,
+} from "../resourceOutputs.js";
 
 /**
  * The projectStripeBankAccountOutputs function selects values to save

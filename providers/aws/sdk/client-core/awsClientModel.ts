@@ -89,6 +89,13 @@ const AwsAddressRoutes = Schema.Union([
     member: Schema.NonEmptyString,
     routes: AwsRouteTable,
   }),
+  Schema.TaggedStruct("ArnAccount", {
+    member: Schema.NonEmptyString,
+    service: Schema.NonEmptyString,
+    routes: AwsRouteTable,
+    customPrefix: Schema.NonEmptyString,
+    prefixedCustom: AwsRouteTable,
+  }),
   Schema.TaggedStruct("OptionalHost", {
     member: Schema.NonEmptyString,
     absent: AwsRouteTable,

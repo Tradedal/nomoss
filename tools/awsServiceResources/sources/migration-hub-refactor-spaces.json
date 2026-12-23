@@ -2,7 +2,7 @@
   "serviceName": "MigrationHubRefactorSpaces",
   "smithy": {
     "specification": "refs/aws-api-models/models/migration-hub-refactor-spaces/service/2021-10-26/migration-hub-refactor-spaces-2021-10-26.json",
-    "revision": "1b9ff13fe6c28ea9774a527e53cda6a3b91369dc",
+    "revision": "2db75858fb106a3570a7f936172e785c7b2f12c1",
     "sha256": "63b6dcd8f689440750bd5f2983d524b0b988d8a7d1f7428f126f68edf05b429f",
     "serviceId": "com.amazonaws.migrationhubrefactorspaces#RefactorSpaces",
     "corrections": [

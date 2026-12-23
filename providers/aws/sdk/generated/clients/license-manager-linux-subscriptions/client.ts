@@ -3,33 +3,33 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { pick } from "effect/Struct";
 import {
-  DeregisterSubscriptionProviderRequest as Schemas_DeregisterSubscriptionProviderRequest,
-  GetRegisteredSubscriptionProviderRequest as Schemas_GetRegisteredSubscriptionProviderRequest,
-  GetRegisteredSubscriptionProviderResponseContent as Schemas_GetRegisteredSubscriptionProviderResponseContent,
-  GetServiceSettingsRequest as Schemas_GetServiceSettingsRequest,
-  GetServiceSettingsResponseContent as Schemas_GetServiceSettingsResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListLinuxSubscriptionInstancesRequest as Schemas_ListLinuxSubscriptionInstancesRequest,
-  ListLinuxSubscriptionInstancesResponseContent as Schemas_ListLinuxSubscriptionInstancesResponseContent,
-  ListLinuxSubscriptionsRequest as Schemas_ListLinuxSubscriptionsRequest,
-  ListLinuxSubscriptionsResponseContent as Schemas_ListLinuxSubscriptionsResponseContent,
-  ListRegisteredSubscriptionProvidersRequest as Schemas_ListRegisteredSubscriptionProvidersRequest,
-  ListRegisteredSubscriptionProvidersResponseContent as Schemas_ListRegisteredSubscriptionProvidersResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  RegisterSubscriptionProviderRequest as Schemas_RegisterSubscriptionProviderRequest,
-  RegisterSubscriptionProviderResponseContent as Schemas_RegisterSubscriptionProviderResponseContent,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateServiceSettingsRequest as Schemas_UpdateServiceSettingsRequest,
-  UpdateServiceSettingsResponseContent as Schemas_UpdateServiceSettingsResponseContent,
-  ValidationException as Schemas_ValidationException,
+  DeregisterSubscriptionProviderRequest,
+  GetRegisteredSubscriptionProviderRequest,
+  GetRegisteredSubscriptionProviderResponseContent,
+  GetServiceSettingsRequest,
+  GetServiceSettingsResponseContent,
+  InternalServerException,
+  ListLinuxSubscriptionInstancesRequest,
+  ListLinuxSubscriptionInstancesResponseContent,
+  ListLinuxSubscriptionsRequest,
+  ListLinuxSubscriptionsResponseContent,
+  ListRegisteredSubscriptionProvidersRequest,
+  ListRegisteredSubscriptionProvidersResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  RegisterSubscriptionProviderRequest,
+  RegisterSubscriptionProviderResponseContent,
+  ResourceNotFoundException,
+  TagResourceRequest,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateServiceSettingsRequest,
+  UpdateServiceSettingsResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const licenseManagerLinuxSubscriptionsService: AwsServiceDefinition = {
@@ -163,25 +163,25 @@ export const licenseManagerLinuxSubscriptionsService: AwsServiceDefinition = {
 const licenseManagerLinuxSubscriptionsErrorInternalServerException = {
   name: "InternalServerException",
   retryable: null,
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const licenseManagerLinuxSubscriptionsErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const licenseManagerLinuxSubscriptionsErrorThrottlingException = {
   name: "ThrottlingException",
   retryable: null,
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const licenseManagerLinuxSubscriptionsErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const deregisterSubscriptionProviderOperation = () =>
@@ -193,12 +193,12 @@ const deregisterSubscriptionProviderOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_DeregisterSubscriptionProviderRequest.mapFields(
-        FxStruct_pick(["SubscriptionProviderArn"]),
+      payload: DeregisterSubscriptionProviderRequest.mapFields(
+        pick(["SubscriptionProviderArn"]),
       ),
     },
-    input: Schemas_DeregisterSubscriptionProviderRequest,
-    output: HttpApiSchema_Empty(200),
+    input: DeregisterSubscriptionProviderRequest,
+    output: Empty(200),
     errors: [
       licenseManagerLinuxSubscriptionsErrorInternalServerException,
       licenseManagerLinuxSubscriptionsErrorResourceNotFoundException,
@@ -216,12 +216,12 @@ const getRegisteredSubscriptionProviderOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_GetRegisteredSubscriptionProviderRequest.mapFields(
-        FxStruct_pick(["SubscriptionProviderArn"]),
+      payload: GetRegisteredSubscriptionProviderRequest.mapFields(
+        pick(["SubscriptionProviderArn"]),
       ),
     },
-    input: Schemas_GetRegisteredSubscriptionProviderRequest,
-    output: Schemas_GetRegisteredSubscriptionProviderResponseContent,
+    input: GetRegisteredSubscriptionProviderRequest,
+    output: GetRegisteredSubscriptionProviderResponseContent,
     errors: [
       licenseManagerLinuxSubscriptionsErrorInternalServerException,
       licenseManagerLinuxSubscriptionsErrorResourceNotFoundException,
@@ -239,8 +239,8 @@ const getServiceSettingsOperation = () =>
       status: 200,
     },
     requestFields: {},
-    input: Schemas_GetServiceSettingsRequest,
-    output: Schemas_GetServiceSettingsResponseContent,
+    input: GetServiceSettingsRequest,
+    output: GetServiceSettingsResponseContent,
     errors: [
       licenseManagerLinuxSubscriptionsErrorInternalServerException,
       licenseManagerLinuxSubscriptionsErrorThrottlingException,
@@ -261,12 +261,12 @@ const listLinuxSubscriptionInstancesOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListLinuxSubscriptionInstancesRequest.mapFields(
-        FxStruct_pick(["Filters", "NextToken", "MaxResults"]),
+      payload: ListLinuxSubscriptionInstancesRequest.mapFields(
+        pick(["Filters", "NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListLinuxSubscriptionInstancesRequest,
-    output: Schemas_ListLinuxSubscriptionInstancesResponseContent,
+    input: ListLinuxSubscriptionInstancesRequest,
+    output: ListLinuxSubscriptionInstancesResponseContent,
     errors: [
       licenseManagerLinuxSubscriptionsErrorInternalServerException,
       licenseManagerLinuxSubscriptionsErrorThrottlingException,
@@ -287,12 +287,12 @@ const listLinuxSubscriptionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListLinuxSubscriptionsRequest.mapFields(
-        FxStruct_pick(["Filters", "NextToken", "MaxResults"]),
+      payload: ListLinuxSubscriptionsRequest.mapFields(
+        pick(["Filters", "NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListLinuxSubscriptionsRequest,
-    output: Schemas_ListLinuxSubscriptionsResponseContent,
+    input: ListLinuxSubscriptionsRequest,
+    output: ListLinuxSubscriptionsResponseContent,
     errors: [
       licenseManagerLinuxSubscriptionsErrorInternalServerException,
       licenseManagerLinuxSubscriptionsErrorThrottlingException,
@@ -313,16 +313,12 @@ const listRegisteredSubscriptionProvidersOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_ListRegisteredSubscriptionProvidersRequest.mapFields(
-        FxStruct_pick([
-          "NextToken",
-          "MaxResults",
-          "SubscriptionProviderSources",
-        ]),
+      payload: ListRegisteredSubscriptionProvidersRequest.mapFields(
+        pick(["NextToken", "MaxResults", "SubscriptionProviderSources"]),
       ),
     },
-    input: Schemas_ListRegisteredSubscriptionProvidersRequest,
-    output: Schemas_ListRegisteredSubscriptionProvidersResponseContent,
+    input: ListRegisteredSubscriptionProvidersRequest,
+    output: ListRegisteredSubscriptionProvidersResponseContent,
     errors: [
       licenseManagerLinuxSubscriptionsErrorInternalServerException,
       licenseManagerLinuxSubscriptionsErrorThrottlingException,
@@ -339,12 +335,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["resourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       licenseManagerLinuxSubscriptionsErrorInternalServerException,
       licenseManagerLinuxSubscriptionsErrorResourceNotFoundException,
@@ -361,12 +355,12 @@ const registerSubscriptionProviderOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_RegisterSubscriptionProviderRequest.mapFields(
-        FxStruct_pick(["SecretArn", "SubscriptionProviderSource", "Tags"]),
+      payload: RegisterSubscriptionProviderRequest.mapFields(
+        pick(["SecretArn", "SubscriptionProviderSource", "Tags"]),
       ),
     },
-    input: Schemas_RegisterSubscriptionProviderRequest,
-    output: Schemas_RegisterSubscriptionProviderResponseContent,
+    input: RegisterSubscriptionProviderRequest,
+    output: RegisterSubscriptionProviderResponseContent,
     errors: [
       licenseManagerLinuxSubscriptionsErrorInternalServerException,
       licenseManagerLinuxSubscriptionsErrorThrottlingException,
@@ -383,13 +377,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["tags"])),
+      params: TagResourceRequest.mapFields(pick(["resourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       licenseManagerLinuxSubscriptionsErrorInternalServerException,
       licenseManagerLinuxSubscriptionsErrorResourceNotFoundException,
@@ -406,13 +398,11 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["resourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(FxStruct_pick(["tagKeys"])),
+      params: UntagResourceRequest.mapFields(pick(["resourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["tagKeys"])),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       licenseManagerLinuxSubscriptionsErrorInternalServerException,
       licenseManagerLinuxSubscriptionsErrorResourceNotFoundException,
@@ -428,16 +418,16 @@ const updateServiceSettingsOperation = () =>
       status: 200,
     },
     requestFields: {
-      payload: Schemas_UpdateServiceSettingsRequest.mapFields(
-        FxStruct_pick([
+      payload: UpdateServiceSettingsRequest.mapFields(
+        pick([
           "LinuxSubscriptionsDiscovery",
           "AllowUpdate",
           "LinuxSubscriptionsDiscoverySettings",
         ]),
       ),
     },
-    input: Schemas_UpdateServiceSettingsRequest,
-    output: Schemas_UpdateServiceSettingsResponseContent,
+    input: UpdateServiceSettingsRequest,
+    output: UpdateServiceSettingsResponseContent,
     errors: [
       licenseManagerLinuxSubscriptionsErrorInternalServerException,
       licenseManagerLinuxSubscriptionsErrorThrottlingException,
@@ -447,7 +437,7 @@ const updateServiceSettingsOperation = () =>
 
 /** Remove a third-party subscription provider from the Bring Your Own License (BYOL) subscriptions registered to your account. Success means AWS accepted the request. */
 export const makeDeregisterSubscriptionProvider = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(licenseManagerLinuxSubscriptionsService)(
       deregisterSubscriptionProviderOperation(),
     ),
@@ -455,7 +445,7 @@ export const makeDeregisterSubscriptionProvider = () =>
 
 /** Get details for a Bring Your Own License (BYOL) subscription that's registered to your account. */
 export const makeGetRegisteredSubscriptionProvider = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(licenseManagerLinuxSubscriptionsService)(
       getRegisteredSubscriptionProviderOperation(),
     ),
@@ -463,7 +453,7 @@ export const makeGetRegisteredSubscriptionProvider = () =>
 
 /** Lists the Linux subscriptions service settings for your account. */
 export const makeGetServiceSettings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(licenseManagerLinuxSubscriptionsService)(
       getServiceSettingsOperation(),
     ),
@@ -471,7 +461,7 @@ export const makeGetServiceSettings = () =>
 
 /** Lists the running Amazon EC2 instances that were discovered with commercial Linux subscriptions. This call returns one page. Use listLinuxSubscriptionInstancesPages to read subsequent pages. */
 export const makeListLinuxSubscriptionInstances = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(licenseManagerLinuxSubscriptionsService)(
       listLinuxSubscriptionInstancesOperation(),
     ),
@@ -479,7 +469,7 @@ export const makeListLinuxSubscriptionInstances = () =>
 
 /** Lists the Linux subscriptions that have been discovered. If you have linked your organization, the returned results will include data aggregated across your accounts in Organizations. This call returns one page. Use listLinuxSubscriptionsPages to read subsequent pages. */
 export const makeListLinuxSubscriptions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(licenseManagerLinuxSubscriptionsService)(
       listLinuxSubscriptionsOperation(),
     ),
@@ -487,7 +477,7 @@ export const makeListLinuxSubscriptions = () =>
 
 /** List Bring Your Own License (BYOL) subscription registration resources for your account. This call returns one page. Use listRegisteredSubscriptionProvidersPages to read subsequent pages. */
 export const makeListRegisteredSubscriptionProviders = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(licenseManagerLinuxSubscriptionsService)(
       listRegisteredSubscriptionProvidersOperation(),
     ),
@@ -495,7 +485,7 @@ export const makeListRegisteredSubscriptionProviders = () =>
 
 /** List the metadata tags that are assigned to the specified Amazon Web Services resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(licenseManagerLinuxSubscriptionsService)(
       listTagsForResourceOperation(),
     ),
@@ -503,7 +493,7 @@ export const makeListTagsForResource = () =>
 
 /** Register the supported third-party subscription provider for your Bring Your Own License (BYOL) subscription. */
 export const makeRegisterSubscriptionProvider = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(licenseManagerLinuxSubscriptionsService)(
       registerSubscriptionProviderOperation(),
     ),
@@ -511,7 +501,7 @@ export const makeRegisterSubscriptionProvider = () =>
 
 /** Add metadata tags to the specified Amazon Web Services resource. Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(licenseManagerLinuxSubscriptionsService)(
       tagResourceOperation(),
     ),
@@ -519,7 +509,7 @@ export const makeTagResource = () =>
 
 /** Remove one or more metadata tag from the specified Amazon Web Services resource. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(licenseManagerLinuxSubscriptionsService)(
       untagResourceOperation(),
     ),
@@ -527,15 +517,16 @@ export const makeUntagResource = () =>
 
 /** Updates the service settings for Linux subscriptions. */
 export const makeUpdateServiceSettings = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(licenseManagerLinuxSubscriptionsService)(
       updateServiceSettingsOperation(),
     ),
   );
 
 /** The makeLicenseManagerLinuxSubscriptionsClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeLicenseManagerLinuxSubscriptionsClient =
-  /* @__PURE__ */ FxEffect_map(AwsClient, (aws) => {
+export const makeLicenseManagerLinuxSubscriptionsClient = /* @__PURE__ */ map(
+  AwsClient,
+  (aws) => {
     const bindOperation = aws.bindOperation(
       licenseManagerLinuxSubscriptionsService,
     );
@@ -596,4 +587,5 @@ export const makeLicenseManagerLinuxSubscriptionsClient =
         listRegisteredSubscriptionProvidersOperationDefinition,
       ),
     };
-  });
+  },
+);

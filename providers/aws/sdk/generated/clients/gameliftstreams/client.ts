@@ -3,71 +3,71 @@ import {
   awsHttpOperationClient as AwsOperationClient,
 } from "@nomoss/aws-sdk-core/http-client";
 import type { AwsServiceDefinition } from "@nomoss/aws-sdk-core/model";
-import { map as FxEffect_map } from "effect/Effect";
-import { Empty as HttpApiSchema_Empty } from "effect/http-api/HttpApiSchema";
-import { encodeKeys as FxSchema_encodeKeys } from "effect/Schema";
-import { pick as FxStruct_pick } from "effect/Struct";
+import { map } from "effect/Effect";
+import { Empty } from "effect/http-api/HttpApiSchema";
+import { encodeKeys } from "effect/Schema";
+import { pick } from "effect/Struct";
 import {
-  AccessDeniedException as Schemas_AccessDeniedException,
-  AddStreamGroupLocationsInput as Schemas_AddStreamGroupLocationsInput,
-  AddStreamGroupLocationsResponseContent as Schemas_AddStreamGroupLocationsResponseContent,
-  AssociateApplicationsInput as Schemas_AssociateApplicationsInput,
-  AssociateApplicationsResponseContent as Schemas_AssociateApplicationsResponseContent,
-  ConflictException as Schemas_ConflictException,
-  CreateApplicationInput as Schemas_CreateApplicationInput,
-  CreateApplicationResponseContent as Schemas_CreateApplicationResponseContent,
-  CreateStreamGroupInput as Schemas_CreateStreamGroupInput,
-  CreateStreamGroupResponseContent as Schemas_CreateStreamGroupResponseContent,
-  CreateStreamSessionAdminShellInput as Schemas_CreateStreamSessionAdminShellInput,
-  CreateStreamSessionAdminShellResponseContent as Schemas_CreateStreamSessionAdminShellResponseContent,
-  CreateStreamSessionConnectionInput as Schemas_CreateStreamSessionConnectionInput,
-  CreateStreamSessionConnectionResponseContent as Schemas_CreateStreamSessionConnectionResponseContent,
-  CreateStreamUrlInput as Schemas_CreateStreamUrlInput,
-  CreateStreamUrlResponseContent as Schemas_CreateStreamUrlResponseContent,
-  DeleteApplicationInput as Schemas_DeleteApplicationInput,
-  DeleteStreamGroupInput as Schemas_DeleteStreamGroupInput,
-  DisassociateApplicationsInput as Schemas_DisassociateApplicationsInput,
-  DisassociateApplicationsResponseContent as Schemas_DisassociateApplicationsResponseContent,
-  ExportStreamSessionFilesInput as Schemas_ExportStreamSessionFilesInput,
-  GetApplicationInput as Schemas_GetApplicationInput,
-  GetApplicationResponseContent as Schemas_GetApplicationResponseContent,
-  GetStreamGroupInput as Schemas_GetStreamGroupInput,
-  GetStreamGroupResponseContent as Schemas_GetStreamGroupResponseContent,
-  GetStreamSessionInput as Schemas_GetStreamSessionInput,
-  GetStreamSessionResponseContent as Schemas_GetStreamSessionResponseContent,
-  GetStreamUrlInput as Schemas_GetStreamUrlInput,
-  GetStreamUrlResponseContent as Schemas_GetStreamUrlResponseContent,
-  InternalServerException as Schemas_InternalServerException,
-  ListApplicationShaderCachesInput as Schemas_ListApplicationShaderCachesInput,
-  ListApplicationShaderCachesResponseContent as Schemas_ListApplicationShaderCachesResponseContent,
-  ListApplicationsInput as Schemas_ListApplicationsInput,
-  ListApplicationsResponseContent as Schemas_ListApplicationsResponseContent,
-  ListStreamGroupsInput as Schemas_ListStreamGroupsInput,
-  ListStreamGroupsResponseContent as Schemas_ListStreamGroupsResponseContent,
-  ListStreamSessionsByAccountInput as Schemas_ListStreamSessionsByAccountInput,
-  ListStreamSessionsByAccountResponseContent as Schemas_ListStreamSessionsByAccountResponseContent,
-  ListStreamSessionsInput as Schemas_ListStreamSessionsInput,
-  ListStreamSessionsResponseContent as Schemas_ListStreamSessionsResponseContent,
-  ListStreamUrlsInput as Schemas_ListStreamUrlsInput,
-  ListStreamUrlsResponseContent as Schemas_ListStreamUrlsResponseContent,
-  ListTagsForResourceRequest as Schemas_ListTagsForResourceRequest,
-  ListTagsForResourceResponseContent as Schemas_ListTagsForResourceResponseContent,
-  RemoveStreamGroupLocationsInput as Schemas_RemoveStreamGroupLocationsInput,
-  ResourceNotFoundException as Schemas_ResourceNotFoundException,
-  RevokeStreamUrlInput as Schemas_RevokeStreamUrlInput,
-  ServiceQuotaExceededException as Schemas_ServiceQuotaExceededException,
-  StartStreamSessionInput as Schemas_StartStreamSessionInput,
-  StartStreamSessionResponseContent as Schemas_StartStreamSessionResponseContent,
-  StreamSessionAccessNotReadyException as Schemas_StreamSessionAccessNotReadyException,
-  TagResourceRequest as Schemas_TagResourceRequest,
-  TerminateStreamSessionInput as Schemas_TerminateStreamSessionInput,
-  ThrottlingException as Schemas_ThrottlingException,
-  UntagResourceRequest as Schemas_UntagResourceRequest,
-  UpdateApplicationInput as Schemas_UpdateApplicationInput,
-  UpdateApplicationResponseContent as Schemas_UpdateApplicationResponseContent,
-  UpdateStreamGroupInput as Schemas_UpdateStreamGroupInput,
-  UpdateStreamGroupResponseContent as Schemas_UpdateStreamGroupResponseContent,
-  ValidationException as Schemas_ValidationException,
+  AccessDeniedException,
+  AddStreamGroupLocationsInput,
+  AddStreamGroupLocationsResponseContent,
+  AssociateApplicationsInput,
+  AssociateApplicationsResponseContent,
+  ConflictException,
+  CreateApplicationInput,
+  CreateApplicationResponseContent,
+  CreateStreamGroupInput,
+  CreateStreamGroupResponseContent,
+  CreateStreamSessionAdminShellInput,
+  CreateStreamSessionAdminShellResponseContent,
+  CreateStreamSessionConnectionInput,
+  CreateStreamSessionConnectionResponseContent,
+  CreateStreamUrlInput,
+  CreateStreamUrlResponseContent,
+  DeleteApplicationInput,
+  DeleteStreamGroupInput,
+  DisassociateApplicationsInput,
+  DisassociateApplicationsResponseContent,
+  ExportStreamSessionFilesInput,
+  GetApplicationInput,
+  GetApplicationResponseContent,
+  GetStreamGroupInput,
+  GetStreamGroupResponseContent,
+  GetStreamSessionInput,
+  GetStreamSessionResponseContent,
+  GetStreamUrlInput,
+  GetStreamUrlResponseContent,
+  InternalServerException,
+  ListApplicationShaderCachesInput,
+  ListApplicationShaderCachesResponseContent,
+  ListApplicationsInput,
+  ListApplicationsResponseContent,
+  ListStreamGroupsInput,
+  ListStreamGroupsResponseContent,
+  ListStreamSessionsByAccountInput,
+  ListStreamSessionsByAccountResponseContent,
+  ListStreamSessionsInput,
+  ListStreamSessionsResponseContent,
+  ListStreamUrlsInput,
+  ListStreamUrlsResponseContent,
+  ListTagsForResourceRequest,
+  ListTagsForResourceResponseContent,
+  RemoveStreamGroupLocationsInput,
+  ResourceNotFoundException,
+  RevokeStreamUrlInput,
+  ServiceQuotaExceededException,
+  StartStreamSessionInput,
+  StartStreamSessionResponseContent,
+  StreamSessionAccessNotReadyException,
+  TagResourceRequest,
+  TerminateStreamSessionInput,
+  ThrottlingException,
+  UntagResourceRequest,
+  UpdateApplicationInput,
+  UpdateApplicationResponseContent,
+  UpdateStreamGroupInput,
+  UpdateStreamGroupResponseContent,
+  ValidationException,
 } from "./schemas.js";
 
 export const gameLiftStreamsService: AwsServiceDefinition = {
@@ -150,25 +150,25 @@ export const gameLiftStreamsService: AwsServiceDefinition = {
 const gameLiftStreamsErrorAccessDeniedException = {
   name: "AccessDeniedException",
   retryable: null,
-  schema: Schemas_AccessDeniedException,
+  schema: AccessDeniedException,
 };
 
 const gameLiftStreamsErrorInternalServerException = {
   name: "InternalServerException",
   retryable: {},
-  schema: Schemas_InternalServerException,
+  schema: InternalServerException,
 };
 
 const gameLiftStreamsErrorResourceNotFoundException = {
   name: "ResourceNotFoundException",
   retryable: null,
-  schema: Schemas_ResourceNotFoundException,
+  schema: ResourceNotFoundException,
 };
 
 const gameLiftStreamsErrorServiceQuotaExceededException = {
   name: "ServiceQuotaExceededException",
   retryable: null,
-  schema: Schemas_ServiceQuotaExceededException,
+  schema: ServiceQuotaExceededException,
 };
 
 const gameLiftStreamsErrorThrottlingException = {
@@ -176,25 +176,25 @@ const gameLiftStreamsErrorThrottlingException = {
   retryable: {
     throttling: true,
   },
-  schema: Schemas_ThrottlingException,
+  schema: ThrottlingException,
 };
 
 const gameLiftStreamsErrorValidationException = {
   name: "ValidationException",
   retryable: null,
-  schema: Schemas_ValidationException,
+  schema: ValidationException,
 };
 
 const gameLiftStreamsErrorConflictException = {
   name: "ConflictException",
   retryable: null,
-  schema: Schemas_ConflictException,
+  schema: ConflictException,
 };
 
 const gameLiftStreamsErrorStreamSessionAccessNotReadyException = {
   name: "StreamSessionAccessNotReadyException",
   retryable: {},
-  schema: Schemas_StreamSessionAccessNotReadyException,
+  schema: StreamSessionAccessNotReadyException,
 };
 
 const addStreamGroupLocationsOperation = () =>
@@ -206,15 +206,13 @@ const addStreamGroupLocationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_AddStreamGroupLocationsInput.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
-      payload: Schemas_AddStreamGroupLocationsInput.mapFields(
-        FxStruct_pick(["LocationConfigurations"]),
+      params: AddStreamGroupLocationsInput.mapFields(pick(["Identifier"])),
+      payload: AddStreamGroupLocationsInput.mapFields(
+        pick(["LocationConfigurations"]),
       ),
     },
-    input: Schemas_AddStreamGroupLocationsInput,
-    output: Schemas_AddStreamGroupLocationsResponseContent,
+    input: AddStreamGroupLocationsInput,
+    output: AddStreamGroupLocationsResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -234,15 +232,13 @@ const associateApplicationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_AssociateApplicationsInput.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
-      payload: Schemas_AssociateApplicationsInput.mapFields(
-        FxStruct_pick(["ApplicationIdentifiers"]),
+      params: AssociateApplicationsInput.mapFields(pick(["Identifier"])),
+      payload: AssociateApplicationsInput.mapFields(
+        pick(["ApplicationIdentifiers"]),
       ),
     },
-    input: Schemas_AssociateApplicationsInput,
-    output: Schemas_AssociateApplicationsResponseContent,
+    input: AssociateApplicationsInput,
+    output: AssociateApplicationsResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -263,8 +259,8 @@ const createApplicationOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateApplicationInput.mapFields(
-        FxStruct_pick([
+      payload: CreateApplicationInput.mapFields(
+        pick([
           "ApplicationLogPaths",
           "ApplicationSourceUri",
           "ApplicationLogOutputUri",
@@ -276,8 +272,8 @@ const createApplicationOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateApplicationInput,
-    output: Schemas_CreateApplicationResponseContent,
+    input: CreateApplicationInput,
+    output: CreateApplicationResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorConflictException,
@@ -298,8 +294,8 @@ const createStreamGroupOperation = () =>
       status: 201,
     },
     requestFields: {
-      payload: Schemas_CreateStreamGroupInput.mapFields(
-        FxStruct_pick([
+      payload: CreateStreamGroupInput.mapFields(
+        pick([
           "Description",
           "StreamClass",
           "LocationConfigurations",
@@ -309,8 +305,8 @@ const createStreamGroupOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateStreamGroupInput,
-    output: Schemas_CreateStreamGroupResponseContent,
+    input: CreateStreamGroupInput,
+    output: CreateStreamGroupResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorConflictException,
@@ -331,12 +327,12 @@ const createStreamSessionAdminShellOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateStreamSessionAdminShellInput.mapFields(
-        FxStruct_pick(["Identifier", "StreamSessionIdentifier"]),
+      params: CreateStreamSessionAdminShellInput.mapFields(
+        pick(["Identifier", "StreamSessionIdentifier"]),
       ),
     },
-    input: Schemas_CreateStreamSessionAdminShellInput,
-    output: Schemas_CreateStreamSessionAdminShellResponseContent,
+    input: CreateStreamSessionAdminShellInput,
+    output: CreateStreamSessionAdminShellResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -357,15 +353,15 @@ const createStreamSessionConnectionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_CreateStreamSessionConnectionInput.mapFields(
-        FxStruct_pick(["Identifier", "StreamSessionIdentifier"]),
+      params: CreateStreamSessionConnectionInput.mapFields(
+        pick(["Identifier", "StreamSessionIdentifier"]),
       ),
-      payload: Schemas_CreateStreamSessionConnectionInput.mapFields(
-        FxStruct_pick(["SignalRequest", "ClientToken"]),
+      payload: CreateStreamSessionConnectionInput.mapFields(
+        pick(["SignalRequest", "ClientToken"]),
       ),
     },
-    input: Schemas_CreateStreamSessionConnectionInput,
-    output: Schemas_CreateStreamSessionConnectionResponseContent,
+    input: CreateStreamSessionConnectionInput,
+    output: CreateStreamSessionConnectionResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorConflictException,
@@ -386,11 +382,9 @@ const createStreamUrlOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_CreateStreamUrlInput.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
-      payload: Schemas_CreateStreamUrlInput.mapFields(
-        FxStruct_pick([
+      params: CreateStreamUrlInput.mapFields(pick(["Identifier"])),
+      payload: CreateStreamUrlInput.mapFields(
+        pick([
           "UrlExpiresAfterMinutes",
           "Description",
           "Locations",
@@ -406,8 +400,8 @@ const createStreamUrlOperation = () =>
         ]),
       ),
     },
-    input: Schemas_CreateStreamUrlInput,
-    output: Schemas_CreateStreamUrlResponseContent,
+    input: CreateStreamUrlInput,
+    output: CreateStreamUrlResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorConflictException,
@@ -428,12 +422,10 @@ const deleteApplicationOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteApplicationInput.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
+      params: DeleteApplicationInput.mapFields(pick(["Identifier"])),
     },
-    input: Schemas_DeleteApplicationInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteApplicationInput,
+    output: Empty(204),
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorConflictException,
@@ -453,12 +445,10 @@ const deleteStreamGroupOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_DeleteStreamGroupInput.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
+      params: DeleteStreamGroupInput.mapFields(pick(["Identifier"])),
     },
-    input: Schemas_DeleteStreamGroupInput,
-    output: HttpApiSchema_Empty(204),
+    input: DeleteStreamGroupInput,
+    output: Empty(204),
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorConflictException,
@@ -478,15 +468,13 @@ const disassociateApplicationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_DisassociateApplicationsInput.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
-      payload: Schemas_DisassociateApplicationsInput.mapFields(
-        FxStruct_pick(["ApplicationIdentifiers"]),
+      params: DisassociateApplicationsInput.mapFields(pick(["Identifier"])),
+      payload: DisassociateApplicationsInput.mapFields(
+        pick(["ApplicationIdentifiers"]),
       ),
     },
-    input: Schemas_DisassociateApplicationsInput,
-    output: Schemas_DisassociateApplicationsResponseContent,
+    input: DisassociateApplicationsInput,
+    output: DisassociateApplicationsResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -505,15 +493,13 @@ const exportStreamSessionFilesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ExportStreamSessionFilesInput.mapFields(
-        FxStruct_pick(["Identifier", "StreamSessionIdentifier"]),
+      params: ExportStreamSessionFilesInput.mapFields(
+        pick(["Identifier", "StreamSessionIdentifier"]),
       ),
-      payload: Schemas_ExportStreamSessionFilesInput.mapFields(
-        FxStruct_pick(["OutputUri"]),
-      ),
+      payload: ExportStreamSessionFilesInput.mapFields(pick(["OutputUri"])),
     },
-    input: Schemas_ExportStreamSessionFilesInput,
-    output: HttpApiSchema_Empty(200),
+    input: ExportStreamSessionFilesInput,
+    output: Empty(200),
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -532,12 +518,10 @@ const getApplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetApplicationInput.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
+      params: GetApplicationInput.mapFields(pick(["Identifier"])),
     },
-    input: Schemas_GetApplicationInput,
-    output: Schemas_GetApplicationResponseContent,
+    input: GetApplicationInput,
+    output: GetApplicationResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -556,12 +540,10 @@ const getStreamGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetStreamGroupInput.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
+      params: GetStreamGroupInput.mapFields(pick(["Identifier"])),
     },
-    input: Schemas_GetStreamGroupInput,
-    output: Schemas_GetStreamGroupResponseContent,
+    input: GetStreamGroupInput,
+    output: GetStreamGroupResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -580,12 +562,12 @@ const getStreamSessionOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetStreamSessionInput.mapFields(
-        FxStruct_pick(["Identifier", "StreamSessionIdentifier"]),
+      params: GetStreamSessionInput.mapFields(
+        pick(["Identifier", "StreamSessionIdentifier"]),
       ),
     },
-    input: Schemas_GetStreamSessionInput,
-    output: Schemas_GetStreamSessionResponseContent,
+    input: GetStreamSessionInput,
+    output: GetStreamSessionResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -604,12 +586,12 @@ const getStreamUrlOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_GetStreamUrlInput.mapFields(
-        FxStruct_pick(["Identifier", "StreamUrlIdentifier"]),
+      params: GetStreamUrlInput.mapFields(
+        pick(["Identifier", "StreamUrlIdentifier"]),
       ),
     },
-    input: Schemas_GetStreamUrlInput,
-    output: Schemas_GetStreamUrlResponseContent,
+    input: GetStreamUrlInput,
+    output: GetStreamUrlResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -628,12 +610,10 @@ const listApplicationShaderCachesOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListApplicationShaderCachesInput.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
+      params: ListApplicationShaderCachesInput.mapFields(pick(["Identifier"])),
     },
-    input: Schemas_ListApplicationShaderCachesInput,
-    output: Schemas_ListApplicationShaderCachesResponseContent,
+    input: ListApplicationShaderCachesInput,
+    output: ListApplicationShaderCachesResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -656,12 +636,10 @@ const listApplicationsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListApplicationsInput.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
-      ),
+      query: ListApplicationsInput.mapFields(pick(["NextToken", "MaxResults"])),
     },
-    input: Schemas_ListApplicationsInput,
-    output: Schemas_ListApplicationsResponseContent,
+    input: ListApplicationsInput,
+    output: ListApplicationsResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -683,12 +661,10 @@ const listStreamGroupsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListStreamGroupsInput.mapFields(
-        FxStruct_pick(["NextToken", "MaxResults"]),
-      ),
+      query: ListStreamGroupsInput.mapFields(pick(["NextToken", "MaxResults"])),
     },
-    input: Schemas_ListStreamGroupsInput,
-    output: Schemas_ListStreamGroupsResponseContent,
+    input: ListStreamGroupsInput,
+    output: ListStreamGroupsResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -710,20 +686,13 @@ const listStreamSessionsOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListStreamSessionsInput.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
-      query: Schemas_ListStreamSessionsInput.mapFields(
-        FxStruct_pick([
-          "Status",
-          "ExportFilesStatus",
-          "NextToken",
-          "MaxResults",
-        ]),
+      params: ListStreamSessionsInput.mapFields(pick(["Identifier"])),
+      query: ListStreamSessionsInput.mapFields(
+        pick(["Status", "ExportFilesStatus", "NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListStreamSessionsInput,
-    output: Schemas_ListStreamSessionsResponseContent,
+    input: ListStreamSessionsInput,
+    output: ListStreamSessionsResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -746,17 +715,12 @@ const listStreamSessionsByAccountOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListStreamSessionsByAccountInput.mapFields(
-        FxStruct_pick([
-          "Status",
-          "ExportFilesStatus",
-          "NextToken",
-          "MaxResults",
-        ]),
+      query: ListStreamSessionsByAccountInput.mapFields(
+        pick(["Status", "ExportFilesStatus", "NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListStreamSessionsByAccountInput,
-    output: Schemas_ListStreamSessionsByAccountResponseContent,
+    input: ListStreamSessionsByAccountInput,
+    output: ListStreamSessionsByAccountResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -778,17 +742,12 @@ const listStreamUrlsOperation = () =>
       status: 200,
     },
     requestFields: {
-      query: Schemas_ListStreamUrlsInput.mapFields(
-        FxStruct_pick([
-          "Status",
-          "StreamGroupIdentifier",
-          "NextToken",
-          "MaxResults",
-        ]),
+      query: ListStreamUrlsInput.mapFields(
+        pick(["Status", "StreamGroupIdentifier", "NextToken", "MaxResults"]),
       ),
     },
-    input: Schemas_ListStreamUrlsInput,
-    output: Schemas_ListStreamUrlsResponseContent,
+    input: ListStreamUrlsInput,
+    output: ListStreamUrlsResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -806,12 +765,10 @@ const listTagsForResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_ListTagsForResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
+      params: ListTagsForResourceRequest.mapFields(pick(["ResourceArn"])),
     },
-    input: Schemas_ListTagsForResourceRequest,
-    output: Schemas_ListTagsForResourceResponseContent,
+    input: ListTagsForResourceRequest,
+    output: ListTagsForResourceResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -829,19 +786,17 @@ const removeStreamGroupLocationsOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_RemoveStreamGroupLocationsInput.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
-      query: Schemas_RemoveStreamGroupLocationsInput.mapFields(
-        FxStruct_pick(["Locations"]),
+      params: RemoveStreamGroupLocationsInput.mapFields(pick(["Identifier"])),
+      query: RemoveStreamGroupLocationsInput.mapFields(
+        pick(["Locations"]),
       ).pipe(
-        FxSchema_encodeKeys({
+        encodeKeys({
           Locations: "locations",
         }),
       ),
     },
-    input: Schemas_RemoveStreamGroupLocationsInput,
-    output: HttpApiSchema_Empty(204),
+    input: RemoveStreamGroupLocationsInput,
+    output: Empty(204),
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -860,15 +815,13 @@ const revokeStreamUrlOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_RevokeStreamUrlInput.mapFields(
-        FxStruct_pick(["Identifier", "StreamUrlIdentifier"]),
+      params: RevokeStreamUrlInput.mapFields(
+        pick(["Identifier", "StreamUrlIdentifier"]),
       ),
-      payload: Schemas_RevokeStreamUrlInput.mapFields(
-        FxStruct_pick(["RevocationMode"]),
-      ),
+      payload: RevokeStreamUrlInput.mapFields(pick(["RevocationMode"])),
     },
-    input: Schemas_RevokeStreamUrlInput,
-    output: HttpApiSchema_Empty(204),
+    input: RevokeStreamUrlInput,
+    output: Empty(204),
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -888,11 +841,9 @@ const startStreamSessionOperation = () =>
       status: 201,
     },
     requestFields: {
-      params: Schemas_StartStreamSessionInput.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
-      payload: Schemas_StartStreamSessionInput.mapFields(
-        FxStruct_pick([
+      params: StartStreamSessionInput.mapFields(pick(["Identifier"])),
+      payload: StartStreamSessionInput.mapFields(
+        pick([
           "Description",
           "Locations",
           "ApplicationIdentifier",
@@ -910,8 +861,8 @@ const startStreamSessionOperation = () =>
         ]),
       ),
     },
-    input: Schemas_StartStreamSessionInput,
-    output: Schemas_StartStreamSessionResponseContent,
+    input: StartStreamSessionInput,
+    output: StartStreamSessionResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorConflictException,
@@ -931,13 +882,11 @@ const tagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_TagResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      payload: Schemas_TagResourceRequest.mapFields(FxStruct_pick(["Tags"])),
+      params: TagResourceRequest.mapFields(pick(["ResourceArn"])),
+      payload: TagResourceRequest.mapFields(pick(["Tags"])),
     },
-    input: Schemas_TagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: TagResourceRequest,
+    output: Empty(200),
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -955,12 +904,12 @@ const terminateStreamSessionOperation = () =>
       status: 204,
     },
     requestFields: {
-      params: Schemas_TerminateStreamSessionInput.mapFields(
-        FxStruct_pick(["Identifier", "StreamSessionIdentifier"]),
+      params: TerminateStreamSessionInput.mapFields(
+        pick(["Identifier", "StreamSessionIdentifier"]),
       ),
     },
-    input: Schemas_TerminateStreamSessionInput,
-    output: HttpApiSchema_Empty(204),
+    input: TerminateStreamSessionInput,
+    output: Empty(204),
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -979,19 +928,15 @@ const untagResourceOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["ResourceArn"]),
-      ),
-      query: Schemas_UntagResourceRequest.mapFields(
-        FxStruct_pick(["TagKeys"]),
-      ).pipe(
-        FxSchema_encodeKeys({
+      params: UntagResourceRequest.mapFields(pick(["ResourceArn"])),
+      query: UntagResourceRequest.mapFields(pick(["TagKeys"])).pipe(
+        encodeKeys({
           TagKeys: "tagKeys",
         }),
       ),
     },
-    input: Schemas_UntagResourceRequest,
-    output: HttpApiSchema_Empty(200),
+    input: UntagResourceRequest,
+    output: Empty(200),
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -1009,19 +954,13 @@ const updateApplicationOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateApplicationInput.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
-      payload: Schemas_UpdateApplicationInput.mapFields(
-        FxStruct_pick([
-          "ApplicationLogPaths",
-          "ApplicationLogOutputUri",
-          "Description",
-        ]),
+      params: UpdateApplicationInput.mapFields(pick(["Identifier"])),
+      payload: UpdateApplicationInput.mapFields(
+        pick(["ApplicationLogPaths", "ApplicationLogOutputUri", "Description"]),
       ),
     },
-    input: Schemas_UpdateApplicationInput,
-    output: Schemas_UpdateApplicationResponseContent,
+    input: UpdateApplicationInput,
+    output: UpdateApplicationResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorInternalServerException,
@@ -1040,19 +979,17 @@ const updateStreamGroupOperation = () =>
       status: 200,
     },
     requestFields: {
-      params: Schemas_UpdateStreamGroupInput.mapFields(
-        FxStruct_pick(["Identifier"]),
-      ),
-      payload: Schemas_UpdateStreamGroupInput.mapFields(
-        FxStruct_pick([
+      params: UpdateStreamGroupInput.mapFields(pick(["Identifier"])),
+      payload: UpdateStreamGroupInput.mapFields(
+        pick([
           "Description",
           "LocationConfigurations",
           "DefaultApplicationIdentifier",
         ]),
       ),
     },
-    input: Schemas_UpdateStreamGroupInput,
-    output: Schemas_UpdateStreamGroupResponseContent,
+    input: UpdateStreamGroupInput,
+    output: UpdateStreamGroupResponseContent,
     errors: [
       gameLiftStreamsErrorAccessDeniedException,
       gameLiftStreamsErrorConflictException,
@@ -1066,7 +1003,7 @@ const updateStreamGroupOperation = () =>
 
 /** Add locations that can host stream sessions. To add a location, the stream group must be in ACTIVE status. You configure locations and their corresponding capacity for each stream group. Creating a stream group in a location that's nearest to your end users can help minimize latency and improve quality. */
 export const makeAddStreamGroupLocations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(
       addStreamGroupLocationsOperation(),
     ),
@@ -1074,25 +1011,25 @@ export const makeAddStreamGroupLocations = () =>
 
 /** When you associate, or link, an application with a stream group, then Amazon GameLift Streams can launch the application using the stream group's allocated compute resources. The stream group must be in ACTIVE status. You can reverse this action by using DisassociateApplications. */
 export const makeAssociateApplications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(associateApplicationsOperation()),
   );
 
 /** Creates an application resource in Amazon GameLift Streams, which specifies the application content you want to stream, such as a game build or other software, and configures the settings to run it. */
 export const makeCreateApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(createApplicationOperation()),
   );
 
 /** Stream groups manage how Amazon GameLift Streams allocates resources and handles concurrent streams, allowing you to effectively manage capacity and costs. Within a stream group, you specify an application to stream, streaming locations and their capacity, and the stream class you want to use when streaming applications to your end-users. A stream class defines the hardware configuration of the compute resources that Amazon GameLift Streams will use when streaming, such as the CPU, GPU, and memory. */
 export const makeCreateStreamGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(createStreamGroupOperation()),
   );
 
 /** Creates an administrative terminal session with full access to the live runtime environment of the Amazon GameLift Streams stream session. Use the returned credentials (SessionId, StreamUrl and TokenValue) with the Amazon Web Services Systems Manager Session Manager plugin for the CLI to access the terminal session. */
 export const makeCreateStreamSessionAdminShell = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(
       createStreamSessionAdminShellOperation(),
     ),
@@ -1100,7 +1037,7 @@ export const makeCreateStreamSessionAdminShell = () =>
 
 /** Enables clients to reconnect to a stream session while preserving all session state and data in the disconnected session. This reconnection process can be initiated when a stream session is in either PENDING_CLIENT_RECONNECTION or ACTIVE status. The process works as follows: */
 export const makeCreateStreamSessionConnection = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(
       createStreamSessionConnectionOperation(),
     ),
@@ -1108,25 +1045,25 @@ export const makeCreateStreamSessionConnection = () =>
 
 /** Creates a stream URL that grants temporary access to a stream session in a web browser without requiring an Amazon Web Services account or client integration. */
 export const makeCreateStreamUrl = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(createStreamUrlOperation()),
   );
 
 /** Permanently deletes an Amazon GameLift Streams application resource. This also deletes the application content files stored with Amazon GameLift Streams. However, this does not delete the original files that you uploaded to your Amazon S3 bucket; you can delete these any time after Amazon GameLift Streams creates an application, which is the only time Amazon GameLift Streams accesses your Amazon S3 bucket. Success means AWS accepted the request. */
 export const makeDeleteApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(deleteApplicationOperation()),
   );
 
 /** Permanently deletes all compute resources and information related to a stream group. To delete a stream group, specify the unique stream group identifier. During the deletion process, the stream group's status is DELETING. This operation stops streams in progress and prevents new streams from starting. As a best practice, before deleting the stream group, call ListStreamSessions to check for streams in progress and take action to stop them. When you delete a stream group, any application associations referring to that stream group are automatically removed. Success means AWS accepted the request. */
 export const makeDeleteStreamGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(deleteStreamGroupOperation()),
   );
 
 /** When you disassociate, or unlink, an application from a stream group, you can no longer stream this application by using that stream group's allocated compute resources. Any streams in process will continue until they terminate, which helps avoid interrupting an end-user's stream. Amazon GameLift Streams will not initiate new streams in the stream group using the disassociated application. The disassociate action does not affect the stream capacity of a stream group. To disassociate an application, the stream group must be in ACTIVE status. */
 export const makeDisassociateApplications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(
       disassociateApplicationsOperation(),
     ),
@@ -1134,7 +1071,7 @@ export const makeDisassociateApplications = () =>
 
 /** Export the files that your application modifies or generates in a stream session, which can help you debug or verify your application. When your application runs, it generates output files such as logs, diagnostic information, crash dumps, save files, user data, screenshots, and so on. The files can be defined by the engine or frameworks that your application uses, or information that you've programmed your application to output. Success means AWS accepted the request. */
 export const makeExportStreamSessionFiles = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(
       exportStreamSessionFilesOperation(),
     ),
@@ -1142,31 +1079,31 @@ export const makeExportStreamSessionFiles = () =>
 
 /** Retrieves properties for an Amazon GameLift Streams application resource. Specify the ID of the application that you want to retrieve. If the operation is successful, it returns properties for the requested application. */
 export const makeGetApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(getApplicationOperation()),
   );
 
 /** Retrieves properties for a Amazon GameLift Streams stream group resource. Specify the ID of the stream group that you want to retrieve. If the operation is successful, it returns properties for the requested stream group. */
 export const makeGetStreamGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(getStreamGroupOperation()),
   );
 
 /** Retrieves properties for a Amazon GameLift Streams stream session resource. Specify the Amazon Resource Name (ARN) of the stream session that you want to retrieve and its stream group ARN. If the operation is successful, it returns properties for the requested resource. */
 export const makeGetStreamSession = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(getStreamSessionOperation()),
   );
 
 /** Retrieves properties for a stream URL, including its current status, usage, and the stream sessions started through it. */
 export const makeGetStreamUrl = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(getStreamUrlOperation()),
   );
 
 /** Lists the shader caches associated with an Amazon GameLift Streams application. Each shader cache entry includes its status, associated stream groups, and size in bytes. */
 export const makeListApplicationShaderCaches = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(
       listApplicationShaderCachesOperation(),
     ),
@@ -1174,25 +1111,25 @@ export const makeListApplicationShaderCaches = () =>
 
 /** Retrieves a list of all Amazon GameLift Streams applications that are associated with the Amazon Web Services account in use. This operation returns applications in all statuses, in no particular order. You can paginate the results as needed. This call returns one page. Use listApplicationsPages to read subsequent pages. */
 export const makeListApplications = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(listApplicationsOperation()),
   );
 
 /** Retrieves a list of all Amazon GameLift Streams stream groups that are associated with the Amazon Web Services account in use. This operation returns stream groups in all statuses, in no particular order. You can paginate the results as needed. This call returns one page. Use listStreamGroupsPages to read subsequent pages. */
 export const makeListStreamGroups = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(listStreamGroupsOperation()),
   );
 
 /** Retrieves a list of Amazon GameLift Streams stream sessions that a stream group is hosting. This call returns one page. Use listStreamSessionsPages to read subsequent pages. */
 export const makeListStreamSessions = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(listStreamSessionsOperation()),
   );
 
 /** Retrieves a list of Amazon GameLift Streams stream sessions that this user account has access to. This call returns one page. Use listStreamSessionsByAccountPages to read subsequent pages. */
 export const makeListStreamSessionsByAccount = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(
       listStreamSessionsByAccountOperation(),
     ),
@@ -1200,19 +1137,19 @@ export const makeListStreamSessionsByAccount = () =>
 
 /** Retrieves a list of the stream URLs in the current Amazon Web Services Region for your Amazon Web Services account. You can filter the results by status or by stream group. Use the pagination parameters to retrieve results as a set of sequential pages. If you delete the stream group or application that backs a stream URL, this operation updates that stream URL's status to REVOKED. This call returns one page. Use listStreamUrlsPages to read subsequent pages. */
 export const makeListStreamUrls = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(listStreamUrlsOperation()),
   );
 
 /** Retrieves all tags assigned to a Amazon GameLift Streams resource. To list tags for a resource, specify the ARN value for the resource. */
 export const makeListTagsForResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(listTagsForResourceOperation()),
   );
 
 /** Removes a set of remote locations from this stream group. To remove a location, the stream group must be in ACTIVE status. When you remove a location, Amazon GameLift Streams releases allocated compute resources in that location. Stream sessions can no longer start from removed locations in a stream group. Amazon GameLift Streams also deletes the content files of all associated applications that were in Amazon GameLift Streams's internal Amazon S3 bucket at this location. Success means AWS accepted the request. */
 export const makeRemoveStreamGroupLocations = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(
       removeStreamGroupLocationsOperation(),
     ),
@@ -1220,25 +1157,25 @@ export const makeRemoveStreamGroupLocations = () =>
 
 /** Revokes a stream URL so that it can no longer start new stream sessions. By default, stream sessions that are already running continue until they end on their own. To also end running sessions, set RevocationMode to REVOKE_AND_TERMINATE_SESSIONS. Success means AWS accepted the request. */
 export const makeRevokeStreamUrl = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(revokeStreamUrlOperation()),
   );
 
 /** This action initiates a new stream session and outputs connection information that clients can use to access the stream. A stream session refers to an instance of a stream that Amazon GameLift Streams transmits from the server to the end-user. A stream session runs on a compute resource that a stream group has allocated. The start stream session process works as follows: */
 export const makeStartStreamSession = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(startStreamSessionOperation()),
   );
 
 /** Assigns one or more tags to a Amazon GameLift Streams resource. Use tags to organize Amazon Web Services resources for a range of purposes. You can assign tags to the following Amazon GameLift Streams resource types: Success means AWS accepted the request. */
 export const makeTagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(tagResourceOperation()),
   );
 
 /** Permanently terminates an active stream session. When called, the stream session status changes to TERMINATING. You can terminate a stream session in any status except ACTIVATING. If the stream session is in ACTIVATING status, an exception is thrown. Success means AWS accepted the request. */
 export const makeTerminateStreamSession = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(
       terminateStreamSessionOperation(),
     ),
@@ -1246,24 +1183,24 @@ export const makeTerminateStreamSession = () =>
 
 /** Removes one or more tags from a Amazon GameLift Streams resource. To remove tags, specify the Amazon GameLift Streams resource and a list of one or more tags to remove. Success means AWS accepted the request. */
 export const makeUntagResource = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(untagResourceOperation()),
   );
 
 /** Updates the mutable configuration settings for a Amazon GameLift Streams application resource. You can change the Description, ApplicationLogOutputUri, and ApplicationLogPaths. */
 export const makeUpdateApplication = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(updateApplicationOperation()),
   );
 
 /** Updates the configuration settings for an Amazon GameLift Streams stream group resource. To update a stream group, it must be in ACTIVE status. You can change the description, the set of locations, and the requested capacity of a stream group per location. If you want to change the stream class, create a new stream group. */
 export const makeUpdateStreamGroup = () =>
-  FxEffect_map(AwsOperationClient, (aws) =>
+  map(AwsOperationClient, (aws) =>
     aws.bindOperation(gameLiftStreamsService)(updateStreamGroupOperation()),
   );
 
 /** The makeGameLiftStreamsClient Effect binds calls to the AWS region and credentials configured in the caller's runtime. */
-export const makeGameLiftStreamsClient = /* @__PURE__ */ FxEffect_map(
+export const makeGameLiftStreamsClient = /* @__PURE__ */ map(
   AwsClient,
   (aws) => {
     const bindOperation = aws.bindOperation(gameLiftStreamsService);

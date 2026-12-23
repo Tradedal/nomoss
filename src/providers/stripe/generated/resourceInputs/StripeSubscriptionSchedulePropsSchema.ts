@@ -213,7 +213,17 @@ export const StripeSubscriptionSchedulePropsSchema = annotateResourceSchema(
     default_settings: Schema.optionalKey(
       Schema.StructWithRest(
         Schema.Struct({
-          application_fee_percent: Schema.optionalKey(Schema.Finite),
+          application_fee_percent: Schema.optionalKey(
+            Schema.Finite.check(
+              Schema.isGreaterThanOrEqualTo(0).annotate({
+                expected: "a value greater than or equal to 0",
+              }),
+            ).check(
+              Schema.isLessThanOrEqualTo(100).annotate({
+                expected: "a value less than or equal to 100",
+              }),
+            ),
+          ),
           automatic_tax: Schema.optionalKey(
             Schema.StructWithRest(
               Schema.Struct({
@@ -271,6 +281,10 @@ export const StripeSubscriptionSchedulePropsSchema = annotateResourceSchema(
                           expected: "a string with at most 5000 code points",
                         }),
                       ),
+                    ).check(
+                      Schema.isMaxLength(100).annotate({
+                        expected: "a value with a length of at most 100",
+                      }),
                     ),
                     Schema.Literal(""),
                   ]),
@@ -278,7 +292,17 @@ export const StripeSubscriptionSchedulePropsSchema = annotateResourceSchema(
                 custom_fields: Schema.optionalKey(
                   StripeSubscriptionSchedulePropsSchemaInputResourceInputAlternatives_5,
                 ),
-                days_until_due: Schema.optionalKey(Schema.Int),
+                days_until_due: Schema.optionalKey(
+                  Schema.Int.check(
+                    Schema.isGreaterThanOrEqualTo(0).annotate({
+                      expected: "a value greater than or equal to 0",
+                    }),
+                  ).check(
+                    Schema.isLessThanOrEqualTo(1826).annotate({
+                      expected: "a value less than or equal to 1826",
+                    }),
+                  ),
+                ),
                 description: Schema.optionalKey(
                   StripeSubscriptionSchedulePropsSchemaInputResourceInputAlternatives_6,
                 ),
@@ -317,7 +341,17 @@ export const StripeSubscriptionSchedulePropsSchema = annotateResourceSchema(
             Schema.Union([
               Schema.StructWithRest(
                 Schema.Struct({
-                  amount_percent: Schema.optionalKey(Schema.Finite),
+                  amount_percent: Schema.optionalKey(
+                    Schema.Finite.check(
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                    ).check(
+                      Schema.isLessThanOrEqualTo(100).annotate({
+                        expected: "a value less than or equal to 100",
+                      }),
+                    ),
+                  ),
                   destination: Schema.String,
                 }),
                 [
@@ -410,6 +444,10 @@ export const StripeSubscriptionSchedulePropsSchema = annotateResourceSchema(
                             ),
                           ],
                         ).annotate({ title: "discounts_data_param" }),
+                      ).check(
+                        Schema.isMaxLength(20).annotate({
+                          expected: "a value with a length of at most 20",
+                        }),
                       ),
                     ),
                     metadata: Schema.optionalKey(
@@ -428,7 +466,13 @@ export const StripeSubscriptionSchedulePropsSchema = annotateResourceSchema(
                     price_data: Schema.optionalKey(
                       StripeSubscriptionSchedulePropsSchemaInputResourceInputProperties_3,
                     ),
-                    quantity: Schema.optionalKey(Schema.Int),
+                    quantity: Schema.optionalKey(
+                      Schema.Int.check(
+                        Schema.isGreaterThanOrEqualTo(0).annotate({
+                          expected: "a value greater than or equal to 0",
+                        }),
+                      ),
+                    ),
                     tax_rates: Schema.optionalKey(
                       StripeSubscriptionSchedulePropsSchemaInputResourceInputAlternatives_11,
                     ),
@@ -440,9 +484,23 @@ export const StripeSubscriptionSchedulePropsSchema = annotateResourceSchema(
                     ),
                   ],
                 ).annotate({ title: "add_invoice_item_entry" }),
+              ).check(
+                Schema.isMaxLength(20).annotate({
+                  expected: "a value with a length of at most 20",
+                }),
               ),
             ),
-            application_fee_percent: Schema.optionalKey(Schema.Finite),
+            application_fee_percent: Schema.optionalKey(
+              Schema.Finite.check(
+                Schema.isGreaterThanOrEqualTo(0).annotate({
+                  expected: "a value greater than or equal to 0",
+                }),
+              ).check(
+                Schema.isLessThanOrEqualTo(100).annotate({
+                  expected: "a value less than or equal to 100",
+                }),
+              ),
+            ),
             automatic_tax: Schema.optionalKey(
               Schema.StructWithRest(
                 Schema.Struct({
@@ -529,6 +587,10 @@ export const StripeSubscriptionSchedulePropsSchema = annotateResourceSchema(
                       ),
                     ],
                   ).annotate({ title: "schedule_discounts_data_param" }),
+                ).check(
+                  Schema.isMaxLength(20).annotate({
+                    expected: "a value with a length of at most 20",
+                  }),
                 ),
                 Schema.Literal(""),
               ]),
@@ -537,9 +599,13 @@ export const StripeSubscriptionSchedulePropsSchema = annotateResourceSchema(
               StripeSubscriptionSchedulePropsSchemaInputResourceInputProperties_4,
             ),
             end_date: Schema.optionalKey(
-              Schema.Number.annotate({ format: "unix-time" }).check(
-                Schema.isInt().annotate({ expected: "an integer" }),
-              ),
+              Schema.Number.annotate({ format: "unix-time" })
+                .check(Schema.isInt().annotate({ expected: "an integer" }))
+                .check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ),
             ),
             invoice_settings: Schema.optionalKey(
               Schema.StructWithRest(
@@ -552,6 +618,10 @@ export const StripeSubscriptionSchedulePropsSchema = annotateResourceSchema(
                             expected: "a string with at most 5000 code points",
                           }),
                         ),
+                      ).check(
+                        Schema.isMaxLength(100).annotate({
+                          expected: "a value with a length of at most 100",
+                        }),
                       ),
                       Schema.Literal(""),
                     ]),
@@ -559,7 +629,17 @@ export const StripeSubscriptionSchedulePropsSchema = annotateResourceSchema(
                   custom_fields: Schema.optionalKey(
                     StripeSubscriptionSchedulePropsSchemaInputResourceInputAlternatives_18,
                   ),
-                  days_until_due: Schema.optionalKey(Schema.Int),
+                  days_until_due: Schema.optionalKey(
+                    Schema.Int.check(
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                    ).check(
+                      Schema.isLessThanOrEqualTo(1826).annotate({
+                        expected: "a value less than or equal to 1826",
+                      }),
+                    ),
+                  ),
                   description: Schema.optionalKey(
                     StripeSubscriptionSchedulePropsSchemaInputResourceInputAlternatives_19,
                   ),
@@ -632,6 +712,10 @@ export const StripeSubscriptionSchedulePropsSchema = annotateResourceSchema(
                             ),
                           ],
                         ).annotate({ title: "schedule_discounts_data_param" }),
+                      ).check(
+                        Schema.isMaxLength(20).annotate({
+                          expected: "a value with a length of at most 20",
+                        }),
                       ),
                       Schema.Literal(""),
                     ]),
@@ -649,7 +733,13 @@ export const StripeSubscriptionSchedulePropsSchema = annotateResourceSchema(
                   price_data: Schema.optionalKey(
                     StripeSubscriptionSchedulePropsSchemaInputResourceInputProperties_6,
                   ),
-                  quantity: Schema.optionalKey(Schema.Int),
+                  quantity: Schema.optionalKey(
+                    Schema.Int.check(
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                    ),
+                  ),
                   tax_rates: Schema.optionalKey(
                     StripeSubscriptionSchedulePropsSchemaInputResourceInputAlternatives_23,
                   ),
@@ -672,7 +762,17 @@ export const StripeSubscriptionSchedulePropsSchema = annotateResourceSchema(
             transfer_data: Schema.optionalKey(
               Schema.StructWithRest(
                 Schema.Struct({
-                  amount_percent: Schema.optionalKey(Schema.Finite),
+                  amount_percent: Schema.optionalKey(
+                    Schema.Finite.check(
+                      Schema.isGreaterThanOrEqualTo(0).annotate({
+                        expected: "a value greater than or equal to 0",
+                      }),
+                    ).check(
+                      Schema.isLessThanOrEqualTo(100).annotate({
+                        expected: "a value less than or equal to 100",
+                      }),
+                    ),
+                  ),
                   destination: Schema.String,
                 }),
                 [
@@ -685,9 +785,13 @@ export const StripeSubscriptionSchedulePropsSchema = annotateResourceSchema(
             ),
             trial: Schema.optionalKey(Schema.Boolean),
             trial_end: Schema.optionalKey(
-              Schema.Number.annotate({ format: "unix-time" }).check(
-                Schema.isInt().annotate({ expected: "an integer" }),
-              ),
+              Schema.Number.annotate({ format: "unix-time" })
+                .check(Schema.isInt().annotate({ expected: "an integer" }))
+                .check(
+                  Schema.isGreaterThanOrEqualTo(1).annotate({
+                    expected: "a value greater than or equal to 1",
+                  }),
+                ),
             ),
           }),
           [
